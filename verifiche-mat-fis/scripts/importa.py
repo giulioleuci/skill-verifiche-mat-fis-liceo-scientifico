@@ -71,13 +71,13 @@ def prova(registro, punteggi, dest, formato=None):
     punti = {a: {} for a, _ in val}
     for (a, i), v in val.items():
         punti[a][i] = 0 if v is None else (v / 100 * ids[i]["Max"] if formato == "percentuali" else v)
-    tabelle, tot, voti = statistiche.prova(rows, punti)
+    tabelle, tot = statistiche.prova(rows, punti)
     statistiche.scrivi(dest, tabelle, "Statistiche della prova importata")
     with open(Path(dest) / "punteggi_anonimi.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["alunno", "punti", "voto"])
-        for a, t, v in zip(sorted(punti), tot, voti):
-            w.writerow([a, round(t, 2), correzione.voto(t * 1000 / sum(r["Max"] for r in rows))[0]])
+        for a, t in zip(sorted(punti), tot):  # il registro somma sempre 1000
+            w.writerow([a, round(t, 2), correzione.voto(t)[0]])
     print(f"{len(punti)} alunni importati (formato {formato}). Statistiche in {dest}")
 
 

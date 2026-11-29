@@ -76,7 +76,8 @@ def pagine(path):
         g = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
         return [g] if g is not None else []
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run(["pdftoppm", "-r", "200", "-gray", "-png", str(path), f"{d}/p"], check=True, capture_output=True)
+        if subprocess.run(["pdftoppm", "-r", "200", "-gray", "-png", str(path), f"{d}/p"], capture_output=True).returncode:
+            return []  # PDF danneggiato: diventa «nessun foglio riconosciuto», gli altri file si leggono comunque
         return [cv2.imread(str(p), cv2.IMREAD_GRAYSCALE) for p in sorted(Path(d).glob("p*.png"))]
 
 
@@ -151,22 +152,29 @@ def classifica(fill):
     return "annullata", None, 0.0
 
 
+def leggi_bolle(w, bolle):
+    """Domande (stato, riempimenti, confidenza, risposta) dall'immagine raddrizzata w e dai cerchi della variante."""
+    import numpy as np
+    thr = 0.6 * float(np.percentile(w[Y0 * PX:YMAX * PX, X0 * PX:XMAX * PX], 95))
+    out = []
+    for n, b in enumerate(bolle, start=1):
+        fill = [round(_riempimento(w, thr, x, y), 2) for x, y in b]
+        stato, k, conf = classifica(fill)
+        out.append({"n": n, "stato": stato, "fill": fill, "conf": conf, "risposta": LETTERE[k] if k is not None else "*" if stato == "annullata" else "", "rivista": False})
+    return out
+
+
 def leggi_pagina(g, per_codice):
     """None se la pagina non e' un foglio risposte; altrimenti dict con codice, domande (stato, riempimenti, confidenza), immagini."""
-    import numpy as np
     rr = _raddrizza(g)
     if rr is None:
         return None
     w, orig = rr
     codice = _qr(w, QR, orig)
     res = {"codice": codice, "domande": [], "nome": w[NOME[1] * PX:NOME[3] * PX, NOME[0] * PX:NOME[2] * PX], "img": w}
-    if codice not in per_codice:
+    if codice not in per_codice:  # il docente sceglie poi la variante in `rivedi`, che rilegge i cerchi da Sxx.png
         res["errore"] = "codice variante non letto" if not codice else f"codice {codice!r} sconosciuto"
         res["codice"] = ""
         return res
-    thr = 0.6 * float(np.percentile(w[Y0 * PX:YMAX * PX, X0 * PX:XMAX * PX], 95))
-    for n, bolle in enumerate(per_codice[codice]["foglio"]["bolle"], start=1):
-        fill = [round(_riempimento(w, thr, x, y), 2) for x, y in bolle]
-        stato, k, conf = classifica(fill)
-        res["domande"].append({"n": n, "stato": stato, "fill": fill, "conf": conf, "risposta": LETTERE[k] if k is not None else "*" if stato == "annullata" else "", "rivista": False})
+    res["domande"] = leggi_bolle(w, per_codice[codice]["foglio"]["bolle"])
     return res

@@ -7,7 +7,7 @@ quiz) e compilando i sorgenti LaTeX. Da lanciare dalla radice del repository dop
 I sorgenti scritti a mano (testi delle prove, evidenze, correttori, dati degli alunni fittizi) restano nelle
 cartelle; i file generati (registri, PDF, Excel, scansioni simulate, esiti dei controlli) si riscrivono.
 Se cambiano template, comandi o formati della skill, aggiorna prima i sorgenti dell'esempio interessato e README.md.
-Richiede: openpyxl, opencv-python-headless, numpy, Pillow, sympy, pdflatex, pdftoppm, pdfinfo (soffice facoltativo)."""
+Richiede: openpyxl, opencv-python-headless, numpy, Pillow, sympy, pdflatex, pdftoppm, pdfinfo."""
 import json
 import re
 import shutil
@@ -98,22 +98,17 @@ def es01():
 
 
 def verifica_riepiloghi():
-    """Ricalcola con LibreOffice i riepiloghi e confronta i voti con correzione.voto() (se soffice è installato)."""
-    if not shutil.which("soffice"):
-        return
+    """Confronta i voti scritti nei riepiloghi (valori, nessuna formula) con correzione.voto()."""
     sys.path.insert(0, str(SKILL / "scripts"))
     import correzione as C
     from openpyxl import load_workbook
     for v in ("A", "B"):
         d = E1 / "correzione" / v / "risultati"
-        tmp = QUI / ".ricalcolo"; shutil.rmtree(tmp, ignore_errors=True)
-        run("soffice", "--headless", "--convert-to", "xlsx", "--outdir", tmp, d / "riepilogo_voti.xlsx")
-        ws = load_workbook(tmp / "riepilogo_voti.xlsx", data_only=True)["Voti"]
+        ws = load_workbook(d / "riepilogo_voti.xlsx")["Voti"]
         atteso = {c["nome"]: c["voto"][0] for c in C.calcola(E1 / "correzione" / v / "registro_evidenze.xlsx", d / "correzioni.json")[2]}
         cv = [c.value for c in ws[4]].index("Voto") + 1
         trovati = {ws.cell(r, 1).value: ws.cell(r, cv).value for r in range(5, 5 + len(atteso))}
         assert trovati == atteso, (v, trovati, atteso)
-        shutil.rmtree(tmp)
 
 
 def es02():
@@ -137,6 +132,7 @@ def altri():
     run(PY, QUI / "05_griglie_esame/calcoli_esami.py", out=QUI / "05_griglie_esame/calcoli_esito.txt")
     run(PY, QUI / "05_griglie_esame/genera_esami.py")
     run(PY, QUI / "06_quiz/genera_quiz.py")
+    run(PY, QUI / "06_quiz/03_quiz_a3_fascicolo/genera_a3.py")
     run(PY, QUI / "08_organizzazione_statistiche/genera_08.py")  # usa il registro e le correzioni di 01
     compila(QUI / "07_aiuto_sintesi_flusso/sintesi_flusso.tex")
 

@@ -15,19 +15,28 @@ with tempfile.TemporaryDirectory() as d:
         ws.append([f"Quanto fa $1+{i}$?", str(1 + i), "7", "8", "9", 6 if i == 2 else None])
     wb.save(d / "d.xlsx")
     run("genera", str(d / "d.xlsx"), "--varianti", "3", "--out", str(d / "o"))
-    assert len(list((d / "o").glob("quiz_*.pdf"))) == 3, "PDF mancanti"
+    pdf = [f for f in (d / "o").glob("quiz_*.pdf") if f.stem != "quiz_stampa" and not f.stem.endswith("_A3")]
+    assert len(pdf) == 3, "PDF mancanti"
+    n = lambda f: int(next(l.split()[1] for l in subprocess.run(["pdfinfo", str(f)], capture_output=True, text=True).stdout.splitlines() if l.startswith("Pages:")))
+    a3 = list((d / "o").glob("quiz_*_A3.pdf"))  # >=3 pagine A4: fascicolo A3 (2 pagine per facciata); sotto, solo A4
+    assert len(a3) == (3 if n(pdf[0]) >= 3 else 0), a3
+    assert n(d / "o/quiz_stampa.pdf") == sum(n(f) if n(f) < 3 else -(-n(f) // 4) * 2 for f in pdf)  # A3: 4 pagine A4 = 2 facciate
+    r = subprocess.run([sys.executable, str(Q), "genera", str(d / "d.xlsx"), "--out", str(d / "o")], capture_output=True, text=True)
+    assert r.returncode and "esiste già" in r.stderr, r  # codici nuovi renderebbero incorreggibili i quiz stampati
     k = json.loads((d / "o/quiz_chiavi.json").read_text())["varianti"]
     wb = load_workbook(d / "o/risposte_studenti.xlsx"); ws = wb.active
     ws.append(["a", k[0]["codice"], *(q["corretta"] for q in k[0]["domande"])])  # tutte giuste: 4+4+6=14
     ws.append(["b", k[1]["codice"]])                                              # tutte non date: 3
     ws.append(["c", k[2]["codice"], *("Z" for _ in k[2]["domande"])])             # tutte errate: 0
+    ws.append(["d", k[0]["codice"], *("AB" for _ in k[0]["domande"])])            # due lettere = due cerchi = annullata: non data, 3
     wb.save(d / "o/risposte_studenti.xlsx")
     run("correggi", "--out", str(d / "o"))
     rows = {r[0]: r for r in load_workbook(d / "o/quiz_risultati.xlsx")["Studenti"].iter_rows(min_row=2, values_only=True)}
     assert rows["a"][5] == 14 and rows["b"][5] == 3 and rows["c"][5] == 0, rows
+    assert rows["d"][3] == 3 and rows["d"][5] == 3, rows["d"]
     assert rows["a"][6] == 14 and rows["a"][7] == 100, rows["a"]
     dis = list(load_workbook(d / "o/quiz_risultati.xlsx")["Distrattori"].iter_rows(min_row=2, values_only=True))
-    assert sum(r[4] for r in dis) == 9, "ogni risposta (anche non data) conta una volta"
+    assert sum(r[4] for r in dis) == 12, "ogni risposta (anche non data) conta una volta"
     assert sum(r[4] for r in dis if r[3] == "sì") == 3, "solo lo studente 'a' ha scelto le corrette"
     assert all(r[2] != "Z" for r in dis), "lettere non valide non sono alternative"
     assert rows["a"][8] == "sì" and rows["a"][9] is not None  # voto sempre presente anche senza indicatori
@@ -76,6 +85,21 @@ with tempfile.TemporaryDirectory() as d:
     finally:
         srv.terminate()
     assert xl()[3:6] == ("B", "*", "A") and anomalie() == {2: "annullata"}, (xl(), anomalie())
+    # QR coperto: foglio senza codice; `leggi` rilanciato aggiunge solo i file nuovi e conserva la revisione;
+    # il docente sceglie il codice (come fa `rivedi`) e i cerchi si leggono da Sxx.png; le righe aggiunte a mano restano
+    g2 = pg[-1].copy()  # pg[-1] ha gia' i segni: cv2.circle lavora sul posto
+    cv2.rectangle(g2, (int(148 * mm), int(16 * mm)), (int(188 * mm), int(56 * mm)), 255, -1)
+    cv2.imwrite(str(d / "o/scan/Neri_Luca.png"), g2)
+    wb = load_workbook(d / "o/risposte_scansioni.xlsx"); wb.active.append(["M01", "Bianchi Fittizio", k2["codice"], "A"]); wb.save(d / "o/risposte_scansioni.xlsx")
+    assert "1 file già letti" in run("leggi", str(d / "o/scan"), "--out", str(d / "o")).stdout
+    L = json.loads((d / "o/letture/letture.json").read_text())
+    assert L["fogli"][0]["domande"][2]["risposta"] == "A" and L["fogli"][0]["domande"][2]["rivista"], "revisione persa"
+    assert L["fogli"][1]["id"] == "S02" and not L["fogli"][1]["codice"] and L["errori"][0]["id"] == "S02", L["fogli"][1]
+    import quiz
+    quiz.applica_modifiche(L, {"fogli": [{"id": "S02", "nome": "Neri Luca", "codice": k2["codice"], "domande": []}]}, d / "o/letture")
+    assert [x["risposta"] for x in L["fogli"][1]["domande"]] == ["B", "*", "C"] and not L["errori"], L["fogli"][1]
+    quiz.scrivi_letture(d / "o", L)
+    assert [r[0] for r in load_workbook(d / "o/risposte_scansioni.xlsx").active.iter_rows(min_row=2, values_only=True)] == ["S01", "S02", "M01"]
     # classificazione dei riempimenti: gomma + nuova risposta e segno debole sono proposte, non risposte perse
     for fill, atteso in (([0, 0, 0], ("vuota", None)), ([.9, 0, 0], ("ok", 0)), ([.9, .25, 0], ("proposta", 0)), ([0, .3, 0], ("proposta", 1)),
                          ([.9, .8, 0], ("annullata", None)), ([.3, .2, 0], ("annullata", None)), ([.6, .3, 0], ("annullata", None))):
@@ -106,6 +130,17 @@ with tempfile.TemporaryDirectory() as d:
     wb = load_workbook(d / "d.xlsx"); wb["q0"]["B2"] = "9"; wb.save(d / "x.xlsx")
     r = subprocess.run([sys.executable, str(Q), "genera", str(d / "x.xlsx"), "--out", str(d / "x"), "--no-pdf"], capture_output=True, text=True)
     assert r.returncode and "Alternative fisse" in r.stderr, r  # corretta fuori dalle colonne con ordine fisso
+    wb = load_workbook(d / "d.xlsx"); wb["q1"]["A2"] = "Il 20% di 5?"; wb.save(d / "p.xlsx")
+    r = subprocess.run([sys.executable, str(Q), "genera", str(d / "p.xlsx"), "--out", str(d / "p"), "--no-pdf"], capture_output=True, text=True)
+    assert r.returncode and "\\%" in r.stderr, r  # '%' non protetto: LaTeX taglierebbe la domanda senza errori
+
+# errore LaTeX ('&' fuori da una tabella): niente «PDF ok», niente chiavi, si puo' rigenerare nella stessa cartella
+with tempfile.TemporaryDirectory() as d:
+    d = Path(d)
+    wb = Workbook(); ws = wb.active
+    ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1"]); ws.append(["Rossi & Verdi?", "1", "2"]); wb.save(d / "d.xlsx")
+    r = subprocess.run([sys.executable, str(Q), "genera", str(d / "d.xlsx"), "--varianti", "1", "--out", str(d / "o")], capture_output=True, text=True)
+    assert r.returncode and "compilazione fallita" in r.stdout and not list((d / "o").glob("*.pdf")) and not (d / "o/quiz_chiavi.json").exists(), r
 
 # indicatori per riga: quote uguali in ogni variante, voto da indicatori = voto da punti
 with tempfile.TemporaryDirectory() as d:

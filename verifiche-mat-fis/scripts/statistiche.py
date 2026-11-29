@@ -6,7 +6,9 @@ Uso: statistiche.py chiudi NN_NOME      aggiorna storico.csv/xlsx nella radice e
 Le tabelle (statistiche_*.csv, statistiche.md) le scrivono correzione.py, quiz.py e importa.py con scrivi().
 """
 import csv
+import io
 import json
+import os
 import statistics as st
 import sys
 from pathlib import Path
@@ -36,7 +38,7 @@ def descrittive(perc):
 
 def fasce(perc):
     return [[f"{i * FASCE}-{i * FASCE + FASCE - 1 if i < 9 else 100}",
-             sum(i * FASCE <= x < i * FASCE + FASCE or (i == 9 and x >= 100) for x in perc)] for i in range(10)]
+             sum(i * FASCE <= max(x, 0) < i * FASCE + FASCE or (i == 9 and x >= 100) for x in perc)] for i in range(10)]  # % negative (errate negative): prima fascia
 
 
 def discriminazione(frazioni, tot):
@@ -111,7 +113,7 @@ def prova(rows, punti):
                            "Difficoltà (1-media)", "Discriminazione", "Nota"], evid),
             "indicatori": tab("Indicatore", gruppi["Indicatore"]), "livelli": tab("Livello", gruppi["Livello"]),
             "argomenti": tab("Argomento", gruppi["Sigla argomento"]),
-            "distribuzione": (["Fascia %", "Studenti"], fasce(perc))}, tot, voti
+            "distribuzione": (["Fascia %", "Studenti"], fasce(perc))}, tot
 
 
 def scrivi(dest, tabelle, titolo="Statistiche"):
@@ -132,6 +134,13 @@ def scrivi(dest, tabelle, titolo="Statistiche"):
 
 
 # ------------------------------------------------------------ storico, report
+
+def scrivi_atomico(path, testo):
+    """File temporaneo poi sostituito in un colpo: un'interruzione (Ctrl+C) non lascia mai il file a metà."""
+    tmp = Path(path).with_name(Path(path).name + ".tmp")
+    tmp.write_text(testo, encoding="utf-8", newline="")
+    os.replace(tmp, path)
+
 
 def leggi_csv(path):
     with open(path, newline="", encoding="utf-8") as f:
@@ -161,12 +170,11 @@ def chiudi(c):
     if (ris / "statistiche_indicatori.csv").exists():
         righe += [[c.name, r["Indicatore"], classe["Studenti"], r["Media %"]] for r in leggi_csv(ris / "statistiche_indicatori.csv")]
     f = c.parent / "storico.csv"
-    storico = [r for r in (list(csv.reader(open(f, encoding="utf-8")))[1:] if f.exists() else []) if r[0] != c.name]
+    storico = [r for r in (list(csv.reader(f.read_text(encoding="utf-8").splitlines()))[1:] if f.exists() else []) if r[0] != c.name]
     storico = sorted(storico + righe)
-    with open(f, "w", newline="", encoding="utf-8") as out:
-        w = csv.writer(out)
-        w.writerow(["prova", "voce", "studenti", "media_perc"])
-        w.writerows(storico)
+    buf = io.StringIO()
+    csv.writer(buf).writerows([["prova", "voce", "studenti", "media_perc"]] + storico)
+    scrivi_atomico(f, buf.getvalue())  # lo storico di tutte le prove: mai a metà
     prove = sorted({r[0] for r in storico})
     voci = sorted({r[1] for r in storico}, key=lambda v: (v != "TOTALE", v))
     wb = Workbook()
@@ -185,8 +193,10 @@ def chiudi(c):
     if p.exists():
         d = json.loads(p.read_text(encoding="utf-8"))
         d["fase"] = "chiusa"
-        p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Storico aggiornato: {f} ({len(prove)} prove). Prova segnata come chiusa.")
+        for v in (d.get("versioni") or {}).values():  # elenco e stato mostrano la fase delle versioni (fase non entra nelle approvazioni)
+            v["fase"] = "chiusa"
+        scrivi_atomico(p, json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+    print(f"Storico aggiornato: {f.name} ({len(prove)} prove). Prova segnata come chiusa.")
     for item, nota in da_rivedere(ris):
         print(f"Da rivedere: {item}: {nota}")
 
@@ -212,7 +222,7 @@ def report(c):
         if len(t) > 1:
             L += ["\n## Andamento (media % totale)\n"] + [f"- {r['prova']}: {r['media_perc']}%" for r in t]
     (ris / "report_classe.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(f"Scritto {ris / 'report_classe.md'}")
+    print(f"Scritto {c.name}/risultati/report_classe.md")
 
 
 if __name__ == "__main__":

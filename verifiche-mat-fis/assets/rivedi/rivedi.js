@@ -5,7 +5,8 @@ const $ = (id) => document.getElementById(id);
 const token = document.querySelector('meta[name="token"]').content;
 let dati, ordine, corrente = 0, qn = 1, tenuta = 0, soloDubbi = true, timer = 0;
 const dubbio = (d) => (d.stato === "proposta" || d.stato === "annullata") && !d.rivista;
-const nDubbi = (f) => f.domande.filter(dubbio).length;
+const nDubbi = (f) => f.codice ? f.domande.filter(dubbio).length : 1; // senza codice (QR non letto) il foglio e' un dubbio
+const stato = (t, errore = false) => { $("stato").textContent = t; $("stato").className = errore ? "errore" : ""; };
 // con "da rivedere" resta in elenco anche l'ultima domanda toccata, per vedere (e disfare) la modifica
 const righe = (f) => soloDubbi ? f.domande.filter(d => dubbio(d) || d.n === tenuta).sort((a, b) => a.conf - b.conf || a.n - b.n) : f.domande;
 function h(tag, cls = "", ...figli) {
@@ -81,6 +82,14 @@ function render() {
         b.onclick = () => { soloDubbi = v; render(); };
         return b;
     }));
+    if (!f.codice) { // QR non letto: il docente sceglie il codice stampato sul foglio, il server rilegge i cerchi
+        const sel = h("select", "", h("option", "", "— scegli —"), ...Object.keys(dati.geom).map(c => h("option", "", c)));
+        sel.options[0].value = "";
+        sel.onchange = () => { if (sel.value)
+            assegna(f, sel.value); };
+        $("righe").replaceChildren(h("p", "vuoto", "Codice della variante non letto: leggilo sul foglio, accanto a «Codice:», e sceglilo qui."), h("label", "", "Codice della variante", sel));
+        return;
+    }
     const l = righe(f);
     $("righe").replaceChildren(...(l.length ? l.map(d => {
         const b = h("button", "riga" + (d.n === qn ? " attiva" : ""), h("span", "", String(d.n)), h("span", "chip", d.risposta || "—"), h("span", `s ${d.rivista ? "" : d.stato}`, d.rivista ? "Rivista" : ETICHETTA[d.stato]), h("span", "barre"));
@@ -90,31 +99,52 @@ function render() {
     }) : [h("p", "vuoto", "Nessuna lettura da rivedere in questo foglio.")]));
     $("righe").querySelector(".attiva")?.scrollIntoView({ block: "nearest" });
 }
+async function invia() {
+    try {
+        const r = await fetch("/salva", {
+            method: "POST", headers: { "X-Token": token, "Content-Type": "application/json" },
+            body: JSON.stringify({ fogli: dati.fogli.map(f => ({ id: f.id, nome: f.nome, codice: f.codice, domande: f.domande.map(({ n, risposta, rivista }) => ({ n, risposta, rivista })) })) }),
+        });
+        if (r.ok)
+            stato("Salvato");
+        else
+            stato(`Non salvato: ${await r.text()}`, true);
+        return r.ok;
+    }
+    catch {
+        stato("Non salvato: server non raggiungibile", true);
+        return false;
+    }
+}
 function salva() {
-    const stato = (t, errore = false) => { $("stato").textContent = t; $("stato").className = errore ? "errore" : ""; };
     stato("Salvataggio…");
     clearTimeout(timer);
-    timer = window.setTimeout(async () => {
-        try {
-            const r = await fetch("/salva", {
-                method: "POST", headers: { "X-Token": token, "Content-Type": "application/json" },
-                body: JSON.stringify({ fogli: dati.fogli.map(f => ({ id: f.id, nome: f.nome, domande: f.domande.map(({ n, risposta, rivista }) => ({ n, risposta, rivista })) })) }),
-            });
-            if (r.ok)
-                stato("Salvato");
-            else
-                stato(`Non salvato: ${await r.text()}`, true);
-        }
-        catch {
-            stato("Non salvato: server non raggiungibile", true);
-        }
-    }, 400);
+    timer = window.setTimeout(invia, 400);
+}
+async function assegna(f, codice) {
+    clearTimeout(timer);
+    f.codice = codice;
+    stato("Lettura dei cerchi…");
+    if (!(await invia())) {
+        f.codice = "";
+        render();
+        return;
+    }
+    dati = await (await fetch("/letture.json")).json();
+    ordine = ordine.map(o => dati.fogli.find(x => x.id === o.id)); // stesso ordine, oggetti aggiornati dal server
+    apri(corrente);
 }
 addEventListener("keydown", e => {
-    if (!ordine.length || e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey)
+    if (!ordine.length || ["INPUT", "SELECT"].includes(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey)
         return;
     const f = ordine[corrente], d = f.domande.find(x => x.n === qn), k = e.key, i = LETTERE.indexOf(k.toUpperCase());
-    if (k === "ArrowDown")
+    if (k === "]")
+        apri(Math.min(corrente + 1, ordine.length - 1));
+    else if (k === "[")
+        apri(Math.max(corrente - 1, 0));
+    else if (!d)
+        return; // foglio senza codice: nessuna domanda
+    else if (k === "ArrowDown")
         muovi(1);
     else if (k === "ArrowUp")
         muovi(-1);
@@ -126,10 +156,6 @@ addEventListener("keydown", e => {
         imposta(d, "*");
     else if (k.length === 1 && i >= 0 && i < d.fill.length)
         imposta(d, LETTERE[i]);
-    else if (k === "]")
-        apri(Math.min(corrente + 1, ordine.length - 1));
-    else if (k === "[")
-        apri(Math.max(corrente - 1, 0));
     else
         return;
     e.preventDefault();
@@ -138,10 +164,11 @@ $("nome").addEventListener("input", e => { ordine[corrente].nome = e.target.valu
 $("nome").addEventListener("change", render);
 (async () => {
     dati = await (await fetch("/letture.json")).json();
-    const dub = (f) => Math.min(2, ...f.domande.filter(dubbio).map(d => d.conf)); // fogli piu' dubbi per primi
-    ordine = dati.fogli.filter(f => f.domande.length).sort((a, b) => dub(a) - dub(b));
-    if (dati.errori.length)
-        $("avviso").textContent = `${dati.errori.length} file non letti: vedi il foglio Anomalie di risposte_scansioni.xlsx`;
+    const dub = (f) => f.codice ? Math.min(2, ...f.domande.filter(dubbio).map(d => d.conf)) : -1; // prima i fogli senza codice, poi i piu' dubbi
+    ordine = dati.fogli.slice().sort((a, b) => dub(a) - dub(b));
+    const nonLetti = dati.errori.filter(e => !e.id).length; // file senza foglio risposte riconosciuto (gli altri errori si sistemano qui)
+    if (nonLetti)
+        $("avviso").textContent = `${nonLetti} file non letti: vedi il foglio Anomalie di risposte_scansioni.xlsx`;
     if (!ordine.length) {
         $("righe").replaceChildren(h("p", "vuoto", "Nessun foglio letto."));
         return;

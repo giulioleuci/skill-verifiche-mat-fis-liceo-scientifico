@@ -119,6 +119,9 @@ def scansiona(alunni, V, pdf, scan, rng):
         v = V[iv]
         r = risposte_studente(v, acc, rng, sp)
         pag = compila_foglio(pdf(v), v, r, nome, 100 + n)
+        if fmt == "qr":  # QR coperto da un'etichetta: il codice si sceglie nell'editor
+            x0, y0, x1, y1 = (int(c * MM) for c in (148, 16, 188, 56))
+            pag[-1][y0:y1, x0:x1] = 255
         base = nome.replace(" ", "_")
         if fmt == "fronteretro":  # PDF intero della variante (domande + foglio), come dalla fotocopiatrice fronte-retro
             ims = [Image.fromarray(effetto(p, 5 + k, .6 * (-1) ** k)).convert("L") for k, p in enumerate(pag)]
@@ -166,21 +169,31 @@ def quiz_scansioni():
     # (nome, indice variante, accuratezza, risposte speciali per domanda, formato)
     alunni = [("Alfa Anna", 0, .95, {}, "pdf"), ("Beta Bruno", 1, .7, {}, "pdf"), ("Gamma Chiara", 2, .8, {3: "AB", 6: "C+", 7: "A-", 9: None}, "pdf"),
               ("Delta Davide", 3, .4, {2: None, 4: None, 7: None, 10: None}, "foto"), ("Epsilon Elena", 0, .8, {}, "pdf"),
-              ("Zeta Franco", 1, .65, {}, "fronteretro"), ("Eta Gina", 2, .9, {}, "capovolto"), ("Theta Hugo", 3, .55, {8: "BC"}, "pdf"), ("Iota Ilaria", 0, .6, {}, "ritagliata")]
+              ("Zeta Franco", 1, .65, {}, "fronteretro"), ("Eta Gina", 2, .9, {}, "capovolto"), ("Theta Hugo", 3, .55, {8: "BC"}, "pdf"), ("Iota Ilaria", 0, .6, {}, "ritagliata"),
+              ("Kappa Luca", 1, .75, {}, "qr")]
     scansiona(alunni, V, pdf, scan, rng)
+    tardi = scan / "Kappa_Luca.pdf"  # foglio di un assente, arrivato dopo la prima lettura
+    tardi.rename(d / tardi.name)
     quiz("leggi", scan, "--out", out)
-    for f in (out / "letture").glob("*.png"):  # solo per ridurre lo spazio nel repository: metà risoluzione, 48 colori
-        im = Image.open(f).convert("RGB")
-        im.resize((im.width // 2, im.height // 2)).quantize(48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(f, optimize=True)
+    (d / tardi.name).rename(tardi)
+    (d / "leggi_seconda_volta.txt").write_text(quiz("leggi", scan, "--out", out).stdout.replace(f"{d}/", ""), encoding="utf-8")  # solo i file nuovi
     an = list(load_workbook(out / "risposte_scansioni.xlsx")["Anomalie"].iter_rows(min_row=2, values_only=True))
     (d / "anomalie_lettura.txt").write_text("\n".join(map(str, an)) + "\n", encoding="utf-8")
-    # revisione del docente (quello che fa `quiz.py rivedi` nel browser): conferma le proposte e l'annullamento, segna a mano B dove il foglio e' annullato
+    # revisione del docente (quello che fa `quiz.py rivedi` nel browser): sceglie il codice del foglio con il QR coperto (letto accanto a
+    # «Codice:» sull'immagine), conferma le proposte e l'annullamento, segna a mano B dove il foglio e' annullato
     L = json.loads((out / "letture/letture.json").read_text())
+    lett = out / "letture"
+    for f in L["fogli"]:
+        if not f["codice"]:
+            quiz_py.applica_modifiche(L, {"fogli": [{"id": f["id"], "nome": f["nome"], "codice": V[1]["codice"], "domande": []}]}, lett)
     for f in L["fogli"]:
         mod = [{"n": x["n"], "risposta": "B" if (f["file"], x["n"]) == ("Theta_Hugo.pdf", 8) else x["risposta"], "rivista": True}
                for x in f["domande"] if x["stato"] in ("proposta", "annullata")]
-        quiz_py.applica_modifiche(L, {"fogli": [{"id": f["id"], "nome": f["nome"], "domande": mod}]})
+        quiz_py.applica_modifiche(L, {"fogli": [{"id": f["id"], "nome": f["nome"], "domande": mod}]}, lett)
     quiz_py.scrivi_letture(out, L)
+    for f in lett.glob("*.png"):  # solo per ridurre lo spazio nel repository (dopo la revisione, che rilegge Sxx.png): metà risoluzione, 48 colori
+        im = Image.open(f).convert("RGB")
+        im.resize((im.width // 2, im.height // 2)).quantize(48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(f, optimize=True)
     quiz("correggi", "--out", out, "--risposte", out / "risposte_scansioni.xlsx")
     report(out, d / "valutazioni.md")
     (d / "LEGGIMI.md").write_text(
@@ -188,8 +201,10 @@ def quiz_scansioni():
         "fogli compilati a mano simulati in `scansioni/` (PDF singoli, un PDF fronte-retro intero, un JPG da foto, uno capovolto, una foto ritagliata e quindi non leggibile) -> "
         "`quiz.py leggi` (`quiz_out/risposte_scansioni.xlsx`, `quiz_out/letture/`) -> `quiz.py correggi` (`quiz_out/quiz_risultati.xlsx`).\n\n"
         "Il nome è precompilato dal nome del file; l'agente lo confronta con `letture/Sxx_nome.png`. Anomalie della lettura automatica: `anomalie_lettura.txt` "
-        "(Gamma Chiara: domanda 3 annullata, 6 proposta C per la gomma, 7 proposta A per un segno debole; Theta Hugo: domanda 8 annullata; la foto di Iota Ilaria non è leggibile perché ritagliata: l'agente chiede al docente una nuova foto e non corregge quel foglio).\n\n"
-        "`quiz.py rivedi` apre l'editor nel browser: il docente conferma le proposte, lascia annullata la 3 di Gamma Chiara (`*`: 0 punti con `--annullata 0`) e segna a mano B alla 8 di Theta Hugo. "
+        "(Gamma Chiara: domanda 3 annullata, 6 proposta C per la gomma, 7 proposta A per un segno debole; Theta Hugo: domanda 8 annullata; la foto di Iota Ilaria non è leggibile perché ritagliata: l'agente chiede al docente una nuova foto e non corregge quel foglio; "
+        "Kappa Luca ha il QR coperto da un'etichetta: codice non letto).\n\n"
+        "Il foglio di Kappa Luca arriva dopo: `quiz.py leggi` rilanciato sulla stessa cartella legge solo il file nuovo (`leggi_seconda_volta.txt`) e lascia le letture precedenti. "
+        "`quiz.py rivedi` apre l'editor nel browser: il docente sceglie il codice di Kappa Luca leggendolo accanto a «Codice:» sull'immagine (i cerchi si leggono in quel momento), conferma le proposte, lascia annullata la 3 di Gamma Chiara (`*`: 0 punti con `--annullata 0`) e segna a mano B alla 8 di Theta Hugo. "
         "L'esempio applica le stesse modifiche dallo script; il risultato è in `quiz_out/letture/letture.json` e `risposte_scansioni.xlsx`. "
         "Il quiz è generato con `--errata -1 --annullata 0 --minimo 0` (il totale non scende sotto 0) e la domanda D04 ha `Alternative fisse` = 1: «nessuna delle precedenti» resta sempre in fondo.\n", encoding="utf-8")
     print("quiz matematica:", len(an), "anomalie")
@@ -221,14 +236,6 @@ def quiz_indicatori():
     (d / "LEGGIMI.md").write_text(
         "# Quiz di fisica con indicatori e scansioni\n\nColonna `Indicatore` per riga; `--pesi ANA=375,SVI=250,ARG=250,COM=125` impone la stessa quota di punti per indicatore in ogni variante: voto dagli indicatori = voto dai punti. "
         "Fogli compilati a mano simulati in `scansioni/` (PDF, foto, foglio capovolto) -> `quiz.py leggi` -> riga aggiunta a mano per un alunno senza scansione (S06) -> `quiz.py correggi --soglia 0.6`. Valutazioni per foglio in `valutazioni.md`.\n", encoding="utf-8")
-    print("quiz fisica ok")
-    return
-    quiz("correggi", "--out", out)
-    (d / "LEGGIMI.md").write_text(
-        "# Quiz di fisica con indicatori\n\nColonna `Indicatore` per riga; `--pesi ANA=375,SVI=250,ARG=250,COM=125` impone la stessa quota di punti "
-        "per indicatore in ogni variante, quindi voto dagli indicatori = voto dai punti. Risposte inserite a mano dal docente in "
-        "`quiz_out/risposte_studenti.xlsx` (ID anonimi S01..S05, codice variante, lettera per domanda; cella vuota = non data), poi `quiz.py correggi`.\n",
-        encoding="utf-8")
     print("quiz fisica ok")
 
 

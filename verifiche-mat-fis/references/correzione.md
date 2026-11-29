@@ -44,7 +44,7 @@ Stati speciali, in percentuale del **massimo dell'evidenza**:
 
 Conseguenze, indipendenti dal numero di evidenze: compito tutto in bianco = 100/1000 = voto **1**; tutto sbagliato = 200/1000 = voto **2**; compito in parte sbagliato e in parte in bianco = almeno 2 (almeno un tentativo).
 
-Nel JSON delle correzioni: numero 0–100, `0` per «tentata e sbagliata», `null` o assente per «non svolta». Con prove adattate usa il registro adattato e non penalizzare misure dispensative.
+Nel JSON delle correzioni: numero 0–100, `0` per «tentata e sbagliata», `null` o assente per «non svolta». Chiavi che non sono ID del registro o valori fuori scala fermano gli script (alunno e ID nel messaggio): correggi il JSON, non il registro. Con prove adattate usa il registro adattato e non penalizzare misure dispensative.
 
 ## 5. Voto in decimi
 
@@ -54,7 +54,7 @@ Totale punti su 1000 → voto = punti / 100, arrotondato a multipli di 25 punti 
 |---|---|---|---|---|---|---|---|
 | Voto | 5 | 5+ | 5½ | 6- | 6 | 10- | 10 |
 
-`+` = +0,25, `½` = +0,5, `-` = −0,25 rispetto al voto successivo. La conversione è in `scripts/correzione.py` (`voto()`), la stessa logica sta nelle formule del file Excel: non riscriverla a mano. Parametri (10%, 20%, 25, minimo 200, bianco 100) in testa allo script.
+`+` = +0,25, `½` = +0,5, `-` = −0,25 rispetto al voto successivo. La conversione è in `scripts/correzione.py` (`voto()`), l'Excel contiene solo valori calcolati da questa funzione, nessuna formula: non riscriverla a mano. Parametri (10%, 20%, 25, minimo 200, bianco 100) in testa allo script.
 
 ## 6. Taratura sul primo alunno
 
@@ -77,7 +77,7 @@ python scripts/correzione.py <versione>/registro_evidenze.xlsx <versione>/risult
 
 `correttore_alunni.xlsx` è il registro della versione (stesso foglio e formattazione del correttore) con una colonna in più per alunno, in ordine alfabetico, e nelle celle la percentuale 0–100 come numero assoluto per ogni evidenza, già con i minimi del §4 (non svolta 10, tentata o parziale mai sotto 20), quindi uguale ai punti usati per il voto. Non è un registro valido per `check`: non sostituirlo al registro approvato.
 
-Fogli: **Voti** (da mostrare alla classe: punti per esercizio, totale, voto ed equivalente decimale, media e sufficienti, nomi con link alla scheda), **Dettaglio** (solo docente: percentuale per evidenza, unico posto da modificare) e **Punti** (formule). Ricalcola con LibreOffice headless e controlla che i voti coincidano con le schede e che ogni link punti a un file esistente. Più versioni: un riepilogo per versione; nel resoconto confronta le medie e segnala differenze di almeno un voto.
+Fogli: **Voti** (da mostrare alla classe: punti per esercizio, totale, voto ed equivalente decimale, media e sufficienti, nomi con link alla scheda), **Dettaglio** (solo docente: percentuale per evidenza, unico posto da modificare) e **Punti** (valori calcolati in Python). Controlla che i voti coincidano con le schede e che ogni link punti a un file esistente. Più versioni: un riepilogo per versione; nel resoconto confronta le medie e segnala differenze di almeno un voto.
 
 ## 8bis. Fascicolo stampabile
 

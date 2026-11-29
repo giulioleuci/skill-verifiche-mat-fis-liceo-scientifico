@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
+from openpyxl.styles import Alignment
 
 import domande_xlsx
 import quiz
@@ -30,7 +31,7 @@ def aggiungi(quiz_dir, radice):
     f = q / "risultati" / "statistiche_distrattori.csv"
     if f.exists():
         tot = {}
-        for r in csv.DictReader(open(f, encoding="utf-8")):
+        for r in csv.DictReader(f.read_text(encoding="utf-8").splitlines()):
             k = (r["Foglio"], int(r["Riga Excel"]))
             tot[k] = tot.get(k, 0) + int(r["Scelte"])
             if r["Corretta"] == "sì":
@@ -39,13 +40,15 @@ def aggiungi(quiz_dir, radice):
             v[0] = tot[k]
     banca = Path(radice) / "_banca" / "banca.xlsx"
     righe = {(r[0], r[1]): r for r in leggi(banca)}
+    if any(q.name in (r[8] or "").split(", ") for r in righe.values()):
+        sys.exit(f"{q.name} è già nella banca: aggiungerlo di nuovo conterebbe due volte gli stessi alunni")
     for foglio, qs in quiz.leggi_domande(q / "domande.xlsx").items():
         for d in qs:
             n, ok = dif.get((foglio, d["riga"]), (0, 0))
             vecchia = righe.get((d["testo"], d["corretta"]))
             n0, k0 = (vecchia[7], vecchia[7] * (1 - vecchia[6])) if vecchia and vecchia[7] else (0, 0)
             alunni = n0 + n
-            righe[(d["testo"], d["corretta"])] = [d["testo"], d["corretta"], " | ".join(d["errate"]), d["colonne"], d["ind"], d["arg"] or None,
+            righe[(d["testo"], d["corretta"])] = [d["testo"], d["corretta"], "\n".join(d["errate"]), d["colonne"], d["ind"], d["arg"] or None,
                                                   round(1 - (k0 + ok) / alunni, 2) if alunni else None, alunni,
                                                   ", ".join(sorted({*((vecchia[8] or "").split(", ") if vecchia else []), q.name} - {""}))]
     banca.parent.mkdir(exist_ok=True)
@@ -54,6 +57,8 @@ def aggiungi(quiz_dir, radice):
     wb.active.append(HEAD)
     for r in righe.values():
         wb.active.append(r)
+    for c in wb.active["C"]:  # un'alternativa errata per riga della cella: " | " compare anche nei testi, es. P(A | B)
+        c.alignment = Alignment(wrap_text=True, vertical="top")
     wb.save(banca)
     print(f"{len(righe)} domande in {banca}")
 
@@ -66,7 +71,7 @@ def componi(radice, out, argomento, indicatore, difficolta, n):
     if len(ok) < n:
         sys.exit(f"Nella banca ci sono solo {len(ok)} domande con questi filtri (richieste {n})")
     scelte = random.SystemRandom().sample(ok, n)
-    domande_xlsx.scrivi([{"versioni": [{"testo": r[0], "corretta": r[1], "errate": r[2].split(" | "), "colonne": r[3] or 1}],
+    domande_xlsx.scrivi([{"versioni": [{"testo": r[0], "corretta": r[1], "errate": r[2].splitlines(), "colonne": r[3] or 1}],
                           **({"indicatore": r[4]} if r[4] else {}), **({"argomento": r[5]} if r[5] else {})} for r in scelte], out)
     print(f"{n} domande in {out}: " + ", ".join(f"{r[6]}" if r[6] is not None else "n.d." for r in scelte) + " (difficoltà)")
 

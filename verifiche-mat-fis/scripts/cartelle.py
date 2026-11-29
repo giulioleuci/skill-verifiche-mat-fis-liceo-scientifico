@@ -13,7 +13,9 @@ from pathlib import Path
 SOTTO = {"prova": ["scalette", "prove", "registri", "calcoli", "correttori", "consegne", "risultati"],
          "quiz": ["varianti", "scansioni", "risultati"],
          "importata": ["dati", "risultati"]}
-RISERVATE = "consegne/\nscansioni/\ndati/\n"  # elaborati e scansioni con i nomi: mai nel repository
+# file con i nomi (elaborati, scansioni, letture, voti, schede, correzioni.json): mai nel repository; di risultati/ solo gli anonimi
+RISERVATE = ("consegne/\nscansioni/\ndati/\nvarianti/risposte_studenti.xlsx\n"
+             "risultati/*\n!risultati/statistiche*\n!risultati/report_classe.md\n!risultati/punteggi_anonimi.csv\n")
 NN = re.compile(r"^(\d{2,})_")
 
 

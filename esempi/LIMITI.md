@@ -4,4 +4,3 @@
 - **Scansioni e scrittura a mano**: sono simulate (font corsivo, disturbi, rotazioni, ombre, foto con prospettiva). Servono a esercitare i flussi di lettura e correzione, non a misurare l'accuratezza su grafie reali.
 - **Alunni fittizi**: tutti i nomi sono inventati; nessun dato reale entra nel repository.
 - **Percentuali di correzione** (`correzione/elaborati.py`): sono scelte dell'esempio per mostrare errori, errore trascinato, parti in bianco e cancellature; non sono una taratura didattica.
-- **`riepilogo_voti.xlsx`** contiene formule senza valori memorizzati (come scrive la skill): `genera_esempi.py` li ricalcola con LibreOffice in una cartella temporanea e confronta i voti con `correzione.voto()`.

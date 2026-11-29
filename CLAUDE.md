@@ -38,7 +38,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
     - `progetto.py`: gestione stati, log revisioni, approvazioni e matrice di copertura.
     - `correzione.py`: punti per evidenza, voto in decimi (passo 0,25, minimo 2) e riepilogo Excel di classe.
     - `fascicolo.py`: copertina e schede unite in `Schede_complete*.pdf` (anche fronte-retro) con pdflatex e pdfpages.
-    - `quiz.py`: creazione varianti con foglio risposte a cerchi (`genera`, con `--annullata`, `--minimo` e colonna `Alternative fisse`), lettura delle scansioni con risposte proposte e confidenza (`leggi`), editor nel browser (`rivedi`, server locale con `assets/rivedi/`) e reportistica statistica (`correggi`).
+    - `quiz.py`: creazione varianti con foglio risposte a cerchi (`genera`, con `--annullata`, `--minimo` e colonna `Alternative fisse`; non sovrascrive `quiz_chiavi.json`), lettura delle scansioni con risposte proposte e confidenza (`leggi`, rilanciabile: aggiunge solo i file nuovi), editor nel browser (`rivedi`, server locale con `assets/rivedi/`, anche scelta del codice se il QR non si legge) e reportistica statistica (`correggi`).
     - `statistiche.py`: statistiche comuni (descrittive, difficoltà, discriminazione, affidabilità, segnalazioni), storico (`chiudi`) e report di classe (`report`).
     - `importa.py`: punteggi anonimi del docente (una colonna per alunno) per prove scritte e quiz.
     - `cartelle.py`: cartelle numerate `NN_NOME` (`nuova`, `elenco`). `banca.py`: banca delle domande. `domande_xlsx.py`: scrittura e controllo di `domande.xlsx`.

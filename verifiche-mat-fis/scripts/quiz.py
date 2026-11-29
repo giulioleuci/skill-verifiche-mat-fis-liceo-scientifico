@@ -7,8 +7,11 @@ Esempio: python scripts/quiz.py genera domande.xlsx --varianti 4
 """
 import argparse
 from collections import Counter
+from itertools import count
 import json
+import os
 import random
+import re
 import statistics as st
 import subprocess
 import sys
@@ -17,6 +20,7 @@ from pathlib import Path
 
 import omr
 import statistiche
+from correzione import voto  # voto in decimi dalla scala 1000, come le altre verifiche
 from openpyxl import Workbook, load_workbook
 from openpyxl.chart import BarChart, Reference
 
@@ -99,6 +103,10 @@ def leggi_domande(path):
             errate = [x for x in ordine if x != ok]  # testi distinti: chiave dei distrattori
             if not errate:
                 sys.exit(f"Foglio {ws.title!r} riga {n}: nessuna alternativa errata")
+            if len(errate) + 1 > len(omr.LETTERE):
+                sys.exit(f"Foglio {ws.title!r} riga {n}: al massimo {len(omr.LETTERE)} alternative")
+            if any(re.search(r"(?<!\\)%", x) for x in [testo, ok, *ordine]):  # compila senza errori ma taglia la domanda
+                sys.exit(f"Foglio {ws.title!r} riga {n}: in LaTeX '%' cancella il resto della riga: scrivi \\%")
             fisse = fisse_alternative(get("alternative fisse"), ordine, ok, f"Foglio {ws.title!r} riga {n}")
             fogli.setdefault(ws.title, []).append({
                 "foglio": ws.title, "riga": n, "testo": testo, "corretta": ok, "errate": errate, "ordine": ordine, "fisse": fisse,
@@ -198,13 +206,29 @@ def latex_variante(v, base, nota=""):
 
 
 def compila(tex):
+    """True solo se pdflatex finisce senza errori; altrimenti niente PDF e resta il .log."""
     for _ in range(2):  # due passate: \numpages
-        subprocess.run(["pdflatex", "-no-shell-escape", "-interaction=nonstopmode", tex.name],
-                       cwd=tex.parent, capture_output=True, timeout=120)
-    ok = tex.with_suffix(".pdf").exists()
-    for ext in ("aux", "out") + (("log",) if ok else ()):
+        try:
+            r = subprocess.run(["pdflatex", "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error", tex.name],
+                               cwd=tex.parent, capture_output=True, timeout=120)
+        except subprocess.TimeoutExpired:
+            r = None
+        if r is None or r.returncode:
+            tex.with_suffix(".pdf").unlink(missing_ok=True)  # un PDF parziale sembrerebbe buono
+            return False
+    for ext in ("aux", "out", "log"):
         tex.with_suffix("." + ext).unlink(missing_ok=True)
-    return ok
+    return True
+
+
+def a3(pdf, pag):
+    """Da 3 pagine A4 in su: fascicolo A3 orizzontale (2 pagine per facciata, a cavallo, pagine bianche fino a multiplo di 4); sotto, l'A4."""
+    if pag < 3:
+        return pdf
+    tex = pdf.with_name(pdf.stem + "_A3.tex")
+    tex.write_text("\\documentclass{article}\\usepackage[a3paper,landscape]{geometry}\\usepackage{pdfpages}\\begin{document}\n"
+                   f"\\includepdf[pages=-,signature={-(-pag // 4) * 4}]{{{pdf.name}}}\n\\end{{document}}\n")
+    return tex.with_suffix(".pdf") if compila(tex) else pdf
 
 
 def cmd_genera(a):
@@ -212,6 +236,9 @@ def cmd_genera(a):
     nota = (f" $\\cdot$ risposta annullata: {fmt(a.annullata)}" if a.annullata is not None else "") \
         + (f" $\\cdot$ punteggio minimo: {fmt(a.minimo)}" if a.minimo is not None else "")
     out = Path(a.out)
+    if (out / "quiz_chiavi.json").exists():  # codici nuovi: i quiz gia' stampati non si potrebbero piu' correggere
+        sys.exit(f"{out / 'quiz_chiavi.json'} esiste già: usa un'altra --out. Se le varianti non sono ancora state stampate, "
+                 "il docente può cancellare la cartella e rigenerare.")
     out.mkdir(parents=True, exist_ok=True)
     pesi = parse_pesi(a.pesi) if a.pesi else None
     varianti = crea_varianti(leggi_domande(a.domande), a.varianti, base, random.SystemRandom(), pesi)
@@ -237,23 +264,29 @@ def cmd_genera(a):
     wb = Workbook()
     wb.active.append(["ID", "Codice"] + list(range(1, len(varianti[0]["domande"]) + 1)))
     wb.save(out / "risposte_studenti.xlsx")
+    falliti, stampe = [], []
     for v in varianti:
         tex = out / f"quiz_{v['codice']}.tex"
         tex.write_text(latex_variante(v, base, nota), encoding="utf-8")
         if not a.no_pdf:
             ok = compila(tex)
+            if not ok:
+                falliti.append(tex.name)
             pag = int(next((l.split()[1] for l in subprocess.run(["pdfinfo", str(tex.with_suffix(".pdf"))], capture_output=True, text=True).stdout.splitlines()
                             if l.startswith("Pages:")), 0)) if ok else 0
+            if ok:
+                stampe.append(a3(tex.with_suffix(".pdf"), pag))
             print(f"{tex.stem}: " + (f"PDF ok, {pag} pagine" + ("" if pag % 2 == 0 else " (DISPARI: controllare)") if ok else "compilazione fallita (vedi .log)"))
+    if falliti:  # nessun quiz stampabile: senza chiavi si puo' rigenerare nella stessa cartella dopo aver corretto il testo
+        (out / "quiz_chiavi.json").unlink()
+        sys.exit(f"Compilazione fallita ({', '.join(falliti)}): correggi il testo delle domande (vedi i .log) e rilancia genera")
+    if stampe:  # un solo file, varianti una dopo l'altra, pronto per la stampa
+        subprocess.run(["pdfunite", *map(str, stampe), str(out / "quiz_stampa.pdf")], check=True)
+        print("Stampa unica: quiz_stampa.pdf" + (" (fascicoli A3: fronte-retro, ribaltamento sul lato corto)" if any(s.stem.endswith("_A3") for s in stampe) else ""))
     print(f"Codici variante: {', '.join(v['codice'] for v in varianti)}\nOutput in {out}/")
 
 
 # -------------------------------------------------------------- correggi
-
-def voto(tot):
-    import correzione  # voto in decimi dalla scala 1000, come le altre verifiche
-    return correzione.voto(tot)
-
 
 def correggi_studenti(chiavi, path):
     per_codice = {v["codice"]: v for v in chiavi["varianti"]}
@@ -276,6 +309,9 @@ def correggi_studenti(chiavi, path):
         pi, mi = {}, {}
         for q in per_codice[codice]["domande"]:
             risp = s(cella(r, str(q["n"]))).upper()
+            valide = list(omr.LETTERE[:len(q["alternative"])])
+            if len(risp) > 1 and set(risp) <= set(valide):  # 'AB' = due cerchi anneriti = annullata, come sul foglio
+                risp = "*"
             c, nd, e = q["punti"]
             mx += c
             if not risp or risp == "*":  # '*' = annullata (due cerchi, o confermata dal docente): non data, punti --annullata
@@ -284,13 +320,13 @@ def correggi_studenti(chiavi, path):
                 stato, p = "c", c
             else:
                 stato, p = "e", e
-                if risp not in "ABCDEFGHIJ"[:len(q["alternative"])]:
+                if risp not in valide:
                     print(f"Riga {n}, domanda {q['n']}: risposta {risp!r} non valida, contata errata", file=sys.stderr)
             pt += p
             if q.get("ind"):
                 pi[q["ind"]], mi[q["ind"]] = pi.get(q["ind"], 0) + p, mi.get(q["ind"], 0) + c
             esiti.append((q["foglio"], stato))
-            scelte.append((q["foglio"], q["riga"], q["alternative"]["ABCDEFGHIJ".index(risp)] if risp and risp in "ABCDEFGHIJ"[:len(q["alternative"])] else None))
+            scelte.append((q["foglio"], q["riga"], q["alternative"][valide.index(risp)] if risp in valide else None))
         if chiavi.get("minimo") is not None and pt < chiavi["minimo"] and mx:  # minimo sul totale; gli indicatori scalano in proporzione
             pt, pi = chiavi["minimo"], {i: chiavi["minimo"] * m / mx for i, m in mi.items()}
         studenti.append({"id": sid, "nome": nome, "codice": codice, "esiti": esiti, "scelte": scelte, "punti": pt, "max": mx,
@@ -332,8 +368,8 @@ def distrattori(chiavi, studenti):
     d = {}
     for v in chiavi["varianti"]:
         for q in v["domande"]:
-            giusta = q["alternative"]["ABCDEFGHIJ".index(q["corretta"])]
-            ris = d.setdefault((q["foglio"], q["riga"]), {"giusta": giusta, "tot": 0, "non_data": 0, "conta": {a: 0 for a in q["alternative"]}})
+            giusta = q["alternative"][omr.LETTERE.index(q["corretta"])]
+            d.setdefault((q["foglio"], q["riga"]), {"giusta": giusta, "tot": 0, "non_data": 0, "conta": {a: 0 for a in q["alternative"]}})
     for x in studenti:
         for f, riga, testo in x["scelte"]:
             ris = d[(f, riga)]
@@ -366,9 +402,9 @@ def correggi(chiavi, risposte, soglia, dest):
               + [f"{i} (max {fmt(p)})" for i, p in pesi.items()] + ["Totale su 1000", "Voto"])
     for x in studenti:
         cnt = [sum(s_ == k for _, s_ in x["esiti"]) for k in "cne"]
-        tot = round(sum(x["ind"].values()), 6) if pesi else round(x["punti"] / x["max"] * 1000, 6)
+        tot = sum(x["ind"].values()) if pesi else x["punti"] / x["max"] * 1000
         if pesi:  # per costruzione (quote uguali in ogni variante) il voto dagli indicatori e dai punti coincide
-            assert voto(tot) == voto(round(x["punti"] / x["max"] * 1000, 6)), f"{x['id']}: voti diversi, chiavi non coerenti"
+            assert voto(tot) == voto(x["punti"] / x["max"] * 1000), f"{x['id']}: voti diversi, chiavi non coerenti"
         ws.append([x["id"]] + ([x["nome"]] if nomi else []) + [x["codice"], *cnt, x["punti"], x["max"], x["perc"], "sì" if x["sufficiente"] else "no",
                    x["z"], x["percentile"], x["stanine"]] + [round(x["ind"].get(i, 0), 2) for i in pesi] + [round(tot, 2), voto(tot)[0]])
     wd = wb.create_sheet("Domande")
@@ -384,7 +420,7 @@ def correggi(chiavi, risposte, soglia, dest):
             ok = alt == d["giusta"]
             nota = "" if ok else ("mai scelto: poco plausibile" if n == 0 else "più scelto della corretta" if n > d["conta"][d["giusta"]] else "")
             wx.append([f, riga, alt, "sì" if ok else "", n, round(100 * n / d["tot"], 2), nota, ind_riga[(f, riga)]])
-        wx.append([f, riga, "(non data)", "", d["non_data"], round(100 * d["non_data"] / d["tot"], 2), ""])
+        wx.append([f, riga, "(non data)", "", d["non_data"], round(100 * d["non_data"] / d["tot"], 2), "", ind_riga[(f, riga)]])
     wc = wb.create_sheet("Classe")
     ind_tab = []
     if pesi:
@@ -421,9 +457,18 @@ def correggi(chiavi, risposte, soglia, dest):
     print(f"{len(studenti)} studenti corretti, media {classe[1][1]}%. Risultati in {dest / 'quiz_risultati.xlsx'}")
 
 
+def righe_a_mano(dest, L):
+    """Righe di risposte_scansioni.xlsx aggiunte dal docente (ID senza scansione): ogni riscrittura le conserva."""
+    x = dest / "risposte_scansioni.xlsx"
+    ids = {f["id"] for f in L["fogli"]}
+    return [r for r in load_workbook(x).active.iter_rows(min_row=2, values_only=True) if s(r[0]) and s(r[0]) not in ids] if x.exists() else []
+
+
 def scrivi_letture(dest, L):
-    """letture.json e' la fonte; risposte_scansioni.xlsx (risposte + Anomalie ancora da rivedere) ne e' derivato."""
-    (dest / "letture" / "letture.json").write_text(json.dumps(L, ensure_ascii=False), encoding="utf-8")
+    """letture.json e' la fonte; risposte_scansioni.xlsx (risposte + Anomalie ancora da rivedere) ne e' derivato.
+    Entrambi via file temporaneo: un Ctrl+C durante il salvataggio non tronca la revisione."""
+    a_mano = righe_a_mano(dest, L)
+    statistiche.scrivi_atomico(dest / "letture" / "letture.json", json.dumps(L, ensure_ascii=False))
     wb = Workbook()
     ws, wa = wb.active, wb.create_sheet("Anomalie")
     ws.append(["ID", "Nome", "Codice"] + list(range(1, L["nq"] + 1)))
@@ -434,26 +479,40 @@ def scrivi_letture(dest, L):
         for d in sorted(f["domande"], key=lambda d: d["conf"]):  # prima i dubbi maggiori
             if d["stato"] in ("proposta", "annullata") and not d["rivista"]:
                 wa.append([f["id"], f["file"], d["n"], d["stato"], " ".join(f"{l}={v}" for l, v in zip(omr.LETTERE, d["fill"]))])
+    for r in a_mano:
+        ws.append(list(r))
     for e in L["errori"]:
         wa.append([e["id"], e["file"], "", e["messaggio"], ""])
-    wb.save(dest / "risposte_scansioni.xlsx")
+    tmp = dest / "risposte_scansioni.tmp.xlsx"
+    wb.save(tmp)
+    os.replace(tmp, dest / "risposte_scansioni.xlsx")  # PermissionError se il file e' aperto in Excel (Windows)
 
 
 def cmd_leggi(a):
-    """Legge i fogli risposte scansionati: risposte_scansioni.xlsx + letture/ (immagini e letture.json per `rivedi`)."""
+    """Legge i fogli risposte scansionati: risposte_scansioni.xlsx + letture/ (immagini e letture.json per `rivedi`).
+    Se le letture esistono gia' aggiunge solo i file nuovi (e rilegge quelli non riconosciuti): la revisione fatta resta."""
     out = Path(a.out)
     chiavi = json.loads((out / "quiz_chiavi.json").read_text(encoding="utf-8"))
     per_codice = {v["codice"]: v for v in chiavi["varianti"]}
     dest = Path(a.risultati or a.out)  # le chiavi si leggono da --out, i risultati si scrivono in --risultati
     (dest / "letture").mkdir(parents=True, exist_ok=True)
     import cv2
-    L = {"nq": len(chiavi["varianti"][0]["domande"]), "geom": {c: v["foglio"]["bolle"] for c, v in per_codice.items()}, "fogli": [], "errori": []}
-    for f in sorted(p for p in Path(a.scansioni).rglob("*") if p.suffix.lower() in (".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff")):
+    fonte = dest / "letture" / "letture.json"
+    L = json.loads(fonte.read_text(encoding="utf-8")) if fonte.exists() else \
+        {"nq": len(chiavi["varianti"][0]["domande"]), "geom": {c: v["foglio"]["bolle"] for c, v in per_codice.items()}, "fogli": [], "errori": []}
+    letti = {f["file"] for f in L["fogli"]}
+    L["errori"] = [e for e in L["errori"] if e["file"] in letti]
+    usati = {f["id"] for f in L["fogli"]} | {s(r[0]) for r in righe_a_mano(dest, L)}
+    file = sorted(p for p in Path(a.scansioni).rglob("*") if p.suffix.lower() in (".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff"))
+    if letti:
+        print(f"{sum(f.name in letti for f in file)} file già letti: saltati (la revisione resta; per rileggerne uno, rinominalo)")
+    for f in (f for f in file if f.name not in letti):
         fogli = [r for r in (omr.leggi_pagina(g, per_codice) for g in omr.pagine(f)) if r]
         if not fogli:
             L["errori"].append({"id": "", "file": f.name, "messaggio": "nessun foglio risposte riconosciuto (4 quadrati agli angoli)"})
         for r in fogli:
-            sid = f"S{len(L['fogli']) + 1:02d}"
+            sid = next(x for x in (f"S{k:02d}" for k in count(1)) if x not in usati)
+            usati.add(sid)
             cv2.imwrite(str(dest / "letture" / f"{sid}_nome.png"), r["nome"])
             cv2.imwrite(str(dest / "letture" / f"{sid}.png"), r["img"])
             if r.get("errore"):
@@ -466,12 +525,20 @@ def cmd_leggi(a):
           + (f" --risultati {dest}" if a.risultati else "") + f"\nPoi: quiz.py correggi --risposte {dest}/risposte_scansioni.xlsx")
 
 
-def applica_modifiche(L, m):
-    """Riporta in L solo i campi modificabili (nome, risposta, rivista) validandoli: la richiesta arriva dal browser."""
+def applica_modifiche(L, m, lett):
+    """Riporta in L solo i campi modificabili (nome, codice se il QR non e' stato letto, risposta, rivista) validandoli:
+    la richiesta arriva dal browser. lett = cartella letture/ con le immagini raddrizzate Sxx.png."""
     per_id = {f["id"]: f for f in L["fogli"]}
     for fm in m["fogli"]:
         f = per_id[fm["id"]]
         f["nome"] = str(fm["nome"])[:80]
+        if not f["codice"] and fm.get("codice"):  # il docente legge il codice stampato sul foglio; i cerchi si leggono ora
+            if fm["codice"] not in L["geom"]:
+                raise ValueError(f"codice {fm['codice']!r} sconosciuto")
+            import cv2
+            f["domande"] = omr.leggi_bolle(cv2.imread(str(lett / f"{f['id']}.png"), cv2.IMREAD_GRAYSCALE), L["geom"][fm["codice"]])
+            f["codice"] = fm["codice"]
+            L["errori"] = [e for e in L["errori"] if e["id"] != f["id"]]
         dom = {d["n"]: d for d in f["domande"]}
         for dm in fm["domande"]:
             d, r = dom[dm["n"]], str(dm["risposta"])
@@ -482,7 +549,6 @@ def applica_modifiche(L, m):
 
 def cmd_rivedi(a):
     """Editor delle letture nel browser: server locale (127.0.0.1) con pagina in assets/rivedi/, nessun dato esce dal PC."""
-    import re
     import secrets
     import webbrowser
     from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -522,14 +588,17 @@ def cmd_rivedi(a):
         def do_POST(self):
             if self.path != "/salva" or not self.host_ok() or self.headers.get("X-Token") != token:
                 return self.invia(403)
-            n = int(self.headers.get("Content-Length") or 0)
-            if n > 5_000_000:
-                return self.invia(413)
             try:
-                applica_modifiche(L, json.loads(self.rfile.read(n)))
+                n = int(self.headers.get("Content-Length") or 0)
+                if n > 5_000_000:
+                    return self.invia(413)
+                applica_modifiche(L, json.loads(self.rfile.read(n)), lett)
             except (ValueError, KeyError, TypeError) as e:
                 return self.invia(400, str(e).encode())
-            scrivi_letture(dest, L)
+            try:
+                scrivi_letture(dest, L)
+            except PermissionError:  # letture.json e' gia' salvato; l'xlsx si riscrive alla prossima modifica
+                return self.invia(409, "risposte_scansioni.xlsx è aperto in un altro programma (Excel?): chiudilo e rifai l'ultima modifica".encode())
             self.invia(204)
 
         def log_message(self, *_):

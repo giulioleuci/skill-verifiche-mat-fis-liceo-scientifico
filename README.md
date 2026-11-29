@@ -6,6 +6,7 @@ Supporta la creazione di verifiche standard, varianti di fila (Fila A/B), prove 
 
 ## Requisiti
 
+- **Sistema operativo**: il codice è scritto e testato solo su Linux. Usa `bash`, `pdflatex`, `pdfinfo`, `pdftoppm` e `pdfunite` (poppler-utils); su macOS e Windows non è verificato.
 - Un ambiente compatibile con le skill di agenti (Claude, Codex, OpenCode, Antigravity, ecc.).
 - Python 3.9+ con il modulo `openpyxl`:
   ```bash

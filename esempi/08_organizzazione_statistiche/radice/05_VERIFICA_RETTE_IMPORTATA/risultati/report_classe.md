@@ -36,5 +36,5 @@ Dati aggregati e anonimi.
 ## Andamento (media % totale)
 
 - 01_VERIFICA_RETTE: 66.36%
-- 03_QUIZ_CINEMATICA_IMPORTATO: 64.93%
+- 03_QUIZ_CINEMATICA_IMPORTATO: 68.4%
 - 05_VERIFICA_RETTE_IMPORTATA: 65.15%

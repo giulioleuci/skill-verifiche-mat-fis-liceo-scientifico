@@ -30,24 +30,22 @@ def punti(mx, pct):
 
 def voto(totale):
     """(etichetta, decimale) dal totale su 1000: 500=5, 525=5+, 550=5½, 575=6-."""
-    r = BIANCO if round(totale, 6) == BIANCO else max(VOTO_MIN, math.floor(totale / PASSO + 0.5) * PASSO)
+    t = round(totale, 6)  # i float sbagliano di poco: 537,4999999999999 deve valere 537,5 (5½)
+    r = BIANCO if t == BIANCO else max(VOTO_MIN, math.floor(t / PASSO + 0.5) * PASSO)
     v, resto = divmod(r, 100)
     return {0: f"{v}", 25: f"{v}+", 50: f"{v}½", 75: f"{v + 1}-"}[resto], r / 100
-
-
-def _formula_punti(mx, pct):  # specchio di punti() per il foglio Excel
-    return f'=IF({pct}="",{mx}*{NON_SVOLTA}/100,{mx}*MAX({pct},{SBAGLIATA})/100)'
-
-
-def _formula_voto(dec):  # specchio di voto(): etichetta dal decimale
-    q = f"ROUND(MOD({dec},1)*4,0)"
-    return f'=IF({q}=3,INT({dec})+1&"-",INT({dec})&CHOOSE({q}+1,"","+","½"))'
 
 
 def carica(registro, correzioni):
     rows = registro_xlsx.read(registro)
     es = sorted({str(r["Esercizio"]) for r in rows}, key=lambda e: (e == "Intero elaborato", e))
-    return rows, es, json.loads(Path(correzioni).read_text(encoding="utf-8"))
+    dati = json.loads(Path(correzioni).read_text(encoding="utf-8"))
+    ids = {r["ID evidenza"] for r in rows}
+    for nome, v in dati["alunni"].items():  # un ID sbagliato varrebbe "non svolta" in silenzio
+        errati = [k for k, p in v.items() if k not in ids or not (p is None or (type(p) in (int, float) and 0 <= p <= 100))]
+        if errati:
+            sys.exit(f"correzioni.json, {nome}: ID assenti dal registro o valori non in 0-100 (o null): {', '.join(errati)}")
+    return rows, es, dati
 
 
 def calcola(registro, correzioni):
@@ -68,7 +66,6 @@ def riepilogo(registro, correzioni, dst):
     ids = [r["ID evidenza"] for r in rows]
     alunni = sorted(dati["alunni"])
     n, ne = len(ids), len(es)
-    ultimo = L(n + 1)
 
     wb = Workbook()
     ws_v, ws_d, ws_p = wb.active, wb.create_sheet("Dettaglio"), wb.create_sheet("Punti")
@@ -76,7 +73,8 @@ def riepilogo(registro, correzioni, dst):
     head = PatternFill("solid", fgColor="1F4E79")
     giallo = PatternFill("solid", fgColor="FFF2CC")
 
-    # Dettaglio (solo docente): % per evidenza, vuoto = non svolta. Punti: formule dei punti.
+    # Dettaglio (solo docente): % per evidenza, vuoto = non svolta. Punti: valori calcolati in Python.
+    risultati = calcola(registro, correzioni)[2]
     for ws, titolo in ((ws_d, "Alunno"), (ws_p, "Alunno")):
         ws.append([titolo] + ids)
         ws.append(["Max"] + [r["Max"] for r in rows])
@@ -84,8 +82,7 @@ def riepilogo(registro, correzioni, dst):
     for i, a in enumerate(alunni):
         ws_d.append([a] + [dati["alunni"][a].get(e) for e in ids])
         riga = 4 + i
-        ws_p.append([f"=Dettaglio!A{riga}"] + [
-            _formula_punti(f"{L(c)}$2", f"Dettaglio!{L(c)}{riga}") for c in range(2, n + 2)])
+        ws_p.append([a] + [punti(r["Max"], dati["alunni"][a].get(r["ID evidenza"])) for r in rows])
     for ws in (ws_d, ws_p):
         for c in ws[1]:
             c.font, c.fill = Font(bold=True, color="FFFFFF"), head
@@ -105,16 +102,15 @@ def riepilogo(registro, correzioni, dst):
         c.alignment = Alignment(horizontal="center", wrap_text=True)
     col_tot, col_voto, col_dec = ne + 2, ne + 3, ne + 4
     for i, a in enumerate(alunni):
-        riga, rp = 5 + i, 4 + i
+        riga, ris = 5 + i, risultati[i]  # calcola() ordina gli alunni come qui
         ws_v.cell(riga, 1, a)
         ws_v.cell(riga, 1).hyperlink = f"{arg}_{a}.pdf"
         ws_v.cell(riga, 1).font = Font(color="0563C1", underline="single")
         for j, e in enumerate(es):
-            ws_v.cell(riga, 2 + j, f'=SUMIF(Punti!$B$3:${ultimo}$3,"{e}",Punti!$B{rp}:${ultimo}{rp})')
-        ws_v.cell(riga, col_tot, f"=SUM({L(2)}{riga}:{L(col_tot - 1)}{riga})")
-        ws_v.cell(riga, col_dec, f"=IF(ROUND({L(col_tot)}{riga},6)={BIANCO},{BIANCO / 100:g},"
-                f"MAX({VOTO_MIN},FLOOR({L(col_tot)}{riga}/{PASSO}+0.5,1)*{PASSO})/100)")
-        ws_v.cell(riga, col_voto, _formula_voto(f"{L(col_dec)}{riga}"))
+            ws_v.cell(riga, 2 + j, ris["per_es"][e])
+        ws_v.cell(riga, col_tot, ris["totale"])
+        ws_v.cell(riga, col_dec, ris["voto"][1])
+        ws_v.cell(riga, col_voto, ris["voto"][0])
         ws_v.cell(riga, col_voto).fill = giallo
         ws_v.cell(riga, col_voto).font = Font(bold=True)
         ws_v.cell(riga, col_dec).number_format = "0.00"
@@ -124,9 +120,10 @@ def riepilogo(registro, correzioni, dst):
     ws_v.cell(a1 + 2, 1, "Media della classe").font = Font(bold=True)
     ws_v.cell(a1 + 3, 1, "Sufficienti (voto ≥ 6)").font = Font(bold=True)
     for c in list(range(2, col_tot + 1)) + [col_dec]:
-        ws_v.cell(a1 + 2, c, f"=AVERAGE({L(c)}{a0}:{L(c)}{a1})").number_format = "0.0" if c != col_dec else "0.00"
+        col = [ws_v.cell(r, c).value for r in range(a0, a1 + 1)]
+        ws_v.cell(a1 + 2, c, sum(col) / len(col) if col else None).number_format = "0.0" if c != col_dec else "0.00"
         ws_v.cell(a1 + 2, c).alignment = Alignment(horizontal="center")
-    ws_v.cell(a1 + 3, col_dec, f'=COUNTIF({L(col_dec)}{a0}:{L(col_dec)}{a1},">=6")')
+    ws_v.cell(a1 + 3, col_dec, sum(ws_v.cell(r, col_dec).value >= 6 for r in range(a0, a1 + 1)))
     ws_v.cell(a1 + 3, col_dec).alignment = Alignment(horizontal="center")
     ws_v.column_dimensions["A"].width = 26
     for c in range(2, col_dec + 1):
@@ -140,7 +137,7 @@ def riepilogo(registro, correzioni, dst):
 
 def correttore_alunni(registro, correzioni, dst):
     """Copia del registro con una colonna per alunno (ordine alfabetico): % 0-100 per evidenza con i minimi della skill (non svolta 10, tentata 20)."""
-    dati = json.loads(Path(correzioni).read_text(encoding="utf-8"))
+    _, _, dati = carica(registro, correzioni)
     wb = load_workbook(registro)
     ws = wb.active
     ultima = ws.max_column
@@ -164,7 +161,7 @@ def statistiche_prova(registro, correzioni, dest):
     import statistiche
     rows, _, dati = carica(registro, correzioni)
     punti_alunni = {a: {r["ID evidenza"]: punti(r["Max"], dati["alunni"][a].get(r["ID evidenza"])) for r in rows} for a in dati["alunni"]}
-    tabelle, _, _ = statistiche.prova(rows, {f"A{k:02d}": p for k, p in enumerate(punti_alunni.values(), 1)})  # nomi mai nelle statistiche
+    tabelle, _ = statistiche.prova(rows, {f"A{k:02d}": p for k, p in enumerate(punti_alunni.values(), 1)})  # nomi mai nelle statistiche
     statistiche.scrivi(dest, tabelle, f"Statistiche della verifica {dati.get('argomento', '')}".strip())
 
 

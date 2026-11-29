@@ -29,7 +29,10 @@ def pdflatex(sorgente, cartella, nome):
 
 
 def pagine(pdf):
-    return int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout).group(1))
+    m = re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout)
+    if not m:
+        sys.exit(f"pdfinfo non legge {Path(pdf).name}: PDF danneggiato?")
+    return int(m[1])
 
 
 def copertina(dati, es, alunni):

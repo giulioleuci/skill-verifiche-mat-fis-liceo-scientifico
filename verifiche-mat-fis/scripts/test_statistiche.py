@@ -16,6 +16,7 @@ def py(*a, ok=True):
 assert statistiche.affidabilita([[1, 0, 1, 0], [1, 0, 1, 0]])[0] == 1.0
 assert statistiche.discriminazione([1, 1, 0, 0], [10, 9, 2, 1]) == 1.0 and statistiche.discriminazione([0, 0, 1, 1], [10, 9, 2, 1]) == -1.0
 assert "negativa" in statistiche.segnale(0.5, -0.2) and statistiche.segnale(0.5, 0.3) == ""
+assert sum(n for _, n in statistiche.fasce([-25, 50, 100])) == 3  # quiz con errate negative: nessun alunno fuori dall'istogramma
 
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)
@@ -43,9 +44,14 @@ with tempfile.TemporaryDirectory() as d:
     assert {x["Indicatore"] for x in statistiche.leggi_csv(d / "ris/statistiche_indicatori.csv")} == {"ANA", "SVI", "ARG"}
     # chiudi, report, storico
     (d / "06_TERZA/risultati").rmdir(); (d / "ris").rename(d / "06_TERZA/risultati")
+    p = json.loads((d / "06_TERZA/progetto.json").read_text()); p["versioni"] = {"A": {"fase": "correttore approvato"}}
+    (d / "06_TERZA/progetto.json").write_text(json.dumps(p))
     py(S / "statistiche.py", "chiudi", d / "06_TERZA"); py(S / "statistiche.py", "report", d / "06_TERZA")
     assert (d / "storico.csv").exists() and (d / "storico.xlsx").exists() and (d / "06_TERZA/risultati/report_classe.md").exists()
-    assert json.loads((d / "06_TERZA/progetto.json").read_text())["fase"] == "chiusa"
+    p = json.loads((d / "06_TERZA/progetto.json").read_text())
+    assert p["fase"] == "chiusa" and p["versioni"]["A"]["fase"] == "chiusa"  # anche con versioni: elenco e stato la mostrano
+    assert next(x["fase"] for x in cartelle.elenco(d) if x["cartella"] == "06_TERZA") == "chiusa"
+    assert "risultati/*" in (d / "06_TERZA/.gitignore").read_text()  # voti, schede e letture con i nomi fuori dal repository
 
     # domande: write + check, poi quiz generato e importato (con chiavi e lettere; senza chiavi 1/0), banca
     dom = [{"argomento": "Rette", "indicatore": "ANA", "versioni": [{"testo": f"Quanto fa $1+{i}$?", "corretta": str(1 + i), "errate": ["7", "8", "9"]}]} for i in range(3)]
@@ -53,6 +59,10 @@ with tempfile.TemporaryDirectory() as d:
     assert py(S / "domande_xlsx.py", "write", d / "d.json", d / "domande.xlsx").returncode == 0
     dom[0]["versioni"][0]["errate"] = ["7", "7", "9"]; (d / "d.json").write_text(json.dumps(dom))
     assert py(S / "domande_xlsx.py", "write", d / "d.json", d / "dup.xlsx", ok=False).returncode == 1  # alternativa ripetuta
+    wb = Workbook(); ws = wb.active  # colonne in un altro ordine; con 'Alternative fisse' la corretta sta fra le alternative
+    ws.append(["Argomento", "Risposta corretta", "Testo della domanda", "Alternativa 1", "Alternativa 2", "Alternative fisse"])
+    ws.append(["Rette", "2", "Quanto fa $1+1$?", "2", "Nessuna delle precedenti", 1]); wb.save(d / "fisse.xlsx")
+    assert domande_xlsx.controlla(d / "fisse.xlsx")[0] == []
     q = d / "02_QUIZ_CINEMATICA"; (d / "domande.xlsx").rename(q / "domande.xlsx")
     py(S / "quiz.py", "genera", q / "domande.xlsx", "--varianti", "2", "--no-pdf", "--out", q / "varianti")
     k = json.loads((q / "varianti/quiz_chiavi.json").read_text())["varianti"]
@@ -66,7 +76,9 @@ with tempfile.TemporaryDirectory() as d:
     assert len(dist) == 3 and (q / "risultati/statistiche_distrattori.csv").exists()
     py(S / "banca.py", "aggiungi", q, "--radice", d)
     b = load_workbook(d / "_banca/banca.xlsx").active
-    assert b.max_row == 4 and b["G2"].value is not None and b["I2"].value == q.name
+    assert b.max_row == 4 and b["G2"].value is not None and b["I2"].value == q.name and b["C2"].value.splitlines() == ["7", "8", "9"]
+    assert "già nella banca" in py(S / "banca.py", "aggiungi", q, "--radice", d, ok=False).stderr  # due volte = alunni contati due volte
+    assert load_workbook(d / "_banca/banca.xlsx").active["H2"].value == b["H2"].value
     py(S / "banca.py", "componi", "--out", d / "nuovo.xlsx", "--n", "2", "--indicatore", "ANA", "--radice", d)
     assert len(load_workbook(d / "nuovo.xlsx").sheetnames) == 2
     # quiz senza chiavi: 1/0

@@ -33,4 +33,4 @@ Comandi con le cartelle: `quiz.py genera domande.xlsx --out NN/varianti`, `quiz.
 
 ## 3. Privacy
 
-I nomi stanno solo in `consegne/`, `scansioni/` e `dati/`, che il `.gitignore` della cartella esclude. Le statistiche, lo storico e il report sono anonimi: alunni indicati come A01, A02... Non copiare nomi in `risultati/` salvo schede e riepilogo voti, che il docente consegna agli alunni.
+I nomi stanno in `consegne/`, `scansioni/`, `dati/`, `varianti/risposte_studenti.xlsx` e in parte di `risultati/` (schede, riepilogo voti, `correttore_alunni.xlsx`, `correzioni.json`, letture e risultati dei quiz). Il `.gitignore` della cartella esclude tutto questo: di `risultati/` restano versionabili solo `statistiche*`, `report_classe.md` e `punteggi_anonimi.csv`. Le statistiche, lo storico e il report sono anonimi: alunni indicati come A01, A02... Non copiare nomi in altri file di `risultati/`.

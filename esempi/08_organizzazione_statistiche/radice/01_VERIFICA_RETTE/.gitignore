@@ -1,3 +1,8 @@
 consegne/
 scansioni/
 dati/
+varianti/risposte_studenti.xlsx
+risultati/*
+!risultati/statistiche*
+!risultati/report_classe.md
+!risultati/punteggi_anonimi.csv

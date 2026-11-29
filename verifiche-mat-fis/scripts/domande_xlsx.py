@@ -41,13 +41,21 @@ def controlla(path):
     except SystemExit as e:  # leggi_domande segnala gli errori di formato con sys.exit
         return [str(e)], [], ""
     err, avv = [], []
-    for ws in load_workbook(path, data_only=True).worksheets:  # alternative ripetute o uguali alla corretta: leggi_domande le scarta in silenzio
+    for ws in load_workbook(path, data_only=True).worksheets:  # alternative ripetute: leggi_domande le unisce in silenzio
         rows = list(ws.iter_rows(values_only=True))
-        alt = [i for i, h in enumerate(rows[0]) if quiz.s(h).lower().startswith("alternativa")]
+        col = {quiz.s(h).lower(): i for i, h in enumerate(rows[0]) if quiz.s(h)}
+        if "testo della domanda" not in col or "risposta corretta" not in col:
+            continue
+        cella = lambda r, k: quiz.s(r[col[k]]) if k in col else ""
+        alt = [i for h, i in col.items() if h.startswith("alternativa")]
         for n, r in enumerate(rows[1:], 2):
             raw = [quiz.s(r[i]) for i in alt if quiz.s(r[i])]
-            if r[0] and len(set(raw) | {quiz.s(r[1])}) < len(raw) + 1:
-                err.append(f"{ws.title} riga {n}: alternative ripetute o uguali alla risposta corretta")
+            if not cella(r, "testo della domanda"):
+                continue
+            if len(set(raw)) < len(raw):
+                err.append(f"{ws.title} riga {n}: alternative ripetute")
+            elif cella(r, "risposta corretta") in raw and not cella(r, "alternative fisse"):  # con 'Alternative fisse' e' obbligatoria
+                avv.append(f"{ws.title} riga {n}: la risposta corretta compare anche fra le alternative (conta una volta sola)")
     for f, qs in fogli.items():
         if len({len(q["errate"]) for q in qs}) > 1:
             avv.append(f"{f}: le versioni hanno un numero diverso di alternative")

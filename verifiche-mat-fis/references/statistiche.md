@@ -34,7 +34,7 @@ python scripts/importa.py quiz punteggi.xlsx --out NN/risultati [--chiavi quiz_c
 ## 3. `chiudi-prova` e `report-classe`
 
 ```
-python scripts/statistiche.py chiudi NN_NOME    # storico.csv/xlsx nella radice, fase = chiusa, elenco «da rivedere»
+python scripts/statistiche.py chiudi NN_NOME    # storico.csv/xlsx nella radice, fase = chiusa (anche per ogni versione), elenco «da rivedere»
 python scripts/statistiche.py report NN_NOME    # risultati/report_classe.md
 ```
 
