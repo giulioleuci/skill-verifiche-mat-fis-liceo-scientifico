@@ -29,18 +29,18 @@ Proponi una tabella: numero, argomento, indicatore (se usato), cosa chiede la do
 
 ## 4. File e controllo
 
-1. Scrivi `domande.json` (schema in `scripts/domande_xlsx.py`): per ogni domanda `argomento`, `indicatore` (facoltativo, ma se c'è serve ovunque), `versioni` con `testo`, `corretta`, `errate`, `colonne`, `punti`.
-2. `python scripts/domande_xlsx.py write domande.json NN/domande.xlsx` scrive un foglio per domanda (D01, D02...) e controlla il file: errori (alternative ripetute o uguali alla corretta, indicatore mancante) e avvisi (meno di 4 alternative, versioni con numero diverso di alternative). Esce con 1 se trova errori. `domande_xlsx.py check file.xlsx` controlla un file del docente.
+1. Scrivi `NN_NOME/domande/domande_<tema>.json` (schema in `scripts/domande_xlsx.py`): per ogni domanda `argomento`, `indicatore` (facoltativo, ma se c'è serve ovunque), `versioni` con `testo`, `corretta`, `errate`, `colonne`, `punti`.
+2. `python scripts/domande_xlsx.py write NN_NOME NN_NOME/domande/domande_<tema>.json` scrive `domande/domande.xlsx` con un foglio per domanda (D01, D02...) e controlla il file: errori (alternative ripetute o uguali alla corretta, indicatore mancante) e avvisi (meno di 4 alternative, versioni con numero diverso di alternative). Esce con 1 se trova errori. `domande_xlsx.py check file.xlsx` controlla un file del docente.
 3. Mostra al docente le domande in forma leggibile (testo, alternative, corretta evidenziata) e **attendi la sua approvazione del contenuto**. Registra la modifica nel `progetto.json` della cartella (`fase`).
-4. Solo allora `quiz.py genera NN/domande.xlsx --varianti N --out NN/varianti`.
+4. Solo allora `quiz.py genera NN_NOME --varianti N`.
 
 ## 5. Banca delle domande
 
 La banca raccoglie le domande dei quiz con la difficoltà misurata sugli alunni, per comporre quiz bilanciati. Sta in `radice/_banca/banca.xlsx`.
 
 ```
-python scripts/banca.py aggiungi NN_QUIZ [--radice DIR]     # dopo correggi-quiz: unisce domande.xlsx e difficoltà misurata
-python scripts/banca.py componi --out NN/domande.xlsx [--argomento A] [--indicatore ANA] [--difficolta 0.3-0.7] [--n 10]
+python scripts/banca.py aggiungi NN_QUIZ     # dopo correggi-quiz: unisce domande/domande.xlsx e difficoltà misurata (banca nella radice, accanto a NN_QUIZ)
+python scripts/banca.py componi NN_QUIZ [--argomento A] [--indicatore ANA] [--difficolta 0.3-0.7] [--n 10]
 ```
 
 `aggiungi` vale una volta per quiz: se il quiz è già nella colonna `Quiz` della banca si ferma, perché conterebbe due volte gli stessi alunni. Nella colonna `Alternative errate` c'è un'alternativa per riga della cella. Difficoltà = 1 − quota di risposte corrette; con più quiz è la media pesata sugli alunni. Le domande mai somministrate non hanno difficoltà e non passano un filtro di difficoltà. `componi` estrae a caso fra le domande che rispettano i filtri e scrive un `domande.xlsx` pronto per `quiz.py genera` (una versione per domanda). Con classi sotto 20 alunni la difficoltà è indicativa: dillo al docente. Mostra l'elenco estratto e attendi conferma prima di generare.

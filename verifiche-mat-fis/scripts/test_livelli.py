@@ -2,6 +2,9 @@
 import json, subprocess, sys, tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+import cartelle
+
 R = Path(__file__).with_name("registro_xlsx.py")
 run = lambda *a: subprocess.run([sys.executable, str(R), *a], capture_output=True, text=True)
 
@@ -12,15 +15,17 @@ def ev(i, es, mx, liv):
 # classe medio: L1 200, L2 650 (di cui 2A 250 = 38%), L3 150
 base = [ev(1, 1, 200, "1"), ev(2, 1, 250, "2A"), ev(3, 1, 400, "2"), ev(4, 2, 150, "3")]
 with tempfile.TemporaryDirectory() as d:
-    d = Path(d)
-    def prova(nome, rows, classe="medio"):
-        (d / f"{nome}.json").write_text(json.dumps(rows))
-        return run("write", str(d / f"{nome}.json"), str(d / f"{nome}.xlsx"), "--classe", classe)
+    d = cartelle.nuova(d, "livelli", "prova")
+    def scrivi(nome, rows):
+        (d / f"registri/evidenze_{nome}.json").write_text(json.dumps(rows))
+    def prova(nome, rows, classe="medio", *extra):
+        scrivi(nome.upper(), rows)
+        return run("write", str(d), nome.upper(), "--classe", classe, *extra)
     # esercizio 2 solo L3: manca 1/2A
     assert "esercizio 2" in prova("e", base).stderr
     ok = base[:3] + [ev(4, 2, 100, "3"), ev(5, 2, 50, "1")]
     r = prova("ok", ok); assert r.returncode == 0, r.stderr
-    c = run("check", str(d / "ok.xlsx"), "--classe", "medio"); assert c.returncode == 0 and "L1=25%" in c.stdout, c
+    c = run("check", str(d), "OK", "--classe", "medio"); assert c.returncode == 0 and "L1=25%" in c.stdout, c
     # L1 oltre 25%
     assert "L1 deve valere" in prova("l1", [ev(1, 1, 300, "1"), ev(2, 1, 250, "2A"), ev(3, 2, 350, "2"), ev(4, 2, 100, "3")]).stderr
     # accessi < 30% di L2: 100 su 650
@@ -29,11 +34,10 @@ with tempfile.TemporaryDirectory() as d:
     def es(i, ind, mx, liv):
         return {**ev(i, 1, mx, liv), "Indicatore": ind}
     fis = [es(1, "ANA", 250, "1"), es(2, "SVI", 300, "2A"), es(3, "DAT", 250, "2"), es(4, "ARG", 200, "3")]
-    (d / "f.json").write_text(json.dumps(fis))
-    r = run("write", str(d / "f.json"), str(d / "f.xlsx"), "--classe", "medio", "--griglia", "fisica"); assert r.returncode == 0, r.stderr
-    assert run("check", str(d / "f.xlsx"), "--classe", "medio").returncode == 0  # rilevata da DAT
+    r = prova("f", fis, "medio", "--griglia", "fisica"); assert r.returncode == 0, r.stderr
+    assert run("check", str(d), "F", "--classe", "medio").returncode == 0  # rilevata da DAT
     bad = [es(1, "ANA", 300, "1"), es(2, "SVI", 250, "2A"), es(3, "DAT", 250, "2"), es(4, "ARG", 200, "3")]
-    (d / "b.json").write_text(json.dumps(bad))
-    assert "ANA deve sommare 250" in run("write", str(d / "b.json"), str(d / "b.xlsx"), "--classe", "medio", "--griglia", "mista").stderr
-    assert "ammessi" in run("write", str(d / "f.json"), str(d / "g.xlsx"), "--classe", "medio", "--griglia", "matematica").stderr
+    assert "ANA deve sommare 250" in prova("b", bad, "medio", "--griglia", "mista").stderr
+    assert "ammessi" in prova("g", fis, "medio", "--griglia", "matematica").stderr
+    assert cartelle.verifica(d) == [] or all("non registrata" in e for e in cartelle.verifica(d))  # nomi registro_<ID>.xlsx secondo lo schema
 print("ok")

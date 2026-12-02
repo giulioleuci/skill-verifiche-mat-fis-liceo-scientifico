@@ -1,3 +1,0 @@
-8 file già letti: saltati (la revisione resta; per rileggerne uno, rinominalo)
-9 fogli letti, 4 domande da rivedere. Controlla e correggi con: quiz.py rivedi --out quiz_out
-Poi: quiz.py correggi --risposte quiz_out/risposte_scansioni.xlsx

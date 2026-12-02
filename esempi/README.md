@@ -2,45 +2,49 @@
 
 Un flusso completo per ogni comando e opzione della skill, con i file che la skill produce, quelli che il docente fornisce o modifica e le scansioni (scritte a mano, simulate) degli alunni. Tutti i dati sono fittizi (vedi [LIMITI.md](LIMITI.md)).
 
+Gli esempi sono **una sola radice** (`radice/`) con le cartelle `NN_NOME` create secondo lo schema della skill ([cartelle](../verifiche-mat-fis/references/cartelle.md)): percorso non-quiz (`tipo: prova`, cartelle 01–07, 14) e percorso quiz (`tipo: quiz`, cartelle 08–13, 15), più `_storico/`, `_banca/` e `_sintesi/`. `genera_esempi.py` esegue `cartelle.py verifica` su ognuna e fallisce se qualcosa è fuori schema.
+
 **Rigenerare**: dalla radice del repository, `python3 esempi/genera_esempi.py`. Esegue gli script reali della skill e ricompila i sorgenti; si ferma se un comando di `verifiche-mat-fis/SKILL.md` non compare in questa pagina. **Aggiornare** (obbligatorio a ogni modifica della skill): vedi la sezione omonima in `CLAUDE.md`.
 
 ## Mappa comando → esempio
 
+Percorsi relativi a `radice/`.
+
 | Comando | Cartella e file |
 |---|---|
-| `nuova-verifica` | `01_matematica_rette/`: `scalette/scaletta_A.md`, `prove/prova_A.tex/.pdf`, `prove/prova_A_testo_estratto.txt`, `calcoli/`; fisica in `03_fisica_urti/prove/` (con supporto concordato); laboratorio in `04_laboratorio_pendolo/traccia_laboratorio.*` |
-| `varianti` | `01_matematica_rette/prove/prova_B.*` (assenti, `scalette/scaletta_B.md`); `prove/prova_adattata_tempo.*` (tempo ridotto + formulario); `prove/prova_adattata_DSA_opendyslexic.tex` (solo sorgente, vedi LIMITI) |
-| `recupero` | `02_recupero_matematica/recupero_rette.*` (`\grigliarecupero`) |
-| `correttore` | `01_matematica_rette/registri/` (`evidenze_*.json` → `registro_*.xlsx`, `check_*.txt`, nota del docente su E05, `registro_A_flat.xlsx` con `--layout flat`, `update_A.txt`); `03_fisica_urti/registri/`; griglie d'esame in `05_griglie_esame/*/registro_evidenze.xlsx` |
-| `genera-correttore` | `01_matematica_rette/correttori/correttore_A.*`; `03_fisica_urti/correttori/correttore_fisica.*` (con descrizione dei livelli su richiesta); `05_griglie_esame/*/correttore.*` (`boxind`/`boxdat`, `\tabpuntiesame`); `04_laboratorio_pendolo/griglia_laboratorio.*` (griglia autonoma a cinque voci); `01_matematica_rette/svolgimento/svolgimento_studenti_A.*` (solo su richiesta) |
-| `rigenera-correttore` | `01_matematica_rette/registri/evidenze_A_rev1.json` → `evidenze_A.json` (revisione 2: E07 e E18, nota su E05) e `correttori/correttore_A.tex` aggiornato; esito in `confronta_A_rev1_rev2.txt` |
-| `stato`, `confronta`, `copertura` | `01_matematica_rette/progetto.json`, `progetto_stato_prima.txt`, `progetto_stato.txt`, `progetto_approvazioni.txt` (approvazioni con `approva`), `registri/confronta_*.txt` (inclusa `--derivazioni` e lettura dei due layout), `progetto/matrice_copertura_A.json`, `progetto/copertura_esito.txt` |
-| `verifica-calcoli` | `01_matematica_rette/calcoli/verifica_calcoli.py`, `03_fisica_urti/calcoli/`, `04_laboratorio_pendolo/analisi_pendolo.py`, `05_griglie_esame/calcoli_esami.py` (ognuno con il proprio `esito`) |
-| `quiz` | `06_quiz/01_quiz_matematica_scansioni/` (4 varianti, righe alternative, punteggio personalizzato, `quiz_out/quiz_stampa.pdf` unico per la stampa; il fascicolo A3 compare solo con 3 o più pagine); `06_quiz/03_quiz_a3_fascicolo/` (30 domande, 6 pagine A4: `quiz_<codice>_A3.pdf` e `quiz_stampa.pdf`); `06_quiz/02_quiz_fisica_indicatori/` (colonna `Indicatore` e `--pesi`, con scansioni) |
-| `correggi-quiz` | `06_quiz/01_quiz_matematica_scansioni/`: `scansioni/` simulate (PDF singoli, PDF fronte-retro, JPG da foto, foglio capovolto, foto ritagliata, QR coperto con codice scelto nell'editor), seconda lettura con il foglio arrivato dopo (`leggi_seconda_volta.txt`: solo i file nuovi, revisione conservata), letture da rivedere (`proposta` per gomma più nuova risposta e per segno debole, `annullata` con `*`), `quiz_out/risposte_scansioni.xlsx`, `letture/` (immagini raddrizzate e `letture.json`; la revisione fatta in `quiz.py rivedi` è simulata dallo script con le stesse funzioni del server), `anomalie_lettura.txt` (prima della revisione), `--errata -1 --annullata 0 --minimo 0`, colonna `Alternative fisse` (domanda D04), `quiz_risultati.xlsx`, `valutazioni.md` (risposta letta, chiave ed esito per ogni foglio), `quiz_out/statistiche.md` e `quiz_out/statistiche_*.csv` (scritti da `quiz.py correggi`: classe con affidabilità, domande, distrattori); `02_quiz_fisica_indicatori/`: fogli a mano in `scansioni/`, riga aggiunta a mano per un alunno senza scansione, `--soglia`, `valutazioni.md`, `quiz_out/statistiche*` (con `statistiche_indicatori.csv`) |
-| `correggi` | `01_matematica_rette/correzione/{A,B}/`: `scansioni/` (scritte a mano, PDF, foto, cartella di foto, JPG numerati), `risultati/` (`correzioni.json`, schede PDF, `riepilogo_voti.xlsx`, `correttore_alunni.xlsx`, `copertina.pdf`, `Schede_complete*.pdf`, `note_correzione.md`) |
-| `cartelle` | `08_organizzazione_statistiche/radice/`: cartelle `NN_NOME` create da `cartelle.py nuova` (tipi prova, quiz, importata, sequenza unica), `elenco_cartelle.json`, `02_QUIZ_CINEMATICA/progetto_stato.txt` (`stato` di un quiz) |
-| `quiz-domande` | `08_organizzazione_statistiche/domande_cinematica.json` (esito dell'intervista) → `08_organizzazione_statistiche/radice/02_QUIZ_CINEMATICA/domande.xlsx` e `controllo_domande.txt` (`domande_xlsx.py`), varianti in `02_QUIZ_CINEMATICA/varianti/` |
-| `statistiche` | `08_organizzazione_statistiche/radice/01_VERIFICA_RETTE/risultati/statistiche*` (prova scritta: evidenze, indicatori, livelli, argomenti, affidabilità), `08_organizzazione_statistiche/radice/03_QUIZ_CINEMATICA_IMPORTATO/risultati/statistiche*` (quiz con distrattori); anche `01_matematica_rette/correzione/*/risultati/statistiche*` e `06_quiz/*/quiz_out/statistiche*` |
-| `importa-punteggi` | `08_organizzazione_statistiche/radice/05_VERIFICA_RETTE_IMPORTATA/dati/punteggi_prova.xlsx` (colonne del registro, colonna vuota, una colonna per alunno senza nomi), `03_QUIZ_CINEMATICA_IMPORTATO/dati/` (lettere + riga «Variante» con `--chiavi`), `04_QUIZ_ESITI/dati/` (solo 1/0, senza chiavi: nessun distrattore) |
-| `chiudi-prova`, `report-classe` | `08_organizzazione_statistiche/radice/storico.csv`, `storico.xlsx` (con grafico), `*/risultati/chiusura.txt`, `*/risultati/report_classe.md` |
-| `banca-domande` | `08_organizzazione_statistiche/radice/_banca/banca.xlsx` (difficoltà misurata) e `06_QUIZ_DALLA_BANCA/domande.xlsx` (`banca.py componi`) |
-| `compila` | `genera_esempi.py` (`compila()`: due passate di `pdflatex`, pulizia, testo estratto); sorgente non compilabile e comando effettivo in `LIMITI.md` |
-| `aiuto` | `07_aiuto_sintesi_flusso/sintesi_flusso.*` (sintesi stampabile di una pagina) |
+| `nuova-verifica` | `01_VERIFICA_RETTE/`: `scalette/scaletta_A.md`, `prove/prova_A.tex/.pdf`, `controlli/testo_A.txt`, `calcoli/`; fisica in `03_VERIFICA_FISICA_URTI/prove/prova_A.*` (con supporto concordato); laboratorio in `04_LABORATORIO_PENDOLO/prove/prova_A.*` |
+| `varianti` | `01_VERIFICA_RETTE/prove/prova_B.*` (assenti, `scalette/scaletta_B.md`); `prove/prova_A_TEMPO.*` (tempo ridotto + formulario); `prove/prova_A_DSA.tex` (solo sorgente, vedi LIMITI) |
+| `recupero` | `02_RECUPERO_RETTE/prove/prova_REC.*` (`\grigliarecupero`) |
+| `correttore` | `01_VERIFICA_RETTE/registri/` (`evidenze_<V>.json` → `registro_<V>.xlsx`, `controlli/check_<V>.txt`, nota del docente su E05, `registro_A_FLAT.xlsx` con `--layout flat`, `controlli/update_A.txt`); `03_VERIFICA_FISICA_URTI/registri/`; griglie d'esame in `05_ESAME_MATEMATICA/`, `06_ESAME_FISICA/`, `07_ESAME_MISTA/` (`registri/registro_A.xlsx`) |
+| `genera-correttore` | `01_VERIFICA_RETTE/correttori/correttore_A.*`; `03_VERIFICA_FISICA_URTI/correttori/correttore_A.*` (con descrizione dei livelli su richiesta); `05_ESAME_*`, `06_ESAME_*`, `07_ESAME_*` `/correttori/correttore_A.*` (`boxind`/`boxdat`, `\tabpuntiesame`); `04_LABORATORIO_PENDOLO/correttori/correttore_A.*` (griglia autonoma a cinque voci); `01_VERIFICA_RETTE/correttori/svolgimento_A.*` (solo su richiesta) |
+| `rigenera-correttore` | `01_VERIFICA_RETTE/registri/evidenze_A_REV1.json` → `evidenze_A.json` (revisione 2: E07 e E18, nota su E05) e `correttori/correttore_A.tex` aggiornato; esito in `controlli/confronta_A_REV1_A.txt` |
+| `stato`, `confronta`, `copertura` | `01_VERIFICA_RETTE/progetto.json` (versioni registrate con `progetto.py versione`), `controlli/stato_prima.txt`, `controlli/stato.txt`, `controlli/approvazioni.txt` (approvazioni con `approva`), `controlli/confronta_*.txt` (inclusa `registri/derivazioni_A_TEMPO.json` e lettura dei due layout), `registri/copertura_A.json`, `controlli/copertura_A.txt` |
+| `verifica-calcoli` | `01_VERIFICA_RETTE/calcoli/`, `03_VERIFICA_FISICA_URTI/calcoli/`, `04_LABORATORIO_PENDOLO/calcoli/` (`analisi_pendolo.py`), `05_ESAME_*/calcoli/calcoli_esami.py` (ognuno con il proprio `esito.txt`) |
+| `quiz` | `08_QUIZ_MATEMATICA_SCANSIONI/` (4 varianti, righe alternative, punteggio personalizzato, `stampa/quiz_stampa.pdf` unico per la stampa; il fascicolo A3 compare solo con 3 o più pagine); `10_QUIZ_A3_FASCICOLO/` (30 domande, 6 pagine A4: `varianti/quiz_<codice>_A3.pdf` e `stampa/quiz_stampa.pdf`); `09_QUIZ_FISICA_INDICATORI/` (colonna `Indicatore` e `--pesi`, con scansioni) |
+| `correggi-quiz` | `08_QUIZ_MATEMATICA_SCANSIONI/`: `consegne/` simulate (PDF singoli, PDF fronte-retro, JPG da foto, foglio capovolto, foto ritagliata, QR coperto con codice scelto nell'editor), seconda lettura con il foglio arrivato dopo (`correzioni/leggi_seconda_volta.txt`: solo i file nuovi, revisione conservata), letture da rivedere (`proposta` per gomma più nuova risposta e per segno debole, `annullata` con `*`), `correzioni/risposte_scansioni.xlsx`, `correzioni/letture/` (immagini raddrizzate e `letture.json`; la revisione fatta in `quiz.py rivedi` è simulata dallo script con le stesse funzioni del server), `correzioni/anomalie_lettura.txt` (prima della revisione), `--errata -1 --annullata 0 --minimo 0`, colonna `Alternative fisse` (domanda D04), `correzioni/quiz_risultati.xlsx`, `correzioni/valutazioni.md` (risposta letta, chiave ed esito per ogni foglio), `statistiche/` (scritte da `quiz.py correggi`: classe con affidabilità, domande, distrattori); `09_QUIZ_FISICA_INDICATORI/`: fogli a mano in `consegne/`, riga aggiunta a mano per un alunno senza scansione, `--soglia`, `correzioni/valutazioni.md`, `statistiche/` (con `statistiche_indicatori.csv`) |
+| `correggi` | `01_VERIFICA_RETTE/`: `consegne/{A,B}/` (scritte a mano, PDF, foto, cartella di foto, JPG numerati), `correzioni/{A,B}/` (`correzioni.json`, `schede/*.pdf`, `riepilogo_voti.xlsx`, `correttore_alunni.xlsx`, `fascicolo/{copertina,Schede_complete*}.pdf`, `note_correzione.md`), `statistiche/{A,B}/` |
+| `cartelle` | `radice/`: cartelle `NN_NOME` create da `cartelle.py nuova` (tipi prova e quiz, importate, sequenza unica), `_sintesi/elenco_cartelle.json` (`elenco`), `cartelle.py verifica` su ogni cartella (lanciato da `genera_esempi.py`), `11_QUIZ_CINEMATICA/controlli/stato.txt` (`stato` di un quiz); `migra` è provato in `scripts/test_statistiche.py` |
+| `quiz-domande` | `generatori/domande_cinematica.json` (esito dell'intervista) → `11_QUIZ_CINEMATICA/domande/domande_cinematica.json`, `domande/domande.xlsx` e `controlli/controllo_domande.txt` (`domande_xlsx.py`), varianti in `11_QUIZ_CINEMATICA/varianti/` |
+| `statistiche` | `01_VERIFICA_RETTE/statistiche/{A,B}/` (prova scritta: evidenze, indicatori, livelli, argomenti, affidabilità), `12_QUIZ_CINEMATICA_IMPORTATO/statistiche/` (quiz con distrattori), `14_VERIFICA_RETTE_IMPORTATA/statistiche/A/`; anche `08_QUIZ_*/statistiche/` e `09_QUIZ_*/statistiche/` |
+| `importa-punteggi` | `14_VERIFICA_RETTE_IMPORTATA/consegne/A/punteggi_prova.xlsx` (colonne del registro, colonna vuota, una colonna per alunno senza nomi), `12_QUIZ_CINEMATICA_IMPORTATO/consegne/` (lettere + riga «Variante» con `--chiavi`), `13_QUIZ_ESITI_IMPORTATO/consegne/` (solo 1/0, senza chiavi: nessun distrattore) |
+| `chiudi-prova`, `report-classe` | `_storico/storico.csv`, `_storico/storico.xlsx` (con grafico), `01_VERIFICA_RETTE/`, `12_*` e `14_*`: `controlli/chiusura.txt` e `statistiche/**/report_classe.md` |
+| `banca-domande` | `_banca/banca.xlsx` (difficoltà misurata) e `15_QUIZ_DALLA_BANCA/domande/domande.xlsx` (`banca.py componi`) |
+| `compila` | `genera_esempi.py` (`compila()`: due passate di `pdflatex`, pulizia, testo estratto in `controlli/`); sorgente non compilabile e comando effettivo in `LIMITI.md` |
+| `aiuto` | `_sintesi/sintesi_flusso.*` (sintesi stampabile di una pagina) |
 
 ## Mappa opzione → esempio
 
 | Opzione | Dove |
 |---|---|
-| Livelli 1/2/2A/3 e `--classe` | tutti i registri; `check_*.txt` mostra il controllo |
-| Griglie d'esame `--griglia matematica\|fisica\|mista` | `05_griglie_esame/{matematica,fisica,mista}/` |
-| Laboratorio di fisica (cinque voci) | `04_laboratorio_pendolo/` |
-| Prove adattate: tempo, formulario, derivazioni | `01_matematica_rette/` (`scaletta_adattata.md`, `derivazioni_adattata.json`) |
-| Quiz con indicatori, `--pesi`, `--soglia` | `06_quiz/02_quiz_fisica_indicatori/` |
-| Cartelle numerate, scelta della radice | `08_organizzazione_statistiche/radice/` |
-| Importazione dei punteggi: prova (`--formato`), quiz con chiavi, quiz 1/0 | `08_organizzazione_statistiche/radice/{03,04,05}_*/` |
-| Più versioni nella correzione | `correzione/A/` e `correzione/B/` (assegnazione descritta in `note_correzione.md`) |
+| Livelli 1/2/2A/3 e `--classe` | tutti i registri; `controlli/check_*.txt` mostra il controllo |
+| Griglie d'esame `--griglia matematica\|fisica\|mista` | `05_ESAME_MATEMATICA/`, `06_ESAME_FISICA/`, `07_ESAME_MISTA/` |
+| Laboratorio di fisica (cinque voci) | `04_LABORATORIO_PENDOLO/` |
+| Prove adattate: tempo, formulario, derivazioni | `01_VERIFICA_RETTE/` (`scalette/scaletta_A_TEMPO.md`, `registri/derivazioni_A_TEMPO.json`) |
+| Quiz con indicatori, `--pesi`, `--soglia` | `09_QUIZ_FISICA_INDICATORI/` |
+| Cartelle numerate, scelta della radice, importate | `radice/`, `12_*`, `13_*`, `14_*` |
+| Importazione dei punteggi: prova (`--formato`), quiz con chiavi, quiz 1/0 | `14_VERIFICA_RETTE_IMPORTATA/`, `12_QUIZ_CINEMATICA_IMPORTATO/`, `13_QUIZ_ESITI_IMPORTATO/` |
+| Più versioni nella correzione | `01_VERIFICA_RETTE/correzioni/A/` e `correzioni/B/` (assegnazione descritta in `note_correzione.md`) |
 
 ## Ciclo di lavoro dei file
 
-Lo `strumenti/manoscritto.py` (solo per gli esempi) simula la scrittura a mano. I testi delle prove, le evidenze, i correttori e i dati degli alunni fittizi (`correzione/elaborati.py`) sono sorgenti da mantenere; registri, PDF, Excel, scansioni ed esiti dei controlli si riscrivono con `genera_esempi.py`.
+I generatori sono in `generatori/` (non fanno parte dello schema delle cartelle): `manoscritto.py` simula la scrittura a mano, `elaborati.py` ha i dati degli alunni fittizi, `build_correzione.py`, `genera_esami.py`, `genera_quiz.py`, `genera_a3.py` e `genera_organizzazione.py` eseguono i flussi, `comune.py` crea le cartelle con lo schema della skill. I testi delle prove, le evidenze, i correttori e i dati degli alunni fittizi sono sorgenti da mantenere; registri, PDF, Excel, scansioni ed esiti dei controlli si riscrivono con `genera_esempi.py`.

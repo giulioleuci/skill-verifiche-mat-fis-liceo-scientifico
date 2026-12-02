@@ -20,6 +20,9 @@ write crea senza sovrascrivere; update conserva note per ID e blocca eliminazion
 di ID annotati o note in conflitto: archiviare e gestire esplicitamente le note
 nel registro prima di riprovare. Accorpamenti/separazioni richiedono nuovi ID e
 tracciamento esplicito della derivazione nella revisione.
+
+Uso: registro_xlsx.py write|update NN_NOME ID --classe basso|medio|alto   registri/evidenze_<ID>.json -> registri/registro_<ID>.xlsx
+     registro_xlsx.py check NN_NOME ID --classe basso|medio|alto
 """
 import argparse
 from collections import Counter
@@ -36,6 +39,8 @@ from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.utils.exceptions import InvalidFileException
+
+import cartelle
 
 
 COLS = ["ID evidenza", "Esercizio", "Punto/gruppo", "Indicatore", "Sigla argomento", "Max",
@@ -371,22 +376,24 @@ def main(argv=None):
     for name, description in (("write", "crea un nuovo registro senza sovrascrivere"),
                               ("update", "aggiorna esplicitamente e conserva le note per ID")):
         command = commands.add_parser(name, help=description)
-        command.add_argument("src", help="JSON delle evidenze con colonne COLS")
-        command.add_argument("dst", help="registro .xlsx")
+        command.add_argument("cartella", help="NN_NOME: legge registri/evidenze_<V>.json, scrive registri/registro_<V>.xlsx")
+        command.add_argument("versione", help="ID versione (A, B, A_DSA...)")
         command.add_argument("--classe", choices=sorted(BERSAGLIO), required=True, help="livello della classe")
         command.add_argument("--layout", choices=("merged", "flat"), default="merged",
                              help="formato Excel (default: merged; flat solo se richiesto)")
     command = commands.add_parser("check", help="valida schema, campi, evidenze, totale e livelli; stampa i riepiloghi per esercizio, indicatore, argomento e livello")
-    command.add_argument("path", help="registro .xlsx")
+    command.add_argument("cartella", help="NN_NOME: controlla registri/registro_<V>.xlsx")
+    command.add_argument("versione", help="ID versione (A, B, A_DSA...)")
     command.add_argument("--classe", choices=sorted(BERSAGLIO), required=True, help="livello della classe")
     for command in commands.choices.values():
         command.add_argument("--griglia", choices=sorted(GRIGLIE), help="griglia d'esame o ordinaria (default: rilevata dagli indicatori)")
     args = parser.parse_args(argv)
     try:
         if args.command == "check":
-            check(args.path, args.classe, args.griglia)
+            check(cartelle.percorso(args.cartella, "registro", args.versione), args.classe, args.griglia)
         else:
-            {"write": write, "update": update}[args.command](args.src, args.dst, args.classe, args.layout, args.griglia)
+            src, dst = (cartelle.percorso(args.cartella, r, args.versione, crea=True) for r in ("evidenze", "registro"))
+            {"write": write, "update": update}[args.command](src, dst, args.classe, args.layout, args.griglia)
     except (ValueError, OSError, BadZipFile, InvalidFileException, KeyError) as error:
         print(f"Errore: {error}", file=sys.stderr)
         return 1

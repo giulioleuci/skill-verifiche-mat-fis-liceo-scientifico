@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "tipo": "prova",
+  "origine": "generata",
+  "nome": "RECUPERO_RETTE",
+  "fase": "nuova",
+  "preferenze": {},
+  "versioni": {
+    "REC": {
+      "durata_minuti": 50,
+      "font": "Palatino",
+      "fase": "nuova"
+    }
+  }
+}

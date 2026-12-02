@@ -24,7 +24,7 @@ Assegna a ogni richiesta un livello di difficoltà 1/2/3 e segna `2A` le parti d
 
 Deriva il sorgente completo da [assets/modello_verifica.tex](../assets/modello_verifica.tex), conservando macro e struttura, e applica i vincoli del documento elencati sotto e le regole comuni di [latex](latex.md). La prova contiene solo consegne: nessuna soluzione, svolgimento o risultato, neppure nei commenti. Fanno eccezione i supporti generali esplicitamente confermati e i risultati intermedi scelti dal docente per i punti dipendenti: dichiarali come dati disponibili, senza spiegare il procedimento, e riporta queste scelte nel progetto e nel passaggio al correttore. Inserisci `\supportiprova{...}` dopo `\vfill`, in fondo alle consegne e prima degli identificativi, soltanto se approvato; omettilo se i supporti sono rifiutati. Non precompilare il template con i supporti e non incorporarvi soluzioni.
 
-Prima della consegna risolvi ogni punto e verifica con Python tutti i passaggi quantitativi. Conserva gli script ripetibili accanto alla prova, riferiti alla versione e con controlli leggibili sui risultati. Applica la revisione linguistica di SKILL.md.
+Prima della consegna risolvi ogni punto e verifica con Python tutti i passaggi quantitativi. Conserva gli script ripetibili in `calcoli/`, riferiti alla versione e con controlli leggibili sui risultati. Applica la revisione linguistica di SKILL.md.
 
 Compila con il motore effettivo e controlla PDF, testo, simboli, grafici, numerazione, rimandi e spazio per le risposte. Consegna sorgente e PDF verificato; se mancano dipendenze indica il limite e il comando, senza dichiarare una compilazione non eseguita.
 
@@ -56,7 +56,7 @@ Prima di proporre la variante, se la finalità non è già chiara, chiedi al doc
 
 Per le varianti ordinarie conserva tempi comparabili. Proponi, secondo la finalità, variazione numerica, contesto isomorfo, inversione di dati e incognite, quesiti equivalenti o una combinazione per esercizio. Non presumere che cambiare numeri garantisca equipollenza: risolvi i punti e confronta onere dei calcoli, dipendenze e tempi.
 
-Verifica con Python dati, domini, unità e risultati di ogni versione e conserva gli script accanto alle prove. Usa file e cartelle distinti con identificativi neutri; fila, materia e titolo non compaiono nelle prove stampate. I risultati intermedi seguono l’eccezione concordata. Riusa le scelte sui supporti già confermate per le versioni coperte; per aggiunte o modifiche mostra il nuovo elenco e attendi conferma. Aggiorna valori e risultati in tutte le versioni pertinenti e conserva le associazioni tra punti originari e derivati. Registra standard di riferimento, durata, font e revisione nel progetto.
+Verifica con Python dati, domini, unità e risultati di ogni versione e conserva gli script in `calcoli/`. I file di ogni versione hanno il suffisso `_<V>` ([cartelle](cartelle.md#2-percorso-non-quiz-tipo-prova)): scalette in `scalette/`, prove in `prove/`; gli ID versione sono neutri; fila, materia e titolo non compaiono nelle prove stampate. I risultati intermedi seguono l’eccezione concordata. Riusa le scelte sui supporti già confermate per le versioni coperte; per aggiunte o modifiche mostra il nuovo elenco e attendi conferma. Aggiorna valori e risultati in tutte le versioni pertinenti e conserva le associazioni tra punti originari e derivati. Registra standard di riferimento, durata, font e revisione nel progetto.
 
 ## 6. Recupero
 

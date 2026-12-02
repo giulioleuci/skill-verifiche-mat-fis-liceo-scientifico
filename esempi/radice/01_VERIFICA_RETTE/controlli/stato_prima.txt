@@ -1,0 +1,50 @@
+{
+  "A": {
+    "standard": null,
+    "durata_minuti": 100,
+    "font": "Palatino",
+    "fase": "chiusa",
+    "scaletta": "approvato",
+    "registro": "da revisionare"
+  },
+  "A_DSA": {
+    "standard": "A",
+    "durata_minuti": 100,
+    "font": "OpenDyslexic",
+    "fase": "chiusa",
+    "scaletta": "mancante",
+    "registro": "mancante"
+  },
+  "A_FLAT": {
+    "standard": "A",
+    "durata_minuti": 100,
+    "font": "Palatino",
+    "fase": "chiusa",
+    "scaletta": "mancante",
+    "registro": "da revisionare"
+  },
+  "A_REV1": {
+    "standard": null,
+    "durata_minuti": 100,
+    "font": "Palatino",
+    "fase": "chiusa",
+    "scaletta": "mancante",
+    "registro": "da revisionare"
+  },
+  "A_TEMPO": {
+    "standard": "A",
+    "durata_minuti": 85,
+    "font": "Palatino",
+    "fase": "chiusa",
+    "scaletta": "approvato",
+    "registro": "da riallineare"
+  },
+  "B": {
+    "standard": "A",
+    "durata_minuti": 100,
+    "font": "Palatino",
+    "fase": "chiusa",
+    "scaletta": "approvato",
+    "registro": "da riallineare"
+  }
+}

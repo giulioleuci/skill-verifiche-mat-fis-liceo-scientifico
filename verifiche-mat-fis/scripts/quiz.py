@@ -2,8 +2,12 @@
 """Quiz a scelta multipla: varianti randomizzate (genera) e correzione con statistiche (correggi).
 
 Adattato da https://github.com/giulioleuci/multiple-choice-randomizer-latex (GPL-3.0).
-Esempio: python scripts/quiz.py genera domande.xlsx --varianti 4
-         python scripts/quiz.py correggi
+Tutto lavora in una cartella NN_NOME di tipo quiz (cartelle.py nuova NOME --tipo quiz):
+  genera NN_NOME        domande/domande.xlsx -> varianti/, stampa/quiz_stampa.pdf, correzioni/risposte_studenti.xlsx (modello)
+  leggi NN_NOME         consegne/ (scansioni) -> correzioni/risposte_scansioni.xlsx e letture/
+  rivedi NN_NOME        editor nel browser delle letture
+  correggi NN_NOME      correzioni/risposte_*.xlsx -> correzioni/quiz_risultati.xlsx e statistiche/
+Esempio: python scripts/quiz.py genera 02_QUIZ_CINEMATICA --varianti 4
 """
 import argparse
 from collections import Counter
@@ -18,6 +22,7 @@ import sys
 from bisect import bisect_right
 from pathlib import Path
 
+import cartelle
 import omr
 import statistiche
 from correzione import voto  # voto in decimi dalla scala 1000, come le altre verifiche
@@ -235,15 +240,20 @@ def cmd_genera(a):
     base = [a.corretta, a.non_data, a.errata]
     nota = (f" $\\cdot$ risposta annullata: {fmt(a.annullata)}" if a.annullata is not None else "") \
         + (f" $\\cdot$ punteggio minimo: {fmt(a.minimo)}" if a.minimo is not None else "")
-    out = Path(a.out)
+    c = a.cartella
+    out = cartelle.percorso(c, "varianti", crea=True)
     if (out / "quiz_chiavi.json").exists():  # codici nuovi: i quiz gia' stampati non si potrebbero piu' correggere
-        sys.exit(f"{out / 'quiz_chiavi.json'} esiste già: usa un'altra --out. Se le varianti non sono ancora state stampate, "
-                 "il docente può cancellare la cartella e rigenerare.")
-    out.mkdir(parents=True, exist_ok=True)
+        sys.exit(f"{out / 'quiz_chiavi.json'} esiste già. Se le varianti non sono ancora state stampate, "
+                 "il docente può cancellare varianti/ e stampa/ e rigenerare.")
     pesi = parse_pesi(a.pesi) if a.pesi else None
-    varianti = crea_varianti(leggi_domande(a.domande), a.varianti, base, random.SystemRandom(), pesi)
+    domande = cartelle.percorso(c, "domande")
+    if not domande.is_file():
+        sys.exit(f"Manca {domande}: scrivi le domande con domande_xlsx.py (quiz-domande) o con banca.py componi")
+    varianti = crea_varianti(leggi_domande(domande), a.varianti, base, random.SystemRandom(), pesi)
     for v in varianti:
         v["foglio"] = omr.layout([len(q["alternative"]) for q in v["domande"]])
+    for v in varianti:  # stessa altezza in tutte: i quadrati si cercano prima di leggere il codice
+        v["foglio"]["h"] = max(w["foglio"]["h"] for w in varianti)
     if mx_ind(varianti[0]["domande"]):
         pesi = {i: round(1000 * q, 4) for i, q in zip(INDICATORI, quote(mx_ind(varianti[0]["domande"]))) if q}
         for v in varianti:
@@ -263,7 +273,7 @@ def cmd_genera(a):
     wb.save(out / "quiz_chiavi.xlsx")
     wb = Workbook()
     wb.active.append(["ID", "Codice"] + list(range(1, len(varianti[0]["domande"]) + 1)))
-    wb.save(out / "risposte_studenti.xlsx")
+    wb.save(cartelle.percorso(c, "correzioni", crea=True) / "risposte_studenti.xlsx")
     falliti, stampe = [], []
     for v in varianti:
         tex = out / f"quiz_{v['codice']}.tex"
@@ -281,8 +291,9 @@ def cmd_genera(a):
         (out / "quiz_chiavi.json").unlink()
         sys.exit(f"Compilazione fallita ({', '.join(falliti)}): correggi il testo delle domande (vedi i .log) e rilancia genera")
     if stampe:  # un solo file, varianti una dopo l'altra, pronto per la stampa
-        subprocess.run(["pdfunite", *map(str, stampe), str(out / "quiz_stampa.pdf")], check=True)
-        print("Stampa unica: quiz_stampa.pdf" + (" (fascicoli A3: fronte-retro, ribaltamento sul lato corto)" if any(s.stem.endswith("_A3") for s in stampe) else ""))
+        stampa = cartelle.percorso(c, "stampa", crea=True)
+        subprocess.run(["pdfunite", *map(str, stampe), str(stampa)], check=True)
+        print(f"Stampa unica: {stampa}" + (" (fascicoli A3: fronte-retro, ribaltamento sul lato corto)" if any(s.stem.endswith("_A3") for s in stampe) else ""))
     print(f"Codici variante: {', '.join(v['codice'] for v in varianti)}\nOutput in {out}/")
 
 
@@ -382,13 +393,13 @@ def distrattori(chiavi, studenti):
 
 
 def cmd_correggi(a):
-    out = Path(a.out)
-    chiavi = json.loads((out / "quiz_chiavi.json").read_text(encoding="utf-8"))
-    correggi(chiavi, a.risposte or out / "risposte_studenti.xlsx", a.soglia, Path(a.risultati or out))
+    chiavi = json.loads(cartelle.percorso(a.cartella, "chiavi").read_text(encoding="utf-8"))
+    dest = cartelle.percorso(a.cartella, "correzioni", crea=True)
+    correggi(chiavi, a.risposte or dest / "risposte_studenti.xlsx", a.soglia, dest, cartelle.percorso(a.cartella, "statistiche", crea=True))
 
 
-def correggi(chiavi, risposte, soglia, dest):
-    """Scrive in dest quiz_risultati.xlsx, statistiche_*.csv e statistiche.md."""
+def correggi(chiavi, risposte, soglia, dest, stat=None):
+    """Scrive quiz_risultati.xlsx in dest, statistiche_*.csv e statistiche.md in stat (default: dest)."""
     dest.mkdir(parents=True, exist_ok=True)
     soglia = soglia if soglia is not None else chiavi["soglia"]
     studenti = correggi_studenti(chiavi, risposte)
@@ -453,7 +464,7 @@ def correggi(chiavi, risposte, soglia, dest):
     if ind_tab:
         tab["indicatori"] = (["Indicatore", "Evidenze", "Max", "Media punti", "Media %", "Nota"], ind_tab)
     tab["distribuzione"] = (["Fascia %", "Studenti"], statistiche.fasce(perc))
-    statistiche.scrivi(dest, tab, "Statistiche del quiz")
+    statistiche.scrivi(stat or dest, tab, "Statistiche del quiz")
     print(f"{len(studenti)} studenti corretti, media {classe[1][1]}%. Risultati in {dest / 'quiz_risultati.xlsx'}")
 
 
@@ -491,10 +502,9 @@ def scrivi_letture(dest, L):
 def cmd_leggi(a):
     """Legge i fogli risposte scansionati: risposte_scansioni.xlsx + letture/ (immagini e letture.json per `rivedi`).
     Se le letture esistono gia' aggiunge solo i file nuovi (e rilegge quelli non riconosciuti): la revisione fatta resta."""
-    out = Path(a.out)
-    chiavi = json.loads((out / "quiz_chiavi.json").read_text(encoding="utf-8"))
+    chiavi = json.loads(cartelle.percorso(a.cartella, "chiavi").read_text(encoding="utf-8"))
     per_codice = {v["codice"]: v for v in chiavi["varianti"]}
-    dest = Path(a.risultati or a.out)  # le chiavi si leggono da --out, i risultati si scrivono in --risultati
+    dest = cartelle.percorso(a.cartella, "correzioni", crea=True)
     (dest / "letture").mkdir(parents=True, exist_ok=True)
     import cv2
     fonte = dest / "letture" / "letture.json"
@@ -503,7 +513,7 @@ def cmd_leggi(a):
     letti = {f["file"] for f in L["fogli"]}
     L["errori"] = [e for e in L["errori"] if e["file"] in letti]
     usati = {f["id"] for f in L["fogli"]} | {s(r[0]) for r in righe_a_mano(dest, L)}
-    file = sorted(p for p in Path(a.scansioni).rglob("*") if p.suffix.lower() in (".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff"))
+    file = sorted(p for p in cartelle.percorso(a.cartella, "consegne").rglob("*") if p.suffix.lower() in (".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff"))
     if letti:
         print(f"{sum(f.name in letti for f in file)} file già letti: saltati (la revisione resta; per rileggerne uno, rinominalo)")
     for f in (f for f in file if f.name not in letti):
@@ -521,8 +531,8 @@ def cmd_leggi(a):
                                "nome": f.stem.replace("_", " ") if len(fogli) == 1 else ""})
     scrivi_letture(dest, L)
     da_rivedere = sum(d["stato"] in ("proposta", "annullata") for f in L["fogli"] for d in f["domande"])
-    print(f"{len(L['fogli'])} fogli letti, {da_rivedere} domande da rivedere. Controlla e correggi con: quiz.py rivedi --out {a.out}"
-          + (f" --risultati {dest}" if a.risultati else "") + f"\nPoi: quiz.py correggi --risposte {dest}/risposte_scansioni.xlsx")
+    print(f"{len(L['fogli'])} fogli letti, {da_rivedere} domande da rivedere. Controlla e correggi con: quiz.py rivedi {a.cartella}"
+          + f"\nPoi: quiz.py correggi {a.cartella} --risposte {dest}/risposte_scansioni.xlsx")
 
 
 def applica_modifiche(L, m, lett):
@@ -552,7 +562,7 @@ def cmd_rivedi(a):
     import secrets
     import webbrowser
     from http.server import BaseHTTPRequestHandler, HTTPServer
-    dest = Path(a.risultati or a.out)
+    dest = cartelle.percorso(a.cartella, "correzioni", crea=True)
     lett = dest / "letture"
     if not (lett / "letture.json").exists():
         sys.exit(f"Manca {lett}/letture.json: esegui prima quiz.py leggi")
@@ -619,8 +629,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("genera", help="crea PDF delle varianti, chiavi e template risposte")
-    g.add_argument("domande", help="xlsx: un foglio per domanda; colonne 'Testo della domanda', 'Risposta corretta', 'Alternativa 1..'; "
-                   "facoltative 'Numero Colonne Alternative', 'Alternative fisse' (tutte, o N = le ultime N restano in coda), 'Punteggio corretta', 'Punteggio non data', 'Punteggio errata', 'Indicatore' (ANA/SVI/ARG/COM), 'Argomento'")
+    g.add_argument("cartella", help="NN_NOME del quiz: legge domande/domande.xlsx (un foglio per domanda; colonne 'Testo della domanda', 'Risposta corretta', "
+                   "'Alternativa 1..'; facoltative 'Numero Colonne Alternative', 'Alternative fisse' (tutte, o N = le ultime N restano in coda), "
+                   "'Punteggio corretta', 'Punteggio non data', 'Punteggio errata', 'Indicatore' (ANA/SVI/ARG/COM), 'Argomento')")
     g.add_argument("--varianti", type=int, default=2)
     g.add_argument("--corretta", type=float, default=4, help="punti risposta corretta (default 4)")
     g.add_argument("--non-data", type=float, default=1, help="punti risposta non data (default 1)")
@@ -629,23 +640,18 @@ def main():
     g.add_argument("--minimo", type=float, help="punteggio minimo del quiz (default: nessuno; con --errata negativa evita totali negativi)")
     g.add_argument("--soglia", type=float, default=0.58, help="soglia di sufficienza, frazione (default 0.58)")
     g.add_argument("--pesi", help="con colonna 'Indicatore': pesi su 1000, es. ANA=250,SVI=400,ARG=200,COM=150 (default: il profilo piu' frequente)")
-    g.add_argument("--out", default="quiz_out")
     g.add_argument("--no-pdf", action="store_true", help="scrive solo i .tex")
     g.set_defaults(f=cmd_genera)
-    l = sub.add_parser("leggi", help="legge i fogli risposte scansionati (OpenCV) e produce risposte_scansioni.xlsx")
-    l.add_argument("scansioni", help="cartella (o file) con PDF/immagini dei fogli risposte")
-    l.add_argument("--out", default="quiz_out", help="cartella con quiz_chiavi.json")
-    l.add_argument("--risultati", help="dove scrivere risposte_scansioni.xlsx e letture/ (default: --out)")
+    l = sub.add_parser("leggi", help="legge i fogli risposte in consegne/ (OpenCV) e produce correzioni/risposte_scansioni.xlsx")
+    l.add_argument("cartella")
     l.set_defaults(f=cmd_leggi)
     r = sub.add_parser("rivedi", help="editor nel browser delle letture: conferma le risposte proposte, correggi o segna a mano")
-    r.add_argument("--out", default="quiz_out", help="cartella con quiz_chiavi.json")
-    r.add_argument("--risultati", help="dove sta letture/ (default: --out)")
+    r.add_argument("cartella")
     r.add_argument("--no-browser", action="store_true", help="non aprire il browser")
     r.set_defaults(f=cmd_rivedi)
-    c = sub.add_parser("correggi", help="corregge risposte_studenti.xlsx e produce quiz_risultati.xlsx")
-    c.add_argument("--out", default="quiz_out", help="cartella con quiz_chiavi.json")
-    c.add_argument("--risultati", help="dove scrivere quiz_risultati.xlsx e statistiche (default: --out)")
-    c.add_argument("--risposte", help="default: <out>/risposte_studenti.xlsx")
+    c = sub.add_parser("correggi", help="corregge correzioni/risposte_studenti.xlsx e produce quiz_risultati.xlsx e statistiche/")
+    c.add_argument("cartella")
+    c.add_argument("--risposte", help="default: correzioni/risposte_studenti.xlsx")
     c.add_argument("--soglia", type=float, help="sovrascrive la soglia salvata da genera")
     c.set_defaults(f=cmd_correggi)
     a = p.parse_args()

@@ -11,14 +11,19 @@ import tempfile
 from pathlib import Path
 
 W, H = 210, 297
-MARKER = {"TL": (12, 12, 10), "TR": (198, 12, 6), "BR": (198, 285, 6), "BL": (12, 285, 6)}  # centro x, y, lato
+
 R, DX, DY = 2.3, 8, 8          # raggio cerchio, passo fra cerchi, passo fra righe
-X0, XMAX, Y0, YMAX = 16, 194, 84, 270
+X0, XMAX, Y0, YMAX = 16, 194, 72, 270
 PX = 8                          # pixel per mm nell'immagine raddrizzata
 PIENO, TRACCIA = 0.5, 0.15      # frazione di pixel scuri: cerchio annerito / traccia di correzione
 MARGINE = 2.5                   # cerchio annerito vale risposta se supera di 2,5 volte il secondo segno (gomma + nuova risposta); da tarare su scansioni reali
 LETTERE = "ABCDEFGHIJ"
 NOME, QR = [20, 33, 138, 45], [150, 18, 190, 58]  # caselle del nome e del QR, mm
+
+
+def marker(h):
+    """Quadrati di riferimento (centro x, y, lato) di un foglio alto h mm."""
+    return {"TL": (12, 12, 10), "TR": (198, 12, 6), "BR": (198, h - 12, 6), "BL": (12, h - 12, 6)}
 
 
 def layout(nalt):
@@ -33,13 +38,14 @@ def layout(nalt):
     for i, k in enumerate(nalt):
         x, y = X0 + (i // righe) * (larg + 6), Y0 + (i % righe) * DY
         bolle.append([[x + 14 + j * DX, y] for j in range(k)])
-    return {"righe": righe, "larg": larg, "bolle": bolle, "nome": NOME, "qr": QR}
+    return {"righe": righe, "larg": larg, "bolle": bolle, "nome": NOME, "qr": QR, "h": Y0 + (righe - 1) * DY + 21}
 
 
 def tikz(v):
-    """Pagina del foglio risposte: ultima e di numero pari (con una pagina bianca prima, se serve), cosi' il totale e' pari."""
+    """Foglio risposte (largo 210 mm, alto f["h"]): in coda all'ultima pagina se lo spazio basta, altrimenti su una pagina propria.
+    Il totale delle pagine resta pari (fronte-retro)."""
     f, t = v["foglio"], []
-    for x, y, s in MARKER.values():
+    for x, y, s in marker(f["h"]).values():
         t.append(f"\\fill ({x - s / 2},{y - s / 2}) rectangle ({x + s / 2},{y + s / 2});")
     t.append("\\node[anchor=west] at (24,20) {\\large\\textbf{Foglio risposte}};")
     t.append(f"\\node[anchor=west] at (24,25) {{\\small Codice: \\textbf{{{v['codice']}}}}};")
@@ -61,9 +67,13 @@ def tikz(v):
             t.append(f"\\fill[black!7] ({x - 2},{y - DY / 2}) rectangle ({x + f['larg'] - 3},{y + DY / 2});")
         t.append(f"\\node[anchor=east] at ({x + 8},{y}) {{\\small\\textbf{{{i + 1}}}}};")
         t += [f"\\draw[line width=0.5pt] ({bx},{by}) circle ({R}mm);" for bx, by in bolle]
-    return ("\\clearpage\\ifodd\\value{page}\\thispagestyle{empty}\\null\\clearpage\\fi\n\\thispagestyle{empty}\\null\n"
-            "\\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm]\n"
-            + "\n".join(t) + "\n\\end{tikzpicture}")
+    return ("\\par\\vspace{2mm}\\ifdim\\dimexpr\\pagegoal-\\pagetotal\\relax>" + f"{f['h'] + 4}mm\n"
+            "\\noindent\\tikz[remember picture,overlay]{\\node (HERE) at (0,0) {}; \\coordinate (ORG) at (current page.north west |- HERE);}"
+            f"\\rule[-{f['h']}mm]{{0pt}}{{{f['h']}mm}}\n"
+            "\\else\\clearpage\\thispagestyle{empty}\\null\\tikz[remember picture,overlay]{\\coordinate (ORG) at (current page.north west);}\\fi\n"
+            "\\begin{tikzpicture}[remember picture,overlay,shift={(ORG)},x=1mm,y=-1mm]\n"
+            + "\n".join(t) + "\n\\end{tikzpicture}\n"
+            "\\clearpage\\ifodd\\value{page}\\else\\thispagestyle{empty}\\null\\clearpage\\fi")
 
 
 # ------------------------------------------------------------------ lettura
@@ -81,8 +91,9 @@ def pagine(path):
         return [cv2.imread(str(p), cv2.IMREAD_GRAYSCALE) for p in sorted(Path(d).glob("p*.png"))]
 
 
-def _marker(g):
-    """Centri dei 4 quadrati (TL, TR, BR, BL) e dimensione, oppure None."""
+def _marker(g, hs):
+    """Centri dei 4 quadrati (TL, TR, BR, BL) e dimensione, oppure None: li cerca per geometria (rettangolo 186 x hs-24 mm),
+    perche' il foglio alto hs puo' stare in fondo a una pagina di testo."""
     import cv2
     h, w = g.shape
     s = min(w / W, h / H)
@@ -92,26 +103,27 @@ def _marker(g):
         x, y, cw, ch = cv2.boundingRect(c)
         if 0.8 <= cw / ch <= 1.25 and cv2.contourArea(c) / (cw * ch) > 0.85 and 4.5 * s <= cw <= 12.5 * s:
             cand.append((x + cw / 2, y + ch / 2, cw))
-    out = []
-    for cx, cy in ((0, 0), (w, 0), (w, h), (0, h)):
-        q = [c for c in cand if (c[0] < w / 2) == (cx == 0) and (c[1] < h / 2) == (cy == 0)]
-        if not q:
-            return None
-        out.append(min(q, key=lambda c: math.hypot(c[0] - cx, c[1] - cy)))
-    return out
+    L, A = 186 * s, (hs - 24) * s
+    for tl in cand:  # tolleranze: scala 6%, inclinazione 8%; i finder del QR sono quadrati pieni ma non formano il rettangolo
+        for tr in (c for c in cand if abs(c[0] - tl[0] - L) < .06 * L and abs(c[1] - tl[1]) < .08 * L):
+            for bl in (c for c in cand if abs(c[1] - tl[1] - A) < .06 * A and abs(c[0] - tl[0]) < .08 * A):
+                br = next((c for c in cand if math.hypot(c[0] - tr[0] - bl[0] + tl[0], c[1] - tr[1] - bl[1] + tl[1]) < .03 * L), None)
+                if br:
+                    return [tl, tr, br, bl]
+    return None
 
 
-def _raddrizza(g):
-    """Immagine raddrizzata a PX pixel/mm con TL in alto a sinistra, oppure None se non e' un foglio risposte."""
+def _raddrizza(g, hs):
+    """Immagine raddrizzata a PX pixel/mm (210 x hs mm) con TL in alto a sinistra, oppure None se non e' un foglio risposte."""
     import cv2
     import numpy as np
     for rot in (None, cv2.ROTATE_180):
         gg = g if rot is None else cv2.rotate(g, rot)
-        m = _marker(gg)
+        m = _marker(gg, hs)
         if m and m[0][2] > 1.3 * max(c[2] for c in m[1:]):
             src = np.float32([[c[0], c[1]] for c in m])
-            dst = np.float32([[x * PX, y * PX] for x, y, _ in MARKER.values()])
-            return cv2.warpPerspective(gg, cv2.getPerspectiveTransform(src, dst), (W * PX, H * PX), borderValue=255), gg
+            dst = np.float32([[x * PX, y * PX] for x, y, _ in marker(hs).values()])
+            return cv2.warpPerspective(gg, cv2.getPerspectiveTransform(src, dst), (W * PX, hs * PX), borderValue=255), gg
     return None
 
 
@@ -166,7 +178,7 @@ def leggi_bolle(w, bolle):
 
 def leggi_pagina(g, per_codice):
     """None se la pagina non e' un foglio risposte; altrimenti dict con codice, domande (stato, riempimenti, confidenza), immagini."""
-    rr = _raddrizza(g)
+    rr = _raddrizza(g, next(iter(per_codice.values()))["foglio"].get("h", H))  # senza "h": quiz stampati col foglio a pagina intera
     if rr is None:
         return None
     w, orig = rr
@@ -178,3 +190,12 @@ def leggi_pagina(g, per_codice):
         return res
     res["domande"] = leggi_bolle(w, per_codice[codice]["foglio"]["bolle"])
     return res
+
+
+def foglio_in_pagine(pag, hs, mm=200 / 25.4):
+    """(indice pagina, x, y in pixel dell'origine del foglio) fra le pagine rasterizzate a 200 dpi di `pagine()`; per test ed esempi."""
+    for i, g in enumerate(pag):
+        m = _marker(g, hs)
+        if m:
+            return i, m[0][0] - 12 * mm, m[0][1] - 12 * mm
+    raise ValueError("foglio risposte non trovato")

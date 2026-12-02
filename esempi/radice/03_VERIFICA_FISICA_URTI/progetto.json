@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "tipo": "prova",
+  "origine": "generata",
+  "nome": "VERIFICA_FISICA_URTI",
+  "fase": "nuova",
+  "preferenze": {},
+  "versioni": {
+    "A": {
+      "durata_minuti": 100,
+      "font": "Palatino",
+      "fase": "nuova"
+    }
+  }
+}

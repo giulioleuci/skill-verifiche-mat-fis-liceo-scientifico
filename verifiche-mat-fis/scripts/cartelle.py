@@ -1,38 +1,111 @@
 #!/usr/bin/env python3
-"""Cartelle numerate delle prove: NN_NOME (01_VERIFICA_RETTE, 02_QUIZ_CINEMATICA...), una sequenza unica per verifiche e quiz.
+"""Cartelle numerate delle prove (NN_NOME) e schema unico dei percorsi: tutti gli script ricavano i file da qui.
 
-Uso: cartelle.py nuova NOME --tipo prova|quiz|importata [--radice DIR]   crea la cartella successiva e stampa il percorso
-     cartelle.py elenco [--radice DIR]                                   tipo, fase e file dei risultati di ogni cartella
-La radice (default: cartella corrente) la sceglie il docente. Non rinumera mai le cartelle esistenti.
+Uso: cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice DIR]   crea la cartella successiva e stampa il percorso
+     cartelle.py elenco [--radice DIR]                                       tipo, fase e file di statistiche di ogni cartella
+     cartelle.py verifica NN_NOME                                            controlla lo schema (exit 1 se ci sono difformita')
+     cartelle.py migra NN_NOME [--versione V] [--applica]                    porta il vecchio layout a quello attuale (senza --applica: elenca soltanto)
+Tipo prova (verifiche, varianti, recuperi, laboratorio, griglie d'esame): file con suffisso _<V> (A, B, ASS, REC, A_DSA...).
+Tipo quiz: un solo quiz per cartella. --importata: solo punteggi anonimi del docente (nessun file generato dalla skill).
+Struttura e privacy: references/cartelle.md. La radice (default: cartella corrente) la sceglie il docente; non si rinumera mai.
 """
 import argparse
 import json
 import re
+import shutil
+import sys
 from pathlib import Path
 
-SOTTO = {"prova": ["scalette", "prove", "registri", "calcoli", "correttori", "consegne", "risultati"],
-         "quiz": ["varianti", "scansioni", "risultati"],
-         "importata": ["dati", "risultati"]}
-# file con i nomi (elaborati, scansioni, letture, voti, schede, correzioni.json): mai nel repository; di risultati/ solo gli anonimi
-RISERVATE = ("consegne/\nscansioni/\ndati/\nvarianti/risposte_studenti.xlsx\n"
-             "risultati/*\n!risultati/statistiche*\n!risultati/report_classe.md\n!risultati/punteggi_anonimi.csv\n")
+V = r"[A-Z0-9]+(?:_[A-Z0-9]+)*"  # ID versione: A, B, ASS, REC, A_DSA, A_TEMPO...
 NN = re.compile(r"^(\d{2,})_")
+LIBERA, PER_VERSIONE = "libera", "versione"
+
+# cartella -> nomi consentiti ({V} = ID versione), "libera" (qualunque file) o "versione" (sottocartelle <V>/ con contenuto libero)
+SCHEMA = {
+    "prova": {"scalette": ["scaletta_{V}.md"],
+              "prove": ["prova_{V}.tex", "prova_{V}.pdf"],
+              "registri": ["registro_{V}.xlsx", "evidenze_{V}.json", "derivazioni_{V}.json", "copertura_{V}.json"],
+              "correttori": ["correttore_{V}.tex", "correttore_{V}.pdf", "svolgimento_{V}.tex", "svolgimento_{V}.pdf"],
+              "calcoli": LIBERA, "controlli": LIBERA,
+              "consegne": PER_VERSIONE, "correzioni": PER_VERSIONE, "statistiche": PER_VERSIONE},
+    "quiz": {"domande": [r"domande\.xlsx", r"domande_[a-z0-9_]+\.json"],
+             "varianti": [r"quiz_[A-Z0-9]{4}\.(?:tex|pdf)", r"quiz_[A-Z0-9]{4}_A3\.(?:tex|pdf)", r"quiz_chiavi\.(?:json|xlsx)"],
+             "stampa": [r"quiz_stampa\.pdf"],
+             "controlli": LIBERA, "consegne": LIBERA, "correzioni": LIBERA, "statistiche": LIBERA},
+}
+# cartelle assenti nelle cartelle importate: nessun file generato dalla skill
+NON_IMPORTATA = {"prova": {"scalette", "prove", "correttori", "calcoli"}, "quiz": {"varianti", "stampa"}}
+
+# ruolo -> percorso relativo alla cartella ({V} = ID versione; nei quiz non c'e')
+RUOLI = {
+    "prova": {"scaletta": "scalette/scaletta_{V}.md", "prova": "prove/prova_{V}.tex", "prova_pdf": "prove/prova_{V}.pdf",
+              "registro": "registri/registro_{V}.xlsx", "evidenze": "registri/evidenze_{V}.json",
+              "derivazioni": "registri/derivazioni_{V}.json", "copertura": "registri/copertura_{V}.json",
+              "correttore": "correttori/correttore_{V}.tex", "svolgimento": "correttori/svolgimento_{V}.tex",
+              "calcoli": "calcoli", "controlli": "controlli",
+              "consegne": "consegne/{V}", "correzioni": "correzioni/{V}", "statistiche": "statistiche/{V}"},
+    "quiz": {"domande": "domande/domande.xlsx", "varianti": "varianti", "chiavi": "varianti/quiz_chiavi.json",
+             "stampa": "stampa/quiz_stampa.pdf", "controlli": "controlli", "consegne": "consegne",
+             "correzioni": "correzioni", "statistiche": "statistiche"},
+}
+# un solo percorso di file/cartella per ruolo e tipo; le cartelle per versione si creano alla prima scrittura
+RISERVATE = "consegne/\ncorrezioni/\n"  # nomi, scansioni, letture, voti: mai nel repository. statistiche/ e controlli/ sono anonimi
+
+
+def progetto(c):
+    c = Path(c)
+    p = c / "progetto.json"
+    if not NN.match(c.resolve().name) or not p.is_file():
+        sys.exit(f"{c}: non è una cartella NN_NOME della skill (manca progetto.json): crea la cartella con cartelle.py nuova")
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if d.get("schema") != 2 or d.get("tipo") not in SCHEMA:
+        sys.exit(f"{c}: progetto.json senza schema 2 o con tipo sconosciuto: usa cartelle.py migra")
+    return d
+
+
+def valida_versione(versione):
+    if not versione or not re.fullmatch(V, versione):
+        sys.exit(f"ID versione {versione!r} non valido: maiuscole, cifre e underscore (A, B, ASS, REC, A_DSA, A_TEMPO)")
+    return versione
+
+
+def percorso(c, ruolo, versione=None, crea=False):
+    """Percorso del ruolo nella cartella c. crea=True: crea la cartella (o quella che contiene il file)."""
+    tipo = progetto(c)["tipo"]
+    if ruolo not in RUOLI[tipo]:
+        sys.exit(f"Ruolo {ruolo!r} inesistente nelle cartelle di tipo {tipo}: {', '.join(RUOLI[tipo])}")
+    modello = RUOLI[tipo][ruolo]
+    if "{V}" in modello:
+        modello = modello.replace("{V}", valida_versione(versione))
+    p = Path(c) / modello
+    if crea:
+        (p if "." not in p.name else p.parent).mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def unita_statistiche(c):
+    """[(etichetta, cartella)] delle statistiche presenti: una per versione nelle prove, una sola nei quiz."""
+    c = Path(c)
+    if progetto(c)["tipo"] == "quiz":
+        return [(c.name, c / "statistiche")] if (c / "statistiche" / "statistiche_classe.csv").is_file() else []
+    return [(f"{c.name}/{d.name}", d) for d in sorted((c / "statistiche").glob("*")) if (d / "statistiche_classe.csv").is_file()]
 
 
 def prossima(radice):
     return max((int(m[1]) for d in Path(radice).iterdir() if d.is_dir() and (m := NN.match(d.name))), default=0) + 1
 
 
-def nuova(radice, nome, tipo):
+def nuova(radice, nome, tipo, importata=False):
     slug = re.sub(r"[^A-Z0-9]+", "_", nome.upper()).strip("_")
     if not slug:
         raise SystemExit("Nome vuoto")
     c = Path(radice) / f"{prossima(radice):02d}_{slug}"
-    for s in SOTTO[tipo]:
-        (c / s).mkdir(parents=True)
+    for s in SCHEMA[tipo]:
+        if not (importata and s in NON_IMPORTATA[tipo]):
+            (c / s).mkdir(parents=True)
     (c / ".gitignore").write_text(RISERVATE, encoding="utf-8")
-    (c / "progetto.json").write_text(json.dumps({"tipo": tipo, "nome": slug, "fase": "nuova", "preferenze": {}, "versioni": {}},
-                                                ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (c / "progetto.json").write_text(json.dumps({"schema": 2, "tipo": tipo, "origine": "importata" if importata else "generata", "nome": slug,
+                                                "fase": "nuova", "preferenze": {}, "versioni": {}}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return c
 
 
@@ -41,21 +114,139 @@ def elenco(radice):
     for d in sorted(p for p in Path(radice).iterdir() if p.is_dir() and NN.match(p.name)):
         p = json.loads((d / "progetto.json").read_text(encoding="utf-8")) if (d / "progetto.json").exists() else {}
         fasi = sorted({v["fase"] for v in p.get("versioni", {}).values() if "fase" in v}) or [p.get("fase", "?")]
-        ris = sorted(f.name for f in (d / "risultati").glob("*") if f.is_file()) if (d / "risultati").is_dir() else []
-        r.append({"cartella": d.name, "tipo": p.get("tipo", "prova"), "fase": ", ".join(fasi), "risultati": len(ris)})
+        st = sorted(f for f in (d / "statistiche").rglob("*") if f.is_file()) if (d / "statistiche").is_dir() else []
+        r.append({"cartella": d.name, "tipo": p.get("tipo", "prova"), "fase": ", ".join(fasi), "statistiche": len(st)})
     return r
+
+
+def verifica(c):
+    """Elenco di difformita' dallo schema (vuoto = cartella in regola)."""
+    c = Path(c)
+    d = progetto(c)
+    tipo, importata = d["tipo"], d.get("origine") == "importata"
+    schema = {k: v for k, v in SCHEMA[tipo].items() if not (importata and k in NON_IMPORTATA[tipo])}
+    versioni = set(d.get("versioni") or {})
+    errori = [f"versione {v}: ID non valido" for v in versioni if not re.fullmatch(V, v)]
+    for f in c.iterdir():
+        if f.is_file() and f.name not in ("progetto.json", ".gitignore"):
+            errori.append(f"{f.name}: file fuori schema nella radice della cartella")
+        elif f.is_dir() and f.name not in schema:
+            errori.append(f"{f.name}/: cartella fuori schema per il tipo {tipo}{' importato' if importata else ''}")
+    for nome, regola in schema.items():
+        cartella = c / nome
+        if not cartella.is_dir():
+            errori.append(f"{nome}/: cartella mancante")
+        elif regola == PER_VERSIONE:
+            for f in cartella.iterdir():
+                if not f.is_dir() or not re.fullmatch(V, f.name):
+                    errori.append(f"{nome}/{f.name}: atteso una sottocartella con ID versione")
+                elif versioni and f.name not in versioni:
+                    errori.append(f"{nome}/{f.name}/: versione non registrata in progetto.json")
+        elif regola != LIBERA:
+            for f in cartella.iterdir():
+                m = next((m for pat in regola if (m := re.fullmatch(pat.replace("{V}", f"(?P<v>{V})"), f.name))), None)
+                if not f.is_file() or not m:
+                    errori.append(f"{nome}/{f.name}: nome fuori schema")
+                elif "v" in m.groupdict() and versioni and m["v"] not in versioni:
+                    errori.append(f"{nome}/{f.name}: versione {m['v']} non registrata in progetto.json")
+    return errori
+
+
+def destinazione(rel, tipo, v):
+    """Dove va un file del vecchio layout (percorso relativo alla cartella); None se resta dov'e'."""
+    p, n = rel.parts, rel.name
+    if len(p) == 1 and n in ("progetto.json", ".gitignore"):
+        return None
+    top = p[0]
+    if tipo == "quiz":
+        if len(p) == 1:
+            return Path("domande" if n == "domande.xlsx" or re.fullmatch(r"domande_.*\.json", n) else "stampa" if n == "quiz_stampa.pdf"
+                        else "correzioni" if n.startswith(("anomalie", "leggi_", "valutazioni")) else "controlli") / n
+        if top in ("varianti", "quiz_out"):
+            sub = rel.relative_to(top)
+            if n == "quiz_stampa.pdf":
+                return Path("stampa") / n
+            if sub.parts[0] == "letture" or n.startswith(("risposte_", "quiz_risultati", "valutazioni", "anomalie", "leggi_")):
+                return Path("correzioni") / sub
+            if n.startswith("statistiche") or n == "report_classe.md":
+                return Path("statistiche") / sub
+            return Path("controlli" if n.endswith(".txt") else "varianti") / sub
+        if top in ("scansioni", "dati"):
+            return Path("consegne") / rel.relative_to(top)
+        if top == "risultati":
+            return Path("statistiche" if n.startswith("statistiche") or n == "report_classe.md" else "correzioni") / rel.relative_to(top)
+        if n == "quiz_stampa.pdf":
+            return Path("stampa") / n
+        return None
+    if top in ("scansioni", "dati"):
+        return Path("consegne") / v / rel.relative_to(top)
+    if top == "consegne" and len(p) > 1 and not re.fullmatch(V, p[1]):
+        return Path("consegne") / v / rel.relative_to(top)
+    if top == "risultati":
+        sotto = rel.relative_to(top)
+        stat = n.startswith("statistiche") or n in ("report_classe.md", "punteggi_anonimi.csv")
+        if stat:
+            return Path("statistiche") / v / sotto
+        if n in ("copertina.pdf", "Schede_complete.pdf", "Schede_complete_fronteretro.pdf"):
+            return Path("correzioni") / v / "fascicolo" / n
+        if n.endswith(".pdf"):  # schede degli alunni: `<Argomento>_<Cognome Nome>.pdf` diventa `<Cognome Nome>.pdf`
+            return Path("correzioni") / v / "schede" / n.split("_", 1)[-1]
+        return Path("controlli") / n if n.endswith(".txt") else Path("correzioni") / v / sotto
+    if len(p) == 1:
+        return Path("controlli") / n
+    return None
+
+
+def migra(c, versione=None, applica=False):
+    """Sposta i file del vecchio layout (risultati/, scansioni/, quiz_out/...) in quello nuovo. Restituisce [(da, a)]."""
+    c = Path(c)
+    d = json.loads((c / "progetto.json").read_text(encoding="utf-8")) if (c / "progetto.json").is_file() else {}
+    tipo = d.get("tipo", "prova")
+    v = valida_versione(versione or ("A" if tipo == "prova" else None)) if tipo == "prova" else None
+    mosse = []
+    for f in sorted(p for p in c.rglob("*") if p.is_file()):
+        rel = f.relative_to(c)
+        nuovo = destinazione(rel, tipo, v)
+        if nuovo and nuovo != rel:
+            mosse.append((rel, nuovo))
+    if applica:
+        for rel, nuovo in mosse:
+            (c / nuovo).parent.mkdir(parents=True, exist_ok=True)
+            if (c / nuovo).exists():
+                sys.exit(f"{nuovo} esiste già: migrazione interrotta, nulla da annullare oltre ai file già spostati")
+            shutil.move(c / rel, c / nuovo)
+        for s in sorted((p for p in c.rglob("*") if p.is_dir()), key=lambda p: -len(p.parts)):
+            if not any(s.iterdir()):
+                s.rmdir()
+        d.update({"schema": 2, "tipo": tipo, "origine": d.get("origine", "generata")})
+        (c / "progetto.json").write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (c / ".gitignore").write_text(RISERVATE, encoding="utf-8")
+        for s in SCHEMA[tipo]:
+            if not (d["origine"] == "importata" and s in NON_IMPORTATA[tipo]):
+                (c / s).mkdir(exist_ok=True)
+    return mosse
 
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = a.add_subparsers(dest="cmd", required=True)
     n = s.add_parser("nuova")
-    n.add_argument("nome"); n.add_argument("--tipo", choices=SOTTO, required=True)
+    n.add_argument("nome"); n.add_argument("--tipo", choices=SCHEMA, required=True); n.add_argument("--importata", action="store_true")
     s.add_parser("elenco")
     for x in s.choices.values():
         x.add_argument("--radice", default=".")
+    s.add_parser("verifica").add_argument("cartella")
+    m = s.add_parser("migra")
+    m.add_argument("cartella"); m.add_argument("--versione"); m.add_argument("--applica", action="store_true")
     x = a.parse_args()
     if x.cmd == "nuova":
-        print(nuova(x.radice, x.nome, x.tipo))
-    else:
+        print(nuova(x.radice, x.nome, x.tipo, x.importata))
+    elif x.cmd == "elenco":
         print(json.dumps(elenco(x.radice), ensure_ascii=False, indent=2))
+    elif x.cmd == "verifica":
+        e = verifica(x.cartella)
+        print("\n".join(e) if e else "Struttura in regola")
+        sys.exit(1 if e else 0)
+    else:
+        mosse = migra(x.cartella, x.versione, x.applica)
+        print("\n".join(f"{da} -> {a}" for da, a in mosse) or "Nulla da spostare", *(["(solo elenco: usa --applica per spostare)"] if mosse and not x.applica else []), sep="\n")

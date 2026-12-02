@@ -1,0 +1,190 @@
+\documentclass[a4paper,10pt]{exam}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+
+% --- TIPOGRAFIA: stessa del modello canonico ---
+\usepackage{newpxtext}
+\usepackage{newpxmath}
+\usepackage{microtype}
+
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{physics}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage[table]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{qrcode}
+
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+\newcommand{\um}[2]{\SI[output-decimal-marker={,}]{#1}{#2}}
+
+\geometry{top=1.6cm,bottom=1.0cm,left=0.8cm,right=0.8cm,headsep=0.3cm}
+
+% INTESTAZIONE: solo punteggi e codice variante (deroga al divieto di fila, solo per i quiz).
+\pagestyle{headandfoot}
+\firstpageheader{}{\small Punti per risposta corretta: 4 $\cdot$ non data: 1 $\cdot$ errata: 0}{\scriptsize Codice: \textbf{8UF2}}
+\runningheader{}{\small Punti per risposta corretta: 4 $\cdot$ non data: 1 $\cdot$ errata: 0}{\scriptsize Codice: \textbf{8UF2}}
+\firstpagefooter{}{\scriptsize Pagina \thepage\ di \numpages}{}
+\runningfooter{}{\scriptsize Pagina \thepage\ di \numpages}{}
+
+% --- STILE MONOCROMATICO ---
+\newcommand{\badgeQ}[1]{%
+  \tikz[baseline=(char.base)]{%
+    \node[shape=rectangle, rounded corners=2pt, fill=gray!15, draw=gray!40, line width=0.4pt, inner sep=2.5pt, minimum width=1.6em] (char) {\small\textbf{#1}};%
+  }%
+}
+\renewcommand{\questionlabel}{\badgeQ{\thequestion}\enspace}
+\renewcommand{\choicelabel}{\textbf{\Alph{choice}}\enspace}
+\newcommand{\cbox}{\ensuremath{\vcenter{\hbox{\tikz{\draw[black!75, line width=0.5pt, rounded corners=1.2pt] (0,0) rectangle (3.0mm, 3.0mm);}}}}}
+
+\tcbset{
+  istruzionibox/.style={
+    colback=gray!6, colframe=gray!30, arc=2pt, boxrule=0.5pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt, fontupper=\small
+  }
+}
+
+\begin{document}
+\begin{tcolorbox}[istruzionibox]
+È consentito l'uso di penne nere o blu (non è consentito l'uso del lapis e del bianchetto).
+È consentito l'uso della calcolatrice scientifica non grafica.
+Per ogni domanda una sola risposta è corretta. Le risposte si danno sul foglio risposte (in fondo al quiz): annerire completamente il cerchio scelto; per annullare una risposta annerire due o più cerchi. Le correzioni non sono ammesse e valgono come risposta non data.
+\end{tcolorbox}
+
+\vspace{2mm}
+\noindent
+\textbf{Cognome e Nome:}\enspace\hrulefill\hspace{1cm}%
+\textbf{Classe:}\enspace\makebox[2.5cm]{\hrulefill}\hspace{1cm}%
+\textbf{Data:}\enspace\makebox[2.5cm]{\hrulefill}
+
+\vspace{2mm}
+\begin{questions}
+\question Nel moto rettilineo uniforme il grafico spazio-tempo è:
+\vspace{0.2em}
+\begin{choices}
+\choice una parabola
+\choice un'iperbole
+\choice una retta inclinata
+\choice una retta orizzontale
+\end{choices}
+
+\question Un corpo parte da fermo con accelerazione $\SI{2}{m/s^2}$. Dopo $\SI{5}{s}$ la velocità è:
+\vspace{0.2em}
+\begin{multicols}{2}
+\begin{choices}
+\choice $\SI{7}{m/s}$
+\choice $\SI{2.5}{m/s}$
+\choice $\SI{25}{m/s}$
+\choice $\SI{10}{m/s}$
+\end{choices}
+\end{multicols}
+
+\question Con la stessa accelerazione $\SI{2}{m/s^2}$ da fermo, lo spazio percorso in $\SI{5}{s}$ è:
+\vspace{0.2em}
+\begin{multicols}{2}
+\begin{choices}
+\choice $\SI{25}{m}$
+\choice $\SI{10}{m}$
+\choice $\SI{12.5}{m}$
+\choice $\SI{50}{m}$
+\end{choices}
+\end{multicols}
+
+\question Un'auto percorre $\SI{120}{km}$ in $\SI{2}{h}$. La velocità media è:
+\vspace{0.2em}
+\begin{multicols}{2}
+\begin{choices}
+\choice $\SI{60}{km/h}$
+\choice $\SI{122}{km/h}$
+\choice $\SI{240}{km/h}$
+\choice $\SI{30}{km/h}$
+\end{choices}
+\end{multicols}
+
+\question Quale grandezza si misura in $\si{m/s^2}$?
+\vspace{0.2em}
+\begin{choices}
+\choice la velocità
+\choice l'accelerazione
+\choice la potenza
+\choice lo spostamento
+\end{choices}
+
+\question Un grafico velocità-tempo è una retta orizzontale: il moto è:
+\vspace{0.2em}
+\begin{choices}
+\choice circolare
+\choice fermo
+\choice uniforme
+\choice uniformemente accelerato
+\end{choices}
+
+\end{questions}
+
+\par\vspace{2mm}\ifdim\dimexpr\pagegoal-\pagetotal\relax>105mm
+\noindent\tikz[remember picture,overlay]{\node (HERE) at (0,0) {}; \coordinate (ORG) at (current page.north west |- HERE);}\rule[-101mm]{0pt}{101mm}
+\else\clearpage\thispagestyle{empty}\null\tikz[remember picture,overlay]{\coordinate (ORG) at (current page.north west);}\fi
+\begin{tikzpicture}[remember picture,overlay,shift={(ORG)},x=1mm,y=-1mm]
+\fill (7.0,7.0) rectangle (17.0,17.0);
+\fill (195.0,9.0) rectangle (201.0,15.0);
+\fill (195.0,86.0) rectangle (201.0,92.0);
+\fill (9.0,86.0) rectangle (15.0,92.0);
+\node[anchor=west] at (24,20) {\large\textbf{Foglio risposte}};
+\node[anchor=west] at (24,25) {\small Codice: \textbf{8UF2}};
+\node[anchor=west] at (20,31) {\scriptsize Cognome e Nome (stampatello)};
+\draw[line width=0.5pt] (20,33) rectangle (138,45);
+\node[anchor=north west,inner sep=0] at (150,18) {\qrcode[height=36mm,level=M]{QZ-8UF2}};
+\node[anchor=north west,text width=125mm,align=justify] at (20,49) {\scriptsize Annerisci completamente il cerchio della risposta scelta con penna nera o blu. Per annullare una risposta annerisci due o più cerchi della domanda. Le correzioni non sono ammesse: cerchi cancellati, coperti o anneriti in parte possono rendere la domanda non data. Non fare segni fuori dai cerchi.};
+\node at (30,65) {\small\textbf{A}};
+\node at (38,65) {\small\textbf{B}};
+\node at (46,65) {\small\textbf{C}};
+\node at (54,65) {\small\textbf{D}};
+\node at (82,65) {\small\textbf{A}};
+\node at (90,65) {\small\textbf{B}};
+\node at (98,65) {\small\textbf{C}};
+\node at (106,65) {\small\textbf{D}};
+\node at (134,65) {\small\textbf{A}};
+\node at (142,65) {\small\textbf{B}};
+\node at (150,65) {\small\textbf{C}};
+\node at (158,65) {\small\textbf{D}};
+\fill[black!7] (14,68.0) rectangle (59,76.0);
+\node[anchor=east] at (24,72) {\small\textbf{1}};
+\draw[line width=0.5pt] (30,72) circle (2.3mm);
+\draw[line width=0.5pt] (38,72) circle (2.3mm);
+\draw[line width=0.5pt] (46,72) circle (2.3mm);
+\draw[line width=0.5pt] (54,72) circle (2.3mm);
+\node[anchor=east] at (24,80) {\small\textbf{2}};
+\draw[line width=0.5pt] (30,80) circle (2.3mm);
+\draw[line width=0.5pt] (38,80) circle (2.3mm);
+\draw[line width=0.5pt] (46,80) circle (2.3mm);
+\draw[line width=0.5pt] (54,80) circle (2.3mm);
+\fill[black!7] (66,68.0) rectangle (111,76.0);
+\node[anchor=east] at (76,72) {\small\textbf{3}};
+\draw[line width=0.5pt] (82,72) circle (2.3mm);
+\draw[line width=0.5pt] (90,72) circle (2.3mm);
+\draw[line width=0.5pt] (98,72) circle (2.3mm);
+\draw[line width=0.5pt] (106,72) circle (2.3mm);
+\node[anchor=east] at (76,80) {\small\textbf{4}};
+\draw[line width=0.5pt] (82,80) circle (2.3mm);
+\draw[line width=0.5pt] (90,80) circle (2.3mm);
+\draw[line width=0.5pt] (98,80) circle (2.3mm);
+\draw[line width=0.5pt] (106,80) circle (2.3mm);
+\fill[black!7] (118,68.0) rectangle (163,76.0);
+\node[anchor=east] at (128,72) {\small\textbf{5}};
+\draw[line width=0.5pt] (134,72) circle (2.3mm);
+\draw[line width=0.5pt] (142,72) circle (2.3mm);
+\draw[line width=0.5pt] (150,72) circle (2.3mm);
+\draw[line width=0.5pt] (158,72) circle (2.3mm);
+\node[anchor=east] at (128,80) {\small\textbf{6}};
+\draw[line width=0.5pt] (134,80) circle (2.3mm);
+\draw[line width=0.5pt] (142,80) circle (2.3mm);
+\draw[line width=0.5pt] (150,80) circle (2.3mm);
+\draw[line width=0.5pt] (158,80) circle (2.3mm);
+\end{tikzpicture}
+\clearpage\ifodd\value{page}\else\thispagestyle{empty}\null\clearpage\fi
+\end{document}

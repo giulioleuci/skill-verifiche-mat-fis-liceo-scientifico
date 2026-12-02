@@ -1,0 +1,6 @@
+{
+  "revisione": {
+    "sha256": "d6d11388cf734dad7fc3f249e6c578126ac594fb3e88a04dc02b3a0aa97807e4",
+    "contesto": "2ee82f30ebd3f3a5b01d9f4260d610beb197d53609e9019eb66d5850398ddb5f"
+  }
+}

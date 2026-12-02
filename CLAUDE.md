@@ -18,7 +18,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
     - `criteri_disciplinari.md`: macro-aree, pesi per anno, livelli di difficoltà (1/2/3) e relative soglie.
     - `griglia_valutazione.md`: indicatori ANA/SVI/ARG/COM con fasce di livello e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista (ANA/IND/SVI/ARG, ANA/SVI/DAT/ARG) su 1000.
     - `generatore.md`: flusso di generazione prove, scaletta, varianti e recuperi.
-    - `cartelle.md`: cartelle numerate `NN_NOME` e privacy; `statistiche.md`: statistiche, importazione, storico, report; `quiz_domande.md`: intervista per `domande.xlsx` e banca.
+    - `cartelle.md`: schema unico dei percorsi (non-quiz e quiz) di ogni cartella numerata `NN_NOME`, tabelle comando → cartella e privacy; `statistiche.md`: statistiche, importazione, storico, report; `quiz_domande.md`: intervista per `domande.xlsx` e banca.
     - `correttore.md`: estrazione evidenze, validazione del registro e correttore LaTeX.
     - `progetto.py` / `progetto.md`: ciclo di vita del progetto, tracciamento versioni e matrici di copertura.
     - `correzione.md`: correzione di elaborati scansionati, schede per alunno, conversione in decimi e riepilogo.
@@ -35,13 +35,13 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
     - `rivedi/`: editor delle letture dei quiz nel browser (`rivedi.html`, `rivedi.ts` e `rivedi.js` compilato: dopo ogni modifica al `.ts` esegui `npx -p typescript tsc -p verifiche-mat-fis/assets/rivedi` e versiona anche il `.js`; nessuna dipendenza a runtime).
   - `scripts/`: utility Python a supporto:
     - `registro_xlsx.py`: generazione, formattazione dark `#1C1C1C`, validazione (`check`) e aggiornamento (`update`) del registro evidenze.
-    - `progetto.py`: gestione stati, log revisioni, approvazioni e matrice di copertura.
+    - `progetto.py`: registrazione delle versioni, stati, log revisioni, approvazioni e matrice di copertura (prende `NN_NOME`).
     - `correzione.py`: punti per evidenza, voto in decimi (passo 0,25, minimo 2) e riepilogo Excel di classe.
     - `fascicolo.py`: copertina e schede unite in `Schede_complete*.pdf` (anche fronte-retro) con pdflatex e pdfpages.
     - `quiz.py`: creazione varianti con foglio risposte a cerchi (`genera`, con `--annullata`, `--minimo` e colonna `Alternative fisse`; non sovrascrive `quiz_chiavi.json`), lettura delle scansioni con risposte proposte e confidenza (`leggi`, rilanciabile: aggiunge solo i file nuovi), editor nel browser (`rivedi`, server locale con `assets/rivedi/`, anche scelta del codice se il QR non si legge) e reportistica statistica (`correggi`).
     - `statistiche.py`: statistiche comuni (descrittive, difficoltà, discriminazione, affidabilità, segnalazioni), storico (`chiudi`) e report di classe (`report`).
     - `importa.py`: punteggi anonimi del docente (una colonna per alunno) per prove scritte e quiz.
-    - `cartelle.py`: cartelle numerate `NN_NOME` (`nuova`, `elenco`). `banca.py`: banca delle domande. `domande_xlsx.py`: scrittura e controllo di `domande.xlsx`.
+    - `cartelle.py`: schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e cartelle numerate `NN_NOME` (`nuova`, `elenco`, `verifica`, `migra`); tutti gli script prendono `NN_NOME` (e l'ID versione) e non accettano percorsi liberi. `banca.py`: banca delle domande. `domande_xlsx.py`: scrittura e controllo di `domande.xlsx`.
     - `test_statistiche.py`: test di regressione di cartelle, statistiche, importazione, banca e domande.
     - `omr.py`: geometria del foglio risposte, TikZ e lettura OpenCV (quadrati di riferimento, QR, riempimento dei cerchi).
     - `test_quiz.py`, `test_livelli.py`, `test_correzione.py`: test di regressione delle utility.
@@ -49,7 +49,8 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 - `esempi/`: flussi completi di esempio per ogni comando e opzione della skill, con alunni fittizi (non fa parte della skill né del pacchetto plugin).
   - `README.md`: mappa comando → cartella/file e opzione → esempio; `LIMITI.md`: limiti noti (font assenti, scansioni simulate).
   - `genera_esempi.py`: rigenera tutto eseguendo gli script reali della skill e compilando i sorgenti; si ferma se un comando di `SKILL.md` manca nel README degli esempi.
-  - `01_matematica_rette/` (verifica standard, Fila B per assenti, prova adattata, registri, revisione, stato/confronta/copertura, correttore, svolgimento, correzione `correggi` con scansioni scritte a mano), `02_recupero_matematica/`, `03_fisica_urti/`, `04_laboratorio_pendolo/`, `05_griglie_esame/` (matematica, fisica, mista), `06_quiz/` (con scansioni, con indicatori), `07_aiuto_sintesi_flusso/`, `08_organizzazione_statistiche/` (cartelle `NN_NOME`, domande del quiz, importazione di punteggi anonimi, statistiche, storico, report, banca), `strumenti/manoscritto.py` (simulazione di scrittura a mano, solo per gli esempi).
+  - `radice/`: una sola radice con le cartelle `NN_NOME` degli esempi, nello schema della skill: `01_VERIFICA_RETTE` (verifica standard, Fila B per assenti, prova adattata, registri, revisione, stato/confronta/copertura, correttore, svolgimento, correzione `correggi` con scansioni scritte a mano), `02_RECUPERO_RETTE`, `03_VERIFICA_FISICA_URTI`, `04_LABORATORIO_PENDOLO`, `05_ESAME_MATEMATICA`, `06_ESAME_FISICA`, `07_ESAME_MISTA` (griglie d'esame), `08_QUIZ_MATEMATICA_SCANSIONI`, `09_QUIZ_FISICA_INDICATORI`, `10_QUIZ_A3_FASCICOLO`, `11`-`15` (domande del quiz, importazione di punteggi anonimi, quiz dalla banca), più `_storico/`, `_banca/` e `_sintesi/` (sintesi del flusso).
+  - `generatori/`: script degli esempi (non fanno parte dello schema): `comune.py`, `genera_*.py`, `build_correzione.py`, `elaborati.py` (dati fittizi), `manoscritto.py` (simulazione di scrittura a mano, solo per gli esempi).
 - `installa-verifiche-mat-fis.sh`: script bash/python per installare o aggiornare la skill nei path utente standard (`~/.claude/skills`, `~/.codex/skills`, `~/.config/opencode/skills`, `~/.agents/skills`) o creare il pacchetto `--plugin`.
 - `README.md`: documentazione utente e panoramica della skill.
 
@@ -72,7 +73,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
   ```
 - **Validazione registri Excel**:
   ```bash
-  python3 verifiche-mat-fis/scripts/registro_xlsx.py check percorso/registro_evidenze.xlsx
+  python3 verifiche-mat-fis/scripts/registro_xlsx.py check NN_NOME A --classe medio
   ```
 - **Compilazione LaTeX**:
   - Motore predefinito: `pdflatex` (due passate per riferimenti e paginazione).
@@ -94,13 +95,13 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 `esempi/` deve coprire **tutte** le operazioni possibili della skill, comprese quelle del docente (modifiche del registro, approvazioni, note) e le scansioni degli alunni (scritte a mano simulate, con errori). Ogni modifica a `verifiche-mat-fis/` richiede, nello stesso commit:
 
 1. **Nuovo comando, opzione o formato** (SKILL.md, script, template): aggiungi o estendi un esempio in `esempi/`, con sorgenti, file generati e riga nelle tabelle di `esempi/README.md`. `genera_esempi.py` fallisce se un comando della tabella di `SKILL.md` non compare nel README degli esempi.
-2. **Modifica di template, preambolo LaTeX, schemi (registro, `progetto.json`, `correzioni.json`, chiavi quiz) o regole di valutazione**: aggiorna i sorgenti degli esempi interessati (prove, correttori, evidenze, dati in `correzione/elaborati.py`) perché seguano i nuovi template e le nuove regole.
-3. Esegui `python3 esempi/genera_esempi.py` e fai commit anche dei file rigenerati; controlla a vista almeno un PDF e una scheda per le parti toccate.
+2. **Modifica di template, preambolo LaTeX, schemi (registro, `progetto.json`, `correzioni.json`, chiavi quiz) o regole di valutazione**: aggiorna i sorgenti degli esempi interessati (prove, correttori, evidenze, dati in `esempi/generatori/elaborati.py`) perché seguano i nuovi template e le nuove regole.
+3. Esegui `python3 esempi/genera_esempi.py` (esegue anche `cartelle.py verifica` su ogni cartella degli esempi) e fai commit anche dei file rigenerati; controlla a vista almeno un PDF e una scheda per le parti toccate.
 4. Rimozione o rinomina di un comando: elimina o rinomina il relativo esempio e la riga del README.
 5. Solo dati fittizi: nessun nome reale di alunni negli esempi.
 
 ## Gestione Git e Privacy
 
 - **Messaggi di commit**: in italiano, in forma imperativa breve (es. `Aggiungi supporto a ...`, `Correggi validazione ...`).
-- **Privacy e Dati Personali**: mai versionare né registrare dati sensibili o nomi reali di studenti; la correzione usa nomi solo nelle cartelle locali del docente, i test usano alunni fittizi.
+- **Privacy e Dati Personali**: mai versionare né registrare dati sensibili o nomi reali di studenti; la correzione di elaborati letti a vista usa solo codici (`S01`): il docente oscura i nomi dalle scansioni prima di lanciare la skill (DM MIM 215/2026, vedi `cartelle.md` §5 e README); i nomi sono ammessi solo nelle cartelle locali del docente e in flussi solo locali (`quiz.py`), senza che l'agente apra quei file. I test usano alunni fittizi.
 - **Sorgente unica**: modificare sempre i file all'interno di `verifiche-mat-fis/`. Eventuali pacchetti plugin o zip distributivi devono essere generati solo tramite `installa-verifiche-mat-fis.sh --plugin`.

@@ -14,7 +14,7 @@ Identifica comando, materia e anno dal contesto prima di caricare riferimenti; p
 
 Non fissare durata, livello, programma svolto o percentuali come valori automatici. Riassumi il contesto e prosegui soltanto sulle parti che non dipendono da informazioni ancora da chiarire.
 
-Risolvi ogni punto con metodi consentiti per quella classe. Riproduci tutti i passaggi quantitativi con Python, confrontali con la soluzione e conserva gli script accanto alla prova/versione. Acquisisci costanti, formule, formulari e mappe concettuali effettivamente disponibili: non premiare il richiamo autonomo di ciò che è già fornito e non penalizzare l’uso dei supporti consentiti; valuta le azioni ancora richieste. I risultati intermedi già forniti nel testo sono dati disponibili: non valutarli come scelte autonome.
+Risolvi ogni punto con metodi consentiti per quella classe. Riproduci tutti i passaggi quantitativi con Python, confrontali con la soluzione e conserva gli script in `calcoli/` della prova, riferiti alla versione. Acquisisci costanti, formule, formulari e mappe concettuali effettivamente disponibili: non premiare il richiamo autonomo di ciò che è già fornito e non penalizzare l’uso dei supporti consentiti; valuta le azioni ancora richieste. I risultati intermedi già forniti nel testo sono dati disponibili: non valutarli come scelte autonome.
 
 ## 2. Costruzione delle evidenze
 
@@ -73,7 +73,7 @@ COM valuta lo stesso errore ripetuto una volta per evidenza; nessuna detrazione 
 
 ## 6. Registro Excel prima del LaTeX
 
-Mostra la proposta con i riepiloghi per esercizio, indicatore e sigla argomento; offri la calibrazione Base solo come controllo facoltativo (§10). Genera inizialmente soltanto `registro_evidenze.xlsx`, una riga per evidenza, con questi campi logici:
+Mostra la proposta con i riepiloghi per esercizio, indicatore e sigla argomento; offri la calibrazione Base solo come controllo facoltativo (§10). Genera inizialmente soltanto `registri/registro_<V>.xlsx` (partendo da `registri/evidenze_<V>.json`), una riga per evidenza, con questi campi logici:
 
 `ID evidenza`, `Esercizio`, `Punto/gruppo`, `Indicatore`, `Sigla argomento`, `Max`, `% esercizio`, `% verifica`, `Descrizione evidenza`, `Nome completo argomento`, `Livello`, `Note utente`.
 
@@ -85,10 +85,10 @@ Dalla radice della skill (richiede `openpyxl`):
 
 | Comando | Effetto |
 |---|---|
-| `python scripts/registro_xlsx.py write evidenze.json percorso/registro_evidenze.xlsx --classe medio` | Crea il registro; rifiuta destinazioni esistenti. |
-| `python scripts/registro_xlsx.py check percorso/registro_evidenze.xlsx --classe medio` | Valida schema, campi, totale e livelli e stampa i riepiloghi per esercizio, indicatore, sigla argomento e livello. |
-| `python scripts/registro_xlsx.py write evidenze.json percorso/registro_evidenze.xlsx --classe medio --griglia fisica` | Solo per le griglie d'esame su richiesta (`matematica`, `fisica`, `mista`): impone i massimi per indicatore: matematica ANA 250, IND 300, SVI 250, ARG 200; fisica e mista ANA 250, SVI 300, DAT 250, ARG 200. `check` e `update` accettano la stessa opzione; senza, IND o DAT rilevano la griglia. |
-| `python scripts/registro_xlsx.py update evidenze.json percorso/registro_evidenze.xlsx --classe medio` | Solo per aggiornamenti espliciti: conserva le note per ID e rifiuta eliminazioni di evidenze annotate o note in conflitto. |
+| `python scripts/registro_xlsx.py write NN_NOME V --classe medio` | Crea `registri/registro_<V>.xlsx` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti. |
+| `python scripts/registro_xlsx.py check NN_NOME V --classe medio` | Valida schema, campi, totale e livelli e stampa i riepiloghi per esercizio, indicatore, sigla argomento e livello. |
+| `python scripts/registro_xlsx.py write NN_NOME V --classe medio --griglia fisica` | Solo per le griglie d'esame su richiesta (`matematica`, `fisica`, `mista`): impone i massimi per indicatore: matematica ANA 250, IND 300, SVI 250, ARG 200; fisica e mista ANA 250, SVI 300, DAT 250, ARG 200. `check` e `update` accettano la stessa opzione; senza, IND o DAT rilevano la griglia. |
+| `python scripts/registro_xlsx.py update NN_NOME V --classe medio` | Solo per aggiornamenti espliciti: conserva le note per ID e rifiuta eliminazioni di evidenze annotate o note in conflitto. |
 
 Gli input sono validati prima della sostituzione atomica del file; i formati non riconosciuti sono rifiutati. Non aggirare gli errori riscrivendo il registro a mano. Se una rinumerazione cambia il significato di un ID annotato, non usare `update`: conserva il registro precedente, associa le note alle azioni tramite la mappa delle revisioni, crea un nuovo registro con `write` e controlla a mano note e riferimenti.
 
@@ -102,13 +102,13 @@ Anche se ricevi tutte le versioni insieme, fai revisionare e approvare prima i r
 
 Applica i criteri comuni per [varianti e prove adattate](generatore.md#5-varianti-ordinarie). Segui il testo ricevuto senza riscriverlo: se non mantiene gli stessi argomenti verificati, difficoltà e profondità dello standard, segnala il conflitto e chiedi come riallinearlo prima di procedere. Confronta punti mantenuti, modificati e assenti, escludi le evidenze delle richieste eliminate e ricalibra a 1000 ogni versione. Non penalizzare misure dispensative o attività non richieste; segnala l’effetto degli strumenti compensativi sulle azioni osservabili. Il confronto automatico non certifica l’equivalenza didattica.
 
-Usa cartelle distinte per versione, ciascuna con registro, correttore ed eventuale svolgimento, senza sovrascrivere altre versioni; gli aggiornamenti sono espliciti e non sovrascrivono silenziosamente dati precedenti. Mantieni gli ID delle evidenze corrispondenti, registra accorpamenti e separazioni e conserva l’associazione fra punti. Per BES, inclusi DSA, usa la denominazione prove adattate, acquisisci insieme al testo formulario o mappa concettuale concordati e chiedi se ne servono di specifici, senza modificare difficoltà, argomenti e profondità. Per dislessia dichiarata chiedi, se non già deciso, se usare OpenDyslexic per il solo testo dello svolgimento studenti; attendi la risposta e verifica motore e font. Il correttore docente conserva il motore ordinario.
+Ogni versione ha i propri file con suffisso `_<V>` ([cartelle](cartelle.md#2-percorso-non-quiz-tipo-prova)): registro in `registri/`, correttore ed eventuale svolgimento in `correttori/`, senza sovrascrivere altre versioni; gli aggiornamenti sono espliciti e non sovrascrivono silenziosamente dati precedenti. Mantieni gli ID delle evidenze corrispondenti, registra accorpamenti e separazioni e conserva l’associazione fra punti. Per BES, inclusi DSA, usa la denominazione prove adattate, acquisisci insieme al testo formulario o mappa concettuale concordati e chiedi se ne servono di specifici, senza modificare difficoltà, argomenti e profondità. Per dislessia dichiarata chiedi, se non già deciso, se usare OpenDyslexic per il solo testo dello svolgimento studenti; attendi la risposta e verifica motore e font. Il correttore docente conserva il motore ordinario.
 
 ## 8. Generazione e consegna
 
-Per le sole revisioni approvate rileggi e valida il registro. Applica note, pesi e criteri a tutte le sezioni; inserisci la descrizione dei livelli solo se richiesta. Non modificare silenziosamente la revisione approvata. Genera `correttore.tex` da [assets/correttore_template.tex](../assets/correttore_template.tex) secondo i vincoli sotto e le regole comuni di [latex](latex.md), poi il PDF. Il correttore copre ogni richiesta valutata.
+Per le sole revisioni approvate rileggi e valida il registro. Applica note, pesi e criteri a tutte le sezioni; inserisci la descrizione dei livelli solo se richiesta. Non modificare silenziosamente la revisione approvata. Genera `correttori/correttore_<V>.tex` da [assets/correttore_template.tex](../assets/correttore_template.tex) secondo i vincoli sotto e le regole comuni di [latex](latex.md), poi il PDF. Il correttore copre ogni richiesta valutata.
 
-**Svolgimento studenti solo su richiesta esplicita.** Di default non generare `svolgimento_studenti.tex`; ricorda al docente che può chiederlo. Quando richiesto, copre ogni richiesta valutata senza metadati valutativi, livelli o errori tipici, e allinea la [matrice di copertura](progetto.md#matrice-di-copertura): ogni richiesta si collega alle evidenze pertinenti e ai passaggi che la spiegano; risolvi richieste senza valutazione, evidenze senza richiesta e valutazioni non coperte dallo svolgimento. Il controllo dei riferimenti non sostituisce la verifica didattica del contenuto.
+**Svolgimento studenti solo su richiesta esplicita.** Di default non generare `correttori/svolgimento_<V>.tex`; ricorda al docente che può chiederlo. Quando richiesto, copre ogni richiesta valutata senza metadati valutativi, livelli o errori tipici, e allinea la [matrice di copertura](progetto.md#matrice-di-copertura): ogni richiesta si collega alle evidenze pertinenti e ai passaggi che la spiegano; risolvi richieste senza valutazione, evidenze senza richiesta e valutazioni non coperte dallo svolgimento. Il controllo dei riferimenti non sostituisce la verifica didattica del contenuto.
 
 Applica la revisione linguistica di SKILL.md, esegui la checklist (§11), compila due volte e controlla PDF e testo estratto. In assenza di motore o font consegna i sorgenti e il comando effettivo, indicando il limite. In chat basta il riepilogo dei file, dei totali per indicatore, delle preferenze applicate e degli eventuali punti aperti. Altri formati soltanto se richiesti.
 

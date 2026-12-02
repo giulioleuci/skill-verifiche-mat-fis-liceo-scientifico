@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Importa punteggi anonimi del docente e produce le stesse statistiche di una correzione fatta dalla skill.
 
-Uso: importa.py prova REGISTRO.xlsx PUNTEGGI.xlsx --out risultati [--formato percentuali|punti]
-     importa.py quiz PUNTEGGI.xlsx --out risultati [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
+Uso: importa.py prova NN_NOME ID PUNTEGGI.xlsx [--formato percentuali|punti]   registro in registri/registro_<ID>.xlsx; scrive statistiche/<ID>/
+     importa.py quiz NN_NOME PUNTEGGI.xlsx [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
+                                                                              scrive correzioni/ (risposte e risultati) e statistiche/
+PUNTEGGI.xlsx: il file del docente, da tenere in consegne/ (con nomi o no: i nomi non vengono mai letti).
 
 prova: PUNTEGGI.xlsx ha le colonne del registro (ID evidenza in colonna A, riga 1 intestazioni), eventuali colonne
 vuote, poi una colonna per alunno (intestazione libera o vuota) con la percentuale 0-100 o i punti di ogni evidenza.
@@ -19,6 +21,7 @@ from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
 
+import cartelle
 import correzione
 import quiz
 import registro_xlsx
@@ -81,7 +84,7 @@ def prova(registro, punteggi, dest, formato=None):
     print(f"{len(punti)} alunni importati (formato {formato}). Statistiche in {dest}")
 
 
-def quiz_import(punteggi, dest, chiavi, base):
+def quiz_import(punteggi, dest, stat, chiavi, base):
     ws = load_workbook(punteggi, data_only=True).active
     var = next((r for r in range(1, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().lower() == "variante"), None)
     dom = [r for r in range(1, ws.max_row + 1) if isinstance(ws.cell(r, 1).value, (int, float)) and r != var]
@@ -110,21 +113,22 @@ def quiz_import(punteggi, dest, chiavi, base):
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     wb.save(dest / "risposte_studenti.xlsx")
-    quiz.correggi(chiavi, dest / "risposte_studenti.xlsx", None, dest)
+    quiz.correggi(chiavi, dest / "risposte_studenti.xlsx", None, dest, stat)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="cmd", required=True)
     a = s.add_parser("prova")
-    a.add_argument("registro"); a.add_argument("punteggi"); a.add_argument("--out", required=True)
+    a.add_argument("cartella"); a.add_argument("versione"); a.add_argument("punteggi")
     a.add_argument("--formato", choices=("percentuali", "punti"))
     b = s.add_parser("quiz")
-    b.add_argument("punteggi"); b.add_argument("--out", required=True); b.add_argument("--chiavi")
+    b.add_argument("cartella"); b.add_argument("punteggi"); b.add_argument("--chiavi")
     for k, d in (("corretta", 4), ("non-data", 1), ("errata", 0)):
         b.add_argument(f"--{k}", type=float, default=d)
     x = p.parse_args()
     if x.cmd == "prova":
-        prova(x.registro, x.punteggi, x.out, x.formato)
+        prova(cartelle.percorso(x.cartella, "registro", x.versione), x.punteggi, cartelle.percorso(x.cartella, "statistiche", x.versione, crea=True), x.formato)
     else:
-        quiz_import(x.punteggi, x.out, json.loads(Path(x.chiavi).read_text(encoding="utf-8")) if x.chiavi else None, [x.corretta, x.non_data, x.errata])
+        quiz_import(x.punteggi, cartelle.percorso(x.cartella, "correzioni", crea=True), cartelle.percorso(x.cartella, "statistiche", crea=True),
+                    json.loads(Path(x.chiavi).read_text(encoding="utf-8")) if x.chiavi else None, [x.corretta, x.non_data, x.errata])

@@ -1,8 +1,8 @@
-"""Fascicolo stampabile in risultati/: copertina.pdf, Schede_complete.pdf, Schede_complete_fronteretro.pdf.
+"""Fascicolo stampabile in correzioni/<ID>/fascicolo/: copertina.pdf, Schede_complete.pdf, Schede_complete_fronteretro.pdf.
 
-python scripts/fascicolo.py registro_evidenze.xlsx correzioni.json risultati/
+python scripts/fascicolo.py NN_NOME ID
 
-Servono le schede risultati/<argomento>_<Cognome Nome>.pdf di tutti gli alunni e, in correzioni.json,
+Servono le schede correzioni/<ID>/schede/<codice>.pdf di tutti gli alunni e, in correzioni.json,
 "argomento", "classe" e "data". Richiede pdflatex (pacchetto pdfpages) e pdfinfo.
 """
 import re
@@ -12,6 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import cartelle
 from correzione import calcola
 
 SPECIALI = {"&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\~{}", "^": r"\^{}", "\\": r"\textbackslash{}"}
@@ -85,11 +86,12 @@ def unisci(pezzi, dispari, piede, totale):
 """
 
 
-def fascicolo(registro, correzioni, dst):
+def fascicolo(registro, correzioni, schede_dir, dst):
     dst = Path(dst)
+    dst.mkdir(parents=True, exist_ok=True)
     dati, es, alunni = calcola(registro, correzioni)
     arg = dati["argomento"]
-    schede = [dst / f"{arg}_{a['nome']}.pdf" for a in alunni]
+    schede = [Path(schede_dir) / f"{a['nome']}.pdf" for a in alunni]
     mancanti = [s.name for s in schede if not s.exists()]
     if mancanti:
         sys.exit("schede mancanti: " + ", ".join(mancanti))
@@ -110,6 +112,7 @@ def fascicolo(registro, correzioni, dst):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
-    fascicolo(*sys.argv[1:])
+    cor = cartelle.percorso(sys.argv[1], "correzioni", sys.argv[2])
+    fascicolo(cartelle.percorso(sys.argv[1], "registro", sys.argv[2]), cor / "correzioni.json", cor / "schede", cor / "fascicolo")

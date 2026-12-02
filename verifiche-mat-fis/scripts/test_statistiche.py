@@ -1,5 +1,5 @@
 """Check di cartelle, statistiche, importa, banca e domande_xlsx: python scripts/test_statistiche.py (alunni fittizi)"""
-import csv, json, subprocess, sys, tempfile
+import csv, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -20,71 +20,109 @@ assert sum(n for _, n in statistiche.fasce([-25, 50, 100])) == 3  # quiz con err
 
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)
-    # cartelle: numerazione unica per prove e quiz, mai rinumerata
+    # cartelle: numerazione unica per prove e quiz, mai rinumerata; schema creato per intero
     a, b = cartelle.nuova(d, "Verifica rette", "prova"), cartelle.nuova(d, "Quiz cinematica", "quiz")
-    assert (a.name, b.name) == ("01_VERIFICA_RETTE", "02_QUIZ_CINEMATICA") and (b / "varianti").is_dir()
+    assert (a.name, b.name) == ("01_VERIFICA_RETTE", "02_QUIZ_CINEMATICA") and (b / "varianti").is_dir() and (a / "controlli").is_dir()
+    assert cartelle.verifica(a) == [] == cartelle.verifica(b)
     (d / "01_VERIFICA_RETTE").rename(d / "01_X"); (d / "05_ALTRA").mkdir()
-    assert cartelle.nuova(d, "terza", "importata").name == "06_TERZA" and len(cartelle.elenco(d)) == 4
-    assert "tipo" in py(S / "progetto.py", "stato", b / "progetto.json").stdout
+    t6 = cartelle.nuova(d, "terza", "prova", importata=True)
+    assert t6.name == "06_TERZA" and len(cartelle.elenco(d)) == 4 and not (t6 / "prove").exists() and cartelle.verifica(t6) == []
+    assert "statistiche" in py(S / "progetto.py", "stato", b).stdout
+    # lo schema e' rigido: file e cartelle fuori posto, versioni non valide, cartelle senza progetto.json
+    x = d / "01_X"
+    (x / "prove/prova_A.tex").write_text("x"); (x / "prove/prova_a.tex").write_text("x"); (x / "risultati").mkdir(); (x / "note.txt").write_text("x")
+    (x / "consegne/A").mkdir(); (x / "consegne/scan.pdf").write_text("x")
+    e = " ".join(cartelle.verifica(x))
+    assert all(k in e for k in ("prova_a.tex", "risultati/", "note.txt", "consegne/scan.pdf")) and "prova_A.tex" not in e.replace("prova_a.tex", ""), e
+    assert py(S / "cartelle.py", "verifica", x, ok=False).returncode == 1 and "Struttura in regola" in py(S / "cartelle.py", "verifica", b).stdout
+    assert py(S / "progetto.py", "stato", d / "05_ALTRA", ok=False).returncode != 0  # cartella senza progetto.json: gli script non scrivono
+    py(S / "progetto.py", "versione", x, "A", "--durata", "100", "--font", "pdflatex")
+    assert py(S / "progetto.py", "versione", x, "a", "--durata", "100", "--font", "pdflatex", ok=False).returncode != 0
+    assert "versione B non registrata" not in " ".join(cartelle.verifica(x))
+    (x / "scalette/scaletta_B.md").write_text("x")
+    assert "versione B non registrata" in " ".join(cartelle.verifica(x))
 
     # prova scritta importata dal correttore Excel con una colonna per alunno (anche con colonna vuota e senza nomi)
     ev = lambda i, mx, liv, ind: {"ID evidenza": f"E{i:02d}", "Esercizio": 1 if i < 4 else 2, "Punto/gruppo": "x", "Indicatore": ind, "Sigla argomento": "a",
                                   "Max": mx, "Descrizione evidenza": "d", "Nome completo argomento": "A", "Livello": liv}
     (d / "r.json").write_text(json.dumps([ev(1, 200, "1", "ANA"), ev(2, 250, "2A", "SVI"), ev(3, 400, "2", "SVI"), ev(4, 100, "3", "ARG"), ev(5, 50, "1", "ANA")]))
-    (d / "c.json").write_text(json.dumps({"argomento": "P", "alunni": {"Rossi Fittizio": {"E01": 100, "E02": 100, "E03": 100, "E04": 100, "E05": 100},
+    (t6 / "registri/evidenze_A.json").write_bytes((d / "r.json").read_bytes())
+    py(S / "registro_xlsx.py", "write", t6, "A", "--classe", "medio")
+    assert (t6 / "registri/registro_A.xlsx").exists() and "evidenze=5" in py(S / "registro_xlsx.py", "check", t6, "A", "--classe", "medio").stdout
+    (t6 / "correzioni/A").mkdir()
+    (t6 / "correzioni/A/correzioni.json").write_text(json.dumps({"argomento": "P", "alunni": {"Rossi Fittizio": {"E01": 100, "E02": 100, "E03": 100, "E04": 100, "E05": 100},
                                                                        "Verdi Fittizio": {"E01": 100, "E02": 0}, "Bianchi Fittizio": {}}}))
-    py(S / "registro_xlsx.py", "write", d / "r.json", d / "reg.xlsx", "--classe", "medio")
-    c.correttore_alunni(d / "reg.xlsx", d / "c.json", d / "ca.xlsx")
-    w = load_workbook(d / "ca.xlsx"); w.active.insert_cols(load_workbook(d / "reg.xlsx").active.max_column + 1); w.save(d / "ca.xlsx")  # colonna vuota prima degli alunni
-    r = py(S / "importa.py", "prova", d / "reg.xlsx", d / "ca.xlsx", "--out", d / "ris")
+    py(S / "correzione.py", t6, "A")  # cartella + versione: riepilogo e correttore con i nomi in correzioni/A, statistiche anonime in statistiche/A
+    assert all((t6 / "correzioni/A" / f).exists() for f in ("riepilogo_voti.xlsx", "correttore_alunni.xlsx")) and (t6 / "statistiche/A/statistiche.md").exists()
+    shutil.rmtree(t6 / "statistiche")
+    ca = t6 / "consegne/A/ca.xlsx"; ca.parent.mkdir(parents=True); shutil.copy(t6 / "correzioni/A/correttore_alunni.xlsx", ca)
+    w = load_workbook(ca); w.active.insert_cols(load_workbook(t6 / "registri/registro_A.xlsx").active.max_column + 1); w.save(ca)  # colonna vuota prima degli alunni
+    r = py(S / "importa.py", "prova", t6, "A", ca)
     assert "sembrano nomi" in r.stderr and "Rossi" not in r.stdout + r.stderr
-    classe = {x["Misura"]: x["Valore"] for x in statistiche.leggi_csv(d / "ris/statistiche_classe.csv")}
+    ris = t6 / "statistiche/A"
+    classe = {x["Misura"]: x["Valore"] for x in statistiche.leggi_csv(ris / "statistiche_classe.csv")}
     assert classe["Studenti"] == "3" and "meno di 20" in classe["Avviso"]
-    assert "Rossi" not in "".join(p.read_text() for p in (d / "ris").glob("*")), "nessun nome nei risultati"
-    assert {x["Indicatore"] for x in statistiche.leggi_csv(d / "ris/statistiche_indicatori.csv")} == {"ANA", "SVI", "ARG"}
+    assert "Rossi" not in "".join(p.read_text() for p in ris.glob("*")), "nessun nome nelle statistiche"
+    assert {x["Indicatore"] for x in statistiche.leggi_csv(ris / "statistiche_indicatori.csv")} == {"ANA", "SVI", "ARG"}
     # chiudi, report, storico
-    (d / "06_TERZA/risultati").rmdir(); (d / "ris").rename(d / "06_TERZA/risultati")
-    p = json.loads((d / "06_TERZA/progetto.json").read_text()); p["versioni"] = {"A": {"fase": "correttore approvato"}}
-    (d / "06_TERZA/progetto.json").write_text(json.dumps(p))
-    py(S / "statistiche.py", "chiudi", d / "06_TERZA"); py(S / "statistiche.py", "report", d / "06_TERZA")
-    assert (d / "storico.csv").exists() and (d / "storico.xlsx").exists() and (d / "06_TERZA/risultati/report_classe.md").exists()
-    p = json.loads((d / "06_TERZA/progetto.json").read_text())
+    p = json.loads((t6 / "progetto.json").read_text()); p["versioni"] = {"A": {"fase": "correttore approvato"}}
+    (t6 / "progetto.json").write_text(json.dumps(p))
+    py(S / "statistiche.py", "chiudi", t6); py(S / "statistiche.py", "report", t6)
+    assert (d / "_storico/storico.csv").exists() and (d / "_storico/storico.xlsx").exists() and (ris / "report_classe.md").exists()
+    assert {r["prova"] for r in statistiche.leggi_csv(d / "_storico/storico.csv")} == {"06_TERZA/A"}
+    p = json.loads((t6 / "progetto.json").read_text())
     assert p["fase"] == "chiusa" and p["versioni"]["A"]["fase"] == "chiusa"  # anche con versioni: elenco e stato la mostrano
     assert next(x["fase"] for x in cartelle.elenco(d) if x["cartella"] == "06_TERZA") == "chiusa"
-    assert "risultati/*" in (d / "06_TERZA/.gitignore").read_text()  # voti, schede e letture con i nomi fuori dal repository
+    assert (t6 / ".gitignore").read_text().split() == ["consegne/", "correzioni/"]  # nomi, schede e letture fuori dal repository; statistiche/ no
+    assert cartelle.verifica(t6) == [], cartelle.verifica(t6)
 
     # domande: write + check, poi quiz generato e importato (con chiavi e lettere; senza chiavi 1/0), banca
     dom = [{"argomento": "Rette", "indicatore": "ANA", "versioni": [{"testo": f"Quanto fa $1+{i}$?", "corretta": str(1 + i), "errate": ["7", "8", "9"]}]} for i in range(3)]
-    (d / "d.json").write_text(json.dumps(dom))
-    assert py(S / "domande_xlsx.py", "write", d / "d.json", d / "domande.xlsx").returncode == 0
+    q = b
+    (q / "domande/domande_rette.json").write_text(json.dumps(dom))
+    assert py(S / "domande_xlsx.py", "write", q, q / "domande/domande_rette.json").returncode == 0 and (q / "domande/domande.xlsx").exists()
     dom[0]["versioni"][0]["errate"] = ["7", "7", "9"]; (d / "d.json").write_text(json.dumps(dom))
-    assert py(S / "domande_xlsx.py", "write", d / "d.json", d / "dup.xlsx", ok=False).returncode == 1  # alternativa ripetuta
+    assert py(S / "domande_xlsx.py", "write", cartelle.nuova(d, "dup", "quiz"), d / "d.json", ok=False).returncode == 1  # alternativa ripetuta
     wb = Workbook(); ws = wb.active  # colonne in un altro ordine; con 'Alternative fisse' la corretta sta fra le alternative
     ws.append(["Argomento", "Risposta corretta", "Testo della domanda", "Alternativa 1", "Alternativa 2", "Alternative fisse"])
     ws.append(["Rette", "2", "Quanto fa $1+1$?", "2", "Nessuna delle precedenti", 1]); wb.save(d / "fisse.xlsx")
     assert domande_xlsx.controlla(d / "fisse.xlsx")[0] == []
-    q = d / "02_QUIZ_CINEMATICA"; (d / "domande.xlsx").rename(q / "domande.xlsx")
-    py(S / "quiz.py", "genera", q / "domande.xlsx", "--varianti", "2", "--no-pdf", "--out", q / "varianti")
+    py(S / "quiz.py", "genera", q, "--varianti", "2", "--no-pdf")
     k = json.loads((q / "varianti/quiz_chiavi.json").read_text())["varianti"]
     wb = Workbook(); ws = wb.active
     ws.append(["Domanda", "x", "y", "z"]); ws.append(["Variante", k[0]["codice"], k[0]["codice"], k[1]["codice"]])
     for n in range(3):
         ws.append([n + 1, k[0]["domande"][n]["corretta"], "Z", None])
-    wb.save(q / "p.xlsx")
-    py(S / "importa.py", "quiz", q / "p.xlsx", "--chiavi", q / "varianti/quiz_chiavi.json", "--out", q / "risultati")
-    dist = statistiche.leggi_csv(q / "risultati/statistiche_domande.csv")
-    assert len(dist) == 3 and (q / "risultati/statistiche_distrattori.csv").exists()
-    py(S / "banca.py", "aggiungi", q, "--radice", d)
+    wb.save(q / "consegne/p.xlsx")
+    import shutil as _sh; _sh.rmtree(q / "correzioni"); (q / "correzioni").mkdir()  # il modello vuoto di genera: l'importazione scrive il suo
+    py(S / "importa.py", "quiz", q, q / "consegne/p.xlsx", "--chiavi", q / "varianti/quiz_chiavi.json")
+    dist = statistiche.leggi_csv(q / "statistiche/statistiche_domande.csv")
+    assert len(dist) == 3 and (q / "statistiche/statistiche_distrattori.csv").exists() and (q / "correzioni/quiz_risultati.xlsx").exists()
+    assert cartelle.verifica(q) == [], cartelle.verifica(q)
+    py(S / "banca.py", "aggiungi", q)
     b = load_workbook(d / "_banca/banca.xlsx").active
     assert b.max_row == 4 and b["G2"].value is not None and b["I2"].value == q.name and b["C2"].value.splitlines() == ["7", "8", "9"]
-    assert "già nella banca" in py(S / "banca.py", "aggiungi", q, "--radice", d, ok=False).stderr  # due volte = alunni contati due volte
+    assert "già nella banca" in py(S / "banca.py", "aggiungi", q, ok=False).stderr  # due volte = alunni contati due volte
     assert load_workbook(d / "_banca/banca.xlsx").active["H2"].value == b["H2"].value
-    py(S / "banca.py", "componi", "--out", d / "nuovo.xlsx", "--n", "2", "--indicatore", "ANA", "--radice", d)
-    assert len(load_workbook(d / "nuovo.xlsx").sheetnames) == 2
+    q2 = cartelle.nuova(d, "dalla banca", "quiz")
+    py(S / "banca.py", "componi", q2, "--n", "2", "--indicatore", "ANA")
+    assert len(load_workbook(q2 / "domande/domande.xlsx").sheetnames) == 2
     # quiz senza chiavi: 1/0
+    q3 = cartelle.nuova(d, "esiti", "quiz", importata=True)
     wb = Workbook(); ws = wb.active
     ws.append(["Domanda", "x", "y"]); [ws.append([n, 1, 0]) for n in (1, 2)]
-    wb.save(d / "u.xlsx")
-    py(S / "importa.py", "quiz", d / "u.xlsx", "--out", d / "ris2")
-    assert not (d / "ris2/statistiche_distrattori.csv").exists()
+    wb.save(q3 / "consegne/u.xlsx")
+    py(S / "importa.py", "quiz", q3, q3 / "consegne/u.xlsx")
+    assert not (q3 / "statistiche/statistiche_distrattori.csv").exists() and (q3 / "statistiche/statistiche_domande.csv").exists()
+
+    # migrazione dal vecchio layout (risultati/, scansioni/, quiz_out/): elenco senza --applica, poi spostamento
+    old = d / "07_VECCHIO"
+    for f in ("domande.xlsx", "quiz_stampa.pdf", "quiz_out/quiz_AB12.pdf", "quiz_out/quiz_chiavi.json", "quiz_out/risposte_studenti.xlsx",
+              "quiz_out/letture/letture.json", "scansioni/Rossi_Fittizio.pdf", "risultati/statistiche_classe.csv", "risultati/quiz_risultati.xlsx", "progetto_stato.txt"):
+        (old / f).parent.mkdir(parents=True, exist_ok=True); (old / f).write_text("x")
+    (old / "progetto.json").write_text(json.dumps({"tipo": "quiz", "nome": "VECCHIO"}))
+    assert len(cartelle.migra(old)) == 10 and (old / "quiz_out").exists()
+    cartelle.migra(old, applica=True)
+    assert cartelle.verifica(old) == [] and (old / "correzioni/letture/letture.json").exists() and (old / "statistiche/statistiche_classe.csv").exists() \
+        and (old / "consegne/Rossi_Fittizio.pdf").exists() and not (old / "quiz_out").exists(), cartelle.verifica(old)
 print("ok")

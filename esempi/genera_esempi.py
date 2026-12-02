@@ -16,9 +16,10 @@ import sys
 from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
-SKILL = QUI.parent / "verifiche-mat-fis"
-PY = sys.executable
-E1, E3, E4 = QUI / "01_matematica_rette", QUI / "03_fisica_urti", QUI / "04_laboratorio_pendolo"
+sys.path.insert(0, str(QUI / "generatori"))
+from comune import PY, RADICE, SCRIPTS, SKILL, prepara, script, verifica  # noqa: E402
+
+E1, E2, E3, E4 = (RADICE / n for n in ("01_VERIFICA_RETTE", "02_RECUPERO_RETTE", "03_VERIFICA_FISICA_URTI", "04_LABORATORIO_PENDOLO"))
 
 
 def run(*a, cwd=None, out=None, ok=(0,)):
@@ -41,12 +42,18 @@ def compila(tex):
         tex.with_suffix(f".{e}").unlink(missing_ok=True)
 
 
-def registro(*args):
-    return run(PY, SKILL / "scripts/registro_xlsx.py", *args)
+def registro(*args, out=None):
+    return script("registro_xlsx.py", *args, out=out)
 
 
 def progetto(*args, out=None, ok=(0,)):
-    return run(PY, SKILL / "scripts/progetto.py", *args, out=out, ok=ok)
+    return script("progetto.py", *args, out=out, ok=ok)
+
+
+def versione(c, v, durata=100, font="Palatino", standard=None, fase="nuova"):
+    """Registra la versione in progetto.json (una volta: se c'e' gia' non tocca fase e approvazioni)."""
+    if v not in json.loads((c / "progetto.json").read_text(encoding="utf-8")).get("versioni", {}):
+        progetto("versione", c, v, "--durata", durata, "--font", font, "--fase", fase, *(["--standard", standard] if standard else []))
 
 
 def nota(xlsx):
@@ -61,80 +68,94 @@ def nota(xlsx):
 
 
 def es01():
-    r = E1 / "registri"
+    r, k = E1 / "registri", E1 / "controlli"
     for f in r.glob("*.xlsx"):
         f.unlink()
+    for f in k.glob("*"):
+        f.unlink()
+    shutil.copy(r / "evidenze_A.json", r / "evidenze_A_FLAT.json")  # lo stesso contenuto in layout flat
     run(PY, E1 / "calcoli/verifica_calcoli.py", out=E1 / "calcoli/esito.txt")
-    # versione A: prima revisione, poi modifica del docente (nota + massimi) con `update`
-    registro("write", r / "evidenze_A_rev1.json", r / "registro_A_rev1.xlsx", "--classe", "medio")
-    registro("write", r / "evidenze_A_rev1.json", r / "registro_A.xlsx", "--classe", "medio")
+    # versione A: prima revisione (A_REV1), poi modifica del docente (nota + massimi) con `update`
+    registro("write", E1, "A_REV1", "--classe", "medio")
+    shutil.copy(r / "registro_A_REV1.xlsx", r / "registro_A.xlsx")
     nota(r / "registro_A.xlsx")
-    run(PY, SKILL / "scripts/registro_xlsx.py", "update", r / "evidenze_A.json", r / "registro_A.xlsx", "--classe", "medio", out=r / "update_A.txt")
-    registro("write", r / "evidenze_B.json", r / "registro_B.xlsx", "--classe", "medio")
-    registro("write", r / "evidenze_adattata.json", r / "registro_adattata.xlsx", "--classe", "medio")
-    registro("write", r / "evidenze_A.json", r / "registro_A_flat.xlsx", "--classe", "medio", "--layout", "flat")  # solo su richiesta del docente
-    nota(r / "registro_A_flat.xlsx")
-    for v in ("A", "B", "adattata", "A_flat"):
-        run(PY, SKILL / "scripts/registro_xlsx.py", "check", r / f"registro_{v}.xlsx", "--classe", "medio", out=r / f"check_{v}.txt")
+    registro("update", E1, "A", "--classe", "medio", out=k / "update_A.txt")
+    registro("write", E1, "B", "--classe", "medio")
+    registro("write", E1, "A_TEMPO", "--classe", "medio")
+    registro("write", E1, "A_FLAT", "--classe", "medio", "--layout", "flat")  # solo su richiesta del docente
+    nota(r / "registro_A_FLAT.xlsx")
+    for v in ("A", "B", "A_TEMPO", "A_FLAT"):
+        registro("check", E1, v, "--classe", "medio", out=k / f"check_{v}.txt")
     # stato prima dell'approvazione, approvazioni nell'ordine standard -> derivate, stato finale
-    progetto("stato", E1 / "progetto.json", out=E1 / "progetto_stato_prima.txt")
-    for v in ("A", "B", "R"):
+    progetto("stato", E1, out=k / "stato_prima.txt")
+    for v in ("A", "B", "A_TEMPO"):
         for d in ("scaletta", "registro"):
-            progetto("approva", E1 / "progetto.json", v, d, out=E1 / "progetto_approvazioni.txt" if (v, d) == ("A", "scaletta") else None)
-    progetto("stato", E1 / "progetto.json", out=E1 / "progetto_stato.txt")
-    progetto("confronta", r / "registro_A_rev1.xlsx", r / "registro_A.xlsx", out=r / "confronta_A_rev1_rev2.txt")
-    progetto("confronta", r / "registro_A.xlsx", r / "registro_adattata.xlsx", "--derivazioni", r / "derivazioni_adattata.json", out=r / "confronta_A_adattata.txt")
-    progetto("confronta", r / "registro_A.xlsx", r / "registro_A_flat.xlsx", out=r / "confronta_merged_flat.txt")  # legge entrambi i layout
-    progetto("copertura", E1 / "progetto/matrice_copertura_A.json", out=E1 / "progetto/copertura_esito.txt")
+            progetto("approva", E1, v, d, out=k / "approvazioni.txt" if (v, d) == ("A", "scaletta") else None)
+    progetto("stato", E1, out=k / "stato.txt")
+    progetto("confronta", E1, "A_REV1", "A", out=k / "confronta_A_REV1_A.txt")
+    progetto("confronta", E1, "A", "A_TEMPO", out=k / "confronta_A_A_TEMPO.txt")  # legge registri/derivazioni_A_TEMPO.json
+    progetto("confronta", E1, "A", "A_FLAT", out=k / "confronta_A_A_FLAT.txt")  # legge entrambi i layout
+    progetto("copertura", E1, "A", out=k / "copertura_A.txt")
     for t in sorted((E1 / "prove").glob("*.tex")):
-        if "opendyslexic" in t.name:  # font non installato: solo sorgente (vedi LIMITI.md)
+        if t.stem == "prova_A_DSA":  # font non installato: solo sorgente (vedi LIMITI.md)
             continue
         compila(t)
     compila(E1 / "correttori/correttore_A.tex")
-    compila(E1 / "svolgimento/svolgimento_studenti_A.tex")
-    run("pdftotext", "-layout", E1 / "prove/prova_A.pdf", E1 / "prove/prova_A_testo_estratto.txt")
-    run(PY, E1 / "correzione/build_correzione.py")
+    compila(E1 / "correttori/svolgimento_A.tex")
+    run("pdftotext", "-layout", E1 / "prove/prova_A.pdf", k / "testo_A.txt")
+    run(PY, QUI / "generatori/build_correzione.py")
     verifica_riepiloghi()
+    verifica(E1)
 
 
 def verifica_riepiloghi():
     """Confronta i voti scritti nei riepiloghi (valori, nessuna formula) con correzione.voto()."""
-    sys.path.insert(0, str(SKILL / "scripts"))
     import correzione as C
     from openpyxl import load_workbook
     for v in ("A", "B"):
-        d = E1 / "correzione" / v / "risultati"
+        d = E1 / "correzioni" / v
         ws = load_workbook(d / "riepilogo_voti.xlsx")["Voti"]
-        atteso = {c["nome"]: c["voto"][0] for c in C.calcola(E1 / "correzione" / v / "registro_evidenze.xlsx", d / "correzioni.json")[2]}
+        atteso = {c["nome"]: c["voto"][0] for c in C.calcola(E1 / "registri" / f"registro_{v}.xlsx", d / "correzioni.json")[2]}
         cv = [c.value for c in ws[4]].index("Voto") + 1
         trovati = {ws.cell(r, 1).value: ws.cell(r, cv).value for r in range(5, 5 + len(atteso))}
         assert trovati == atteso, (v, trovati, atteso)
 
 
 def es02():
-    compila(QUI / "02_recupero_matematica/recupero_rette.tex")
+    c = prepara("02_RECUPERO_RETTE", "prova")
+    versione(c, "REC", 50)
+    compila(c / "prove/prova_REC.tex")
+    verifica(c)
 
 
 def es03():
-    run(PY, E3 / "calcoli/verifica_calcoli.py", out=E3 / "calcoli/esito.txt")
-    x = E3 / "registri/registro_fisica.xlsx"; x.unlink(missing_ok=True)
-    registro("write", E3 / "registri/evidenze.json", x, "--classe", "medio")
-    run(PY, SKILL / "scripts/registro_xlsx.py", "check", x, "--classe", "medio", out=E3 / "registri/check_fisica.txt")
-    compila(E3 / "prove/prova_fisica.tex"); compila(E3 / "correttori/correttore_fisica.tex")
+    c = prepara("03_VERIFICA_FISICA_URTI", "prova")
+    versione(c, "A", 100, "Palatino")
+    run(PY, c / "calcoli/verifica_calcoli.py", out=c / "calcoli/esito.txt")
+    (c / "registri/registro_A.xlsx").unlink(missing_ok=True)
+    registro("write", c, "A", "--classe", "medio")
+    registro("check", c, "A", "--classe", "medio", out=c / "controlli/check_A.txt")
+    compila(c / "prove/prova_A.tex"); compila(c / "correttori/correttore_A.tex")
+    verifica(c)
 
 
 def es04():
-    run(PY, E4 / "analisi_pendolo.py", out=E4 / "analisi_esito.txt")
-    compila(E4 / "traccia_laboratorio.tex"); compila(E4 / "griglia_laboratorio.tex")
+    c = prepara("04_LABORATORIO_PENDOLO", "prova")
+    versione(c, "A", 100, "Palatino")
+    run(PY, c / "calcoli/analisi_pendolo.py", out=c / "calcoli/esito.txt")
+    compila(c / "prove/prova_A.tex"); compila(c / "correttori/correttore_A.tex")
+    verifica(c)
 
 
 def altri():
-    run(PY, QUI / "05_griglie_esame/calcoli_esami.py", out=QUI / "05_griglie_esame/calcoli_esito.txt")
-    run(PY, QUI / "05_griglie_esame/genera_esami.py")
-    run(PY, QUI / "06_quiz/genera_quiz.py")
-    run(PY, QUI / "06_quiz/03_quiz_a3_fascicolo/genera_a3.py")
-    run(PY, QUI / "08_organizzazione_statistiche/genera_08.py")  # usa il registro e le correzioni di 01
-    compila(QUI / "07_aiuto_sintesi_flusso/sintesi_flusso.tex")
+    run(PY, QUI / "generatori/genera_esami.py")
+    run(PY, QUI / "generatori/genera_quiz.py")
+    run(PY, QUI / "generatori/genera_a3.py")
+    run(PY, QUI / "generatori/genera_organizzazione.py")  # usa il registro e le correzioni di 01
+    compila(RADICE / "_sintesi/sintesi_flusso.tex")
+    for c in sorted(RADICE.glob("[0-9][0-9]_*")):
+        verifica(c)
+    print("schema delle cartelle: ok")
 
 
 def copertura_comandi():

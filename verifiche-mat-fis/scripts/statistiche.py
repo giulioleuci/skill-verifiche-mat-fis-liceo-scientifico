@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Statistiche comuni a prove scritte e quiz, storico e report di classe (nessun nome di alunno).
 
-Uso: statistiche.py chiudi NN_NOME      aggiorna storico.csv/xlsx nella radice e segna la prova come chiusa
-     statistiche.py report NN_NOME      scrive risultati/report_classe.md
+Uso: statistiche.py chiudi NN_NOME      aggiorna _storico/storico.csv/xlsx nella radice e segna la prova come chiusa
+     statistiche.py report NN_NOME      scrive report_classe.md accanto alle statistiche (statistiche/ nei quiz, statistiche/<ID>/ nelle prove)
 Le tabelle (statistiche_*.csv, statistiche.md) le scrivono correzione.py, quiz.py e importa.py con scrivi().
 """
 import csv
@@ -15,6 +15,8 @@ from pathlib import Path
 
 from openpyxl import Workbook
 from openpyxl.chart import LineChart, Reference
+
+import cartelle
 
 N_MIN = 20       # sotto questo numero di alunni discriminazione e affidabilita' sono poco affidabili
 DEBOLE = 60      # media % sotto la quale un indicatore o argomento e' segnalato come debole
@@ -149,8 +151,8 @@ def leggi_csv(path):
 
 def cartella(arg):
     c = Path(arg).resolve()
-    if not (c / "risultati" / "statistiche_classe.csv").exists():
-        sys.exit(f"{c}: manca risultati/statistiche_classe.csv (esegui prima correggi, correggi-quiz o importa-punteggi)")
+    if not cartelle.unita_statistiche(c):
+        sys.exit(f"{c}: nessuna statistiche_classe.csv in statistiche/ (esegui prima correggi, correggi-quiz o importa-punteggi)")
     return c
 
 
@@ -164,13 +166,17 @@ def da_rivedere(risultati):
 
 
 def chiudi(c):
-    ris = c / "risultati"
-    classe = {r["Misura"]: r["Valore"] for r in leggi_csv(ris / "statistiche_classe.csv")}
-    righe = [[c.name, "TOTALE", classe["Studenti"], classe["Media %"]]]
-    if (ris / "statistiche_indicatori.csv").exists():
-        righe += [[c.name, r["Indicatore"], classe["Studenti"], r["Media %"]] for r in leggi_csv(ris / "statistiche_indicatori.csv")]
-    f = c.parent / "storico.csv"
-    storico = [r for r in (list(csv.reader(f.read_text(encoding="utf-8").splitlines()))[1:] if f.exists() else []) if r[0] != c.name]
+    righe = []
+    for nome, ris in cartelle.unita_statistiche(c):
+        classe = {r["Misura"]: r["Valore"] for r in leggi_csv(ris / "statistiche_classe.csv")}
+        righe.append([nome, "TOTALE", classe["Studenti"], classe["Media %"]])
+        if (ris / "statistiche_indicatori.csv").exists():
+            righe += [[nome, r["Indicatore"], classe["Studenti"], r["Media %"]] for r in leggi_csv(ris / "statistiche_indicatori.csv")]
+    sd = c.parent / "_storico"
+    sd.mkdir(exist_ok=True)
+    f = sd / "storico.csv"
+    storico = [r for r in (list(csv.reader(f.read_text(encoding="utf-8").splitlines()))[1:] if f.exists() else [])
+               if r[0] != c.name and not r[0].startswith(c.name + "/")]
     storico = sorted(storico + righe)
     buf = io.StringIO()
     csv.writer(buf).writerows([["prova", "voce", "studenti", "media_perc"]] + storico)
@@ -188,7 +194,7 @@ def chiudi(c):
     g.add_data(Reference(ws, min_col=2, max_col=len(voci) + 1, min_row=1, max_row=len(prove) + 1), titles_from_data=True)
     g.set_categories(Reference(ws, min_col=1, min_row=2, max_row=len(prove) + 1))
     ws.add_chart(g, "H2")
-    wb.save(c.parent / "storico.xlsx")
+    wb.save(sd / "storico.xlsx")
     p = c / "progetto.json"
     if p.exists():
         d = json.loads(p.read_text(encoding="utf-8"))
@@ -197,14 +203,19 @@ def chiudi(c):
             v["fase"] = "chiusa"
         scrivi_atomico(p, json.dumps(d, ensure_ascii=False, indent=2) + "\n")
     print(f"Storico aggiornato: {f.name} ({len(prove)} prove). Prova segnata come chiusa.")
-    for item, nota in da_rivedere(ris):
-        print(f"Da rivedere: {item}: {nota}")
+    for _, ris in cartelle.unita_statistiche(c):
+        for item, nota in da_rivedere(ris):
+            print(f"Da rivedere: {item}: {nota}")
 
 
 def report(c):
-    ris = c / "risultati"
+    for nome, ris in cartelle.unita_statistiche(c):
+        report_unita(c, nome, ris)
+
+
+def report_unita(c, nome, ris):
     classe = {r["Misura"]: r["Valore"] for r in leggi_csv(ris / "statistiche_classe.csv")}
-    L = [f"# Report di classe: {c.name}\n", "Dati aggregati e anonimi.\n",
+    L = [f"# Report di classe: {nome}\n", "Dati aggregati e anonimi.\n",
          f"- Alunni: {classe['Studenti']} · media {classe['Media %']}% · mediana {classe['Mediana %']}% · deviazione standard {classe['Deviazione standard %']}%"]
     if "Sufficienti %" in classe or "Sufficienti % (voto ≥ 6)" in classe:
         L.append(f"- Sufficienti: {classe.get('Sufficienti %', classe.get('Sufficienti % (voto ≥ 6)'))}%")
@@ -216,13 +227,13 @@ def report(c):
             L += [f"\n## {titolo} (dal più debole)\n"] + [f"- {x[list(x)[0]]}: {x['Media %']}%" + (" · **debole** (candidato al recupero)" if float(x["Media %"]) < DEBOLE else "") for x in r]
     rv = da_rivedere(ris)
     L += ["\n## Da rivedere in una prossima prova\n"] + ([f"- {i}: {n}" for i, n in rv] or ["- nessuna segnalazione"])
-    s = c.parent / "storico.csv"
+    s = c.parent / "_storico" / "storico.csv"
     if s.exists():
         t = [r for r in leggi_csv(s) if r["voce"] == "TOTALE"]
         if len(t) > 1:
             L += ["\n## Andamento (media % totale)\n"] + [f"- {r['prova']}: {r['media_perc']}%" for r in t]
     (ris / "report_classe.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(f"Scritto {c.name}/risultati/report_classe.md")
+    print(f"Scritto {ris.relative_to(c.parent)}/report_classe.md")
 
 
 if __name__ == "__main__":

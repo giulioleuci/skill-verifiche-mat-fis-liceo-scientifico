@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "tipo": "prova",
+  "origine": "generata",
+  "nome": "ESAME_MATEMATICA",
+  "fase": "nuova",
+  "preferenze": {},
+  "versioni": {
+    "A": {
+      "durata_minuti": 120,
+      "font": "Palatino",
+      "fase": "correttore generato"
+    }
+  }
+}

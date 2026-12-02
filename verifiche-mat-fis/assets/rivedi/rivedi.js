@@ -53,6 +53,7 @@ function render() {
         return b;
     }));
     const img = $("scan"), src = `/img/${f.id}.png`;
+    img.onload = () => $("ov").setAttribute("viewBox", `0 0 210 ${210 * img.naturalHeight / img.naturalWidth}`); // l'altezza del foglio dipende dal quiz
     if (!img.src.endsWith(src)) {
         img.src = src;
         $("nome-img").src = `/img/${f.id}_nome.png`;

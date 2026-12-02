@@ -14,5 +14,6 @@ Leggi questo file solo quando generi o compili i documenti; i vincoli specifici 
 
 - Motore ordinario `pdflatex`, con due passate per correttore e svolgimento e anche per la prova, perché la classe `exam` risolve `\numpages` e i totali dei punti solo alla seconda passata.
 - OpenDyslexic solo dopo scelta esplicita, per il solo testo dei documenti concordati: dichiara font e motore richiesti, verifica che il font sia installato e usa `fontspec` con XeLaTeX o LuaLaTeX. Il correttore docente conserva la configurazione ordinaria. Nessuna sostituzione silenziosa del font.
+- Compila in una cartella temporanea e copia nella cartella dello schema ([cartelle](cartelle.md)) soltanto `.tex` e `.pdf`: niente `.aux`, `.log`, `.out`. Il testo estratto del PDF va in `controlli/testo_<V>.txt`.
 - Dopo la compilazione controlla PDF e testo estratto: formule, accenti, simboli, riferimenti, numerazione, pagine, grafici e spazio per le risposte; nella prova verifica che supporti e identificativi stiano insieme sul fondo dell’ultima pagina utile.
 - Se mancano motore, pacchetti o font consegna i sorgenti e il comando effettivo, indicando il limite, senza dichiarare una compilazione non eseguita.

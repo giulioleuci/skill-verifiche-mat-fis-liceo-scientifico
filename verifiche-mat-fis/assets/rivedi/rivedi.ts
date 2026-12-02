@@ -63,6 +63,7 @@ function render() {
     return b;
   }));
   const img = $<HTMLImageElement>("scan"), src = `/img/${f.id}.png`;
+  img.onload = () => $("ov").setAttribute("viewBox", `0 0 210 ${210 * img.naturalHeight / img.naturalWidth}`);  // l'altezza del foglio dipende dal quiz
   if (!img.src.endsWith(src)) { img.src = src; $<HTMLImageElement>("nome-img").src = `/img/${f.id}_nome.png`; }
   const nome = $<HTMLInputElement>("nome");
   if (document.activeElement !== nome) nome.value = f.nome;

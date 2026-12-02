@@ -1,0 +1,36 @@
+Foglio,Riga Excel,Alternativa,Corretta,Scelte,% sugli studenti,Nota,Indicatore
+D03,2,$\SI{10}{m}$,,1,4.17,,SVI
+D03,2,$\SI{50}{m}$,,2,8.33,,SVI
+D03,2,$\SI{25}{m}$,sì,15,62.5,,SVI
+D03,2,$\SI{12.5}{m}$,,6,25.0,,SVI
+D03,2,(non data),,0,0.0,,SVI
+D06,2,circolare,,0,0.0,mai scelto: poco plausibile,COM
+D06,2,uniformemente accelerato,,3,12.5,,COM
+D06,2,uniforme,sì,15,62.5,,COM
+D06,2,fermo,,6,25.0,,COM
+D06,2,(non data),,0,0.0,,COM
+D05,2,la velocità,,2,8.33,,ANA
+D05,2,l'accelerazione,sì,14,58.33,,ANA
+D05,2,la potenza,,7,29.17,,ANA
+D05,2,lo spostamento,,1,4.17,,ANA
+D05,2,(non data),,0,0.0,,ANA
+D02,2,$\SI{7}{m/s}$,,0,0.0,mai scelto: poco plausibile,SVI
+D02,2,$\SI{25}{m/s}$,,3,12.5,,SVI
+D02,2,$\SI{10}{m/s}$,sì,18,75.0,,SVI
+D02,2,$\SI{2.5}{m/s}$,,3,12.5,,SVI
+D02,2,(non data),,0,0.0,,SVI
+D01,2,$\SI{60}{km/h}$,sì,10,62.5,,ANA
+D01,2,$\SI{240}{km/h}$,,2,12.5,,ANA
+D01,2,$\SI{122}{km/h}$,,1,6.25,,ANA
+D01,2,$\SI{30}{km/h}$,,3,18.75,,ANA
+D01,2,(non data),,0,0.0,,ANA
+D04,2,una retta orizzontale,,1,4.17,,ARG
+D04,2,una retta inclinata,sì,16,66.67,,ARG
+D04,2,una parabola,,3,12.5,,ARG
+D04,2,un'iperbole,,2,8.33,,ARG
+D04,2,(non data),,2,8.33,,ARG
+D01,3,$\SI{153}{km/h}$,,1,12.5,,ANA
+D01,3,$\SI{450}{km/h}$,,0,0.0,mai scelto: poco plausibile,ANA
+D01,3,$\SI{50}{km/h}$,sì,5,62.5,,ANA
+D01,3,$\SI{30}{km/h}$,,2,25.0,,ANA
+D01,3,(non data),,0,0.0,,ANA

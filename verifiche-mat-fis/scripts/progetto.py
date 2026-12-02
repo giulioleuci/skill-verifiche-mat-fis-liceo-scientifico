@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Stato, approvazioni esplicite, confronto registri e matrice di copertura.
 
-Uso: progetto.py stato progetto.json
-     progetto.py approva progetto.json VERSIONE scaletta|registro
-     progetto.py confronta prima.xlsx dopo.xlsx [--derivazioni mappa.json]
-     progetto.py copertura matrice.json
-Gli schemi sono descritti in references/progetto.md.
+Uso: progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--standard ID] [--fase FASE]
+     progetto.py stato NN_NOME
+     progetto.py approva NN_NOME ID scaletta|registro
+     progetto.py confronta NN_NOME ID_PRIMA ID_DOPO      (registri/derivazioni_<ID_DOPO>.json se esiste)
+     progetto.py copertura NN_NOME ID                    (registri/copertura_<ID>.json)
+I file stanno nelle cartelle fissate da cartelle.py. Gli schemi sono descritti in references/progetto.md.
 """
 import argparse
 from collections import defaultdict
@@ -13,12 +14,14 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 from zipfile import BadZipFile
 
 from openpyxl.utils.exceptions import InvalidFileException
 
+import cartelle
 from registro_xlsx import read
 
 
@@ -30,14 +33,29 @@ def leggi_json(path):
         return json.load(source)
 
 
-def carica(path):
-    data = leggi_json(path)
+def scrivi(path, data):
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent,
+                                         prefix='.progetto-', suffix='.json', delete=False) as output:
+            temporary = Path(output.name)
+            json.dump(data, output, ensure_ascii=False, indent=2)
+            output.write('\n')
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def carica(cartella):
+    cartelle.progetto(cartella)
+    data = leggi_json(Path(cartella) / 'progetto.json')
     if not isinstance(data, dict) or not isinstance(data.get('versioni'), dict) or not data['versioni']:
         raise ValueError('progetto: versioni deve essere un oggetto non vuoto')
     if not isinstance(data.get('preferenze', {}), dict):
         raise ValueError('progetto: preferenze deve essere un oggetto')
     for name, version in data['versioni'].items():
-        if not name.strip() or not isinstance(version, dict):
+        if not re.fullmatch(cartelle.V, name) or not isinstance(version, dict):
             raise ValueError(f'versione {name}: metadati non validi')
         if type(version.get('durata_minuti')) is not int or version['durata_minuti'] <= 0:
             raise ValueError(f'versione {name}: durata_minuti deve essere un intero positivo')
@@ -47,9 +65,6 @@ def carica(path):
         if not isinstance(version.get('approvazioni', {}), dict) or any(
                 not isinstance(value, dict) for value in version.get('approvazioni', {}).values()):
             raise ValueError(f'versione {name}: approvazioni non valide')
-        for kind in ('scaletta', 'registro'):
-            if kind in version and (not isinstance(version[kind], str) or not version[kind].strip()):
-                raise ValueError(f'versione {name}: percorso {kind} non valido')
         standard = version.get('standard')
         if standard is not None and (not isinstance(standard, str) or standard not in data['versioni'] or standard == name):
             raise ValueError(f'versione {name}: standard di riferimento non valido')
@@ -70,17 +85,13 @@ def digest(content):
 
 def revisione(path, data, name, kind):
     version = data['versioni'][name]
-    filename = version.get(kind)
-    if not filename:
-        return None
-    artifact = Path(path).parent / filename
+    artifact = cartelle.percorso(path, kind, name)
     if not artifact.is_file():
         return None
     context = {'preferenze': data.get('preferenze', {}),
-               'versione': {k: v for k, v in version.items()
-                           if k not in ('approvazioni', 'fase') and (kind != 'scaletta' or k != 'registro')}}
-    if kind == 'registro' and version.get('scaletta'):
-        outline = Path(path).parent / version['scaletta']
+               'versione': {k: v for k, v in version.items() if k not in ('approvazioni', 'fase')}}
+    if kind == 'registro':
+        outline = cartelle.percorso(path, 'scaletta', name)
         context['scaletta_sha256'] = digest(outline.read_bytes()) if outline.is_file() else None
     return {'sha256': digest(artifact.read_bytes()),
             'contesto': digest(json.dumps(context, sort_keys=True, ensure_ascii=False).encode())}
@@ -103,11 +114,10 @@ def stato_versione(path, data, name, kind):
 
 
 def stato(path):
-    grezzo = leggi_json(path)
-    if grezzo.get('tipo', 'prova') != 'prova' or not grezzo.get('versioni'):  # quiz, prove importate, cartella appena creata
-        risultati = Path(path).parent / 'risultati'
-        return {'tipo': grezzo.get('tipo', 'prova'), 'fase': grezzo.get('fase', 'nuova'),
-                'risultati': sorted(f.name for f in risultati.glob('*') if f.is_file()) if risultati.is_dir() else []}
+    grezzo = cartelle.progetto(path)
+    if grezzo['tipo'] != 'prova' or grezzo.get('origine') == 'importata' or not grezzo.get('versioni'):  # quiz, prove importate, cartella appena creata
+        return {'tipo': grezzo['tipo'], 'fase': grezzo.get('fase', 'nuova'),
+                'statistiche': [str(f.relative_to(Path(path) / 'statistiche')) for f in sorted((Path(path) / 'statistiche').rglob('*')) if f.is_file()]}
     data = carica(path)
     return {name: {'standard': version.get('standard'), 'durata_minuti': version['durata_minuti'],
                    'font': version['font'], 'fase': version['fase'],
@@ -126,7 +136,7 @@ def approva(path, name, kind):
         raise ValueError(f'{name}: {kind} mancante')
     version = data['versioni'][name]
     if kind == 'registro':
-        read(path.parent / version[kind])
+        read(cartelle.percorso(path, kind, name))
     approval = {'revisione': current}
     standard = version.get('standard')
     if standard:
@@ -134,23 +144,31 @@ def approva(path, name, kind):
             raise ValueError(f'{name}: approvare prima {kind} dello standard {standard}')
         approval['standard'] = revisione(path, data, standard, kind)
     version.setdefault('approvazioni', {})[kind] = approval
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent,
-                                         prefix='.progetto-', suffix='.json', delete=False) as output:
-            temporary = Path(output.name)
-            json.dump(data, output, ensure_ascii=False, indent=2)
-            output.write('\n')
-        os.replace(temporary, path)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+    scrivi(path / 'progetto.json', data)
     return approval
 
 
-def confronta(before, after, derivazioni=None):
-    left = {row['ID evidenza']: row for row in read(before)}
-    right = {row['ID evidenza']: row for row in read(after)}
+def versione(path, name, durata, font, standard=None, fase='nuova'):
+    """Registra una versione (ID valido, durata e font concordati) in progetto.json."""
+    path = Path(path)
+    cartelle.progetto(path)
+    cartelle.valida_versione(name)
+    prima = leggi_json(path / 'progetto.json')
+    data = json.loads(json.dumps(prima))
+    data.setdefault('versioni', {})[name] = {**data['versioni'].get(name, {}), 'durata_minuti': durata, 'font': font, 'fase': fase,
+                                             **({'standard': standard} if standard else {})}
+    scrivi(path / 'progetto.json', data)
+    try:
+        carica(path)  # valida: durata, standard esistente, niente cicli
+    except ValueError:
+        scrivi(path / 'progetto.json', prima)
+        raise
+    return data['versioni'][name]
+
+
+def confronta(path, before, after, derivazioni=None):
+    left = {row['ID evidenza']: row for row in read(cartelle.percorso(path, 'registro', before))}
+    right = {row['ID evidenza']: row for row in read(cartelle.percorso(path, 'registro', after))}
     changes = {}
     kept = []
     for evidence in sorted(left.keys() & right.keys()):
@@ -185,10 +203,10 @@ def confronta(before, after, derivazioni=None):
     return result
 
 
-def copertura(path):
-    data = leggi_json(path)
-    if not isinstance(data, dict) or not isinstance(data.get('registro'), str):
-        raise ValueError('matrice: registro obbligatorio')
+def copertura(path, name):
+    data = leggi_json(cartelle.percorso(path, 'copertura', name))
+    if not isinstance(data, dict):
+        raise ValueError('matrice: oggetto atteso')
     requests = data.get('richieste')
     steps = data.get('passaggi')
     coverage = data.get('copertura_evidenze')
@@ -196,7 +214,7 @@ def copertura(path):
         raise ValueError('matrice: richieste, passaggi e copertura_evidenze obbligatori')
     if any(not isinstance(step, str) or not step.strip() for step in steps) or len(set(steps)) != len(steps):
         raise ValueError('matrice: ID passaggio vuoto o duplicato')
-    rows = {row['ID evidenza']: row for row in read(Path(path).parent / data['registro'])}
+    rows = {row['ID evidenza']: row for row in read(cartelle.percorso(path, 'registro', name))}
     issues = []
     linked = set()
     request_ids = set()
@@ -244,26 +262,38 @@ def copertura(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest='command', required=True)
-    commands.add_parser('stato').add_argument('progetto')
+    commands.add_parser('stato').add_argument('cartella')
+    add = commands.add_parser('versione')
+    add.add_argument('cartella')
+    add.add_argument('id')
+    add.add_argument('--durata', type=int, required=True)
+    add.add_argument('--font', required=True)
+    add.add_argument('--standard')
+    add.add_argument('--fase', default='nuova')
     approve = commands.add_parser('approva')
-    approve.add_argument('progetto')
+    approve.add_argument('cartella')
     approve.add_argument('versione')
     approve.add_argument('tipo', choices=['scaletta', 'registro'])
     compare = commands.add_parser('confronta')
+    compare.add_argument('cartella')
     compare.add_argument('prima')
     compare.add_argument('dopo')
-    compare.add_argument('--derivazioni')
-    commands.add_parser('copertura').add_argument('matrice')
+    cover = commands.add_parser('copertura')
+    cover.add_argument('cartella')
+    cover.add_argument('versione')
     args = parser.parse_args()
     try:
         if args.command == 'stato':
-            result = stato(args.progetto)
+            result = stato(args.cartella)
+        elif args.command == 'versione':
+            result = versione(args.cartella, args.id, args.durata, args.font, args.standard, args.fase)
         elif args.command == 'approva':
-            result = approva(args.progetto, args.versione, args.tipo)
+            result = approva(args.cartella, args.versione, args.tipo)
         elif args.command == 'confronta':
-            result = confronta(args.prima, args.dopo, leggi_json(args.derivazioni) if args.derivazioni else None)
+            derivazioni = cartelle.percorso(args.cartella, 'derivazioni', args.dopo)
+            result = confronta(args.cartella, args.prima, args.dopo, leggi_json(derivazioni) if derivazioni.is_file() else None)
         else:
-            result = copertura(args.matrice)
+            result = copertura(args.cartella, args.versione)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return int(bool(result))
         print(json.dumps(result, ensure_ascii=False, indent=2))

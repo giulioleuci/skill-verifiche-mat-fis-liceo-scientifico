@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Excel delle domande del quiz: scrittura da JSON e controllo.
 
-Uso: domande_xlsx.py write domande.json domande.xlsx
-     domande_xlsx.py check domande.xlsx
+Uso: domande_xlsx.py write NN_QUIZ domande/domande_<tema>.json    scrive NN_QUIZ/domande/domande.xlsx e lo controlla
+     domande_xlsx.py check NN_QUIZ                               controlla NN_QUIZ/domande/domande.xlsx
 domande.json: [{"argomento": "Rette", "indicatore": "ANA", "versioni": [
     {"testo": "...", "corretta": "...", "errate": ["...", "...", "..."], "colonne": 2, "punti": [4, 1, 0]}]}]
 Una domanda = un foglio (D01, D02...); ogni versione e' una riga, quiz.py ne sceglie una per variante.
@@ -14,6 +14,7 @@ from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
 
+import cartelle
 import quiz
 
 
@@ -70,11 +71,11 @@ def controlla(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("write", "check"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("write", "check") or len(sys.argv) != 3 + (sys.argv[1] == "write"):
         sys.exit(__doc__)
+    xlsx = cartelle.percorso(sys.argv[2], "domande", crea=True)
     if sys.argv[1] == "write":
-        scrivi(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")), sys.argv[3])
-        sys.argv[2:] = [sys.argv[3]]
-    e, a, riepilogo = controlla(sys.argv[2])
+        scrivi(json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")), xlsx)
+    e, a, riepilogo = controlla(xlsx)
     print("\n".join(["Errore: " + x for x in e] + ["Avviso: " + x for x in a] + ([riepilogo] if riepilogo else [])))
     sys.exit(1 if e else 0)

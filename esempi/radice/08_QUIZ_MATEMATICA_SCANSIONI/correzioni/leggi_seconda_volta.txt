@@ -1,0 +1,3 @@
+8 file già letti: saltati (la revisione resta; per rileggerne uno, rinominalo)
+9 fogli letti, 4 domande da rivedere. Controlla e correggi con: quiz.py rivedi /home/giulio/Documents/SKILLS-AI/verifiche-mat-fis/esempi/radice/08_QUIZ_MATEMATICA_SCANSIONI
+Poi: quiz.py correggi /home/giulio/Documents/SKILLS-AI/verifiche-mat-fis/esempi/radice/08_QUIZ_MATEMATICA_SCANSIONI --risposte correzioni/risposte_scansioni.xlsx

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Banca delle domande dei quiz, con la difficolta' misurata sulle classi.
 
-Uso: banca.py aggiungi NN_QUIZ [--radice DIR]      domande.xlsx + risultati/statistiche_distrattori.csv -> _banca/banca.xlsx
-     banca.py componi --out domande.xlsx [--argomento A] [--indicatore ANA] [--difficolta 0.3-0.7] [--n 10] [--radice DIR]
+Uso: banca.py aggiungi NN_QUIZ      domande/domande.xlsx + statistiche/statistiche_distrattori.csv -> _banca/banca.xlsx (nella radice)
+     banca.py componi NN_QUIZ [--argomento A] [--indicatore ANA] [--difficolta 0.3-0.7] [--n 10]   scrive NN_QUIZ/domande/domande.xlsx
 Difficolta' = 1 - quota di risposte corrette; con piu' quiz e' la media pesata sugli alunni. Domande mai somministrate: nessun dato.
 """
 import argparse
@@ -14,6 +14,7 @@ from pathlib import Path
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment
 
+import cartelle
 import domande_xlsx
 import quiz
 
@@ -25,10 +26,11 @@ def leggi(banca):
     return [list(r) for r in load_workbook(banca).active.iter_rows(min_row=2, values_only=True)] if banca.exists() else []
 
 
-def aggiungi(quiz_dir, radice):
-    q = Path(quiz_dir)
+def aggiungi(quiz_dir):
+    q = Path(quiz_dir).resolve()
+    radice = q.parent
     dif = {}  # (foglio, riga) -> (alunni, % corrette)
-    f = q / "risultati" / "statistiche_distrattori.csv"
+    f = cartelle.percorso(q, "statistiche") / "statistiche_distrattori.csv"
     if f.exists():
         tot = {}
         for r in csv.DictReader(f.read_text(encoding="utf-8").splitlines()):
@@ -42,7 +44,7 @@ def aggiungi(quiz_dir, radice):
     righe = {(r[0], r[1]): r for r in leggi(banca)}
     if any(q.name in (r[8] or "").split(", ") for r in righe.values()):
         sys.exit(f"{q.name} è già nella banca: aggiungerlo di nuovo conterebbe due volte gli stessi alunni")
-    for foglio, qs in quiz.leggi_domande(q / "domande.xlsx").items():
+    for foglio, qs in quiz.leggi_domande(cartelle.percorso(q, "domande")).items():
         for d in qs:
             n, ok = dif.get((foglio, d["riga"]), (0, 0))
             vecchia = righe.get((d["testo"], d["corretta"]))
@@ -63,9 +65,10 @@ def aggiungi(quiz_dir, radice):
     print(f"{len(righe)} domande in {banca}")
 
 
-def componi(radice, out, argomento, indicatore, difficolta, n):
+def componi(quiz_dir, argomento, indicatore, difficolta, n):
+    out = cartelle.percorso(quiz_dir, "domande", crea=True)
     lo, hi = (float(x) for x in difficolta.split("-")) if difficolta else (0, 1)
-    ok = [r for r in leggi(Path(radice) / "_banca" / "banca.xlsx")
+    ok = [r for r in leggi(Path(quiz_dir).resolve().parent / "_banca" / "banca.xlsx")
           if (not argomento or (r[5] or "").lower() == argomento.lower()) and (not indicatore or r[4] == indicatore.upper())
           and (not difficolta or (r[6] is not None and lo <= r[6] <= hi))]
     if len(ok) < n:
@@ -81,9 +84,7 @@ if __name__ == "__main__":
     s = a.add_subparsers(dest="cmd", required=True)
     s.add_parser("aggiungi").add_argument("quiz")
     c = s.add_parser("componi")
-    c.add_argument("--out", required=True); c.add_argument("--argomento"); c.add_argument("--indicatore")
+    c.add_argument("quiz"); c.add_argument("--argomento"); c.add_argument("--indicatore")
     c.add_argument("--difficolta"); c.add_argument("--n", type=int, default=10)
-    for x in s.choices.values():
-        x.add_argument("--radice", default=".")
     x = a.parse_args()
-    aggiungi(x.quiz, x.radice) if x.cmd == "aggiungi" else componi(x.radice, x.out, x.argomento, x.indicatore, x.difficolta, x.n)
+    aggiungi(x.quiz) if x.cmd == "aggiungi" else componi(x.quiz, x.argomento, x.indicatore, x.difficolta, x.n)

@@ -1,0 +1,125 @@
+{
+  "schema": 2,
+  "tipo": "prova",
+  "origine": "generata",
+  "nome": "VERIFICA_RETTE",
+  "fase": "chiusa",
+  "preferenze": {
+    "materia": "matematica",
+    "classe": "3ª liceo scientifico",
+    "livello_classe": "medio",
+    "argomenti": [
+      "retta_analitica",
+      "fasci_rette"
+    ],
+    "formato": "un problema in 3 punti e 3 quesiti singoli",
+    "risultati_intermedi": "nessuno",
+    "supporti": "nessuno sullo standard; formulario solo per la prova adattata"
+  },
+  "versioni": {
+    "A": {
+      "durata_minuti": 100,
+      "font": "Palatino",
+      "fase": "chiusa",
+      "revisioni": [
+        {
+          "rev": 2,
+          "motivo": "E07 da 40 a 30 e E18 da 50 a 60 su richiesta del docente; nota su E05",
+          "id_precedenti": "invariati"
+        }
+      ],
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "d6d11388cf734dad7fc3f249e6c578126ac594fb3e88a04dc02b3a0aa97807e4",
+            "contesto": "2ee82f30ebd3f3a5b01d9f4260d610beb197d53609e9019eb66d5850398ddb5f"
+          }
+        },
+        "registro": {
+          "revisione": {
+            "sha256": "a7dfc7be031104457bcc97405830e04daf1227b9aa719605d34624a76f27ef25",
+            "contesto": "6d4c2ed1475b00d3a8c00192e9bd432b9205ec2fda1446204191c8dd0df6d2b3"
+          }
+        }
+      }
+    },
+    "A_DSA": {
+      "standard": "A",
+      "durata_minuti": 100,
+      "font": "OpenDyslexic",
+      "fase": "chiusa"
+    },
+    "A_FLAT": {
+      "standard": "A",
+      "durata_minuti": 100,
+      "font": "Palatino",
+      "fase": "chiusa",
+      "approvazioni": {}
+    },
+    "A_REV1": {
+      "durata_minuti": 100,
+      "font": "Palatino",
+      "fase": "chiusa",
+      "approvazioni": {}
+    },
+    "A_TEMPO": {
+      "standard": "A",
+      "durata_minuti": 85,
+      "font": "Palatino",
+      "fase": "chiusa",
+      "supporti": {
+        "formulario": "distanza fra due punti, punto medio, distanza punto-retta, parallelismo e perpendicolarità, fascio di rette"
+      },
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "959ff8e322768242fb5e36d923eb29510c3f0515de40a79a628a10c5017b9826",
+            "contesto": "0d8d26344ffc6bfac616461c58c026e59603cbcdbc69dc3b139636e1b6afc795"
+          },
+          "standard": {
+            "sha256": "d6d11388cf734dad7fc3f249e6c578126ac594fb3e88a04dc02b3a0aa97807e4",
+            "contesto": "2ee82f30ebd3f3a5b01d9f4260d610beb197d53609e9019eb66d5850398ddb5f"
+          }
+        },
+        "registro": {
+          "revisione": {
+            "sha256": "3f9d7cdfe3d09a8b1c22462f2933d23334bec1b3b17d723732d414b8af57de45",
+            "contesto": "e2c7700ed3b0f4526137b943ccffee4fbd63b79d323f1ee0e68bf6efd25304fe"
+          },
+          "standard": {
+            "sha256": "a7dfc7be031104457bcc97405830e04daf1227b9aa719605d34624a76f27ef25",
+            "contesto": "6d4c2ed1475b00d3a8c00192e9bd432b9205ec2fda1446204191c8dd0df6d2b3"
+          }
+        }
+      }
+    },
+    "B": {
+      "standard": "A",
+      "durata_minuti": 100,
+      "font": "Palatino",
+      "fase": "chiusa",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "0b1d392b9d185af1cef94b218b07f53446585eb24e6835d13333c778fd3becd1",
+            "contesto": "ee336841bb9d9af6daec53c5c1707b1882c5a0ba1524fca33954c2e0700e9810"
+          },
+          "standard": {
+            "sha256": "d6d11388cf734dad7fc3f249e6c578126ac594fb3e88a04dc02b3a0aa97807e4",
+            "contesto": "2ee82f30ebd3f3a5b01d9f4260d610beb197d53609e9019eb66d5850398ddb5f"
+          }
+        },
+        "registro": {
+          "revisione": {
+            "sha256": "4b275565e7d9d93da1bc6ae24ef0066b4608f0352549e226d99ba0b0a082592c",
+            "contesto": "59e82a857722489ae83b3c4c23758a40c3c9c589151f048481654886471bd69f"
+          },
+          "standard": {
+            "sha256": "a7dfc7be031104457bcc97405830e04daf1227b9aa719605d34624a76f27ef25",
+            "contesto": "6d4c2ed1475b00d3a8c00192e9bd432b9205ec2fda1446204191c8dd0df6d2b3"
+          }
+        }
+      }
+    }
+  }
+}

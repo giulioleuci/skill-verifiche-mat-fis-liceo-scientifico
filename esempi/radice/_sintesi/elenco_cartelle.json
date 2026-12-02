@@ -1,0 +1,93 @@
+[
+  {
+    "cartella": "01_VERIFICA_RETTE",
+    "tipo": "prova",
+    "fase": "chiusa",
+    "statistiche": 16
+  },
+  {
+    "cartella": "02_RECUPERO_RETTE",
+    "tipo": "prova",
+    "fase": "nuova",
+    "statistiche": 0
+  },
+  {
+    "cartella": "03_VERIFICA_FISICA_URTI",
+    "tipo": "prova",
+    "fase": "nuova",
+    "statistiche": 0
+  },
+  {
+    "cartella": "04_LABORATORIO_PENDOLO",
+    "tipo": "prova",
+    "fase": "nuova",
+    "statistiche": 0
+  },
+  {
+    "cartella": "05_ESAME_MATEMATICA",
+    "tipo": "prova",
+    "fase": "correttore generato",
+    "statistiche": 0
+  },
+  {
+    "cartella": "06_ESAME_FISICA",
+    "tipo": "prova",
+    "fase": "correttore generato",
+    "statistiche": 0
+  },
+  {
+    "cartella": "07_ESAME_MISTA",
+    "tipo": "prova",
+    "fase": "correttore generato",
+    "statistiche": 0
+  },
+  {
+    "cartella": "08_QUIZ_MATEMATICA_SCANSIONI",
+    "tipo": "quiz",
+    "fase": "nuova",
+    "statistiche": 5
+  },
+  {
+    "cartella": "09_QUIZ_FISICA_INDICATORI",
+    "tipo": "quiz",
+    "fase": "nuova",
+    "statistiche": 6
+  },
+  {
+    "cartella": "10_QUIZ_A3_FASCICOLO",
+    "tipo": "quiz",
+    "fase": "nuova",
+    "statistiche": 0
+  },
+  {
+    "cartella": "11_QUIZ_CINEMATICA",
+    "tipo": "quiz",
+    "fase": "nuova",
+    "statistiche": 0
+  },
+  {
+    "cartella": "12_QUIZ_CINEMATICA_IMPORTATO",
+    "tipo": "quiz",
+    "fase": "chiusa",
+    "statistiche": 7
+  },
+  {
+    "cartella": "13_QUIZ_ESITI_IMPORTATO",
+    "tipo": "quiz",
+    "fase": "nuova",
+    "statistiche": 4
+  },
+  {
+    "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+    "tipo": "prova",
+    "fase": "chiusa",
+    "statistiche": 9
+  },
+  {
+    "cartella": "15_QUIZ_DALLA_BANCA",
+    "tipo": "quiz",
+    "fase": "nuova",
+    "statistiche": 0
+  }
+]
+

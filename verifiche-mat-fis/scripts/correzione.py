@@ -1,9 +1,11 @@
 """Riepilogo di correzione: punti per evidenza, voto in decimi, Excel per la classe.
 
-python scripts/correzione.py registro_evidenze.xlsx correzioni.json riepilogo_voti.xlsx [correttore_alunni.xlsx]
+python scripts/correzione.py NN_NOME ID
 
-correzioni.json: {"argomento": "Onde", "alunni": {"Cognome Nome": {"E01": 100, "E02": 40, "E03": 0, "E04": null}}}
-Scrive anche statistiche_*.csv e statistiche.md (anonime) accanto al riepilogo. "classe" e "data" servono solo a fascicolo.py. Percentuale per evidenza 0-100. 0 = tentata e sbagliata (conta come
+Legge registri/registro_<ID>.xlsx e correzioni/<ID>/correzioni.json:
+{"argomento": "Onde", "alunni": {"S01": {"E01": 100, "E02": 40, "E03": 0, "E04": null}}}
+Scrive correzioni/<ID>/riepilogo_voti.xlsx e correttore_alunni.xlsx (con i nomi) e statistiche/<ID>/ (anonime).
+"classe" e "data" servono solo a fascicolo.py. Percentuale per evidenza 0-100. 0 = tentata e sbagliata (conta come
 SBAGLIATA % del massimo); null o assente = non svolta (conta come NON_SVOLTA % del massimo).
 """
 import json
@@ -16,6 +18,7 @@ from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter as L
 
+import cartelle
 import registro_xlsx
 
 NON_SVOLTA, SBAGLIATA = 10, 20  # % del massimo di ogni evidenza: non svolta, tentata (anche tutta sbagliata)
@@ -104,7 +107,7 @@ def riepilogo(registro, correzioni, dst):
     for i, a in enumerate(alunni):
         riga, ris = 5 + i, risultati[i]  # calcola() ordina gli alunni come qui
         ws_v.cell(riga, 1, a)
-        ws_v.cell(riga, 1).hyperlink = f"{arg}_{a}.pdf"
+        ws_v.cell(riga, 1).hyperlink = f"schede/{a}.pdf"
         ws_v.cell(riga, 1).font = Font(color="0563C1", underline="single")
         for j, e in enumerate(es):
             ws_v.cell(riga, 2 + j, ris["per_es"][e])
@@ -166,9 +169,10 @@ def statistiche_prova(registro, correzioni, dest):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (4, 5):
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
-    riepilogo(*sys.argv[1:4])
-    statistiche_prova(sys.argv[1], sys.argv[2], Path(sys.argv[3]).parent)
-    if len(sys.argv) == 5:
-        correttore_alunni(sys.argv[1], sys.argv[2], sys.argv[4])
+    c, v = sys.argv[1:]
+    registro, corr = cartelle.percorso(c, "registro", v), cartelle.percorso(c, "correzioni", v, crea=True) / "correzioni.json"
+    riepilogo(registro, corr, corr.with_name("riepilogo_voti.xlsx"))
+    correttore_alunni(registro, corr, corr.with_name("correttore_alunni.xlsx"))
+    statistiche_prova(registro, corr, cartelle.percorso(c, "statistiche", v, crea=True))

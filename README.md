@@ -66,6 +66,16 @@ I comandi seguenti vanno indicati nelle richieste all'assistente (non sono coman
 - `verifiche-mat-fis/references/`: criteri disciplinari, schede argomenti per classe (1ª–5ª) e guide operative.
 - `esempi/`: flussi completi di esempio per ogni comando (prove, registri, correttori, quiz, scansioni di alunni fittizi scritte a mano e correzioni); si rigenerano con `python3 esempi/genera_esempi.py`, mappa in `esempi/README.md`.
 
+## Privacy e uso dell'IA a scuola
+
+La skill tiene conto del DM MIM n. 215 del 6 novembre 2026 e del relativo Allegato tecnico (parere favorevole del Garante n. 787 del 22 ottobre 2026): nei prompt non vanno mai dati personali degli studenti, nemmeno indiretti (nomi, iniziali, foto, diagnosi, BES/DSA/PDP/PEI, rendimento di un singolo alunno riconoscibile).
+
+- **Oscura i nomi dalle scansioni prima di lanciare la skill.** Nel comando `correggi` l'assistente guarda gli elaborati scansionati o fotografati: le immagini sono inviate al modello come prompt. Per rispettare la normativa vigente, **oscura manualmente i nomi** (intestazione e ogni altro punto in cui compaiono) e rinomina i file con un codice (`S01.pdf`, `S01_1.jpg`). Conserva la tabella codice → alunno solo tu, fuori dalla cartella della prova, e riassocia i nomi a correzione finita. Un codice non rende anonimi i dati: resta un dato personale.
+- **Nessun obbligo di oscurare per `quiz.py leggi`, `rivedi`, `correggi` e per gli script locali** (`fascicolo.py`, `importa.py`): le scansioni dei quiz sono lette con OpenCV sul tuo computer e l'editor funziona su `127.0.0.1`, senza inviare nulla all'esterno. I nomi sono ammessi solo se l'assistente non apre, non mostra e non stampa quei file; l'assistente lavora sulle statistiche anonime in `statistiche/`. Se gli serve vedere un foglio, oscura prima i nomi.
+- **Prove adattate**: non indicare all'assistente per quale alunno è la versione né la diagnosi; descrivi i bisogni in modo generico.
+- **Correzione ad alto rischio**: l'Allegato classifica come ad alto rischio i sistemi che correggono compiti validi per il voto finale. La skill propone punteggi e voti, che il docente rivede e approva (taratura sul primo alunno); non va usata per ammissioni, orientamento, comportamento né per dedurre emozioni o personalità.
+- **Strumento IA**: la skill non rende conforme l'assistente che la esegue. Prima dell'uso verifica con il dirigente scolastico e il DPO che lo strumento sia autorizzato dalla scuola (dichiarazione di conformità del fornitore, nessun addestramento su prompt e risposte, dati nello Spazio economico europeo, cancellazione a fine anno, informativa agli utenti).
+
 ## Regole principali di progettazione
 
 - **Processo in due passaggi**: l'assistente genera il sorgente LaTeX solo dopo l'approvazione esplicita della scaletta (per la prova) o del registro (per il correttore).

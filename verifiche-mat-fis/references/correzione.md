@@ -4,26 +4,26 @@ Procedura per `correggi`: corregge gli elaborati degli alunni (scansioni o foto)
 
 ## 1. Cartelle e privacy
 
-Il docente sceglie la cartella `NN_NOME` della prova ([cartelle](cartelle.md)): `consegne/` per le scansioni, `risultati/` per l'output. Per ogni versione (la fila è la versione), accanto a registro e correttore:
+Il docente sceglie la cartella `NN_NOME` della prova ([cartelle](cartelle.md#2-percorso-non-quiz-tipo-prova)). Per ogni versione `<V>` (la fila è la versione):
 
 ```
-<versione>/
-  registro_evidenze.xlsx     approvato, invariato
-  scansioni/                 Cognome_Nome.pdf, oppure sottocartella Cognome_Nome/ con foto, oppure Cognome_Nome_1.jpg…
-  risultati/                 unica cartella in cui scrivi
+registri/registro_<V>.xlsx   approvato, invariato
+consegne/<V>/                S01.pdf, oppure sottocartella S01/ con foto, oppure S01_1.jpg… (nomi oscurati dal docente)
+correzioni/<V>/              qui scrivi: correzioni.json, schede/, riepilogo, correttore per alunno, fascicolo/, note_correzione.md
+statistiche/<V>/             scritte da correzione.py (anonime)
 ```
 
-`correzione.py` scrive in `risultati/` anche le statistiche anonime (`statistiche.md` e CSV per evidenza, indicatore, livello, argomento: [statistiche](statistiche.md)). Per chiudere la prova usa `chiudi-prova`; per la sintesi di classe `report-classe`.
+`correzione.py` scrive in `statistiche/<V>/` le statistiche anonime (`statistiche.md` e CSV per evidenza, indicatore, livello, argomento: [statistiche](statistiche.md)). Per chiudere la prova usa `chiudi-prova`; per la sintesi di classe `report-classe`.
 
-- Scrivi solo in `risultati/`. Non modificare, spostare o cancellare altri file; non cancellare nulla senza richiesta esplicita.
-- Il nome dell'alunno viene dal nome del file o della sottocartella (`Cognome_Nome`).
-- **Privacy**: nomi e correzioni restano nella cartella locale del docente. Mai nel repository della skill, in log, esempi o test (test con alunni fittizi).
+- Scrivi solo in `correzioni/<V>/` (e, tramite gli script, in `statistiche/<V>/`). Non modificare, spostare o cancellare altri file; non cancellare nulla senza richiesta esplicita.
+- L'alunno è identificato dal codice nel nome del file o della sottocartella (`S01`), che diventa la chiave di `correzioni.json` e il nome di scheda e riga del riepilogo.
+- **Privacy (DM MIM 215/2026)**: leggendo le scansioni a vista, l'agente le riceve come prompt. **Prima di lanciare `correggi` il docente oscura a mano i nomi** dalle scansioni (intestazione e ogni altro punto) e rinomina i file con un codice; la tabella codice → alunno resta solo a lui, fuori dalla cartella della prova. Se nella scansione, in un nome di file o in chat compare un nome, fermati senza trascriverlo e chiedi di oscurarlo. Il docente riassocia i nomi in locale a correzione finita. Nomi e correzioni non entrano mai nel repository, nei log, negli esempi o nei test (alunni fittizi). Regole complete: [cartelle §5](cartelle.md#5-privacy).
 
 ## 2. Controllo iniziale
 
 1. Verifica che il registro della versione esista, sia approvato ([progetto](progetto.md)) e superi `registro_xlsx.py check`. Se manca, prima `correttore` con testo e soluzioni; non correggere con una griglia improvvisata.
-2. Elenca gli alunni trovati, le pagine di ciascuno, file vuoti, nomi non standard e formati illeggibili.
-3. Più versioni: assegna ogni alunno alla sua, in ordine, con la lettera iniziale del file (`A_Rossi_Mario.pdf`), l'intestazione del compito, i dati numerici usati nelle risposte confrontati con i testi. Con indizi mancanti o in contrasto non indovinare: chiedi al docente e annota il caso. Mostra il conteggio per versione e attendi conferma.
+2. Conferma con il docente che i nomi siano oscurati. Elenca i codici trovati, le pagine di ciascuno, file vuoti, nomi di file non standard e formati illeggibili.
+3. Più versioni: assegna ogni codice alla sua, in ordine, con la lettera iniziale del file (`A_S01.pdf`), l'intestazione del compito, i dati numerici usati nelle risposte confrontati con i testi. Con indizi mancanti o in contrasto non indovinare: chiedi al docente e annota il caso. Mostra il conteggio per versione e attendi conferma.
 
 ## 3. Lettura delle scansioni
 
@@ -65,29 +65,29 @@ Totale punti su 1000 → voto = punti / 100, arrotondato a multipli di 25 punti 
 
 ## 7. Scheda PDF dell'alunno
 
-`risultati/<Argomento>_<Cognome Nome>.pdf`, **una pagina A4**, da [scheda_alunno_template.tex](../assets/scheda_alunno_template.tex), compilata con `pdflatex` in due passate. Contenuto: titolo con alunno, classe, data; tabella punti per esercizio e totale su 1000; voto; per ogni esercizio due elenchi, **Corretto** con ✓ verde acceso e **Errori e mancanze** con ✗ rosso acceso, brevi e concreti (formule e valori giusti dove l'alunno sbaglia); 3–4 aree di miglioramento; nota con il calcolo del voto. Niente indicatori ANA/SVI/ARG/COM né ID evidenza. I colori rosso e verde accesi valgono solo per questi simboli. Se la scheda supera una pagina, accorcia. Applica la revisione linguistica di SKILL.md ai testi.
+`correzioni/<V>/schede/<codice>.pdf` (per esempio `S01.pdf`), **una pagina A4**, da [scheda_alunno_template.tex](../assets/scheda_alunno_template.tex), compilata con `pdflatex` in due passate. Contenuto: titolo con alunno, classe, data; tabella punti per esercizio e totale su 1000; voto; per ogni esercizio due elenchi, **Corretto** con ✓ verde acceso e **Errori e mancanze** con ✗ rosso acceso, brevi e concreti (formule e valori giusti dove l'alunno sbaglia); 3–4 aree di miglioramento; nota con il calcolo del voto. Niente indicatori ANA/SVI/ARG/COM né ID evidenza. I colori rosso e verde accesi valgono solo per questi simboli. Se la scheda supera una pagina, accorcia. Applica la revisione linguistica di SKILL.md ai testi.
 
 ## 8. Riepilogo della classe
 
-Per ogni versione crea `risultati/correzioni.json` e lancia, dalla radice della skill:
+Per ogni versione crea `correzioni/<V>/correzioni.json` e lancia, dalla radice della skill:
 
 ```
-python scripts/correzione.py <versione>/registro_evidenze.xlsx <versione>/risultati/correzioni.json <versione>/risultati/riepilogo_voti.xlsx <versione>/risultati/correttore_alunni.xlsx
+python scripts/correzione.py NN_NOME V
 ```
 
-`correttore_alunni.xlsx` è il registro della versione (stesso foglio e formattazione del correttore) con una colonna in più per alunno, in ordine alfabetico, e nelle celle la percentuale 0–100 come numero assoluto per ogni evidenza, già con i minimi del §4 (non svolta 10, tentata o parziale mai sotto 20), quindi uguale ai punti usati per il voto. Non è un registro valido per `check`: non sostituirlo al registro approvato.
+Scrive in `correzioni/<V>/` `riepilogo_voti.xlsx` e `correttore_alunni.xlsx`, e in `statistiche/<V>/` le statistiche anonime. `correttore_alunni.xlsx` è il registro della versione (stesso foglio e formattazione del correttore) con una colonna in più per alunno, in ordine alfabetico, e nelle celle la percentuale 0–100 come numero assoluto per ogni evidenza, già con i minimi del §4 (non svolta 10, tentata o parziale mai sotto 20), quindi uguale ai punti usati per il voto. Non è un registro valido per `check`: non sostituirlo al registro approvato.
 
 Fogli: **Voti** (da mostrare alla classe: punti per esercizio, totale, voto ed equivalente decimale, media e sufficienti, nomi con link alla scheda), **Dettaglio** (solo docente: percentuale per evidenza, unico posto da modificare) e **Punti** (valori calcolati in Python). Controlla che i voti coincidano con le schede e che ogni link punti a un file esistente. Più versioni: un riepilogo per versione; nel resoconto confronta le medie e segnala differenze di almeno un voto.
 
 ## 8bis. Fascicolo stampabile
 
-Dopo il riepilogo e con tutte le schede in `risultati/`, aggiungi `classe` e `data` a `correzioni.json` e lancia:
+Dopo il riepilogo e con tutte le schede in `correzioni/<V>/schede/`, aggiungi `classe` e `data` a `correzioni.json` e lancia:
 
 ```
-python scripts/fascicolo.py <versione>/registro_evidenze.xlsx <versione>/risultati/correzioni.json <versione>/risultati/
+python scripts/fascicolo.py NN_NOME V
 ```
 
-Crea in `risultati/`:
+Crea in `correzioni/<V>/fascicolo/`:
 - `copertina.pdf` (una pagina): titolo, classe, data, numero di alunni; tabella alunno, punti per esercizio, totale, voto (giallo); media della classe, nota con la formula e i sufficienti;
 - `Schede_complete.pdf`: copertina e schede in ordine alfabetico, con piè di pagina «argomento — classe — data — pag. n di N»;
 - `Schede_complete_fronteretro.pdf`: come sopra, con una pagina bianca (senza numero, ma conteggiata in N) dopo la copertina e dopo ogni scheda di pagine dispari, così ogni scheda inizia sul fronte di un foglio.
@@ -96,7 +96,7 @@ Richiede `pdflatex` con `pdfpages` e `pdfinfo`. Se la copertina supera una pagin
 
 ## 9. Note e resoconto
 
-In `risultati/note_correzione.md` annota: esercizi non trovati (foglio mancante), asterischi senza seguito, parti illeggibili, **risposte identiche o quasi tra alunni diversi** (chi e quali esercizi), risultati giusti con passaggi sbagliati.
+In `correzioni/<V>/note_correzione.md` annota: esercizi non trovati (foglio mancante), asterischi senza seguito, parti illeggibili, **risposte identiche o quasi tra alunni diversi** (chi e quali esercizi), risultati giusti con passaggi sbagliati.
 
 In chat basta: voti per alunno, media, numero di sufficienti, casi da controllare. Nessun elenco dei passaggi.
 

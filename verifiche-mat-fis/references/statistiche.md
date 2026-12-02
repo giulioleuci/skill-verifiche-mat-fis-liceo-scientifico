@@ -1,6 +1,6 @@
 # Statistiche, storico e report di classe
 
-Le statistiche sono oggettive (calcolate, non commentate a occhio) e uguali per prove scritte e quiz. Si producono con `correggi` (`scripts/correzione.py`), `correggi-quiz` (`scripts/quiz.py correggi`) o `importa-punteggi` (`scripts/importa.py`), nella cartella `risultati/` della prova. Il calcolo comune sta in `scripts/statistiche.py`. Dati sempre anonimi.
+Le statistiche sono oggettive (calcolate, non commentate a occhio) e uguali per prove scritte e quiz. Si producono con `correggi` (`scripts/correzione.py`), `correggi-quiz` (`scripts/quiz.py correggi`) o `importa-punteggi` (`scripts/importa.py`), nella cartella `statistiche/` della prova (per versione nelle prove scritte: [cartelle](cartelle.md)). Il calcolo comune sta in `scripts/statistiche.py`. Dati sempre anonimi.
 
 ## 1. Cosa producono
 
@@ -23,8 +23,8 @@ Commenta i risultati con numeri (quali indicatori e argomenti sono deboli, quali
 Per le prove corrette dal docente o con altri strumenti. Il docente fornisce un file **anonimo**; l'intestazione degli alunni può essere vuota, una sigla o un nome (non viene mai scritta nei risultati: gli alunni diventano A01, A02...).
 
 ```
-python scripts/importa.py prova registro_approvato.xlsx punteggi.xlsx --out NN/risultati [--formato percentuali|punti]
-python scripts/importa.py quiz punteggi.xlsx --out NN/risultati [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
+python scripts/importa.py prova NN_NOME V consegne/V/punteggi.xlsx [--formato percentuali|punti]   # registro in registri/registro_<V>.xlsx; scrive statistiche/<V>/
+python scripts/importa.py quiz NN_NOME consegne/punteggi.xlsx [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]   # scrive correzioni/ e statistiche/
 ```
 
 **Prova scritta**: stesso schema del correttore Excel: le colonne del registro (ID evidenza in colonna A, riga 1 intestazioni), eventuali colonne vuote, poi **una colonna per alunno**. Celle: percentuale 0-100 per evidenza (come `correttore_alunni.xlsx`) oppure punti. Il formato si riconosce dai massimi del registro; se i valori sono validi in entrambi i modi lo script si ferma e chiede `--formato`: chiedi al docente. Celle vuote = 0 punti, con avviso. Si ferma se mancano evidenze, se un valore non è un numero o se supera il massimo.
@@ -34,8 +34,8 @@ python scripts/importa.py quiz punteggi.xlsx --out NN/risultati [--chiavi quiz_c
 ## 3. `chiudi-prova` e `report-classe`
 
 ```
-python scripts/statistiche.py chiudi NN_NOME    # storico.csv/xlsx nella radice, fase = chiusa (anche per ogni versione), elenco «da rivedere»
-python scripts/statistiche.py report NN_NOME    # risultati/report_classe.md
+python scripts/statistiche.py chiudi NN_NOME    # _storico/storico.csv/xlsx nella radice, fase = chiusa (anche per ogni versione), elenco «da rivedere»
+python scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle statistiche (statistiche/ nei quiz, statistiche/<V>/ nelle prove)
 ```
 
-`storico.csv` ha una riga per prova e voce (`TOTALE` più gli indicatori ANA/SVI/ARG/COM): prova, voce, alunni, media %. `storico.xlsx` ha il grafico di andamento. `chiudi` è idempotente: richiamarlo aggiorna le righe della stessa prova. Dopo `chiudi` proponi al docente le revisioni delle evidenze e delle domande segnalate (nuova revisione del registro con `update`, o domande da sostituire nella banca). `report-classe` elenca indicatori e argomenti dal più debole (candidati al recupero), le segnalazioni e, con almeno due prove, l'andamento. Nessun nome.
+`_storico/storico.csv` ha una riga per prova (nelle prove `NN_NOME/<V>`, una per versione) e voce (`TOTALE` più gli indicatori ANA/SVI/ARG/COM): prova, voce, alunni, media %. `storico.xlsx` ha il grafico di andamento. `chiudi` è idempotente: richiamarlo aggiorna le righe della stessa prova. Dopo `chiudi` proponi al docente le revisioni delle evidenze e delle domande segnalate (nuova revisione del registro con `update`, o domande da sostituire nella banca). `report-classe` elenca indicatori e argomenti dal più debole (candidati al recupero), le segnalazioni e, con almeno due prove, l'andamento. Nessun nome.
