@@ -21,7 +21,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
     - `cartelle.md`: schema unico dei percorsi (non-quiz e quiz) di ogni cartella numerata `NN_NOME`, tabelle comando → cartella e privacy; `statistiche.md`: statistiche, importazione, storico, report; `quiz_domande.md`: intervista per `domande.xlsx` e banca.
     - `correttore.md`: estrazione evidenze, validazione del registro e correttore LaTeX.
     - `progetto.py` / `progetto.md`: ciclo di vita del progetto, tracciamento versioni e matrici di copertura.
-    - `correzione.md`: correzione di elaborati scansionati, schede per alunno, conversione in decimi e riepilogo.
+    - `correzione.md`: feedback sugli elaborati scansionati, schede qualitative per alunno e fascicolo; nessun punteggio né voto assegnato dall'agente.
     - `quiz.md`: generazione e correzione dei quiz a scelta multipla con analisi dei distrattori.
     - `latex.md`: preambolo canonico, convenzioni tipografiche e regole di compilazione.
     - `supporti_prova.md`: formule, costanti e formulari ammessi.
@@ -30,14 +30,14 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
     - `modello_verifica.tex`: layout della prova per lo studente (senza soluzioni né intestazioni di fila).
     - `correttore_template.tex`: layout del correttore docente (a colori, con riquadri evidenze).
     - `svolgimento_studenti_template.tex`: risoluzione per gli studenti (solo su richiesta esplicita).
-    - `scheda_alunno_template.tex`: scheda di correzione per l'alunno, una pagina (✓ verde e ✗ rosso accesi ammessi solo qui).
+    - `scheda_alunno_template.tex`: scheda di feedback per l'alunno, una pagina, senza punteggi né voti (✓ verde e ✗ rosso accesi ammessi solo qui).
     - `quiz_template.tex`: foglio quiz anonimo con griglia risposte.
     - `rivedi/`: editor delle letture dei quiz nel browser (`rivedi.html`, `rivedi.ts` e `rivedi.js` compilato: dopo ogni modifica al `.ts` esegui `npx -p typescript tsc -p verifiche-mat-fis/assets/rivedi` e versiona anche il `.js`; nessuna dipendenza a runtime).
   - `scripts/`: utility Python a supporto:
     - `registro_xlsx.py`: generazione, formattazione dark `#1C1C1C`, validazione (`check`) e aggiornamento (`update`) del registro evidenze.
     - `progetto.py`: registrazione delle versioni, stati, log revisioni, approvazioni e matrice di copertura (prende `NN_NOME`).
-    - `correzione.py`: punti per evidenza, voto in decimi (passo 0,25, minimo 2) e riepilogo Excel di classe.
-    - `fascicolo.py`: copertina e schede unite in `Schede_complete*.pdf` (anche fronte-retro) con pdflatex e pdfpages.
+    - `correzione.py`: sola conversione deterministica del totale su 1000 in voto in decimi (passo 0,25, minimo 2), usata da `quiz.py`, `importa.py` e `statistiche.py`.
+    - `fascicolo.py`: schede di feedback unite in `Schede_complete*.pdf` (anche fronte-retro) con pdflatex e pdfpages.
     - `quiz.py`: creazione varianti con foglio risposte a cerchi (`genera`, con `--annullata`, `--minimo` e colonna `Alternative fisse`; non sovrascrive `quiz_chiavi.json`), lettura delle scansioni con risposte proposte e confidenza (`leggi`, rilanciabile: aggiunge solo i file nuovi), editor nel browser (`rivedi`, server locale con `assets/rivedi/`, anche scelta del codice se il QR non si legge) e reportistica statistica (`correggi`).
     - `statistiche.py`: statistiche comuni (descrittive, difficoltà, discriminazione, affidabilità, segnalazioni), storico (`chiudi`) e report di classe (`report`).
     - `importa.py`: punteggi anonimi del docente (una colonna per alunno) per prove scritte e quiz.
@@ -103,5 +103,6 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 ## Gestione Git e Privacy
 
 - **Messaggi di commit**: in italiano, in forma imperativa breve (es. `Aggiungi supporto a ...`, `Correggi validazione ...`).
+- **Nessun punteggio né voto dall'agente** (DM MIM 215/2026): l'agente non assegna né stima punteggi, percentuali, livelli o voti agli elaborati degli alunni; `correggi` produce solo feedback descrittivo. I totali e i voti vengono da software deterministico (`quiz.py`, `importa.py`) a partire da risposte univoche o da punteggi decisi dal docente. Non reintrodurre in script, template o guide campi di punteggio compilati dall'agente.
 - **Privacy e Dati Personali**: mai versionare né registrare dati sensibili o nomi reali di studenti; la correzione di elaborati letti a vista usa solo codici (`S01`): il docente oscura i nomi dalle scansioni prima di lanciare la skill (DM MIM 215/2026, vedi `cartelle.md` §5 e README); i nomi sono ammessi solo nelle cartelle locali del docente e in flussi solo locali (`quiz.py`), senza che l'agente apra quei file. I test usano alunni fittizi.
 - **Sorgente unica**: modificare sempre i file all'interno di `verifiche-mat-fis/`. Eventuali pacchetti plugin o zip distributivi devono essere generati solo tramite `installa-verifiche-mat-fis.sh --plugin`.

@@ -1,5 +1,6 @@
 \documentclass[9pt,a4paper]{article}
-% Scheda di correzione per l'alunno: una sola pagina A4. Nessun indicatore ANA/SVI/ARG/COM, nessun ID evidenza.
+% Scheda di feedback per l'alunno: una sola pagina A4. Solo giudizio qualitativo: nessun punteggio, percentuale, voto o
+% livello, e nessun indicatore ANA/SVI/ARG/COM né ID evidenza. Punteggi e voti li decide solo il docente.
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[italian]{babel}
@@ -20,28 +21,27 @@
     \begin{minipage}[t]{\linewidth}\textbf{\color{okverde}Corretto}\begin{itemize}[label={}] #1\end{itemize}\end{minipage} &
     \begin{minipage}[t]{\linewidth}\textbf{\color{kosso}Errori e mancanze}\begin{itemize}[label={}] #2\end{itemize}\end{minipage}
   \end{tabularx}}
-\newcommand{\esercizio}[2]{\par\medskip\textbf{Esercizio #1}\hfill #2\par}
+\newcommand{\esercizio}[1]{\par\medskip\textbf{Esercizio #1}\par}
 
 \begin{document}
-{\Large\bfseries Verifica \textsc{ARGOMENTO} --- COGNOME NOME}\\
-Classe CLASSE \quad Data DATA \quad Punteggio massimo 1000
+{\Large\bfseries Verifica \textsc{ARGOMENTO} --- CODICE}\\
+Classe CLASSE \quad Data DATA \quad Feedback descrittivo: nessun punteggio né voto
 
-\medskip
-\begin{tabular}{@{}lrr@{}}\toprule
- & Punti & Massimo\\\midrule
- % una riga per esercizio: Esercizio 1 & 180 & 250 \\
- \midrule \textbf{Totale} & \textbf{TOT} & 1000\\\bottomrule
-\end{tabular}
-\hfill {\Large\bfseries Voto: VOTO}
-
-% \esercizio{1}{180 / 250}
+% \esercizio{1}
 % \esito{\ok formula giusta \ok unità corrette}{\ko manca la verifica del dominio}
 
-\medskip\textbf{Aree di miglioramento}
-\begin{itemize}[label=$\rightarrow$]
- \item PUNTO 1
- \item PUNTO 2
+\medskip\textbf{Punti di forza}
+\begin{itemize}[label=$+$]
+ \item PUNTO DI FORZA
 \end{itemize}
 
-{\small Calcolo: punti TOT, dopo la divisione per 100, arrotondati a 0,25 \(\Rightarrow\) VOTO.}
+\textbf{Punti deboli}
+\begin{itemize}[label=$-$]
+ \item PUNTO DEBOLE
+\end{itemize}
+
+\textbf{Come migliorare} (su cosa lavorare e con quale strategia)
+\begin{itemize}[label=$\rightarrow$]
+ \item \textbf{Argomento o abilità}: strategia concreta (esercizio da rifare, controllo da aggiungere, metodo di verifica)
+\end{itemize}
 \end{document}

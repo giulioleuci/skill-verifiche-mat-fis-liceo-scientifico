@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Organizzazione della radice: domande del quiz, importazione di punteggi anonimi, statistiche, storico, report di classe
 e banca delle domande (cartelle 11-15 di esempi/radice, più `_storico`, `_banca`). Alunni fittizi e anonimi.
-Eseguito da genera_esempi.py dopo 01_VERIFICA_RETTE, di cui usa il registro e le correzioni."""
+Eseguito da genera_esempi.py dopo 01_VERIFICA_RETTE, di cui usa il registro e le statistiche."""
 import json
 import random
 import shutil
@@ -22,7 +22,7 @@ def main():
     for x in ("_storico", "_banca"):
         shutil.rmtree(RADICE / x, ignore_errors=True)
     rng = random.Random(8)
-    # 01 prova scritta: le statistiche anonime vengono da `correggi` (statistiche/A e statistiche/B)
+    # 01 prova scritta: le statistiche anonime vengono da `importa-punteggi` sui punteggi del docente (statistiche/A e statistiche/B)
     # 11 quiz: intervista (qui il sorgente JSON) -> domande.xlsx controllato -> varianti -> punteggi importati
     q = prepara("11_QUIZ_CINEMATICA", "quiz", pulisci=TUTTO)
     shutil.copy(QUI / "domande_cinematica.json", q / "domande/domande_cinematica.json")

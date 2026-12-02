@@ -1,18 +1,18 @@
 Misura,Valore
 Studenti,24
-Media %,64.93
-Mediana %,66.67
-Deviazione standard %,19.94
+Media %,68.4
+Mediana %,70.83
+Deviazione standard %,19.8
 Minimo %,16.67
 Massimo %,100.0
-Q1 %,50.0
+Q1 %,62.5
 Q3 %,83.33
 Soglia sufficienza %,57.99999999999999
-Sufficienti %,62.5
-Affidabilità (alpha di Cronbach / KR-20),0.07
-Errore standard di misura (domande corrette),1.16
-"Media ANA su 333,333",201.39
-"Media SVI su 333,333",229.17
-"Media ARG su 166,667",114.58
+Sufficienti %,75.0
+Affidabilità (alpha di Cronbach / KR-20),0.15
+Errore standard di misura (domande corrette),1.1
+"Media ANA su 333,333",190.97
+"Media SVI su 333,333",250.0
+"Media ARG su 166,667",138.89
 "Media COM su 166,667",104.17
-Media totale su 1000,649.31
+Media totale su 1000,684.03

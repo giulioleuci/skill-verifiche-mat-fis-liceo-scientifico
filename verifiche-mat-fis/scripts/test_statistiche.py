@@ -49,20 +49,20 @@ with tempfile.TemporaryDirectory() as d:
     (t6 / "registri/evidenze_A.json").write_bytes((d / "r.json").read_bytes())
     py(S / "registro_xlsx.py", "write", t6, "A", "--classe", "medio")
     assert (t6 / "registri/registro_A.xlsx").exists() and "evidenze=5" in py(S / "registro_xlsx.py", "check", t6, "A", "--classe", "medio").stdout
-    (t6 / "correzioni/A").mkdir()
-    (t6 / "correzioni/A/correzioni.json").write_text(json.dumps({"argomento": "P", "alunni": {"Rossi Fittizio": {"E01": 100, "E02": 100, "E03": 100, "E04": 100, "E05": 100},
-                                                                       "Verdi Fittizio": {"E01": 100, "E02": 0}, "Bianchi Fittizio": {}}}))
-    py(S / "correzione.py", t6, "A")  # cartella + versione: riepilogo e correttore con i nomi in correzioni/A, statistiche anonime in statistiche/A
-    assert all((t6 / "correzioni/A" / f).exists() for f in ("riepilogo_voti.xlsx", "correttore_alunni.xlsx")) and (t6 / "statistiche/A/statistiche.md").exists()
-    shutil.rmtree(t6 / "statistiche")
-    ca = t6 / "consegne/A/ca.xlsx"; ca.parent.mkdir(parents=True); shutil.copy(t6 / "correzioni/A/correttore_alunni.xlsx", ca)
+    ca = t6 / "consegne/A/ca.xlsx"; ca.parent.mkdir(parents=True); shutil.copy(t6 / "registri/registro_A.xlsx", ca)  # punteggi del docente: registro + una colonna per alunno
+    w = load_workbook(ca); ws = w.active; k0 = ws.max_column
+    for k, pct in enumerate(({"E01": 100, "E02": 100, "E03": 100, "E04": 100, "E05": 100}, {"E01": 100, "E02": 0}, {}), 1):
+        ws.cell(1, k0 + k, f"Alunno{k} Fittizio")
+        for r in range(2, ws.max_row + 1):
+            ws.cell(r, k0 + k, pct.get(ws.cell(r, 1).value, 0) if ws.cell(r, 1).value else None)
+    w.save(ca)
     w = load_workbook(ca); w.active.insert_cols(load_workbook(t6 / "registri/registro_A.xlsx").active.max_column + 1); w.save(ca)  # colonna vuota prima degli alunni
     r = py(S / "importa.py", "prova", t6, "A", ca)
-    assert "sembrano nomi" in r.stderr and "Rossi" not in r.stdout + r.stderr
+    assert "sembrano nomi" in r.stderr and "Fittizio" not in r.stdout + r.stderr
     ris = t6 / "statistiche/A"
     classe = {x["Misura"]: x["Valore"] for x in statistiche.leggi_csv(ris / "statistiche_classe.csv")}
     assert classe["Studenti"] == "3" and "meno di 20" in classe["Avviso"]
-    assert "Rossi" not in "".join(p.read_text() for p in ris.glob("*")), "nessun nome nelle statistiche"
+    assert "Fittizio" not in "".join(p.read_text() for p in ris.glob("*")), "nessun nome nelle statistiche"
     assert {x["Indicatore"] for x in statistiche.leggi_csv(ris / "statistiche_indicatori.csv")} == {"ANA", "SVI", "ARG"}
     # chiudi, report, storico
     p = json.loads((t6 / "progetto.json").read_text()); p["versioni"] = {"A": {"fase": "correttore approvato"}}

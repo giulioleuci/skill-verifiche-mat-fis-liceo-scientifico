@@ -1,7 +1,8 @@
-"""Elaborati simulati (alunni fittizi): testo scritto a mano, percentuali per evidenza, testo delle schede.
+"""Elaborati simulati (alunni fittizi): testo scritto a mano, feedback delle schede e punteggi del docente.
 
-Dati usati da build_correzione.py. Percentuale 0-100 per evidenza; 0 = tentata e sbagliata; None = non svolta.
-Un solo posto da modificare per cambiare esempio: righe, pct e schede restano coerenti."""
+Dati usati da build_correzione.py. `schede`, `forza`, `deboli`, `migliora` sono il feedback che scriverebbe l'agente (nessun numero).
+`pct` simula il file che compila il DOCENTE (mai l'agente): percentuale 0-100 per evidenza, N = non svolta (cella vuota);
+serve solo a esercitare `importa-punteggi`. Un solo posto da modificare per cambiare esempio."""
 N = None
 IDS = [f"E{i:02d}" for i in range(1, 19)]
 
@@ -34,7 +35,9 @@ ELAB["A"]["S01"] = dict(
         "3": (["asse scritto con punto medio e pendenza", "equidistanza verificata con un punto"], []),
         "4": (["centro $(-1,1)$, retta per $(3,0)$ e $y=1$"], ["la motivazione sulla generatrice è corretta ma breve: indica anche che occorrerebbe $k\\to\\infty$"]),
     },
-    aree=["Completa le motivazioni con il caso limite $k\\to\\infty$.", "Scrivi le unità e le conclusioni in una frase finale."],
+    forza=["verifiche eseguite con più metodi (l'area è confermata con i vertici)", 'casi particolari del parametro discussi con cura'],
+    deboli=['le motivazioni sulle rette del fascio restano sintetiche'],
+    migliora=[('Motivazioni complete', 'chiudi gli esercizi sul fascio con una frase che spieghi anche il caso limite $k\\to\\infty$'), ('Conclusioni', 'scrivi una frase finale con le unità e il significato del risultato')],
 )
 
 ELAB["A"]["S02"] = dict(
@@ -55,7 +58,9 @@ ELAB["A"]["S02"] = dict(
         "3": (["asse scritto correttamente"], ["manca la verifica dell'equidistanza di un punto dell'asse"]),
         "4": (["centro $(-1,1)$ e retta parallela all'asse $x$"], ["da $7k-6=0$ segue $k=\\frac67$, non $\\frac76$", "manca la motivazione sulla prima generatrice"]),
     },
-    aree=["Controlla i segni nelle sostituzioni prima di calcolare.", "Verifica sempre il risultato con un secondo metodo o un punto di prova.", "Discuti i casi particolari del parametro."],
+    forza=['impostazione corretta delle rette e della parallela', 'condizione di perpendicolarità usata bene'],
+    deboli=['segni nelle sostituzioni (distanza punto-retta, soluzione di $7k-6=0$)', 'controlli finali e casi particolari del parametro omessi'],
+    migliora=[('Segni nelle sostituzioni', 'scrivi ogni sostituzione con le parentesi e ricontrolla i segni prima di calcolare'), ('Verifica del risultato', "calcola l'area con un secondo metodo o prova il risultato su un punto"), ('Discussione del parametro', 'elenca i valori che annullano un denominatore o rendono verticale la retta')],
 )
 
 ELAB["A"]["S03"] = dict(
@@ -76,7 +81,9 @@ ELAB["A"]["S03"] = dict(
         "3": (["asse corretto (continua a pagina 2)", "punto scelto sull'asse, ma $M$ non dimostra molto"], []),
         "4": ([], ["esercizio non svolto"]),
     },
-    aree=["Rivedi la condizione di parallelismo e di perpendicolarità.", "Ripassa la formula della distanza fra due punti.", "Gestisci il tempo: non lasciare esercizi in bianco."],
+    forza=["metodo giusto per la parallela e per l'intersezione con l'asse", "ordine chiaro: l'asterisco del punto 3 rimanda alla pagina seguente"],
+    deboli=['condizioni di parallelismo e perpendicolarità confuse', 'formula della distanza fra due punti', 'esercizio 4 non affrontato'],
+    migliora=[('Parallelismo e perpendicolarità', 'riscrivi le due condizioni con un esempio numerico e rifai il punto 2'), ('Distanza fra due punti', 'ripassa la formula e controlla tre distanze con il teorema di Pitagora'), ('Gestione del tempo', "dividi la prova in blocchi e passa all'esercizio successivo allo scadere del tempo previsto")],
     nota="Cancellatura al punto 1c non valutata. Asterisco del punto 3 seguito a pagina 2.",
 )
 
@@ -89,7 +96,9 @@ ELAB["A"]["S04"] = dict(
         "1": ([], ["$m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{3-1}{4+2}$: i parametri vanno racchiusi fra parentesi", "$y=mx+q$ con $q$ da ricavare dal punto $A$", "$|AB|=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$"]),
         "2": ([], ["esercizio non svolto"]), "3": ([], ["esercizio non svolto"]), "4": ([], ["esercizio non svolto"]),
     },
-    aree=["Ripassa il coefficiente angolare e l'equazione della retta per due punti.", "Rivedi con calma la distanza fra due punti.", "Prenota un colloquio per il recupero."],
+    forza=['ha riconosciuto i dati del problema e ha provato a impostare il coefficiente angolare'],
+    deboli=['parentesi nelle espressioni con frazioni', 'equazione della retta per due punti e distanza fra due punti', 'esercizi 2, 3 e 4 non svolti'],
+    migliora=[('Retta per due punti', 'rifai il punto 1a con le formule scritte per esteso, poi cambia i punti e ripeti'), ('Distanza fra due punti', 'applica la formula a tre coppie di punti e controlla con un disegno'), ('Recupero', 'prenota un colloquio per concordare un piano di recupero')],
 )
 
 ELAB["A"]["S05"] = dict(
@@ -111,7 +120,9 @@ ELAB["A"]["S05"] = dict(
         "3": (["punto medio e pendenza dell'asse impostati bene"], ["$\\frac{4+0}{2}=2$, non $4$: l'asse è $3x-2y-2=0$", "equidistanza non verificata con il calcolo ($|XP|=|XQ|$)"]),
         "4": (["centro, retta per $(3,0)$ e retta $y=1$"], ["motivazione sintetica: spiega perché $r_2$ non è proporzionale a $r_1$"]),
     },
-    aree=["Calcola i punti medi con attenzione, scrivendo i passaggi.", "Quando due metodi non coincidono, cerca l'errore prima di consegnare.", "Mostra sempre i calcoli di una verifica."],
+    forza=["calcoli ben impostati, con un secondo metodo per l'area", 'discussione corretta del caso verticale', 'uso solido del fascio di rette'],
+    deboli=['errori di distrazione nel punto medio e in un prodotto con segni', 'quando due metodi non coincidono non ne cerca la causa'],
+    migliora=[('Punto medio', 'scrivi ogni semisomma separatamente e controlla con una figura'), ('Due metodi che non coincidono', 'rifai entrambi i calcoli prima di consegnare'), ('Passaggi visibili', 'mostra tutti i calcoli di una verifica')],
 )
 
 # ---------------------------------------------------------------- Fila B
@@ -131,7 +142,9 @@ ELAB["B"]["S06"] = dict(
         "2": (["$k=\\frac13$ e caso verticale"], []), "3": (["asse e verifica dell'equidistanza"], []),
         "4": (["centro $(2,-1)$, retta per $(0,4)$ e $y=-1$"], ["manca la motivazione sulla prima generatrice"]),
     },
-    aree=["Aggiungi sempre le motivazioni richieste, anche brevi."],
+    forza=['svolgimento ordinato e completo', 'area verificata con un secondo metodo', "verifica dell'equidistanza con un punto"],
+    deboli=['manca la motivazione sulla prima generatrice del fascio'],
+    migliora=[('Motivazioni', 'aggiungi sempre la frase richiesta, anche breve, sul perché una retta non si ottiene dal fascio')],
 )
 
 ELAB["B"]["S07"] = dict(
@@ -151,5 +164,7 @@ ELAB["B"]["S07"] = dict(
         "3": (["punto medio, pendenza ed equazione dell'asse"], ["manca la verifica dell'equidistanza"]),
         "4": (["rette generatrici individuate"], ["sistema: da $y=2x-5$ si ottiene $x=2$, $y=-1$", "retta per $(0,4)$ e parallela all'asse $x$ non svolte"]),
     },
-    aree=["Segni e frazioni: ricontrolla le sostituzioni.", "Verifica sempre il risultato con un punto di prova.", "Completa tutti gli esercizi prima di rileggere."],
+    forza=['retta, parallela e condizione di perpendicolarità impostate bene', "punto medio e pendenza dell'asse corretti"],
+    deboli=['segni e frazioni nelle sostituzioni', 'nessuna verifica dei risultati', 'esercizio 4 solo iniziato'],
+    migliora=[('Segni e frazioni', 'ricontrolla ogni sostituzione prima di passare al passo successivo'), ('Verifica', 'prova il risultato su un punto o con un secondo metodo'), ('Completezza', 'svolgi tutti gli esercizi prima di rileggere')],
 )

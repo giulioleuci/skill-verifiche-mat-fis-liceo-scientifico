@@ -15,10 +15,52 @@
  },
  "varianti": [
   {
-   "codice": "R6XX",
+   "codice": "DTSP",
    "domande": [
     {
      "n": 1,
+     "foglio": "D01",
+     "riga": 2,
+     "testo": "In un urto completamente anelastico fra due corpi su un piano liscio si conserva:",
+     "corretta": "A",
+     "colonne": 1,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "ANA",
+     "arg": "",
+     "alternative": [
+      "la quantità di moto totale",
+      "la quantità di moto di ciascun corpo",
+      "l'energia cinetica totale",
+      "la velocità di ciascun corpo"
+     ]
+    },
+    {
+     "n": 2,
+     "foglio": "D03",
+     "riga": 2,
+     "testo": "L'energia cinetica dissipata nell'urto completamente anelastico precedente è sempre:",
+     "corretta": "C",
+     "colonne": 1,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "ANA",
+     "arg": "",
+     "alternative": [
+      "uguale all'energia finale",
+      "sempre nulla",
+      "positiva o nulla",
+      "negativa"
+     ]
+    },
+    {
+     "n": 3,
      "foglio": "D07",
      "riga": 2,
      "testo": "Quale grandezza ha le stesse dimensioni della quantità di moto?",
@@ -33,59 +75,17 @@
      "arg": "",
      "alternative": [
       "l'impulso",
-      "la forza",
       "la potenza",
+      "la forza",
       "l'energia"
      ]
     },
     {
-     "n": 2,
-     "foglio": "D04",
-     "riga": 2,
-     "testo": "Un proiettile di $\\um{10}{g}$ a $\\um{300}{m/s}$ si conficca in un blocco fermo di $\\um{2.99}{kg}$. La velocità subito dopo è:",
-     "corretta": "B",
-     "colonne": 2,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "SVI",
-     "arg": "",
-     "alternative": [
-      "$\\um{300}{m/s}$",
-      "$\\um{1}{m/s}$",
-      "$\\um{0.1}{m/s}$",
-      "$\\um{10}{m/s}$"
-     ]
-    },
-    {
-     "n": 3,
-     "foglio": "D02",
-     "riga": 2,
-     "testo": "Un carrello di $\\um{2}{kg}$ a $\\um{3}{m/s}$ si aggancia a uno fermo di $\\um{1}{kg}$. La velocità finale è:",
-     "corretta": "A",
-     "colonne": 2,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "SVI",
-     "arg": "",
-     "alternative": [
-      "$\\um{2}{m/s}$",
-      "$\\um{1}{m/s}$",
-      "$\\um{3}{m/s}$",
-      "$\\um{1.5}{m/s}$"
-     ]
-    },
-    {
      "n": 4,
-     "foglio": "D03",
+     "foglio": "D06",
      "riga": 2,
-     "testo": "L'energia cinetica dissipata nell'urto completamente anelastico precedente è sempre:",
-     "corretta": "A",
+     "testo": "Nel pendolo balistico l'energia meccanica si conserva:",
+     "corretta": "C",
      "colonne": 1,
      "punti": [
       4.0,
@@ -95,31 +95,31 @@
      "ind": "ANA",
      "arg": "",
      "alternative": [
-      "positiva o nulla",
-      "sempre nulla",
-      "negativa",
-      "uguale all'energia finale"
+      "mai",
+      "durante l'urto",
+      "solo dopo l'urto",
+      "prima dell'urto soltanto"
      ]
     },
     {
      "n": 5,
-     "foglio": "D06",
+     "foglio": "D02",
      "riga": 2,
-     "testo": "Nel pendolo balistico l'energia meccanica si conserva:",
-     "corretta": "A",
-     "colonne": 1,
+     "testo": "Un carrello di $\\um{2}{kg}$ a $\\um{3}{m/s}$ si aggancia a uno fermo di $\\um{1}{kg}$. La velocità finale è:",
+     "corretta": "D",
+     "colonne": 2,
      "punti": [
       4.0,
       1.0,
       0.0
      ],
-     "ind": "ANA",
+     "ind": "SVI",
      "arg": "",
      "alternative": [
-      "solo dopo l'urto",
-      "durante l'urto",
-      "mai",
-      "prima dell'urto soltanto"
+      "$\\um{1.5}{m/s}$",
+      "$\\um{3}{m/s}$",
+      "$\\um{1}{m/s}$",
+      "$\\um{2}{m/s}$"
      ]
     },
     {
@@ -127,7 +127,7 @@
      "foglio": "D08",
      "riga": 2,
      "testo": "Dopo un urto elastico in una dimensione fra masse diverse, la velocità relativa dei due corpi:",
-     "corretta": "D",
+     "corretta": "C",
      "colonne": 1,
      "punti": [
       4.0,
@@ -139,16 +139,37 @@
      "alternative": [
       "resta uguale",
       "si dimezza",
-      "si annulla",
-      "cambia segno e mantiene il modulo"
+      "cambia segno e mantiene il modulo",
+      "si annulla"
      ]
     },
     {
      "n": 7,
+     "foglio": "D04",
+     "riga": 2,
+     "testo": "Un proiettile di $\\um{10}{g}$ a $\\um{300}{m/s}$ si conficca in un blocco fermo di $\\um{2.99}{kg}$. La velocità subito dopo è:",
+     "corretta": "D",
+     "colonne": 2,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "SVI",
+     "arg": "",
+     "alternative": [
+      "$\\um{0.1}{m/s}$",
+      "$\\um{300}{m/s}$",
+      "$\\um{10}{m/s}$",
+      "$\\um{1}{m/s}$"
+     ]
+    },
+    {
+     "n": 8,
      "foglio": "D05",
      "riga": 2,
      "testo": "Un corpo $m$ urta elasticamente un corpo fermo di massa uguale. Dopo l'urto:",
-     "corretta": "C",
+     "corretta": "B",
      "colonne": 1,
      "punti": [
       4.0,
@@ -158,31 +179,10 @@
      "ind": "ARG",
      "arg": "",
      "alternative": [
-      "il primo rimbalza con la stessa velocità",
       "i due procedono uniti",
       "il primo si ferma e il secondo prende la sua velocità",
+      "il primo rimbalza con la stessa velocità",
       "entrambi si fermano"
-     ]
-    },
-    {
-     "n": 8,
-     "foglio": "D01",
-     "riga": 2,
-     "testo": "In un urto completamente anelastico fra due corpi su un piano liscio si conserva:",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "ANA",
-     "arg": "",
-     "alternative": [
-      "l'energia cinetica totale",
-      "la quantità di moto di ciascun corpo",
-      "la velocità di ciascun corpo",
-      "la quantità di moto totale"
      ]
     }
    ],
@@ -351,56 +351,14 @@
    }
   },
   {
-   "codice": "P84M",
+   "codice": "RVQN",
    "domande": [
     {
      "n": 1,
-     "foglio": "D08",
-     "riga": 2,
-     "testo": "Dopo un urto elastico in una dimensione fra masse diverse, la velocità relativa dei due corpi:",
-     "corretta": "A",
-     "colonne": 1,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "ARG",
-     "arg": "",
-     "alternative": [
-      "cambia segno e mantiene il modulo",
-      "resta uguale",
-      "si annulla",
-      "si dimezza"
-     ]
-    },
-    {
-     "n": 2,
-     "foglio": "D04",
-     "riga": 2,
-     "testo": "Un proiettile di $\\um{10}{g}$ a $\\um{300}{m/s}$ si conficca in un blocco fermo di $\\um{2.99}{kg}$. La velocità subito dopo è:",
-     "corretta": "C",
-     "colonne": 2,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "SVI",
-     "arg": "",
-     "alternative": [
-      "$\\um{300}{m/s}$",
-      "$\\um{10}{m/s}$",
-      "$\\um{1}{m/s}$",
-      "$\\um{0.1}{m/s}$"
-     ]
-    },
-    {
-     "n": 3,
      "foglio": "D03",
      "riga": 2,
      "testo": "L'energia cinetica dissipata nell'urto completamente anelastico precedente è sempre:",
-     "corretta": "A",
+     "corretta": "C",
      "colonne": 1,
      "punti": [
       4.0,
@@ -410,35 +368,14 @@
      "ind": "ANA",
      "arg": "",
      "alternative": [
-      "positiva o nulla",
       "uguale all'energia finale",
       "negativa",
+      "positiva o nulla",
       "sempre nulla"
      ]
     },
     {
-     "n": 4,
-     "foglio": "D06",
-     "riga": 2,
-     "testo": "Nel pendolo balistico l'energia meccanica si conserva:",
-     "corretta": "C",
-     "colonne": 1,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "ANA",
-     "arg": "",
-     "alternative": [
-      "mai",
-      "durante l'urto",
-      "solo dopo l'urto",
-      "prima dell'urto soltanto"
-     ]
-    },
-    {
-     "n": 5,
+     "n": 2,
      "foglio": "D07",
      "riga": 2,
      "testo": "Quale grandezza ha le stesse dimensioni della quantità di moto?",
@@ -459,7 +396,7 @@
      ]
     },
     {
-     "n": 6,
+     "n": 3,
      "foglio": "D02",
      "riga": 3,
      "testo": "Un carrello di $\\um{3}{kg}$ a $\\um{4}{m/s}$ si aggancia a uno fermo di $\\um{1}{kg}$. La velocità finale è:",
@@ -473,18 +410,18 @@
      "ind": "ANA",
      "arg": "",
      "alternative": [
-      "$\\um{4}{m/s}$",
-      "$\\um{2}{m/s}$",
       "$\\um{1}{m/s}$",
+      "$\\um{2}{m/s}$",
+      "$\\um{4}{m/s}$",
       "$\\um{3}{m/s}$"
      ]
     },
     {
-     "n": 7,
+     "n": 4,
      "foglio": "D01",
      "riga": 3,
      "testo": "In un urto elastico si conserva, oltre alla quantità di moto:",
-     "corretta": "C",
+     "corretta": "D",
      "colonne": 1,
      "punti": [
       4.0,
@@ -494,17 +431,38 @@
      "ind": "SVI",
      "arg": "",
      "alternative": [
-      "la massa di ciascun corpo",
       "la velocità del centro di massa e basta",
-      "l'energia cinetica totale",
-      "nulla"
+      "la massa di ciascun corpo",
+      "nulla",
+      "l'energia cinetica totale"
      ]
     },
     {
-     "n": 8,
-     "foglio": "D05",
+     "n": 5,
+     "foglio": "D04",
      "riga": 2,
-     "testo": "Un corpo $m$ urta elasticamente un corpo fermo di massa uguale. Dopo l'urto:",
+     "testo": "Un proiettile di $\\um{10}{g}$ a $\\um{300}{m/s}$ si conficca in un blocco fermo di $\\um{2.99}{kg}$. La velocità subito dopo è:",
+     "corretta": "B",
+     "colonne": 2,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "SVI",
+     "arg": "",
+     "alternative": [
+      "$\\um{10}{m/s}$",
+      "$\\um{1}{m/s}$",
+      "$\\um{0.1}{m/s}$",
+      "$\\um{300}{m/s}$"
+     ]
+    },
+    {
+     "n": 6,
+     "foglio": "D08",
+     "riga": 2,
+     "testo": "Dopo un urto elastico in una dimensione fra masse diverse, la velocità relativa dei due corpi:",
      "corretta": "C",
      "colonne": 1,
      "punti": [
@@ -515,10 +473,52 @@
      "ind": "ARG",
      "arg": "",
      "alternative": [
+      "resta uguale",
+      "si annulla",
+      "cambia segno e mantiene il modulo",
+      "si dimezza"
+     ]
+    },
+    {
+     "n": 7,
+     "foglio": "D05",
+     "riga": 2,
+     "testo": "Un corpo $m$ urta elasticamente un corpo fermo di massa uguale. Dopo l'urto:",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "ARG",
+     "arg": "",
+     "alternative": [
+      "entrambi si fermano",
       "i due procedono uniti",
       "il primo rimbalza con la stessa velocità",
-      "il primo si ferma e il secondo prende la sua velocità",
-      "entrambi si fermano"
+      "il primo si ferma e il secondo prende la sua velocità"
+     ]
+    },
+    {
+     "n": 8,
+     "foglio": "D06",
+     "riga": 2,
+     "testo": "Nel pendolo balistico l'energia meccanica si conserva:",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "ANA",
+     "arg": "",
+     "alternative": [
+      "prima dell'urto soltanto",
+      "mai",
+      "durante l'urto",
+      "solo dopo l'urto"
      ]
     }
    ],
@@ -687,35 +687,14 @@
    }
   },
   {
-   "codice": "PYAT",
+   "codice": "CBKW",
    "domande": [
     {
      "n": 1,
-     "foglio": "D04",
-     "riga": 2,
-     "testo": "Un proiettile di $\\um{10}{g}$ a $\\um{300}{m/s}$ si conficca in un blocco fermo di $\\um{2.99}{kg}$. La velocità subito dopo è:",
-     "corretta": "B",
-     "colonne": 2,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "SVI",
-     "arg": "",
-     "alternative": [
-      "$\\um{300}{m/s}$",
-      "$\\um{1}{m/s}$",
-      "$\\um{10}{m/s}$",
-      "$\\um{0.1}{m/s}$"
-     ]
-    },
-    {
-     "n": 2,
      "foglio": "D07",
      "riga": 2,
      "testo": "Quale grandezza ha le stesse dimensioni della quantità di moto?",
-     "corretta": "A",
+     "corretta": "D",
      "colonne": 1,
      "punti": [
       4.0,
@@ -725,123 +704,18 @@
      "ind": "COM",
      "arg": "",
      "alternative": [
-      "l'impulso",
-      "la potenza",
+      "l'energia",
       "la forza",
-      "l'energia"
+      "la potenza",
+      "l'impulso"
      ]
     },
     {
-     "n": 3,
-     "foglio": "D05",
-     "riga": 2,
-     "testo": "Un corpo $m$ urta elasticamente un corpo fermo di massa uguale. Dopo l'urto:",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "ARG",
-     "arg": "",
-     "alternative": [
-      "il primo rimbalza con la stessa velocità",
-      "entrambi si fermano",
-      "i due procedono uniti",
-      "il primo si ferma e il secondo prende la sua velocità"
-     ]
-    },
-    {
-     "n": 4,
-     "foglio": "D01",
-     "riga": 3,
-     "testo": "In un urto elastico si conserva, oltre alla quantità di moto:",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "SVI",
-     "arg": "",
-     "alternative": [
-      "la velocità del centro di massa e basta",
-      "l'energia cinetica totale",
-      "la massa di ciascun corpo",
-      "nulla"
-     ]
-    },
-    {
-     "n": 5,
-     "foglio": "D02",
-     "riga": 3,
-     "testo": "Un carrello di $\\um{3}{kg}$ a $\\um{4}{m/s}$ si aggancia a uno fermo di $\\um{1}{kg}$. La velocità finale è:",
-     "corretta": "A",
-     "colonne": 2,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "ANA",
-     "arg": "",
-     "alternative": [
-      "$\\um{3}{m/s}$",
-      "$\\um{2}{m/s}$",
-      "$\\um{4}{m/s}$",
-      "$\\um{1}{m/s}$"
-     ]
-    },
-    {
-     "n": 6,
-     "foglio": "D06",
-     "riga": 2,
-     "testo": "Nel pendolo balistico l'energia meccanica si conserva:",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "ANA",
-     "arg": "",
-     "alternative": [
-      "prima dell'urto soltanto",
-      "durante l'urto",
-      "mai",
-      "solo dopo l'urto"
-     ]
-    },
-    {
-     "n": 7,
-     "foglio": "D03",
-     "riga": 2,
-     "testo": "L'energia cinetica dissipata nell'urto completamente anelastico precedente è sempre:",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4.0,
-      1.0,
-      0.0
-     ],
-     "ind": "ANA",
-     "arg": "",
-     "alternative": [
-      "sempre nulla",
-      "uguale all'energia finale",
-      "negativa",
-      "positiva o nulla"
-     ]
-    },
-    {
-     "n": 8,
+     "n": 2,
      "foglio": "D08",
      "riga": 2,
      "testo": "Dopo un urto elastico in una dimensione fra masse diverse, la velocità relativa dei due corpi:",
-     "corretta": "D",
+     "corretta": "C",
      "colonne": 1,
      "punti": [
       4.0,
@@ -853,8 +727,134 @@
      "alternative": [
       "resta uguale",
       "si annulla",
-      "si dimezza",
-      "cambia segno e mantiene il modulo"
+      "cambia segno e mantiene il modulo",
+      "si dimezza"
+     ]
+    },
+    {
+     "n": 3,
+     "foglio": "D01",
+     "riga": 2,
+     "testo": "In un urto completamente anelastico fra due corpi su un piano liscio si conserva:",
+     "corretta": "C",
+     "colonne": 1,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "ANA",
+     "arg": "",
+     "alternative": [
+      "la velocità di ciascun corpo",
+      "l'energia cinetica totale",
+      "la quantità di moto totale",
+      "la quantità di moto di ciascun corpo"
+     ]
+    },
+    {
+     "n": 4,
+     "foglio": "D05",
+     "riga": 2,
+     "testo": "Un corpo $m$ urta elasticamente un corpo fermo di massa uguale. Dopo l'urto:",
+     "corretta": "A",
+     "colonne": 1,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "ARG",
+     "arg": "",
+     "alternative": [
+      "il primo si ferma e il secondo prende la sua velocità",
+      "entrambi si fermano",
+      "i due procedono uniti",
+      "il primo rimbalza con la stessa velocità"
+     ]
+    },
+    {
+     "n": 5,
+     "foglio": "D06",
+     "riga": 2,
+     "testo": "Nel pendolo balistico l'energia meccanica si conserva:",
+     "corretta": "C",
+     "colonne": 1,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "ANA",
+     "arg": "",
+     "alternative": [
+      "mai",
+      "durante l'urto",
+      "solo dopo l'urto",
+      "prima dell'urto soltanto"
+     ]
+    },
+    {
+     "n": 6,
+     "foglio": "D03",
+     "riga": 2,
+     "testo": "L'energia cinetica dissipata nell'urto completamente anelastico precedente è sempre:",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "ANA",
+     "arg": "",
+     "alternative": [
+      "negativa",
+      "positiva o nulla",
+      "sempre nulla",
+      "uguale all'energia finale"
+     ]
+    },
+    {
+     "n": 7,
+     "foglio": "D04",
+     "riga": 2,
+     "testo": "Un proiettile di $\\um{10}{g}$ a $\\um{300}{m/s}$ si conficca in un blocco fermo di $\\um{2.99}{kg}$. La velocità subito dopo è:",
+     "corretta": "A",
+     "colonne": 2,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "SVI",
+     "arg": "",
+     "alternative": [
+      "$\\um{1}{m/s}$",
+      "$\\um{10}{m/s}$",
+      "$\\um{300}{m/s}$",
+      "$\\um{0.1}{m/s}$"
+     ]
+    },
+    {
+     "n": 8,
+     "foglio": "D02",
+     "riga": 2,
+     "testo": "Un carrello di $\\um{2}{kg}$ a $\\um{3}{m/s}$ si aggancia a uno fermo di $\\um{1}{kg}$. La velocità finale è:",
+     "corretta": "B",
+     "colonne": 2,
+     "punti": [
+      4.0,
+      1.0,
+      0.0
+     ],
+     "ind": "SVI",
+     "arg": "",
+     "alternative": [
+      "$\\um{3}{m/s}$",
+      "$\\um{2}{m/s}$",
+      "$\\um{1}{m/s}$",
+      "$\\um{1.5}{m/s}$"
      ]
     }
    ],

@@ -27,8 +27,8 @@ NN_NOME/
   calcoli/     verifica_calcoli.py  esito.txt  (laboratorio: dati e analisi)
   controlli/   check_<V>.txt  confronta_<V1>_<V2>.txt  stato.txt  testo_<V>.txt  chiusura.txt
   consegne/<V>/        S01.pdf o cartella S01/                          (codici, nomi oscurati)
-  correzioni/<V>/      correzioni.json  schede/S01.pdf  riepilogo_voti.xlsx
-                       correttore_alunni.xlsx  fascicolo/  note_correzione.md   (con nomi)
+  correzioni/<V>/      correzioni.json (argomento, classe, data)  schede/S01.pdf  fascicolo/  note_correzione.md
+                       (feedback senza punteggi né voti, solo codici)
   statistiche/<V>/     statistiche.md  statistiche_<tabella>.csv  report_classe.md   (anonimo)
 ```
 
@@ -36,7 +36,8 @@ NN_NOME/
 - Il suffisso `_<V>` identifica la versione in ogni file; il prefisso è il ruolo. Niente `registro_evidenze.xlsx` o `correttore.tex` senza suffisso.
 - `progetto.json` contiene solo gli ID delle versioni, le preferenze e le approvazioni; i percorsi non si scrivono mai a mano.
 - Compila in una cartella temporanea: in `prove/` e `correttori/` restano solo `.tex` e `.pdf` (niente `.aux`, `.log`, `.out`). Il testo estratto del PDF va in `controlli/testo_<V>.txt`.
-- `fascicolo/` contiene `copertina.pdf`, `Schede_complete.pdf` e `Schede_complete_fronteretro.pdf`.
+- `fascicolo/` contiene `Schede_complete.pdf` e `Schede_complete_fronteretro.pdf`.
+- `consegne/<V>/punteggi.xlsx` (facoltativo) è il file dei punteggi che il docente compila da sé: registro più una colonna per alunno ([statistiche §2](statistiche.md#2-importa-punteggi)).
 
 | Comando | Scrive in |
 |---|---|
@@ -46,7 +47,7 @@ NN_NOME/
 | `stato`, `confronta`, `copertura` | `controlli/`, `registri/copertura_<V>.json` |
 | `verifica-calcoli` | `calcoli/` |
 | `compila` | `prove/` o `correttori/`, `controlli/testo_<V>.txt` |
-| `correggi` | `correzioni/<V>/`, `statistiche/<V>/` |
+| `correggi` | `correzioni/<V>/` |
 | `importa-punteggi` (prova) | `statistiche/<V>/` |
 | `statistiche`, `report-classe` | `statistiche/<V>/` |
 | `chiudi-prova` | `_storico/`, `controlli/chiusura.txt` |
@@ -95,7 +96,7 @@ Nella radice ci sono solo cartelle `NN_NOME` e cartelle che iniziano con `_`. Un
 Tre cartelle di ruolo, con lo stesso significato nei due percorsi:
 
 - `consegne/`: input del docente. Privata.
-- `correzioni/`: output per alunno (schede, voti, correttore per alunno, letture, risposte). Privata.
+- `correzioni/`: output per alunno (schede di feedback, letture, risposte, risultati dei quiz). Privata.
 - `statistiche/`: output anonimo (alunni indicati come A01, A02...). Versionabile.
 
 Il `.gitignore` della cartella esclude `consegne/` e `correzioni/` per intero; `statistiche/` e `controlli/` non contengono mai nomi. Non copiare nomi in altri file.
@@ -104,8 +105,8 @@ Il `.gitignore` della cartella esclude `consegne/` e `correzioni/` per intero; `
 
 Tutto ciò che l'agente legge, scrive o riceve in chat è un prompt a un sistema di IA. Nel prompt **non entrano mai**: nomi, iniziali, foto, indirizzi, codici fiscali, email; salute, disabilità, BES, DSA, PDP, PEI, famiglia, religione o rendimento di un singolo alunno riconoscibile; episodi, date, luoghi o classi che lo rendano riconoscibile. Sono ammessi argomenti, livelli generici, categorie ampie («alunni con difficoltà di lettura»), esempi inventati e documenti già anonimizzati. Un codice (`S01`) non rende anonimi i dati: la tabella codice → alunno resta solo al docente, fuori dalla cartella della prova e fuori dal contesto dell'agente.
 
-- **Prove da leggere a vista** (`correggi`): l'agente guarda le scansioni e scrive i nomi in `correzioni.json`, nelle schede e nel riepilogo. Prima il docente **oscura a mano i nomi** (intestazione e ogni altro punto) e rinomina i file con un codice: `consegne/<V>/S01.pdf`, `S01/` con foto o `S01_1.jpg`. Nome del file e chiavi di `correzioni.json` usano solo il codice. Se trovi un nome in una scansione, in un nome di file o in chat: fermati, non trascriverlo e chiedi di oscurarlo.
+- **Prove da leggere a vista** (`correggi`): l'agente guarda le scansioni e scrive il feedback nelle schede. Prima il docente **oscura a mano i nomi** (intestazione e ogni altro punto) e rinomina i file con un codice: `consegne/<V>/S01.pdf`, `S01/` con foto o `S01_1.jpg`. Nome del file e schede usano solo il codice. Se trovi un nome in una scansione, in un nome di file o in chat: fermati, non trascriverlo e chiedi di oscurarlo.
 - **Prove adattate**: non dire per quale alunno è una versione adattata né perché; dai alla versione un ID neutro e non collegare codice e adattamento.
 - **Elaborazione solo locale** (`quiz.py leggi`, `rivedi`, `correggi`, `fascicolo.py`, `importa.py`): i nomi sono ammessi nei file in `consegne/` e `correzioni/` solo se l'agente lancia i comandi senza aprire né stampare quei file e quelle immagini (`letture/*_nome.png`, `risposte_*.xlsx`, `quiz_risultati.xlsx`). Gli script non scrivono nomi su stdout; all'agente servono solo i file di `statistiche/`. Il foglio `Anomalie` e l'editor `rivedi` li guarda il docente, non l'agente.
-- **Supervisione umana**: correggere elaborati che valgono per il voto è un uso ad alto rischio (AI Act). La skill propone punteggi e voti, il docente li approva (taratura sul primo alunno, §6 di [correzione](correzione.md)) e resta l'unico a decidere. Non usarla per ammissioni, orientamento, comportamento, né per dedurre emozioni o personalità.
+- **Supervisione umana**: valutare elaborati che valgono per il voto è un uso ad alto rischio (AI Act). L'agente **non assegna punteggi né voti** agli elaborati: dà solo un feedback descrittivo ([correzione §0](correzione.md#0-divieto-nessun-punteggio-nessun-voto)). Punteggi e voti li decide il docente e li calcola software deterministico (`importa.py`, `quiz.py`). Non usare la skill per ammissioni, orientamento, comportamento, né per dedurre emozioni o personalità.
 - **Strumento**: la skill non rende conforme l'IA che la esegue. Prima di caricare materiali, il docente verifica con il dirigente che lo strumento sia autorizzato dalla scuola (scopo, dichiarazione di conformità del fornitore, nessun addestramento su prompt e risposte, dati nello SEE, cancellazione a fine anno).

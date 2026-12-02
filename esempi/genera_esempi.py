@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rigenera tutti gli esempi della skill eseguendo gli script reali (registro, progetto, correzione, fascicolo,
+"""Rigenera tutti gli esempi della skill eseguendo gli script reali (registro, progetto, fascicolo, importazione dei punteggi,
 quiz) e compilando i sorgenti LaTeX. Da lanciare dalla radice del repository dopo ogni modifica alla skill:
 
     python3 esempi/genera_esempi.py
@@ -104,21 +104,7 @@ def es01():
     compila(E1 / "correttori/svolgimento_A.tex")
     run("pdftotext", "-layout", E1 / "prove/prova_A.pdf", k / "testo_A.txt")
     run(PY, QUI / "generatori/build_correzione.py")
-    verifica_riepiloghi()
     verifica(E1)
-
-
-def verifica_riepiloghi():
-    """Confronta i voti scritti nei riepiloghi (valori, nessuna formula) con correzione.voto()."""
-    import correzione as C
-    from openpyxl import load_workbook
-    for v in ("A", "B"):
-        d = E1 / "correzioni" / v
-        ws = load_workbook(d / "riepilogo_voti.xlsx")["Voti"]
-        atteso = {c["nome"]: c["voto"][0] for c in C.calcola(E1 / "registri" / f"registro_{v}.xlsx", d / "correzioni.json")[2]}
-        cv = [c.value for c in ws[4]].index("Voto") + 1
-        trovati = {ws.cell(r, 1).value: ws.cell(r, cv).value for r in range(5, 5 + len(atteso))}
-        assert trovati == atteso, (v, trovati, atteso)
 
 
 def es02():

@@ -3,7 +3,7 @@
 
 Uso: statistiche.py chiudi NN_NOME      aggiorna _storico/storico.csv/xlsx nella radice e segna la prova come chiusa
      statistiche.py report NN_NOME      scrive report_classe.md accanto alle statistiche (statistiche/ nei quiz, statistiche/<ID>/ nelle prove)
-Le tabelle (statistiche_*.csv, statistiche.md) le scrivono correzione.py, quiz.py e importa.py con scrivi().
+Le tabelle (statistiche_*.csv, statistiche.md) le scrivono quiz.py e importa.py con scrivi().
 """
 import csv
 import io

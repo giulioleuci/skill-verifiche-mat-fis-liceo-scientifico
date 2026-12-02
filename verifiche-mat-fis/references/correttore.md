@@ -63,6 +63,8 @@ Ogni livello è autonomo, senza confronti con il precedente. Sotto l’avanzato 
 
 ## 5. Valutazione ed errori
 
+Questa sezione descrive come il **docente** assegna le percentuali con il correttore. L'agente non la applica agli elaborati degli alunni (nessun punteggio né voto, [correzione](correzione.md#0-divieto-nessun-punteggio-nessun-voto)); gli serve per riconoscere errore trascinato e alternative e segnalarli al docente a parole.
+
 Punti ottenuti = massimo × percentuale / 100. Le percentuali delle evidenze sono indipendenti, restano 0–100 e non devono sommare a 100. Aggrega con somma ottenuti / somma massimi, conservando i decimali fino all’arrotondamento finale della griglia. Nessuna quota interna agli indicatori, percentuale negativa o detrazione duplicata.
 
 Penalizza l’errore nell’evidenza in cui nasce. I passaggi successivi coerenti con il dato errato possono ottenere il massimo se plausibili e di difficoltà equivalente. Valuta separatamente nuovi errori indipendenti e controlli richiesti omessi. Se l’errore semplifica il seguito, motiva quale sviluppo resta osservabile. Le disposizioni generali della griglia restano separate.

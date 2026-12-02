@@ -161,7 +161,7 @@ def destinazione(rel, tipo, v):
     if tipo == "quiz":
         if len(p) == 1:
             return Path("domande" if n == "domande.xlsx" or re.fullmatch(r"domande_.*\.json", n) else "stampa" if n == "quiz_stampa.pdf"
-                        else "correzioni" if n.startswith(("anomalie", "leggi_", "valutazioni")) else "controlli") / n
+                        else "controlli" if n.endswith(".txt") and not n.startswith(("anomalie", "leggi_", "risposte_", "quiz_risultati", "valutazioni")) else "correzioni") / n
         if top in ("varianti", "quiz_out"):
             sub = rel.relative_to(top)
             if n == "quiz_stampa.pdf":
@@ -191,9 +191,9 @@ def destinazione(rel, tipo, v):
             return Path("correzioni") / v / "fascicolo" / n
         if n.endswith(".pdf"):  # schede degli alunni: `<Argomento>_<Cognome Nome>.pdf` diventa `<Cognome Nome>.pdf`
             return Path("correzioni") / v / "schede" / n.split("_", 1)[-1]
-        return Path("controlli") / n if n.endswith(".txt") else Path("correzioni") / v / sotto
+        return Path("correzioni") / v / sotto  # ignoto = riservato: nessun file dei voti finisce in controlli/
     if len(p) == 1:
-        return Path("controlli") / n
+        return Path("controlli") / n if n.endswith(".txt") else Path("correzioni") / v / n
     return None
 
 

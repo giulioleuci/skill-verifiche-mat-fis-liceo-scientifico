@@ -1,0 +1,530 @@
+\documentclass[a4paper,10pt]{exam}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+
+% --- TIPOGRAFIA: stessa del modello canonico ---
+\usepackage{newpxtext}
+\usepackage{newpxmath}
+\usepackage{microtype}
+
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{physics}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage[table]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{qrcode}
+
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+\newcommand{\um}[2]{\SI[output-decimal-marker={,}]{#1}{#2}}
+
+\geometry{top=1.6cm,bottom=1.0cm,left=0.8cm,right=0.8cm,headsep=0.3cm}
+
+% INTESTAZIONE: solo punteggi e codice variante (deroga al divieto di fila, solo per i quiz).
+\pagestyle{headandfoot}
+\firstpageheader{}{\small Punti per risposta corretta: 4 $\cdot$ non data: 1 $\cdot$ errata: 0}{\scriptsize Codice: \textbf{KC5Z}}
+\runningheader{}{\small Punti per risposta corretta: 4 $\cdot$ non data: 1 $\cdot$ errata: 0}{\scriptsize Codice: \textbf{KC5Z}}
+\firstpagefooter{}{\scriptsize Pagina \thepage\ di \numpages}{}
+\runningfooter{}{\scriptsize Pagina \thepage\ di \numpages}{}
+
+% --- STILE MONOCROMATICO ---
+\newcommand{\badgeQ}[1]{%
+  \tikz[baseline=(char.base)]{%
+    \node[shape=rectangle, rounded corners=2pt, fill=gray!15, draw=gray!40, line width=0.4pt, inner sep=2.5pt, minimum width=1.6em] (char) {\small\textbf{#1}};%
+  }%
+}
+\renewcommand{\questionlabel}{\badgeQ{\thequestion}\enspace}
+\renewcommand{\choicelabel}{\textbf{\Alph{choice}}\enspace}
+\newcommand{\cbox}{\ensuremath{\vcenter{\hbox{\tikz{\draw[black!75, line width=0.5pt, rounded corners=1.2pt] (0,0) rectangle (3.0mm, 3.0mm);}}}}}
+
+\tcbset{
+  istruzionibox/.style={
+    colback=gray!6, colframe=gray!30, arc=2pt, boxrule=0.5pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt, fontupper=\small
+  }
+}
+
+\begin{document}
+\begin{tcolorbox}[istruzionibox]
+È consentito l'uso di penne nere o blu (non è consentito l'uso del lapis e del bianchetto).
+È consentito l'uso della calcolatrice scientifica non grafica.
+Per ogni domanda una sola risposta è corretta. Le risposte si danno sul foglio risposte (in fondo al quiz): annerire completamente il cerchio scelto; per annullare una risposta annerire due o più cerchi. Le correzioni non sono ammesse e valgono come risposta non data.
+\end{tcolorbox}
+
+\vspace{2mm}
+\noindent
+\textbf{Cognome e Nome:}\enspace\hrulefill\hspace{1cm}%
+\textbf{Classe:}\enspace\makebox[2.5cm]{\hrulefill}\hspace{1cm}%
+\textbf{Data:}\enspace\makebox[2.5cm]{\hrulefill}
+
+\vspace{2mm}
+\begin{questions}
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=10$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $13$ m
+\choice $30$ m
+\choice $50$ m
+\choice $20$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=3$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $6$ m
+\choice $9$ m
+\choice $15$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=5$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $25$ m
+\choice $15$ m
+\choice $10$ m
+\choice $8$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=19$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $95$ m
+\choice $22$ m
+\choice $38$ m
+\choice $57$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=21$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $105$ m
+\choice $63$ m
+\choice $24$ m
+\choice $42$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=12$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $60$ m
+\choice $15$ m
+\choice $24$ m
+\choice $36$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=14$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $17$ m
+\choice $42$ m
+\choice $28$ m
+\choice $70$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=26$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $130$ m
+\choice $52$ m
+\choice $29$ m
+\choice $78$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=28$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $31$ m
+\choice $140$ m
+\choice $56$ m
+\choice $84$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=15$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $45$ m
+\choice $30$ m
+\choice $18$ m
+\choice $75$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=25$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $75$ m
+\choice $28$ m
+\choice $50$ m
+\choice $125$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=9$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $27$ m
+\choice $18$ m
+\choice $45$ m
+\choice $12$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=29$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $145$ m
+\choice $32$ m
+\choice $87$ m
+\choice $58$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=17$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $20$ m
+\choice $34$ m
+\choice $51$ m
+\choice $85$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=8$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $24$ m
+\choice $16$ m
+\choice $11$ m
+\choice $40$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=22$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $44$ m
+\choice $66$ m
+\choice $110$ m
+\choice $25$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=24$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $72$ m
+\choice $27$ m
+\choice $120$ m
+\choice $48$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=11$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $33$ m
+\choice $22$ m
+\choice $14$ m
+\choice $55$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=16$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $48$ m
+\choice $32$ m
+\choice $80$ m
+\choice $19$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=4$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $20$ m
+\choice $8$ m
+\choice $12$ m
+\choice $7$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=20$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $23$ m
+\choice $60$ m
+\choice $40$ m
+\choice $100$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=31$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $34$ m
+\choice $93$ m
+\choice $155$ m
+\choice $62$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=18$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $21$ m
+\choice $36$ m
+\choice $54$ m
+\choice $90$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=30$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $60$ m
+\choice $90$ m
+\choice $33$ m
+\choice $150$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=13$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $26$ m
+\choice $16$ m
+\choice $65$ m
+\choice $39$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=2$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $10$ m
+\choice $5$ m
+\choice $6$ m
+\choice $4$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=23$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $115$ m
+\choice $46$ m
+\choice $26$ m
+\choice $69$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=7$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $14$ m
+\choice $35$ m
+\choice $10$ m
+\choice $21$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=6$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $18$ m
+\choice $30$ m
+\choice $12$ m
+\choice $9$ m
+\end{choices}
+
+\question Un corpo si muove di moto rettilineo uniforme con velocità $v=27$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.
+\vspace{0.2em}
+\begin{choices}
+\choice $30$ m
+\choice $54$ m
+\choice $135$ m
+\choice $81$ m
+\end{choices}
+
+\end{questions}
+
+\par\vspace{2mm}\ifdim\dimexpr\pagegoal-\pagetotal\relax>169mm
+\noindent\tikz[remember picture,overlay]{\node (HERE) at (0,0) {}; \coordinate (ORG) at (current page.north west |- HERE);}\rule[-165mm]{0pt}{165mm}
+\else\clearpage\thispagestyle{empty}\null\tikz[remember picture,overlay]{\coordinate (ORG) at (current page.north west);}\fi
+\begin{tikzpicture}[remember picture,overlay,shift={(ORG)},x=1mm,y=-1mm]
+\fill (7.0,7.0) rectangle (17.0,17.0);
+\fill (195.0,9.0) rectangle (201.0,15.0);
+\fill (195.0,150.0) rectangle (201.0,156.0);
+\fill (9.0,150.0) rectangle (15.0,156.0);
+\node[anchor=west] at (24,20) {\large\textbf{Foglio risposte}};
+\node[anchor=west] at (24,25) {\small Codice: \textbf{KC5Z}};
+\node[anchor=west] at (20,31) {\scriptsize Cognome e Nome (stampatello)};
+\draw[line width=0.5pt] (20,33) rectangle (138,45);
+\node[anchor=north west,inner sep=0] at (150,18) {\qrcode[height=36mm,level=M]{QZ-KC5Z}};
+\node[anchor=north west,text width=125mm,align=justify] at (20,49) {\scriptsize Annerisci completamente il cerchio della risposta scelta con penna nera o blu. Per annullare una risposta annerisci due o più cerchi della domanda. Le correzioni non sono ammesse: cerchi cancellati, coperti o anneriti in parte possono rendere la domanda non data. Non fare segni fuori dai cerchi.};
+\node at (30,65) {\small\textbf{A}};
+\node at (38,65) {\small\textbf{B}};
+\node at (46,65) {\small\textbf{C}};
+\node at (54,65) {\small\textbf{D}};
+\node at (82,65) {\small\textbf{A}};
+\node at (90,65) {\small\textbf{B}};
+\node at (98,65) {\small\textbf{C}};
+\node at (106,65) {\small\textbf{D}};
+\node at (134,65) {\small\textbf{A}};
+\node at (142,65) {\small\textbf{B}};
+\node at (150,65) {\small\textbf{C}};
+\node at (158,65) {\small\textbf{D}};
+\fill[black!7] (14,68.0) rectangle (59,76.0);
+\node[anchor=east] at (24,72) {\small\textbf{1}};
+\draw[line width=0.5pt] (30,72) circle (2.3mm);
+\draw[line width=0.5pt] (38,72) circle (2.3mm);
+\draw[line width=0.5pt] (46,72) circle (2.3mm);
+\draw[line width=0.5pt] (54,72) circle (2.3mm);
+\node[anchor=east] at (24,80) {\small\textbf{2}};
+\draw[line width=0.5pt] (30,80) circle (2.3mm);
+\draw[line width=0.5pt] (38,80) circle (2.3mm);
+\draw[line width=0.5pt] (46,80) circle (2.3mm);
+\fill[black!7] (14,84.0) rectangle (59,92.0);
+\node[anchor=east] at (24,88) {\small\textbf{3}};
+\draw[line width=0.5pt] (30,88) circle (2.3mm);
+\draw[line width=0.5pt] (38,88) circle (2.3mm);
+\draw[line width=0.5pt] (46,88) circle (2.3mm);
+\draw[line width=0.5pt] (54,88) circle (2.3mm);
+\node[anchor=east] at (24,96) {\small\textbf{4}};
+\draw[line width=0.5pt] (30,96) circle (2.3mm);
+\draw[line width=0.5pt] (38,96) circle (2.3mm);
+\draw[line width=0.5pt] (46,96) circle (2.3mm);
+\draw[line width=0.5pt] (54,96) circle (2.3mm);
+\fill[black!7] (14,100.0) rectangle (59,108.0);
+\node[anchor=east] at (24,104) {\small\textbf{5}};
+\draw[line width=0.5pt] (30,104) circle (2.3mm);
+\draw[line width=0.5pt] (38,104) circle (2.3mm);
+\draw[line width=0.5pt] (46,104) circle (2.3mm);
+\draw[line width=0.5pt] (54,104) circle (2.3mm);
+\node[anchor=east] at (24,112) {\small\textbf{6}};
+\draw[line width=0.5pt] (30,112) circle (2.3mm);
+\draw[line width=0.5pt] (38,112) circle (2.3mm);
+\draw[line width=0.5pt] (46,112) circle (2.3mm);
+\draw[line width=0.5pt] (54,112) circle (2.3mm);
+\fill[black!7] (14,116.0) rectangle (59,124.0);
+\node[anchor=east] at (24,120) {\small\textbf{7}};
+\draw[line width=0.5pt] (30,120) circle (2.3mm);
+\draw[line width=0.5pt] (38,120) circle (2.3mm);
+\draw[line width=0.5pt] (46,120) circle (2.3mm);
+\draw[line width=0.5pt] (54,120) circle (2.3mm);
+\node[anchor=east] at (24,128) {\small\textbf{8}};
+\draw[line width=0.5pt] (30,128) circle (2.3mm);
+\draw[line width=0.5pt] (38,128) circle (2.3mm);
+\draw[line width=0.5pt] (46,128) circle (2.3mm);
+\draw[line width=0.5pt] (54,128) circle (2.3mm);
+\fill[black!7] (14,132.0) rectangle (59,140.0);
+\node[anchor=east] at (24,136) {\small\textbf{9}};
+\draw[line width=0.5pt] (30,136) circle (2.3mm);
+\draw[line width=0.5pt] (38,136) circle (2.3mm);
+\draw[line width=0.5pt] (46,136) circle (2.3mm);
+\draw[line width=0.5pt] (54,136) circle (2.3mm);
+\node[anchor=east] at (24,144) {\small\textbf{10}};
+\draw[line width=0.5pt] (30,144) circle (2.3mm);
+\draw[line width=0.5pt] (38,144) circle (2.3mm);
+\draw[line width=0.5pt] (46,144) circle (2.3mm);
+\draw[line width=0.5pt] (54,144) circle (2.3mm);
+\fill[black!7] (66,68.0) rectangle (111,76.0);
+\node[anchor=east] at (76,72) {\small\textbf{11}};
+\draw[line width=0.5pt] (82,72) circle (2.3mm);
+\draw[line width=0.5pt] (90,72) circle (2.3mm);
+\draw[line width=0.5pt] (98,72) circle (2.3mm);
+\draw[line width=0.5pt] (106,72) circle (2.3mm);
+\node[anchor=east] at (76,80) {\small\textbf{12}};
+\draw[line width=0.5pt] (82,80) circle (2.3mm);
+\draw[line width=0.5pt] (90,80) circle (2.3mm);
+\draw[line width=0.5pt] (98,80) circle (2.3mm);
+\draw[line width=0.5pt] (106,80) circle (2.3mm);
+\fill[black!7] (66,84.0) rectangle (111,92.0);
+\node[anchor=east] at (76,88) {\small\textbf{13}};
+\draw[line width=0.5pt] (82,88) circle (2.3mm);
+\draw[line width=0.5pt] (90,88) circle (2.3mm);
+\draw[line width=0.5pt] (98,88) circle (2.3mm);
+\draw[line width=0.5pt] (106,88) circle (2.3mm);
+\node[anchor=east] at (76,96) {\small\textbf{14}};
+\draw[line width=0.5pt] (82,96) circle (2.3mm);
+\draw[line width=0.5pt] (90,96) circle (2.3mm);
+\draw[line width=0.5pt] (98,96) circle (2.3mm);
+\draw[line width=0.5pt] (106,96) circle (2.3mm);
+\fill[black!7] (66,100.0) rectangle (111,108.0);
+\node[anchor=east] at (76,104) {\small\textbf{15}};
+\draw[line width=0.5pt] (82,104) circle (2.3mm);
+\draw[line width=0.5pt] (90,104) circle (2.3mm);
+\draw[line width=0.5pt] (98,104) circle (2.3mm);
+\draw[line width=0.5pt] (106,104) circle (2.3mm);
+\node[anchor=east] at (76,112) {\small\textbf{16}};
+\draw[line width=0.5pt] (82,112) circle (2.3mm);
+\draw[line width=0.5pt] (90,112) circle (2.3mm);
+\draw[line width=0.5pt] (98,112) circle (2.3mm);
+\draw[line width=0.5pt] (106,112) circle (2.3mm);
+\fill[black!7] (66,116.0) rectangle (111,124.0);
+\node[anchor=east] at (76,120) {\small\textbf{17}};
+\draw[line width=0.5pt] (82,120) circle (2.3mm);
+\draw[line width=0.5pt] (90,120) circle (2.3mm);
+\draw[line width=0.5pt] (98,120) circle (2.3mm);
+\draw[line width=0.5pt] (106,120) circle (2.3mm);
+\node[anchor=east] at (76,128) {\small\textbf{18}};
+\draw[line width=0.5pt] (82,128) circle (2.3mm);
+\draw[line width=0.5pt] (90,128) circle (2.3mm);
+\draw[line width=0.5pt] (98,128) circle (2.3mm);
+\draw[line width=0.5pt] (106,128) circle (2.3mm);
+\fill[black!7] (66,132.0) rectangle (111,140.0);
+\node[anchor=east] at (76,136) {\small\textbf{19}};
+\draw[line width=0.5pt] (82,136) circle (2.3mm);
+\draw[line width=0.5pt] (90,136) circle (2.3mm);
+\draw[line width=0.5pt] (98,136) circle (2.3mm);
+\draw[line width=0.5pt] (106,136) circle (2.3mm);
+\node[anchor=east] at (76,144) {\small\textbf{20}};
+\draw[line width=0.5pt] (82,144) circle (2.3mm);
+\draw[line width=0.5pt] (90,144) circle (2.3mm);
+\draw[line width=0.5pt] (98,144) circle (2.3mm);
+\draw[line width=0.5pt] (106,144) circle (2.3mm);
+\fill[black!7] (118,68.0) rectangle (163,76.0);
+\node[anchor=east] at (128,72) {\small\textbf{21}};
+\draw[line width=0.5pt] (134,72) circle (2.3mm);
+\draw[line width=0.5pt] (142,72) circle (2.3mm);
+\draw[line width=0.5pt] (150,72) circle (2.3mm);
+\draw[line width=0.5pt] (158,72) circle (2.3mm);
+\node[anchor=east] at (128,80) {\small\textbf{22}};
+\draw[line width=0.5pt] (134,80) circle (2.3mm);
+\draw[line width=0.5pt] (142,80) circle (2.3mm);
+\draw[line width=0.5pt] (150,80) circle (2.3mm);
+\draw[line width=0.5pt] (158,80) circle (2.3mm);
+\fill[black!7] (118,84.0) rectangle (163,92.0);
+\node[anchor=east] at (128,88) {\small\textbf{23}};
+\draw[line width=0.5pt] (134,88) circle (2.3mm);
+\draw[line width=0.5pt] (142,88) circle (2.3mm);
+\draw[line width=0.5pt] (150,88) circle (2.3mm);
+\draw[line width=0.5pt] (158,88) circle (2.3mm);
+\node[anchor=east] at (128,96) {\small\textbf{24}};
+\draw[line width=0.5pt] (134,96) circle (2.3mm);
+\draw[line width=0.5pt] (142,96) circle (2.3mm);
+\draw[line width=0.5pt] (150,96) circle (2.3mm);
+\draw[line width=0.5pt] (158,96) circle (2.3mm);
+\fill[black!7] (118,100.0) rectangle (163,108.0);
+\node[anchor=east] at (128,104) {\small\textbf{25}};
+\draw[line width=0.5pt] (134,104) circle (2.3mm);
+\draw[line width=0.5pt] (142,104) circle (2.3mm);
+\draw[line width=0.5pt] (150,104) circle (2.3mm);
+\draw[line width=0.5pt] (158,104) circle (2.3mm);
+\node[anchor=east] at (128,112) {\small\textbf{26}};
+\draw[line width=0.5pt] (134,112) circle (2.3mm);
+\draw[line width=0.5pt] (142,112) circle (2.3mm);
+\draw[line width=0.5pt] (150,112) circle (2.3mm);
+\draw[line width=0.5pt] (158,112) circle (2.3mm);
+\fill[black!7] (118,116.0) rectangle (163,124.0);
+\node[anchor=east] at (128,120) {\small\textbf{27}};
+\draw[line width=0.5pt] (134,120) circle (2.3mm);
+\draw[line width=0.5pt] (142,120) circle (2.3mm);
+\draw[line width=0.5pt] (150,120) circle (2.3mm);
+\draw[line width=0.5pt] (158,120) circle (2.3mm);
+\node[anchor=east] at (128,128) {\small\textbf{28}};
+\draw[line width=0.5pt] (134,128) circle (2.3mm);
+\draw[line width=0.5pt] (142,128) circle (2.3mm);
+\draw[line width=0.5pt] (150,128) circle (2.3mm);
+\draw[line width=0.5pt] (158,128) circle (2.3mm);
+\fill[black!7] (118,132.0) rectangle (163,140.0);
+\node[anchor=east] at (128,136) {\small\textbf{29}};
+\draw[line width=0.5pt] (134,136) circle (2.3mm);
+\draw[line width=0.5pt] (142,136) circle (2.3mm);
+\draw[line width=0.5pt] (150,136) circle (2.3mm);
+\draw[line width=0.5pt] (158,136) circle (2.3mm);
+\node[anchor=east] at (128,144) {\small\textbf{30}};
+\draw[line width=0.5pt] (134,144) circle (2.3mm);
+\draw[line width=0.5pt] (142,144) circle (2.3mm);
+\draw[line width=0.5pt] (150,144) circle (2.3mm);
+\draw[line width=0.5pt] (158,144) circle (2.3mm);
+\end{tikzpicture}
+\clearpage\ifodd\value{page}\else\thispagestyle{empty}\null\clearpage\fi
+\end{document}

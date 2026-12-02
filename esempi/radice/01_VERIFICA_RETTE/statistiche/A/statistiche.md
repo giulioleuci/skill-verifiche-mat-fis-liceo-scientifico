@@ -1,79 +1,79 @@
-# Statistiche della verifica Rette e fasci
+# Statistiche della prova importata
 
 
 ## Classe
 
 - Studenti: 5
-- Media %: 66.36
-- Mediana %: 74.2
-- Deviazione standard %: 30.28
-- Minimo %: 11.6
+- Media %: 62.42
+- Mediana %: 72.9
+- Deviazione standard %: 34.52
+- Minimo %: 0.0
 - Massimo %: 98.4
-- Q1 %: 59.9
-- Q3 %: 87.7
-- Media voto (decimi): 6.8
-- Sufficienti % (voto ≥ 6): 80.0
-- Affidabilità (alpha di Cronbach / KR-20): 0.96
-- Errore standard di misura (punti su 1000): 56.89
+- Q1 %: 54.1
+- Q3 %: 86.7
+- Media voto (decimi): 6.65
+- Sufficienti % (voto ≥ 6): 60.0
+- Affidabilità (alpha di Cronbach / KR-20): 0.97
+- Errore standard di misura (punti su 1000): 64.47
 - Avviso: meno di 20 alunni: discriminazione e affidabilità poco attendibili
 
 ## Evidenze
 
 | ID | Esercizio | Indicatore | Livello | Argomento | Max | Media % | % alunni ≥50% del max | Difficoltà (1-media) | Discriminazione | Nota |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E01 | 1 | ANA | 1 | RET | 40 | 84.0 | 80.0 | 0.16 | 0.8 |  |
-| E02 | 1 | SVI | 1 | RET | 60 | 84.0 | 80.0 | 0.16 | 0.8 |  |
-| E03 | 1 | SVI | 1 | DIS | 40 | 62.0 | 60.0 | 0.38 | 0.9 |  |
-| E04 | 1 | ANA | 2A | DIS | 50 | 82.0 | 80.0 | 0.18 | 0.9 |  |
-| E05 | 1 | SVI | 2A | DIS | 70 | 52.0 | 40.0 | 0.48 | 0.9 |  |
-| E06 | 1 | SVI | 2 | DIS | 40 | 64.0 | 60.0 | 0.36 | 0.9 |  |
-| E07 | 1 | ARG | 3 | DIS | 30 | 34.0 | 20.0 | 0.66 | 0.9 |  |
-| E08 | 1 | ANA | 2 | PAR | 40 | 82.0 | 80.0 | 0.18 | 0.9 |  |
-| E09 | 1 | SVI | 2 | PAR | 60 | 82.0 | 80.0 | 0.18 | 0.9 |  |
-| E10 | 2 | ANA | 1 | PAR | 50 | 66.0 | 60.0 | 0.34 | 0.9 |  |
-| E11 | 2 | SVI | 2 | PAR | 70 | 68.0 | 80.0 | 0.32 | 0.9 |  |
-| E12 | 3 | ANA | 2A | PAR | 50 | 82.0 | 80.0 | 0.18 | 0.9 |  |
-| E13 | 3 | SVI | 2A | PAR | 100 | 76.0 | 80.0 | 0.24 | 0.9 |  |
-| E14 | 3 | ARG | 3 | PAR | 50 | 48.0 | 40.0 | 0.52 | 0.9 |  |
-| E15 | 4 | ANA | 2A | FAS | 60 | 64.0 | 60.0 | 0.36 | 0.9 |  |
-| E16 | 4 | SVI | 2 | FAS | 80 | 54.0 | 60.0 | 0.46 | 0.9 |  |
-| E17 | 4 | ARG | 3 | FAS | 50 | 36.0 | 40.0 | 0.64 | 0.7 |  |
-| E18 | Intero elaborato | COM | 1 | TRASVERSALE | 60 | 64.0 | 80.0 | 0.36 | 0.7 |  |
+| E01 | 1 | ANA | 1 | RET | 40 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E02 | 1 | SVI | 1 | RET | 60 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E03 | 1 | SVI | 1 | DIS | 40 | 56.0 | 60.0 | 0.44 | 1.0 |  |
+| E04 | 1 | ANA | 2A | DIS | 50 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E05 | 1 | SVI | 2A | DIS | 70 | 46.0 | 40.0 | 0.54 | 1.0 |  |
+| E06 | 1 | SVI | 2 | DIS | 40 | 60.0 | 60.0 | 0.4 | 1.0 |  |
+| E07 | 1 | ARG | 3 | DIS | 30 | 28.0 | 20.0 | 0.72 | 1.0 |  |
+| E08 | 1 | ANA | 2 | PAR | 40 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E09 | 1 | SVI | 2 | PAR | 60 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E10 | 2 | ANA | 1 | PAR | 50 | 60.0 | 60.0 | 0.4 | 1.0 |  |
+| E11 | 2 | SVI | 2 | PAR | 70 | 66.0 | 80.0 | 0.34 | 1.0 |  |
+| E12 | 3 | ANA | 2A | PAR | 50 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E13 | 3 | SVI | 2A | PAR | 100 | 74.0 | 80.0 | 0.26 | 1.0 |  |
+| E14 | 3 | ARG | 3 | PAR | 50 | 40.0 | 40.0 | 0.6 | 1.0 |  |
+| E15 | 4 | ANA | 2A | FAS | 60 | 60.0 | 60.0 | 0.4 | 1.0 |  |
+| E16 | 4 | SVI | 2 | FAS | 80 | 50.0 | 60.0 | 0.5 | 1.0 |  |
+| E17 | 4 | ARG | 3 | FAS | 50 | 30.0 | 40.0 | 0.7 | 0.8 |  |
+| E18 | Intero elaborato | COM | 1 | TRASVERSALE | 60 | 60.0 | 80.0 | 0.4 | 0.9 |  |
 
 ## Indicatori
 
 | Indicatore | Evidenze | Max | Media punti | Media % | Nota |
 |---|---|---|---|---|---|
-| ANA | 6 | 290 | 219.8 | 75.8 |  |
-| ARG | 3 | 130 | 52.2 | 40.2 | debole |
-| COM | 1 | 60 | 38.4 | 64.0 |  |
-| SVI | 8 | 520 | 353.2 | 67.9 |  |
+| ANA | 6 | 290 | 210.0 | 72.4 |  |
+| ARG | 3 | 130 | 43.4 | 33.4 | debole |
+| COM | 1 | 60 | 36.0 | 60.0 |  |
+| SVI | 8 | 520 | 334.8 | 64.4 |  |
 
 ## Livelli
 
 | Livello | Evidenze | Max | Media punti | Media % | Nota |
 |---|---|---|---|---|---|
-| 1 | 5 | 250 | 180.2 | 72.1 |  |
-| 2 | 5 | 290 | 198.4 | 68.4 |  |
-| 2A | 5 | 330 | 232.8 | 70.5 |  |
-| 3 | 3 | 130 | 52.2 | 40.2 | debole |
+| 1 | 5 | 250 | 168.4 | 67.4 |  |
+| 2 | 5 | 290 | 190.2 | 65.6 |  |
+| 2A | 5 | 330 | 222.2 | 67.3 |  |
+| 3 | 3 | 130 | 43.4 | 33.4 | debole |
 
 ## Argomenti
 
 | Argomento | Evidenze | Max | Media punti | Media % | Nota |
 |---|---|---|---|---|---|
-| DIS | 5 | 230 | 138.0 | 60.0 | debole |
-| FAS | 3 | 190 | 99.6 | 52.4 | debole |
-| PAR | 7 | 420 | 303.6 | 72.3 |  |
-| RET | 2 | 100 | 84.0 | 84.0 |  |
-| TRASVERSALE | 1 | 60 | 38.4 | 64.0 |  |
+| DIS | 5 | 230 | 127.0 | 55.2 | debole |
+| FAS | 3 | 190 | 91.0 | 47.9 | debole |
+| PAR | 7 | 420 | 290.2 | 69.1 |  |
+| RET | 2 | 100 | 80.0 | 80.0 |  |
+| TRASVERSALE | 1 | 60 | 36.0 | 60.0 |  |
 
 ## Distribuzione
 
 | Fascia % | Studenti |
 |---|---|
-| 0-9 | 0 |
-| 10-19 | 1 |
+| 0-9 | 1 |
+| 10-19 | 0 |
 | 20-29 | 0 |
 | 30-39 | 0 |
 | 40-49 | 0 |
