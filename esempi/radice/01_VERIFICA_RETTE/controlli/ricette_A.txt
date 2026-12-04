@@ -1,0 +1,3 @@
+distanza_punto_retta: mat.distanza_punto_retta mat.area_triangolo
+fasci_rette: mat.fascio mat.k_per_punto
+retta_analitica: mat.retta_per_punti mat.distanza_punto_retta

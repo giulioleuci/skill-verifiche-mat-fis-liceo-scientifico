@@ -43,8 +43,8 @@ with tempfile.TemporaryDirectory() as d:
     assert "versione B non registrata" in " ".join(cartelle.verifica(x))
 
     # prova scritta importata dal correttore Excel con una colonna per alunno (anche con colonna vuota e senza nomi)
-    ev = lambda i, mx, liv, ind: {"ID evidenza": f"E{i:02d}", "Esercizio": 1 if i < 4 else 2, "Punto/gruppo": "x", "Indicatore": ind, "Sigla argomento": "a",
-                                  "Max": mx, "Descrizione evidenza": "d", "Nome completo argomento": "A", "Livello": liv}
+    ev = lambda i, mx, liv, ind: {"ID evidenza": f"E{i:02d}", "Esercizio": 1 if i < 4 else 2, "Punto/gruppo": "x", "Indicatore": ind, "Sigla argomento": "retta_analitica",
+                                  "Max": mx, "Descrizione evidenza": "d", "Nome completo argomento": "Retta", "Livello": liv}
     (d / "r.json").write_text(json.dumps([ev(1, 200, "1", "ANA"), ev(2, 250, "2A", "SVI"), ev(3, 400, "2", "SVI"), ev(4, 100, "3", "ARG"), ev(5, 50, "1", "ANA")]))
     (t6 / "registri/evidenze_A.json").write_bytes((d / "r.json").read_bytes())
     py(S / "registro_xlsx.py", "write", t6, "A", "--classe", "medio")
@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory() as d:
     assert cartelle.verifica(t6) == [], cartelle.verifica(t6)
 
     # domande: write + check, poi quiz generato e importato (con chiavi e lettere; senza chiavi 1/0), banca
-    dom = [{"argomento": "Rette", "indicatore": "ANA", "versioni": [{"testo": f"Quanto fa $1+{i}$?", "corretta": str(1 + i), "errate": ["7", "8", "9"]}]} for i in range(3)]
+    dom = [{"argomento": "retta_analitica", "indicatore": "ANA", "versioni": [{"testo": f"Quanto fa $1+{i}$?", "corretta": str(1 + i), "errate": ["7", "8", "9"]}]} for i in range(3)]
     q = b
     (q / "domande/domande_rette.json").write_text(json.dumps(dom))
     assert py(S / "domande_xlsx.py", "write", q, q / "domande/domande_rette.json").returncode == 0 and (q / "domande/domande.xlsx").exists()
@@ -85,7 +85,7 @@ with tempfile.TemporaryDirectory() as d:
     assert py(S / "domande_xlsx.py", "write", cartelle.nuova(d, "dup", "quiz"), d / "d.json", ok=False).returncode == 1  # alternativa ripetuta
     wb = Workbook(); ws = wb.active  # colonne in un altro ordine; con 'Alternative fisse' la corretta sta fra le alternative
     ws.append(["Argomento", "Risposta corretta", "Testo della domanda", "Alternativa 1", "Alternativa 2", "Alternative fisse"])
-    ws.append(["Rette", "2", "Quanto fa $1+1$?", "2", "Nessuna delle precedenti", 1]); wb.save(d / "fisse.xlsx")
+    ws.append(["retta_analitica", "2", "Quanto fa $1+1$?", "2", "Nessuna delle precedenti", 1]); wb.save(d / "fisse.xlsx")
     assert domande_xlsx.controlla(d / "fisse.xlsx")[0] == []
     py(S / "quiz.py", "genera", q, "--varianti", "2", "--no-pdf")
     k = json.loads((q / "varianti/quiz_chiavi.json").read_text())["varianti"]

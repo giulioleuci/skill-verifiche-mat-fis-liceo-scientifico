@@ -16,11 +16,9 @@ Dati aggregati e anonimi.
 
 ## Argomenti (dal più debole)
 
-- FAS: 56.8% · **debole** (candidato al recupero)
-- TRASVERSALE: 70.0%
-- DIS: 82.8%
-- PAR: 87.4%
-- RET: 100.0%
+- fasci_rette: 56.8% · **debole** (candidato al recupero)
+- distanza_punto_retta: 82.8%
+- retta_analitica: 87.8%
 
 ## Livelli di difficoltà (dal più debole)
 

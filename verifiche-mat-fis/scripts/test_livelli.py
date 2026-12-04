@@ -10,7 +10,7 @@ run = lambda *a: subprocess.run([sys.executable, str(R), *a], capture_output=Tru
 
 def ev(i, es, mx, liv):
     return {"ID evidenza": f"E{i:02d}", "Esercizio": es, "Punto/gruppo": "intero", "Indicatore": "SVI",
-            "Sigla argomento": "a", "Max": mx, "Descrizione evidenza": "d", "Nome completo argomento": "A", "Livello": liv}
+            "Sigla argomento": "retta_analitica", "Max": mx, "Descrizione evidenza": "d", "Nome completo argomento": "Retta", "Livello": liv}
 
 # classe medio: L1 200, L2 650 (di cui 2A 250 = 38%), L3 150
 base = [ev(1, 1, 200, "1"), ev(2, 1, 250, "2A"), ev(3, 1, 400, "2"), ev(4, 2, 150, "3")]

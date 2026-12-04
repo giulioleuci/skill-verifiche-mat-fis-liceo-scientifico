@@ -21,24 +21,24 @@
 
 | ID | Esercizio | Indicatore | Livello | Argomento | Max | Media % | % alunni ≥50% del max | Difficoltà (1-media) | Discriminazione | Nota |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E01 | 1 | ANA | 1 | RET | 40 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
-| E02 | 1 | SVI | 1 | RET | 60 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
-| E03 | 1 | SVI | 1 | DIS | 40 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
-| E04 | 1 | ANA | 2A | DIS | 50 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
-| E05 | 1 | SVI | 2A | DIS | 70 | 65.0 | 50.0 | 0.35 | 0.7 |  |
-| E06 | 1 | SVI | 2 | DIS | 40 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
-| E07 | 1 | ARG | 3 | DIS | 30 | 50.0 | 50.0 | 0.5 | 1.0 |  |
-| E08 | 1 | ANA | 2 | PAR | 40 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
-| E09 | 1 | SVI | 2 | PAR | 60 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
-| E10 | 2 | ANA | 1 | PAR | 50 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
-| E11 | 2 | SVI | 2 | PAR | 70 | 60.0 | 50.0 | 0.4 | 0.8 |  |
-| E12 | 3 | ANA | 2A | PAR | 50 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
-| E13 | 3 | SVI | 2A | PAR | 100 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
-| E14 | 3 | ARG | 3 | PAR | 50 | 50.0 | 50.0 | 0.5 | 1.0 |  |
-| E15 | 4 | ANA | 2A | FAS | 60 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
-| E16 | 4 | SVI | 2 | FAS | 80 | 60.0 | 50.0 | 0.4 | 0.8 |  |
-| E17 | 4 | ARG | 3 | FAS | 50 | 0.0 | 0.0 | 1.0 | 0.0 | rivedere: raggiunta da meno del 10% |
-| E18 | Intero elaborato | COM | 1 | TRASVERSALE | 60 | 70.0 | 100.0 | 0.3 | 0.4 | raggiunta da oltre il 95%: poco informativa |
+| E01 | 1 | ANA | 1 | retta_analitica | 40 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
+| E02 | 1 | SVI | 1 | retta_analitica | 60 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
+| E03 | 1 | SVI | 1 | distanza_punto_retta | 40 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
+| E04 | 1 | ANA | 2A | distanza_punto_retta | 50 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
+| E05 | 1 | SVI | 2A | distanza_punto_retta | 70 | 65.0 | 50.0 | 0.35 | 0.7 |  |
+| E06 | 1 | SVI | 2 | distanza_punto_retta | 40 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
+| E07 | 1 | ARG | 3 | distanza_punto_retta | 30 | 50.0 | 50.0 | 0.5 | 1.0 |  |
+| E08 | 1 | ANA | 2 | retta_analitica | 40 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
+| E09 | 1 | SVI | 2 | retta_analitica | 60 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
+| E10 | 2 | ANA | 1 | retta_analitica | 50 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
+| E11 | 2 | SVI | 2 | retta_analitica | 70 | 60.0 | 50.0 | 0.4 | 0.8 |  |
+| E12 | 3 | ANA | 2A | retta_analitica | 50 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
+| E13 | 3 | SVI | 2A | retta_analitica | 100 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
+| E14 | 3 | ARG | 3 | retta_analitica | 50 | 50.0 | 50.0 | 0.5 | 1.0 |  |
+| E15 | 4 | ANA | 2A | fasci_rette | 60 | 100.0 | 100.0 | 0.0 | 0.0 | raggiunta da oltre il 95%: poco informativa |
+| E16 | 4 | SVI | 2 | fasci_rette | 80 | 60.0 | 50.0 | 0.4 | 0.8 |  |
+| E17 | 4 | ARG | 3 | fasci_rette | 50 | 0.0 | 0.0 | 1.0 | 0.0 | rivedere: raggiunta da meno del 10% |
+| E18 | Intero elaborato | COM | 1 | retta_analitica | 60 | 70.0 | 100.0 | 0.3 | 0.4 | raggiunta da oltre il 95%: poco informativa |
 
 ## Indicatori
 
@@ -62,11 +62,9 @@
 
 | Argomento | Evidenze | Max | Media punti | Media % | Nota |
 |---|---|---|---|---|---|
-| DIS | 5 | 230 | 190.5 | 82.8 |  |
-| FAS | 3 | 190 | 108.0 | 56.8 | debole |
-| PAR | 7 | 420 | 367.0 | 87.4 |  |
-| RET | 2 | 100 | 100.0 | 100.0 |  |
-| TRASVERSALE | 1 | 60 | 42.0 | 70.0 |  |
+| distanza_punto_retta | 5 | 230 | 190.5 | 82.8 |  |
+| fasci_rette | 3 | 190 | 108.0 | 56.8 | debole |
+| retta_analitica | 10 | 580 | 509.0 | 87.8 |  |
 
 ## Distribuzione
 

@@ -8,7 +8,7 @@ Supporta la creazione di verifiche standard, varianti di fila (Fila A/B), prove 
 
 - **Sistema operativo**: il codice è scritto e testato solo su Linux. Usa `bash`, `pdflatex`, `pdfinfo`, `pdftoppm` e `pdfunite` (poppler-utils); su macOS e Windows non è verificato.
 - Un ambiente compatibile con le skill di agenti (Claude, Codex, OpenCode, Antigravity, ecc.).
-- Python 3.9+ con il modulo `openpyxl`:
+- Python 3.9+ con i moduli `openpyxl` e `sympy`:
   ```bash
   python3 -m pip install -r verifiche-mat-fis/requirements.txt
   ```
@@ -45,13 +45,14 @@ I comandi seguenti vanno indicati nelle richieste all'assistente (non sono coman
 | `genera-correttore` | Compila il correttore docente in LaTeX/PDF e lo svolgimento | [references/correttore.md](verifiche-mat-fis/references/correttore.md) |
 | `rigenera-correttore`| Aggiorna il correttore recependo modifiche al registro Excel | [references/correttore.md](verifiche-mat-fis/references/correttore.md) |
 | `stato`, `confronta`, `copertura` | Gestisce lo stato delle revisioni e la matrice di copertura | [references/progetto.md](verifiche-mat-fis/references/progetto.md) |
-| `verifica-calcoli` | Genera ed esegue script Python per verificare tutti i passaggi numerici | - |
+| `verifica-calcoli`, `risultati-correttore` | Script Python con ricette sympy per verificare ogni passaggio; numeri e grafici del correttore inseriti da `risultati.json` con `\ris{chiave}` e controllati dal lint | [references/calcoli.md](verifiche-mat-fis/references/calcoli.md) |
 | `quiz` | Quiz a scelta multipla da Excel: varianti randomizzate, griglia sul foglio, chiavi | [references/quiz.md](verifiche-mat-fis/references/quiz.md) |
 | `correggi` | Feedback sugli elaborati scansionati: scheda per alunno con cosa è giusto o sbagliato, punti di forza e deboli, strategie di miglioramento. **Nessun punteggio né voto** | [references/correzione.md](verifiche-mat-fis/references/correzione.md) |
 | `correggi-quiz` | Corregge i quiz (risposta univoca, calcolo deterministico) e produce statistiche (studenti, domande, distrattori, classe, affidabilità) | [references/quiz.md](verifiche-mat-fis/references/quiz.md) |
 | `quiz-domande` | Intervista al docente e `domande.xlsx` validato per i quiz | [references/quiz_domande.md](verifiche-mat-fis/references/quiz_domande.md) |
 | `cartelle` | Cartella numerata `NN_NOME` per ogni prova o quiz, scelta dal docente | [references/cartelle.md](verifiche-mat-fis/references/cartelle.md) |
 | `statistiche`, `importa-punteggi` | Statistiche oggettive per evidenza, domanda, indicatore, argomento; totali, voti e statistiche dai punteggi decisi dal docente (una colonna per alunno) | [references/statistiche.md](verifiche-mat-fis/references/statistiche.md) |
+| `analisi-registro`, `recupero-personalizzato` | Analisi per alunno del CSV anonimo di un registro online (voto medio, forza, debolezza, consigli, argomenti da recuperare), file dei soli insufficienti (≤ 5,75) e recuperi di 90 minuti per gruppo di argomenti | [references/analisi_registro.md](verifiche-mat-fis/references/analisi_registro.md) |
 | `chiudi-prova`, `report-classe` | Storico delle prove e sintesi anonima di classe | [references/statistiche.md](verifiche-mat-fis/references/statistiche.md#3-chiudi-prova-e-report-classe) |
 | `banca-domande` | Banca delle domande con difficoltà misurata | [references/quiz_domande.md](verifiche-mat-fis/references/quiz_domande.md#5-banca-delle-domande) |
 | `compila` | Compila i file LaTeX verificando pacchetti e testo estratto | [references/latex.md](verifiche-mat-fis/references/latex.md) |
@@ -61,6 +62,7 @@ I comandi seguenti vanno indicati nelle richieste all'assistente (non sono coman
 
 - `verifiche-mat-fis/SKILL.md`: definizione delle regole, dei vincoli e dei flussi della skill.
 - `verifiche-mat-fis/scripts/registro_xlsx.py`: utility per la creazione e validazione del registro evidenze Excel (foglio .xlsx con sfondo scuro `#1C1C1C`, indicatori ANA/SVI/ARG/COM (o, su richiesta, le griglie d'esame con `--griglia`), punteggio totale 1000 e colonne con percentuali per esercizio e complessive).
+- `verifiche-mat-fis/scripts/registro_online.py`: analisi del registro online per alunno, file degli insufficienti e gruppi di recupero.
 - `verifiche-mat-fis/scripts/progetto.py`: utility per il tracciamento del ciclo di vita del progetto, delle approvazioni e delle revisioni.
 - `verifiche-mat-fis/scripts/quiz.py`: generazione (`genera`), lettura dei fogli scansionati (`leggi`), revisione nel browser delle letture (`rivedi`) e correzione con statistiche (`correggi`) dei quiz a scelta multipla; `test_quiz.py` ne verifica il flusso. Adattato da [multiple-choice-randomizer-latex](https://github.com/giulioleuci/multiple-choice-randomizer-latex) (GPL-3.0).
 - `verifiche-mat-fis/assets/`: modelli LaTeX per le prove, i correttori docenti e gli svolgimenti studenti.
@@ -80,6 +82,6 @@ La skill tiene conto del DM MIM n. 215 del 6 novembre 2026 e del relativo Allega
 ## Regole principali di progettazione
 
 - **Processo in due passaggi**: l'assistente genera il sorgente LaTeX solo dopo l'approvazione esplicita della scaletta (per la prova) o del registro (per il correttore).
-- **Evidenze e punteggi**: ogni prova include da 1 a 40 evidenze. I punteggi sono numeri interi positivi con somma totale pari a 1000, con qualsiasi granularita' scelta dal docente (non c'e' alcun vincolo che siano multipli di 5).
+- **Evidenze e punteggi**: ogni prova include da 1 a 50 evidenze. I punteggi sono numeri interi positivi con somma totale pari a 1000, con qualsiasi granularita' scelta dal docente (non c'e' alcun vincolo che siano multipli di 5).
 - **Registro Excel**: include le colonne calcolate `% esercizio` e `% verifica` per mostrare il peso relativo di ciascuna evidenza.
 - **Prove adattate**: derivano sempre dalla prova standard approvata, preservando livello di difficolta' e profondita' concettuale.

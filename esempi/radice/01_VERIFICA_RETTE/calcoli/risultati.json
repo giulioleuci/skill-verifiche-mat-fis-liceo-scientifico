@@ -1,0 +1,67 @@
+{
+ "a.AB": {
+  "tex": "\\ensuremath{x - 3 y + 5 = 0}",
+  "tipo": "expr",
+  "valore": "Eq(x - 3*y + 5, 0)"
+ },
+ "a.area": {
+  "tex": "\\ensuremath{16}",
+  "tipo": "expr",
+  "valore": "16"
+ },
+ "a.asse": {
+  "tex": "\\ensuremath{3 x - 2 y - 2 = 0}",
+  "tipo": "expr",
+  "valore": "Eq(3*x - 2*y - 2, 0)"
+ },
+ "a.dist": {
+  "tex": "\\num{5.06}",
+  "tipo": "num",
+  "valore": 5.059644256269407
+ },
+ "a.h": {
+  "tex": "\\ensuremath{\\frac{8 \\sqrt{10}}{5}}",
+  "tipo": "expr",
+  "valore": "8*sqrt(10)/5"
+ },
+ "a.k_par": {
+  "tex": "\\ensuremath{\\frac{1}{2}}",
+  "tipo": "expr",
+  "valore": "1/2"
+ },
+ "a.k_perp": {
+  "tex": "\\ensuremath{\\frac{1}{2}}",
+  "tipo": "expr",
+  "valore": "1/2"
+ },
+ "a.k_pt": {
+  "tex": "\\ensuremath{\\frac{6}{7}}",
+  "tipo": "expr",
+  "valore": "6/7"
+ },
+ "a.len": {
+  "tex": "\\ensuremath{2 \\sqrt{10}}",
+  "tipo": "expr",
+  "valore": "2*sqrt(10)"
+ },
+ "a.m": {
+  "tex": "\\ensuremath{\\frac{1}{3}}",
+  "tipo": "expr",
+  "valore": "1/3"
+ },
+ "a.par": {
+  "tex": "\\ensuremath{x - 3 y - 11 = 0}",
+  "tipo": "expr",
+  "valore": "Eq(x - 3*y - 11, 0)"
+ },
+ "a.retta_pt": {
+  "tex": "\\ensuremath{x + 4 y - 3 = 0}",
+  "tipo": "expr",
+  "valore": "Eq(x + 4*y - 3, 0)"
+ },
+ "a.xint": {
+  "tex": "\\ensuremath{11}",
+  "tipo": "expr",
+  "valore": "11"
+ }
+}

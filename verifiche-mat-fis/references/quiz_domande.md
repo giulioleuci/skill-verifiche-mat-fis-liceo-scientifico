@@ -24,12 +24,12 @@ Proponi una tabella: numero, argomento, indicatore (se usato), cosa chiede la do
 - Una sola risposta corretta, formulata in modo non ambiguo. Il testo non suggerisce la risposta e non riporta formule non concordate.
 - **Distrattori plausibili**: ognuno corrisponde a un errore tipico (segno, unità, confusione fra grandezze, formula applicata male, risultato intermedio). Non usare «nessuna delle precedenti» né «tutte le precedenti»; alternative di lunghezza simile, senza ripetizioni.
 - Le versioni della stessa domanda valutano la stessa abilità con dati diversi.
-- Convalida ogni calcolo con uno script Python autonomo (`verifica-calcoli`) prima di inserirlo, anche per i distrattori che derivano da errori tipici.
+- Convalida ogni calcolo con uno script Python autonomo (`verifica-calcoli`) prima di inserirlo, e costruisci i distrattori numerici con `calc_varianti.domanda` (errori tipici applicati alla formula; `controlli/distrattori.txt` spiega ogni alternativa, vedi [calcoli](calcoli.md#3-moduli)).
 - LaTeX in matematica con `$...$`, `\SI` per le grandezze fisiche (preambolo in [latex](latex.md)).
 
 ## 4. File e controllo
 
-1. Scrivi `NN_NOME/domande/domande_<tema>.json` (schema in `scripts/domande_xlsx.py`): per ogni domanda `argomento`, `indicatore` (facoltativo, ma se c'è serve ovunque), `versioni` con `testo`, `corretta`, `errate`, `colonne`, `punti`.
+1. Scrivi `NN_NOME/domande/domande_<tema>.json` (schema in `scripts/domande_xlsx.py`): per ogni domanda `argomento` (solo sigle delle schede, controllate da `domande_xlsx.py check`), `indicatore` (facoltativo, ma se c'è serve ovunque), `versioni` con `testo`, `corretta`, `errate`, `colonne`, `punti`.
 2. `python scripts/domande_xlsx.py write NN_NOME NN_NOME/domande/domande_<tema>.json` scrive `domande/domande.xlsx` con un foglio per domanda (D01, D02...) e controlla il file: errori (alternative ripetute o uguali alla corretta, indicatore mancante) e avvisi (meno di 4 alternative, versioni con numero diverso di alternative). Esce con 1 se trova errori. `domande_xlsx.py check file.xlsx` controlla un file del docente.
 3. Mostra al docente le domande in forma leggibile (testo, alternative, corretta evidenziata) e **attendi la sua approvazione del contenuto**. Registra la modifica nel `progetto.json` della cartella (`fase`).
 4. Solo allora `quiz.py genera NN_NOME --varianti N`.

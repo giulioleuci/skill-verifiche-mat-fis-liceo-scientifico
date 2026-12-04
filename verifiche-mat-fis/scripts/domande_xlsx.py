@@ -3,7 +3,7 @@
 
 Uso: domande_xlsx.py write NN_QUIZ domande/domande_<tema>.json    scrive NN_QUIZ/domande/domande.xlsx e lo controlla
      domande_xlsx.py check NN_QUIZ                               controlla NN_QUIZ/domande/domande.xlsx
-domande.json: [{"argomento": "Rette", "indicatore": "ANA", "versioni": [
+domande.json: [{"argomento": "retta_analitica", "indicatore": "ANA", "versioni": [
     {"testo": "...", "corretta": "...", "errate": ["...", "...", "..."], "colonne": 2, "punti": [4, 1, 0]}]}]
 Una domanda = un foglio (D01, D02...); ogni versione e' una riga, quiz.py ne sceglie una per variante.
 "indicatore", "argomento", "colonne" e "punti" (corretta, non data, errata) sono facoltativi.
@@ -16,6 +16,8 @@ from openpyxl import Workbook, load_workbook
 
 import cartelle
 import quiz
+
+SIGLE = cartelle.sigle_schede()
 
 
 def scrivi(domande, dst):
@@ -61,6 +63,8 @@ def controlla(path):
         if len({len(q["errate"]) for q in qs}) > 1:
             avv.append(f"{f}: le versioni hanno un numero diverso di alternative")
         for q in qs:
+            if q["arg"] and q["arg"] not in SIGLE:
+                err.append(f"{f} riga {q['riga']}: argomento {q['arg']!r} non è una sigla delle schede (references/schede)")
             if len(q["errate"]) < 3:
                 avv.append(f"{f} riga {q['riga']}: solo {len(q['errate']) + 1} alternative (consigliate almeno 4)")
     n_v = sum(len(q) for q in fogli.values())

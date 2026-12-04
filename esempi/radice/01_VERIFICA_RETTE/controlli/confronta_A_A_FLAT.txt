@@ -24,25 +24,17 @@
   "aggiunti": [],
   "derivazioni": {},
   "pesi_argomenti": {
-    "DIS": {
+    "distanza_punto_retta": {
       "prima": 230,
       "dopo": 230
     },
-    "FAS": {
+    "fasci_rette": {
       "prima": 190,
       "dopo": 190
     },
-    "PAR": {
-      "prima": 420,
-      "dopo": 420
-    },
-    "RET": {
-      "prima": 100,
-      "dopo": 100
-    },
-    "TRASVERSALE": {
-      "prima": 60,
-      "dopo": 60
+    "retta_analitica": {
+      "prima": 580,
+      "dopo": 580
     }
   },
   "pesi_indicatori": {
@@ -83,18 +75,14 @@
   },
   "obiettivi": {
     "prima": {
-      "RET": "Equazione della retta",
-      "DIS": "Distanze nel piano cartesiano",
-      "PAR": "Parallelismo, perpendicolarità e luoghi",
-      "FAS": "Fasci di rette",
-      "TRASVERSALE": "Competenze trasversali"
+      "retta_analitica": "Retta",
+      "distanza_punto_retta": "Distanza punto-retta e semipiani",
+      "fasci_rette": "Fasci di rette"
     },
     "dopo": {
-      "RET": "Equazione della retta",
-      "DIS": "Distanze nel piano cartesiano",
-      "PAR": "Parallelismo, perpendicolarità e luoghi",
-      "FAS": "Fasci di rette",
-      "TRASVERSALE": "Competenze trasversali"
+      "retta_analitica": "Retta",
+      "distanza_punto_retta": "Distanza punto-retta e semipiani",
+      "fasci_rette": "Fasci di rette"
     }
   },
   "valutazione": "Il confronto non certifica l’equivalenza didattica: motivarla con il docente."

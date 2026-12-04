@@ -1,0 +1,343 @@
+{
+  "classe_materia": "3A_MAT",
+  "alunni": [
+    {
+      "codice": "S01",
+      "voto_medio": 6.29,
+      "andamento": "in crescita",
+      "argomenti_forti": [
+        "Retta"
+      ],
+      "argomenti_deboli": [
+        "Retta nel piano in forma parametrica",
+        "Disequazioni e sistemi di disequazioni"
+      ],
+      "indicatori_forti": [],
+      "indicatori_deboli": [
+        "ARG",
+        "COM"
+      ],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S02",
+      "voto_medio": 7.73,
+      "andamento": "in calo",
+      "argomenti_forti": [
+        "Disequazioni e sistemi di disequazioni"
+      ],
+      "argomenti_deboli": [
+        "Retta nel piano in forma parametrica"
+      ],
+      "indicatori_forti": [
+        "COM"
+      ],
+      "indicatori_deboli": [],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S03",
+      "voto_medio": 3.42,
+      "andamento": "stabile",
+      "argomenti_forti": [],
+      "argomenti_deboli": [
+        "Disequazioni e sistemi di disequazioni",
+        "Retta nel piano in forma parametrica",
+        "Fasci di rette",
+        "Retta"
+      ],
+      "indicatori_forti": [],
+      "indicatori_deboli": [
+        "ANA",
+        "SVI",
+        "ARG",
+        "COM"
+      ],
+      "orale_meno_scritto": 4.5
+    },
+    {
+      "codice": "S04",
+      "voto_medio": 4.85,
+      "andamento": "in crescita",
+      "argomenti_forti": [],
+      "argomenti_deboli": [
+        "Disequazioni e sistemi di disequazioni",
+        "Retta nel piano in forma parametrica"
+      ],
+      "indicatori_forti": [],
+      "indicatori_deboli": [
+        "ANA",
+        "SVI",
+        "ARG",
+        "COM"
+      ],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S05",
+      "voto_medio": 7.25,
+      "andamento": null,
+      "argomenti_forti": [
+        "Fasci di rette"
+      ],
+      "argomenti_deboli": [],
+      "indicatori_forti": [
+        "ARG"
+      ],
+      "indicatori_deboli": [],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S06",
+      "voto_medio": 7.54,
+      "andamento": "stabile",
+      "argomenti_forti": [
+        "Retta",
+        "Disequazioni e sistemi di disequazioni"
+      ],
+      "argomenti_deboli": [
+        "Retta nel piano in forma parametrica"
+      ],
+      "indicatori_forti": [
+        "COM"
+      ],
+      "indicatori_deboli": [],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S07",
+      "voto_medio": 5.47,
+      "andamento": "in calo",
+      "argomenti_forti": [],
+      "argomenti_deboli": [
+        "Retta nel piano in forma parametrica",
+        "Retta",
+        "Fasci di rette"
+      ],
+      "indicatori_forti": [
+        "ARG"
+      ],
+      "indicatori_deboli": [
+        "ANA",
+        "SVI",
+        "COM"
+      ],
+      "orale_meno_scritto": 0.77
+    },
+    {
+      "codice": "S08",
+      "voto_medio": 4.04,
+      "andamento": "stabile",
+      "argomenti_forti": [],
+      "argomenti_deboli": [
+        "Retta",
+        "Fasci di rette",
+        "Retta nel piano in forma parametrica",
+        "Disequazioni e sistemi di disequazioni"
+      ],
+      "indicatori_forti": [],
+      "indicatori_deboli": [
+        "ANA",
+        "SVI",
+        "ARG",
+        "COM"
+      ],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S09",
+      "voto_medio": 7.77,
+      "andamento": "in calo",
+      "argomenti_forti": [
+        "Retta",
+        "Disequazioni e sistemi di disequazioni"
+      ],
+      "argomenti_deboli": [
+        "Retta nel piano in forma parametrica",
+        "Fasci di rette"
+      ],
+      "indicatori_forti": [
+        "ANA",
+        "SVI",
+        "COM"
+      ],
+      "indicatori_deboli": [
+        "ARG"
+      ],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S10",
+      "voto_medio": 4.37,
+      "andamento": "in crescita",
+      "argomenti_forti": [],
+      "argomenti_deboli": [
+        "Disequazioni e sistemi di disequazioni",
+        "Fasci di rette",
+        "Retta nel piano in forma parametrica",
+        "Retta"
+      ],
+      "indicatori_forti": [],
+      "indicatori_deboli": [
+        "ANA",
+        "SVI",
+        "ARG",
+        "COM"
+      ],
+      "orale_meno_scritto": 4.58
+    },
+    {
+      "codice": "S11",
+      "voto_medio": 5.1,
+      "andamento": "stabile",
+      "argomenti_forti": [],
+      "argomenti_deboli": [
+        "Fasci di rette",
+        "Retta nel piano in forma parametrica",
+        "Disequazioni e sistemi di disequazioni",
+        "Retta"
+      ],
+      "indicatori_forti": [],
+      "indicatori_deboli": [
+        "ANA",
+        "SVI",
+        "ARG"
+      ],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S12",
+      "voto_medio": 2.56,
+      "andamento": "stabile",
+      "argomenti_forti": [],
+      "argomenti_deboli": [
+        "Retta",
+        "Disequazioni e sistemi di disequazioni",
+        "Retta nel piano in forma parametrica",
+        "Fasci di rette"
+      ],
+      "indicatori_forti": [],
+      "indicatori_deboli": [
+        "ANA",
+        "SVI",
+        "ARG",
+        "COM"
+      ],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S13",
+      "voto_medio": 4.13,
+      "andamento": "in calo",
+      "argomenti_forti": [],
+      "argomenti_deboli": [
+        "Retta",
+        "Retta nel piano in forma parametrica",
+        "Disequazioni e sistemi di disequazioni"
+      ],
+      "indicatori_forti": [],
+      "indicatori_deboli": [
+        "ANA",
+        "SVI",
+        "ARG"
+      ],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S14",
+      "voto_medio": 3.71,
+      "andamento": "in calo",
+      "argomenti_forti": [],
+      "argomenti_deboli": [
+        "Retta nel piano in forma parametrica",
+        "Fasci di rette",
+        "Retta",
+        "Disequazioni e sistemi di disequazioni"
+      ],
+      "indicatori_forti": [],
+      "indicatori_deboli": [
+        "ANA",
+        "SVI",
+        "ARG"
+      ],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S15",
+      "voto_medio": 5.54,
+      "andamento": "stabile",
+      "argomenti_forti": [],
+      "argomenti_deboli": [
+        "Retta nel piano in forma parametrica",
+        "Fasci di rette",
+        "Disequazioni e sistemi di disequazioni"
+      ],
+      "indicatori_forti": [],
+      "indicatori_deboli": [
+        "SVI",
+        "ARG"
+      ],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S16",
+      "voto_medio": 8.21,
+      "andamento": "stabile",
+      "argomenti_forti": [
+        "Disequazioni e sistemi di disequazioni",
+        "Retta",
+        "Retta nel piano in forma parametrica",
+        "Fasci di rette"
+      ],
+      "argomenti_deboli": [],
+      "indicatori_forti": [
+        "ANA",
+        "SVI",
+        "ARG",
+        "COM"
+      ],
+      "indicatori_deboli": [],
+      "orale_meno_scritto": -4.69
+    },
+    {
+      "codice": "S17",
+      "voto_medio": 9.38,
+      "andamento": "in calo",
+      "argomenti_forti": [
+        "Retta",
+        "Fasci di rette",
+        "Disequazioni e sistemi di disequazioni"
+      ],
+      "argomenti_deboli": [
+        "Retta nel piano in forma parametrica"
+      ],
+      "indicatori_forti": [
+        "ANA",
+        "SVI",
+        "ARG",
+        "COM"
+      ],
+      "indicatori_deboli": [],
+      "orale_meno_scritto": null
+    },
+    {
+      "codice": "S18",
+      "voto_medio": 7.25,
+      "andamento": "stabile",
+      "argomenti_forti": [
+        "Retta",
+        "Retta nel piano in forma parametrica"
+      ],
+      "argomenti_deboli": [
+        "Fasci di rette"
+      ],
+      "indicatori_forti": [
+        "COM"
+      ],
+      "indicatori_deboli": [
+        "ARG"
+      ],
+      "orale_meno_scritto": null
+    }
+  ]
+}

@@ -1,1 +1,2 @@
-ok: Fila A e B verificate
+ok: Fila A e B verificate; onere A {'passi': 6, 'operazioni': 6, 'cifre': 2} onere B {'passi': 6, 'operazioni': 6, 'cifre': 2} scarti {'operazioni': 0.0, 'cifre': 0.0}
+dati proposti per la versione ASS (xA, yA, xB, yB, xC, yC): [(0, -2, -1, -1, 6, 0), (-5, 0, 3, 2, 1, -5)]

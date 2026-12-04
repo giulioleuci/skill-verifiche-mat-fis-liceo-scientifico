@@ -88,6 +88,12 @@
     "tipo": "quiz",
     "fase": "nuova",
     "statistiche": 0
+  },
+  {
+    "cartella": "16_RECUPERO_3A_MAT",
+    "tipo": "prova",
+    "fase": "nuova",
+    "statistiche": 0
   }
 ]
 

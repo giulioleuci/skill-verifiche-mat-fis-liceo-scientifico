@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Registro da 1 a 40 evidenze, totale Max 1000; JSON: lista di oggetti COLS.
+"""Registro da 1 a 50 evidenze, totale Max 1000; JSON: lista di oggetti COLS.
 
-ID evidenza e Sigla argomento: stringhe non vuote senza spazi esterni. ID evidenza
+Sigla argomento: solo sigle delle schede (references/schede), con il nome della scheda in
+Nome completo argomento. ID evidenza: stringa non vuota senza spazi esterni. ID evidenza
 è assegnato dall'autore; nelle revisioni rinumerate serve una mappa delle azioni.
 Esercizio: testo non vuoto o intero positivo; Punto/gruppo: testo non vuoto
 ("intero" per quesiti singoli). Max: intero positivo. Gli altri campi sono
-testi non vuoti; Note utente è una stringa opzionale. Sigla e nome argomento
-hanno corrispondenza univoca nella versione.
+testi non vuoti; Note utente è una stringa opzionale. 
 
 Livello: 1, 2, 2A (livello 2 di accesso) o 3; --classe basso|medio|alto verifica
 L1 20-25%, L3 10-20%, accessi 2A >= 30% di L2, un 1 o 2A per esercizio.
@@ -41,6 +41,8 @@ from openpyxl.utils import get_column_letter
 from openpyxl.utils.exceptions import InvalidFileException
 
 import cartelle
+
+SIGLE = cartelle.sigle_schede()
 
 
 COLS = ["ID evidenza", "Esercizio", "Punto/gruppo", "Indicatore", "Sigla argomento", "Max",
@@ -139,8 +141,8 @@ def validate(rows, row_numbers=None, livelli=True, griglia=None):
     """Valida il JSON o righe Excel; restituisce copie con Note utente presente."""
     if not isinstance(rows, list):
         _error(1, "registro", "attesa una lista di oggetti")
-    if not 1 <= len(rows) <= 40:
-        _error(1, "ID evidenza", "servono da 1 a 40 evidenze")
+    if not 1 <= len(rows) <= 50:
+        _error(1, "ID evidenza", "servono da 1 a 50 evidenze")
     ids, topics, names, result = set(), {}, {}, []
     ammessi = _griglia(rows, griglia)
     for number, row in zip(row_numbers or range(2, len(rows) + 2), rows):
@@ -172,6 +174,10 @@ def validate(rows, row_numbers=None, livelli=True, griglia=None):
         eid, tid, name = row["ID evidenza"], row["Sigla argomento"], row["Nome completo argomento"].strip()
         if eid in ids:
             _error(number, "ID evidenza", f"ID duplicato: {eid}")
+        if tid not in SIGLE:
+            _error(number, "Sigla argomento", f"{tid!r} non è una sigla delle schede (references/schede): `calcoli.py ricette` le elenca")
+        elif name != SIGLE[tid][0]:
+            _error(number, "Nome completo argomento", f"per la sigla {tid} il nome è quello della scheda: {SIGLE[tid][0]!r}")
         if tid in topics and topics[tid] != name:
             _error(number, "Nome completo argomento", f"Sigla argomento {tid} associata a nomi diversi")
         if name in names and names[name] != tid:
@@ -361,7 +367,7 @@ def update(src, dst, classe, layout="merged", griglia=None):
 
 def check(path, classe, griglia=None):
     rows = read(path, griglia)
-    print(f"evidenze={len(rows)} (1-40) somma Max=1000 (1000)")
+    print(f"evidenze={len(rows)} (1-50) somma Max=1000 (1000)")
     for field in ("Esercizio", "Indicatore", "Sigla argomento"):
         totals = Counter()
         for row in rows:

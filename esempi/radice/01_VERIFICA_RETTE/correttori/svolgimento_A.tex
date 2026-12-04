@@ -22,7 +22,7 @@
 % ---------- unità di misura e numeri (virgola decimale) ----------
 \usepackage{siunitx}
 \sisetup{output-decimal-marker={,},per-mode=symbol,
-         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false}
+         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false,separate-uncertainty}
 
 % ---------- grafici e figure ----------
 \usepackage{tikz}
@@ -54,6 +54,24 @@
 
 \renewcommand{\materia}{Matematica}
 \renewcommand{\classe}{Classe terza, liceo scientifico \textperiodcentered\ Rette e fasci}
+% RISULTATI-INIZIO (generato da calcoli.py applica: non modificare)
+\makeatletter
+\newcommand{\ris}[1]{\ifcsname ris@#1\endcsname\csname ris@#1\endcsname\else\PackageError{calcoli}{Risultato mancante: #1}{Esegui calcoli.py esegui}\fi}
+\expandafter\gdef\csname ris@a.AB\endcsname{\ensuremath{x - 3 y + 5 = 0}}
+\expandafter\gdef\csname ris@a.area\endcsname{\ensuremath{16}}
+\expandafter\gdef\csname ris@a.asse\endcsname{\ensuremath{3 x - 2 y - 2 = 0}}
+\expandafter\gdef\csname ris@a.dist\endcsname{\num{5.06}}
+\expandafter\gdef\csname ris@a.h\endcsname{\ensuremath{\frac{8 \sqrt{10}}{5}}}
+\expandafter\gdef\csname ris@a.k_par\endcsname{\ensuremath{\frac{1}{2}}}
+\expandafter\gdef\csname ris@a.k_perp\endcsname{\ensuremath{\frac{1}{2}}}
+\expandafter\gdef\csname ris@a.k_pt\endcsname{\ensuremath{\frac{6}{7}}}
+\expandafter\gdef\csname ris@a.len\endcsname{\ensuremath{2 \sqrt{10}}}
+\expandafter\gdef\csname ris@a.m\endcsname{\ensuremath{\frac{1}{3}}}
+\expandafter\gdef\csname ris@a.par\endcsname{\ensuremath{x - 3 y - 11 = 0}}
+\expandafter\gdef\csname ris@a.retta_pt\endcsname{\ensuremath{x + 4 y - 3 = 0}}
+\expandafter\gdef\csname ris@a.xint\endcsname{\ensuremath{11}}
+\makeatother
+% RISULTATI-FINE
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Svolgimento\ \materia}\\[3pt]
@@ -63,41 +81,41 @@
 \esercizio{1}
 \punto{a)}
 \begin{enumerate}
-\item I punti hanno ascisse diverse: la retta $AB$ non è verticale e ha coefficiente angolare $m=\dfrac{y_B-y_A}{x_B-x_A}=\dfrac{3-1}{4+2}=\dfrac13$.
-\item Dalla forma $y-y_A=m(x-x_A)$: $y-1=\dfrac13(x+2)$, cioè $x-3y+5=0$.
-\item $|AB|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}=\sqrt{36+4}=2\sqrt{10}$.
+\item I punti hanno ascisse diverse: la retta $AB$ non è verticale e ha coefficiente angolare $m=\dfrac{y_B-y_A}{x_B-x_A}=\dfrac{3-1}{4+2}=\ris{a.m}$.
+\item Dalla forma $y-y_A=m(x-x_A)$: $y-1=\dfrac13(x+2)$, cioè \ris{a.AB}.
+\item $|AB|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}=\sqrt{36+4}=\ris{a.len}$.
 \end{enumerate}
 \punto{b)}
 \begin{enumerate}
 \item L'altezza relativa ad $AB$ è la distanza di $C$ dalla retta $AB$: $h=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}=\dfrac{|2+9+5|}{\sqrt{10}}=\dfrac{16}{\sqrt{10}}$.
-\item $\mathcal{A}=\dfrac12\,|AB|\,h=\dfrac12\cdot2\sqrt{10}\cdot\dfrac{16}{\sqrt{10}}=16$.
-\item Secondo metodo: $\mathcal{A}=\dfrac12\bigl|x_A(y_B-y_C)+x_B(y_C-y_A)+x_C(y_A-y_B)\bigr|=\dfrac12\,|-12-16-4|=16$. I due risultati coincidono.
+\item $\mathcal{A}=\dfrac12\,|AB|\,h=\dfrac12\cdot2\sqrt{10}\cdot\dfrac{16}{\sqrt{10}}=\ris{a.area}$.
+\item Secondo metodo: $\mathcal{A}=\dfrac12\bigl|x_A(y_B-y_C)+x_B(y_C-y_A)+x_C(y_A-y_B)\bigr|=\dfrac12\,|-12-16-4|=\ris{a.area}$. I due risultati coincidono.
 \end{enumerate}
 \punto{c)}
 \begin{enumerate}
-\item La parallela ha lo stesso coefficiente angolare, $m=\dfrac13$, e passa per $C$: $y+3=\dfrac13(x-2)$, cioè $x-3y-11=0$.
-\item Con $y=0$: $x=11$. L'intersezione con l'asse $x$ è $(11,0)$.
+\item La parallela ha lo stesso coefficiente angolare, $m=\dfrac13$, e passa per $C$: $y+3=\dfrac13(x-2)$, cioè \ris{a.par}.
+\item Con $y=0$: $x=\ris{a.xint}$. L'intersezione con l'asse $x$ è $(\ris{a.xint},0)$.
 \end{enumerate}
 
 \esercizio{2}
 \begin{enumerate}
 \item $m_r=3$; per $s\perp r$ non verticale deve essere $m_s=-\dfrac13$, con $m_s=-\dfrac{k}{k+1}$ e $k\neq-1$.
-\item $3k=k+1$, quindi $k=\dfrac12$.
-\item Se $k=-1$, $s$ è $x=-5$, verticale: non è perpendicolare a $r$. Resta solo $k=\dfrac12$.
+\item $3k=k+1$, quindi $k=\ris{a.k_perp}$.
+\item Se $k=-1$, $s$ è $x=-5$, verticale: non è perpendicolare a $r$. Resta solo $k=\ris{a.k_perp}$.
 \end{enumerate}
 
 \esercizio{3}
 \begin{enumerate}
 \item L'asse è la perpendicolare a $PQ$ per il punto medio $M=(2,2)$.
-\item $m_{PQ}=\dfrac{0-4}{5+1}=-\dfrac23$, quindi $m_{\text{asse}}=\dfrac32$ e $y-2=\dfrac32(x-2)$, cioè $3x-2y-2=0$.
+\item $m_{PQ}=\dfrac{0-4}{5+1}=-\dfrac23$, quindi $m_{\text{asse}}=\dfrac32$ e $y-2=\dfrac32(x-2)$, cioè \ris{a.asse}.
 \item Il punto $X(0,-1)$ sta sull'asse e $|XP|^2=1+25=26=25+1=|XQ|^2$: è equidistante da $P$ e da $Q$.
 \end{enumerate}
 
 \esercizio{4}
 \begin{enumerate}
 \item Il fascio è $k\,r_1+r_2=0$ con $r_1:\ 2x+y+1=0$ e $r_2:\ -x+2y-3=0$; il centro è la loro intersezione: $y=-2x-1$ e $-5x-5=0$, quindi $(-1,1)$.
-\item Per $(3,0)$: $7k-6=0$, $k=\dfrac67$, e la retta è $x+4y-3=0$.
-\item La retta è parallela all'asse $x$ se il coefficiente di $x$ è nullo, $2k-1=0$, $k=\dfrac12$: la retta è $y=1$.
+\item Per $(3,0)$: $7k-6=0$, $k=\ris{a.k_pt}$, e la retta è \ris{a.retta_pt}.
+\item La retta è parallela all'asse $x$ se il coefficiente di $x$ è nullo, $2k-1=0$, $k=\ris{a.k_par}$: la retta è $y=1$.
 \item $r_1$ non si ottiene per alcun $k$: richiederebbe $r_2$ proporzionale a $r_1$, ma le due rette sono incidenti.
 \end{enumerate}
 \end{document}

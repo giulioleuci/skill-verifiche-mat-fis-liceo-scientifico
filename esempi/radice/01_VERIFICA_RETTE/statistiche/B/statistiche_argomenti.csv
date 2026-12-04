@@ -1,6 +1,4 @@
 Argomento,Evidenze,Max,Media punti,Media %,Nota
-DIS,5,230,190.5,82.8,
-FAS,3,190,108.0,56.8,debole
-PAR,7,420,367.0,87.4,
-RET,2,100,100.0,100.0,
-TRASVERSALE,1,60,42.0,70.0,
+distanza_punto_retta,5,230,190.5,82.8,
+fasci_rette,3,190,108.0,56.8,debole
+retta_analitica,10,580,509.0,87.8,

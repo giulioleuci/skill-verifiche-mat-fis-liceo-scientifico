@@ -22,7 +22,7 @@
 % ---------- unità di misura e numeri (virgola decimale) ----------
 \usepackage{siunitx}
 \sisetup{output-decimal-marker={,},per-mode=symbol,
-         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false}
+         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false,separate-uncertainty}
 
 % ---------- grafici e figure ----------
 \usepackage{tikz}
@@ -103,8 +103,8 @@
 % Limite categorico sull'intera verifica; il registro non incrementa il conteggio.
 \newcounter{numeroevidenze}
 \newcommand{\controllaevidenze}{\stepcounter{numeroevidenze}%
-  \ifnum\value{numeroevidenze}>40\relax
-    \PackageError{correttore}{Superato il limite categorico di 40 evidenze}{Accorpare le evidenze prima di generare il correttore.}%
+  \ifnum\value{numeroevidenze}>50\relax
+    \PackageError{correttore}{Superato il limite categorico di 50 evidenze}{Accorpare le evidenze prima di generare il correttore.}%
   \fi}
 % Metadati mantenuti nel sorgente; nel corpo il titolo viene emesso solo dal box.
 \newcommand{\idevidenza}{}
@@ -174,6 +174,20 @@
 \renewcommand{\materia}{Matematica}
 \renewcommand{\classe}{Classe quinta, liceo scientifico \textperiodcentered\ Prova modellata sulla seconda prova di matematica}
 \renewcommand{\nomeANA}{Comprendere}\renewcommand{\nomeSVI}{Sviluppare il processo risolutivo}
+% RISULTATI-INIZIO (generato da calcoli.py applica: non modificare)
+\makeatletter
+\newcommand{\ris}[1]{\ifcsname ris@#1\endcsname\csname ris@#1\endcsname\else\PackageError{calcoli}{Risultato mancante: #1}{Esegui calcoli.py esegui}\fi}
+\expandafter\gdef\csname ris@m.area\endcsname{\num{0.264}}
+\expandafter\gdef\csname ris@m.f2\endcsname{\num{0.271}}
+\expandafter\gdef\csname ris@m.f3\endcsname{\num{0.149}}
+\expandafter\gdef\csname ris@m.grafico\endcsname{\begin{tikzpicture}\begin{axis}[width=0.7\linewidth,height=5cm,axis lines=middle,xlabel={$x$},ylabel={$y$},ymin=-1.2,ymax=0.7,trig format plots=rad,unbounded coords=jump,samples=300,restrict y to domain=-50:50,/pgf/number format/use comma]
+\addplot[thick,domain=-1:6] {x*exp(-x)};
+\node[circle,fill,inner sep=1.5pt,label={above:massimo}] at (axis cs:1,0.367879) {};
+\node[circle,fill,inner sep=1.5pt,label={above:flesso}] at (axis cs:2,0.270671) {};
+\end{axis}\end{tikzpicture}}
+\expandafter\gdef\csname ris@m.max\endcsname{\num{0.37}}
+\makeatother
+% RISULTATI-FINE
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Correttore\ \materia}\\[3pt]
@@ -182,7 +196,7 @@
 
 \legendaesame{ANA}{IND}{SVI}{ARG}
 \sez{Registro delle evidenze}
-\registrogruppo{1}{FUN, INT}{
+\registrogruppo{1}{integrale\_definito, studio\_funzione}{
 E01 & Individua dominio e limiti da calcolare & intero & \sigla{ANA} & 50\\
 E02 & Calcola limiti e asintoto & intero & \sigla{SVI} & 50\\
 E03 & Sceglie il segno della derivata prima & intero & \sigla{IND} & 80\\
@@ -194,7 +208,7 @@ E08 & Sceglie l'integrazione per parti & intero & \sigla{IND} & 70\\
 E09 & Calcola l'integrale & intero & \sigla{SVI} & 70\\
 E10 & Commenta la coerenza con il grafico & intero & \sigla{ARG} & 100\\
 }
-\registrogruppo{2}{TEO}{
+\registrogruppo{2}{continuita\_asintoti}{
 E11 & Individua le proprietà utili & intero & \sigla{ANA} & 100\\
 E12 & Sceglie valori intermedi e monotonia & intero & \sigla{IND} & 80\\
 E13 & Motiva e localizza le due soluzioni & intero & \sigla{ARG} & 100\\
@@ -209,9 +223,9 @@ Totale & 250 & 300 & 250 & 200 & 1000\\\bottomrule
 \end{tabular}}{%
 \begin{tabular}{@{}lr@{}}\toprule
 Argomento & Max\\\midrule
-FUN, Studio di funzione & 480\\
-INT, Integrali & 240\\
-TEO, Teoremi sulle funzioni continue & 280\\
+studio\_funzione & 480\\
+integrale\_definito & 240\\
+continuita\_asintoti & 280\\
 \midrule
 Totale & 1000\\\bottomrule
 \end{tabular}}
@@ -222,28 +236,28 @@ Totale & 1000\\\bottomrule
 Sia $f(x)=x\,e^{-x}$. (a) Determina dominio, limiti agli estremi e asintoti. (b) Studia monotonia ed estremi. (c) Studia concavità e flessi. (d) Calcola l'area della regione fra il grafico, l'asse $x$ e le rette $x=0$ e $x=1$. (e) Commenta la coerenza dei risultati con l'andamento del grafico.
 \end{enun}
 \tabpuntiesame{ANA}{IND}{SVI}{ARG}{150}{220}{250}{100}{720}
-\evidenza{E01}{1}{ANA}{FUN}{50}
+\evidenza{E01}{1}{ANA}{studio\_funzione}{50}
 \begin{boxana}[Individua dominio e limiti da calcolare]
 \begin{enumerate}
 \item La funzione è definita e continua su $\mathbb R$: nessuna condizione di esistenza.
 \item I limiti rilevanti sono per $x\to-\infty$ e $x\to+\infty$.
 \end{enumerate}
 \end{boxana}
-\evidenza{E02}{1}{SVI}{FUN}{50}
+\evidenza{E02}{1}{SVI}{studio\_funzione}{50}
 \begin{boxsvi}[Calcola limiti e asintoto]
 \begin{enumerate}
 \item $\lim_{x\to-\infty}xe^{-x}=-\infty$.
 \item $\lim_{x\to+\infty}xe^{-x}=0$ (l'esponenziale prevale): asintoto orizzontale $y=0$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E03}{1}{IND}{FUN}{80}
+\evidenza{E03}{1}{IND}{studio\_funzione}{80}
 \begin{boxind}[Sceglie il segno della derivata prima]
 \begin{enumerate}
 \item Monotonia ed estremi si studiano con il segno di $f'$.
 \item I punti stazionari si trovano con $f'(x)=0$.
 \end{enumerate}
 \end{boxind}
-\evidenza{E04}{1}{SVI}{FUN}{80}
+\evidenza{E04}{1}{SVI}{studio\_funzione}{80}
 \begin{boxsvi}[Calcola $f'$ e individua il massimo]
 \begin{enumerate}
 \item $f'(x)=(1-x)e^{-x}$.
@@ -251,43 +265,44 @@ Sia $f(x)=x\,e^{-x}$. (a) Determina dominio, limiti agli estremi e asintoti. (b)
 \item Massimo assoluto in $\left(1,\frac1e\right)$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E05}{1}{IND}{FUN}{70}
+\evidenza{E05}{1}{IND}{studio\_funzione}{70}
 \begin{boxind}[Sceglie la derivata seconda]
 \begin{enumerate}
 \item Concavità e flessi si studiano con il segno di $f''$.
 \end{enumerate}
 \end{boxind}
-\evidenza{E06}{1}{SVI}{FUN}{50}
+\evidenza{E06}{1}{SVI}{studio\_funzione}{50}
 \begin{boxsvi}[Calcola $f''$ e il flesso]
 \begin{enumerate}
 \item $f''(x)=(x-2)e^{-x}$.
 \item Flesso in $\left(2,\frac2{e^2}\right)$: concavità verso il basso per $x<2$, verso l'alto per $x>2$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E07}{1}{ANA}{INT}{100}
+\evidenza{E07}{1}{ANA}{integrale\_definito}{100}
 \begin{boxana}[Traduce l'area in un integrale]
 \begin{enumerate}
 \item Su $[0,1]$ è $f\ge0$: l'area è $\int_0^1 xe^{-x}\,dx$.
 \end{enumerate}
 \end{boxana}
-\evidenza{E08}{1}{IND}{INT}{70}
+\evidenza{E08}{1}{IND}{integrale\_definito}{70}
 \begin{boxind}[Sceglie l'integrazione per parti]
 \begin{enumerate}
 \item Il prodotto $x\cdot e^{-x}$ si integra per parti con $u=x$ e $dv=e^{-x}dx$.
 \end{enumerate}
 \end{boxind}
-\evidenza{E09}{1}{SVI}{INT}{70}
+\evidenza{E09}{1}{SVI}{integrale\_definito}{70}
 \begin{boxsvi}[Calcola l'integrale]
 \begin{enumerate}
 \item $\int xe^{-x}dx=-xe^{-x}-e^{-x}+c$.
-\item $\int_0^1xe^{-x}dx=1-\frac2e\approx0{,}264$.
+\item $\int_0^1xe^{-x}dx=1-\frac2e\approx\ris{m.area}$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E10}{1}{ARG}{FUN}{100}
+\evidenza{E10}{1}{ARG}{studio\_funzione}{100}
 \begin{boxarg}[Commenta la coerenza con il grafico]
 \begin{enumerate}
-\item Il massimo vale $\frac1e\approx0{,}37$: su $[0,1]$ l'area è minore di $0{,}37$, coerente con $0{,}264$.
+\item Il massimo vale $\frac1e\approx\ris{m.max}$: su $[0,1]$ l'area è minore di $\ris{m.max}$, coerente con $\ris{m.area}$.
 \item Crescita fino a $x=1$, flesso in $x=2$ e tendenza a $0$ concordano con i segni di $f'$, $f''$ e con l'asintoto.
+\item []\begin{center}\ris{m.grafico}\end{center}
 \end{enumerate}
 \end{boxarg}
 \esercizio{Esercizio 2 -- Quesito}{}{}{}{}{}
@@ -295,24 +310,24 @@ Sia $f(x)=x\,e^{-x}$. (a) Determina dominio, limiti agli estremi e asintoti. (b)
 Dimostra che l'equazione $x\,e^{-x}=\tfrac14$ ha esattamente due soluzioni reali e localizzale in intervalli di ampiezza $1$.
 \end{enun}
 \tabpuntiesame{ANA}{IND}{SVI}{ARG}{100}{80}{0}{100}{280}
-\evidenza{E11}{2}{ANA}{TEO}{100}
+\evidenza{E11}{2}{ANA}{continuita\_asintoti}{100}
 \begin{boxana}[Individua le proprietà utili]
 \begin{enumerate}
 \item $f$ cresce su $(-\infty,1]$ da $-\infty$ a $\frac1e$ e decresce su $[1,+\infty)$ da $\frac1e$ a $0$.
 \item Per $x\le0$ è $f\le0<\frac14$: le soluzioni sono in $x>0$.
 \end{enumerate}
 \end{boxana}
-\evidenza{E12}{2}{IND}{TEO}{80}
+\evidenza{E12}{2}{IND}{continuita\_asintoti}{80}
 \begin{boxind}[Sceglie valori intermedi e monotonia]
 \begin{enumerate}
 \item Su ogni tratto monotono la continuità assicura l'esistenza e la monotonia l'unicità.
 \end{enumerate}
 \end{boxind}
-\evidenza{E13}{2}{ARG}{TEO}{100}
+\evidenza{E13}{2}{ARG}{continuita\_asintoti}{100}
 \begin{boxarg}[Motiva e localizza le due soluzioni]
 \begin{enumerate}
 \item $f(0)=0<\frac14<f(1)=\frac1e$: una soluzione in $(0,1)$, unica per la crescita.
-\item $f(2)=\frac2{e^2}\approx0{,}271>\frac14>f(3)=\frac3{e^3}\approx0{,}149$: una soluzione in $(2,3)$, unica per la decrescita.
+\item $f(2)=\frac2{e^2}\approx\ris{m.f2}>\frac14>f(3)=\frac3{e^3}\approx\ris{m.f3}$: una soluzione in $(2,3)$, unica per la decrescita.
 \item Non ce ne sono altre.
 \end{enumerate}
 \end{boxarg}

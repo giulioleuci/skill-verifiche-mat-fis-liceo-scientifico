@@ -1,73 +1,98 @@
-"""verifica-calcoli: riproduce ogni passaggio quantitativo delle Fila A e B (Fractions, nessuna dipendenza).
-Esecuzione: python3 verifica_calcoli.py  (stampa i risultati e fallisce se un controllo non torna)"""
-from fractions import Fraction as F
-from math import isqrt, sqrt
+"""verifica-calcoli: ogni passaggio quantitativo delle Fila A e B con le ricette della skill (sympy esatto, controlli a due vie).
+Esecuzione: python3 scripts/calcoli.py esegui 01_VERIFICA_RETTE  (dalla radice della skill; fallisce se un controllo non torna)
+I risultati della Fila A vanno in risultati.json: il correttore e lo svolgimento li usano con \\ris{chiave}."""
+from pathlib import Path
+
+import sympy as sp
+
+import calc_mat as mat
+import calc_varianti as var
+from calc_mat import k, x, y
+from calc_risultati import Risultati
+
+ris = Risultati(Path(__file__).resolve().parent.parent)
+R = sp.Rational
 
 
-def retta(p, q):
-    """Coefficienti (a, b, c) di ax + by + c = 0 per due punti, normalizzati a interi con a > 0."""
-    a, b = q[1] - p[1], p[0] - q[0]
-    c = -(a * p[0] + b * p[1])
-    return a, b, c
-
-
-def dist_pr(p, r):
-    a, b, c = r
-    return abs(a * p[0] + b * p[1] + c), a * a + b * b  # |num| e radicando del denominatore
-
-
-def problema(A, B, C):
-    r = retta(A, B)
-    num, rad = dist_pr(C, r)
-    ab2 = (B[0] - A[0]) ** 2 + (B[1] - A[1]) ** 2
-    area = F(1, 2) * sqrt(ab2) * num / sqrt(rad)
-    par = (r[0], r[1], -(r[0] * C[0] + r[1] * C[1]))  # parallela per C
-    x_int = F(-par[2], par[0])
-    return {"AB": r, "AB^2": ab2, "dist": (num, rad), "area": round(area, 9), "parallela": par, "x_int": x_int}
-
-
-def quesito2(r_m, s_coef):
-    """s: a(k) x + b(k) y + c = 0 con a = pa*k + qa, b = pb*k + qb; cerca k con m_s = -1/r_m."""
-    (pa, qa), (pb, qb) = s_coef
-    # -a/b = -1/m  =>  a*m = b  =>  (pa*k+qa)*m = pb*k+qb
-    return F(qb - qa * r_m, pa * r_m - pb)
-
-
-def asse(P, Q):
-    M = (F(P[0] + Q[0], 2), F(P[1] + Q[1], 2))
-    m = F(-(Q[0] - P[0]), Q[1] - P[1])  # perpendicolare a PQ
-    a, b, c = m, -1, M[1] - m * M[0]
-    return M, (a, b, c)
-
-
-def fascio(g1, g2, k_pt=None, par_x=False):
-    """k*g1 + g2 = 0; centro come intersezione; k per il punto richiesto; k della parallela all'asse x."""
-    (a1, b1, c1), (a2, b2, c2) = g1, g2
-    det = a1 * b2 - a2 * b1
-    cx, cy = F(b1 * c2 - b2 * c1, det), F(c1 * a2 - c2 * a1, det)
-    out = {"centro": (cx, cy)}
-    if k_pt:
-        x, y = k_pt
-        out["k_punto"] = F(-(a2 * x + b2 * y + c2), a1 * x + b1 * y + c1)
-    if par_x:
-        out["k_parallela"] = F(-a2, a1)
+def fila(A, B, C, r_m, s_coef, P, Q, F1, F2, K_pt, X=None):
+    """Tutti i punti di una fila; restituisce i risultati in un dizionario."""
+    AB = mat.retta_per_punti(A, B)
+    a, b, c = AB
+    AB2 = (B[0] - A[0]) ** 2 + (B[1] - A[1]) ** 2
+    h = mat.distanza_punto_retta(C, AB)
+    area = mat.area_triangolo(A, B, C)                                # controlla con base x altezza
+    assert sp.simplify(sp.sqrt(AB2) * h / 2 - area) == 0
+    par = a * x + b * y - (a * C[0] + b * C[1])                       # parallela ad AB per C
+    x_int = sp.solve(par.subs(y, 0), x)[0]
+    (pa, qa), (pb, qb) = s_coef                                       # s: a(k) x + b(k) y + c = 0, a = pa k + qa, b = pb k + qb
+    s_m = -(pa * k + qa) / (pb * k + qb)
+    k_perp = mat.risolvi(sp.Eq(s_m, -1 / R(r_m)), k)
+    asse = mat.asse_segmento(P, Q)
+    M = ((P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2)
+    asse_n = sp.expand(asse / sp.gcd_list(sp.Poly(asse, x, y).coeffs()))  # coefficienti interi minimi
+    if asse_n.coeff(x) < 0:
+        asse_n = -asse_n
+    fasc = mat.fascio(F2, F1, k)                                      # k r1 + r2 = 0, come nella prova
+    (centro,) = mat.intersezioni(F1, F2)
+    k_pt = mat.k_per_punto(fasc, K_pt)
+    k_par = sp.solve(sp.Poly(fasc, x, y).coeff_monomial(x), k)
+    retta_pt = sp.expand(fasc.subs(k, k_pt[0]))
+    retta_pt = sp.expand(retta_pt / sp.gcd_list(sp.Poly(retta_pt, x, y).coeffs()))
+    out = dict(AB=AB, m=R(B[1] - A[1], B[0] - A[0]), AB2=AB2, h=h, area=area, par=par, x_int=x_int, k_perp=k_perp, asse=asse_n, M=M,
+               m_asse=sp.solve(asse_n, y)[0].coeff(x), centro=centro, k_pt=k_pt[0], retta_pt=retta_pt, k_par=k_par[0])
+    if X:                                                             # verifica dell'equidistanza di X dall'asse
+        out["XP2"], out["XQ2"] = (X[0] - P[0]) ** 2 + (X[1] - P[1]) ** 2, (X[0] - Q[0]) ** 2 + (X[1] - Q[1]) ** 2
+        assert asse_n.subs({x: X[0], y: X[1]}) == 0 and out["XP2"] == out["XQ2"]
     return out
 
 
-# Fila A
-a = problema((-2, 1), (4, 3), (2, -3))
-assert a["AB"] == (2, -6, 10) and a["AB^2"] == 40 and a["dist"] == (32, 40) and a["area"] == 16 and a["x_int"] == 11, a
-assert quesito2(3, ((1, 0), (1, 1))) == F(1, 2)       # s: kx + (k+1)y - 5 = 0, r: m = 3
-M, ax = asse((-1, 4), (5, 0))
-assert M == (2, 2) and ax == (F(3, 2), -1, F(-1)), (M, ax)   # y = 3/2 x - 1  <=>  3x - 2y - 2 = 0
-f = fascio((2, 1, 1), (-1, 2, -3), k_pt=(3, 0), par_x=True)
-assert f == {"centro": (-1, 1), "k_punto": F(6, 7), "k_parallela": F(1, 2)}, f
-# Fila B
-b = problema((-1, -2), (5, 2), (3, -4))
-assert b["AB"] == (4, -6, -8) and b["AB^2"] == 52 and b["dist"] == (28, 52) and b["area"] == 14 and b["x_int"] == 9, b
-assert quesito2(-2, ((1, 0), (1, -1))) == F(1, 3)    # s: kx + (k-1)y + 4 = 0, r: m = -2
-M, ax = asse((0, 5), (6, -1))
-assert M == (3, 2) and ax == (1, -1, F(-1)), (M, ax)    # y = x - 1
-f = fascio((2, -1, -5), (1, 3, 1), k_pt=(0, 4), par_x=True)
-assert f == {"centro": (2, -1), "k_punto": F(13, 9), "k_parallela": F(-1, 2)}, f
-print("ok: Fila A e B verificate")
+a = fila((-2, 1), (4, 3), (2, -3), 3, ((1, 0), (1, 1)), (-1, 4), (5, 0), 2 * x + y + 1, -x + 2 * y - 3, (3, 0), X=(0, -1))
+assert a["AB"] == (1, -3, 5) and a["m"] == R(1, 3) and a["AB2"] == 40 and a["h"] == 8 * sp.sqrt(10) / 5 and a["area"] == 16
+assert sp.simplify(a["par"] - (x - 3 * y - 11)) == 0 and a["x_int"] == 11 and a["k_perp"] == sp.FiniteSet(R(1, 2))
+assert sp.simplify(a["asse"] - (3 * x - 2 * y - 2)) == 0 and a["M"] == (2, 2) and a["m_asse"] == R(3, 2) and a["XP2"] == 26
+assert a["centro"] == (-1, 1) and a["k_pt"] == R(6, 7) and sp.simplify(a["retta_pt"] - (x + 4 * y - 3)) == 0 and a["k_par"] == R(1, 2)
+b = fila((-1, -2), (5, 2), (3, -4), -2, ((1, 0), (1, -1)), (0, 5), (6, -1), 2 * x - y - 5, x + 3 * y + 1, (0, 4))
+assert b["AB"] == (2, -3, -4) and b["AB2"] == 52 and b["area"] == 14 and b["x_int"] == 9 and b["k_perp"] == sp.FiniteSet(R(1, 3))
+assert b["M"] == (3, 2) and sp.simplify(b["asse"] - (x - y - 1)) == 0
+assert b["centro"] == (2, -1) and b["k_pt"] == R(13, 9) and b["k_par"] == R(-1, 2)
+
+eq = lambda e: sp.Eq(e, 0)
+ris.expr("a.m", a["m"])
+ris.expr("a.AB", eq(a["AB"][0] * x + a["AB"][1] * y + a["AB"][2]))
+ris.expr("a.len", sp.sqrt(a["AB2"]))
+ris.expr("a.h", a["h"])
+ris.expr("a.area", a["area"])
+ris.num("a.dist", float(a["h"]), "", 3)                                # forma approssimata ammessa dal docente (nota su E05)
+ris.expr("a.par", eq(a["par"]))
+ris.expr("a.xint", a["x_int"])
+ris.expr("a.k_perp", a["k_perp"].args[0])
+ris.expr("a.asse", eq(a["asse"]))
+ris.expr("a.k_pt", a["k_pt"])
+ris.expr("a.retta_pt", eq(a["retta_pt"]))
+ris.expr("a.k_par", a["k_par"])
+
+# Fila B equipollente alla A: stessi passi, onere di calcolo confrontabile (operazioni e cifre dei numeri razionali)
+passi = lambda f: [f["AB2"], f["h"], f["area"], f["k_perp"].args[0], f["k_pt"], f["x_int"]]
+oA, oB = var.onere(passi(a)), var.onere(passi(b))
+equipollenti, scarti = var.confronta_onere(oA, oB, tolleranza=0.5)
+assert equipollenti, (oA, oB, scarti)
+
+
+# Proposta di dati per una terza versione (assenti): ricerca deterministica di punti a coordinate intere con area intera (almeno 4)
+# e intersezione con l'asse x della parallela per C intera; mai gli stessi punti della A e della B
+def punti(rng):
+    return tuple(rng.randint(-6, 6) for _ in range(6))
+
+
+def valido(d):
+    A, B, C = (d[0], d[1]), (d[2], d[3]), (d[4], d[5])
+    det = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1])
+    if A[0] == B[0] or A[1] == B[1] or det == 0:             # retta AB né verticale né orizzontale; punti non allineati
+        return False
+    ab = mat.retta_per_punti(A, B)
+    return abs(det) % 2 == 0 and abs(det) >= 8 and (C[0] + sp.Rational(ab[1], ab[0]) * C[1]).is_integer
+
+
+nuovi = var.cerca_dati(punti, valido, quanti=2, seed=2026, esclusi=[(-2, 1, 4, 3, 2, -3), (-1, -2, 5, 2, 3, -4)])
+print("ok: Fila A e B verificate; onere A", oA, "onere B", oB, "scarti", {k: round(v, 2) for k, v in scarti.items()})
+print("dati proposti per la versione ASS (xA, yA, xB, yB, xC, yC):", nuovi)

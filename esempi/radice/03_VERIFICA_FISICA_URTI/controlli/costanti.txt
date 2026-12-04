@@ -1,0 +1,18 @@
+g          Accelerazione di gravità                   9.81         m/s^2          supporti_prova.md
+k_coulomb  Costante di Coulomb                        8.99e+09     N m^2/C^2      supporti_prova.md
+eps0       Costante dielettrica del vuoto             8.85e-12     F/m            supporti_prova.md
+c          Velocità della luce nel vuoto              3e+08        m/s            supporti_prova.md
+mu0        Permeabilità magnetica del vuoto           1.25664e-06  N/A^2          supporti_prova.md
+G          Costante di gravitazione universale        6.67e-11     N m^2/kg^2     da confermare (CODATA)
+h          Costante di Planck                         6.63e-34     J s            da confermare (CODATA)
+e          Carica elementare                          1.6e-19      C              da confermare (CODATA)
+m_e        Massa dell'elettrone                       9.11e-31     kg             da confermare (CODATA)
+m_p        Massa del protone                          1.67e-27     kg             da confermare (CODATA)
+k_B        Costante di Boltzmann                      1.38e-23     J/K            da confermare (CODATA)
+N_A        Costante di Avogadro                       6.02e+23     1/mol          da confermare (CODATA)
+R          Costante dei gas                           8.31         J/(mol K)      da confermare (CODATA)
+sigma      Costante di Stefan-Boltzmann               5.67e-08     W/(m^2 K^4)    da confermare (CODATA)
+b_wien     Costante di Wien                           0.0029       m K            da confermare (CODATA)
+R_inf      Costante di Rydberg                        1.097e+07    1/m            da confermare (CODATA)
+E_H        Energia di ionizzazione dell'idrogeno      13.6         eV             da confermare (CODATA)
+eV         Elettronvolt                               1.6e-19      J              da confermare (CODATA)

@@ -45,8 +45,8 @@
         "dopo": "ANA"
       },
       "Sigla argomento": {
-        "prima": "DIS",
-        "dopo": "PAR"
+        "prima": "distanza_punto_retta",
+        "dopo": "retta_analitica"
       },
       "Max": {
         "prima": 40,
@@ -57,8 +57,8 @@
         "dopo": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare"
       },
       "Nome completo argomento": {
-        "prima": "Distanze nel piano cartesiano",
-        "dopo": "Parallelismo, perpendicolarità e luoghi"
+        "prima": "Distanza punto-retta e semipiani",
+        "dopo": "Retta"
       }
     },
     "E07": {
@@ -71,8 +71,8 @@
         "dopo": "SVI"
       },
       "Sigla argomento": {
-        "prima": "DIS",
-        "dopo": "PAR"
+        "prima": "distanza_punto_retta",
+        "dopo": "retta_analitica"
       },
       "Max": {
         "prima": 30,
@@ -83,8 +83,8 @@
         "dopo": "Scrive la parallela e ne calcola l'intersezione con l'asse x"
       },
       "Nome completo argomento": {
-        "prima": "Distanze nel piano cartesiano",
-        "dopo": "Parallelismo, perpendicolarità e luoghi"
+        "prima": "Distanza punto-retta e semipiani",
+        "dopo": "Retta"
       },
       "Livello": {
         "prima": "3",
@@ -191,8 +191,8 @@
         "dopo": "ANA"
       },
       "Sigla argomento": {
-        "prima": "PAR",
-        "dopo": "FAS"
+        "prima": "retta_analitica",
+        "dopo": "fasci_rette"
       },
       "Max": {
         "prima": 100,
@@ -203,7 +203,7 @@
         "dopo": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione"
       },
       "Nome completo argomento": {
-        "prima": "Parallelismo, perpendicolarità e luoghi",
+        "prima": "Retta",
         "dopo": "Fasci di rette"
       }
     },
@@ -217,8 +217,8 @@
         "dopo": "SVI"
       },
       "Sigla argomento": {
-        "prima": "PAR",
-        "dopo": "FAS"
+        "prima": "retta_analitica",
+        "dopo": "fasci_rette"
       },
       "Max": {
         "prima": 50,
@@ -229,7 +229,7 @@
         "dopo": "Determina centro, retta per il punto dato e parallela all'asse x"
       },
       "Nome completo argomento": {
-        "prima": "Parallelismo, perpendicolarità e luoghi",
+        "prima": "Retta",
         "dopo": "Fasci di rette"
       },
       "Livello": {
@@ -251,8 +251,8 @@
         "dopo": "COM"
       },
       "Sigla argomento": {
-        "prima": "FAS",
-        "dopo": "TRASVERSALE"
+        "prima": "fasci_rette",
+        "dopo": "retta_analitica"
       },
       "Max": {
         "prima": 60,
@@ -264,7 +264,7 @@
       },
       "Nome completo argomento": {
         "prima": "Fasci di rette",
-        "dopo": "Competenze trasversali"
+        "dopo": "Retta"
       },
       "Livello": {
         "prima": "2A",
@@ -327,25 +327,17 @@
     ]
   },
   "pesi_argomenti": {
-    "DIS": {
+    "distanza_punto_retta": {
       "prima": 230,
       "dopo": 210
     },
-    "FAS": {
+    "fasci_rette": {
       "prima": 190,
       "dopo": 150
     },
-    "PAR": {
-      "prima": 420,
-      "dopo": 490
-    },
-    "RET": {
-      "prima": 100,
-      "dopo": 110
-    },
-    "TRASVERSALE": {
-      "prima": 60,
-      "dopo": 40
+    "retta_analitica": {
+      "prima": 580,
+      "dopo": 640
     }
   },
   "pesi_indicatori": {
@@ -386,18 +378,14 @@
   },
   "obiettivi": {
     "prima": {
-      "RET": "Equazione della retta",
-      "DIS": "Distanze nel piano cartesiano",
-      "PAR": "Parallelismo, perpendicolarità e luoghi",
-      "FAS": "Fasci di rette",
-      "TRASVERSALE": "Competenze trasversali"
+      "retta_analitica": "Retta",
+      "distanza_punto_retta": "Distanza punto-retta e semipiani",
+      "fasci_rette": "Fasci di rette"
     },
     "dopo": {
-      "RET": "Equazione della retta",
-      "DIS": "Distanze nel piano cartesiano",
-      "PAR": "Parallelismo, perpendicolarità e luoghi",
-      "FAS": "Fasci di rette",
-      "TRASVERSALE": "Competenze trasversali"
+      "retta_analitica": "Retta",
+      "distanza_punto_retta": "Distanza punto-retta e semipiani",
+      "fasci_rette": "Fasci di rette"
     }
   },
   "valutazione": "Il confronto non certifica l’equivalenza didattica: motivarla con il docente."

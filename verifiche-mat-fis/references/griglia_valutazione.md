@@ -62,7 +62,7 @@ La griglia ordinaria valuta quattro competenze (indicatori). Per ciascuna si ott
 
 ## Applicazione per evidenze
 
-Ogni evidenza ha un solo indicatore, una sigla argomento e un massimo; le associazioni e la costruzione sono in [correttore](correttore.md#2-costruzione-delle-evidenze). Ogni versione ha da 1 a 40 evidenze e somma dei massimi 1000. Punti ottenuti = massimo × percentuale assegnata / 100.
+Ogni evidenza ha un solo indicatore, una sigla argomento e un massimo; le associazioni e la costruzione sono in [correttore](correttore.md#2-costruzione-delle-evidenze). Ogni versione ha da 1 a 50 evidenze e somma dei massimi 1000. Punti ottenuti = massimo × percentuale assegnata / 100.
 
 Percentuale aggregata = 100 × somma punti ottenuti / somma massimi. Un indicatore o argomento con massimo 0 è non valutato. I riepiloghi sono viste alternative dello stesso totale e non si sommano fra loro.
 
@@ -72,7 +72,7 @@ Per percentuali decimali le fasce contigue sono [0,40), [40,59), [59,69), [69,87
 
 ## Griglie dell'esame di Stato (solo su richiesta esplicita)
 
-Usale unicamente se il docente le chiede (prova modellata sulla seconda prova); altrimenti vale la griglia ordinaria. Fonte: quadri di riferimento ministeriali (liceo scientifico, LI02/LI15). Gli indicatori ministeriali valgono 5/6/5/4 su 20: qui sono riportati su 1000 (×50) e **i massimi per indicatore sono fissi**, quindi la proporzione ministeriale è identica. `registro_xlsx.py` con `--griglia matematica|fisica|mista` impone la somma esatta per indicatore. COM non esiste in queste griglie e non è ammessa; ogni evidenza ha un solo indicatore. Pesi, livelli di difficoltà e numero di evidenze (1–40, somma 1000) restano quelli del correttore; si distribuiscono i punti solo dentro ciascun indicatore. Per i livelli di prestazione si usano le cinque fasce della griglia ordinaria; il quadro ministeriale non ne ha.
+Usale unicamente se il docente le chiede (prova modellata sulla seconda prova); altrimenti vale la griglia ordinaria. Fonte: quadri di riferimento ministeriali (liceo scientifico, LI02/LI15). Gli indicatori ministeriali valgono 5/6/5/4 su 20: qui sono riportati su 1000 (×50) e **i massimi per indicatore sono fissi**, quindi la proporzione ministeriale è identica. `registro_xlsx.py` con `--griglia matematica|fisica|mista` impone la somma esatta per indicatore. COM non esiste in queste griglie e non è ammessa; ogni evidenza ha un solo indicatore. Pesi, livelli di difficoltà e numero di evidenze (1–50, somma 1000) restano quelli del correttore; si distribuiscono i punti solo dentro ciascun indicatore. Per i livelli di prestazione si usano le cinque fasce della griglia ordinaria; il quadro ministeriale non ne ha.
 
 ### Matematica
 

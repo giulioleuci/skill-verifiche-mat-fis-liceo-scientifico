@@ -16,6 +16,20 @@ import shutil
 import sys
 from pathlib import Path
 
+SCHEDE = Path(__file__).resolve().parent.parent / "references" / "schede"
+
+
+def sigle_schede():
+    """sigla -> (nome, scheda) da tutte le schede (righe `| ID | sigla | argomento |`): le uniche sigle ammesse per gli argomenti."""
+    r = {}
+    for f in sorted(SCHEDE.glob("*.md")):
+        for riga in f.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\| \d+(?:bis)? \| (\w+) \| (.+?) \|", riga)
+            if m:
+                r.setdefault(m[1], (m[2], f.stem))
+    return r
+
+
 V = r"[A-Z0-9]+(?:_[A-Z0-9]+)*"  # ID versione: A, B, ASS, REC, A_DSA, A_TEMPO...
 NN = re.compile(r"^(\d{2,})_")
 LIBERA, PER_VERSIONE = "libera", "versione"

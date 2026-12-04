@@ -22,7 +22,7 @@
 % ---------- unità di misura e numeri (virgola decimale) ----------
 \usepackage{siunitx}
 \sisetup{output-decimal-marker={,},per-mode=symbol,
-         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false}
+         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false,separate-uncertainty}
 
 % ---------- grafici e figure ----------
 \usepackage{tikz}
@@ -103,8 +103,8 @@
 % Limite categorico sull'intera verifica; il registro non incrementa il conteggio.
 \newcounter{numeroevidenze}
 \newcommand{\controllaevidenze}{\stepcounter{numeroevidenze}%
-  \ifnum\value{numeroevidenze}>40\relax
-    \PackageError{correttore}{Superato il limite categorico di 40 evidenze}{Accorpare le evidenze prima di generare il correttore.}%
+  \ifnum\value{numeroevidenze}>50\relax
+    \PackageError{correttore}{Superato il limite categorico di 50 evidenze}{Accorpare le evidenze prima di generare il correttore.}%
   \fi}
 % Metadati mantenuti nel sorgente; nel corpo il titolo viene emesso solo dal box.
 \newcommand{\idevidenza}{}
@@ -174,6 +174,17 @@
 \renewcommand{\materia}{Fisica}
 \renewcommand{\classe}{Classe quarta, liceo scientifico \textperiodcentered\ Prova modellata sulla seconda prova di fisica}
 \renewcommand{\nomeSVI}{Sviluppare il processo risolutivo}\renewcommand{\nomeDAT}{Interpretare criticamente i dati}
+% RISULTATI-INIZIO (generato da calcoli.py applica: non modificare)
+\makeatletter
+\newcommand{\ris}[1]{\ifcsname ris@#1\endcsname\csname ris@#1\endcsname\else\PackageError{calcoli}{Risultato mancante: #1}{Esegui calcoli.py esegui}\fi}
+\expandafter\gdef\csname ris@f.E\endcsname{\SI{0.0311}{J}}
+\expandafter\gdef\csname ris@f.T\endcsname{\SI{0.890}{s}}
+\expandafter\gdef\csname ris@f.k\endcsname{\SI{24.9 +- 0.4}{N/m}}
+\expandafter\gdef\csname ris@f.k3\endcsname{\SI{24.9}{N/m}}
+\expandafter\gdef\csname ris@f.omega\endcsname{\SI{7.06}{rad/s}}
+\expandafter\gdef\csname ris@f.vmax\endcsname{\SI{0.353}{m/s}}
+\makeatother
+% RISULTATI-FINE
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Correttore\ \materia}\\[3pt]
@@ -182,14 +193,14 @@
 
 \legendaesame{ANA}{SVI}{DAT}{ARG}
 \sez{Registro delle evidenze}
-\registrogruppo{1}{MOL}{
+\registrogruppo{1}{lab1\_hooke}{
 E01 & Riconosce la legge di Hooke come modello & intero & \sigla{ANA} & 60\\
 E02 & Rappresenta i dati con barre di errore & intero & \sigla{DAT} & 80\\
 E03 & Esegue la regressione e ricava $k$ con incertezza & intero & \sigla{DAT} & 100\\
 E04 & Riporta $k$ con unità e cifre corrette & intero & \sigla{SVI} & 60\\
 E05 & Valuta la pertinenza del modello & intero & \sigla{ARG} & 100\\
 }
-\registrogruppo{2}{OSC}{
+\registrogruppo{2}{moto\_armonico}{
 E06 & Riconosce il moto armonico & intero & \sigla{ANA} & 90\\
 E07 & Calcola pulsazione e periodo & intero & \sigla{SVI} & 120\\
 E08 & Calcola velocità massima ed energia & intero & \sigla{SVI} & 120\\
@@ -207,8 +218,8 @@ Totale & 250 & 300 & 250 & 200 & 1000\\\bottomrule
 \end{tabular}}{%
 \begin{tabular}{@{}lr@{}}\toprule
 Argomento & Max\\\midrule
-MOL, Legge di Hooke e dati sperimentali & 400\\
-OSC, Oscillatore armonico & 600\\
+lab1\_hooke & 400\\
+moto\_armonico & 600\\
 \midrule
 Totale & 1000\\\bottomrule
 \end{tabular}}
@@ -219,34 +230,34 @@ Totale & 1000\\\bottomrule
 Una molla è allungata da forze $F=0{,}5;\,1{,}0;\,1{,}5;\,2{,}0;\,2{,}5\ \si{N}$ (errore $\SI{0.01}{N}$) e si misurano gli allungamenti $x=21;\,40;\,62;\,81;\,101\ \si{mm}$ (errore $\SI{1}{mm}$). (a) Rappresenta i dati $F$--$x$ con le barre di errore. (b) Determina la costante elastica con una regressione lineare e la sua incertezza. (c) Discuti se la legge di Hooke è pertinente ai dati.
 \end{enun}
 \tabpuntiesame{ANA}{SVI}{DAT}{ARG}{60}{60}{180}{100}{400}
-\evidenza{E01}{1}{ANA}{MOL}{60}
+\evidenza{E01}{1}{ANA}{lab1\_hooke}{60}
 \begin{boxana}[Riconosce la legge di Hooke come modello]
 \begin{enumerate}
 \item La forza elastica è proporzionale all'allungamento: $F=kx$.
 \item I dati vanno confrontati con una retta per l'origine.
 \end{enumerate}
 \end{boxana}
-\evidenza{E02}{1}{DAT}{MOL}{80}
+\evidenza{E02}{1}{DAT}{lab1\_hooke}{80}
 \begin{boxdat}[Rappresenta i dati con barre di errore]
 \begin{enumerate}
 \item Grafico $F$--$x$ con assi etichettati, unità e scala.
 \item Barre di errore $\pm\SI{0.01}{N}$ e $\pm\SI{1}{mm}$.
 \end{enumerate}
 \end{boxdat}
-\evidenza{E03}{1}{DAT}{MOL}{100}
+\evidenza{E03}{1}{DAT}{lab1\_hooke}{100}
 \begin{boxdat}[Esegue la regressione e ricava $k$ con incertezza]
 \begin{enumerate}
 \item Regressione lineare $F=kx+b$ con il software.
-\item $k=(24{,}9\pm0{,}3)\ \si{N/m}$; $b$ compatibile con zero.
+\item $k=\ris{f.k}$; $b$ compatibile con zero.
 \end{enumerate}
 \end{boxdat}
-\evidenza{E04}{1}{SVI}{MOL}{60}
+\evidenza{E04}{1}{SVI}{lab1\_hooke}{60}
 \begin{boxsvi}[Riporta $k$ con unità e cifre corrette]
 \begin{enumerate}
 \item $k$ ha l'unità $\si{N/m}$ e due cifre dopo la virgola dell'incertezza coerenti.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E05}{1}{ARG}{MOL}{100}
+\evidenza{E05}{1}{ARG}{lab1\_hooke}{100}
 \begin{boxarg}[Valuta la pertinenza del modello]
 \begin{enumerate}
 \item L'intercetta è compatibile con zero e i punti stanno entro le barre di errore.
@@ -258,40 +269,40 @@ Una molla è allungata da forze $F=0{,}5;\,1{,}0;\,1{,}5;\,2{,}0;\,2{,}5\ \si{N}
 Alla molla è appesa una massa di $\SI{0.500}{kg}$ che oscilla verticalmente con ampiezza $\SI{5.0}{cm}$; trascura gli attriti e usa la costante trovata. Scrivi la legge oraria, determina periodo, velocità massima ed energia meccanica, e verifica la coerenza fra l'energia e il lavoro necessario per allungare la molla di $\SI{5.0}{cm}$.
 \end{enun}
 \tabpuntiesame{ANA}{SVI}{DAT}{ARG}{190}{240}{70}{100}{600}
-\evidenza{E06}{2}{ANA}{OSC}{90}
+\evidenza{E06}{2}{ANA}{moto\_armonico}{90}
 \begin{boxana}[Riconosce il moto armonico]
 \begin{enumerate}
 \item La forza di richiamo $F=-kx$ proporzionale all'allungamento dà un moto armonico semplice.
 \end{enumerate}
 \end{boxana}
-\evidenza{E07}{2}{SVI}{OSC}{120}
+\evidenza{E07}{2}{SVI}{moto\_armonico}{120}
 \begin{boxsvi}[Calcola pulsazione e periodo]
 \begin{enumerate}
-\item $\omega=\sqrt{k/m}=\sqrt{\dfrac{\SI{24.9}{N/m}}{\SI{0.500}{kg}}}=\SI{7.06}{rad/s}$.
-\item $T=2\pi/\omega=\SI{0.890}{s}$.
+\item $\omega=\sqrt{k/m}=\sqrt{\dfrac{\ris{f.k3}}{\SI{0.500}{kg}}}=\ris{f.omega}$.
+\item $T=2\pi/\omega=\ris{f.T}$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E08}{2}{SVI}{OSC}{120}
+\evidenza{E08}{2}{SVI}{moto\_armonico}{120}
 \begin{boxsvi}[Calcola velocità massima ed energia]
 \begin{enumerate}
-\item $v_{\max}=A\omega=\SI{0.353}{m/s}$.
-\item $E=\tfrac12kA^2=\SI{0.0311}{J}$.
+\item $v_{\max}=A\omega=\ris{f.vmax}$.
+\item $E=\tfrac12kA^2=\ris{f.E}$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E09}{2}{DAT}{OSC}{70}
+\evidenza{E09}{2}{DAT}{moto\_armonico}{70}
 \begin{boxdat}[Confronta energia e lavoro]
 \begin{enumerate}
-\item Il lavoro per allungare la molla di $A$ è $\tfrac12kA^2=\SI{0.0311}{J}$, uguale all'energia $E$.
+\item Il lavoro per allungare la molla di $A$ è $\tfrac12kA^2=\ris{f.E}$, uguale all'energia $E$.
 \end{enumerate}
 \end{boxdat}
-\evidenza{E10}{2}{ARG}{OSC}{100}
+\evidenza{E10}{2}{ARG}{moto\_armonico}{100}
 \begin{boxarg}[Giustifica la coerenza dei risultati]
 \begin{enumerate}
 \item In assenza di attriti l'energia meccanica si conserva: l'energia cinetica massima $\tfrac12mv_{\max}^2$ è uguale a $E$.
 \item Il valore di $T$ è compatibile con quello atteso per $k$ e $m$ di questo ordine di grandezza.
 \end{enumerate}
 \end{boxarg}
-\evidenza{E11}{2}{ANA}{OSC}{100}
+\evidenza{E11}{2}{ANA}{moto\_armonico}{100}
 \begin{boxana}[Imposta la legge oraria]
 \begin{enumerate}
 \item $x(t)=A\cos(\omega t+\varphi)$ con $A=\SI{5.0}{cm}$ e fase iniziale scelta dalle condizioni iniziali.

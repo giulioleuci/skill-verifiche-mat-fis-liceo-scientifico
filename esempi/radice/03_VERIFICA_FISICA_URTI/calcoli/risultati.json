@@ -1,0 +1,97 @@
+{
+ "es1.Kf": {
+  "tex": "\\SI{1.0}{J}",
+  "tipo": "num",
+  "valore": 1.0
+ },
+ "es1.Ki": {
+  "tex": "\\SI{4.0}{J}",
+  "tipo": "num",
+  "valore": 4.0
+ },
+ "es1.Mtot": {
+  "tex": "\\SI{2.0}{kg}",
+  "tipo": "num",
+  "valore": 2.0
+ },
+ "es1.V": {
+  "tex": "\\SI{1.0}{m/s}",
+  "tipo": "num",
+  "valore": 1.0
+ },
+ "es1.V_lett": {
+  "tex": "\\ensuremath{\\frac{m_{1} v_{1}}{m_{1} + m_{2}}}",
+  "tipo": "expr",
+  "valore": "m1*v1/(m1 + m2)"
+ },
+ "es1.dK": {
+  "tex": "\\SI{3.0}{J}",
+  "tipo": "num",
+  "valore": 3.0
+ },
+ "es1.perc": {
+  "tex": "\\num{75}",
+  "tipo": "num",
+  "valore": 75.0
+ },
+ "es2.Kf": {
+  "tex": "\\SI{16}{J}",
+  "tipo": "num",
+  "valore": 16.000000000000004
+ },
+ "es2.Ki": {
+  "tex": "\\SI{16}{J}",
+  "tipo": "num",
+  "valore": 16.0
+ },
+ "es2.Ku1": {
+  "tex": "\\SI{0.64}{J}",
+  "tipo": "num",
+  "valore": 0.6400000000000001
+ },
+ "es2.Ku2": {
+  "tex": "\\SI{15.36}{J}",
+  "tipo": "num",
+  "valore": 15.360000000000003
+ },
+ "es2.Mtot": {
+  "tex": "\\SI{5.0}{kg}",
+  "tipo": "num",
+  "valore": 5.0
+ },
+ "es2.u1": {
+  "tex": "\\SI{-0.80}{m/s}",
+  "tipo": "num",
+  "valore": -0.8
+ },
+ "es2.u2": {
+  "tex": "\\SI{3.2}{m/s}",
+  "tipo": "num",
+  "valore": 3.2
+ },
+ "es3.Mtot": {
+  "tex": "\\SI{2.00}{kg}",
+  "tipo": "num",
+  "valore": 2.0
+ },
+ "es3.V": {
+  "tex": "\\SI{1.40}{m/s}",
+  "tipo": "num",
+  "valore": 1.4007141035914503
+ },
+ "es3.h": {
+  "tex": "\\SI{0.100}{m}",
+  "tipo": "num",
+  "valore": 0.1
+ },
+ "es3.m": {
+  "tex": "\\SI{0.020}{kg}",
+  "tipo": "num",
+  "valore": 0.02
+ },
+ "es3.v": {
+  "tex": "\\SI{1.4e2}{m/s}",
+  "tipo": "num",
+  "valore": 140.07141035914503
+ }
+}

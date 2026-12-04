@@ -16,11 +16,9 @@ Dati aggregati e anonimi.
 
 ## Argomenti (dal più debole)
 
-- TRASVERSALE: 61.4%
-- DIS: 61.7%
-- FAS: 65.0%
-- PAR: 66.6%
-- RET: 69.3%
+- distanza_punto_retta: 61.7%
+- fasci_rette: 65.0%
+- retta_analitica: 66.6%
 
 ## Livelli di difficoltà (dal più debole)
 
@@ -37,5 +35,5 @@ Dati aggregati e anonimi.
 
 - 01_VERIFICA_RETTE/A: 62.42%
 - 01_VERIFICA_RETTE/B: 80.75%
-- 12_QUIZ_CINEMATICA_IMPORTATO: 68.4%
+- 12_QUIZ_CINEMATICA_IMPORTATO: 67.01%
 - 14_VERIFICA_RETTE_IMPORTATA/A: 65.15%

@@ -21,24 +21,24 @@
 
 | ID | Esercizio | Indicatore | Livello | Argomento | Max | Media % | % alunni ≥50% del max | Difficoltà (1-media) | Discriminazione | Nota |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E01 | 1 | ANA | 1 | RET | 40 | 80.0 | 80.0 | 0.2 | 1.0 |  |
-| E02 | 1 | SVI | 1 | RET | 60 | 80.0 | 80.0 | 0.2 | 1.0 |  |
-| E03 | 1 | SVI | 1 | DIS | 40 | 56.0 | 60.0 | 0.44 | 1.0 |  |
-| E04 | 1 | ANA | 2A | DIS | 50 | 80.0 | 80.0 | 0.2 | 1.0 |  |
-| E05 | 1 | SVI | 2A | DIS | 70 | 46.0 | 40.0 | 0.54 | 1.0 |  |
-| E06 | 1 | SVI | 2 | DIS | 40 | 60.0 | 60.0 | 0.4 | 1.0 |  |
-| E07 | 1 | ARG | 3 | DIS | 30 | 28.0 | 20.0 | 0.72 | 1.0 |  |
-| E08 | 1 | ANA | 2 | PAR | 40 | 80.0 | 80.0 | 0.2 | 1.0 |  |
-| E09 | 1 | SVI | 2 | PAR | 60 | 80.0 | 80.0 | 0.2 | 1.0 |  |
-| E10 | 2 | ANA | 1 | PAR | 50 | 60.0 | 60.0 | 0.4 | 1.0 |  |
-| E11 | 2 | SVI | 2 | PAR | 70 | 66.0 | 80.0 | 0.34 | 1.0 |  |
-| E12 | 3 | ANA | 2A | PAR | 50 | 80.0 | 80.0 | 0.2 | 1.0 |  |
-| E13 | 3 | SVI | 2A | PAR | 100 | 74.0 | 80.0 | 0.26 | 1.0 |  |
-| E14 | 3 | ARG | 3 | PAR | 50 | 40.0 | 40.0 | 0.6 | 1.0 |  |
-| E15 | 4 | ANA | 2A | FAS | 60 | 60.0 | 60.0 | 0.4 | 1.0 |  |
-| E16 | 4 | SVI | 2 | FAS | 80 | 50.0 | 60.0 | 0.5 | 1.0 |  |
-| E17 | 4 | ARG | 3 | FAS | 50 | 30.0 | 40.0 | 0.7 | 0.8 |  |
-| E18 | Intero elaborato | COM | 1 | TRASVERSALE | 60 | 60.0 | 80.0 | 0.4 | 0.9 |  |
+| E01 | 1 | ANA | 1 | retta_analitica | 40 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E02 | 1 | SVI | 1 | retta_analitica | 60 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E03 | 1 | SVI | 1 | distanza_punto_retta | 40 | 56.0 | 60.0 | 0.44 | 1.0 |  |
+| E04 | 1 | ANA | 2A | distanza_punto_retta | 50 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E05 | 1 | SVI | 2A | distanza_punto_retta | 70 | 46.0 | 40.0 | 0.54 | 1.0 |  |
+| E06 | 1 | SVI | 2 | distanza_punto_retta | 40 | 60.0 | 60.0 | 0.4 | 1.0 |  |
+| E07 | 1 | ARG | 3 | distanza_punto_retta | 30 | 28.0 | 20.0 | 0.72 | 1.0 |  |
+| E08 | 1 | ANA | 2 | retta_analitica | 40 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E09 | 1 | SVI | 2 | retta_analitica | 60 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E10 | 2 | ANA | 1 | retta_analitica | 50 | 60.0 | 60.0 | 0.4 | 1.0 |  |
+| E11 | 2 | SVI | 2 | retta_analitica | 70 | 66.0 | 80.0 | 0.34 | 1.0 |  |
+| E12 | 3 | ANA | 2A | retta_analitica | 50 | 80.0 | 80.0 | 0.2 | 1.0 |  |
+| E13 | 3 | SVI | 2A | retta_analitica | 100 | 74.0 | 80.0 | 0.26 | 1.0 |  |
+| E14 | 3 | ARG | 3 | retta_analitica | 50 | 40.0 | 40.0 | 0.6 | 1.0 |  |
+| E15 | 4 | ANA | 2A | fasci_rette | 60 | 60.0 | 60.0 | 0.4 | 1.0 |  |
+| E16 | 4 | SVI | 2 | fasci_rette | 80 | 50.0 | 60.0 | 0.5 | 1.0 |  |
+| E17 | 4 | ARG | 3 | fasci_rette | 50 | 30.0 | 40.0 | 0.7 | 0.8 |  |
+| E18 | Intero elaborato | COM | 1 | retta_analitica | 60 | 60.0 | 80.0 | 0.4 | 0.9 |  |
 
 ## Indicatori
 
@@ -62,11 +62,9 @@
 
 | Argomento | Evidenze | Max | Media punti | Media % | Nota |
 |---|---|---|---|---|---|
-| DIS | 5 | 230 | 127.0 | 55.2 | debole |
-| FAS | 3 | 190 | 91.0 | 47.9 | debole |
-| PAR | 7 | 420 | 290.2 | 69.1 |  |
-| RET | 2 | 100 | 80.0 | 80.0 |  |
-| TRASVERSALE | 1 | 60 | 36.0 | 60.0 |  |
+| distanza_punto_retta | 5 | 230 | 127.0 | 55.2 | debole |
+| fasci_rette | 3 | 190 | 91.0 | 47.9 | debole |
+| retta_analitica | 10 | 580 | 406.2 | 70.0 |  |
 
 ## Distribuzione
 

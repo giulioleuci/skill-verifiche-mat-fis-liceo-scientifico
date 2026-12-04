@@ -22,7 +22,7 @@
 % ---------- unità di misura e numeri (virgola decimale) ----------
 \usepackage{siunitx}
 \sisetup{output-decimal-marker={,},per-mode=symbol,
-         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false}
+         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false,separate-uncertainty}
 
 % ---------- grafici e figure ----------
 \usepackage{tikz}
@@ -103,8 +103,8 @@
 % Limite categorico sull'intera verifica; il registro non incrementa il conteggio.
 \newcounter{numeroevidenze}
 \newcommand{\controllaevidenze}{\stepcounter{numeroevidenze}%
-  \ifnum\value{numeroevidenze}>40\relax
-    \PackageError{correttore}{Superato il limite categorico di 40 evidenze}{Accorpare le evidenze prima di generare il correttore.}%
+  \ifnum\value{numeroevidenze}>50\relax
+    \PackageError{correttore}{Superato il limite categorico di 50 evidenze}{Accorpare le evidenze prima di generare il correttore.}%
   \fi}
 % Metadati mantenuti nel sorgente; nel corpo il titolo viene emesso solo dal box.
 \newcommand{\idevidenza}{}

@@ -4,10 +4,10 @@
   "Esercizio": 1,
   "Punto/gruppo": "a",
   "Indicatore": "ANA",
-  "Sigla argomento": "RET",
+  "Sigla argomento": "retta_analitica",
   "Max": 40,
   "Descrizione evidenza": "Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati",
-  "Nome completo argomento": "Equazione della retta",
+  "Nome completo argomento": "Retta",
   "Livello": "1"
  },
  {
@@ -15,10 +15,10 @@
   "Esercizio": 1,
   "Punto/gruppo": "a",
   "Indicatore": "SVI",
-  "Sigla argomento": "RET",
+  "Sigla argomento": "retta_analitica",
   "Max": 60,
   "Descrizione evidenza": "Ricava l'equazione della retta AB",
-  "Nome completo argomento": "Equazione della retta",
+  "Nome completo argomento": "Retta",
   "Livello": "1"
  },
  {
@@ -26,10 +26,10 @@
   "Esercizio": 1,
   "Punto/gruppo": "a",
   "Indicatore": "SVI",
-  "Sigla argomento": "DIS",
+  "Sigla argomento": "distanza_punto_retta",
   "Max": 40,
   "Descrizione evidenza": "Calcola la lunghezza di AB con la formula della distanza",
-  "Nome completo argomento": "Distanze nel piano cartesiano",
+  "Nome completo argomento": "Distanza punto-retta e semipiani",
   "Livello": "1"
  },
  {
@@ -37,10 +37,10 @@
   "Esercizio": 1,
   "Punto/gruppo": "b",
   "Indicatore": "ANA",
-  "Sigla argomento": "DIS",
+  "Sigla argomento": "distanza_punto_retta",
   "Max": 50,
   "Descrizione evidenza": "Riconosce l'altezza relativa ad AB come distanza di C dalla retta AB",
-  "Nome completo argomento": "Distanze nel piano cartesiano",
+  "Nome completo argomento": "Distanza punto-retta e semipiani",
   "Livello": "2A"
  },
  {
@@ -48,10 +48,10 @@
   "Esercizio": 1,
   "Punto/gruppo": "b",
   "Indicatore": "SVI",
-  "Sigla argomento": "DIS",
+  "Sigla argomento": "distanza_punto_retta",
   "Max": 70,
   "Descrizione evidenza": "Calcola la distanza di C dalla retta AB",
-  "Nome completo argomento": "Distanze nel piano cartesiano",
+  "Nome completo argomento": "Distanza punto-retta e semipiani",
   "Livello": "2A"
  },
  {
@@ -59,10 +59,10 @@
   "Esercizio": 1,
   "Punto/gruppo": "b",
   "Indicatore": "SVI",
-  "Sigla argomento": "DIS",
+  "Sigla argomento": "distanza_punto_retta",
   "Max": 40,
   "Descrizione evidenza": "Calcola l'area del triangolo ABC",
-  "Nome completo argomento": "Distanze nel piano cartesiano",
+  "Nome completo argomento": "Distanza punto-retta e semipiani",
   "Livello": "2"
  },
  {
@@ -70,10 +70,10 @@
   "Esercizio": 1,
   "Punto/gruppo": "b",
   "Indicatore": "ARG",
-  "Sigla argomento": "DIS",
+  "Sigla argomento": "distanza_punto_retta",
   "Max": 40,
   "Descrizione evidenza": "Conferma l'area con un secondo metodo e confronta i risultati",
-  "Nome completo argomento": "Distanze nel piano cartesiano",
+  "Nome completo argomento": "Distanza punto-retta e semipiani",
   "Livello": "3"
  },
  {
@@ -81,10 +81,10 @@
   "Esercizio": 1,
   "Punto/gruppo": "c",
   "Indicatore": "ANA",
-  "Sigla argomento": "PAR",
+  "Sigla argomento": "retta_analitica",
   "Max": 40,
   "Descrizione evidenza": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare",
-  "Nome completo argomento": "Parallelismo, perpendicolarità e luoghi",
+  "Nome completo argomento": "Retta",
   "Livello": "2"
  },
  {
@@ -92,10 +92,10 @@
   "Esercizio": 1,
   "Punto/gruppo": "c",
   "Indicatore": "SVI",
-  "Sigla argomento": "PAR",
+  "Sigla argomento": "retta_analitica",
   "Max": 60,
   "Descrizione evidenza": "Scrive la parallela e ne calcola l'intersezione con l'asse x",
-  "Nome completo argomento": "Parallelismo, perpendicolarità e luoghi",
+  "Nome completo argomento": "Retta",
   "Livello": "2"
  },
  {
@@ -103,10 +103,10 @@
   "Esercizio": 2,
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
-  "Sigla argomento": "PAR",
+  "Sigla argomento": "retta_analitica",
   "Max": 50,
   "Descrizione evidenza": "Traduce la perpendicolarità nella condizione sui coefficienti angolari",
-  "Nome completo argomento": "Parallelismo, perpendicolarità e luoghi",
+  "Nome completo argomento": "Retta",
   "Livello": "1"
  },
  {
@@ -114,10 +114,10 @@
   "Esercizio": 2,
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
-  "Sigla argomento": "PAR",
+  "Sigla argomento": "retta_analitica",
   "Max": 70,
   "Descrizione evidenza": "Risolve per k ed esamina il caso della retta verticale",
-  "Nome completo argomento": "Parallelismo, perpendicolarità e luoghi",
+  "Nome completo argomento": "Retta",
   "Livello": "2"
  },
  {
@@ -125,10 +125,10 @@
   "Esercizio": 3,
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
-  "Sigla argomento": "PAR",
+  "Sigla argomento": "retta_analitica",
   "Max": 50,
   "Descrizione evidenza": "Individua punto medio e coefficiente angolare perpendicolare per l'asse",
-  "Nome completo argomento": "Parallelismo, perpendicolarità e luoghi",
+  "Nome completo argomento": "Retta",
   "Livello": "2A"
  },
  {
@@ -136,10 +136,10 @@
   "Esercizio": 3,
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
-  "Sigla argomento": "PAR",
+  "Sigla argomento": "retta_analitica",
   "Max": 100,
   "Descrizione evidenza": "Scrive l'equazione dell'asse del segmento",
-  "Nome completo argomento": "Parallelismo, perpendicolarità e luoghi",
+  "Nome completo argomento": "Retta",
   "Livello": "2A"
  },
  {
@@ -147,10 +147,10 @@
   "Esercizio": 3,
   "Punto/gruppo": "intero",
   "Indicatore": "ARG",
-  "Sigla argomento": "PAR",
+  "Sigla argomento": "retta_analitica",
   "Max": 50,
   "Descrizione evidenza": "Verifica con un punto dell'asse l'equidistanza dagli estremi",
-  "Nome completo argomento": "Parallelismo, perpendicolarità e luoghi",
+  "Nome completo argomento": "Retta",
   "Livello": "3"
  },
  {
@@ -158,7 +158,7 @@
   "Esercizio": 4,
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
-  "Sigla argomento": "FAS",
+  "Sigla argomento": "fasci_rette",
   "Max": 60,
   "Descrizione evidenza": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione",
   "Nome completo argomento": "Fasci di rette",
@@ -169,7 +169,7 @@
   "Esercizio": 4,
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
-  "Sigla argomento": "FAS",
+  "Sigla argomento": "fasci_rette",
   "Max": 80,
   "Descrizione evidenza": "Determina centro, retta per il punto dato e parallela all'asse x",
   "Nome completo argomento": "Fasci di rette",
@@ -180,7 +180,7 @@
   "Esercizio": 4,
   "Punto/gruppo": "intero",
   "Indicatore": "ARG",
-  "Sigla argomento": "FAS",
+  "Sigla argomento": "fasci_rette",
   "Max": 50,
   "Descrizione evidenza": "Spiega perché la prima generatrice non è ottenibile per alcun k",
   "Nome completo argomento": "Fasci di rette",
@@ -191,10 +191,10 @@
   "Esercizio": "Intero elaborato",
   "Punto/gruppo": "Intero elaborato",
   "Indicatore": "COM",
-  "Sigla argomento": "TRASVERSALE",
+  "Sigla argomento": "retta_analitica",
   "Max": 50,
   "Descrizione evidenza": "Usa notazione, unità di misura e passaggi ordinati e leggibili",
-  "Nome completo argomento": "Competenze trasversali",
+  "Nome completo argomento": "Retta",
   "Livello": "1"
  }
 ]

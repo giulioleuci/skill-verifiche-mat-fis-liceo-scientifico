@@ -22,7 +22,7 @@
 % ---------- unità di misura e numeri (virgola decimale) ----------
 \usepackage{siunitx}
 \sisetup{output-decimal-marker={,},per-mode=symbol,
-         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false}
+         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false,separate-uncertainty}
 
 % ---------- grafici e figure ----------
 \usepackage{tikz}
@@ -103,8 +103,8 @@
 % Limite categorico sull'intera verifica; il registro non incrementa il conteggio.
 \newcounter{numeroevidenze}
 \newcommand{\controllaevidenze}{\stepcounter{numeroevidenze}%
-  \ifnum\value{numeroevidenze}>40\relax
-    \PackageError{correttore}{Superato il limite categorico di 40 evidenze}{Accorpare le evidenze prima di generare il correttore.}%
+  \ifnum\value{numeroevidenze}>50\relax
+    \PackageError{correttore}{Superato il limite categorico di 50 evidenze}{Accorpare le evidenze prima di generare il correttore.}%
   \fi}
 % Metadati mantenuti nel sorgente; nel corpo il titolo viene emesso solo dal box.
 \newcommand{\idevidenza}{}
@@ -174,6 +174,22 @@
 \renewcommand{\materia}{Mista}
 \renewcommand{\classe}{Classe quarta, liceo scientifico \textperiodcentered\ Prova mista di matematica e fisica}
 \renewcommand{\nomeSVI}{Sviluppare il processo risolutivo}\renewcommand{\nomeDAT}{Interpretare, rappresentare, elaborare i dati}
+% RISULTATI-INIZIO (generato da calcoli.py applica: non modificare)
+\makeatletter
+\newcommand{\ris}[1]{\ifcsname ris@#1\endcsname\csname ris@#1\endcsname\else\PackageError{calcoli}{Risultato mancante: #1}{Esegui calcoli.py esegui}\fi}
+\expandafter\gdef\csname ris@m.g\endcsname{\SI{9.81}{m/s^2}}
+\expandafter\gdef\csname ris@m.libera\endcsname{\SI{4.9}{m}}
+\expandafter\gdef\csname ris@m.s1\endcsname{\SI{1.85}{m}}
+\expandafter\gdef\csname ris@m.tau\endcsname{\SI{0.25}{s}}
+\expandafter\gdef\csname ris@m.tol\endcsname{\SI{0.01}{m/s}}
+\expandafter\gdef\csname ris@m.v1\endcsname{\num{0.81}}
+\expandafter\gdef\csname ris@m.v2\endcsname{\num{1.35}}
+\expandafter\gdef\csname ris@m.v3\endcsname{\num{1.96}}
+\expandafter\gdef\csname ris@m.v4\endcsname{\num{2.23}}
+\expandafter\gdef\csname ris@m.v5\endcsname{\num{2.35}}
+\expandafter\gdef\csname ris@m.vl\endcsname{\SI{2.45}{m/s}}
+\makeatother
+% RISULTATI-FINE
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Correttore\ \materia}\\[3pt]
@@ -182,14 +198,14 @@
 
 \legendaesame{ANA}{SVI}{DAT}{ARG}
 \sez{Registro delle evidenze}
-\registrogruppo{1}{VEL}{
+\registrogruppo{1}{eq\_diff}{
 E01 & Riconosce la condizione di velocità limite & intero & \sigla{ANA} & 60\\
 E02 & Calcola la velocità limite & intero & \sigla{SVI} & 60\\
 E03 & Rappresenta i dati e individua la saturazione & intero & \sigla{DAT} & 80\\
 E04 & Confronta i dati con il modello e stima $\tau$ & intero & \sigla{DAT} & 100\\
 E05 & Valuta la compatibilità fra dati e modello & intero & \sigla{ARG} & 100\\
 }
-\registrogruppo{2}{SPA}{
+\registrogruppo{2}{integrale\_definito}{
 E06 & Collega accelerazione e derivata di $v$ & intero & \sigla{ANA} & 90\\
 E07 & Calcola $a(t)$ e $a(0)$ & intero & \sigla{SVI} & 120\\
 E08 & Integra $v(t)$ per lo spazio & intero & \sigla{SVI} & 120\\
@@ -207,8 +223,8 @@ Totale & 250 & 300 & 250 & 200 & 1000\\\bottomrule
 \end{tabular}}{%
 \begin{tabular}{@{}lr@{}}\toprule
 Argomento & Max\\\midrule
-VEL, Velocità limite e dati sperimentali & 400\\
-SPA, Spazio percorso & 600\\
+eq\_diff & 400\\
+integrale\_definito & 600\\
 \midrule
 Totale & 1000\\\bottomrule
 \end{tabular}}
@@ -219,33 +235,33 @@ Totale & 1000\\\bottomrule
 Una sfera di massa $\SI{0.50}{kg}$ cade in un fluido con resistenza $-bv$, $b=\SI{2.0}{kg/s}$. Sono misurate le velocità $v=0{,}81;\,1{,}35;\,1{,}95;\,2{,}23;\,2{,}35\ \si{m/s}$ agli istanti $t=0{,}1;\,0{,}2;\,0{,}4;\,0{,}6;\,0{,}8\ \si{s}$. (a) Determina la velocità limite. (b) Rappresenta i dati $v$--$t$ e individua l'andamento. (c) Confronta i dati con $v(t)=\frac{mg}{b}\left(1-e^{-bt/m}\right)$ e stima la costante di tempo. (d) Discuti la compatibilità fra dati e modello.
 \end{enun}
 \tabpuntiesame{ANA}{SVI}{DAT}{ARG}{60}{60}{180}{100}{400}
-\evidenza{E01}{1}{ANA}{VEL}{60}
+\evidenza{E01}{1}{ANA}{eq\_diff}{60}
 \begin{boxana}[Riconosce la condizione di velocità limite]
 \begin{enumerate}
 \item A velocità limite l'accelerazione è nulla: la forza peso uguaglia la resistenza, $mg=bv_\ell$.
 \end{enumerate}
 \end{boxana}
-\evidenza{E02}{1}{SVI}{VEL}{60}
+\evidenza{E02}{1}{SVI}{eq\_diff}{60}
 \begin{boxsvi}[Calcola la velocità limite]
 \begin{enumerate}
-\item $v_\ell=\dfrac{mg}{b}=\dfrac{\SI{0.50}{kg}\cdot\SI{9.81}{m/s^2}}{\SI{2.0}{kg/s}}=\SI{2.45}{m/s}$.
+\item $v_\ell=\dfrac{mg}{b}=\dfrac{\SI{0.50}{kg}\cdot\SI{9.81}{m/s^2}}{\SI{2.0}{kg/s}}=\ris{m.vl}$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E03}{1}{DAT}{VEL}{80}
+\evidenza{E03}{1}{DAT}{eq\_diff}{80}
 \begin{boxdat}[Rappresenta i dati e individua la saturazione]
 \begin{enumerate}
 \item Grafico $v$--$t$ con assi, unità e scala.
-\item I dati crescono sempre più lentamente e tendono a $\SI{2.45}{m/s}$.
+\item I dati crescono sempre più lentamente e tendono a $\ris{m.vl}$.
 \end{enumerate}
 \end{boxdat}
-\evidenza{E04}{1}{DAT}{VEL}{100}
+\evidenza{E04}{1}{DAT}{eq\_diff}{100}
 \begin{boxdat}[Confronta i dati con il modello e stima $\tau$]
 \begin{enumerate}
-\item $\tau=m/b=\SI{0.25}{s}$.
-\item Per ogni $t$ misurato il modello dà $0{,}81;\,1{,}35;\,1{,}95;\,2{,}23;\,2{,}35\ \si{m/s}$, uguali ai dati entro $\SI{0.01}{m/s}$.
+\item $\tau=m/b=\ris{m.tau}$.
+\item Per ogni $t$ misurato il modello dà $\ris{m.v1};\,\ris{m.v2};\,\ris{m.v3};\,\ris{m.v4};\,\ris{m.v5}\ \si{m/s}$, uguali ai dati entro $\ris{m.tol}$.
 \end{enumerate}
 \end{boxdat}
-\evidenza{E05}{1}{ARG}{VEL}{100}
+\evidenza{E05}{1}{ARG}{eq\_diff}{100}
 \begin{boxarg}[Valuta la compatibilità fra dati e modello]
 \begin{enumerate}
 \item Le differenze sono entro l'incertezza di lettura: dati e modello sono compatibili.
@@ -257,41 +273,41 @@ Una sfera di massa $\SI{0.50}{kg}$ cade in un fluido con resistenza $-bv$, $b=\S
 Con $v(t)=\frac{mg}{b}\left(1-e^{-bt/m}\right)$: (a) ricava l'accelerazione $a(t)$ e interpreta $a(0)$; (b) imposta e calcola lo spazio percorso nel primo secondo; (c) rappresenta $s(t)$ e confrontalo con la caduta libera; (d) giustifica il comportamento per $t\to\infty$ e la coerenza fisica.
 \end{enun}
 \tabpuntiesame{ANA}{SVI}{DAT}{ARG}{190}{240}{70}{100}{600}
-\evidenza{E06}{2}{ANA}{SPA}{90}
+\evidenza{E06}{2}{ANA}{integrale\_definito}{90}
 \begin{boxana}[Collega accelerazione e derivata di $v$]
 \begin{enumerate}
 \item $a(t)=\dfrac{dv}{dt}$; $a(0)$ è l'accelerazione iniziale quando la resistenza è nulla.
 \end{enumerate}
 \end{boxana}
-\evidenza{E07}{2}{SVI}{SPA}{120}
+\evidenza{E07}{2}{SVI}{integrale\_definito}{120}
 \begin{boxsvi}[Calcola $a(t)$ e $a(0)$]
 \begin{enumerate}
 \item $a(t)=g\,e^{-bt/m}$.
-\item $a(0)=g=\SI{9.81}{m/s^2}$.
+\item $a(0)=g=\ris{m.g}$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E08}{2}{SVI}{SPA}{120}
+\evidenza{E08}{2}{SVI}{integrale\_definito}{120}
 \begin{boxsvi}[Integra $v(t)$ per lo spazio]
 \begin{enumerate}
 \item $s(t)=\dfrac{mg}{b}\left[t-\tau\left(1-e^{-t/\tau}\right)\right]$.
-\item $s(\SI{1}{s})=\SI{2.45}{m/s}\cdot\left[\SI{1}{s}-\SI{0.25}{s}\cdot(1-e^{-4})\right]=\SI{1.85}{m}$.
+\item $s(\SI{1}{s})=\ris{m.vl}\cdot\left[\SI{1}{s}-\ris{m.tau}\cdot(1-e^{-4})\right]=\ris{m.s1}$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E09}{2}{DAT}{SPA}{70}
+\evidenza{E09}{2}{DAT}{integrale\_definito}{70}
 \begin{boxdat}[Rappresenta $s(t)$ e confronta con la caduta libera]
 \begin{enumerate}
 \item Grafico di $s(t)$ crescente e quasi lineare per $t\gg\tau$.
-\item In caduta libera si avrebbe $\tfrac12gt^2=\SI{4.9}{m}$: la resistenza riduce molto lo spazio.
+\item In caduta libera si avrebbe $\tfrac12gt^2=\ris{m.libera}$: la resistenza riduce molto lo spazio.
 \end{enumerate}
 \end{boxdat}
-\evidenza{E10}{2}{ARG}{SPA}{100}
+\evidenza{E10}{2}{ARG}{integrale\_definito}{100}
 \begin{boxarg}[Giustifica il limite e la coerenza fisica]
 \begin{enumerate}
 \item Per $t\to\infty$ è $a\to0$ e $v\to v_\ell$: la velocità non supera $\frac{mg}{b}$.
 \item Lo spazio nel primo secondo è minore di quello in caduta libera, come atteso.
 \end{enumerate}
 \end{boxarg}
-\evidenza{E11}{2}{ANA}{SPA}{100}
+\evidenza{E11}{2}{ANA}{integrale\_definito}{100}
 \begin{boxana}[Imposta lo spazio come integrale]
 \begin{enumerate}
 \item $s(t)=\int_0^tv(t')\,dt'$ con $s(0)=0$.

@@ -4,10 +4,10 @@
   "Esercizio": "1",
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
-  "Sigla argomento": "MOL",
+  "Sigla argomento": "lab1_hooke",
   "Max": 60,
   "Descrizione evidenza": "Riconosce la legge di Hooke come modello",
-  "Nome completo argomento": "Legge di Hooke e dati sperimentali",
+  "Nome completo argomento": "Verifica della legge di Hooke",
   "Livello": "1"
  },
  {
@@ -15,10 +15,10 @@
   "Esercizio": "1",
   "Punto/gruppo": "intero",
   "Indicatore": "DAT",
-  "Sigla argomento": "MOL",
+  "Sigla argomento": "lab1_hooke",
   "Max": 80,
   "Descrizione evidenza": "Rappresenta i dati con barre di errore",
-  "Nome completo argomento": "Legge di Hooke e dati sperimentali",
+  "Nome completo argomento": "Verifica della legge di Hooke",
   "Livello": "1"
  },
  {
@@ -26,10 +26,10 @@
   "Esercizio": "1",
   "Punto/gruppo": "intero",
   "Indicatore": "DAT",
-  "Sigla argomento": "MOL",
+  "Sigla argomento": "lab1_hooke",
   "Max": 100,
   "Descrizione evidenza": "Esegue la regressione e ricava $k$ con incertezza",
-  "Nome completo argomento": "Legge di Hooke e dati sperimentali",
+  "Nome completo argomento": "Verifica della legge di Hooke",
   "Livello": "2A"
  },
  {
@@ -37,10 +37,10 @@
   "Esercizio": "1",
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
-  "Sigla argomento": "MOL",
+  "Sigla argomento": "lab1_hooke",
   "Max": 60,
   "Descrizione evidenza": "Riporta $k$ con unità e cifre corrette",
-  "Nome completo argomento": "Legge di Hooke e dati sperimentali",
+  "Nome completo argomento": "Verifica della legge di Hooke",
   "Livello": "1"
  },
  {
@@ -48,10 +48,10 @@
   "Esercizio": "1",
   "Punto/gruppo": "intero",
   "Indicatore": "ARG",
-  "Sigla argomento": "MOL",
+  "Sigla argomento": "lab1_hooke",
   "Max": 100,
   "Descrizione evidenza": "Valuta la pertinenza del modello",
-  "Nome completo argomento": "Legge di Hooke e dati sperimentali",
+  "Nome completo argomento": "Verifica della legge di Hooke",
   "Livello": "3"
  },
  {
@@ -59,10 +59,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
-  "Sigla argomento": "OSC",
+  "Sigla argomento": "moto_armonico",
   "Max": 90,
   "Descrizione evidenza": "Riconosce il moto armonico",
-  "Nome completo argomento": "Oscillatore armonico",
+  "Nome completo argomento": "Moto armonico",
   "Livello": "2A"
  },
  {
@@ -70,10 +70,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
-  "Sigla argomento": "OSC",
+  "Sigla argomento": "moto_armonico",
   "Max": 120,
   "Descrizione evidenza": "Calcola pulsazione e periodo",
-  "Nome completo argomento": "Oscillatore armonico",
+  "Nome completo argomento": "Moto armonico",
   "Livello": "2A"
  },
  {
@@ -81,10 +81,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
-  "Sigla argomento": "OSC",
+  "Sigla argomento": "moto_armonico",
   "Max": 120,
   "Descrizione evidenza": "Calcola velocità massima ed energia",
-  "Nome completo argomento": "Oscillatore armonico",
+  "Nome completo argomento": "Moto armonico",
   "Livello": "2"
  },
  {
@@ -92,10 +92,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "DAT",
-  "Sigla argomento": "OSC",
+  "Sigla argomento": "moto_armonico",
   "Max": 70,
   "Descrizione evidenza": "Confronta energia e lavoro",
-  "Nome completo argomento": "Oscillatore armonico",
+  "Nome completo argomento": "Moto armonico",
   "Livello": "2"
  },
  {
@@ -103,10 +103,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "ARG",
-  "Sigla argomento": "OSC",
+  "Sigla argomento": "moto_armonico",
   "Max": 100,
   "Descrizione evidenza": "Giustifica la coerenza dei risultati",
-  "Nome completo argomento": "Oscillatore armonico",
+  "Nome completo argomento": "Moto armonico",
   "Livello": "3"
  },
  {
@@ -114,10 +114,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
-  "Sigla argomento": "OSC",
+  "Sigla argomento": "moto_armonico",
   "Max": 100,
   "Descrizione evidenza": "Imposta la legge oraria",
-  "Nome completo argomento": "Oscillatore armonico",
+  "Nome completo argomento": "Moto armonico",
   "Livello": "2"
  }
 ]

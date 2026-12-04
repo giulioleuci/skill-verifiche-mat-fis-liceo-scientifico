@@ -1,0 +1,72 @@
+[
+  {
+    "versione": "REC1",
+    "argomenti": [
+      "Disequazioni e sistemi di disequazioni",
+      "Fasci di rette",
+      "Retta",
+      "Retta nel piano in forma parametrica"
+    ],
+    "sigle": [
+      "diseq_sistemi",
+      "fasci_rette",
+      "retta_analitica",
+      "retta_param"
+    ],
+    "alunni": 6
+  },
+  {
+    "versione": "REC2",
+    "argomenti": [
+      "Disequazioni e sistemi di disequazioni",
+      "Fasci di rette",
+      "Retta nel piano in forma parametrica"
+    ],
+    "sigle": [
+      "diseq_sistemi",
+      "fasci_rette",
+      "retta_param"
+    ],
+    "alunni": 1
+  },
+  {
+    "versione": "REC3",
+    "argomenti": [
+      "Disequazioni e sistemi di disequazioni",
+      "Retta",
+      "Retta nel piano in forma parametrica"
+    ],
+    "sigle": [
+      "diseq_sistemi",
+      "retta_analitica",
+      "retta_param"
+    ],
+    "alunni": 1
+  },
+  {
+    "versione": "REC4",
+    "argomenti": [
+      "Disequazioni e sistemi di disequazioni",
+      "Retta nel piano in forma parametrica"
+    ],
+    "sigle": [
+      "diseq_sistemi",
+      "retta_param"
+    ],
+    "alunni": 1
+  },
+  {
+    "versione": "REC5",
+    "argomenti": [
+      "Fasci di rette",
+      "Retta",
+      "Retta nel piano in forma parametrica"
+    ],
+    "sigle": [
+      "fasci_rette",
+      "retta_analitica",
+      "retta_param"
+    ],
+    "alunni": 1
+  }
+]

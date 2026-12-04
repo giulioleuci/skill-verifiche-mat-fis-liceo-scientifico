@@ -4,10 +4,10 @@
   "Esercizio": "1",
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
-  "Sigla argomento": "VEL",
+  "Sigla argomento": "eq_diff",
   "Max": 60,
   "Descrizione evidenza": "Riconosce la condizione di velocità limite",
-  "Nome completo argomento": "Velocità limite e dati sperimentali",
+  "Nome completo argomento": "Equazioni differenziali",
   "Livello": "1"
  },
  {
@@ -15,10 +15,10 @@
   "Esercizio": "1",
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
-  "Sigla argomento": "VEL",
+  "Sigla argomento": "eq_diff",
   "Max": 60,
   "Descrizione evidenza": "Calcola la velocità limite",
-  "Nome completo argomento": "Velocità limite e dati sperimentali",
+  "Nome completo argomento": "Equazioni differenziali",
   "Livello": "1"
  },
  {
@@ -26,10 +26,10 @@
   "Esercizio": "1",
   "Punto/gruppo": "intero",
   "Indicatore": "DAT",
-  "Sigla argomento": "VEL",
+  "Sigla argomento": "eq_diff",
   "Max": 80,
   "Descrizione evidenza": "Rappresenta i dati e individua la saturazione",
-  "Nome completo argomento": "Velocità limite e dati sperimentali",
+  "Nome completo argomento": "Equazioni differenziali",
   "Livello": "1"
  },
  {
@@ -37,10 +37,10 @@
   "Esercizio": "1",
   "Punto/gruppo": "intero",
   "Indicatore": "DAT",
-  "Sigla argomento": "VEL",
+  "Sigla argomento": "eq_diff",
   "Max": 100,
   "Descrizione evidenza": "Confronta i dati con il modello e stima $\\tau$",
-  "Nome completo argomento": "Velocità limite e dati sperimentali",
+  "Nome completo argomento": "Equazioni differenziali",
   "Livello": "2A"
  },
  {
@@ -48,10 +48,10 @@
   "Esercizio": "1",
   "Punto/gruppo": "intero",
   "Indicatore": "ARG",
-  "Sigla argomento": "VEL",
+  "Sigla argomento": "eq_diff",
   "Max": 100,
   "Descrizione evidenza": "Valuta la compatibilità fra dati e modello",
-  "Nome completo argomento": "Velocità limite e dati sperimentali",
+  "Nome completo argomento": "Equazioni differenziali",
   "Livello": "3"
  },
  {
@@ -59,10 +59,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
-  "Sigla argomento": "SPA",
+  "Sigla argomento": "integrale_definito",
   "Max": 90,
   "Descrizione evidenza": "Collega accelerazione e derivata di $v$",
-  "Nome completo argomento": "Spazio percorso",
+  "Nome completo argomento": "Integrale definito e impropri",
   "Livello": "2A"
  },
  {
@@ -70,10 +70,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
-  "Sigla argomento": "SPA",
+  "Sigla argomento": "integrale_definito",
   "Max": 120,
   "Descrizione evidenza": "Calcola $a(t)$ e $a(0)$",
-  "Nome completo argomento": "Spazio percorso",
+  "Nome completo argomento": "Integrale definito e impropri",
   "Livello": "2A"
  },
  {
@@ -81,10 +81,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
-  "Sigla argomento": "SPA",
+  "Sigla argomento": "integrale_definito",
   "Max": 120,
   "Descrizione evidenza": "Integra $v(t)$ per lo spazio",
-  "Nome completo argomento": "Spazio percorso",
+  "Nome completo argomento": "Integrale definito e impropri",
   "Livello": "2"
  },
  {
@@ -92,10 +92,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "DAT",
-  "Sigla argomento": "SPA",
+  "Sigla argomento": "integrale_definito",
   "Max": 70,
   "Descrizione evidenza": "Rappresenta $s(t)$ e confronta con la caduta libera",
-  "Nome completo argomento": "Spazio percorso",
+  "Nome completo argomento": "Integrale definito e impropri",
   "Livello": "2"
  },
  {
@@ -103,10 +103,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "ARG",
-  "Sigla argomento": "SPA",
+  "Sigla argomento": "integrale_definito",
   "Max": 100,
   "Descrizione evidenza": "Giustifica il limite e la coerenza fisica",
-  "Nome completo argomento": "Spazio percorso",
+  "Nome completo argomento": "Integrale definito e impropri",
   "Livello": "3"
  },
  {
@@ -114,10 +114,10 @@
   "Esercizio": "2",
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
-  "Sigla argomento": "SPA",
+  "Sigla argomento": "integrale_definito",
   "Max": 100,
   "Descrizione evidenza": "Imposta lo spazio come integrale",
-  "Nome completo argomento": "Spazio percorso",
+  "Nome completo argomento": "Integrale definito e impropri",
   "Livello": "2"
  }
 ]

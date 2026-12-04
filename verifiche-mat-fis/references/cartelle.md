@@ -24,8 +24,8 @@ NN_NOME/
   prove/       prova_<V>.tex|pdf
   registri/    registro_<V>.xlsx  evidenze_<V>.json  derivazioni_<V>.json  copertura_<V>.json
   correttori/  correttore_<V>.tex|pdf  svolgimento_<V>.tex|pdf
-  calcoli/     verifica_calcoli.py  esito.txt  (laboratorio: dati e analisi)
-  controlli/   check_<V>.txt  confronta_<V1>_<V2>.txt  stato.txt  testo_<V>.txt  chiusura.txt
+  calcoli/     verifica_calcoli.py  esito.txt  risultati.json  (laboratorio: dati e analisi)
+  controlli/   check_<V>.txt  lint_<V>.txt  ricette_<V>.txt  confronta_<V1>_<V2>.txt  stato.txt  testo_<V>.txt  chiusura.txt
   consegne/<V>/        S01.pdf o cartella S01/                          (codici, nomi oscurati)
   correzioni/<V>/      correzioni.json (argomento, classe, data)  schede/S01.pdf  fascicolo/  note_correzione.md
                        (feedback senza punteggi né voti, solo codici)
@@ -45,12 +45,14 @@ NN_NOME/
 | `correttore`, `rigenera-correttore` | `registri/`, `controlli/check_<V>.txt` |
 | `genera-correttore` | `correttori/` |
 | `stato`, `confronta`, `copertura` | `controlli/`, `registri/copertura_<V>.json` |
-| `verifica-calcoli` | `calcoli/` |
+| `verifica-calcoli`, `risultati-correttore` | `calcoli/`, `controlli/lint_<V>.txt`, `controlli/ricette_<V>.txt` |
 | `compila` | `prove/` o `correttori/`, `controlli/testo_<V>.txt` |
 | `correggi` | `correzioni/<V>/` |
 | `importa-punteggi` (prova) | `statistiche/<V>/` |
 | `statistiche`, `report-classe` | `statistiche/<V>/` |
 | `chiudi-prova` | `_storico/`, `controlli/chiusura.txt` |
+| `analisi-registro` | `_registro/<CM>/` (radice, non una cartella `NN_NOME`) |
+| `recupero-personalizzato` | `_registro/<CM>/` (gruppi, fonti); le prove in una cartella `NN_RECUPERO_<CM>` (`recupero`, versioni `REC1`...) |
 
 ## 3. Percorso quiz (`tipo: quiz`)
 
@@ -87,6 +89,7 @@ radice/
   _banca/banca.xlsx                                  banca delle domande dei quiz
   _storico/storico.csv  storico.xlsx                 aggiornati da `chiudi-prova`
   _sintesi/                                          sintesi stampabile del flusso (`aiuto`)
+  _registro/<CM>/                                    analisi del registro online di una classe-materia (`analisi-registro`): registro.csv  digest.json  testi.json  analisi.xlsx  insufficienti.xlsx  gruppi_recupero.json  fonti_recupero.json  nomi.json  (una riga per alunno: .gitignore esclude tutto)
 ```
 
 Nella radice ci sono solo cartelle `NN_NOME` e cartelle che iniziano con `_`. Una prova già esistente, chiamata diversamente, resta com'è finché il docente non chiede `migra`: proponi la numerazione solo per le nuove.

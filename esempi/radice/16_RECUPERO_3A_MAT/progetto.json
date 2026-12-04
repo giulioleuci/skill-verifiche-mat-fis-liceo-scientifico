@@ -1,0 +1,35 @@
+{
+  "schema": 2,
+  "tipo": "prova",
+  "origine": "generata",
+  "nome": "RECUPERO_3A_MAT",
+  "fase": "nuova",
+  "preferenze": {},
+  "versioni": {
+    "REC1": {
+      "durata_minuti": 90,
+      "font": "Palatino",
+      "fase": "nuova"
+    },
+    "REC2": {
+      "durata_minuti": 90,
+      "font": "Palatino",
+      "fase": "nuova"
+    },
+    "REC3": {
+      "durata_minuti": 90,
+      "font": "Palatino",
+      "fase": "nuova"
+    },
+    "REC4": {
+      "durata_minuti": 90,
+      "font": "Palatino",
+      "fase": "nuova"
+    },
+    "REC5": {
+      "durata_minuti": 90,
+      "font": "Palatino",
+      "fase": "nuova"
+    }
+  }
+}

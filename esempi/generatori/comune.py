@@ -27,6 +27,8 @@ def prepara(nome, tipo, importata=False, pulisci=()):
     for x in c.iterdir():  # niente cartelle fuori schema lasciate da esecuzioni precedenti
         if x.is_dir() and x.name not in attese:
             shutil.rmtree(x)
+    for s in attese:  # le cartelle vuote non stanno in git
+        (c / s).mkdir(exist_ok=True)
     (c / ".gitignore").write_text(COMMENTO, encoding="utf-8")
     for s in pulisci:
         shutil.rmtree(c / s, ignore_errors=True)

@@ -1,0 +1,37 @@
+{
+ "lab.a": {
+  "tex": "\\SI{4.05 +- 0.09}{s^2/m}",
+  "tipo": "num",
+  "valore": 4.048178688501099
+ },
+ "lab.b": {
+  "tex": "\\SI{-0.01 +- 0.05}{s^2}",
+  "tipo": "num",
+  "valore": -0.006752957375798182
+ },
+ "lab.chi2": {
+  "tex": "\\num{0.11}",
+  "tipo": "num",
+  "valore": 0.11015028660334564
+ },
+ "lab.g": {
+  "tex": "\\SI{9.8 +- 0.2}{m/s^2}",
+  "tipo": "num",
+  "valore": 9.752143035705505
+ },
+ "lab.g_noto": {
+  "tex": "\\SI{9.81}{m/s^2}",
+  "tipo": "num",
+  "valore": 9.81
+ },
+ "lab.grafico": {
+  "tex": "\\begin{tikzpicture}\\begin{axis}[width=0.9\\linewidth,height=6.5cm,grid=both,xlabel={$L\\,(\\mathrm{m})$},ylabel={$T^2\\,(\\mathrm{s^2})$},\nscaled ticks=false,/pgf/number format/use comma,/pgf/number format/1000 sep={}]\n\\addplot+[only marks,error bars/.cd,y dir=both,y explicit] coordinates {(0.2,0.81) +- (0,0.036) (0.4,1.5876) +- (0,0.0504) (0.6,2.4336) +- (0,0.0624) (0.8,3.24) +- (0,0.072) (1,4.0401) +- (0,0.0804)};\n\\addplot[no marks,thick,domain=0.16:1.04] {4.04818*x+(-0.00675296)};\n\\end{axis}\\end{tikzpicture}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "lab.z": {
+  "tex": "\\num{0.27}",
+  "tipo": "num",
+  "valore": 0.26868204437252735
+ }
+}

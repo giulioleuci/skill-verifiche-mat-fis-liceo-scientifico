@@ -17,7 +17,8 @@ from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(QUI / "generatori"))
-from comune import PY, RADICE, SCRIPTS, SKILL, prepara, script, verifica  # noqa: E402
+from comune import COMMENTO, PY, RADICE, SCRIPTS, SKILL, prepara, script, verifica  # noqa: E402
+import recupero_blocchi  # noqa: E402
 
 E1, E2, E3, E4 = (RADICE / n for n in ("01_VERIFICA_RETTE", "02_RECUPERO_RETTE", "03_VERIFICA_FISICA_URTI", "04_LABORATORIO_PENDOLO"))
 
@@ -74,7 +75,7 @@ def es01():
     for f in k.glob("*"):
         f.unlink()
     shutil.copy(r / "evidenze_A.json", r / "evidenze_A_FLAT.json")  # lo stesso contenuto in layout flat
-    run(PY, E1 / "calcoli/verifica_calcoli.py", out=E1 / "calcoli/esito.txt")
+    script("calcoli.py", "esegui", E1)  # calcoli/esito.txt e calcoli/risultati.json
     # versione A: prima revisione (A_REV1), poi modifica del docente (nota + massimi) con `update`
     registro("write", E1, "A_REV1", "--classe", "medio")
     shutil.copy(r / "registro_A_REV1.xlsx", r / "registro_A.xlsx")
@@ -100,6 +101,9 @@ def es01():
         if t.stem == "prova_A_DSA":  # font non installato: solo sorgente (vedi LIMITI.md)
             continue
         compila(t)
+    script("calcoli.py", "applica", E1, "A")  # \ris{chiave} del correttore e dello svolgimento -> valori di risultati.json
+    script("calcoli.py", "lint", E1, "A")  # numeri senza origine nei calcoli: exit 1
+    script("calcoli.py", "ricette", E1, "A")  # controlli/ricette_A.txt: ricetta per ogni argomento delle evidenze
     compila(E1 / "correttori/correttore_A.tex")
     compila(E1 / "correttori/svolgimento_A.tex")
     run("pdftotext", "-layout", E1 / "prove/prova_A.pdf", k / "testo_A.txt")
@@ -117,19 +121,49 @@ def es02():
 def es03():
     c = prepara("03_VERIFICA_FISICA_URTI", "prova")
     versione(c, "A", 100, "Palatino")
-    run(PY, c / "calcoli/verifica_calcoli.py", out=c / "calcoli/esito.txt")
+    script("calcoli.py", "esegui", c)
     (c / "registri/registro_A.xlsx").unlink(missing_ok=True)
     registro("write", c, "A", "--classe", "medio")
     registro("check", c, "A", "--classe", "medio", out=c / "controlli/check_A.txt")
+    script("calcoli.py", "applica", c, "A"); script("calcoli.py", "lint", c, "A")
     compila(c / "prove/prova_A.tex"); compila(c / "correttori/correttore_A.tex")
+    script("calcoli.py", "costanti", out=c / "controlli/costanti.txt")  # fonte unica delle costanti
     verifica(c)
 
 
 def es04():
     c = prepara("04_LABORATORIO_PENDOLO", "prova")
     versione(c, "A", 100, "Palatino")
-    run(PY, c / "calcoli/analisi_pendolo.py", out=c / "calcoli/esito.txt")
+    script("calcoli.py", "esegui", c)
+    script("calcoli.py", "applica", c, "A"); script("calcoli.py", "lint", c, "A")
     compila(c / "prove/prova_A.tex"); compila(c / "correttori/correttore_A.tex")
+    verifica(c)
+
+
+def es_registro():
+    """analisi-registro e recupero-personalizzato: CSV anonimo di 3A_MAT -> _registro/3A_MAT/ e una versione REC<n> per gruppo di argomenti in 16_RECUPERO_3A_MAT."""
+    d = RADICE / "_registro/3A_MAT"
+    shutil.rmtree(d, ignore_errors=True)
+    d.mkdir(parents=True)
+    shutil.copy(QUI / "generatori/testi_3A_MAT.json", d / "testi.json")  # testi scritti dall'LLM dal digest.json (qui scritti a mano)
+    reg = lambda *a: script("registro_online.py", *a, "--radice", RADICE)
+    reg("analizza", "3A_MAT", QUI / "generatori/registro_3A_MAT.csv", "--nome", "diseq_sistemi=Disequazioni e sistemi di disequazioni")
+    reg("gruppi", "3A_MAT")
+    reg("fonti", "3A_MAT")
+    (d / ".gitignore").write_text(COMMENTO, encoding="utf-8")
+    c = prepara("16_RECUPERO_3A_MAT", "prova", pulisci=("prove",))
+    base = (E2 / "prove/prova_REC.tex").read_text(encoding="utf-8")
+    testa, resto = base.split("\\begin{questions}")
+    coda = resto.split("\\end{questions}")[1].split("\\grigliarecupero{")[0]
+    for g in json.loads((d / "gruppi_recupero.json").read_text(encoding="utf-8")):
+        v = g["versione"]
+        blocchi = recupero_blocchi.esercizi(g["argomenti"])
+        domande = "".join(f"\\question {e}\n" for _, es in blocchi for e in es)
+        griglia = "".join(f"\\linearecupero{{{recupero_blocchi.BLOCCHI[a][0]}}}\n" for a, _ in blocchi)
+        versione(c, v, recupero_blocchi.TOTALE)
+        (c / f"prove/prova_{v}.tex").write_text(f"{testa}\\begin{{questions}}\n{domande}\\end{{questions}}{coda}\\grigliarecupero{{\n{griglia}}}\n\\end{{document}}\n", encoding="utf-8")
+        compila(c / f"prove/prova_{v}.tex")
+    script("calcoli.py", "esegui", c)
     verifica(c)
 
 
@@ -159,7 +193,7 @@ def copertura_comandi():
 
 
 if __name__ == "__main__":
-    for f in (es01, es02, es03, es04, altri, copertura_comandi):
+    for f in (es01, es02, es03, es04, es_registro, altri, copertura_comandi):
         f(); print(f.__name__, "ok")
     for p in QUI.rglob("*"):  # file ausiliari LaTeX e cache
         if p.suffix in (".aux", ".log", ".out", ".toc") or p.name == "__pycache__":

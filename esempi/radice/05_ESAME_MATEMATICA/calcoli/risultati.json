@@ -1,0 +1,27 @@
+{
+ "m.area": {
+  "tex": "\\num{0.264}",
+  "tipo": "num",
+  "valore": 0.26424111765711533
+ },
+ "m.f2": {
+  "tex": "\\num{0.271}",
+  "tipo": "num",
+  "valore": 0.2706705664732254
+ },
+ "m.f3": {
+  "tex": "\\num{0.149}",
+  "tipo": "num",
+  "valore": 0.14936120510359183
+ },
+ "m.grafico": {
+  "tex": "\\begin{tikzpicture}\\begin{axis}[width=0.7\\linewidth,height=5cm,axis lines=middle,xlabel={$x$},ylabel={$y$},ymin=-1.2,ymax=0.7,trig format plots=rad,unbounded coords=jump,samples=300,restrict y to domain=-50:50,/pgf/number format/use comma]\n\\addplot[thick,domain=-1:6] {x*exp(-x)};\n\\node[circle,fill,inner sep=1.5pt,label={above:massimo}] at (axis cs:1,0.367879) {};\n\\node[circle,fill,inner sep=1.5pt,label={above:flesso}] at (axis cs:2,0.270671) {};\n\\end{axis}\\end{tikzpicture}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "m.max": {
+  "tex": "\\num{0.37}",
+  "tipo": "num",
+  "valore": 0.36787944117144233
+ }
+}

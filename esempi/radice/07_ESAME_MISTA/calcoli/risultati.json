@@ -1,0 +1,57 @@
+{
+ "m.g": {
+  "tex": "\\SI{9.81}{m/s^2}",
+  "tipo": "num",
+  "valore": 9.81
+ },
+ "m.libera": {
+  "tex": "\\SI{4.9}{m}",
+  "tipo": "num",
+  "valore": 4.905
+ },
+ "m.s1": {
+  "tex": "\\SI{1.85}{m}",
+  "tipo": "num",
+  "valore": 1.8506047760936553
+ },
+ "m.tau": {
+  "tex": "\\SI{0.25}{s}",
+  "tipo": "num",
+  "valore": 0.25
+ },
+ "m.tol": {
+  "tex": "\\SI{0.01}{m/s}",
+  "tipo": "num",
+  "valore": 0.01
+ },
+ "m.v1": {
+  "tex": "\\num{0.81}",
+  "tipo": "num",
+  "valore": 0.8085400870975945
+ },
+ "m.v2": {
+  "tex": "\\num{1.35}",
+  "tipo": "num",
+  "valore": 1.3505207155025143
+ },
+ "m.v3": {
+  "tex": "\\num{1.96}",
+  "tipo": "num",
+  "valore": 1.9573487896181079
+ },
+ "m.v4": {
+  "tex": "\\num{2.23}",
+  "tipo": "num",
+  "valore": 2.2300142195577157
+ },
+ "m.v5": {
+  "tex": "\\num{2.35}",
+  "tipo": "num",
+  "valore": 2.352530694743057
+ },
+ "m.vl": {
+  "tex": "\\SI{2.45}{m/s}",
+  "tipo": "num",
+  "valore": 2.4525
+ }
+}

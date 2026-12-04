@@ -1,0 +1,12 @@
+$\SI{240}{km/h}$	moltiplica spazio e tempo
+$\SI{30}{km/h}$	dimezza il risultato
+$\SI{122}{km/h}$	somma spazio e tempo
+$\SI{450}{km/h}$	moltiplica spazio e tempo
+$\SI{25}{km/h}$	dimezza il risultato
+$\SI{153}{km/h}$	somma spazio e tempo
+$\SI{50}{m/s}$	usa il quadrato del tempo
+$\SI{2.5}{m/s}$	divide il tempo per l'accelerazione
+$\SI{7}{m/s}$	somma accelerazione e tempo
+$\SI{50}{m}$	dimentica il fattore 1/2
+$\SI{10}{m}$	usa $at$ al posto di $at^2/2$
+$\SI{12.5}{m}$	dimentica l'accelerazione

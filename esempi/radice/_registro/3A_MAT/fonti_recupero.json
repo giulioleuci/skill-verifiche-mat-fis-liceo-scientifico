@@ -1,0 +1,551 @@
+{
+  "per_argomento": {
+    "Retta": [
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E01",
+        "Esercizio": 1,
+        "Punto/gruppo": "a",
+        "Indicatore": "ANA",
+        "Livello": "1",
+        "Max": 40,
+        "Descrizione evidenza": "Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E02",
+        "Esercizio": 1,
+        "Punto/gruppo": "a",
+        "Indicatore": "SVI",
+        "Livello": "1",
+        "Max": 60,
+        "Descrizione evidenza": "Ricava l'equazione della retta AB"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E08",
+        "Esercizio": 1,
+        "Punto/gruppo": "c",
+        "Indicatore": "ANA",
+        "Livello": "2",
+        "Max": 40,
+        "Descrizione evidenza": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E09",
+        "Esercizio": 1,
+        "Punto/gruppo": "c",
+        "Indicatore": "SVI",
+        "Livello": "2",
+        "Max": 60,
+        "Descrizione evidenza": "Scrive la parallela e ne calcola l'intersezione con l'asse x"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E10",
+        "Esercizio": 2,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ANA",
+        "Livello": "1",
+        "Max": 50,
+        "Descrizione evidenza": "Traduce la perpendicolarità nella condizione sui coefficienti angolari"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E11",
+        "Esercizio": 2,
+        "Punto/gruppo": "intero",
+        "Indicatore": "SVI",
+        "Livello": "2",
+        "Max": 70,
+        "Descrizione evidenza": "Risolve per k ed esamina il caso della retta verticale"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E12",
+        "Esercizio": 3,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ANA",
+        "Livello": "2A",
+        "Max": 50,
+        "Descrizione evidenza": "Individua punto medio e coefficiente angolare perpendicolare per l'asse"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E13",
+        "Esercizio": 3,
+        "Punto/gruppo": "intero",
+        "Indicatore": "SVI",
+        "Livello": "2A",
+        "Max": 100,
+        "Descrizione evidenza": "Scrive l'equazione dell'asse del segmento"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E14",
+        "Esercizio": 3,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ARG",
+        "Livello": "3",
+        "Max": 50,
+        "Descrizione evidenza": "Verifica con un punto dell'asse l'equidistanza dagli estremi"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E18",
+        "Esercizio": "Intero elaborato",
+        "Punto/gruppo": "Intero elaborato",
+        "Indicatore": "COM",
+        "Livello": "1",
+        "Max": 60,
+        "Descrizione evidenza": "Usa notazione, unità di misura e passaggi ordinati e leggibili"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E01",
+        "Esercizio": 1,
+        "Punto/gruppo": "a",
+        "Indicatore": "ANA",
+        "Livello": "1",
+        "Max": 40,
+        "Descrizione evidenza": "Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E02",
+        "Esercizio": 1,
+        "Punto/gruppo": "a",
+        "Indicatore": "SVI",
+        "Livello": "1",
+        "Max": 60,
+        "Descrizione evidenza": "Ricava l'equazione della retta AB"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E08",
+        "Esercizio": 1,
+        "Punto/gruppo": "c",
+        "Indicatore": "ANA",
+        "Livello": "2",
+        "Max": 40,
+        "Descrizione evidenza": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E09",
+        "Esercizio": 1,
+        "Punto/gruppo": "c",
+        "Indicatore": "SVI",
+        "Livello": "2",
+        "Max": 60,
+        "Descrizione evidenza": "Scrive la parallela e ne calcola l'intersezione con l'asse x"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E10",
+        "Esercizio": 2,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ANA",
+        "Livello": "1",
+        "Max": 50,
+        "Descrizione evidenza": "Traduce la perpendicolarità nella condizione sui coefficienti angolari"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E11",
+        "Esercizio": 2,
+        "Punto/gruppo": "intero",
+        "Indicatore": "SVI",
+        "Livello": "2",
+        "Max": 70,
+        "Descrizione evidenza": "Risolve per k ed esamina il caso della retta verticale"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E12",
+        "Esercizio": 3,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ANA",
+        "Livello": "2A",
+        "Max": 50,
+        "Descrizione evidenza": "Individua punto medio e coefficiente angolare perpendicolare per l'asse"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E13",
+        "Esercizio": 3,
+        "Punto/gruppo": "intero",
+        "Indicatore": "SVI",
+        "Livello": "2A",
+        "Max": 100,
+        "Descrizione evidenza": "Scrive l'equazione dell'asse del segmento"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E14",
+        "Esercizio": 3,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ARG",
+        "Livello": "3",
+        "Max": 50,
+        "Descrizione evidenza": "Verifica con un punto dell'asse l'equidistanza dagli estremi"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E18",
+        "Esercizio": "Intero elaborato",
+        "Punto/gruppo": "Intero elaborato",
+        "Indicatore": "COM",
+        "Livello": "1",
+        "Max": 60,
+        "Descrizione evidenza": "Usa notazione, unità di misura e passaggi ordinati e leggibili"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E01",
+        "Esercizio": 1,
+        "Punto/gruppo": "a",
+        "Indicatore": "ANA",
+        "Livello": "1",
+        "Max": 40,
+        "Descrizione evidenza": "Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E02",
+        "Esercizio": 1,
+        "Punto/gruppo": "a",
+        "Indicatore": "SVI",
+        "Livello": "1",
+        "Max": 60,
+        "Descrizione evidenza": "Ricava l'equazione della retta AB"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E08",
+        "Esercizio": 1,
+        "Punto/gruppo": "c",
+        "Indicatore": "ANA",
+        "Livello": "2",
+        "Max": 40,
+        "Descrizione evidenza": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E09",
+        "Esercizio": 1,
+        "Punto/gruppo": "c",
+        "Indicatore": "SVI",
+        "Livello": "2",
+        "Max": 60,
+        "Descrizione evidenza": "Scrive la parallela e ne calcola l'intersezione con l'asse x"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E10",
+        "Esercizio": 2,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ANA",
+        "Livello": "1",
+        "Max": 50,
+        "Descrizione evidenza": "Traduce la perpendicolarità nella condizione sui coefficienti angolari"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E11",
+        "Esercizio": 2,
+        "Punto/gruppo": "intero",
+        "Indicatore": "SVI",
+        "Livello": "2",
+        "Max": 70,
+        "Descrizione evidenza": "Risolve per k ed esamina il caso della retta verticale"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E12",
+        "Esercizio": 3,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ANA",
+        "Livello": "2A",
+        "Max": 50,
+        "Descrizione evidenza": "Individua punto medio e coefficiente angolare perpendicolare per l'asse"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E13",
+        "Esercizio": 3,
+        "Punto/gruppo": "intero",
+        "Indicatore": "SVI",
+        "Livello": "2A",
+        "Max": 100,
+        "Descrizione evidenza": "Scrive l'equazione dell'asse del segmento"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E14",
+        "Esercizio": 3,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ARG",
+        "Livello": "3",
+        "Max": 50,
+        "Descrizione evidenza": "Verifica con un punto dell'asse l'equidistanza dagli estremi"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E18",
+        "Esercizio": "Intero elaborato",
+        "Punto/gruppo": "Intero elaborato",
+        "Indicatore": "COM",
+        "Livello": "1",
+        "Max": 60,
+        "Descrizione evidenza": "Usa notazione, unità di misura e passaggi ordinati e leggibili"
+      }
+    ],
+    "Fasci di rette": [
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E15",
+        "Esercizio": 4,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ANA",
+        "Livello": "2A",
+        "Max": 60,
+        "Descrizione evidenza": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E16",
+        "Esercizio": 4,
+        "Punto/gruppo": "intero",
+        "Indicatore": "SVI",
+        "Livello": "2",
+        "Max": 80,
+        "Descrizione evidenza": "Determina centro, retta per il punto dato e parallela all'asse x"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "A",
+        "ID evidenza": "E17",
+        "Esercizio": 4,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ARG",
+        "Livello": "3",
+        "Max": 50,
+        "Descrizione evidenza": "Spiega perché la prima generatrice non è ottenibile per alcun k"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E15",
+        "Esercizio": 4,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ANA",
+        "Livello": "2A",
+        "Max": 60,
+        "Descrizione evidenza": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E16",
+        "Esercizio": 4,
+        "Punto/gruppo": "intero",
+        "Indicatore": "SVI",
+        "Livello": "2",
+        "Max": 80,
+        "Descrizione evidenza": "Determina centro, retta per il punto dato e parallela all'asse x"
+      },
+      {
+        "cartella": "01_VERIFICA_RETTE",
+        "versione": "B",
+        "ID evidenza": "E17",
+        "Esercizio": 4,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ARG",
+        "Livello": "3",
+        "Max": 50,
+        "Descrizione evidenza": "Spiega perché la prima generatrice non è ottenibile per alcun k"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E15",
+        "Esercizio": 4,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ANA",
+        "Livello": "2A",
+        "Max": 60,
+        "Descrizione evidenza": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E16",
+        "Esercizio": 4,
+        "Punto/gruppo": "intero",
+        "Indicatore": "SVI",
+        "Livello": "2",
+        "Max": 80,
+        "Descrizione evidenza": "Determina centro, retta per il punto dato e parallela all'asse x"
+      },
+      {
+        "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+        "versione": "A",
+        "ID evidenza": "E17",
+        "Esercizio": 4,
+        "Punto/gruppo": "intero",
+        "Indicatore": "ARG",
+        "Livello": "3",
+        "Max": 50,
+        "Descrizione evidenza": "Spiega perché la prima generatrice non è ottenibile per alcun k"
+      }
+    ]
+  },
+  "senza_corrispondenza": [
+    "Disequazioni e sistemi di disequazioni",
+    "Retta nel piano in forma parametrica"
+  ],
+  "argomenti_dei_registri": [
+    {
+      "cartella": "01_VERIFICA_RETTE",
+      "versione": "A",
+      "sigla": "distanza_punto_retta",
+      "nome": "Distanza punto-retta e semipiani"
+    },
+    {
+      "cartella": "01_VERIFICA_RETTE",
+      "versione": "A",
+      "sigla": "fasci_rette",
+      "nome": "Fasci di rette"
+    },
+    {
+      "cartella": "01_VERIFICA_RETTE",
+      "versione": "A",
+      "sigla": "retta_analitica",
+      "nome": "Retta"
+    },
+    {
+      "cartella": "01_VERIFICA_RETTE",
+      "versione": "B",
+      "sigla": "distanza_punto_retta",
+      "nome": "Distanza punto-retta e semipiani"
+    },
+    {
+      "cartella": "01_VERIFICA_RETTE",
+      "versione": "B",
+      "sigla": "fasci_rette",
+      "nome": "Fasci di rette"
+    },
+    {
+      "cartella": "01_VERIFICA_RETTE",
+      "versione": "B",
+      "sigla": "retta_analitica",
+      "nome": "Retta"
+    },
+    {
+      "cartella": "03_VERIFICA_FISICA_URTI",
+      "versione": "A",
+      "sigla": "conservazione_energia_mecc",
+      "nome": "Conservazione dell'energia meccanica"
+    },
+    {
+      "cartella": "03_VERIFICA_FISICA_URTI",
+      "versione": "A",
+      "sigla": "urti_qdm",
+      "nome": "Urti e conservazione della quantità di moto"
+    },
+    {
+      "cartella": "05_ESAME_MATEMATICA",
+      "versione": "A",
+      "sigla": "continuita_asintoti",
+      "nome": "Continuità e asintoti"
+    },
+    {
+      "cartella": "05_ESAME_MATEMATICA",
+      "versione": "A",
+      "sigla": "integrale_definito",
+      "nome": "Integrale definito e impropri"
+    },
+    {
+      "cartella": "05_ESAME_MATEMATICA",
+      "versione": "A",
+      "sigla": "studio_funzione",
+      "nome": "Studio di funzione"
+    },
+    {
+      "cartella": "06_ESAME_FISICA",
+      "versione": "A",
+      "sigla": "lab1_hooke",
+      "nome": "Verifica della legge di Hooke"
+    },
+    {
+      "cartella": "06_ESAME_FISICA",
+      "versione": "A",
+      "sigla": "moto_armonico",
+      "nome": "Moto armonico"
+    },
+    {
+      "cartella": "07_ESAME_MISTA",
+      "versione": "A",
+      "sigla": "eq_diff",
+      "nome": "Equazioni differenziali"
+    },
+    {
+      "cartella": "07_ESAME_MISTA",
+      "versione": "A",
+      "sigla": "integrale_definito",
+      "nome": "Integrale definito e impropri"
+    },
+    {
+      "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+      "versione": "A",
+      "sigla": "distanza_punto_retta",
+      "nome": "Distanza punto-retta e semipiani"
+    },
+    {
+      "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+      "versione": "A",
+      "sigla": "fasci_rette",
+      "nome": "Fasci di rette"
+    },
+    {
+      "cartella": "14_VERIFICA_RETTE_IMPORTATA",
+      "versione": "A",
+      "sigla": "retta_analitica",
+      "nome": "Retta"
+    }
+  ]
+}
