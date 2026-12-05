@@ -79,6 +79,8 @@ def leggi(path):
         if t == "Scritto":
             prove[i] = {"titolo": r[2], "data": r[6], "peso": num(r[7]), "voto": [None] * n}
         elif t == "Evidenza":
+            if r[5] and not re.fullmatch(r"[A-Za-z0-9_]+", r[5]):
+                sys.exit(f"Argomento {r[5]!r} non valido: solo la sigla della scheda (lettere, cifre, underscore)")
             evid.append({"prova": i, "ind": r[4], "arg": r[5], "peso": num(r[8]), "q": v})
         elif t == "Voto finale":
             prove[i]["voto"] = v
@@ -156,6 +158,10 @@ def foglio(wb, titolo, righe, intest):
     ws.append(intest)
     for r in righe:
         ws.append(r)
+    for row in ws.iter_rows(min_row=2):  # testi del CSV: niente formule (=, +, -, @) nelle celle
+        for c in row:
+            if isinstance(c.value, str) and c.value[:1] in "=+-@\t\r":
+                c.data_type = "s"
     for c in ws[1]:
         c.font, c.fill = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor="1C1C1C")
         c.alignment = Alignment(wrap_text=True, vertical="center")

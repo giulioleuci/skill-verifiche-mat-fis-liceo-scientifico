@@ -15,272 +15,14 @@
  },
  "varianti": [
   {
-   "codice": "4VCT",
-   "domande": [
-    {
-     "n": 1,
-     "foglio": "D01",
-     "riga": 2,
-     "testo": "Un'auto percorre $\\SI{120}{km}$ in $\\SI{2}{h}$. La velocità media è:",
-     "corretta": "B",
-     "colonne": 2,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": "ANA",
-     "arg": "cinematica_mru",
-     "alternative": [
-      "$\\SI{240}{km/h}$",
-      "$\\SI{60}{km/h}$",
-      "$\\SI{122}{km/h}$",
-      "$\\SI{30}{km/h}$"
-     ]
-    },
-    {
-     "n": 2,
-     "foglio": "D06",
-     "riga": 2,
-     "testo": "Un grafico velocità-tempo è una retta orizzontale: il moto è:",
-     "corretta": "A",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": "COM",
-     "arg": "cinematica_mrua",
-     "alternative": [
-      "uniforme",
-      "fermo",
-      "circolare",
-      "uniformemente accelerato"
-     ]
-    },
-    {
-     "n": 3,
-     "foglio": "D02",
-     "riga": 2,
-     "testo": "Un corpo parte da fermo con accelerazione $\\SI{2}{m/s^2}$. Dopo $\\SI{5}{s}$ la velocità è:",
-     "corretta": "A",
-     "colonne": 2,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": "SVI",
-     "arg": "cinematica_mrua",
-     "alternative": [
-      "$\\SI{10}{m/s}$",
-      "$\\SI{7}{m/s}$",
-      "$\\SI{2.5}{m/s}$",
-      "$\\SI{50}{m/s}$"
-     ]
-    },
-    {
-     "n": 4,
-     "foglio": "D05",
-     "riga": 2,
-     "testo": "Quale grandezza si misura in $\\si{m/s^2}$?",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": "ANA",
-     "arg": "cinematica_mrua",
-     "alternative": [
-      "la velocità",
-      "lo spostamento",
-      "la potenza",
-      "l'accelerazione"
-     ]
-    },
-    {
-     "n": 5,
-     "foglio": "D03",
-     "riga": 2,
-     "testo": "Con la stessa accelerazione $\\SI{2}{m/s^2}$ da fermo, lo spazio percorso in $\\SI{5}{s}$ è:",
-     "corretta": "A",
-     "colonne": 2,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": "SVI",
-     "arg": "cinematica_mrua",
-     "alternative": [
-      "$\\SI{25}{m}$",
-      "$\\SI{12.5}{m}$",
-      "$\\SI{10}{m}$",
-      "$\\SI{50}{m}$"
-     ]
-    },
-    {
-     "n": 6,
-     "foglio": "D04",
-     "riga": 2,
-     "testo": "Nel moto rettilineo uniforme il grafico spazio-tempo è:",
-     "corretta": "A",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": "ARG",
-     "arg": "cinematica_mru",
-     "alternative": [
-      "una retta inclinata",
-      "una retta orizzontale",
-      "una parabola",
-      "un'iperbole"
-     ]
-    }
-   ],
-   "foglio": {
-    "righe": 2,
-    "larg": 46,
-    "bolle": [
-     [
-      [
-       30,
-       72
-      ],
-      [
-       38,
-       72
-      ],
-      [
-       46,
-       72
-      ],
-      [
-       54,
-       72
-      ]
-     ],
-     [
-      [
-       30,
-       80
-      ],
-      [
-       38,
-       80
-      ],
-      [
-       46,
-       80
-      ],
-      [
-       54,
-       80
-      ]
-     ],
-     [
-      [
-       82,
-       72
-      ],
-      [
-       90,
-       72
-      ],
-      [
-       98,
-       72
-      ],
-      [
-       106,
-       72
-      ]
-     ],
-     [
-      [
-       82,
-       80
-      ],
-      [
-       90,
-       80
-      ],
-      [
-       98,
-       80
-      ],
-      [
-       106,
-       80
-      ]
-     ],
-     [
-      [
-       134,
-       72
-      ],
-      [
-       142,
-       72
-      ],
-      [
-       150,
-       72
-      ],
-      [
-       158,
-       72
-      ]
-     ],
-     [
-      [
-       134,
-       80
-      ],
-      [
-       142,
-       80
-      ],
-      [
-       150,
-       80
-      ],
-      [
-       158,
-       80
-      ]
-     ]
-    ],
-    "nome": [
-     20,
-     33,
-     138,
-     45
-    ],
-    "qr": [
-     150,
-     18,
-     190,
-     58
-    ],
-    "h": 101
-   }
-  },
-  {
-   "codice": "47TL",
+   "codice": "LSJS",
    "domande": [
     {
      "n": 1,
      "foglio": "D03",
      "riga": 2,
      "testo": "Con la stessa accelerazione $\\SI{2}{m/s^2}$ da fermo, lo spazio percorso in $\\SI{5}{s}$ è:",
-     "corretta": "D",
+     "corretta": "C",
      "colonne": 2,
      "punti": [
       4,
@@ -292,54 +34,12 @@
      "alternative": [
       "$\\SI{10}{m}$",
       "$\\SI{50}{m}$",
-      "$\\SI{12.5}{m}$",
-      "$\\SI{25}{m}$"
+      "$\\SI{25}{m}$",
+      "$\\SI{12.5}{m}$"
      ]
     },
     {
      "n": 2,
-     "foglio": "D05",
-     "riga": 2,
-     "testo": "Quale grandezza si misura in $\\si{m/s^2}$?",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": "ANA",
-     "arg": "cinematica_mrua",
-     "alternative": [
-      "lo spostamento",
-      "l'accelerazione",
-      "la potenza",
-      "la velocità"
-     ]
-    },
-    {
-     "n": 3,
-     "foglio": "D06",
-     "riga": 2,
-     "testo": "Un grafico velocità-tempo è una retta orizzontale: il moto è:",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": "COM",
-     "arg": "cinematica_mrua",
-     "alternative": [
-      "uniformemente accelerato",
-      "circolare",
-      "fermo",
-      "uniforme"
-     ]
-    },
-    {
-     "n": 4,
      "foglio": "D02",
      "riga": 2,
      "testo": "Un corpo parte da fermo con accelerazione $\\SI{2}{m/s^2}$. Dopo $\\SI{5}{s}$ la velocità è:",
@@ -360,11 +60,11 @@
      ]
     },
     {
-     "n": 5,
+     "n": 3,
      "foglio": "D04",
      "riga": 2,
      "testo": "Nel moto rettilineo uniforme il grafico spazio-tempo è:",
-     "corretta": "C",
+     "corretta": "B",
      "colonne": 1,
      "punti": [
       4,
@@ -375,17 +75,17 @@
      "arg": "cinematica_mru",
      "alternative": [
       "una retta orizzontale",
-      "un'iperbole",
       "una retta inclinata",
-      "una parabola"
+      "una parabola",
+      "un'iperbole"
      ]
     },
     {
-     "n": 6,
+     "n": 4,
      "foglio": "D01",
      "riga": 3,
      "testo": "Un treno percorre $\\SI{150}{km}$ in $\\SI{3}{h}$. La velocità media è:",
-     "corretta": "D",
+     "corretta": "A",
      "colonne": 2,
      "punti": [
       4,
@@ -395,10 +95,52 @@
      "ind": "ANA",
      "arg": "cinematica_mru",
      "alternative": [
-      "$\\SI{25}{km/h}$",
+      "$\\SI{50}{km/h}$",
       "$\\SI{153}{km/h}$",
-      "$\\SI{450}{km/h}$",
-      "$\\SI{50}{km/h}$"
+      "$\\SI{25}{km/h}$",
+      "$\\SI{450}{km/h}$"
+     ]
+    },
+    {
+     "n": 5,
+     "foglio": "D05",
+     "riga": 2,
+     "testo": "Quale grandezza si misura in $\\si{m/s^2}$?",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": "ANA",
+     "arg": "cinematica_mrua",
+     "alternative": [
+      "la velocità",
+      "lo spostamento",
+      "la potenza",
+      "l'accelerazione"
+     ]
+    },
+    {
+     "n": 6,
+     "foglio": "D06",
+     "riga": 2,
+     "testo": "Un grafico velocità-tempo è una retta orizzontale: il moto è:",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": "COM",
+     "arg": "cinematica_mrua",
+     "alternative": [
+      "circolare",
+      "uniforme",
+      "fermo",
+      "uniformemente accelerato"
      ]
     }
    ],
@@ -531,10 +273,52 @@
    }
   },
   {
-   "codice": "DYUD",
+   "codice": "D6PH",
    "domande": [
     {
      "n": 1,
+     "foglio": "D02",
+     "riga": 2,
+     "testo": "Un corpo parte da fermo con accelerazione $\\SI{2}{m/s^2}$. Dopo $\\SI{5}{s}$ la velocità è:",
+     "corretta": "B",
+     "colonne": 2,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": "SVI",
+     "arg": "cinematica_mrua",
+     "alternative": [
+      "$\\SI{2.5}{m/s}$",
+      "$\\SI{10}{m/s}$",
+      "$\\SI{50}{m/s}$",
+      "$\\SI{7}{m/s}$"
+     ]
+    },
+    {
+     "n": 2,
+     "foglio": "D06",
+     "riga": 2,
+     "testo": "Un grafico velocità-tempo è una retta orizzontale: il moto è:",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": "COM",
+     "arg": "cinematica_mrua",
+     "alternative": [
+      "fermo",
+      "uniforme",
+      "uniformemente accelerato",
+      "circolare"
+     ]
+    },
+    {
+     "n": 3,
      "foglio": "D04",
      "riga": 2,
      "testo": "Nel moto rettilineo uniforme il grafico spazio-tempo è:",
@@ -555,24 +339,240 @@
      ]
     },
     {
-     "n": 2,
-     "foglio": "D06",
+     "n": 4,
+     "foglio": "D05",
      "riga": 2,
-     "testo": "Un grafico velocità-tempo è una retta orizzontale: il moto è:",
-     "corretta": "B",
+     "testo": "Quale grandezza si misura in $\\si{m/s^2}$?",
+     "corretta": "C",
      "colonne": 1,
      "punti": [
       4,
       1,
       0
      ],
-     "ind": "COM",
+     "ind": "ANA",
      "arg": "cinematica_mrua",
      "alternative": [
-      "uniformemente accelerato",
-      "uniforme",
-      "fermo",
-      "circolare"
+      "la potenza",
+      "la velocità",
+      "l'accelerazione",
+      "lo spostamento"
+     ]
+    },
+    {
+     "n": 5,
+     "foglio": "D01",
+     "riga": 2,
+     "testo": "Un'auto percorre $\\SI{120}{km}$ in $\\SI{2}{h}$. La velocità media è:",
+     "corretta": "B",
+     "colonne": 2,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": "ANA",
+     "arg": "cinematica_mru",
+     "alternative": [
+      "$\\SI{122}{km/h}$",
+      "$\\SI{60}{km/h}$",
+      "$\\SI{30}{km/h}$",
+      "$\\SI{240}{km/h}$"
+     ]
+    },
+    {
+     "n": 6,
+     "foglio": "D03",
+     "riga": 2,
+     "testo": "Con la stessa accelerazione $\\SI{2}{m/s^2}$ da fermo, lo spazio percorso in $\\SI{5}{s}$ è:",
+     "corretta": "A",
+     "colonne": 2,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": "SVI",
+     "arg": "cinematica_mrua",
+     "alternative": [
+      "$\\SI{25}{m}$",
+      "$\\SI{12.5}{m}$",
+      "$\\SI{10}{m}$",
+      "$\\SI{50}{m}$"
+     ]
+    }
+   ],
+   "foglio": {
+    "righe": 2,
+    "larg": 46,
+    "bolle": [
+     [
+      [
+       30,
+       72
+      ],
+      [
+       38,
+       72
+      ],
+      [
+       46,
+       72
+      ],
+      [
+       54,
+       72
+      ]
+     ],
+     [
+      [
+       30,
+       80
+      ],
+      [
+       38,
+       80
+      ],
+      [
+       46,
+       80
+      ],
+      [
+       54,
+       80
+      ]
+     ],
+     [
+      [
+       82,
+       72
+      ],
+      [
+       90,
+       72
+      ],
+      [
+       98,
+       72
+      ],
+      [
+       106,
+       72
+      ]
+     ],
+     [
+      [
+       82,
+       80
+      ],
+      [
+       90,
+       80
+      ],
+      [
+       98,
+       80
+      ],
+      [
+       106,
+       80
+      ]
+     ],
+     [
+      [
+       134,
+       72
+      ],
+      [
+       142,
+       72
+      ],
+      [
+       150,
+       72
+      ],
+      [
+       158,
+       72
+      ]
+     ],
+     [
+      [
+       134,
+       80
+      ],
+      [
+       142,
+       80
+      ],
+      [
+       150,
+       80
+      ],
+      [
+       158,
+       80
+      ]
+     ]
+    ],
+    "nome": [
+     20,
+     33,
+     138,
+     45
+    ],
+    "qr": [
+     150,
+     18,
+     190,
+     58
+    ],
+    "h": 101
+   }
+  },
+  {
+   "codice": "XX8E",
+   "domande": [
+    {
+     "n": 1,
+     "foglio": "D05",
+     "riga": 2,
+     "testo": "Quale grandezza si misura in $\\si{m/s^2}$?",
+     "corretta": "A",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": "ANA",
+     "arg": "cinematica_mrua",
+     "alternative": [
+      "l'accelerazione",
+      "la potenza",
+      "lo spostamento",
+      "la velocità"
+     ]
+    },
+    {
+     "n": 2,
+     "foglio": "D04",
+     "riga": 2,
+     "testo": "Nel moto rettilineo uniforme il grafico spazio-tempo è:",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": "ARG",
+     "arg": "cinematica_mru",
+     "alternative": [
+      "una retta orizzontale",
+      "una parabola",
+      "un'iperbole",
+      "una retta inclinata"
      ]
     },
     {
@@ -590,60 +590,39 @@
      "ind": "SVI",
      "arg": "cinematica_mrua",
      "alternative": [
-      "$\\SI{12.5}{m}$",
       "$\\SI{10}{m}$",
+      "$\\SI{50}{m}$",
       "$\\SI{25}{m}$",
-      "$\\SI{50}{m}$"
+      "$\\SI{12.5}{m}$"
      ]
     },
     {
      "n": 4,
-     "foglio": "D01",
+     "foglio": "D06",
      "riga": 2,
-     "testo": "Un'auto percorre $\\SI{120}{km}$ in $\\SI{2}{h}$. La velocità media è:",
-     "corretta": "C",
-     "colonne": 2,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": "ANA",
-     "arg": "cinematica_mru",
-     "alternative": [
-      "$\\SI{30}{km/h}$",
-      "$\\SI{122}{km/h}$",
-      "$\\SI{60}{km/h}$",
-      "$\\SI{240}{km/h}$"
-     ]
-    },
-    {
-     "n": 5,
-     "foglio": "D05",
-     "riga": 2,
-     "testo": "Quale grandezza si misura in $\\si{m/s^2}$?",
-     "corretta": "D",
+     "testo": "Un grafico velocità-tempo è una retta orizzontale: il moto è:",
+     "corretta": "A",
      "colonne": 1,
      "punti": [
       4,
       1,
       0
      ],
-     "ind": "ANA",
+     "ind": "COM",
      "arg": "cinematica_mrua",
      "alternative": [
-      "la potenza",
-      "la velocità",
-      "lo spostamento",
-      "l'accelerazione"
+      "uniforme",
+      "circolare",
+      "uniformemente accelerato",
+      "fermo"
      ]
     },
     {
-     "n": 6,
+     "n": 5,
      "foglio": "D02",
      "riga": 2,
      "testo": "Un corpo parte da fermo con accelerazione $\\SI{2}{m/s^2}$. Dopo $\\SI{5}{s}$ la velocità è:",
-     "corretta": "D",
+     "corretta": "B",
      "colonne": 2,
      "punti": [
       4,
@@ -653,10 +632,31 @@
      "ind": "SVI",
      "arg": "cinematica_mrua",
      "alternative": [
-      "$\\SI{50}{m/s}$",
-      "$\\SI{2.5}{m/s}$",
       "$\\SI{7}{m/s}$",
-      "$\\SI{10}{m/s}$"
+      "$\\SI{10}{m/s}$",
+      "$\\SI{2.5}{m/s}$",
+      "$\\SI{50}{m/s}$"
+     ]
+    },
+    {
+     "n": 6,
+     "foglio": "D01",
+     "riga": 3,
+     "testo": "Un treno percorre $\\SI{150}{km}$ in $\\SI{3}{h}$. La velocità media è:",
+     "corretta": "A",
+     "colonne": 2,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": "ANA",
+     "arg": "cinematica_mru",
+     "alternative": [
+      "$\\SI{50}{km/h}$",
+      "$\\SI{450}{km/h}$",
+      "$\\SI{25}{km/h}$",
+      "$\\SI{153}{km/h}$"
      ]
     }
    ],

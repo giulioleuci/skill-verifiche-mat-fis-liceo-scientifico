@@ -10,14 +10,14 @@
  "pesi": null,
  "varianti": [
   {
-   "codice": "SZA7",
+   "codice": "VDS9",
    "domande": [
     {
      "n": 1,
-     "foglio": "q30",
+     "foglio": "q3",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=31$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "A",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=4$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "C",
      "colonne": 1,
      "punti": [
       4,
@@ -27,38 +27,17 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$93$ m",
-      "$34$ m",
-      "$155$ m",
-      "$62$ m"
+      "$8$ m",
+      "$7$ m",
+      "$12$ m",
+      "$20$ m"
      ]
     },
     {
      "n": 2,
-     "foglio": "q10",
+     "foglio": "q14",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=11$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$55$ m",
-      "$33$ m",
-      "$14$ m",
-      "$22$ m"
-     ]
-    },
-    {
-     "n": 3,
-     "foglio": "q5",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=6$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=15$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
      "corretta": "C",
      "colonne": 1,
      "punti": [
@@ -70,37 +49,16 @@
      "arg": "",
      "alternative": [
       "$30$ m",
-      "$9$ m",
-      "$18$ m",
-      "$12$ m"
+      "$75$ m",
+      "$45$ m",
+      "$18$ m"
      ]
     },
     {
-     "n": 4,
-     "foglio": "q4",
+     "n": 3,
+     "foglio": "q10",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=5$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$25$ m",
-      "$10$ m",
-      "$8$ m",
-      "$15$ m"
-     ]
-    },
-    {
-     "n": 5,
-     "foglio": "q24",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=25$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=11$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
      "corretta": "C",
      "colonne": 1,
      "punti": [
@@ -111,17 +69,59 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$50$ m",
-      "$28$ m",
-      "$75$ m",
-      "$125$ m"
+      "$14$ m",
+      "$22$ m",
+      "$33$ m",
+      "$55$ m"
+     ]
+    },
+    {
+     "n": 4,
+     "foglio": "q15",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=16$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$80$ m",
+      "$48$ m",
+      "$19$ m",
+      "$32$ m"
+     ]
+    },
+    {
+     "n": 5,
+     "foglio": "q29",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=30$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$33$ m",
+      "$60$ m",
+      "$150$ m",
+      "$90$ m"
      ]
     },
     {
      "n": 6,
-     "foglio": "q16",
+     "foglio": "q30",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=17$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=31$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
      "corretta": "D",
      "colonne": 1,
      "punti": [
@@ -132,18 +132,18 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$85$ m",
+      "$62$ m",
       "$34$ m",
-      "$20$ m",
-      "$51$ m"
+      "$155$ m",
+      "$93$ m"
      ]
     },
     {
      "n": 7,
-     "foglio": "q1",
+     "foglio": "q5",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=2$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "A",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=6$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
      "colonne": 1,
      "punti": [
       4,
@@ -153,59 +153,17 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$6$ m",
-      "$10$ m",
-      "$5$ m",
-      "$4$ m"
+      "$9$ m",
+      "$12$ m",
+      "$30$ m",
+      "$18$ m"
      ]
     },
     {
      "n": 8,
-     "foglio": "q9",
+     "foglio": "q16",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=10$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$13$ m",
-      "$50$ m",
-      "$20$ m",
-      "$30$ m"
-     ]
-    },
-    {
-     "n": 9,
-     "foglio": "q20",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=21$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$42$ m",
-      "$105$ m",
-      "$24$ m",
-      "$63$ m"
-     ]
-    },
-    {
-     "n": 10,
-     "foglio": "q22",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=23$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=17$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
      "corretta": "A",
      "colonne": 1,
      "punti": [
@@ -216,17 +174,17 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$69$ m",
-      "$46$ m",
-      "$115$ m",
-      "$26$ m"
+      "$51$ m",
+      "$34$ m",
+      "$20$ m",
+      "$85$ m"
      ]
     },
     {
-     "n": 11,
-     "foglio": "q3",
+     "n": 9,
+     "foglio": "q13",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=4$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=14$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
      "corretta": "D",
      "colonne": 1,
      "punti": [
@@ -237,14 +195,35 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$20$ m",
-      "$8$ m",
-      "$7$ m",
-      "$12$ m"
+      "$17$ m",
+      "$70$ m",
+      "$28$ m",
+      "$42$ m"
      ]
     },
     {
-     "n": 12,
+     "n": 10,
+     "foglio": "q24",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=25$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$28$ m",
+      "$75$ m",
+      "$125$ m",
+      "$50$ m"
+     ]
+    },
+    {
+     "n": 11,
      "foglio": "q12",
      "riga": 2,
      "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=13$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
@@ -258,14 +237,118 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$65$ m",
-      "$39$ m",
       "$16$ m",
-      "$26$ m"
+      "$39$ m",
+      "$26$ m",
+      "$65$ m"
+     ]
+    },
+    {
+     "n": 12,
+     "foglio": "q25",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=26$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$29$ m",
+      "$78$ m",
+      "$52$ m",
+      "$130$ m"
      ]
     },
     {
      "n": 13,
+     "foglio": "q23",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=24$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$27$ m",
+      "$120$ m",
+      "$48$ m",
+      "$72$ m"
+     ]
+    },
+    {
+     "n": 14,
+     "foglio": "q8",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=9$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$45$ m",
+      "$18$ m",
+      "$12$ m",
+      "$27$ m"
+     ]
+    },
+    {
+     "n": 15,
+     "foglio": "q1",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=2$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "C",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$10$ m",
+      "$4$ m",
+      "$6$ m",
+      "$5$ m"
+     ]
+    },
+    {
+     "n": 16,
+     "foglio": "q2",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=3$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "A",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$9$ m",
+      "$15$ m",
+      "$6$ m"
+     ]
+    },
+    {
+     "n": 17,
      "foglio": "q21",
      "riga": 2,
      "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=22$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
@@ -286,300 +369,7 @@
      ]
     },
     {
-     "n": 14,
-     "foglio": "q17",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=18$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$21$ m",
-      "$36$ m",
-      "$90$ m",
-      "$54$ m"
-     ]
-    },
-    {
-     "n": 15,
-     "foglio": "q15",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=16$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$32$ m",
-      "$48$ m",
-      "$19$ m",
-      "$80$ m"
-     ]
-    },
-    {
-     "n": 16,
-     "foglio": "q25",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=26$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "C",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$130$ m",
-      "$29$ m",
-      "$78$ m",
-      "$52$ m"
-     ]
-    },
-    {
-     "n": 17,
-     "foglio": "q2",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=3$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "C",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$15$ m",
-      "$6$ m",
-      "$9$ m"
-     ]
-    },
-    {
      "n": 18,
-     "foglio": "q19",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=20$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "A",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$60$ m",
-      "$100$ m",
-      "$40$ m",
-      "$23$ m"
-     ]
-    },
-    {
-     "n": 19,
-     "foglio": "q28",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=29$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$145$ m",
-      "$87$ m",
-      "$58$ m",
-      "$32$ m"
-     ]
-    },
-    {
-     "n": 20,
-     "foglio": "q27",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=28$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$140$ m",
-      "$84$ m",
-      "$31$ m",
-      "$56$ m"
-     ]
-    },
-    {
-     "n": 21,
-     "foglio": "q14",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=15$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$18$ m",
-      "$75$ m",
-      "$30$ m",
-      "$45$ m"
-     ]
-    },
-    {
-     "n": 22,
-     "foglio": "q8",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=9$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "C",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$12$ m",
-      "$18$ m",
-      "$27$ m",
-      "$45$ m"
-     ]
-    },
-    {
-     "n": 23,
-     "foglio": "q11",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=12$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$15$ m",
-      "$36$ m",
-      "$60$ m",
-      "$24$ m"
-     ]
-    },
-    {
-     "n": 24,
-     "foglio": "q26",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=27$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$54$ m",
-      "$81$ m",
-      "$135$ m",
-      "$30$ m"
-     ]
-    },
-    {
-     "n": 25,
-     "foglio": "q23",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=24$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$120$ m",
-      "$72$ m",
-      "$27$ m",
-      "$48$ m"
-     ]
-    },
-    {
-     "n": 26,
-     "foglio": "q29",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=30$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$150$ m",
-      "$90$ m",
-      "$60$ m",
-      "$33$ m"
-     ]
-    },
-    {
-     "n": 27,
-     "foglio": "q13",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=14$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "A",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$42$ m",
-      "$70$ m",
-      "$28$ m",
-      "$17$ m"
-     ]
-    },
-    {
-     "n": 28,
      "foglio": "q18",
      "riga": 2,
      "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=19$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
@@ -593,17 +383,17 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$95$ m",
+      "$38$ m",
       "$57$ m",
-      "$22$ m",
-      "$38$ m"
+      "$95$ m",
+      "$22$ m"
      ]
     },
     {
-     "n": 29,
-     "foglio": "q6",
+     "n": 19,
+     "foglio": "q28",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=7$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=29$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
      "corretta": "C",
      "colonne": 1,
      "punti": [
@@ -614,18 +404,39 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$35$ m",
-      "$10$ m",
-      "$21$ m",
-      "$14$ m"
+      "$145$ m",
+      "$58$ m",
+      "$87$ m",
+      "$32$ m"
      ]
     },
     {
-     "n": 30,
-     "foglio": "q7",
+     "n": 20,
+     "foglio": "q27",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=8$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "D",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=28$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "C",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$140$ m",
+      "$31$ m",
+      "$84$ m",
+      "$56$ m"
+     ]
+    },
+    {
+     "n": 21,
+     "foglio": "q19",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=20$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "C",
      "colonne": 1,
      "punti": [
       4,
@@ -636,9 +447,198 @@
      "arg": "",
      "alternative": [
       "$40$ m",
+      "$23$ m",
+      "$60$ m",
+      "$100$ m"
+     ]
+    },
+    {
+     "n": 22,
+     "foglio": "q11",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=12$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$24$ m",
+      "$36$ m",
+      "$15$ m",
+      "$60$ m"
+     ]
+    },
+    {
+     "n": 23,
+     "foglio": "q17",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=18$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$21$ m",
+      "$54$ m",
+      "$90$ m",
+      "$36$ m"
+     ]
+    },
+    {
+     "n": 24,
+     "foglio": "q6",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=7$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$14$ m",
+      "$10$ m",
+      "$35$ m",
+      "$21$ m"
+     ]
+    },
+    {
+     "n": 25,
+     "foglio": "q20",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=21$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$105$ m",
+      "$63$ m",
+      "$24$ m",
+      "$42$ m"
+     ]
+    },
+    {
+     "n": 26,
+     "foglio": "q26",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=27$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "C",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$30$ m",
+      "$54$ m",
+      "$81$ m",
+      "$135$ m"
+     ]
+    },
+    {
+     "n": 27,
+     "foglio": "q9",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=10$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "C",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$20$ m",
+      "$50$ m",
+      "$30$ m",
+      "$13$ m"
+     ]
+    },
+    {
+     "n": 28,
+     "foglio": "q4",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=5$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$10$ m",
+      "$8$ m",
+      "$25$ m",
+      "$15$ m"
+     ]
+    },
+    {
+     "n": 29,
+     "foglio": "q7",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=8$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
       "$16$ m",
-      "$11$ m",
-      "$24$ m"
+      "$24$ m",
+      "$40$ m",
+      "$11$ m"
+     ]
+    },
+    {
+     "n": 30,
+     "foglio": "q22",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=23$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$26$ m",
+      "$46$ m",
+      "$115$ m",
+      "$69$ m"
      ]
     }
    ],
@@ -928,10 +928,6 @@
       [
        98,
        112
-      ],
-      [
-       106,
-       112
       ]
      ],
      [
@@ -945,6 +941,10 @@
       ],
       [
        98,
+       120
+      ],
+      [
+       106,
        120
       ]
      ],
@@ -1199,34 +1199,13 @@
    }
   },
   {
-   "codice": "9P3M",
+   "codice": "QQJL",
    "domande": [
     {
      "n": 1,
-     "foglio": "q21",
+     "foglio": "q20",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=22$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "A",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$66$ m",
-      "$25$ m",
-      "$44$ m",
-      "$110$ m"
-     ]
-    },
-    {
-     "n": 2,
-     "foglio": "q22",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=23$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=21$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
      "corretta": "C",
      "colonne": 1,
      "punti": [
@@ -1237,122 +1216,17 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$46$ m",
-      "$26$ m",
-      "$69$ m",
-      "$115$ m"
-     ]
-    },
-    {
-     "n": 3,
-     "foglio": "q24",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=25$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "A",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$75$ m",
-      "$125$ m",
-      "$28$ m",
-      "$50$ m"
-     ]
-    },
-    {
-     "n": 4,
-     "foglio": "q1",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=2$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$5$ m",
-      "$6$ m",
-      "$4$ m",
-      "$10$ m"
-     ]
-    },
-    {
-     "n": 5,
-     "foglio": "q13",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=14$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$70$ m",
-      "$17$ m",
-      "$28$ m",
+      "$105$ m",
+      "$24$ m",
+      "$63$ m",
       "$42$ m"
      ]
     },
     {
-     "n": 6,
-     "foglio": "q12",
+     "n": 2,
+     "foglio": "q18",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=13$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "C",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$16$ m",
-      "$26$ m",
-      "$39$ m",
-      "$65$ m"
-     ]
-    },
-    {
-     "n": 7,
-     "foglio": "q27",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=28$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "C",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$31$ m",
-      "$56$ m",
-      "$84$ m",
-      "$140$ m"
-     ]
-    },
-    {
-     "n": 8,
-     "foglio": "q23",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=24$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=19$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
      "corretta": "A",
      "colonne": 1,
      "punti": [
@@ -1363,56 +1237,14 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$72$ m",
-      "$120$ m",
-      "$27$ m",
-      "$48$ m"
+      "$57$ m",
+      "$38$ m",
+      "$22$ m",
+      "$95$ m"
      ]
     },
     {
-     "n": 9,
-     "foglio": "q4",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=5$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$25$ m",
-      "$15$ m",
-      "$8$ m",
-      "$10$ m"
-     ]
-    },
-    {
-     "n": 10,
-     "foglio": "q29",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=30$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$150$ m",
-      "$90$ m",
-      "$33$ m",
-      "$60$ m"
-     ]
-    },
-    {
-     "n": 11,
+     "n": 3,
      "foglio": "q30",
      "riga": 2,
      "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=31$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
@@ -1427,159 +1259,13 @@
      "arg": "",
      "alternative": [
       "$93$ m",
+      "$155$ m",
       "$62$ m",
-      "$34$ m",
-      "$155$ m"
+      "$34$ m"
      ]
     },
     {
-     "n": 12,
-     "foglio": "q10",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=11$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "C",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$55$ m",
-      "$22$ m",
-      "$33$ m",
-      "$14$ m"
-     ]
-    },
-    {
-     "n": 13,
-     "foglio": "q28",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=29$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "C",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$58$ m",
-      "$32$ m",
-      "$87$ m",
-      "$145$ m"
-     ]
-    },
-    {
-     "n": 14,
-     "foglio": "q14",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=15$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "A",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$45$ m",
-      "$75$ m",
-      "$30$ m",
-      "$18$ m"
-     ]
-    },
-    {
-     "n": 15,
-     "foglio": "q6",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=7$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "D",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$14$ m",
-      "$35$ m",
-      "$10$ m",
-      "$21$ m"
-     ]
-    },
-    {
-     "n": 16,
-     "foglio": "q5",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=6$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$30$ m",
-      "$18$ m",
-      "$12$ m",
-      "$9$ m"
-     ]
-    },
-    {
-     "n": 17,
-     "foglio": "q8",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=9$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "A",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$27$ m",
-      "$18$ m",
-      "$12$ m",
-      "$45$ m"
-     ]
-    },
-    {
-     "n": 18,
-     "foglio": "q2",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=3$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$6$ m",
-      "$9$ m",
-      "$15$ m"
-     ]
-    },
-    {
-     "n": 19,
+     "n": 4,
      "foglio": "q3",
      "riga": 2,
      "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=4$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
@@ -1600,11 +1286,32 @@
      ]
     },
     {
-     "n": 20,
+     "n": 5,
+     "foglio": "q29",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=30$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$150$ m",
+      "$90$ m",
+      "$33$ m",
+      "$60$ m"
+     ]
+    },
+    {
+     "n": 6,
      "foglio": "q17",
      "riga": 2,
      "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=18$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
+     "corretta": "C",
      "colonne": 1,
      "punti": [
       4,
@@ -1614,18 +1321,18 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$90$ m",
-      "$54$ m",
       "$36$ m",
-      "$21$ m"
+      "$21$ m",
+      "$54$ m",
+      "$90$ m"
      ]
     },
     {
-     "n": 21,
-     "foglio": "q15",
+     "n": 7,
+     "foglio": "q24",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=16$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=25$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
      "colonne": 1,
      "punti": [
       4,
@@ -1635,18 +1342,18 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$19$ m",
-      "$48$ m",
-      "$80$ m",
-      "$32$ m"
+      "$28$ m",
+      "$125$ m",
+      "$50$ m",
+      "$75$ m"
      ]
     },
     {
-     "n": 22,
+     "n": 8,
      "foglio": "q11",
      "riga": 2,
      "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=12$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "C",
+     "corretta": "D",
      "colonne": 1,
      "punti": [
       4,
@@ -1658,16 +1365,100 @@
      "alternative": [
       "$15$ m",
       "$60$ m",
-      "$36$ m",
-      "$24$ m"
+      "$24$ m",
+      "$36$ m"
      ]
     },
     {
-     "n": 23,
+     "n": 9,
+     "foglio": "q1",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=2$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "C",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$10$ m",
+      "$5$ m",
+      "$6$ m",
+      "$4$ m"
+     ]
+    },
+    {
+     "n": 10,
+     "foglio": "q12",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=13$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$26$ m",
+      "$16$ m",
+      "$65$ m",
+      "$39$ m"
+     ]
+    },
+    {
+     "n": 11,
+     "foglio": "q7",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=8$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$40$ m",
+      "$24$ m",
+      "$16$ m",
+      "$11$ m"
+     ]
+    },
+    {
+     "n": 12,
+     "foglio": "q28",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=29$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$32$ m",
+      "$87$ m",
+      "$58$ m",
+      "$145$ m"
+     ]
+    },
+    {
+     "n": 13,
      "foglio": "q16",
      "riga": 2,
      "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=17$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "C",
+     "corretta": "B",
      "colonne": 1,
      "punti": [
       4,
@@ -1678,16 +1469,100 @@
      "arg": "",
      "alternative": [
       "$85$ m",
-      "$34$ m",
       "$51$ m",
-      "$20$ m"
+      "$20$ m",
+      "$34$ m"
      ]
     },
     {
-     "n": 24,
-     "foglio": "q7",
+     "n": 14,
+     "foglio": "q4",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=8$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=5$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$10$ m",
+      "$25$ m",
+      "$8$ m",
+      "$15$ m"
+     ]
+    },
+    {
+     "n": 15,
+     "foglio": "q26",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=27$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$135$ m",
+      "$81$ m",
+      "$30$ m",
+      "$54$ m"
+     ]
+    },
+    {
+     "n": 16,
+     "foglio": "q19",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=20$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "A",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$60$ m",
+      "$40$ m",
+      "$100$ m",
+      "$23$ m"
+     ]
+    },
+    {
+     "n": 17,
+     "foglio": "q22",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=23$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$26$ m",
+      "$46$ m",
+      "$115$ m",
+      "$69$ m"
+     ]
+    },
+    {
+     "n": 18,
+     "foglio": "q6",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=7$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
      "corretta": "C",
      "colonne": 1,
      "punti": [
@@ -1698,18 +1573,18 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$16$ m",
-      "$40$ m",
-      "$24$ m",
-      "$11$ m"
+      "$10$ m",
+      "$14$ m",
+      "$21$ m",
+      "$35$ m"
      ]
     },
     {
-     "n": 25,
+     "n": 19,
      "foglio": "q25",
      "riga": 2,
      "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=26$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "D",
+     "corretta": "C",
      "colonne": 1,
      "punti": [
       4,
@@ -1721,15 +1596,15 @@
      "alternative": [
       "$29$ m",
       "$130$ m",
-      "$52$ m",
-      "$78$ m"
+      "$78$ m",
+      "$52$ m"
      ]
     },
     {
-     "n": 26,
-     "foglio": "q18",
+     "n": 20,
+     "foglio": "q5",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=19$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=6$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
      "corretta": "C",
      "colonne": 1,
      "punti": [
@@ -1740,38 +1615,17 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$95$ m",
-      "$38$ m",
-      "$57$ m",
-      "$22$ m"
+      "$9$ m",
+      "$12$ m",
+      "$18$ m",
+      "$30$ m"
      ]
     },
     {
-     "n": 27,
-     "foglio": "q20",
+     "n": 21,
+     "foglio": "q15",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=21$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "A",
-     "colonne": 1,
-     "punti": [
-      4,
-      1,
-      0
-     ],
-     "ind": null,
-     "arg": "",
-     "alternative": [
-      "$63$ m",
-      "$24$ m",
-      "$105$ m",
-      "$42$ m"
-     ]
-    },
-    {
-     "n": 28,
-     "foglio": "q26",
-     "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=27$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=16$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
      "corretta": "D",
      "colonne": 1,
      "punti": [
@@ -1782,18 +1636,18 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$135$ m",
-      "$30$ m",
-      "$54$ m",
-      "$81$ m"
+      "$19$ m",
+      "$32$ m",
+      "$80$ m",
+      "$48$ m"
      ]
     },
     {
-     "n": 29,
-     "foglio": "q19",
+     "n": 22,
+     "foglio": "q13",
      "riga": 2,
-     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=20$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=14$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "A",
      "colonne": 1,
      "punti": [
       4,
@@ -1803,18 +1657,101 @@
      "ind": null,
      "arg": "",
      "alternative": [
-      "$100$ m",
-      "$60$ m",
-      "$40$ m",
-      "$23$ m"
+      "$42$ m",
+      "$70$ m",
+      "$28$ m",
+      "$17$ m"
      ]
     },
     {
-     "n": 30,
+     "n": 23,
+     "foglio": "q21",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=22$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$110$ m",
+      "$44$ m",
+      "$25$ m",
+      "$66$ m"
+     ]
+    },
+    {
+     "n": 24,
+     "foglio": "q23",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=24$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$48$ m",
+      "$27$ m",
+      "$120$ m",
+      "$72$ m"
+     ]
+    },
+    {
+     "n": 25,
+     "foglio": "q2",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=3$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "A",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$9$ m",
+      "$15$ m",
+      "$6$ m"
+     ]
+    },
+    {
+     "n": 26,
+     "foglio": "q10",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=11$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "D",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$14$ m",
+      "$22$ m",
+      "$55$ m",
+      "$33$ m"
+     ]
+    },
+    {
+     "n": 27,
      "foglio": "q9",
      "riga": 2,
      "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=10$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
-     "corretta": "B",
+     "corretta": "D",
      "colonne": 1,
      "punti": [
       4,
@@ -1825,9 +1762,72 @@
      "arg": "",
      "alternative": [
       "$13$ m",
-      "$30$ m",
+      "$50$ m",
       "$20$ m",
-      "$50$ m"
+      "$30$ m"
+     ]
+    },
+    {
+     "n": 28,
+     "foglio": "q8",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=9$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "A",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$27$ m",
+      "$18$ m",
+      "$45$ m",
+      "$12$ m"
+     ]
+    },
+    {
+     "n": 29,
+     "foglio": "q27",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=28$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "A",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$84$ m",
+      "$56$ m",
+      "$31$ m",
+      "$140$ m"
+     ]
+    },
+    {
+     "n": 30,
+     "foglio": "q14",
+     "riga": 2,
+     "testo": "Un corpo si muove di moto rettilineo uniforme con velocità $v=15$ m/s. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale. Calcola la distanza percorsa dopo il tempo indicato, tenendo conto del sistema di riferimento scelto e dell'istante iniziale.",
+     "corretta": "B",
+     "colonne": 1,
+     "punti": [
+      4,
+      1,
+      0
+     ],
+     "ind": null,
+     "arg": "",
+     "alternative": [
+      "$18$ m",
+      "$45$ m",
+      "$75$ m",
+      "$30$ m"
      ]
     }
    ],
@@ -2153,6 +2153,10 @@
       [
        98,
        128
+      ],
+      [
+       106,
+       128
       ]
      ],
      [
@@ -2274,10 +2278,6 @@
       ],
       [
        150,
-       104
-      ],
-      [
-       158,
        104
       ]
      ],
