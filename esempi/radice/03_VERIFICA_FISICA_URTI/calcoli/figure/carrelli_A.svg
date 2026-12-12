@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="96" viewBox="0 0 370 96">
+  <title>Due carrelli sulla rotaia subito prima dell'urto</title>
+  <g stroke="#191919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 77H362M18 84H352" fill="none"/>
+    <path d="M69 62V38H124L140 52V67H69Z" fill="#ddd"/>
+    <path d="M75 38L84 30H119L124 38Z" fill="#f3f3f3"/>
+    <path d="M77 46H119M77 53H104M140 57H149V63H140" fill="none"/>
+    <path d="M223 67V52L239 38H294V67Z" fill="#ddd"/>
+    <path d="M239 38L248 30H286L294 38Z" fill="#f3f3f3"/>
+    <path d="M256 46H285M261 53H285M223 57H214V63H223" fill="none"/>
+    <g fill="#fff">
+      <circle cx="85" cy="69" r="8"/><circle cx="126" cy="69" r="8"/>
+      <circle cx="240" cy="69" r="8"/><circle cx="281" cy="69" r="8"/>
+    </g>
+    <path d="M143 40H195M186 34L195 40L186 46" fill="none"/>
+  </g>
+  <g fill="#191919" font-family="sans-serif" font-size="15" text-anchor="middle">
+    <text x="103" y="21">In moto</text>
+    <text x="262" y="21">Fermo</text>
+  </g>
+</svg>

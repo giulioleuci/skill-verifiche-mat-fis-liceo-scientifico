@@ -14,4 +14,6 @@ Durata 100 minuti. Formato: un problema in 3 punti e 3 quesiti singoli. Strument
 
 Quota stimata per livello: L1 25%, L2 62%, L3 13% (bersaglio medio 20/65/15). Accesso L2: 33% del totale, 53% di L2 (minimo 30%).
 
+Esercizio 1. La piantina del parco mostra i soli punti A, B e C già dati nel testo.
+
 Programma: gli argomenti 64 (retta) e 65 (fasci di rette) sono stati svolti, confermato dal docente.

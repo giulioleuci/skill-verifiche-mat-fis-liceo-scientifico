@@ -14,6 +14,8 @@ Durata 100 minuti. Formato: un problema in 3 punti e 3 quesiti singoli. Strument
 
 Quota stimata per livello: L1 25%, L2 62%, L3 13% (bersaglio medio 20/65/15). Accesso L2: 33% del totale, 53% di L2 (minimo 30%).
 
+Esercizio 1. La piantina del cortile mostra i soli punti A, B e C della variante, con la stessa scala della versione A.
+
 Programma: gli argomenti 64 (retta) e 65 (fasci di rette) sono stati svolti, confermato dal docente.
 
 Finalità: prova per assenti, derivata dalla versione A con massima variazione compatibile: dati, rette e punti diversi, stessa struttura, stessi livelli e stessi pesi per richiesta. Controllo di equivalenza: onere dei calcoli simile (radicandi 40 e 52, area 16 e 14, parametro k razionale in entrambe).

@@ -1,0 +1,34 @@
+% Richiede TikZ con angles, quotes, patterns e decorations.pathmorphing.
+\begin{tikzpicture}[line cap=round, line join=round, font=\small]
+  \coordinate (Piede) at (0,0);
+  \coordinate (Cima) at (30:5.8);
+  \coordinate (Base) at (Cima |- Piede);
+  \draw[fill=gray!8] (Piede) -- (Cima) -- (Base) -- cycle;
+
+  \begin{scope}[rotate=30]
+    % Le quote hanno valore grafico. La fune è tangente alla carrucola.
+    \fill[pattern=north east lines] (.18,-.12) rectangle (5.76,0);
+    \draw[thick] (0,0) -- (5.8,0);
+    \draw[thick] (.75,0) -- (.75,.68);
+    \draw[thick, decorate, decoration={zigzag, segment length=4pt, amplitude=2pt}]
+      (.75,.30) -- node[midway, above=7pt] {molla} (2.12,.30);
+    \draw[thick, fill=white] (2.12,0) rectangle (3.15,.62);
+    \node at (2.635,.31) {$m_1$};
+    \coordinate (Attacco) at (3.15,.30);
+    \coordinate (Perno) at (6.34,-.03);
+  \end{scope}
+
+  \coordinate (Tesa) at ([shift={(120:.33)}]Perno);
+  \coordinate (Vert) at ([xshift=.33cm]Perno);
+  \coordinate (Massa) at ([yshift=-1.24cm]Vert);
+  \draw[draw=gray, line width=2pt] (Cima) -- (Perno);
+  \draw[thick, fill=gray!12] (Perno) circle[radius=.33];
+  \fill (Perno) circle[radius=1.3pt];
+  \draw[thick] (Attacco) -- (Tesa) arc[start angle=120, end angle=0, radius=.33] -- (Massa);
+  \draw[thick, fill=white] ([xshift=-.40cm]Massa) rectangle ++(.80,-.62);
+  \node at ([yshift=-.31cm]Massa) {$m_2$};
+
+  \pic[draw, "$\theta$", angle radius=13mm, angle eccentricity=1.32]
+    {angle = Base--Piede--Cima};
+  \node[anchor=west, text=black!78] at (1.8,.47) {piano scabro};
+\end{tikzpicture}

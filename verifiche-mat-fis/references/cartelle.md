@@ -25,6 +25,7 @@ NN_NOME/
   registri/    registro_<V>.xlsx  evidenze_<V>.json  derivazioni_<V>.json  copertura_<V>.json
   correttori/  soluzione_<V>.json  correttore_<V>.tex|pdf  svolgimento_<V>.tex|pdf
   calcoli/     verifica_calcoli.py  esito.txt  risultati.json  (laboratorio: dati e analisi)
+               figure/  sorgenti e file da includere nei documenti, se presenti
   controlli/   check_<V>.txt  lint_<V>.txt  ricette_<V>.txt  confronta_<V1>_<V2>.txt  stato.txt  testo_<V>.txt  chiusura.txt
   consegne/<V>/        S01.pdf o cartella S01/                          (codici, nomi oscurati)
   correzioni/<V>/      correzioni.json (argomento, classe, data)  feedback.json  schede/S01.pdf  fascicolo/  note_correzione.md

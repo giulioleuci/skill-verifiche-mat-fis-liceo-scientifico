@@ -1,14 +1,14 @@
 {
   "revisione_registro": {
-    "sha256": "6dafd6a289e643ac48d855d8f57a8e93969d584adcae21ba87ffb35c84196f54",
-    "contesto": "f01ef40dfbf65f8ac5b3b209187e57d943094527513dfa744da910f3ded2b196"
+    "sha256": "dfc0ae354c14f053219fce0623acd2aafeb6cf6ea1d3cea311a7a51d816d76ec",
+    "contesto": "844a12b4e5ff1baedd225cf522dca53b156d1e058461bc2463b1a3dd39e0df76"
   },
   "materia": "Matematica",
   "classe": "3X",
   "esercizi": {
     "1": {
       "titolo": "Triangolo $ABC$",
-      "testo": "Nel piano cartesiano sono dati i punti $A(-2,1)$, $B(4,3)$ e $C(2,-3)$.\n\\begin{enumerate}[label=\\alph*),leftmargin=*]\n\\item Scrivi l'equazione della retta $AB$ e calcola la lunghezza del segmento $AB$.\n\\item Calcola la distanza di $C$ dalla retta $AB$ e l'area del triangolo $ABC$.  Verifica l'area con un secondo metodo.\n\\item Scrivi l'equazione della retta per $C$ parallela ad $AB$ e determina in quale punto interseca l'asse $x$.\n\\end{enumerate}",
+      "testo": "Nella piantina di un parco sono segnati tre punti di riferimento $A(-2,1)$, $B(4,3)$ e $C(2,-3)$.\n\\begin{center}\\input{../calcoli/figure/planimetria_A.tex}\\end{center}\n\\begin{enumerate}[label=\\alph*),leftmargin=*]\n\\item Scrivi l'equazione della retta $AB$ e calcola la lunghezza del segmento $AB$.\n\\item Calcola la distanza di $C$ dalla retta $AB$ e l'area del triangolo $ABC$.  Verifica l'area con un secondo metodo.\n\\item Scrivi l'equazione della retta per $C$ parallela ad $AB$ e determina in quale punto interseca l'asse $x$.\n\\end{enumerate}",
       "punti": {
         "a": {
           "E01.1": "Poiché $x_A\\neq x_B$ la retta non è verticale e si scrive $y-y_A=m(x-x_A)$.",

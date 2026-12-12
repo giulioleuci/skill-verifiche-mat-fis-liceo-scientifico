@@ -4,7 +4,7 @@
   "esercizi": {
     "1": {
       "titolo": "Triangolo $ABC$",
-      "testo": "Nel piano cartesiano sono dati i punti $A(-2,1)$, $B(4,3)$ e $C(2,-3)$.\n\\begin{enumerate}[label=\\alph*),leftmargin=*]\n\\item Scrivi l'equazione della retta $AB$ e calcola la lunghezza del segmento $AB$.\n\\item Calcola la distanza di $C$ dalla retta $AB$ e l'area del triangolo $ABC$.  Verifica l'area con un secondo metodo.\n\\item Scrivi l'equazione della retta per $C$ parallela ad $AB$ e determina in quale punto interseca l'asse $x$.\n\\end{enumerate}",
+      "testo": "Nella piantina di un parco sono segnati tre punti di riferimento $A(-2,1)$, $B(4,3)$ e $C(2,-3)$.\n\\begin{center}\\input{../calcoli/figure/planimetria_A.tex}\\end{center}\n\\begin{enumerate}[label=\\alph*),leftmargin=*]\n\\item Scrivi l'equazione della retta $AB$ e calcola la lunghezza del segmento $AB$.\n\\item Calcola la distanza di $C$ dalla retta $AB$ e l'area del triangolo $ABC$.  Verifica l'area con un secondo metodo.\n\\item Scrivi l'equazione della retta per $C$ parallela ad $AB$ e determina in quale punto interseca l'asse $x$.\n\\end{enumerate}",
       "punti": {
         "a": {
           "E01.1": "Poiché $x_A\\neq x_B$ la retta non è verticale e si scrive $y-y_A=m(x-x_A)$.",

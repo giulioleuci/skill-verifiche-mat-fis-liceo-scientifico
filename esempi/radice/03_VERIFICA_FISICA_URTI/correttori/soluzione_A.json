@@ -1,6 +1,6 @@
 {
   "revisione_registro": {
-    "sha256": "11307f443f23a2e12720e0d1a56327e6ed096fc11b6e420cafa1e0c4799a53f2",
+    "sha256": "6188e8af559fca753f93596b68e03050f11e374d52178ae79d2f225a11071ad6",
     "contesto": "12123455d904b3ada5b7bec0673adee3a5e592e4a1dd9d5f79236744a424d27e"
   },
   "materia": "Fisica",
@@ -8,7 +8,7 @@
   "esercizi": {
     "1": {
       "titolo": "Urto completamente anelastico",
-      "testo": "Un carrello di massa $\\um{0.50}{kg}$ si muove a $\\um{4.0}{m/s}$ lungo una rotaia orizzontale senza attrito e urta un secondo carrello di massa $\\um{1.5}{kg}$, fermo. Dopo l'urto i due carrelli restano agganciati. Determina la velocità finale e l'energia cinetica dissipata nell'urto.",
+      "testo": "Un carrello di massa $\\um{0.50}{kg}$ si muove a $\\um{4.0}{m/s}$ lungo una rotaia orizzontale senza attrito e urta un secondo carrello di massa $\\um{1.5}{kg}$, fermo. Dopo l'urto i due carrelli restano agganciati. Determina la velocità finale e l'energia cinetica dissipata nell'urto.\n\\begin{center}\n  \\includegraphics[width=.55\\linewidth]{../calcoli/figure/carrelli_A.pdf}\\\\\n  \\small Prima dell'urto (schema non in scala).\n\\end{center}",
       "punti": {
         "intero": {
           "E01.1": "Non agiscono forze esterne orizzontali sul sistema dei due carrelli: la quantità di moto totale si conserva.",

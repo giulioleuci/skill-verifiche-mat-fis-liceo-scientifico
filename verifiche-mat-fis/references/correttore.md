@@ -137,6 +137,8 @@ Il [template docente](../assets/correttore_template.tex) fornisce macro, box, co
 
 Parti dalle formule dirette, ricava l'incognita letteralmente e sostituisci i dati a fine derivazione. Quando una grandezza dipende ormai solo dai dati noti, calcolala con unità e riusala. Usa formule composte quando richieste o più convenienti. Dichiara la convenzione angolare.
 
+Riporta nel testo dell'esercizio la figura della versione effettivamente assegnata. Genera con `calcoli/` ogni grafico o schema quantitativo aggiunto nello svolgimento e inseriscilo con `\ris{chiave}` ([figure](figure.md#varianti-e-correttori)).
+
 ### Svolgimento studenti
 
 Il [template studenti](../assets/svolgimento_studenti_template.tex) usa i passaggi comuni per esercizio e richiesta. Copri dati, strategia, formule, condizioni, sviluppi, motivazioni essenziali, grafici, unità e risultati. Basta un percorso lecito completo, con gli eventuali secondi metodi chiesti dalla traccia. Escludi note docente, errori tipici, riferimenti, colori e metadati valutativi. Per un font concordato applica le [regole LaTeX](latex.md#compilazione).

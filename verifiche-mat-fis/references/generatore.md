@@ -18,6 +18,8 @@ Usa gli argomenti confermati o personalizzati e associa a ciascuno un ID stabile
 - **Punti dipendenti**: chiedi se inserire risultati intermedi per permettere di proseguire e attendi la scelta, salvo preferenza già fornita. Registra quali risultati saranno forniti e in quali punti; non inserirli automaticamente.
 - **Supporti**: proponi sempre costanti e formule secondo i [supporti della prova](supporti_prova.md) e attendi la scelta esplicita delle voci o il rifiuto; la sola approvazione generica della scaletta non vale come scelta. Registra contenuti, valori e versioni destinatarie; riusa una scelta già espressa per gli stessi contenuti e versioni.
 
+- **Figure**: indica nella scaletta quelle che fanno parte della consegna e quali informazioni mostrano. Per un problema di realtà valuta se affiancare uno schema o un'illustrazione che renda riconoscibile la situazione. Usa la [guida alle figure](figure.md) per generarle e verificarle.
+
 Salva la scaletta in `scalette/scaletta_<V>.md`: esercizio e punto, obiettivo e sigla, livello cognitivo, difficoltà (1/2/2A/3, salvo [eccezioni](criteri_disciplinari.md#livelli-di-difficoltà-della-richiesta)), tempi parziali e totale, dipendenze, risultati intermedi e supporti. Aggiungi le quote stimate per livello rispetto al bersaglio della classe e gli accessi L2 quando applicabili.
 
 Mostra il file. In chat riporta la revisione, le modifiche e le scelte aperte. Se la scaletta riporta già contenuti esatti e versioni destinatarie dei supporti, chiedi nello stesso messaggio due conferme esplicite, per i supporti e per la revisione mostrata. Se la scelta cambia quella revisione, mostra la scaletta aggiornata. Registra la conferma della revisione nel [progetto](progetto.md#file-di-progetto). Presenta prima lo standard e le varianti ordinarie. Lo standard pronto può essere generato prima di progettare gli adattamenti.
@@ -56,6 +58,8 @@ Prima di proporre la variante, se la finalità non è già chiara, chiedi al doc
 Per le varianti ordinarie conserva tempi comparabili. Proponi, secondo la finalità, variazione numerica, contesto isomorfo, inversione di dati e incognite, quesiti equivalenti o una combinazione per esercizio. Non presumere che cambiare numeri garantisca equipollenza: risolvi i punti e confronta onere dei calcoli, dipendenze e tempi.
 
 Verifica con Python dati, domini, unità e risultati di ogni versione e conserva gli script in `calcoli/`; proponi i dati della variante con `calc_varianti.cerca_dati` e confronta il carico di calcolo con `confronta_onere` ([calcoli](calcoli.md#3-moduli)). I file di ogni versione hanno il suffisso `_<V>` ([cartelle](cartelle.md#2-percorso-non-quiz-tipo-prova)): scalette in `scalette/`, prove in `prove/`; gli ID versione sono neutri; fila, materia e titolo non compaiono nelle prove stampate. I risultati intermedi seguono l’eccezione concordata. Riusa le scelte sui supporti già confermate per le versioni coperte; per aggiunte o modifiche mostra il nuovo elenco e attendi conferma. Aggiorna valori e risultati in tutte le versioni pertinenti e conserva le associazioni tra punti originari e derivati. Registra standard di riferimento, durata, font e revisione nel progetto.
+
+Rigenera le figure che dipendono da dati o contesto modificati. Confronta le informazioni che lo studente può ricavare da ciascuna figura e il lavoro di lettura richiesto ([figure](figure.md#varianti-e-correttori)).
 
 ## 6. Recupero
 

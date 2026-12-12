@@ -46,12 +46,14 @@ def fila(A, B, C, r_m, s_coef, P, Q, F1, F2, K_pt, X=None):
     return out
 
 
-a = fila((-2, 1), (4, 3), (2, -3), 3, ((1, 0), (1, 1)), (-1, 4), (5, 0), 2 * x + y + 1, -x + 2 * y - 3, (3, 0), X=(0, -1))
+punti_a = ((-2, 1), (4, 3), (2, -3))
+punti_b = ((-1, -2), (5, 2), (3, -4))
+a = fila(*punti_a, 3, ((1, 0), (1, 1)), (-1, 4), (5, 0), 2 * x + y + 1, -x + 2 * y - 3, (3, 0), X=(0, -1))
 assert a["AB"] == (1, -3, 5) and a["m"] == R(1, 3) and a["AB2"] == 40 and a["h"] == 8 * sp.sqrt(10) / 5 and a["area"] == 16
 assert sp.simplify(a["par"] - (x - 3 * y - 11)) == 0 and a["x_int"] == 11 and a["k_perp"] == sp.FiniteSet(R(1, 2))
 assert sp.simplify(a["asse"] - (3 * x - 2 * y - 2)) == 0 and a["M"] == (2, 2) and a["m_asse"] == R(3, 2) and a["XP2"] == 26
 assert a["centro"] == (-1, 1) and a["k_pt"] == R(6, 7) and sp.simplify(a["retta_pt"] - (x + 4 * y - 3)) == 0 and a["k_par"] == R(1, 2)
-b = fila((-1, -2), (5, 2), (3, -4), -2, ((1, 0), (1, -1)), (0, 5), (6, -1), 2 * x - y - 5, x + 3 * y + 1, (0, 4))
+b = fila(*punti_b, -2, ((1, 0), (1, -1)), (0, 5), (6, -1), 2 * x - y - 5, x + 3 * y + 1, (0, 4))
 assert b["AB"] == (2, -3, -4) and b["AB2"] == 52 and b["area"] == 14 and b["x_int"] == 9 and b["k_perp"] == sp.FiniteSet(R(1, 3))
 assert b["M"] == (3, 2) and sp.simplify(b["asse"] - (x - y - 1)) == 0
 assert b["centro"] == (2, -1) and b["k_pt"] == R(13, 9) and b["k_par"] == R(-1, 2)
@@ -96,3 +98,24 @@ def valido(d):
 nuovi = var.cerca_dati(punti, valido, quanti=2, seed=2026, esclusi=[(-2, 1, 4, 3, 2, -3), (-1, -2, 5, 2, 3, -4)])
 print("ok: Fila A e B verificate; onere A", oA, "onere B", oB, "scarti", {k: round(v, 2) for k, v in scarti.items()})
 print("dati proposti per la versione ASS (xA, yA, xB, yB, xC, yC):", nuovi)
+
+figure = Path(__file__).parent / "figure"
+figure.mkdir(exist_ok=True)
+for versione, coordinate in (("A", punti_a), ("B", punti_b)):
+    punti_mappa = "\n".join(
+        rf"\fill (axis cs:{px},{py}) circle[radius=1.6pt] node[above left] {{\small \({nome}\)}};"
+        for nome, (px, py) in zip("ABC", coordinate)
+    )
+    (figure / f"planimetria_{versione}.tex").write_text(
+        r"""\begin{tikzpicture}
+\begin{axis}[
+  axis lines=middle, axis equal image, width=6cm, height=5cm, scale only axis,
+  xmin=-3, xmax=6, ymin=-5, ymax=4, xlabel={$x$}, ylabel={$y$},
+  xtick distance=1, ytick distance=1, tick label style={font=\scriptsize},
+  grid=major, grid style={gray!30}, clip=false
+]
+""" + punti_mappa + "\n" + r"""\end{axis}
+\end{tikzpicture}
+""",
+        encoding="utf-8",
+    )

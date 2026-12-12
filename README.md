@@ -4,6 +4,8 @@ Skill per assistere docenti della scuola secondaria di secondo grado (in partico
 
 Supporta la creazione di verifiche standard, varianti di fila (Fila A/B), prove di recupero con griglia dedicata, prove adattate (BES/DSA e tempi ridotti), correttori con evidenze e punteggi su scala 1000, generazione di sorgenti LaTeX e registri Excel.
 
+Per grafici, planimetrie e illustrazioni dei problemi di realtà, la [guida alle figure](verifiche-mat-fis/references/figure.md) usa TikZ e PGFPlots e prevede l'esportazione locale con Inkscape o Matplotlib.
+
 ## Requisiti
 
 - **Sistema operativo**: il codice è scritto e testato solo su Linux. Usa `bash`, `pdflatex`, `pdfinfo`, `pdftoppm` e `pdfunite` (poppler-utils); su macOS e Windows non è verificato.
@@ -12,7 +14,7 @@ Supporta la creazione di verifiche standard, varianti di fila (Fila A/B), prove 
   ```bash
   python3 -m pip install -r verifiche-mat-fis/requirements.txt
   ```
-- Una distribuzione LaTeX (come TeX Live) con `pdflatex` (oppure `xelatex`/`lualatex` se si usa OpenDyslexic) e i pacchetti `exam`, `newpxtext`, `newpxmath`, `siunitx`, `physics`, `tcolorbox`, `tikz`.
+- Una distribuzione LaTeX (come TeX Live) con `pdflatex` (oppure `xelatex`/`lualatex` se si usa OpenDyslexic) e i pacchetti `exam`, `newpxtext`, `newpxmath`, `siunitx`, `physics`, `tcolorbox`, `tikz`, `pgfplots`.
 - Per i comandi locali di compilazione servono anche `latexmk` e `pdftotext` (Poppler).
 
 ## Installazione

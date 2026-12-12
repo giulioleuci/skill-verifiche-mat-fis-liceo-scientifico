@@ -8,6 +8,8 @@ Gli esempi sono **una sola radice** (`radice/`) con le cartelle `NN_NOME` create
 
 ## Mappa comando → esempio
 
+Per rigenerare l'illustrazione vettoriale nell'esempio di fisica serve anche Inkscape.
+
 Percorsi relativi a `radice/`.
 
 | Comando | Cartella e file |
@@ -47,6 +49,9 @@ Percorsi relativi a `radice/`.
 | Quiz con indicatori, `--pesi`, `--soglia` | `09_QUIZ_FISICA_INDICATORI/` |
 | Numeri dai calcoli (`\ris`), lint, ricette, costanti | `01_*` (matematica), `03_*` (fisica), `04_*` (laboratorio), `05_*`-`07_*` (esami) |
 | Grafici dai calcoli (`tikz_funzione`, `tikz_dati`) | `05_ESAME_MATEMATICA/correttori/correttore_A.pdf`, `04_LABORATORIO_PENDOLO/correttori/correttore_A.pdf` |
+| Planimetrie PGFPlots per standard e variante | [Prova A](radice/01_VERIFICA_RETTE/prove/prova_A.pdf), [prova B](radice/01_VERIFICA_RETTE/prove/prova_B.pdf) e [correttore A](radice/01_VERIFICA_RETTE/correttori/correttore_A.pdf). Le coordinate dei punti provengono dallo script di verifica. |
+| Illustrazione vettoriale con Inkscape | [SVG modificabile](radice/03_VERIFICA_FISICA_URTI/calcoli/figure/carrelli_A.svg), [prova](radice/03_VERIFICA_FISICA_URTI/prove/prova_A.pdf) e [correttore](radice/03_VERIFICA_FISICA_URTI/correttori/correttore_A.pdf). |
+| Schema di meccanica in TikZ | [Piano scabro con molla, carrucola e massetta](radice/_sintesi/piano_carrucola.pdf), [frammento riutilizzabile](../verifiche-mat-fis/assets/figure/piano_carrucola.tex). |
 | Cartelle numerate, scelta della radice, importate | `radice/`, `12_*`, `13_*`, `14_*` |
 | Importazione dei punteggi: prova (`--formato`), quiz con chiavi, quiz 1/0 | `14_VERIFICA_RETTE_IMPORTATA/`, `12_QUIZ_CINEMATICA_IMPORTATO/`, `13_QUIZ_ESITI_IMPORTATO/` (riga «Variante» facoltativa e sesto alunno con risposte tutte vuote) |
 | Più versioni nel feedback | `01_VERIFICA_RETTE/correzioni/A/` e `correzioni/B/` (assegnazione descritta in `note_correzione.md`) |

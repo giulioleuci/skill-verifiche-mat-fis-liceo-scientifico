@@ -7,7 +7,7 @@ quiz) e compilando i sorgenti LaTeX. Da lanciare dalla radice del repository dop
 I sorgenti scritti a mano (testi delle prove, evidenze, correttori, dati degli alunni fittizi) restano nelle
 cartelle; i file generati (registri, PDF, Excel, scansioni simulate, esiti dei controlli) si riscrivono.
 Se cambiano template, comandi o formati della skill, aggiorna prima i sorgenti dell'esempio interessato e README.md.
-Richiede: openpyxl, opencv-python-headless, numpy, Pillow, sympy, pdflatex, latexmk, pdftoppm, pdfinfo, pdftotext."""
+Richiede: openpyxl, opencv-python-headless, numpy, Pillow, sympy, pdflatex, latexmk, pdftoppm, pdfinfo, pdftotext, Inkscape."""
 import json
 import re
 import shutil
@@ -125,6 +125,8 @@ def es02():
 def es03():
     c = prepara("03_VERIFICA_FISICA_URTI", "prova")
     versione(c, "A", 100, "Palatino")
+    run("inkscape", "carrelli_A.svg", "--export-area-drawing", "--export-filename=carrelli_A.pdf",
+        cwd=c / "calcoli/figure")
     script("calcoli.py", "esegui", c)
     (c / "registri/registro_A.xlsx").unlink(missing_ok=True)
     registro("write", c, "A", "--classe", "medio")
@@ -224,6 +226,7 @@ def altri():
     run(PY, QUI / "generatori/genera_a3.py")
     run(PY, QUI / "generatori/genera_organizzazione.py")  # usa il registro e le correzioni di 01
     compila(RADICE / "_sintesi/sintesi_flusso.tex")
+    compila(RADICE / "_sintesi/piano_carrucola.tex")
     for c in sorted(RADICE.glob("[0-9][0-9]_*")):
         verifica(c)
     print("schema delle cartelle: ok")

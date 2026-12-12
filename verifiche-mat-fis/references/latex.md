@@ -7,7 +7,7 @@ Leggi questo file solo quando generi o compili i documenti; i vincoli specifici 
 - Numeri e unità con `siunitx` e virgola decimale (`\SI`, `\si`, `\num`; nella prova anche `\um{valore}{unità}`); nelle formule una virgola letterale richiede graffe. Unità al termine dell’espressione, non su ogni fattore.
 - Notazioni per classe (funzioni inverse, versori, modulo con `\norma{F}`, sistemi per componente) secondo i [criteri disciplinari](criteri_disciplinari.md#progressione-e-notazioni).
 - Argomenti degli operatori sempre scritti; pedici testuali con `\pedice` o `\text`; simboli matematici in modalità matematica. Proteggi i caratteri speciali; un `\item` non inizia con una parentesi quadra non protetta. Formule lunghe in un ambiente su riga propria.
-- Figure fisiche o geometriche con TikZ; grafici cartesiani con pgfplots, con assi orientati, scale, etichette e virgola decimale.
+- Figure fisiche o geometriche con TikZ, grafici cartesiani con PGFPlots e illustrazioni complesse come PDF vettoriali inclusi con `graphicx`. Usa le [regole per le figure](figure.md) per dati, scale, esportazione e sorgenti.
 - Codice completo di preambolo e `\end{document}`, compilabile con `pdflatex` senza dipendenze esterne non standard, salvo la scelta esplicita di OpenDyslexic (§Compilazione).
 
 ## Compilazione
@@ -18,6 +18,6 @@ Per le prove con font concordato, verifica il font e scegli `--motore xelatex` o
 
 - Motore ordinario `pdflatex`, con due passate per correttore e svolgimento e anche per la prova, perché la classe `exam` risolve `\numpages` e i totali dei punti solo alla seconda passata.
 - OpenDyslexic solo dopo scelta esplicita, per il solo testo dei documenti concordati: dichiara font e motore richiesti, verifica che il font sia installato e usa `fontspec` con XeLaTeX o LuaLaTeX. Il correttore docente conserva la configurazione ordinaria. Nessuna sostituzione silenziosa del font.
-- Compila in una cartella temporanea e copia nella cartella dello schema ([cartelle](cartelle.md)) soltanto `.tex` e `.pdf`: niente `.aux`, `.log`, `.out`. Il testo estratto del PDF va in `controlli/testo_<V>.txt`.
+- Conserva in una cartella temporanea gli intermedi della compilazione. In `prove/` e `correttori/` restano i documenti `.tex` e `.pdf`. I sorgenti e i PDF delle figure allegate stanno in `calcoli/figure/`, con riferimenti relativi al documento ([cartelle](cartelle.md)). Il testo estratto del PDF va in `controlli/testo_<V>.txt`.
 - Dopo la compilazione controlla PDF e testo estratto: formule, accenti, simboli, riferimenti, numerazione, pagine, grafici e leggibilità delle figure; nella prova verifica che supporti e identificativi stiano insieme sul fondo dell’ultima pagina utile.
 - Se mancano motore, pacchetti o font consegna i sorgenti e il comando effettivo, indicando il limite, senza dichiarare una compilazione non eseguita.

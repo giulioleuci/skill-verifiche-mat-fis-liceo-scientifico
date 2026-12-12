@@ -21,6 +21,8 @@
 \usepackage{tabularx}
 \usepackage{multirow}
 \usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
 
 % Risoluzione compatibilità siunitx e physics
 \AtBeginDocument{\RenewCommandCopy\qty\SI}
@@ -153,7 +155,8 @@ Scrivere i passaggi in modo chiaro e leggibile, esplicitando formule, passaggi f
 
 
 \begin{questions}
-\question Nel piano cartesiano sono dati i punti $A(-2,1)$, $B(4,3)$ e $C(2,-3)$.
+\question Nella piantina di un parco sono segnati tre punti di riferimento $A(-2,1)$, $B(4,3)$ e $C(2,-3)$.
+\begin{center}\input{../calcoli/figure/planimetria_A.tex}\end{center}
 \begin{parts}
 \part Scrivi l'equazione della retta $AB$ e calcola la lunghezza del segmento $AB$.
 \part Calcola la distanza di $C$ dalla retta $AB$ e l'area del triangolo $ABC$.

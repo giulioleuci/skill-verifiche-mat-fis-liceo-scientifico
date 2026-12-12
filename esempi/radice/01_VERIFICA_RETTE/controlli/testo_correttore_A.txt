@@ -69,9 +69,31 @@ Totale                    290   520    130        60    1000
 
 
 Esercizio 1 — Triangolo ABC
- Nel piano cartesiano sono dati i punti A(−2, 1), B(4, 3) e C (2, −3).
- a) Scrivi l’equazione della retta AB e calcola la lunghezza del segmento AB.
- b) Calcola la distanza di C dalla retta AB e l’area del triangolo ABC. Verifica l’area con un secondo metodo.
+ Nella piantina di un parco sono segnati tre punti di riferimento A(−2, 1), B(4, 3) e C (2, −3).
+
+                                                           4
+                                                               y
+                                                                                   B
+                                                           3
+
+                                                           2
+                                                   A
+                                                           1
+                                                                                               x
+                                               −3 −2 −1            1       2   3       4   5       6
+                                                      −1
+
+                                                          −2
+                                                                       C
+                                                          −3
+
+                                                          −4
+
+                                                          −5
+
+
+  a) Scrivi l’equazione della retta AB e calcola la lunghezza del segmento AB.
+  b) Calcola la distanza di C dalla retta AB e l’area del triangolo ABC. Verifica l’area con un secondo metodo.
   c) Scrivi l’equazione della retta per C parallela ad AB e determina in quale punto interseca l’asse x.
 
 
@@ -116,7 +138,15 @@ Punto b
  Alternative, errori e criteri
   • Nota del docente. Ammesso anche il risultato approssimato 5,06 se compare la forma esatta.
 
- E06 SVI Calcola l’area del triangolo ABC
+
+
+
+                                                               Pag. 2 di 7
+C ORRETTORE M ATEMATICA
+
+
+
+  E06 SVI Calcola l’area del triangolo ABC
         1
   1. A =  | AB| h.
         2
@@ -124,22 +154,14 @@ Punto b
   2. A = · 2 10 · √ = 16.
         2           10
 
- E07 ARG Conferma l’area con un secondo metodo e confronta i risultati
-                        1
-  1. Con i vertici: A =   x (y − yC ) + x B (yC − y A ) + xC (y A − y B ) .
-                        2 A B
-          1                                   1
-  2. A = | − 2 · 6 + 4 · (−4) + 2 · (−2)| = · 32 = 16.
-          2                                   2
-  3. I due metodi concordano: il risultato è coerente.
-
-
-
-
-                                                              Pag. 2 di 7
-C ORRETTORE M ATEMATICA
-
-
+  E07 ARG Conferma l’area con un secondo metodo e confronta i risultati
+                         1
+   1. Con i vertici: A =   x (y − yC ) + x B (yC − y A ) + xC (y A − y B ) .
+                         2 A B
+           1                                   1
+   2. A = | − 2 · 6 + 4 · (−4) + 2 · (−2)| = · 32 = 16.
+           2                                   2
+   3. I due metodi concordano: il risultato è coerente.
 
 Punto c
   E08 ANA Imposta la parallela ad AB per C con lo stesso coefficiente angolare

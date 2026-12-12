@@ -4,7 +4,7 @@
     "durata_minuti": 100,
     "font": "Palatino",
     "fase": "chiusa",
-    "scaletta": "approvato",
+    "scaletta": "da revisionare",
     "registro": "da revisionare"
   },
   "A_DSA": {
@@ -36,7 +36,7 @@
     "durata_minuti": 85,
     "font": "Palatino",
     "fase": "chiusa",
-    "scaletta": "approvato",
+    "scaletta": "da riallineare",
     "registro": "da riallineare"
   },
   "B": {
@@ -44,7 +44,7 @@
     "durata_minuti": 100,
     "font": "Palatino",
     "fase": "chiusa",
-    "scaletta": "approvato",
+    "scaletta": "da riallineare",
     "registro": "da riallineare"
   }
 }

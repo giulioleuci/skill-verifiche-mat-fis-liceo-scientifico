@@ -31,14 +31,14 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "94b6fe3c4e625a4a37c446b7a005f5bf5a7e90d7d9c108749f312d3957900620",
+            "sha256": "fa89660d673628c09c74331714de977e1f498bc260f544be2e47d30c6e0a90da",
             "contesto": "2ee82f30ebd3f3a5b01d9f4260d610beb197d53609e9019eb66d5850398ddb5f"
           }
         },
         "registro": {
           "revisione": {
-            "sha256": "6dafd6a289e643ac48d855d8f57a8e93969d584adcae21ba87ffb35c84196f54",
-            "contesto": "f01ef40dfbf65f8ac5b3b209187e57d943094527513dfa744da910f3ded2b196"
+            "sha256": "dfc0ae354c14f053219fce0623acd2aafeb6cf6ea1d3cea311a7a51d816d76ec",
+            "contesto": "844a12b4e5ff1baedd225cf522dca53b156d1e058461bc2463b1a3dd39e0df76"
           }
         }
       }
@@ -73,22 +73,22 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "959ff8e322768242fb5e36d923eb29510c3f0515de40a79a628a10c5017b9826",
+            "sha256": "f1007a6a82dc2d9630f77a703e6be5fed7a72934e85581b85c656e7a4a22ef85",
             "contesto": "0d8d26344ffc6bfac616461c58c026e59603cbcdbc69dc3b139636e1b6afc795"
           },
           "standard": {
-            "sha256": "94b6fe3c4e625a4a37c446b7a005f5bf5a7e90d7d9c108749f312d3957900620",
+            "sha256": "fa89660d673628c09c74331714de977e1f498bc260f544be2e47d30c6e0a90da",
             "contesto": "2ee82f30ebd3f3a5b01d9f4260d610beb197d53609e9019eb66d5850398ddb5f"
           }
         },
         "registro": {
           "revisione": {
-            "sha256": "266323092727db1ef126a849cc4adc619baa702beee168d19f0d8e4b535a03ed",
-            "contesto": "e2c7700ed3b0f4526137b943ccffee4fbd63b79d323f1ee0e68bf6efd25304fe"
+            "sha256": "77e999fe44fc2d6243ccb9b781902524b0488eeaf1b2493818a6afaf2bcdc1cc",
+            "contesto": "e7934388e003ae5d491ce771151e428747584ad0d395d7dae6f394def7a0ce38"
           },
           "standard": {
-            "sha256": "6dafd6a289e643ac48d855d8f57a8e93969d584adcae21ba87ffb35c84196f54",
-            "contesto": "f01ef40dfbf65f8ac5b3b209187e57d943094527513dfa744da910f3ded2b196"
+            "sha256": "dfc0ae354c14f053219fce0623acd2aafeb6cf6ea1d3cea311a7a51d816d76ec",
+            "contesto": "844a12b4e5ff1baedd225cf522dca53b156d1e058461bc2463b1a3dd39e0df76"
           }
         }
       }
@@ -101,22 +101,22 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "e2b42fc2b05de67dcba2b8b01017ee68765bb2c28956e7f9c80cc613006fc842",
+            "sha256": "5827ca737e4f3f30eecd9a2f46b3ca3e87a8fb59a9a58de2892f968e707f1435",
             "contesto": "ee336841bb9d9af6daec53c5c1707b1882c5a0ba1524fca33954c2e0700e9810"
           },
           "standard": {
-            "sha256": "94b6fe3c4e625a4a37c446b7a005f5bf5a7e90d7d9c108749f312d3957900620",
+            "sha256": "fa89660d673628c09c74331714de977e1f498bc260f544be2e47d30c6e0a90da",
             "contesto": "2ee82f30ebd3f3a5b01d9f4260d610beb197d53609e9019eb66d5850398ddb5f"
           }
         },
         "registro": {
           "revisione": {
-            "sha256": "d570453b93084a478e0caa0f0a1a5b29a53bd8685c5f9f73ef0c78a5e9838177",
-            "contesto": "c1b248f5269bdf2fa22636c6c67625d0817af9deaca6bfd43308b1e970047e87"
+            "sha256": "c81a2636963fbbb1fdc88260e9cf65a8b0ca28c2f94a557e1b88079f3f019616",
+            "contesto": "2b408c0cc5395c60bb918eda8a6fc32a59a54c0cb9bf2992cb18edeae77624b8"
           },
           "standard": {
-            "sha256": "6dafd6a289e643ac48d855d8f57a8e93969d584adcae21ba87ffb35c84196f54",
-            "contesto": "f01ef40dfbf65f8ac5b3b209187e57d943094527513dfa744da910f3ded2b196"
+            "sha256": "dfc0ae354c14f053219fce0623acd2aafeb6cf6ea1d3cea311a7a51d816d76ec",
+            "contesto": "844a12b4e5ff1baedd225cf522dca53b156d1e058461bc2463b1a3dd39e0df76"
           }
         }
       }
