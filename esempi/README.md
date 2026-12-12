@@ -31,7 +31,7 @@ Percorsi relativi a `radice/`.
 | `analisi-registro` | `_registro/3A_MAT/`: `registro.csv` (copia del CSV anonimo del docente, `generatori/registro_3A_MAT.csv`; sigla `diseq_sistemi` fuori dalle schede, nome dato con `--nome`, salvato in `nomi.json`), `digest.json` (solo codici, argomenti e indicatori: l'unico file che l'LLM legge), `testi.json` (forza, debolezza e consigli scritti dall'LLM dal digest, qui a mano in `generatori/testi_3A_MAT.json`), `analisi.xlsx` (una riga per alunno più foglio «Classe») e `insufficienti.xlsx` (solo voto medio ≤ 5,75; prova S-M03 che sostituisce S-M02 per chi l'ha svolta, orali in centesimi) |
 | `recupero-personalizzato` | `_registro/3A_MAT/gruppi_recupero.json` (`registro_online.py gruppi`: una versione `REC1`-`REC5` per gruppo di argomenti, colonna «Versione recupero» in `insufficienti.xlsx`), `fonti_recupero.json` (`fonti`: evidenze già assegnate da `01_VERIFICA_RETTE`, abbinamento per sigla o nome, argomenti da abbinare a mano); `16_RECUPERO_3A_MAT/prove/prova_REC1..4.*` (90 minuti, obiettivi minimi, blocchi di `generatori/recupero_blocchi.py` a turno fra gli argomenti di ogni alunno), `calcoli/verifica_calcoli.py` |
 | `chiudi-prova`, `report-classe` | `_storico/storico.csv`, `_storico/storico.xlsx` (con grafico), `01_VERIFICA_RETTE/`, `12_*` e `14_*`: `controlli/chiusura.txt` e `statistiche/**/report_classe.md` |
-| `banca-domande` | `_banca/banca.xlsx` (difficoltà misurata) e `15_QUIZ_DALLA_BANCA/domande/domande.xlsx` (`banca.py componi`) |
+| `banca-domande` | `_banca/banca.xlsx` (difficoltà misurata e dati di versione, tra cui l’alternativa fissa della D04 di `08_QUIZ_MATEMATICA_SCANSIONI`) e `15_QUIZ_DALLA_BANCA/domande/domande.xlsx` (`banca.py componi`) |
 | `compila` | `01_VERIFICA_RETTE`: `compila.py` per prove A/B/A_TEMPO, correttore e svolgimento A, con PDF e testi in `controlli/`; sorgente con font da installare in `LIMITI.md` |
 | `aiuto` | `_sintesi/sintesi_flusso.*` (sintesi stampabile di una pagina) |
 
@@ -48,7 +48,7 @@ Percorsi relativi a `radice/`.
 | Numeri dai calcoli (`\ris`), lint, ricette, costanti | `01_*` (matematica), `03_*` (fisica), `04_*` (laboratorio), `05_*`-`07_*` (esami) |
 | Grafici dai calcoli (`tikz_funzione`, `tikz_dati`) | `05_ESAME_MATEMATICA/correttori/correttore_A.pdf`, `04_LABORATORIO_PENDOLO/correttori/correttore_A.pdf` |
 | Cartelle numerate, scelta della radice, importate | `radice/`, `12_*`, `13_*`, `14_*` |
-| Importazione dei punteggi: prova (`--formato`), quiz con chiavi, quiz 1/0 | `14_VERIFICA_RETTE_IMPORTATA/`, `12_QUIZ_CINEMATICA_IMPORTATO/`, `13_QUIZ_ESITI_IMPORTATO/` |
+| Importazione dei punteggi: prova (`--formato`), quiz con chiavi, quiz 1/0 | `14_VERIFICA_RETTE_IMPORTATA/`, `12_QUIZ_CINEMATICA_IMPORTATO/`, `13_QUIZ_ESITI_IMPORTATO/` (riga «Variante» facoltativa e sesto alunno con risposte tutte vuote) |
 | Più versioni nel feedback | `01_VERIFICA_RETTE/correzioni/A/` e `correzioni/B/` (assegnazione descritta in `note_correzione.md`) |
 
 ## Ciclo di lavoro dei file

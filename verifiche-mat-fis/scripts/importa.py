@@ -15,8 +15,10 @@ I nomi delle intestazioni non vengono mai scritti: gli alunni diventano A01, A02
 import argparse
 import csv
 import json
+from math import isfinite
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
@@ -31,7 +33,7 @@ SIGLA = re.compile(r"^[A-Za-z]{0,3}\d{1,3}$")
 
 
 def alunni_colonne(ws, prima, righe):
-    """Colonne (dopo `prima`) con almeno un valore nelle righe indicate; le intestazioni sospette si contano, non si leggono."""
+    """Colonne (dopo `prima`) con almeno un valore nelle righe indicate; le intestazioni sospette si contano senza stamparle."""
     cols = [c for c in range(prima + 1, ws.max_column + 1) if any(ws.cell(r, c).value not in (None, "") for r in righe)]
     nomi = sum(1 for c in cols if ws.cell(1, c).value not in (None, "") and not SIGLA.match(str(ws.cell(1, c).value).strip()))
     if nomi:
@@ -44,18 +46,24 @@ def prova(registro, punteggi, dest, formato=None):
     ids = {r["ID evidenza"]: r for r in rows}
     ncol = load_workbook(registro).active.max_column
     ws = load_workbook(punteggi, data_only=True).active
-    riga = {ws.cell(r, 1).value: r for r in range(2, ws.max_row + 1) if ws.cell(r, 1).value in ids}
+    riga = {}
+    for r in range(2, ws.max_row + 1):
+        id_ = ws.cell(r, 1).value
+        if id_ in ids:
+            if id_ in riga:
+                sys.exit(f"Riga {r}: evidenza {id_} duplicata")
+            riga[id_] = r
     if len(riga) != len(ids):
         sys.exit(f"Evidenze del registro assenti nel file (colonna A): {', '.join(sorted(set(ids) - set(riga)))}")
-    cols = alunni_colonne(ws, ncol, riga.values())
+    cols = alunni_colonne(ws, ncol, [1, *riga.values()])
     if not cols:
         sys.exit(f"Nessuna colonna alunno dopo la colonna {ncol} (ultima del registro)")
     val = {}
     for k, c in enumerate(cols, 1):
         for i, r in riga.items():
             v = ws.cell(r, c).value
-            if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0):
-                sys.exit(f"Cella {ws.cell(r, c).coordinate}: serve un numero ≥ 0, trovato {v!r}")
+            if v is not None and (type(v) not in (int, float) or not isfinite(v) or v < 0):
+                sys.exit(f"Cella {ws.cell(r, c).coordinate}: serve un numero finito ≥ 0")
             val[(f"A{k:02d}", i)] = v
     vuote = sum(v is None for v in val.values())
     if vuote:
@@ -86,34 +94,55 @@ def prova(registro, punteggi, dest, formato=None):
 
 def quiz_import(punteggi, dest, stat, chiavi, base):
     ws = load_workbook(punteggi, data_only=True).active
-    var = next((r for r in range(1, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().lower() == "variante"), None)
-    dom = [r for r in range(1, ws.max_row + 1) if isinstance(ws.cell(r, 1).value, (int, float)) and r != var]
+    varianti = [r for r in range(1, ws.max_row + 1) if quiz.s(ws.cell(r, 1).value).lower() == "variante"]
+    if len(varianti) > 1:
+        sys.exit("Il file contiene più righe «Variante»")
+    var = varianti[0] if varianti else None
+    dom = {}
+    for r in range(1, ws.max_row + 1):
+        n = ws.cell(r, 1).value
+        if isinstance(n, (int, float)):
+            if isinstance(n, bool) or not isfinite(n) or n < 1 or n != int(n) or int(n) in dom:
+                sys.exit(f"Riga {r}: numero di domanda non valido o duplicato")
+            dom[int(n)] = r
     if not dom:
         sys.exit("Nessuna riga di domanda (colonna A = numero della domanda)")
-    cols = alunni_colonne(ws, 1, dom)
-    if chiavi and var is None:
+    if chiavi is not None and var is None:
         sys.exit("Con --chiavi serve una riga con A = «Variante»")
+    cols = alunni_colonne(ws, 1, [1, *dom.values(), *varianti])
+    if not cols:
+        sys.exit("Nessuna colonna alunno dopo la colonna delle domande")
+    con_chiavi = chiavi is not None
     if chiavi is None:  # chiavi sintetiche: 1 = alternativa A (corretta), 0 = B; i distrattori non sono disponibili
+        if any(not isfinite(p) for p in base) or base[0] <= 0:
+            sys.exit("Servono punteggi finiti e un punteggio positivo per la risposta corretta")
         chiavi = {"base": base, "soglia": 0.58, "pesi": None, "senza_distrattori": True, "varianti": [{"codice": "IMPR", "domande": [
-            {"n": int(ws.cell(r, 1).value), "foglio": f"D{int(ws.cell(r, 1).value):02d}", "riga": 2, "alternative": ["corretta", "errata"],
-             "corretta": "A", "punti": base, "ind": None} for r in dom]}]}
+            {"n": n, "foglio": f"D{n:02d}", "riga": 2, "alternative": ["corretta", "errata"],
+             "corretta": "A", "punti": base, "ind": None} for n in dom]}]}
     wb = Workbook()
     out = wb.active
-    out.append(["ID", "Codice"] + [int(ws.cell(r, 1).value) for r in dom])
+    out.append(["ID", "Codice", *dom])
     for k, c in enumerate(cols, 1):
-        cod = str(ws.cell(var, c).value).strip().upper() if var else "IMPR"
-        def cella(r):
+        cod = quiz.s(ws.cell(var, c).value).upper() if con_chiavi else "IMPR"
+        risposte = []
+        for r in dom.values():
             v = ws.cell(r, c).value
-            if var:
-                return str(v or "").strip().upper()
-            if v not in (None, "", 0, 1):
+            if con_chiavi:
+                risposte.append(quiz.s(v).upper())
+            elif isinstance(v, bool) or v not in (None, "", 0, 1):
                 sys.exit(f"Cella {ws.cell(r, c).coordinate}: senza chiavi servono 1, 0 o vuoto")
-            return {1: "A", 0: "B"}.get(v, "")
-        out.append([f"A{k:02d}", cod] + [cella(r) for r in dom])
+            else:
+                risposte.append({1: "A", 0: "B"}.get(v, ""))
+        out.append([f"A{k:02d}", cod, *risposte])
+        for cella in out[out.max_row]:
+            cella.data_type = "s"
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
-    wb.save(dest / "risposte_studenti.xlsx")
-    quiz.correggi(chiavi, dest / "risposte_studenti.xlsx", None, dest, stat)
+    with tempfile.TemporaryDirectory(dir=dest) as tmp:
+        risposte = Path(tmp) / "risposte_studenti.xlsx"
+        wb.save(risposte)
+        quiz.correggi(chiavi, risposte, None, dest, stat)
+        risposte.replace(dest / risposte.name)
 
 
 if __name__ == "__main__":

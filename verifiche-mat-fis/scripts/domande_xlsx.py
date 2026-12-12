@@ -8,6 +8,7 @@ domande.json: [{"argomento": "retta_analitica", "indicatore": "ANA", "versioni":
     {"testo": "...", "corretta": "...", "errate": ["...", "...", "..."], "colonne": 2, "punti": [4, 1, 0]}]}]
 Una domanda = un foglio (D01, D02...); ogni versione e' una riga, quiz.py ne sceglie una per variante.
 "indicatore", "argomento", "colonne" e "punti" (corretta, non data, errata) sono facoltativi.
+Per un ordine fisso, "ordine" elenca tutte le alternative e "fisse" indica quante restano in coda.
 """
 import json
 import sys
@@ -24,20 +25,38 @@ SIGLE = cartelle.sigle_schede()
 
 
 def scrivi(domande, dst):
+    if not domande or any(not d.get("versioni") for d in domande):
+        return ["Serve almeno una domanda con almeno una versione per foglio"], [], ""
     wb = Workbook()
     wb.remove(wb.active)
     for n, d in enumerate(domande, 1):
-        k = max(len(v["errate"]) for v in d["versioni"])
+        versioni = d["versioni"]
+        alternative = [v.get("ordine", v["errate"]) for v in versioni]
+        k = max(map(len, alternative))
         ws = wb.create_sheet(f"D{n:02d}")
         head = ["Testo della domanda", "Risposta corretta"] + [f"Alternativa {i}" for i in range(1, k + 1)] + ["Numero Colonne Alternative"]
-        punti = any(v.get("punti") for v in d["versioni"])
+        punti = any(v.get("punti") for v in versioni)
+        fisse = any(v.get("fisse") is not None for v in versioni)
         head += ["Punteggio corretta", "Punteggio non data", "Punteggio errata"] * punti + ["Indicatore"] * ("indicatore" in d) + ["Argomento"] * ("argomento" in d)
+        if fisse:
+            head.append("Alternative fisse")
         ws.append(head)
-        for v in d["versioni"]:
-            riga = [v["testo"], v["corretta"]] + v["errate"] + [None] * (k - len(v["errate"])) + [v.get("colonne", 1)]
+        for v, opzioni in zip(versioni, alternative):
+            riga = [v["testo"], v["corretta"], *opzioni, *([None] * (k - len(opzioni))), v.get("colonne", 1)]
             riga += list(v.get("punti") or [None] * 3) * punti + [d.get("indicatore")] * ("indicatore" in d) + [d.get("argomento")] * ("argomento" in d)
+            if fisse:
+                riga.append(v.get("fisse"))
             ws.append(riga)
-    wb.save(dst)
+            for cella in ws[ws.max_row]:
+                if isinstance(cella.value, str):
+                    cella.data_type = "s"
+    with tempfile.TemporaryDirectory(dir=dst.parent) as tmp:
+        provvisorio = Path(tmp) / dst.name
+        wb.save(provvisorio)
+        esito = controlla(provvisorio)
+        if not esito[0]:
+            provvisorio.replace(dst)
+    return esito
 
 
 def controlla(path):
@@ -49,7 +68,7 @@ def controlla(path):
     err, avv = [], []
     for ws in load_workbook(path, data_only=True).worksheets:  # alternative ripetute: leggi_domande le unisce in silenzio
         rows = list(ws.iter_rows(values_only=True))
-        col = {quiz.s(h).lower(): i for i, h in enumerate(rows[0]) if quiz.s(h)}
+        col = {quiz.s(h).lower(): i for i, h in enumerate(rows[0] if rows else ()) if quiz.s(h)}
         if "testo della domanda" not in col or "risposta corretta" not in col:
             continue
         cella = lambda r, k: quiz.s(r[col[k]]) if k in col else ""
@@ -114,8 +133,9 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     xlsx = cartelle.percorso(sys.argv[2], "domande", crea=True)
     if sys.argv[1] == "write":
-        scrivi(json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")), xlsx)
-    e, a, riepilogo = controlla(xlsx)
+        e, a, riepilogo = scrivi(json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")), xlsx)
+    else:
+        e, a, riepilogo = controlla(xlsx)
     print("\n".join(["Errore: " + x for x in e] + ["Avviso: " + x for x in a] + ([riepilogo] if riepilogo else [])))
     if sys.argv[1] == "anteprima" and not e:
         dst = cartelle.percorso(sys.argv[2], "controlli", crea=True) / "anteprima_domande.pdf"

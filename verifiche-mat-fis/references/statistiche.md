@@ -31,6 +31,8 @@ python scripts/importa.py quiz NN_NOME consegne/punteggi.xlsx [--chiavi quiz_chi
 
 **Quiz**: una riga per domanda (colonna A = numero), **una colonna per alunno**, più una riga con A = «Variante» e il codice della variante di ciascuno. Con `--chiavi` (il `quiz_chiavi.json` della skill) le celle sono lettere e si hanno anche le statistiche sui distrattori. Senza chiavi le celle sono 1 (corretta), 0 (errata) o vuote (non data): niente distrattori.
 
+In entrambi i formati usa un codice nell’intestazione o nella riga «Variante» per includere anche chi non ha risposto ad alcuna domanda. Senza chiavi, la riga «Variante» è facoltativa e i suoi codici servono solo a identificare le colonne da includere.
+
 ## 3. `chiudi-prova` e `report-classe`
 
 ```

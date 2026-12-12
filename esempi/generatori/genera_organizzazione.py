@@ -46,7 +46,8 @@ def main():
     # 13 quiz con solo esiti 1/0 (nessuna chiave): niente distrattori
     q5 = prepara("13_QUIZ_ESITI_IMPORTATO", "quiz", importata=True, pulisci=IMPORTATO)
     wb = Workbook(); ws = wb.active
-    ws.append(["Domanda", "x", "y", "z", "w", "v"])
+    ws.append(["Domanda", "x", "y", "z", "w", "v", "S06"])  # S06 ha consegnato in bianco
+    ws.append(["Variante", "A", "B", "A", "B", "A", "B"])
     for n in range(1, 7):
         ws.append([n] + [int(rng.random() < 0.7) if rng.random() > 0.1 else None for _ in range(5)])
     wb.save(q5 / "consegne/esiti.xlsx")
@@ -71,6 +72,7 @@ def main():
         script("statistiche.py", "report", c)
     shutil.copy(q / "domande/domande.xlsx", q4 / "domande/domande.xlsx")  # il docente fornisce anche le domande: servono alla banca
     script("banca.py", "aggiungi", q4)
+    script("banca.py", "aggiungi", RADICE / "08_QUIZ_MATEMATICA_SCANSIONI")  # conserva anche l'alternativa fissa della D04
     q6 = prepara("15_QUIZ_DALLA_BANCA", "quiz", pulisci=TUTTO)
     script("banca.py", "componi", q6, "--indicatore", "SVI", "--n", 2)
     (RADICE / "_sintesi/elenco_cartelle.json").write_text(script("cartelle.py", "elenco", "--radice", RADICE).stdout + "\n", encoding="utf-8")

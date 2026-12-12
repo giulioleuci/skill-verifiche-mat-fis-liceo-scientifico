@@ -22,6 +22,7 @@ parser.add_argument("--plugin", action="store_true",
                     help="genera o aggiorna il pacchetto plugin e il relativo ZIP, senza installare la skill")
 args = parser.parse_args(sys.argv[2:])
 source = Path(sys.argv[1]).resolve()
+ignora_cache = shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo")
 
 
 def recognized(path):
@@ -61,32 +62,39 @@ try:
         root = source.parent
         plugin_name = "plugin-verifiche-mat-fis"
         plugin_dir = root / plugin_name
-        plugin_skill = plugin_dir / "skills" / "verifiche-mat-fis"
-        metadata = plugin_dir / "plugin.json"
-        if not metadata.is_file():
-            raise ValueError(f"Metadati plugin mancanti: {metadata}")
-        with metadata.open(encoding="utf-8") as stream:
-            json.load(stream)
-        plugin_dir.mkdir(parents=True, exist_ok=True)
-        plugin_skill.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix=".verifiche-plugin-", dir=root) as temporary:
-            stage = Path(temporary) / "plugin"
-            shutil.copytree(source, stage / "skills" / "verifiche-mat-fis")
-            shutil.copy2(metadata, stage / "plugin.json")
-            if plugin_dir.exists():
-                shutil.rmtree(plugin_dir)
-            stage.rename(plugin_dir)
         archive = root / f"{plugin_name}.zip"
-        with tempfile.NamedTemporaryFile(prefix=f".{plugin_name}-", suffix=".zip", dir=root, delete=False) as temporary_zip:
-            archive_stage = Path(temporary_zip.name)
-        try:
+        metadata = plugin_dir / "plugin.json"
+        if plugin_dir.is_symlink() or (plugin_dir.exists() and not metadata.is_file()):
+            raise ValueError(f"Cartella plugin non riconosciuta: {plugin_dir}")
+        manifest = (json.loads(metadata.read_text(encoding="utf-8")) if metadata.is_file() else {
+            "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+            "name": "verifiche-mat-fis",
+            "version": "0.1.0",
+            "description": "Verifiche, varianti e correttori di matematica e fisica per la scuola secondaria di secondo grado.",
+        })
+        if not isinstance(manifest, dict) or manifest.get("name") != "verifiche-mat-fis":
+            raise ValueError(f"Metadati plugin non riconosciuti: {metadata}")
+        with tempfile.TemporaryDirectory(prefix=".verifiche-plugin-", dir=root) as temporary:
+            stage = Path(temporary) / plugin_name
+            shutil.copytree(source, stage / "skills" / "verifiche-mat-fis", ignore=ignora_cache)
+            (stage / "plugin.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            archive_stage = Path(temporary) / archive.name
             with zipfile.ZipFile(archive_stage, "w", zipfile.ZIP_DEFLATED) as bundle:
-                for item in sorted(plugin_dir.rglob("*")):
+                for item in sorted(stage.rglob("*")):
                     if item.is_file():
-                        bundle.write(item, item.relative_to(root))
-            archive_stage.replace(archive)
-        finally:
-            archive_stage.unlink(missing_ok=True)
+                        bundle.write(item, item.relative_to(temporary))
+            previous = Path(temporary) / "previous"
+            if plugin_dir.exists():
+                plugin_dir.rename(previous)
+            try:
+                stage.rename(plugin_dir)
+                archive_stage.replace(archive)
+            except OSError:
+                if not stage.exists():
+                    plugin_dir.rename(stage)
+                if previous.exists():
+                    previous.rename(plugin_dir)
+                raise
         print(f"Pacchetto plugin aggiornato: {plugin_dir}")
         print(f"Archivio plugin creato: {archive}")
         raise SystemExit(0)
@@ -116,7 +124,7 @@ try:
         for target in targets:
             target.parent.mkdir(parents=True, exist_ok=True)
             stage = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix=".verifiche-mat-fis-", dir=target.parent)))
-            shutil.copytree(source, stage / "skill")
+            shutil.copytree(source, stage / "skill", ignore=ignora_cache)
             staged.append((target, stage))
         replaced = []
         try:

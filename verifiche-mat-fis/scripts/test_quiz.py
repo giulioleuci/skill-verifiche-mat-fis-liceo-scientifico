@@ -107,11 +107,25 @@ with tempfile.TemporaryDirectory() as d:
     assert L["fogli"][0]["domande"][2]["risposta"] == "A" and L["fogli"][0]["domande"][2]["rivista"], "revisione persa"
     assert L["fogli"][1]["id"] == "S02" and not L["fogli"][1]["codice"] and L["errori"][0]["id"] == "S02", L["fogli"][1]
     import quiz
+    prima = json.dumps(L)
+    try:
+        quiz.applica_modifiche(L, {"fogli": [{"id": "S01", "nome": "Modifica parziale", "domande": [{"n": 1, "risposta": "Z"}]}]}, q / "correzioni/letture")
+    except ValueError:
+        assert json.dumps(L) == prima
+    else:
+        raise AssertionError("Risposta non valida accettata")
     quiz.applica_modifiche(L, {"fogli": [{"id": "S02", "nome": "Neri Luca", "codice": k2["codice"], "domande": []}]}, q / "correzioni/letture")
     assert [x["risposta"] for x in L["fogli"][1]["domande"]] == ["B", "*", "C"] and not L["errori"], L["fogli"][1]
     quiz.scrivi_letture(q / "correzioni", L)
     assert cartelle.verifica(q) == [], cartelle.verifica(q)  # genera, leggi e rivedi scrivono solo dove lo schema prevede
     assert [r[0] for r in load_workbook(q / "correzioni/risposte_scansioni.xlsx").active.iter_rows(min_row=2, values_only=True)] == ["S01", "S02", "M01"]
+    (q / "consegne/seconda").mkdir()
+    scansione = q / "consegne/Verdi_Anna.png"
+    (scansione.parent / "seconda" / scansione.name).write_bytes(scansione.read_bytes())
+    run("leggi", str(q))
+    letti = json.loads((q / "correzioni/letture/letture.json").read_text())["fogli"]
+    assert {f["file"] for f in letti} == {"Verdi_Anna.png", "Neri_Luca.png", "seconda/Verdi_Anna.png"}
+    assert "3 file già letti" in run("leggi", str(q)).stdout
     # classificazione dei riempimenti: gomma + nuova risposta e segno debole sono proposte, non risposte perse
     for fill, atteso in (([0, 0, 0], ("vuota", None)), ([.9, 0, 0], ("ok", 0)), ([.9, .25, 0], ("proposta", 0)), ([0, .3, 0], ("proposta", 1)),
                          ([.9, .8, 0], ("annullata", None)), ([.3, .2, 0], ("annullata", None)), ([.6, .3, 0], ("annullata", None))):
@@ -154,7 +168,15 @@ with tempfile.TemporaryDirectory() as d:
     ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1"]); ws.append(["Rossi & Verdi?", "1", "2"]); wb.save(d / "d.xlsx")
     q = nuovo(d, "q", d / "d.xlsx")
     r = subprocess.run([sys.executable, str(Q), "genera", str(q), "--varianti", "1"], capture_output=True, text=True)
-    assert r.returncode and "compilazione fallita" in r.stdout and not list((q / "varianti").glob("*.pdf")) and not (q / "varianti/quiz_chiavi.json").exists(), r
+    assert r.returncode and "compilazione fallita" in r.stdout and not list((q / "varianti").iterdir()), r
+    assert list((q / "controlli").glob("*.log")) and cartelle.verifica(q) == []
+    ws["A2"] = r"Rossi \& Verdi?"
+    wb.save(q / "domande/domande.xlsx")
+    for arg, val in (("--varianti", "0"), ("--soglia", "nan"), ("--pesi", "ANA=1000")):
+        r = subprocess.run([sys.executable, str(Q), "genera", str(q), arg, val, "--no-pdf"], capture_output=True, text=True)
+        assert r.returncode and arg in r.stderr and not list((q / "varianti").iterdir()), r
+    run("genera", str(q), "--varianti", "1")
+    assert cartelle.verifica(q) == []
 
 # indicatori per riga: quote uguali in ogni variante, voto da indicatori = voto da punti
 with tempfile.TemporaryDirectory() as d:

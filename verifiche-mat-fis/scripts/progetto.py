@@ -48,8 +48,10 @@ def scrivi(path, data):
 
 
 def carica(cartella):
-    cartelle.progetto(cartella)
-    data = leggi_json(Path(cartella) / 'progetto.json')
+    return valida(cartelle.progetto(cartella))
+
+
+def valida(data):
     if not isinstance(data, dict) or not isinstance(data.get('versioni'), dict) or not data['versioni']:
         raise ValueError('progetto: versioni deve essere un oggetto non vuoto')
     if not isinstance(data.get('preferenze', {}), dict):
@@ -153,17 +155,12 @@ def versione(path, name, durata, font, standard=None, fase='nuova', metadati=Non
     path = Path(path)
     cartelle.progetto(path)
     cartelle.valida_versione(name)
-    prima = leggi_json(path / 'progetto.json')
-    data = json.loads(json.dumps(prima))
+    data = cartelle.progetto(path)
     data.setdefault('versioni', {})[name] = {**data['versioni'].get(name, {}), **(metadati or {}),
                                              'durata_minuti': durata, 'font': font, 'fase': fase,
                                              **({'standard': standard} if standard else {})}
+    valida(data)
     scrivi(path / 'progetto.json', data)
-    try:
-        carica(path)  # valida: durata, standard esistente, niente cicli
-    except ValueError:
-        scrivi(path / 'progetto.json', prima)
-        raise
     return data['versioni'][name]
 
 

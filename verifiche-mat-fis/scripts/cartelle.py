@@ -174,6 +174,10 @@ def destinazione(rel, tipo, v):
     top = p[0]
     if tipo == "quiz":
         if len(p) == 1:
+            if n.startswith("statistiche") or n == "report_classe.md":
+                return Path("statistiche") / n
+            if any(re.fullmatch(pat, n) for pat in SCHEMA["quiz"]["varianti"]):
+                return Path("varianti") / n
             return Path("domande" if n == "domande.xlsx" or re.fullmatch(r"domande_.*\.json", n) else "stampa" if n == "quiz_stampa.pdf"
                         else "controlli" if n.endswith(".txt") and not n.startswith(("anomalie", "leggi_", "risposte_", "quiz_risultati", "valutazioni")) else "correzioni") / n
         if top in ("varianti", "quiz_out"):
@@ -214,8 +218,12 @@ def destinazione(rel, tipo, v):
 def migra(c, versione=None, applica=False):
     """Sposta i file del vecchio layout (risultati/, scansioni/, quiz_out/...) in quello nuovo. Restituisce [(da, a)]."""
     c = Path(c)
+    if not c.is_dir():
+        sys.exit(f"{c}: serve una cartella esistente")
     d = json.loads((c / "progetto.json").read_text(encoding="utf-8")) if (c / "progetto.json").is_file() else {}
     tipo = d.get("tipo", "prova")
+    if tipo not in SCHEMA:
+        sys.exit(f"{c}: tipo di progetto sconosciuto: {tipo!r}")
     v = valida_versione(versione or ("A" if tipo == "prova" else None)) if tipo == "prova" else None
     mosse = []
     for f in sorted(p for p in c.rglob("*") if p.is_file()):
@@ -224,20 +232,34 @@ def migra(c, versione=None, applica=False):
         if nuovo and nuovo != rel:
             mosse.append((rel, nuovo))
     if applica:
+        protetti = c / ".gitignore"
+        if protetti.is_symlink():
+            sys.exit(f"{protetti}: collegamento simbolico non ammesso")
+        regole = protetti.read_text(encoding="utf-8") if protetti.exists() else ""
+        cartelle = [c / s for s in SCHEMA[tipo] if d.get("origine") != "importata" or s not in NON_IMPORTATA[tipo]]
+        destinazioni = set()
+        for _, nuovo in mosse:
+            target = c / nuovo
+            if target in destinazioni or target.exists() or target.is_symlink():
+                sys.exit(f"{nuovo}: destinazione già occupata o duplicata")
+            destinazioni.add(target)
+        directory = {p for target in destinazioni for p in target.parents if c in p.parents} | set(cartelle)
+        for s in sorted(directory):
+            if s in destinazioni or s.is_symlink() or (s.exists() and not s.is_dir()):
+                sys.exit(f"{s.relative_to(c)}: serve una cartella per la migrazione")
+        if regole.splitlines()[-2:] != RISERVATE.splitlines():
+            protetti.write_text(regole.rstrip("\n") + ("\n" if regole else "") + RISERVATE, encoding="utf-8")
         for rel, nuovo in mosse:
             (c / nuovo).parent.mkdir(parents=True, exist_ok=True)
-            if (c / nuovo).exists():
-                sys.exit(f"{nuovo} esiste già: migrazione interrotta, nulla da annullare oltre ai file già spostati")
             shutil.move(c / rel, c / nuovo)
-        for s in sorted((p for p in c.rglob("*") if p.is_dir()), key=lambda p: -len(p.parts)):
-            if not any(s.iterdir()):
+        sorgenti = {c / p for rel, _ in mosse for p in rel.parents if p != Path(".")}
+        for s in sorted(sorgenti, key=lambda p: -len(p.parts)):
+            if s.is_dir() and not any(s.iterdir()):
                 s.rmdir()
         d.update({"schema": 2, "tipo": tipo, "origine": d.get("origine", "generata")})
         (c / "progetto.json").write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        (c / ".gitignore").write_text(RISERVATE, encoding="utf-8")
-        for s in SCHEMA[tipo]:
-            if not (d["origine"] == "importata" and s in NON_IMPORTATA[tipo]):
-                (c / s).mkdir(exist_ok=True)
+        for s in cartelle:
+            s.mkdir(exist_ok=True)
     return mosse
 
 

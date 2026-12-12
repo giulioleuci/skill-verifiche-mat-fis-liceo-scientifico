@@ -13,6 +13,7 @@ CM = classe_materia (es. 3A_MAT). Privacy e flusso: references/analisi_registro.
 import argparse
 import csv
 import json
+from math import isfinite
 import re
 import shutil
 import statistics as st
@@ -45,7 +46,12 @@ def nomi_argomenti():
 
 def num(x):
     x = x.strip().replace("%", "").replace(",", ".")
-    return float(x) if x else None
+    if not x:
+        return None
+    v = float(x)
+    if not isfinite(v):
+        raise ValueError("valore numerico non finito")
+    return v
 
 
 def nomi_cm(d, extra=()):
@@ -65,27 +71,41 @@ def cartella(radice, cm):
 
 def leggi(path):
     """CSV -> (prove, evidenze, orali, n alunni). Le colonne degli alunni iniziano dopo «Quota individuale»."""
-    righe = list(csv.reader(open(path, encoding="utf-8-sig", newline="")))
-    h, righe = righe[0], righe[1:]
+    with open(path, encoding="utf-8-sig", newline="") as fonte:
+        lettore = csv.reader(fonte)
+        h = next(lettore, [])
+        righe = [(lettore.line_num, r) for r in lettore if any(c.strip() for c in r)]
+    if "Quota individuale" not in h or h.index("Quota individuale") < 9 or not righe:
+        sys.exit("CSV: servono l'intestazione con «Quota individuale» e almeno una riga di dati")
     p = h.index("Quota individuale") + 1
     if any(c.strip() for c in h[p:]):
         print("Attenzione: intestazioni nelle colonne degli alunni, ignorate (gli alunni sono S01, S02...)", file=sys.stderr)
-    n = max(len(r) for r in righe) - p
+    n = max(len(h), max(len(r) for _, r in righe)) - p
+    if not n:
+        sys.exit("CSV: nessuna colonna alunno dopo «Quota individuale»")
     prove, evid, orali = {}, [], []
-    for r in righe:
+    for linea, r in righe:
         r = r + [""] * (p + n - len(r))
         t, i = r[0], r[1]
-        v = [num(c) for c in r[p:]] if t in ("Evidenza", "Voto finale", "Orale") else None
+        try:
+            v = [num(c) for c in r[p:]] if t in ("Evidenza", "Voto finale", "Orale") else None
+            peso = num(r[8 if t == "Evidenza" else 7]) if t in ("Scritto", "Evidenza", "Orale") else None
+        except ValueError:
+            sys.exit(f"CSV riga {linea}: attesi valori numerici finiti")
+        if t in ("Scritto", "Evidenza", "Orale") and (peso is None or peso < 0):
+            sys.exit(f"CSV riga {linea}: serve un peso non negativo")
         if t == "Scritto":
-            prove[i] = {"titolo": r[2], "data": r[6], "peso": num(r[7]), "voto": [None] * n}
+            prove[i] = {"titolo": r[2], "data": r[6], "peso": peso, "voto": [None] * n}
         elif t == "Evidenza":
             if r[5] and not re.fullmatch(r"[A-Za-z0-9_]+", r[5]):
                 sys.exit(f"Argomento {r[5]!r} non valido: solo la sigla della scheda (lettere, cifre, underscore)")
-            evid.append({"prova": i, "ind": r[4], "arg": r[5], "peso": num(r[8]), "q": v})
+            evid.append({"prova": i, "ind": r[4], "arg": r[5], "peso": peso, "q": v})
         elif t == "Voto finale":
+            if i not in prove:
+                sys.exit(f"CSV riga {linea}: manca la riga «Scritto» prima del voto finale")
             prove[i]["voto"] = v
         elif t == "Orale":
-            orali.append({"peso": num(r[7]), "voto": [x / 10 if x is not None else None for x in v]})  # orale in centesimi: 68 = 6,8
+            orali.append({"peso": peso, "voto": [x / 10 if x is not None else None for x in v]})  # orale in centesimi: 68 = 6,8
     return prove, evid, orali, n
 
 
@@ -115,7 +135,7 @@ def analizza(prove, evid, orali, n, nomi):
         arg, ind = defaultdict(list), defaultdict(list)
         for e in evid:
             q = e["q"][s]
-            if e["prova"] in ok and q is not None:
+            if e["prova"] in ok and q is not None and e["peso"]:
                 if e["arg"]:
                     arg[e["arg"]].append((e["peso"], q))
                 ind[e["ind"]].append((e["peso"], q))
@@ -123,7 +143,8 @@ def analizza(prove, evid, orali, n, nomi):
                        "n_scritti": len(scritti), "mancati": ngruppi - len(scritti), "insuff_scritti": sum(v <= SOGLIA for _, v in voti),
                        "n_orali": len(vo), "andamento": round(voti[-1][1] - voti[0][1], 2) if len(voti) > 1 else None,
                        "arg": {a: round(pct(x), 1) for a, x in arg.items()}, "ind": {i: round(pct(x), 1) for i, x in ind.items()}})
-    media = st.fmean(a["voto"] for a in alunni if a["voto"] is not None)
+    voti = [a["voto"] for a in alunni if a["voto"] is not None]
+    media = st.fmean(voti) if voti else None
     for a in alunni:
         a["vs_classe"] = None if a["voto"] is None else round(a["voto"] - media, 2)
         a["posizione"] = None if a["voto"] is None else 1 + sum(b["voto"] is not None and b["voto"] > a["voto"] for b in alunni)
@@ -184,10 +205,12 @@ def scrivi(path, alunni, righe_classe, extra=()):
 
 def classe(alunni, nomi):
     v = sorted(a["voto"] for a in alunni if a["voto"] is not None)
-    r = [["Dato", "Valore"], ["Alunni", len(alunni)], ["Voto medio di classe", round(st.fmean(v), 2)], ["Mediana", round(st.median(v), 2)],
-         ["Deviazione standard", round(st.pstdev(v), 2)], ["Minimo", v[0]], ["Massimo", v[-1]],
+    r = [["Dato", "Valore"], ["Alunni", len(alunni)], ["Voto medio di classe", round(st.fmean(v), 2) if v else None],
+         ["Mediana", round(st.median(v), 2) if v else None], ["Deviazione standard", round(st.pstdev(v), 2) if v else None],
+         ["Minimo", v[0] if v else None], ["Massimo", v[-1] if v else None],
          [f"Alunni con voto medio ≤ {SOGLIA}".replace(".", ","), sum(x <= SOGLIA for x in v)],
-         ["% alunni insufficienti", round(100 * sum(x <= SOGLIA for x in v) / len(v), 1)], [], ["Argomento", "Alunni valutati", "Media %", "Alunni deboli", "% deboli"]]
+         ["% alunni insufficienti", round(100 * sum(x <= SOGLIA for x in v) / len(v), 1) if v else None],
+         [], ["Argomento", "Alunni valutati", "Media %", "Alunni deboli", "% deboli"]]
     tutti = {g for a in alunni for g in a["arg"]}
     for g in sorted(tutti, key=lambda g: -sum(g in a["deboli"] for a in alunni)):
         val = [a["arg"][g] for a in alunni if g in a["arg"]]
@@ -200,16 +223,19 @@ def cmd_analizza(cm, csv_path, radice, extra_nomi):
     d = cartella(radice, cm)
     d.mkdir(parents=True, exist_ok=True)
     (d / ".gitignore").write_text("*\n", encoding="utf-8")  # una riga per alunno: privata anche se anonima
-    if csv_path:
-        shutil.copy(csv_path, d / "registro.csv")
-    if not (d / "registro.csv").is_file():
+    archivio = d / "registro.csv"
+    fonte = Path(csv_path) if csv_path else archivio
+    if not fonte.is_file():
         sys.exit(f"{d / 'registro.csv'} manca: indica FILE.csv")
+    dati = leggi(fonte)
     nomi = nomi_cm(d, extra_nomi)
-    alunni = analizza(*leggi(d / "registro.csv"), nomi)
+    alunni = analizza(*dati, nomi)
     testi = json.loads((d / "testi.json").read_text(encoding="utf-8")) if (d / "testi.json").is_file() else {}
     codici = {a["codice"] for a in alunni}
     if set(testi) - codici or any(set(t) - {"forza", "debolezza", "consigli"} for t in testi.values()):
         sys.exit("testi.json: codici sconosciuti o chiavi diverse da forza, debolezza, consigli")
+    if fonte.resolve() != archivio.resolve():
+        shutil.copyfile(fonte, archivio)
     for a in alunni:
         t = testi.get(a["codice"], {})
         a["forza"] = t.get("forza") or testo_auto(a, nomi, "forza")

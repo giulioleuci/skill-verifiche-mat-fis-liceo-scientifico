@@ -41,6 +41,22 @@ def prova():
         ro.cmd_gruppi("3A_MAT", t)
         g = json.loads((d / "gruppi_recupero.json").read_text(encoding="utf-8"))
         assert g[0]["argomenti"] == ["Fasci di rette", "Lavoro, energia e potenza"], g  # la virgola nel nome non separa
+        prima = (d / "registro.csv").read_bytes()
+        f.write_text("CSV,non,valido\n", encoding="utf-8")
+        try:
+            ro.cmd_analizza("3A_MAT", f, t, [])
+        except SystemExit as exc:
+            assert "Quota individuale" in str(exc)
+        else:
+            raise AssertionError("CSV non valido accettato")
+        assert (d / "registro.csv").read_bytes() == prima
+        with f.open("w", newline="", encoding="utf-8") as o:
+            csv.writer(o).writerows([H, RIGHE[0][:10]])
+        ro.cmd_analizza("3A_MAT", f, t, [])
+        wb = load_workbook(d / "analisi.xlsx")
+        assert wb["Alunni"]["A2"].value == "S01" and wb["Alunni"]["B2"].value is None
+        assert wb["Classe"]["B3"].value is None
+        ro.cmd_analizza("3A_MAT", d / "registro.csv", t, [])
     assert ro.elenco("", set()) == []
     print("test_registro_online: ok")
 

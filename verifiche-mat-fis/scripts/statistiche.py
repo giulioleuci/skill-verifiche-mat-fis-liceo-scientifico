@@ -8,9 +8,9 @@ Le tabelle (statistiche_*.csv, statistiche.md) le scrivono quiz.py e importa.py 
 import csv
 import io
 import json
-import os
 import statistics as st
 import sys
+import tempfile
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -139,9 +139,11 @@ def scrivi(dest, tabelle, titolo="Statistiche"):
 
 def scrivi_atomico(path, testo):
     """File temporaneo poi sostituito in un colpo: un'interruzione (Ctrl+C) non lascia mai il file a metà."""
-    tmp = Path(path).with_name(Path(path).name + ".tmp")
-    tmp.write_text(testo, encoding="utf-8", newline="")
-    os.replace(tmp, path)
+    path = Path(path)
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        provvisorio = Path(tmp) / path.name
+        provvisorio.write_text(testo, encoding="utf-8", newline="")
+        provvisorio.replace(path)
 
 
 def leggi_csv(path):

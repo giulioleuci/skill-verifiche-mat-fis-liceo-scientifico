@@ -7,6 +7,7 @@ Difficolta' = 1 - quota di risposte corrette; con piu' quiz e' la media pesata s
 """
 import argparse
 import csv
+import json
 import random
 import sys
 from pathlib import Path
@@ -19,11 +20,11 @@ import domande_xlsx
 import quiz
 
 HEAD = ["Testo della domanda", "Risposta corretta", "Alternative errate", "Numero Colonne Alternative", "Indicatore", "Argomento",
-        "Difficoltà", "Alunni", "Quiz"]
+        "Difficoltà", "Alunni", "Quiz", "Dati della versione"]
 
 
 def leggi(banca):
-    return [list(r) for r in load_workbook(banca).active.iter_rows(min_row=2, values_only=True)] if banca.exists() else []
+    return [list(r) for r in load_workbook(banca).active.iter_rows(min_row=2, max_col=len(HEAD), values_only=True)] if banca.exists() else []
 
 
 def aggiungi(quiz_dir):
@@ -49,16 +50,27 @@ def aggiungi(quiz_dir):
             n, ok = dif.get((foglio, d["riga"]), (0, 0))
             vecchia = righe.get((d["testo"], d["corretta"]))
             n0, k0 = (vecchia[7], vecchia[7] * (1 - vecchia[6])) if vecchia and vecchia[7] else (0, 0)
+            if vecchia and vecchia[9]:
+                k0 = json.loads(vecchia[9])["corrette"]
             alunni = n0 + n
+            dati = {"errate": d["errate"], "corrette": k0 + ok}
+            if any(p is not None for p in d["punti"]):
+                dati["punti"] = d["punti"]
+            if d["fisse"] is not None:
+                dati.update(ordine=d["ordine"], fisse=d["fisse"])
             righe[(d["testo"], d["corretta"])] = [d["testo"], d["corretta"], "\n".join(d["errate"]), d["colonne"], d["ind"], d["arg"] or None,
                                                   round(1 - (k0 + ok) / alunni, 2) if alunni else None, alunni,
-                                                  ", ".join(sorted({*((vecchia[8] or "").split(", ") if vecchia else []), q.name} - {""}))]
+                                                  ", ".join(sorted({*((vecchia[8] or "").split(", ") if vecchia else []), q.name} - {""})),
+                                                  json.dumps(dati, ensure_ascii=False)]
     banca.parent.mkdir(exist_ok=True)
     wb = Workbook()
     wb.active.title = "Banca"
     wb.active.append(HEAD)
     for r in righe.values():
         wb.active.append(r)
+        for cella in wb.active[wb.active.max_row]:
+            if isinstance(cella.value, str):
+                cella.data_type = "s"
     for c in wb.active["C"]:  # un'alternativa errata per riga della cella: " | " compare anche nei testi, es. P(A | B)
         c.alignment = Alignment(wrap_text=True, vertical="top")
     wb.save(banca)
@@ -71,11 +83,19 @@ def componi(quiz_dir, argomento, indicatore, difficolta, n):
     ok = [r for r in leggi(Path(quiz_dir).resolve().parent / "_banca" / "banca.xlsx")
           if (not argomento or (r[5] or "").lower() == argomento.lower()) and (not indicatore or r[4] == indicatore.upper())
           and (not difficolta or (r[6] is not None and lo <= r[6] <= hi))]
+    if n < 1:
+        sys.exit("--n: serve un numero positivo di domande")
     if len(ok) < n:
         sys.exit(f"Nella banca ci sono solo {len(ok)} domande con questi filtri (richieste {n})")
     scelte = random.SystemRandom().sample(ok, n)
-    domande_xlsx.scrivi([{"versioni": [{"testo": r[0], "corretta": r[1], "errate": r[2].splitlines(), "colonne": r[3] or 1}],
-                          **({"indicatore": r[4]} if r[4] else {}), **({"argomento": r[5]} if r[5] else {})} for r in scelte], out)
+    con_indicatori = all(r[4] for r in scelte)
+    errori, _, _ = domande_xlsx.scrivi([{"versioni": [{"testo": r[0], "corretta": r[1], "colonne": r[3] or 1,
+                                                      **(json.loads(r[9]) if r[9] else {"errate": r[2].splitlines()})}],
+                          **({"indicatore": r[4]} if con_indicatori else {}), **({"argomento": r[5]} if r[5] else {})} for r in scelte], out)
+    if errori:
+        sys.exit("\n".join(errori))
+    if not con_indicatori and any(r[4] for r in scelte):
+        print("Alcune domande non hanno indicatore. Il quiz è stato composto senza pesi per indicatore.")
     print(f"{n} domande in {out}: " + ", ".join(f"{r[6]}" if r[6] is not None else "n.d." for r in scelte) + " (difficoltà)")
 
 

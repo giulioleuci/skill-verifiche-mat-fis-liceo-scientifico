@@ -29,8 +29,8 @@ Salva `controlli/scaletta_domande.md` con una tabella: numero, argomento, indica
 
 ## 4. File e controllo
 
-1. Scrivi `NN_NOME/domande/domande_<tema>.json` (schema in `scripts/domande_xlsx.py`): per ogni domanda `argomento` (solo sigle delle schede, controllate da `domande_xlsx.py check`), `indicatore` (facoltativo, ma se c'è serve ovunque), `versioni` con `testo`, `corretta`, `errate`, `colonne`, `punti`.
-2. `python scripts/domande_xlsx.py write NN_NOME NN_NOME/domande/domande_<tema>.json` scrive `domande/domande.xlsx` con un foglio per domanda (D01, D02...) e controlla il file: errori (alternative ripetute o uguali alla corretta, indicatore mancante) e avvisi (meno di 4 alternative, versioni con numero diverso di alternative). Esce con 1 se trova errori. `domande_xlsx.py check NN_NOME` controlla anche un Excel fornito dal docente nel percorso previsto.
+1. Scrivi `NN_NOME/domande/domande_<tema>.json` (schema in `scripts/domande_xlsx.py`): per ogni domanda `argomento` (solo sigle delle schede, controllate da `domande_xlsx.py check`), `indicatore` (facoltativo, ma se c'è serve ovunque), `versioni` con `testo`, `corretta`, `errate`, `colonne`, `punti`. Per un ordine fisso aggiungi `ordine` con tutte le alternative, compresa la corretta, e `fisse` con il numero di alternative da mantenere in coda o il valore `"tutte"`.
+2. `python scripts/domande_xlsx.py write NN_NOME NN_NOME/domande/domande_<tema>.json` controlla il file prima di scrivere `domande/domande.xlsx`, con un foglio per domanda (D01, D02...). Segnala gli errori (per esempio alternative ripetute o indicatori mancanti) e gli avvisi (meno di 4 alternative, versioni con numero diverso di alternative). Esce con 1 se trova errori. `domande_xlsx.py check NN_NOME` controlla anche un Excel fornito dal docente nel percorso previsto.
 3. Esegui `python scripts/domande_xlsx.py anteprima NN_NOME` per ricavare `controlli/anteprima_domande.pdf` dall’Excel validato. Collega il file al docente: contiene testi, alternative e risposte corrette evidenziate. In chat riporta soltanto modifiche, configurazione e decisioni aperte. Attendi l’approvazione esplicita di quel contenuto prima di generare le varianti e registra la fase in `progetto.json`. Dopo ogni modifica genera una nuova anteprima.
 4. Solo allora `quiz.py genera NN_NOME --varianti N`.
 
@@ -44,3 +44,5 @@ python scripts/banca.py componi NN_QUIZ [--argomento A] [--indicatore ANA] [--di
 ```
 
 `aggiungi` vale una volta per quiz: se il quiz è già nella colonna `Quiz` della banca si ferma, perché conterebbe due volte gli stessi alunni. Nella colonna `Alternative errate` c'è un'alternativa per riga della cella. Difficoltà = 1 − quota di risposte corrette; con più quiz è la media pesata sugli alunni. Le domande mai somministrate non hanno difficoltà e non passano un filtro di difficoltà. `componi` estrae a caso fra le domande che rispettano i filtri e scrive un `domande.xlsx` pronto per `quiz.py genera` (una versione per domanda). Con classi sotto 20 alunni la difficoltà è indicativa: dillo al docente. Mostra l'elenco estratto e attendi conferma prima di generare.
+
+La colonna `Dati della versione` conserva le alternative anche quando contengono più righe, l’ordine fisso e i punteggi specifici. Se l’estrazione include domande con e senza indicatore, `componi` crea un quiz senza pesi per indicatore e lo segnala.
