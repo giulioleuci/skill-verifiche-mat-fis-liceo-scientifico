@@ -1,0 +1,1 @@
+correttore_A_TEMPO.tex: ok

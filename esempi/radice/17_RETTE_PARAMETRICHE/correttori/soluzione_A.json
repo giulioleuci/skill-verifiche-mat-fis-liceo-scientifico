@@ -1,0 +1,70 @@
+{
+  "materia": "Matematica",
+  "classe": "Classe terza",
+  "esercizi": {
+    "1": {
+      "titolo": "Rette nel piano cartesiano",
+      "testo": "Nel piano cartesiano considera le rette $r$ di equazione $y = 2 x + 12$ e $s$ di equazione $y = 3 x + 7$.\n\\begin{enumerate}\n\\item[(a)] Verifica se il punto $P$ di coordinate $\\left( 1, \\  14\\right)$ appartiene a $r$.\n\\item[(b)] Spiega perché un sistema permette di trovare l’intersezione. Scrivilo.\n\\item[(c)] Risolvi il sistema e determina il punto di intersezione $I$.\n\\item[(d)] Trova l’equazione della retta $t$ che passa per $K$ di coordinate $\\left( 10, \\  26\\right)$ e intercetta l’asse delle ordinate in un punto $N$ tale che $I$ sia il punto medio di $KN$. Giustifica l’unicità di $t$.\n\\item[(e)] Verifica se il punto $U$ di coordinate $\\left( 1, \\  10\\right)$ appartiene a $s$.\n\\end{enumerate}",
+      "punti": {
+        "a": {
+          "a.SVI": "Con l’ascissa di $P$ si ottiene \\ris{a.verifica}; è la sua ordinata, quindi $P$ appartiene a $r$."
+        },
+        "b": {
+          "b.ARG": "Un punto comune appartiene sia a $r$ sia a $s$: le sue coordinate soddisfano insieme l’equazione di $r$ e quella di $s$.",
+          "b.ANA": "Imposta il sistema: \\ris{b.sistema}."
+        },
+        "c": {
+          "c.SVI": "Uguaglia le ordinate: \\ris{c.uguaglianza}. Si ottiene \\ris{c.ascissa}. Sostituendo nell’equazione di $r$ si ha \\ris{c.ordinata}, quindi $I$ ha coordinate \\ris{c.punto}."
+        },
+        "d": {
+          "d.SVI": "Ricava $N$ con \\ris{d.riflessione}, ottenendo \\ris{d.punto}. Calcola la pendenza da $N$ a $K$: \\ris{d.pendenza}. L’ordinata di $N$ è l’intercetta, quindi \\ris{d.retta}.",
+          "d.ARG": "La relazione di punto medio determina un solo $N$. I punti $K$ e $N$ hanno ascisse diverse e determinano una sola retta."
+        },
+        "e": {
+          "e.SVI": "Con l’ascissa di $U$ si ottiene \\ris{e.verifica}; è la sua ordinata, quindi $U$ appartiene a $s$."
+        }
+      }
+    }
+  },
+  "evidenze": {
+    "E01": {
+      "passaggi": [
+        "a.SVI"
+      ]
+    },
+    "E02": {
+      "passaggi": [
+        "b.ARG"
+      ]
+    },
+    "E03": {
+      "passaggi": [
+        "b.ANA"
+      ]
+    },
+    "E04": {
+      "passaggi": [
+        "c.SVI"
+      ]
+    },
+    "E05": {
+      "passaggi": [
+        "d.SVI"
+      ]
+    },
+    "E06": {
+      "passaggi": [
+        "d.ARG"
+      ]
+    },
+    "E07": {
+      "passaggi": [
+        "e.SVI"
+      ]
+    }
+  },
+  "revisione_registro": {
+    "sha256": "f2d9a7bf87bb711b99f845df89f2b62da4abff730b02ae8f16816a38155a2e97",
+    "contesto": "0d7a3243dadcc1c4ccd9048b931e3b0f67afc625bba96cfbdb1a5ff1fbc5f98e"
+  }
+}

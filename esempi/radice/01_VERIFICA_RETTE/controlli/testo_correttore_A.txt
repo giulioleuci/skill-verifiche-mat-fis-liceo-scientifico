@@ -1,0 +1,264 @@
+C ORRETTORE M ATEMATICA
+
+
+
+                                        Correttore Matematica
+                                                                3X
+
+ANA: Analizzare       SVI: Sviluppare e calcolare
+ARG: Argomentare           COM: Comunicare
+
+Registro delle evidenze
+
+Esercizio 1 retta_analitica
+ID    Evidenza                                                                                          Punto     Ind.   Max
+E01   Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati             a         ANA     40
+E02   Ricava l’equazione della retta AB                                                                 a         SVI     60
+
+Esercizio 1 distanza_punto_retta
+ID    Evidenza                                                                                          Punto     Ind.   Max
+E03   Calcola la lunghezza di AB con la formula della distanza                                          a         SVI     40
+E04   Riconosce l’altezza relativa ad AB come distanza di C dalla retta AB                              b         ANA     50
+E05   Calcola la distanza di C dalla retta AB                                                           b         SVI     70
+E06   Calcola l’area del triangolo ABC                                                                  b         SVI     40
+E07   Conferma l’area con un secondo metodo e confronta i risultati                                     b         ARG     30
+
+Esercizio 1 retta_analitica
+ID    Evidenza                                                                                          Punto     Ind.   Max
+E08   Imposta la parallela ad AB per C con lo stesso coefficiente angolare                              c         ANA     40
+E09   Scrive la parallela e ne calcola l’intersezione con l’asse x                                      c         SVI     60
+
+Esercizio 2 retta_analitica
+ID    Evidenza                                                                                          Punto     Ind.   Max
+E10   Traduce la perpendicolarità nella condizione sui coefficienti angolari                            intero    ANA     50
+E11   Risolve per k ed esamina il caso della retta verticale                                            intero    SVI     70
+
+Esercizio 3 retta_analitica
+ID    Evidenza                                                                                          Punto     Ind.   Max
+E12   Individua punto medio e coefficiente angolare perpendicolare per l’asse                           intero    ANA     50
+E13   Scrive l’equazione dell’asse del segmento                                                         intero    SVI    100
+E14   Verifica con un punto dell’asse l’equidistanza dagli estremi                                      intero    ARG     50
+
+Esercizio 4 fasci_rette
+ID    Evidenza                                                                                          Punto     Ind.   Max
+E15   Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione                 intero    ANA     60
+E16   Determina centro, retta per il punto dato e parallela all’asse x                                  intero    SVI     80
+E17   Spiega perché la prima generatrice non è ottenibile per alcun k                                   intero    ARG     50
+
+Esercizio Intero elaborato retta_analitica
+ID    Evidenza                                                                                Punto               Ind.   Max
+E18   Usa notazione, unità di misura e passaggi ordinati e leggibili                          Intero elaborato    COM     60
+
+
+Riepiloghi
+
+                     ANA        SVI   ARG     COM         Tot
+                                                                               Argomento                Max
+Esercizio 1               130   270      30        0      430
+Esercizio 2                50    70       0        0      120                  retta_analitica              580
+Esercizio 3                50   100      50        0      200                  distanza_punto_retta         230
+Esercizio 4                60    80      50        0      190                  fasci_rette                  190
+Intero elaborato            0     0       0       60       60
+                                                                               Totale                   1000
+Totale                    290   520    130        60    1000
+
+
+                                                          Pag. 1 di 7
+C ORRETTORE M ATEMATICA
+
+
+
+Esercizio 1 — Triangolo ABC
+ Nel piano cartesiano sono dati i punti A(−2, 1), B(4, 3) e C (2, −3).
+ a) Scrivi l’equazione della retta AB e calcola la lunghezza del segmento AB.
+ b) Calcola la distanza di C dalla retta AB e l’area del triangolo ABC. Verifica l’area con un secondo metodo.
+  c) Scrivi l’equazione della retta per C parallela ad AB e determina in quale punto interseca l’asse x.
+
+
+Punto a
+ E01 ANA Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati
+  1. Poiché x A ̸= x B la retta non è verticale e si scrive y − y A = m( x − x A ).
+                                                         y − yA
+  2. Il coefficiente angolare si ricava dai dati: m = B           .
+                                                         xB − x A
+
+ E02 SVI Ricava l’equazione della retta AB
+                                   3−1
+  1. Sostituendo i dati: m =              = 31 .
+                                 4 − (−2)
+             1
+  2. y − 1 =   ( x + 2).
+             3
+  3. In forma implicita: x − 3y + 5 = 0.
+ Alternative, errori e criteri
+  • Ammesse la retta per due punti in forma di determinante o il sistema con y = mx + q.
+  • Errore su m penalizzato qui; le richieste successive che lo usano coerentemente conservano il punteggio.
+
+ E03 SVI Calcola la lunghezza di AB con la formula della distanza
+            p
+  1. | AB| = ( x B − x A )2 + (y B − y A )2 .
+            √             √        √
+  2. | AB| = 62 + 22 = 40 = 2 10.
+
+Punto b
+ E04 ANA Riconosce l’altezza relativa ad AB come distanza di C dalla retta AB
+  1. L’altezza relativa al lato AB è la distanza di C dalla retta AB, misurata sulla perpendicolare.
+                 | ax0 + by0 + c|
+  2. Si usa d =      √            con la retta in forma implicita.
+                       a2 + b2
+
+ E05 SVI Calcola la distanza di C dalla retta AB
+  1. Retta AB: x − 3y + 5 = 0, punto C (2, −3).
+                                     √
+          |2 − 3(−3) + 5|    16
+  2. h = p                = √ = 8 510 .
+              12 + (−3)2       10
+ Alternative, errori e criteri
+  • Nota del docente. Ammesso anche il risultato approssimato 5,06 se compare la forma esatta.
+
+ E06 SVI Calcola l’area del triangolo ABC
+        1
+  1. A =  | AB| h.
+        2
+        1 √        16
+  2. A = · 2 10 · √ = 16.
+        2           10
+
+ E07 ARG Conferma l’area con un secondo metodo e confronta i risultati
+                        1
+  1. Con i vertici: A =   x (y − yC ) + x B (yC − y A ) + xC (y A − y B ) .
+                        2 A B
+          1                                   1
+  2. A = | − 2 · 6 + 4 · (−4) + 2 · (−2)| = · 32 = 16.
+          2                                   2
+  3. I due metodi concordano: il risultato è coerente.
+
+
+
+
+                                                              Pag. 2 di 7
+C ORRETTORE M ATEMATICA
+
+
+
+Punto c
+  E08 ANA Imposta la parallela ad AB per C con lo stesso coefficiente angolare
+                                                                                1
+  1. Rette parallele non verticali hanno lo stesso coefficiente angolare: m =     .
+                                                                                3
+  2. La retta passa per C (2, −3).
+
+  E09 SVI Scrive la parallela e ne calcola l’intersezione con l’asse x
+            1
+  1. y + 3 =  ( x − 2), cioè x − 3y − 11 = 0.
+            3
+  2. Con y = 0 si ottiene x = 11: il punto è (11, 0).
+
+
+
+
+                                                         Pag. 3 di 7
+C ORRETTORE M ATEMATICA
+
+
+
+Esercizio 2 — Perpendicolarità con parametro
+ Date le rette r : y = 3x + 2 e s : kx + (k + 1)y − 5 = 0, determina il valore di k per cui s è perpendicolare a r. Discuti il
+ caso in cui s non ha coefficiente angolare.
+
+ E10 ANA Traduce la perpendicolarità nella condizione sui coefficienti angolari
+  1. mr = 3.
+                                             1     1              k
+  2. Per s ⊥ r con s non verticale: ms = −      = − , con ms = −     e k ̸= −1.
+                                             mr    3             k+1
+
+ E11 SVI Risolve per k ed esamina il caso della retta verticale
+         k        1
+  1. −       = − ⇒ 3k = k + 1 ⇒ k = 21 .
+       k+1        3
+  2. Per k = −1 la retta è − x − 5 = 0, cioè verticale x = −5: non è perpendicolare a r, che non è orizzontale.
+  3. L’unico valore è k = 12 .
+
+
+
+
+                                                          Pag. 4 di 7
+C ORRETTORE M ATEMATICA
+
+
+
+Esercizio 3 — Asse di un segmento
+ Scrivi l’equazione dell’asse del segmento di estremi P(−1, 4) e Q(5, 0) e verifica che un suo punto, a tua scelta, è
+ equidistante da P e da Q.
+
+ E12 ANA Individua punto medio e coefficiente angolare perpendicolare per l’asse
+  1. L’asse è la perpendicolare a PQ per il punto medio M di PQ.
+             xP + xQ yP + yQ
+                              
+                                               1
+  2. M =              ,          e masse = −       .
+                 2        2                   m PQ
+
+ E13 SVI Scrive l’equazione dell’asse del segmento
+  1. M = (2, 2).
+            0−4        2                  3
+  2. m PQ =       = − , quindi masse = .
+            5+1        3                  2
+             3
+  3. y − 2 = ( x − 2), cioè 3x − 2y − 2 = 0.
+             2
+ Alternative, errori e criteri
+  • Ammesso il luogo dei punti equidistanti: | XP|2 = | XQ|2 porta alla stessa equazione.
+
+ E14 ARG Verifica con un punto dell’asse l’equidistanza dagli estremi
+  1. Il punto X (0, −1) soddisfa 3 · 0 − 2 · (−1) − 2 = 0: sta sull’asse.
+  2. | XP|2 = 1 + 25 = 26 e | XQ|2 = 25 + 1 = 26: X è equidistante da P e da Q.
+
+
+
+
+                                                               Pag. 5 di 7
+C ORRETTORE M ATEMATICA
+
+
+
+Esercizio 4 — Fascio di rette
+ Dato il fascio di rette k (2x + y + 1) + (− x + 2y − 3) = 0, determina il centro del fascio, la retta del fascio che passa per il
+ punto (3, 0) e quella parallela all’asse x. Spiega perché la retta 2x + y + 1 = 0 non si ottiene per nessun valore di k.
+
+ E15 ANA Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione
+  1. L’equazione è k r1 + r2 = 0 con r1 : 2x + y + 1 = 0 e r2 : − x + 2y − 3 = 0.
+  2. Il centro è il punto comune a r1 e r2 : tutte le rette del fascio vi passano.
+
+ E16 SVI Determina centro, retta per il punto dato e parallela all’asse x
+             (
+               2x + y + 1 = 0
+  1. Sistema                    : y = −2x − 1 e −5x − 5 = 0, quindi C0 = (−1, 1).
+               − x + 2y − 3 = 0
+  2. Per (3, 0): 7k − 6 = 0, k = 67 , da cui x + 4y − 3 = 0.
+  3. Parallela all’asse x: il coefficiente di x, 2k − 1, è nullo, k = 12 ; si ottiene y = 1.
+
+ E17 ARG Spiega perché la prima generatrice non è ottenibile per alcun k
+  1. k r1 + r2 = 0 coincide con r1 = 0 solo se r2 è multipla di r1 .
+  2. r1 e r2 sono incidenti, quindi non proporzionali: nessun k reale dà r1 (si avrebbe solo per k → ∞).
+
+
+
+
+                                                               Pag. 6 di 7
+C ORRETTORE M ATEMATICA
+
+
+
+Intero elaborato
+ E18 COM Usa notazione, unità di misura e passaggi ordinati e leggibili
+  1. Le equazioni sono scritte per intero con il segno =, gli estremi dei segmenti e i punti sono indicati.
+  2. I passaggi sono ordinati e ogni risultato è evidenziato.
+ Alternative, errori e criteri
+  • Lo stesso errore di notazione ripetuto vale una volta sola. Non si valuta la grafia.
+
+
+
+
+                                                                 Pag. 7 di 7
+

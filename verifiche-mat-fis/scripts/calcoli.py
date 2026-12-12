@@ -122,7 +122,7 @@ def documenti(c, v):
 
 
 def applica(c, v):
-    ris = cr.Risultati(c)
+    ris = cr.Risultati.leggi_versione(c, v)
     mancanti, inutili = [], set(ris.d)
     for ruolo, p in documenti(c, v):
         tex, manca, non_usate = cr.applica(p.read_text(encoding="utf-8"), ris)
@@ -136,12 +136,14 @@ def applica(c, v):
         sys.exit("chiavi usate nel .tex e assenti da risultati.json:\n  " + "\n  ".join(mancanti))
 
 
-def lint(c, v, avviso=False):
-    ris = cr.Risultati(c)
+def lint(c, v, avviso=False, ruoli=None):
+    ris = cr.Risultati.leggi_versione(c, v)
     prova = cartelle.percorso(c, "prova", v)
     ok = cr.numeri_ammessi(ris, prova.read_text(encoding="utf-8") if prova.is_file() else "")
     righe = []
     for ruolo, p in documenti(c, v):
+        if ruoli is not None and ruolo not in ruoli:
+            continue
         orfani = cr.lint(p.read_text(encoding="utf-8"), ok)
         righe.append(f"{p.name}: " + (f"{len(orfani)} numeri senza origine nei calcoli: {', '.join(orfani)}" if orfani else "ok"))
         righe += [f"  -> registra il valore in calcoli/ (Risultati.num) e scrivi \\ris{{chiave}}, oppure giustificalo con «% ok-numeri» sulla riga"] * bool(orfani)

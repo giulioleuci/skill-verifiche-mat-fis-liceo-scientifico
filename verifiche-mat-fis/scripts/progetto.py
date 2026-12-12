@@ -148,14 +148,15 @@ def approva(path, name, kind):
     return approval
 
 
-def versione(path, name, durata, font, standard=None, fase='nuova'):
+def versione(path, name, durata, font, standard=None, fase='nuova', metadati=None):
     """Registra una versione (ID valido, durata e font concordati) in progetto.json."""
     path = Path(path)
     cartelle.progetto(path)
     cartelle.valida_versione(name)
     prima = leggi_json(path / 'progetto.json')
     data = json.loads(json.dumps(prima))
-    data.setdefault('versioni', {})[name] = {**data['versioni'].get(name, {}), 'durata_minuti': durata, 'font': font, 'fase': fase,
+    data.setdefault('versioni', {})[name] = {**data['versioni'].get(name, {}), **(metadati or {}),
+                                             'durata_minuti': durata, 'font': font, 'fase': fase,
                                              **({'standard': standard} if standard else {})}
     scrivi(path / 'progetto.json', data)
     try:

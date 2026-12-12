@@ -1,0 +1,18 @@
+     È consentito l’uso di penne nere o blu (non è consentito l’uso del lapis e del bianchetto). È consentito l’uso della calcolatrice scientifica
+     non grafica. Scrivere i passaggi in modo chiaro e leggibile, esplicitando formule, passaggi fondamentali e motivando le scelte principali.
+
+
+
+ 1      Nel piano cartesiano considera le rette 𝑟 di equazione 𝑦 = 2𝑥 + 12 e 𝑠 di equazione 𝑦 = 3𝑥 + 7.
+        a) Verifica se il punto 𝑃 di coordinate (1, 14) appartiene a 𝑟.
+        b) Spiega perché un sistema permette di trovare l’intersezione. Scrivilo.
+        c) Risolvi il sistema e determina il punto di intersezione 𝐼.
+        d) Trova l’equazione della retta 𝑡 che passa per 𝐾 di coordinate (10, 26) e intercetta l’asse delle ordinate in un punto 𝑁
+           tale che 𝐼 sia il punto medio di 𝐾𝑁. Giustifica l’unicità di 𝑡.
+        e) Verifica se il punto 𝑈 di coordinate (1, 10) appartiene a 𝑠.
+
+
+
+
+Cognome e Nome:                                                                      Classe:                             Data:
+

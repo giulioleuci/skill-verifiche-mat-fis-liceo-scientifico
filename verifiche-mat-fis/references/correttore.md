@@ -129,6 +129,8 @@ python scripts/calcoli.py lint NN_NOME V
 
 Usa `--livelli` solo se richiesti. In quel caso ogni `livelli` è una lista di cinque stringhe nell'ordine non raggiunto, iniziale, base, intermedio e avanzato. Lascia vuote le due facoltative ove opportuno. Usa `--svolgimento` solo su richiesta esplicita. Produce anche `registri/copertura_<V>.json`, che si verifica con [progetto.py copertura](progetto.md#matrice-di-copertura). Il controllo dei riferimenti accompagna la verifica didattica.
 
+Con `latexmk` e Poppler disponibili, il [comando di compilazione locale](latex.md#compilazione) riunisce validazione del registro, composizione dei sorgenti, controllo dei calcoli, PDF e testo estratto.
+
 ### Documenti LaTeX
 
 Il [template docente](../assets/correttore_template.tex) fornisce macro, box, colori e legenda. Riporta il testo effettivo della prova, il registro raggruppato per esercizio e argomento e i riepiloghi per esercizio, indicatore e argomento. Escludi riepiloghi per punto, tabelle di conversione e campi per percentuali o punti ottenuti. Ogni esercizio inizia su una nuova pagina. Ogni evidenza ha una sola intestazione con ID, sigla colorata e azione, poi passaggi, livelli confermati e criteri specifici. I colori sono riservati agli indicatori. Usa nero, grigi o viola per le figure. Nei riquadri centra i grafici con `\begin{center}\ris{chiave}\end{center}`. Per le figure fuori dai riquadri usa l’ambiente `grafico`. Controlla la posizione nel PDF e consulta l’asset per le macro.

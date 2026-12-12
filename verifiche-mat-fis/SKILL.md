@@ -32,7 +32,7 @@ Apri soltanto le sezioni della fase corrente. Per gli argomenti leggi la tabella
 | `banca-domande` | [Banca e composizione da domande esistenti](references/quiz_domande.md#5-banca-delle-domande). |
 | `analisi-registro` | [CSV anonimo, feedback e file degli insufficienti (§1–3)](references/analisi_registro.md#1-privacy). |
 | `recupero-personalizzato` | [Gruppi, fonti e prove di 90 minuti (§4)](references/analisi_registro.md#4-recupero-personalizzato). |
-| `compila` | [Motori, due passate e controllo del PDF](references/latex.md#compilazione). |
+| `compila` | [Comando locale, motori e controllo del PDF](references/latex.md#compilazione). |
 | `aiuto` | Comandi pertinenti. Su richiesta, [sintesi stampabile](references/generatore.md#sintesi-stampabile). |
 
 ## Vincoli comuni

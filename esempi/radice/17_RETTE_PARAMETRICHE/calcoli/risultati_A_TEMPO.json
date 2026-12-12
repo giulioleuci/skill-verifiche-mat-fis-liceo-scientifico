@@ -1,0 +1,52 @@
+{
+ "a.verifica": {
+  "tex": "\\ensuremath{y_P=2\\cdot 1+12=14}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "b.sistema": {
+  "tex": "\\ensuremath{\\begin{cases}y = 2 x + 12\\\\y = 3 x + 7\\end{cases}}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "c.ascissa": {
+  "tex": "\\ensuremath{x = 5}",
+  "tipo": "expr",
+  "valore": "Eq(x, 5)"
+ },
+ "c.ordinata": {
+  "tex": "\\ensuremath{y = 22}",
+  "tipo": "expr",
+  "valore": "Eq(y, 22)"
+ },
+ "c.punto": {
+  "tex": "\\ensuremath{\\left( 5, \\  22\\right)}",
+  "tipo": "expr",
+  "valore": "(5, 22)"
+ },
+ "c.uguaglianza": {
+  "tex": "\\ensuremath{2 x + 12 = 3 x + 7}",
+  "tipo": "expr",
+  "valore": "Eq(2*x + 12, 3*x + 7)"
+ },
+ "d.pendenza": {
+  "tex": "\\ensuremath{m_t=\\frac{26-18}{10-0}=\\frac{4}{5}}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "d.punto": {
+  "tex": "\\ensuremath{\\left( 0, \\  18\\right)}",
+  "tipo": "expr",
+  "valore": "(0, 18)"
+ },
+ "d.retta": {
+  "tex": "\\ensuremath{y = \\frac{4 x}{5} + 18}",
+  "tipo": "expr",
+  "valore": "Eq(y, 4*x/5 + 18)"
+ },
+ "d.riflessione": {
+  "tex": "\\ensuremath{N=2I-K}",
+  "tipo": "tex",
+  "valore": ""
+ }
+}

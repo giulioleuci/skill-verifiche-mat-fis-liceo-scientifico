@@ -13,6 +13,7 @@ Supporta la creazione di verifiche standard, varianti di fila (Fila A/B), prove 
   python3 -m pip install -r verifiche-mat-fis/requirements.txt
   ```
 - Una distribuzione LaTeX (come TeX Live) con `pdflatex` (oppure `xelatex`/`lualatex` se si usa OpenDyslexic) e i pacchetti `exam`, `newpxtext`, `newpxmath`, `siunitx`, `physics`, `tcolorbox`, `tikz`.
+- Per i comandi locali di compilazione servono anche `latexmk` e `pdftotext` (Poppler).
 
 ## Installazione
 
@@ -31,6 +32,10 @@ Opzioni disponibili:
 - `--plugin`: prepara il pacchetto plugin e l'archivio ZIP distributivo.
 
 In alternativa puoi copiare la cartella `verifiche-mat-fis/` direttamente nella directory delle skill del tuo assistente.
+
+## Verifiche e correttori da terminale
+
+Per una verifica breve di terza sulla retta, `rette.py` genera scaletta, prova, varianti, evidenze e correttore in locale dopo le approvazioni del docente. `compila.py` compila le prove già scritte e genera i PDF dei correttori da registro approvato e soluzione strutturata. Vedi la [guida al flusso parametrico](verifiche-mat-fis/references/generatore.md#verifica-parametrica-sulle-rette) e l’[esempio completo](esempi/radice/17_RETTE_PARAMETRICHE).
 
 ## Comandi per l'assistente
 

@@ -12,6 +12,10 @@ Leggi questo file solo quando generi o compili i documenti; i vincoli specifici 
 
 ## Compilazione
 
+Per compilare una prova già preparata usa `python3 scripts/compila.py prova NN_NOME V`. Per generare e compilare un correttore da registro approvato e soluzione strutturata usa `python3 scripts/compila.py correttore NN_NOME V --classe medio`, con il livello della classe effettivo. Aggiungi `--svolgimento` e `--livelli` solo se richiesti. Il comando usa `latexmk`, `pdfinfo` e `pdftotext` in locale, riporta il numero di pagine e salva il testo estratto in `controlli/`. Pubblica i PDF soltanto quando i documenti richiesti nella stessa esecuzione sono stati compilati ed estratti.
+
+Per le prove con font concordato, verifica il font e scegli `--motore xelatex` o `--motore lualatex` quando applicabile. Per i correttori con sorgente preesistente o griglia autonoma si possono usare direttamente i comandi dei rispettivi motori.
+
 - Motore ordinario `pdflatex`, con due passate per correttore e svolgimento e anche per la prova, perché la classe `exam` risolve `\numpages` e i totali dei punti solo alla seconda passata.
 - OpenDyslexic solo dopo scelta esplicita, per il solo testo dei documenti concordati: dichiara font e motore richiesti, verifica che il font sia installato e usa `fontspec` con XeLaTeX o LuaLaTeX. Il correttore docente conserva la configurazione ordinaria. Nessuna sostituzione silenziosa del font.
 - Compila in una cartella temporanea e copia nella cartella dello schema ([cartelle](cartelle.md)) soltanto `.tex` e `.pdf`: niente `.aux`, `.log`, `.out`. Il testo estratto del PDF va in `controlli/testo_<V>.txt`.

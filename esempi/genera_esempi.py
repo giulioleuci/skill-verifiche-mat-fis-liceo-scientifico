@@ -7,7 +7,7 @@ quiz) e compilando i sorgenti LaTeX. Da lanciare dalla radice del repository dop
 I sorgenti scritti a mano (testi delle prove, evidenze, correttori, dati degli alunni fittizi) restano nelle
 cartelle; i file generati (registri, PDF, Excel, scansioni simulate, esiti dei controlli) si riscrivono.
 Se cambiano template, comandi o formati della skill, aggiorna prima i sorgenti dell'esempio interessato e README.md.
-Richiede: openpyxl, opencv-python-headless, numpy, Pillow, sympy, pdflatex, pdftoppm, pdfinfo."""
+Richiede: openpyxl, opencv-python-headless, numpy, Pillow, sympy, pdflatex, latexmk, pdftoppm, pdfinfo, pdftotext."""
 import json
 import re
 import shutil
@@ -107,15 +107,10 @@ def es01():
     progetto("confronta", E1, "A", "A_FLAT", out=k / "confronta_A_A_FLAT.txt")  # legge entrambi i layout
     soluzione(E1, "soluzione_rette.json", "--svolgimento")
     progetto("copertura", E1, "A", out=k / "copertura_A.txt")
-    for t in sorted((E1 / "prove").glob("*.tex")):
-        if t.stem == "prova_A_DSA":  # font non installato: solo sorgente (vedi LIMITI.md)
-            continue
-        compila(t)
-    script("calcoli.py", "lint", E1, "A")  # numeri senza origine nei calcoli: exit 1
+    for v in ("A", "B", "A_TEMPO"):
+        script("compila.py", "prova", E1, v)
     script("calcoli.py", "ricette", E1, "A")  # controlli/ricette_A.txt: ricetta per ogni argomento delle evidenze
-    compila(E1 / "correttori/correttore_A.tex")
-    compila(E1 / "correttori/svolgimento_A.tex")
-    run("pdftotext", "-layout", E1 / "prove/prova_A.pdf", k / "testo_A.txt")
+    script("compila.py", "correttore", E1, "A", "--classe", "medio", "--svolgimento")
     run(PY, QUI / "generatori/build_correzione.py")
     verifica(E1)
 
@@ -178,6 +173,51 @@ def es_registro():
     verifica(c)
 
 
+def es_rette_parametriche():
+    from openpyxl import load_workbook
+
+    c = prepara("17_RETTE_PARAMETRICHE", "prova", pulisci=("scalette", "prove", "registri",
+                                                        "correttori", "calcoli", "controlli"))
+    metadati = c / "progetto.json"
+    dati = json.loads(metadati.read_text(encoding="utf-8"))
+    dati["versioni"] = {}
+    metadati.write_text(json.dumps(dati, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    opzioni = ("--classe", "medio", "--griglia", "nessuna", "--senza-supporti")
+    for v, variante in (("A", ()), ("B", ("--standard", "A", "--seme", "12")),
+                        ("A_TEMPO", ("--standard", "A", "--ridotta"))):
+        script("rette.py", "proponi", c, v, *opzioni, *variante)
+        script("rette.py", "genera", c, v, ok=(1,))  # manca l'approvazione della scaletta
+        progetto("approva", c, v, "scaletta")
+        script("rette.py", "genera", c, v)
+        progetto("approva", c, v, "registro")
+
+    script("rette.py", "correttore", c, "A", "--svolgimento")
+    base = (c / "calcoli/risultati_A.json").read_bytes()
+    for v in ("B", "A_TEMPO"):
+        script("rette.py", "correttore", c, v)
+    if base != (c / "calcoli/risultati_A.json").read_bytes() or base == (c / "calcoli/risultati_B.json").read_bytes():
+        raise ValueError("I risultati A e B devono essere distinti e indipendenti.")
+
+    # Modifica fittizia del docente, poi nuova approvazione e rigenerazione.
+    registro_a = c / "registri/registro_A.xlsx"
+    wb = load_workbook(registro_a)
+    ws = wb.active
+    colonne = {cella.value: cella.column for cella in ws[1]}
+    ws.cell(2, colonne["Note utente"]).value = "Accettare anche la verifica in forma implicita."
+    wb.save(registro_a)
+    wb.close()
+    script("rette.py", "correttore", c, "A", ok=(1,))
+    progetto("approva", c, "A", "registro")
+    script("rette.py", "correttore", c, "A", "--svolgimento")
+    if "Accettare anche la verifica" not in (c / "controlli/testo_correttore_A.txt").read_text(encoding="utf-8"):
+        raise ValueError("La nota approvata manca dal correttore rigenerato.")
+    for v in ("B", "A_TEMPO"):
+        progetto("approva", c, v, "registro")
+        script("rette.py", "correttore", c, v)
+    progetto("copertura", c, "A", out=c / "controlli/copertura_A.txt")
+    verifica(c)
+
+
 def altri():
     run(PY, QUI / "generatori/genera_esami.py")
     run(PY, QUI / "generatori/genera_quiz.py")
@@ -204,7 +244,7 @@ def copertura_comandi():
 
 
 if __name__ == "__main__":
-    for f in (es01, es02, es03, es04, es_registro, altri, copertura_comandi):
+    for f in (es01, es02, es03, es04, es_registro, es_rette_parametriche, altri, copertura_comandi):
         f(); print(f.__name__, "ok")
     for p in QUI.rglob("*"):  # file ausiliari LaTeX e cache
         if p.suffix in (".aux", ".log", ".out", ".toc") or p.name == "__pycache__":

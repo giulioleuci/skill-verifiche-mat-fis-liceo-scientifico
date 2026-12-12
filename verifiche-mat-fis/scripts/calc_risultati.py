@@ -34,10 +34,16 @@ def sig(x, cifre):
 class Risultati:
     """Contenitore dei risultati di una prova: num (numero con unita'), expr (formula sympy), tex (codice grezzo, per esempio un grafico)."""
 
-    def __init__(self, cartella):
+    def __init__(self, cartella, versione=None):
         import cartelle
-        self.file = cartelle.percorso(cartella, "calcoli", crea=True) / "risultati.json"
+        nome = f"risultati_{cartelle.valida_versione(versione)}.json" if versione is not None else "risultati.json"
+        self.file = cartelle.percorso(cartella, "calcoli", crea=True) / nome
         self.d = json.loads(self.file.read_text(encoding="utf-8")) if self.file.is_file() else {}
+
+    @classmethod
+    def leggi_versione(cls, cartella, versione):
+        risultati = cls(cartella, versione)
+        return risultati if risultati.file.is_file() else cls(cartella)
 
     def _scrivi(self, chiave, **kw):
         if not CHIAVE.fullmatch(chiave):

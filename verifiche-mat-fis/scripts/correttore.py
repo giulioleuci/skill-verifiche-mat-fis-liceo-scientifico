@@ -185,7 +185,7 @@ def genera(cartella, versione, svolgimento, livelli):
     if svolgimento:
         sorgenti["svolgimento"] = documento("svolgimento_studenti_template.tex", soluzione,
                                             corpo_studenti(soluzione["esercizi"]))
-    risultati = calc_risultati.Risultati(cartella)
+    risultati = calc_risultati.Risultati.leggi_versione(cartella, versione)
     destinazioni = {}
     for ruolo, sorgente in sorgenti.items():
         testo, mancanti, _ = calc_risultati.applica(sorgente, risultati)

@@ -32,7 +32,7 @@ Percorsi relativi a `radice/`.
 | `recupero-personalizzato` | `_registro/3A_MAT/gruppi_recupero.json` (`registro_online.py gruppi`: una versione `REC1`-`REC5` per gruppo di argomenti, colonna «Versione recupero» in `insufficienti.xlsx`), `fonti_recupero.json` (`fonti`: evidenze già assegnate da `01_VERIFICA_RETTE`, abbinamento per sigla o nome, argomenti da abbinare a mano); `16_RECUPERO_3A_MAT/prove/prova_REC1..4.*` (90 minuti, obiettivi minimi, blocchi di `generatori/recupero_blocchi.py` a turno fra gli argomenti di ogni alunno), `calcoli/verifica_calcoli.py` |
 | `chiudi-prova`, `report-classe` | `_storico/storico.csv`, `_storico/storico.xlsx` (con grafico), `01_VERIFICA_RETTE/`, `12_*` e `14_*`: `controlli/chiusura.txt` e `statistiche/**/report_classe.md` |
 | `banca-domande` | `_banca/banca.xlsx` (difficoltà misurata) e `15_QUIZ_DALLA_BANCA/domande/domande.xlsx` (`banca.py componi`) |
-| `compila` | `genera_esempi.py` (`compila()`: due passate di `pdflatex`, pulizia, testo estratto in `controlli/`); sorgente non compilabile e comando effettivo in `LIMITI.md` |
+| `compila` | `01_VERIFICA_RETTE`: `compila.py` per prove A/B/A_TEMPO, correttore e svolgimento A, con PDF e testi in `controlli/`; sorgente con font da installare in `LIMITI.md` |
 | `aiuto` | `_sintesi/sintesi_flusso.*` (sintesi stampabile di una pagina) |
 
 ## Mappa opzione → esempio
@@ -43,6 +43,7 @@ Percorsi relativi a `radice/`.
 | Griglie d'esame `--griglia matematica\|fisica\|mista` | `05_ESAME_MATEMATICA/`, `06_ESAME_FISICA/`, `07_ESAME_MISTA/` |
 | Laboratorio di fisica (cinque voci) | `04_LABORATORIO_PENDOLO/` |
 | Prove adattate: tempo, formulario, derivazioni | `01_VERIFICA_RETTE/` (`scalette/scaletta_A_TEMPO.md`, `registri/derivazioni_A_TEMPO.json`) |
+| Verifica parametrica, assenti, ridotta, registro e rigenerazione locale | [`17_RETTE_PARAMETRICHE/`](radice/17_RETTE_PARAMETRICHE/). `genera_esempi.py` propone e genera A (45 min), B (45 min, contesto e dati diversi) e A_TEMPO (35 min) con `rette.py`. Aggiorna una nota nel registro A, verifica il blocco prima dell’approvazione e rigenera il correttore. |
 | Quiz con indicatori, `--pesi`, `--soglia` | `09_QUIZ_FISICA_INDICATORI/` |
 | Numeri dai calcoli (`\ris`), lint, ricette, costanti | `01_*` (matematica), `03_*` (fisica), `04_*` (laboratorio), `05_*`-`07_*` (esami) |
 | Grafici dai calcoli (`tikz_funzione`, `tikz_dati`) | `05_ESAME_MATEMATICA/correttori/correttore_A.pdf`, `04_LABORATORIO_PENDOLO/correttori/correttore_A.pdf` |

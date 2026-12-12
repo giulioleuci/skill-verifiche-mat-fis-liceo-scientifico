@@ -1,0 +1,2 @@
+correttore_A.tex: ok
+svolgimento_A.tex: ok

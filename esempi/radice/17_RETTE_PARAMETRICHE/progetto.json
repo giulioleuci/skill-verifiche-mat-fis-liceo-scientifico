@@ -1,0 +1,118 @@
+{
+  "schema": 2,
+  "tipo": "prova",
+  "origine": "generata",
+  "nome": "RETTE_PARAMETRICHE",
+  "fase": "nuova",
+  "preferenze": {},
+  "versioni": {
+    "A": {
+      "rette": {
+        "classe": "medio",
+        "griglia": "nessuna",
+        "contesto": false,
+        "ridotta": false,
+        "dati": [
+          5,
+          12,
+          4
+        ]
+      },
+      "durata_minuti": 45,
+      "font": "Palatino",
+      "fase": "nuova",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "1d0952baf0b8f89563298df4097e0345839200aae822abf16eb175d501570ef5",
+            "contesto": "4a9587b702e81944e9a7e9c2c7d2aaee10d913e67bac514076143a3f017254a9"
+          }
+        },
+        "registro": {
+          "revisione": {
+            "sha256": "f2d9a7bf87bb711b99f845df89f2b62da4abff730b02ae8f16816a38155a2e97",
+            "contesto": "0d7a3243dadcc1c4ccd9048b931e3b0f67afc625bba96cfbdb1a5ff1fbc5f98e"
+          }
+        }
+      }
+    },
+    "B": {
+      "rette": {
+        "classe": "medio",
+        "griglia": "nessuna",
+        "contesto": true,
+        "ridotta": false,
+        "dati": [
+          5,
+          11,
+          6
+        ]
+      },
+      "durata_minuti": 45,
+      "font": "Palatino",
+      "fase": "nuova",
+      "standard": "A",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "c858620f6dd1a25b70cc05b8cd82d94f7147c7206abcd3f9300982de1f2626ca",
+            "contesto": "7097328469f22dd80f01f150f2f56cd842670214e31bd0873f732ddef7c1a32f"
+          },
+          "standard": {
+            "sha256": "1d0952baf0b8f89563298df4097e0345839200aae822abf16eb175d501570ef5",
+            "contesto": "4a9587b702e81944e9a7e9c2c7d2aaee10d913e67bac514076143a3f017254a9"
+          }
+        },
+        "registro": {
+          "revisione": {
+            "sha256": "1db1481f92d679a92b83de1cbe5d77af6aa05ef823f4de8bc4a257b67b99f979",
+            "contesto": "46b59af0e5720208a80934023249db2c1e77684320c44492d40e45478765e2d2"
+          },
+          "standard": {
+            "sha256": "f2d9a7bf87bb711b99f845df89f2b62da4abff730b02ae8f16816a38155a2e97",
+            "contesto": "0d7a3243dadcc1c4ccd9048b931e3b0f67afc625bba96cfbdb1a5ff1fbc5f98e"
+          }
+        }
+      }
+    },
+    "A_TEMPO": {
+      "rette": {
+        "classe": "medio",
+        "griglia": "nessuna",
+        "contesto": false,
+        "ridotta": true,
+        "dati": [
+          5,
+          12,
+          4
+        ]
+      },
+      "durata_minuti": 35,
+      "font": "Palatino",
+      "fase": "nuova",
+      "standard": "A",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "d9907249cce6d1569c5da88c29aacffe7d1f4a16475947664ee55a38d7e4d4f5",
+            "contesto": "3c8bc8f8cc69d520deed1e4c0c633fb2aaa5dd086b12a1d9a643daef7a577e84"
+          },
+          "standard": {
+            "sha256": "1d0952baf0b8f89563298df4097e0345839200aae822abf16eb175d501570ef5",
+            "contesto": "4a9587b702e81944e9a7e9c2c7d2aaee10d913e67bac514076143a3f017254a9"
+          }
+        },
+        "registro": {
+          "revisione": {
+            "sha256": "6f52232619713e2f74b7bdfc6dccf1e5ac568a799f5baa530d6f7636930fa8fb",
+            "contesto": "a03aef8d7c73b3daff769bc77fe07218a38e8873214fa7381f168d7de980cafe"
+          },
+          "standard": {
+            "sha256": "f2d9a7bf87bb711b99f845df89f2b62da4abff730b02ae8f16816a38155a2e97",
+            "contesto": "0d7a3243dadcc1c4ccd9048b931e3b0f67afc625bba96cfbdb1a5ff1fbc5f98e"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Genera localmente una verifica breve sulle rette per la terza e le sue varianti."""
+import argparse
+import os
+from pathlib import Path
+import re
+import tempfile
+
+import sympy as sp
+
+import calc_mat
+from calc_risultati import Risultati
+from calc_varianti import cerca_dati, confronta_onere, onere
+import cartelle
+import compila
+import progetto
+import registro_xlsx
+
+
+MODELLO = Path(__file__).resolve().parents[1] / "assets" / "modello_verifica.tex"
+SIGLA = "retta_analitica"
+x, y = sp.symbols("x y")
+
+
+def esercizio(dati, contesto, ridotta):
+    h, q, d = dati
+    r, s = 2 * x + q, 3 * x + q - h
+    i = sp.Tuple(h, r.subs(x, h))
+    p = sp.Tuple(1, 2 + q)
+    u = sp.Tuple(1, 3 + q - h)
+    k = sp.Tuple(2 * h, i[1] + d)
+    n = sp.Tuple(*(2 * a - b for a, b in zip(i, k)))
+    t = n[1] + sp.Rational(k[1] - n[1], k[0]) * x
+    a, b, c = calc_mat.retta_per_punti(n, k)
+    if (calc_mat.intersezioni(y - r, y - s, (x, y)) != [tuple(i)]
+            or n[0] != 0 or sp.expand(a * x + b * t + c) != 0
+            or tuple((a + b) / 2 for a, b in zip(n, k)) != tuple(i)
+            or any(f.subs(x, a) != b for f, (a, b) in ((r, p), (s, u), (t, n), (t, k)))):
+        raise ValueError("I calcoli dell'esercizio sulle rette non concordano.")
+
+    def eq(rhs):
+        return sp.Eq(y, rhs)
+
+    def tex(valore):
+        return "$" + sp.latex(valore) + "$"
+
+    def sostituzione(nome, retta, punto):
+        coefficiente, intercetta = retta.coeff(x), retta.subs(x, 0)
+        return rf"\ensuremath{{y_{nome}={coefficiente}\cdot {punto[0]}+{intercetta}={punto[1]}}}"
+
+    introduzione = ("Su una carta, due percorsi rettilinei sono rappresentati dalle rette "
+                    if contesto else "Nel piano cartesiano considera le rette ")
+    introduzione += f"$r$ di equazione {tex(eq(r))} e $s$ di equazione {tex(eq(s))}."
+    punti = [
+        (10, "1", f"Verifica se il punto $P$ di coordinate {tex(p)} appartiene a $r$.",
+         [("SVI", 1, "Verifica per sostituzione l’appartenenza di P a r.", r"Con l’ascissa di $P$ si ottiene \ris{a.verifica}; è la sua ordinata, quindi $P$ appartiene a $r$.")]),
+        (8, "2A", "Spiega perché un sistema permette di trovare l’intersezione. Scrivilo.",
+         [("ARG", 2, "Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria retta.",
+           "Un punto comune appartiene sia a $r$ sia a $s$: le sue coordinate soddisfano insieme l’equazione di $r$ e quella di $s$."),
+          ("ANA", 3, "Imposta il sistema con le equazioni di r e s.", r"Imposta il sistema: \ris{b.sistema}.")]),
+        (7, "2", "Risolvi il sistema e determina il punto di intersezione $I$.",
+         [("SVI", 1, "Risolve il sistema e determina entrambe le coordinate di I.",
+           r"Uguaglia le ordinate: \ris{c.uguaglianza}. Si ottiene \ris{c.ascissa}. Sostituendo nell’equazione di $r$ si ha \ris{c.ordinata}, quindi $I$ ha coordinate \ris{c.punto}.")]),
+        (10, "3", f"Trova l’equazione della retta $t$ che passa per $K$ di coordinate {tex(k)} e intercetta "
+         "l’asse delle ordinate in un punto $N$ tale che $I$ sia il punto medio di $KN$. Giustifica l’unicità di $t$.",
+         [("SVI", 2, "Ricava N dalla relazione di punto medio e determina l’equazione di t.",
+           r"Ricava $N$ con \ris{d.riflessione}, ottenendo \ris{d.punto}. Calcola la pendenza da $N$ a $K$: \ris{d.pendenza}. L’ordinata di $N$ è l’intercetta, quindi \ris{d.retta}."),
+          ("ARG", 1, "Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.",
+           "La relazione di punto medio determina un solo $N$. I punti $K$ e $N$ hanno ascisse diverse e determinano una sola retta.")]),
+    ]
+    if not ridotta:
+        punti.append((10, "1", f"Verifica se il punto $U$ di coordinate {tex(u)} appartiene a $s$.",
+                      [("SVI", 1, "Verifica per sostituzione l’appartenenza di U a s.", r"Con l’ascissa di $U$ si ottiene \ris{e.verifica}; è la sua ordinata, quindi $U$ appartiene a $s$.")]))
+    risultati = {
+        "a.verifica": sostituzione("P", r, p),
+        "b.sistema": r"\ensuremath{\begin{cases}" + sp.latex(eq(r)) + r"\\" + sp.latex(eq(s)) + r"\end{cases}}",
+        "c.uguaglianza": sp.Eq(r, s), "c.ascissa": sp.Eq(x, i[0]), "c.ordinata": eq(i[1]), "c.punto": i,
+        "d.riflessione": r"\ensuremath{N=2I-K}", "d.punto": n,
+        "d.pendenza": (rf"\ensuremath{{m_t=\frac{{{k[1]}-{n[1]}}}{{{k[0]}-{n[0]}}}"
+                       + f"={sp.latex(sp.diff(t, x))}" + "}"),
+        "d.retta": eq(t),
+    }
+    if not ridotta:
+        risultati["e.verifica"] = sostituzione("U", s, u)
+    carico = onere([r, s, *p, *i, *k, *n, t, *u])
+    return introduzione, punti, risultati, carico
+
+
+def traccia(testo, punti, prova=True):
+    if prova:
+        return "\n".join([testo, r"\begin{parts}", *(r"\part " + p[2] for p in punti), r"\end{parts}"])
+    voci = [rf"\item[({punto})] {p[2]}" for punto, p in zip("abcde", punti)]
+    return "\n".join([testo, r"\begin{enumerate}", *voci, r"\end{enumerate}"])
+
+
+def scaletta(config):
+    testo, punti, _, _ = esercizio(config["dati"], config["contesto"], config["ridotta"])
+    durata = sum(p[0] for p in punti)
+    righe = [f"# Scaletta di matematica · terza · {durata} minuti", "",
+             f"Argomento: Retta ({SIGLA}). Livello della classe: {config['classe']}.",
+             f"Griglia in calce: {config['griglia']}. Supporti aggiuntivi e risultati intermedi: nessuno.",
+             "", "| Punto | Minuti | Difficoltà | Azioni osservabili |",
+             "|---|---:|:---:|---|"]
+    for punto, (minuti, livello, _, azioni) in zip("abcde", punti):
+        descrizioni = " ".join(f"{ind}: {azione}" for ind, _, azione, _ in azioni)
+        righe.append(f"| {punto} | {minuti} | {livello} | {descrizioni} |")
+    righe.extend(["", "Dipendenze: c usa il sistema di b, d usa il punto I di c.",
+                  "I punti di appartenenza sono indipendenti. La versione ridotta omette il secondo.",
+                  "", "## Consegne", "", "~~~latex", traccia(testo, punti), "~~~", ""])
+    return "\n".join(righe), durata
+
+
+def contenuti(config):
+    testo, punti, risultati, _ = esercizio(config["dati"], config["contesto"], config["ridotta"])
+    base, intermedio, avanzato = registro_xlsx.BERSAGLIO[config["classe"]]
+    accesso = intermedio * 4
+    quote = {"1": base * 10, "2A": accesso, "2": intermedio * 10 - accesso, "3": avanzato * 10}
+    totali = {livello: sum(peso for _, liv, _, azioni in punti if liv == livello
+                           for _, peso, _, _ in azioni) for livello in quote}
+    registro, svolgimenti, evidenze = [], {}, {}
+    progressivi = dict.fromkeys(quote, 0)
+    for punto, (_, livello, _, azioni) in zip("abcde", punti):
+        svolgimenti[punto] = {}
+        for indicatore, peso, descrizione, svolgimento in azioni:
+            eid = f"E{len(registro) + 1:02d}"
+            prima = quote[livello] * progressivi[livello] // totali[livello]
+            progressivi[livello] += peso
+            massimo = quote[livello] * progressivi[livello] // totali[livello] - prima
+            valori = (eid, 1, punto, indicatore, SIGLA, massimo, descrizione, "Retta", livello, "")
+            registro.append(dict(zip(registro_xlsx.COLS, valori)))
+            passaggio = f"{punto}.{indicatore}"
+            svolgimenti[punto][passaggio] = svolgimento
+            evidenze[eid] = {"passaggi": [passaggio]}
+    soluzione = {"materia": "Matematica", "classe": "Classe terza",
+                 "esercizi": {"1": {"titolo": "Rette nel piano cartesiano",
+                                    "testo": traccia(testo, punti, prova=False), "punti": svolgimenti}},
+                 "evidenze": evidenze}
+    return registro, soluzione, risultati
+
+
+def salva_testo(path, testo):
+    if not path.exists():
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent) as file:
+            file.write(testo)
+            file.flush()
+            try:
+                os.link(file.name, path)
+                return
+            except FileExistsError:
+                pass
+    if path.read_text(encoding="utf-8") != testo:
+        raise ValueError(f"{path}: il file esistente contiene modifiche.")
+
+
+def proponi(a):
+    dati_progetto = cartelle.progetto(a.cartella)
+    if dati_progetto["tipo"] != "prova" or dati_progetto.get("origine") == "importata":
+        raise ValueError("Serve una cartella per una prova generata.")
+    if a.ridotta and not a.standard:
+        raise ValueError("Per una versione ridotta indica lo standard.")
+    if a.standard == a.versione:
+        raise ValueError("Gli ID dello standard e della derivata devono essere distinti.")
+    config = {"classe": a.classe, "griglia": a.griglia, "contesto": bool(a.standard) and not a.ridotta,
+              "ridotta": a.ridotta}
+
+    def genera(rng):
+        h = rng.randint(2, 6)
+        return h, rng.randint(9, 14), h + rng.choice((-1, 1))
+
+    if a.standard:
+        standard = dati_progetto["versioni"][a.standard]
+        originale = standard.get("rette")
+        if not originale or standard.get("standard"):
+            raise ValueError("Indica uno standard generato da rette.py.")
+        if progetto.stato_versione(a.cartella, dati_progetto, a.standard, "scaletta") != "approvato":
+            raise ValueError("Serve prima l’approvazione della scaletta dello standard.")
+        if (a.classe, a.griglia) != (originale["classe"], originale["griglia"]):
+            raise ValueError("Usa il livello classe e la griglia scelti per lo standard.")
+        dati = tuple(originale["dati"])
+        if not a.ridotta:
+            carico = esercizio(dati, False, False)[-1]
+            dati = cerca_dati(genera, lambda nuovi: confronta_onere(
+                carico, esercizio(nuovi, True, False)[-1])[0], seed=a.seme, esclusi=(dati,))[0]
+    else:
+        dati = cerca_dati(genera, lambda _: True, seed=a.seme)[0]
+    config["dati"] = list(dati)
+    testo, durata = scaletta(config)
+    corrente = dati_progetto["versioni"].get(a.versione)
+    if corrente is not None and (corrente.get("rette"), corrente.get("standard")) != (config, a.standard):
+        raise ValueError(f"La versione {a.versione} esiste già con altre impostazioni.")
+    path = cartelle.percorso(a.cartella, "scaletta", a.versione)
+    salva_testo(path, testo)
+    if corrente is None:
+        progetto.versione(a.cartella, a.versione, durata, "Palatino", a.standard, metadati={"rette": config})
+    print(path)
+
+
+def versione_approvata(cartella, versione, artefatto):
+    progetto_corrente = progetto.carica(cartella)
+    corrente = progetto_corrente["versioni"][versione]
+    if progetto.stato_versione(cartella, progetto_corrente, versione, artefatto) != "approvato":
+        raise ValueError(f"Serve l’approvazione della revisione corrente di {artefatto}_{versione}.")
+    config = corrente.get("rette")
+    if not config:
+        raise ValueError("Versione priva della configurazione di rette.py.")
+    testo, _ = scaletta(config)
+    if cartelle.percorso(cartella, "scaletta", versione).read_text(encoding="utf-8") != testo:
+        raise ValueError("La scaletta è diversa dalle consegne del generatore parametrico.")
+    return corrente, config
+
+
+def blocco_prova(config):
+    testo, punti, _, _ = esercizio(config["dati"], config["contesto"], config["ridotta"])
+    return "\n".join([r"\begin{questions}", r"\question " + traccia(testo, punti), r"\end{questions}"])
+
+
+def genera(cartella, versione):
+    _, config = versione_approvata(cartella, versione, "scaletta")
+    righe, _, _ = contenuti(config)
+    template = MODELLO.read_text(encoding="utf-8")
+    blocco = blocco_prova(config)
+    latex, sostituzioni = re.subn(r"^% Inserire qui le consegne concordate[^\n]*", lambda _: blocco,
+                                  template, flags=re.MULTILINE)
+    if sostituzioni != 1:
+        raise ValueError("Il modello deve contenere un solo punto d’inserimento delle consegne.")
+    if config["griglia"] == "nessuna":
+        latex = latex.replace("\n\\grigliacompetenze\n", "\n")
+    prova = cartelle.percorso(cartella, "prova", versione)
+    evidenze = cartelle.percorso(cartella, "evidenze", versione)
+    registro = cartelle.percorso(cartella, "registro", versione)
+    salva_testo(prova, latex)
+    if not evidenze.exists():
+        progetto.scrivi(evidenze, righe)
+    if not registro.exists():
+        registro_xlsx.write(evidenze, registro, config["classe"])
+    print(registro)
+    compila.compila(cartella, versione, ("prova",))
+
+
+def correttore(cartella, versione, svolgimento):
+    _, config = versione_approvata(cartella, versione, "scaletta")
+    corrente, _ = versione_approvata(cartella, versione, "registro")
+    prova = cartelle.percorso(cartella, "prova", versione)
+    if blocco_prova(config) not in prova.read_text(encoding="utf-8"):
+        raise ValueError("Le consegne sono cambiate: aggiorna la soluzione prima di generare il correttore.")
+    righe, soluzione, valori = contenuti(config)
+    lette = registro_xlsx.read(cartelle.percorso(cartella, "registro", versione))
+    campi = set(registro_xlsx.COLS) - {"Max", "Note utente"}
+    if [{k: r[k] for k in campi} for r in lette] != [{k: r[k] for k in campi} for r in righe]:
+        raise ValueError("Sono cambiate le azioni del registro: aggiorna la soluzione prima di generare il correttore.")
+    soluzione["revisione_registro"] = corrente["approvazioni"]["registro"]["revisione"]
+    path = cartelle.percorso(cartella, "soluzione", versione)
+    if path.exists():
+        precedente = progetto.leggi_json(path)
+        precedente["revisione_registro"] = soluzione["revisione_registro"]
+        if precedente != soluzione:
+            raise ValueError(f"{path}: la soluzione contiene modifiche del docente.")
+    risultati = Risultati(cartella, versione)
+    for chiave, valore in valori.items():
+        if isinstance(valore, str):
+            risultati.tex(chiave, valore)
+        else:
+            risultati.expr(chiave, valore)
+    progetto.scrivi(path, soluzione)
+    compila.genera_correttore(cartella, versione, config["classe"], svolgimento)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    comandi = parser.add_subparsers(dest="comando", required=True)
+    for nome in ("proponi", "genera", "correttore"):
+        comando = comandi.add_parser(nome)
+        comando.add_argument("cartella", type=Path)
+        comando.add_argument("versione", type=cartelle.valida_versione)
+    proposta = comandi.choices["proponi"]
+    proposta.add_argument("--classe", choices=registro_xlsx.BERSAGLIO, required=True)
+    proposta.add_argument("--griglia", choices=("competenze", "nessuna"), required=True)
+    proposta.add_argument("--senza-supporti", action="store_true", required=True,
+                          help="Conferma la scelta di omettere supporti e risultati intermedi")
+    proposta.add_argument("--seme", type=int, default=0)
+    proposta.add_argument("--standard", type=cartelle.valida_versione)
+    proposta.add_argument("--ridotta", action="store_true")
+    comandi.choices["correttore"].add_argument("--svolgimento", action="store_true")
+    a = parser.parse_args()
+    try:
+        if a.comando == "proponi":
+            proponi(a)
+        elif a.comando == "genera":
+            genera(a.cartella, a.versione)
+        else:
+            correttore(a.cartella, a.versione, a.svolgimento)
+    except (ValueError, KeyError, OSError, calc_mat.ErroreCalcolo) as errore:
+        parser.exit(1, f"Errore: {errore}\n")
+
+
+if __name__ == "__main__":
+    main()

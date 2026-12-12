@@ -1,0 +1,78 @@
+{
+  "richieste": [
+    {
+      "id": "1/a",
+      "esercizio": "1",
+      "punto": "a",
+      "evidenze": [
+        "E01"
+      ]
+    },
+    {
+      "id": "1/b",
+      "esercizio": "1",
+      "punto": "b",
+      "evidenze": [
+        "E02",
+        "E03"
+      ]
+    },
+    {
+      "id": "1/c",
+      "esercizio": "1",
+      "punto": "c",
+      "evidenze": [
+        "E04"
+      ]
+    },
+    {
+      "id": "1/d",
+      "esercizio": "1",
+      "punto": "d",
+      "evidenze": [
+        "E05",
+        "E06"
+      ]
+    },
+    {
+      "id": "1/e",
+      "esercizio": "1",
+      "punto": "e",
+      "evidenze": [
+        "E07"
+      ]
+    }
+  ],
+  "passaggi": [
+    "a.SVI",
+    "b.ARG",
+    "b.ANA",
+    "c.SVI",
+    "d.SVI",
+    "d.ARG",
+    "e.SVI"
+  ],
+  "copertura_evidenze": {
+    "E01": [
+      "a.SVI"
+    ],
+    "E02": [
+      "b.ARG"
+    ],
+    "E03": [
+      "b.ANA"
+    ],
+    "E04": [
+      "c.SVI"
+    ],
+    "E05": [
+      "d.SVI"
+    ],
+    "E06": [
+      "d.ARG"
+    ],
+    "E07": [
+      "e.SVI"
+    ]
+  }
+}

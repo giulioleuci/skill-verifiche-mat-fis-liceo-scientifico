@@ -15,6 +15,8 @@ Il lint guarda solo decimali, notazioni scientifiche e interi ≥ 100 dentro for
 
 ## 2. Registrare i risultati
 
+`Risultati(cartella, versione)` scrive in `calcoli/risultati_<V>.json`. La composizione, `applica` e `lint` leggono quel file se presente e altrimenti usano il consueto `calcoli/risultati.json`.
+
 | Metodo | Uso |
 |---|---|
 | `ris.num(chiave, valore, unità, cifre=3, decimali=None)` | numero con cifre significative (arrotondamento al mezzo per eccesso, notazione scientifica se gli zeri finali sarebbero ambigui); ritorna il valore |

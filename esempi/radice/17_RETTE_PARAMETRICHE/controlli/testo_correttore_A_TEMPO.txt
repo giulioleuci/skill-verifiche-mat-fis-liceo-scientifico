@@ -1,0 +1,80 @@
+C ORRETTORE M ATEMATICA
+
+
+
+                                      Correttore Matematica
+                                                      Classe terza
+
+ANA: Analizzare        SVI: Sviluppare e calcolare
+ARG: Argomentare         COM: Comunicare
+
+Registro delle evidenze
+
+Esercizio 1 retta_analitica
+ID    Evidenza                                                                                    Punto   Ind.   Max
+E01   Verifica per sostituzione l’appartenenza di P a r.                                          a       SVI    200
+E02   Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria   b       ARG    104
+      retta.
+E03   Imposta il sistema con le equazioni di r e s.                                               b       ANA    156
+E04   Risolve il sistema e determina entrambe le coordinate di I.                                 c       SVI    390
+E05   Ricava N dalla relazione di punto medio e determina l’equazione di t.                       d       SVI    100
+E06   Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.        d       ARG     50
+
+
+Riepiloghi
+
+               ANA      SVI    ARG    COM       Tot                     Argomento         Max
+Esercizio 1      156     690    154        0   1000                     retta_analitica   1000
+Totale           156     690    154        0   1000                     Totale            1000
+
+
+
+
+                                                       Pag. 1 di 2
+C ORRETTORE M ATEMATICA
+
+
+
+Esercizio 1 — Rette nel piano cartesiano
+ Nel piano cartesiano considera le rette r di equazione y = 2x + 12 e s di equazione y = 3x + 7.
+ (a) Verifica se il punto P di coordinate (1, 14) appartiene a r.
+ (b) Spiega perché un sistema permette di trovare l’intersezione. Scrivilo.
+  (c) Risolvi il sistema e determina il punto di intersezione I.
+ (d) Trova l’equazione della retta t che passa per K di coordinate (10, 26) e intercetta l’asse delle ordinate in un punto N
+      tale che I sia il punto medio di KN. Giustifica l’unicità di t.
+
+
+Punto a
+  E01 SVI Verifica per sostituzione l’appartenenza di P a r.
+  1. Con l’ascissa di P si ottiene y P = 2 · 1 + 12 = 14; è la sua ordinata, quindi P appartiene a r.
+
+Punto b
+  E02 ARG Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria retta.
+  1. Un punto comune appartiene sia a r sia a s: le sue coordinate soddisfano insieme l’equazione di r e quella di s.
+
+  E03 ANA Imposta il sistema con le equazioni di r e s.
+                          (
+                            y = 2x + 12
+   1. Imposta il sistema:               .
+                            y = 3x + 7
+
+Punto c
+  E04 SVI Risolve il sistema e determina entrambe le coordinate di I.
+  1. Uguaglia le ordinate: 2x + 12 = 3x + 7. Si ottiene x = 5. Sostituendo nell’equazione di r si ha y = 22, quindi I ha
+     coordinate (5, 22).
+
+Punto d
+  E05 SVI Ricava N dalla relazione di punto medio e determina l’equazione di t.
+  1. Ricava N con N = 2I − K, ottenendo (0, 18). Calcola la pendenza da N a K: mt = 26 −18  4
+                                                                                     10−0 = 5 . L’ordinata di N è
+                              4x
+     l’intercetta, quindi y = 5 + 18.
+
+  E06 ARG Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.
+  1. La relazione di punto medio determina un solo N. I punti K e N hanno ascisse diverse e determinano una sola retta.
+
+
+
+
+                                                           Pag. 2 di 2
+

@@ -26,6 +26,8 @@ Mostra il file. In chat riporta la revisione, le modifiche e le scelte aperte. S
 
 Deriva il sorgente dal [modello canonico](../assets/modello_verifica.tex), conservando struttura, macro e box delle consegne. Applica [LaTeX](latex.md#regole-comuni), [calcoli a due vie](calcoli.md#1-flusso) e revisione linguistica. [Compila](latex.md#compilazione), controlla PDF e testo estratto e consegna entrambi i formati. Registra nel progetto i supporti e i risultati intermedi concordati, anche per il passaggio al correttore.
 
+Per una verifica breve di terza sulla retta puoi usare il [flusso parametrico locale](#verifica-parametrica-sulle-rette) per scaletta, prova, varianti, evidenze e correttore.
+
 ### Vincoli del documento
 
 - Consegne pronte da fotocopiare, senza soluzioni, svolgimenti o risultati, anche nei commenti. Le eccezioni sono i supporti esplicitamente confermati e i risultati intermedi concordati per i punti dipendenti, riportati come dati disponibili.
@@ -41,6 +43,8 @@ Per le modifiche applica il [flusso di revisione del progetto](progetto.md#file-
 ## 5. Varianti ordinarie
 
 Valgono anche, per i criteri di derivazione, nel [correttore](correttore.md#7-standard-varianti-e-prove-adattate); le due approvazioni riguardano oggetti distinti: scaletta della prova e registro del correttore.
+
+Se lo standard è stato creato con `rette.py`, usa il [flusso parametrico locale](#verifica-parametrica-sulle-rette) per la variante per assenti o a tempo ridotto.
 
 Prima di proporre la variante, se la finalità non è già chiara, chiedi al docente quale obiettivo ha: per assenti, ridotta per esigenze di tempo, entrambe le cose o un'altra esigenza da specificare. Riusa quanto già esplicitato e chiarisci solo i vincoli mancanti. La finalità guida l'entità delle modifiche e la strategia, che va concordata con il docente.
 
@@ -70,6 +74,29 @@ Chiama **prove adattate** le personalizzazioni per BES, inclusi DSA, e per esige
 Conserva sempre argomenti verificati, difficoltà, livelli delle richieste e profondità dello standard; dopo la ricalibrazione a 1000 gli intervalli per livello restano obbligatori: se non si rispettano, segnala il conflitto e concorda la soluzione con il docente, senza ricalibrare in automatico. Preferisci eliminare pochi sottopunti ripetitivi o ridurre lettura, scrittura e calcoli accessori, mantenendo testi e struttura dove possibile. Non rimuovere l’unica richiesta di un obiettivo. Controlla che i punti rimasti non dipendano da richieste eliminate e aggiorna numerazione e rimandi. Se tempo e obiettivi sono incompatibili, segnala il conflitto e concorda una soluzione prima di generare.
 
 La scaletta della prova adattata specifica versione di origine, durata, richieste mantenute/modificate/eliminate, tempo risparmiato, copertura, font e supporti confermati. Conserva la corrispondenza dei punti e degli ID evidenza fra standard e derivati nel progetto. Usa `confronta` per verificare richieste e pesi e motiva l’equivalenza didattica con il docente: il confronto automatico non la certifica. Quando cambia lo standard segnala i derivati da riallineare e sottoponi di nuovo soltanto le revisioni sostanziali interessate. Non scrivere diagnosi o motivazioni personali nei file per gli studenti.
+
+## Verifica parametrica sulle rette
+
+`scripts/rette.py` propone una prova di 45 minuti sulla retta nel piano cartesiano. Comprende verifica di appartenenza, intersezione, punto medio ed equazione di una retta. Il docente conferma che questi contenuti sono stati svolti, indica il livello della classe e sceglie la griglia. Il modello prevede la calcolatrice scientifica e richiede la scelta esplicita di omettere supporti aggiuntivi e risultati intermedi. Per altre scelte si applica il flusso ordinario.
+
+Nella radice delle prove, usa la cartella creata da `cartelle.py nuova RETTE --tipo prova`. Nei comandi seguenti sostituisci `scripts/` con il percorso alla skill e `01_RETTE` con il nome effettivo.
+
+```sh
+python3 scripts/rette.py proponi 01_RETTE A --classe medio --griglia nessuna --senza-supporti
+# Dopo aver mostrato e confermato la scaletta, comprensiva delle consegne
+python3 scripts/progetto.py approva 01_RETTE A scaletta
+python3 scripts/rette.py genera 01_RETTE A
+# Dopo aver mostrato e confermato il registro Excel
+python3 scripts/progetto.py approva 01_RETTE A registro
+python3 scripts/rette.py correttore 01_RETTE A
+```
+
+- Per gli assenti, proponi `B` con `--standard A --seme 12`. Lo script cambia dati e contesto, controlla il carico di calcolo e mantiene i 45 minuti. Il seme rende la proposta riproducibile.
+- Per la prova ridotta, proponi `A_TEMPO` con `--standard A --ridotta`. La versione dura 35 minuti e omette l’ultima verifica di appartenenza, che ripete la prima. Conserva gli ID delle evidenze comuni e ricalibra le quote sui 1000 punti con aritmetica intera. Il docente conferma la durata e l’equivalenza didattica.
+- Per ogni derivata usa il livello e la griglia dello standard, poi ripeti le approvazioni della singola versione. Approva gli adattamenti dopo standard e varianti ordinarie.
+- `correttore` usa il registro approvato. Aggiungi `--svolgimento` solo su richiesta. Dopo modifiche ai massimi o note da riportare nel documento, ripeti l’approvazione del registro e rilancia lo stesso comando. Se la nota cambia il metodo risolutivo o sono cambiate le azioni valutate, aggiorna la soluzione con il [flusso ordinario](correttore.md#9-rigenerazione).
+
+I risultati esatti da `rette.py` sono in `calcoli/risultati_<V>.json`, separati per versione. I dati scelti sono nel progetto.
 
 ## Sintesi stampabile
 
