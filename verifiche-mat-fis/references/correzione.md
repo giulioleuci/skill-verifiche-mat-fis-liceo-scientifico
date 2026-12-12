@@ -1,6 +1,6 @@
 # Correzione di elaborati scansionati: feedback senza punteggi
 
-Procedura per `correggi`: l'agente legge gli elaborati degli alunni (scansioni o foto) con il **registro evidenze approvato** come riferimento di ciò che era atteso e produce una scheda di feedback per alunno. Per i quiz vale `correggi-quiz` ([quiz](quiz.md#4-acquisizione-da-scansioni-facoltativa)). Leggi questo file e [correttore §5](correttore.md#5-valutazione-ed-errori) per errore trascinato e alternative.
+Procedura per `correggi`: l'agente legge gli elaborati degli alunni (scansioni o foto) con il **registro evidenze approvato** come riferimento di ciò che era atteso e produce una scheda di feedback per alunno. Per i quiz vale `correggi-quiz` ([quiz](quiz.md#4-lettura-dei-fogli-risposte-scansionati-facoltativa)). Leggi questo file e [correttore §5](correttore.md#5-valutazione-ed-errori) per errore trascinato e alternative.
 
 ## 0. Divieto: nessun punteggio, nessun voto
 
@@ -15,7 +15,7 @@ Il docente sceglie la cartella `NN_NOME` della prova ([cartelle](cartelle.md#2-p
 ```
 registri/registro_<V>.xlsx   approvato, invariato (riferimento delle azioni attese)
 consegne/<V>/                S01.pdf, oppure sottocartella S01/ con foto, oppure S01_1.jpg… (nomi oscurati dal docente)
-correzioni/<V>/              qui scrivi: correzioni.json (argomento, classe, data), schede/, fascicolo/, note_correzione.md
+correzioni/<V>/              qui scrivi: correzioni.json (argomento, classe, data), feedback.json, schede/, fascicolo/, note_correzione.md
 ```
 
 - Scrivi solo in `correzioni/<V>/`. Non modificare, spostare o cancellare altri file; non cancellare nulla senza richiesta esplicita.
@@ -53,15 +53,21 @@ Sintetizza poi, per alunno: **punti di forza** (abilità o argomenti in cui è s
 
 ## 6. Scheda PDF dell'alunno
 
-`correzioni/<V>/schede/<codice>.pdf` (per esempio `S01.pdf`), **una pagina A4**, da [scheda_alunno_template.tex](../assets/scheda_alunno_template.tex), compilata con `pdflatex` in due passate. Contenuto: titolo con codice, classe, data; per ogni esercizio due elenchi, **Corretto** con ✓ verde acceso e **Errori e mancanze** con ✗ rosso acceso, brevi e concreti; **Punti di forza**, **Punti deboli** e **Come migliorare** (area e strategia). Nessun punteggio, percentuale, voto, livello, indicatore ANA/SVI/ARG/COM o ID evidenza. I colori rosso e verde accesi valgono solo per questi simboli. Se la scheda supera una pagina, accorcia. Applica la revisione linguistica di SKILL.md ai testi.
+Scrivi una sola volta i contenuti in `correzioni/<V>/feedback.json`, oggetto indicizzato da codice anonimo (`S01`, `S02`…). Ogni voce contiene:
 
-Con tutte le schede in `correzioni/<V>/schede/`, crea `correzioni/<V>/correzioni.json` con `{"argomento": "...", "classe": "...", "data": "..."}` e lancia, dalla radice della skill:
+- `schede`, oggetto per esercizio con due liste di stringhe nell'ordine «Corretto», «Errori e mancanze».
+- `forza` e `deboli`, liste di stringhe.
+- `migliora`, lista di coppie [area, strategia concreta].
 
+Usa frammenti LaTeX nei testi, con formule e unità quando chiariscono l'errore. Usa testo semplice per area, argomento, classe e data. Escludi punteggi, percentuali, voti, livelli, indicatori e ID evidenza. Rivedi la prosa prima della composizione.
+
+In `correzioni/<V>/correzioni.json` registra `argomento`, `classe` e `data`. Per la taratura, compila il campione con `python scripts/fascicolo.py NN_NOME V --scheda S01`, mostra il PDF e attendi la conferma (§5). Poi completa il feedback e lancia:
+
+```sh
+python scripts/fascicolo.py NN_NOME V --genera-schede
 ```
-python scripts/fascicolo.py NN_NOME V
-```
 
-Crea in `correzioni/<V>/fascicolo/` `Schede_complete.pdf` (schede in ordine di codice, piè di pagina «argomento — classe — data — pag. n di N») e `Schede_complete_fronteretro.pdf` (con una pagina bianca dopo ogni scheda di pagine dispari, così ogni scheda inizia sul fronte). Richiede `pdflatex` con `pdfpages` e `pdfinfo`. Controlla l'anteprima delle prime pagine.
+Lo script usa il [template](../assets/scheda_alunno_template.tex) con ✓ verde e ✗ rosso, compila due volte e richiede una pagina A4 per scheda. Se segnala una scheda troppo lunga, accorcia le frasi conservando le osservazioni e riprova. Controlla l'anteprima e il testo estratto. I PDF sono in `schede/<codice>.pdf` e, in ordine di codice con piè di pagina, in `fascicolo/Schede_complete.pdf` e `fascicolo/Schede_complete_fronteretro.pdf` (ogni scheda inizia sul fronte). Richiede `pdflatex`, `pdfpages` e `pdfinfo`. Il comando senza opzioni unisce PDF già disponibili.
 
 ## 7. Note e resoconto
 
@@ -73,4 +79,4 @@ In chat basta: schede prodotte, casi da controllare, punti deboli ricorrenti del
 
 ## 8. Aggiornamenti
 
-Pagine mancanti o schede da correggere: riscrivi la scheda dell'alunno, rigenera il fascicolo e aggiorna le note.
+Per pagine mancanti o correzioni, aggiorna la voce del codice in `feedback.json`, ricompila con `--scheda CODICE`, rigenera il fascicolo e aggiorna le note.

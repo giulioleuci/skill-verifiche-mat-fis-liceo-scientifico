@@ -1,12 +1,12 @@
 # Generatore di verifiche
 
-Procedura unica per `nuova-verifica` (prova e scaletta), `varianti` (versioni ordinarie derivate), `recupero` (prova mirata con griglia NR/PR/R), prove adattate e revisioni. Leggi questo file, i [criteri disciplinari](criteri_disciplinari.md) e la sola scheda di classe in `schede/`; [supporti della prova](supporti_prova.md) per costanti e formule, [latex](latex.md) quando generi il documento, [progetto](progetto.md) per revisioni e approvazioni. Per progettare una prova non servono i riferimenti del correttore.
+Usa §1–2 per progettare, §3 dopo l’approvazione, §4 per revisioni e §5–7 per derivati e recuperi.
 
 ## 1. Contesto e parametri
 
 Il docente fornisce materia, anno, argomenti e vincoli già noti. Identifica comando, materia e anno, presenta subito gli argomenti predefiniti della scheda come proposta iniziale e recupera preferenze e fase raggiunta con `stato`. Non ripetere approvazioni della stessa revisione.
 
-Raccogli in un solo gruppo di domande concise soltanto i parametri mancanti: nuclei da verificare o escludere, programma dell’anno già svolto, durata effettiva, livello della classe (basso, medio o alto: obbligatorio, mai presunto), struttura e tipi di richieste, strumenti, griglia in calce (competenze, recupero o nessuna). Non proporre un questionario completo quando basta un dato; riusa tutte le risposte già disponibili.
+Raccogli insieme i parametri mancanti che si possono decidere subito: nuclei da verificare o escludere, programma dell’anno già svolto, durata effettiva, livello della classe (basso, medio o alto: obbligatorio, mai presunto), struttura e tipi di richieste, strumenti, griglia in calce (competenze, recupero o nessuna).
 
 Chiedi se serviranno prove adattate (meno tempo, BES inclusi DSA, esigenze combinate) soltanto se non già chiarito. Annota il bisogno e approfondiscilo dopo l’approvazione dello standard (§7). Non chiedere dati identificativi, diagnosi documentate o nomi degli studenti.
 
@@ -14,34 +14,29 @@ Chiedi se serviranno prove adattate (meno tempo, BES inclusi DSA, esigenze combi
 
 Usa gli argomenti confermati o personalizzati e associa a ciascuno un ID stabile; non dedurre dall’elenco che il programma sia stato svolto. Adatta argomenti e difficoltà alla classe.
 
-- **Formato di matematica in terza, quarta e quinta** (almeno 100 minuti): usa il formato predefinito di SKILL.md senza chiedere di nuovo la struttura, salvo esigenze diverse del docente.
+- **Formato di matematica in terza, quarta e quinta** (almeno 100 minuti): usa un problema in 3 o 4 punti e 3 o 4 quesiti singoli senza sottopunti, salvo esigenze diverse del docente.
 - **Punti dipendenti**: chiedi se inserire risultati intermedi per permettere di proseguire e attendi la scelta, salvo preferenza già fornita. Registra quali risultati saranno forniti e in quali punti; non inserirli automaticamente.
 - **Supporti**: proponi sempre costanti e formule secondo i [supporti della prova](supporti_prova.md) e attendi la scelta esplicita delle voci o il rifiuto; la sola approvazione generica della scaletta non vale come scelta. Registra contenuti, valori e versioni destinatarie; riusa una scelta già espressa per gli stessi contenuti e versioni.
 
-Assegna a ogni richiesta un livello di difficoltà 1/2/3 e segna `2A` le parti di accesso di L2 ([criteri](criteri_disciplinari.md#livelli-di-difficoltà-della-richiesta)). Presenta la scaletta con esercizio e punto, obiettivo/sigla argomento, livello cognitivo, livello di difficoltà, tempo per richiesta e totale, dipendenze, risultati intermedi e supporti confermati, più il riepilogo della quota stimata per livello contro il bersaglio della classe e la quota di accesso L2. Proponi prima solo gli standard e le varianti ordinarie; recepisci le modifiche e attendi l’approvazione esplicita della revisione identificata, poi registrala nel progetto. Una revisione invariata già approvata non richiede una seconda conferma. La prova completa approvata può essere generata appena esplicitata anche la scelta sui supporti, senza attendere le prove adattate.
+Salva la scaletta in `scalette/scaletta_<V>.md`: esercizio e punto, obiettivo e sigla, livello cognitivo, difficoltà (1/2/2A/3, salvo [eccezioni](criteri_disciplinari.md#livelli-di-difficoltà-della-richiesta)), tempi parziali e totale, dipendenze, risultati intermedi e supporti. Aggiungi le quote stimate per livello rispetto al bersaglio della classe e gli accessi L2 quando applicabili.
+
+Mostra il file. In chat riporta la revisione, le modifiche e le scelte aperte. Se la scaletta riporta già contenuti esatti e versioni destinatarie dei supporti, chiedi nello stesso messaggio due conferme esplicite, per i supporti e per la revisione mostrata. Se la scelta cambia quella revisione, mostra la scaletta aggiornata. Registra la conferma della revisione nel [progetto](progetto.md#file-di-progetto). Presenta prima lo standard e le varianti ordinarie. Lo standard pronto può essere generato prima di progettare gli adattamenti.
 
 ## 3. Generazione
 
-Deriva il sorgente completo da [assets/modello_verifica.tex](../assets/modello_verifica.tex), conservando macro e struttura, e applica i vincoli del documento elencati sotto e le regole comuni di [latex](latex.md). La prova contiene solo consegne: nessuna soluzione, svolgimento o risultato, neppure nei commenti. Fanno eccezione i supporti generali esplicitamente confermati e i risultati intermedi scelti dal docente per i punti dipendenti: dichiarali come dati disponibili, senza spiegare il procedimento, e riporta queste scelte nel progetto e nel passaggio al correttore. Inserisci `\supportiprova{...}` dopo `\vfill`, in fondo alle consegne e prima degli identificativi, soltanto se approvato; omettilo se i supporti sono rifiutati. Non precompilare il template con i supporti e non incorporarvi soluzioni.
-
-Prima della consegna risolvi ogni punto e verifica con Python tutti i passaggi quantitativi. Conserva gli script ripetibili in `calcoli/` ([calcoli](calcoli.md)), con controlli a due vie e risultati in `risultati.json`. Applica la revisione linguistica di SKILL.md.
-
-Compila con il motore effettivo e controlla PDF, testo, simboli, grafici, numerazione, rimandi e spazio per le risposte. Consegna sorgente e PDF verificato; se mancano dipendenze indica il limite e il comando, senza dichiarare una compilazione non eseguita.
+Deriva il sorgente dal [modello canonico](../assets/modello_verifica.tex), conservando struttura, macro e box delle consegne. Applica [LaTeX](latex.md#regole-comuni), [calcoli a due vie](calcoli.md#1-flusso) e revisione linguistica. [Compila](latex.md#compilazione), controlla PDF e testo estratto e consegna entrambi i formati. Registra nel progetto i supporti e i risultati intermedi concordati, anche per il passaggio al correttore.
 
 ### Vincoli del documento
 
-1. **Zero soluzioni**: vietato inserire soluzioni, svolgimenti o risultati numerici nel testo o nei commenti; il documento è pronto da fotocopiare. Fanno eccezione i supporti generali esplicitamente confermati ([supporti](supporti_prova.md)) e i risultati intermedi concordati per i punti dipendenti, senza procedimento.
-2. **Nessuna intestazione o metadato superfluo**: mai materia, titolo della verifica o fila, né in intestazione né nel corpo né nel piè di pagina. I comandi di testata restano vuoti: `\firstpageheader{}{}{}` e `\runningheader{}{}{}`.
-3. **Identificativi studente** (`Cognome e Nome`, `Classe`, `Data`) su riga aperta con `\hrulefill`, **senza box o riquadri**.
-4. **Tipografia**: Palatino con `newpxtext` e `newpxmath`; OpenDyslexic solo per la versione concordata, secondo [latex](latex.md#compilazione). Tabelle ariose in stile `booktabs`, senza righe verticali; badge compatto `\badgeQ` per la numerazione degli esercizi; sottopunti con lettere in grassetto `\alph{partno})`; box consegne a sfondo tenue (`gray!6`) senza intestazione «Istruzioni». Il box di istruzioni iniziale del modello resta invariato salvo richiesta esplicita.
-5. **Solo bianco, nero e grigi** (`gray!30`, `black!75`, `black`…): nessun colore, per una resa omogenea in fotocopia.
-6. **Griglie in calce**: in `\grigliacompetenze` la legenda dei giudizi (N, Q, S, D, B, O) sta a destra della tabella, per risparmiare spazio verticale, e la colonna della sufficienza S ha fondo grigio chiaro, come nel modello; in `\grigliarecupero` la legenda è nascosta. Sostituisci o ometti la griglia secondo il tipo di prova concordato.
-7. **Grafici TikZ** vettoriali puliti: assi orientati, etichette chiare, griglia di sfondo sottile `gray!30`, curve in nero pieno o tratteggio nero/grigio scuro (`line width=1.2pt`).
-8. **Supporti in fondo**: dopo le consegne e fuori da `questions`, `\vfill`, poi `\supportiprova{...}` con il solo contenuto approvato, infine gli identificativi. Blocco monocromatico, non flottante e leggibile; nomi delle costanti, non simboli. Se il docente rifiuta i supporti, ometti il blocco e conserva `\vfill`. Dettagli e catalogo nei [supporti](supporti_prova.md#inserimento-e-allineamento).
+- Consegne pronte da fotocopiare, senza soluzioni, svolgimenti o risultati, anche nei commenti. Le eccezioni sono i supporti esplicitamente confermati e i risultati intermedi concordati per i punti dipendenti, riportati come dati disponibili.
+- Bianco, nero e grigi. Nessuna materia, titolo o fila. Testate vuote e identificativi studente su riga aperta. Usa tipografia, numerazione, tabella e griglia concordata del template. Il box iniziale cambia su richiesta esplicita. OpenDyslexic segue le [regole di compilazione](latex.md#compilazione).
+- Prove compatte su fogli protocollo a parte. Esercizi di seguito, senza righe, riquadri o spazi per rispondere. Fanno eccezione quiz e schede di laboratorio fornite a completamento. Usa il minor numero di pagine compatibile con grafici e figure leggibili.
+- Per i grafici usa assi orientati, scale e simboli leggibili, griglia sottile `gray!30`, curve nere o tratteggiate in grigio scuro, di spessore `1.2pt`. Usa lo spazio risparmiato per ingrandire le figure. Affiancale al testo quando migliora l'impaginazione.
+- [Supporti e identificativi](supporti_prova.md#inserimento-e-allineamento) insieme in fondo, dopo l'unico `\vfill` della prova.
 
 ## 4. Revisioni
 
-A ogni modifica riepiloga l’impatto su calcoli, scaletta, registro, livelli, correttore, svolgimento e versioni derivate. Esegui i controlli interessati, aggiorna confronto e copertura e segnala i derivati da riallineare. Se cambia la revisione approvata della scaletta o dei suoi supporti, mostra le modifiche e registra la conferma esplicita della nuova revisione prima del TeX interessato. Per i materiali già approvati e invariati prosegui senza chiedere una conferma ripetuta.
+Per le modifiche applica il [flusso di revisione del progetto](progetto.md#file-di-progetto). Se cambia la revisione approvata della scaletta o dei suoi supporti, mostra le modifiche e registra la conferma esplicita della nuova revisione prima del TeX interessato. Riusa le approvazioni delle revisioni invariate.
 
 ## 5. Varianti ordinarie
 
@@ -60,7 +55,7 @@ Verifica con Python dati, domini, unità e risultati di ogni versione e conserva
 
 ## 6. Recupero
 
-Seleziona con il docente i nuclei da recuperare e isola i passaggi che rendono osservabili le lacune. Usa la macro canonica `\grigliarecupero` con una `\linearecupero` per argomento; esiti NR/PR/R e legenda nascosta. Nessuna griglia di contenuto precompilata nel template. Per i recuperi personalizzati da `insufficienti.xlsx` (una versione per gruppo di argomenti, 90 minuti) vedi [analisi_registro §4](analisi_registro.md#4-recupero-personalizzato).
+Seleziona con il docente i nuclei da recuperare e isola i passaggi che rendono osservabili le lacune. Usa la macro canonica `\grigliarecupero` con una `\linearecupero` per argomento; esiti NR/PR/R secondo la griglia del modello. Nessuna griglia di contenuto precompilata nel template. Per i recuperi personalizzati da `insufficienti.xlsx` (una versione per gruppo di argomenti, 90 minuti) vedi [analisi_registro §4](analisi_registro.md#4-recupero-personalizzato).
 
 ## 7. Prove adattate
 

@@ -1,0 +1,110 @@
+{
+  "S06": {
+    "schede": {
+      "1": [
+        [
+          "retta AB, lunghezza e altezza",
+          "area verificata con i vertici",
+          "parallela per $C$ e intersezione $(9,0)$"
+        ],
+        []
+      ],
+      "2": [
+        [
+          "$k=\\frac13$ e caso verticale"
+        ],
+        []
+      ],
+      "3": [
+        [
+          "asse e verifica dell'equidistanza"
+        ],
+        []
+      ],
+      "4": [
+        [
+          "centro $(2,-1)$, retta per $(0,4)$ e $y=-1$"
+        ],
+        [
+          "manca la motivazione sulla prima generatrice"
+        ]
+      ]
+    },
+    "forza": [
+      "svolgimento ordinato e completo",
+      "area verificata con un secondo metodo",
+      "verifica dell'equidistanza con un punto"
+    ],
+    "deboli": [
+      "manca la motivazione sulla prima generatrice del fascio"
+    ],
+    "migliora": [
+      [
+        "Motivazioni",
+        "aggiungi sempre la frase richiesta, anche breve, sul perché una retta non si ottiene dal fascio"
+      ]
+    ]
+  },
+  "S07": {
+    "schede": {
+      "1": [
+        [
+          "retta AB, lunghezza e parallela corrette"
+        ],
+        [
+          "distanza: il numeratore è $|6+12-4|=14$, non $11$ ($-3\\cdot(-4)=+12$)",
+          "area coerente con il valore trovato, ma manca il secondo metodo"
+        ]
+      ],
+      "2": [
+        [
+          "condizione impostata con $m_s=-\\frac1{m_r}$"
+        ],
+        [
+          "$m_s=-\\frac1{-2}=+\\frac12$, non $-\\frac12$",
+          "caso $k=1$ non discusso"
+        ]
+      ],
+      "3": [
+        [
+          "punto medio, pendenza ed equazione dell'asse"
+        ],
+        [
+          "manca la verifica dell'equidistanza"
+        ]
+      ],
+      "4": [
+        [
+          "rette generatrici individuate"
+        ],
+        [
+          "sistema: da $y=2x-5$ si ottiene $x=2$, $y=-1$",
+          "retta per $(0,4)$ e parallela all'asse $x$ non svolte"
+        ]
+      ]
+    },
+    "forza": [
+      "retta, parallela e condizione di perpendicolarità impostate bene",
+      "punto medio e pendenza dell'asse corretti"
+    ],
+    "deboli": [
+      "segni e frazioni nelle sostituzioni",
+      "nessuna verifica dei risultati",
+      "esercizio 4 solo iniziato"
+    ],
+    "migliora": [
+      [
+        "Segni e frazioni",
+        "ricontrolla ogni sostituzione prima di passare al passo successivo"
+      ],
+      [
+        "Verifica",
+        "prova il risultato su un punto o con un secondo metodo"
+      ],
+      [
+        "Completezza",
+        "svolgi tutti gli esercizi prima di rileggere"
+      ]
+    ]
+  }
+}

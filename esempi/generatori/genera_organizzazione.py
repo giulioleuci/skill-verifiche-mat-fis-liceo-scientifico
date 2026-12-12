@@ -26,8 +26,10 @@ def main():
     # 01 prova scritta: le statistiche anonime vengono da `importa-punteggi` sui punteggi del docente (statistiche/A e statistiche/B)
     # 11 quiz: intervista (qui il sorgente JSON) -> domande.xlsx controllato -> varianti -> punteggi importati
     q = prepara("11_QUIZ_CINEMATICA", "quiz", pulisci=TUTTO)
+    shutil.copy(QUI / "scaletta_quiz_cinematica.md", q / "controlli/scaletta_domande.md")  # scaletta concordata
     domande_cinematica.scrivi(q)  # risposte e distrattori calcolati da calc_varianti; controlli/distrattori.txt spiega ogni errore
     script("domande_xlsx.py", "write", q, q / "domande/domande_cinematica.json", out=q / "controlli/controllo_domande.txt")
+    script("domande_xlsx.py", "anteprima", q)  # il docente approva il contenuto mostrato
     script("quiz.py", "genera", q, "--varianti", 3)
     ch = json.loads((q / "varianti/quiz_chiavi.json").read_text(encoding="utf-8"))["varianti"]
     # 12 quiz già corretto dal docente: lettere + riga «Variante», una colonna per alunno (anonimo)

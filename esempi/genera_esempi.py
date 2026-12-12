@@ -68,6 +68,15 @@ def nota(xlsx):
     wb.save(xlsx)
 
 
+def soluzione(c, sorgente, *opzioni):
+    dati = json.loads((c / "progetto.json").read_text(encoding="utf-8"))
+    contenuto = json.loads((QUI / "generatori" / sorgente).read_text(encoding="utf-8"))
+    revisione = dati["versioni"]["A"]["approvazioni"]["registro"]["revisione"]
+    (c / "correttori/soluzione_A.json").write_text(
+        json.dumps({"revisione_registro": revisione, **contenuto}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    script("correttore.py", c, "A", *opzioni)
+
+
 def es01():
     r, k = E1 / "registri", E1 / "controlli"
     for f in r.glob("*.xlsx"):
@@ -96,12 +105,12 @@ def es01():
     progetto("confronta", E1, "A_REV1", "A", out=k / "confronta_A_REV1_A.txt")
     progetto("confronta", E1, "A", "A_TEMPO", out=k / "confronta_A_A_TEMPO.txt")  # legge registri/derivazioni_A_TEMPO.json
     progetto("confronta", E1, "A", "A_FLAT", out=k / "confronta_A_A_FLAT.txt")  # legge entrambi i layout
+    soluzione(E1, "soluzione_rette.json", "--svolgimento")
     progetto("copertura", E1, "A", out=k / "copertura_A.txt")
     for t in sorted((E1 / "prove").glob("*.tex")):
         if t.stem == "prova_A_DSA":  # font non installato: solo sorgente (vedi LIMITI.md)
             continue
         compila(t)
-    script("calcoli.py", "applica", E1, "A")  # \ris{chiave} del correttore e dello svolgimento -> valori di risultati.json
     script("calcoli.py", "lint", E1, "A")  # numeri senza origine nei calcoli: exit 1
     script("calcoli.py", "ricette", E1, "A")  # controlli/ricette_A.txt: ricetta per ogni argomento delle evidenze
     compila(E1 / "correttori/correttore_A.tex")
@@ -125,7 +134,9 @@ def es03():
     (c / "registri/registro_A.xlsx").unlink(missing_ok=True)
     registro("write", c, "A", "--classe", "medio")
     registro("check", c, "A", "--classe", "medio", out=c / "controlli/check_A.txt")
-    script("calcoli.py", "applica", c, "A"); script("calcoli.py", "lint", c, "A")
+    progetto("approva", c, "A", "registro")
+    soluzione(c, "soluzione_urti.json", "--livelli")
+    script("calcoli.py", "lint", c, "A")
     compila(c / "prove/prova_A.tex"); compila(c / "correttori/correttore_A.tex")
     script("calcoli.py", "costanti", out=c / "controlli/costanti.txt")  # fonte unica delle costanti
     verifica(c)

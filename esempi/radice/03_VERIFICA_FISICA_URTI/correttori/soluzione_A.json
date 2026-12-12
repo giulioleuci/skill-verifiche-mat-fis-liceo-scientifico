@@ -1,0 +1,249 @@
+{
+  "revisione_registro": {
+    "sha256": "11307f443f23a2e12720e0d1a56327e6ed096fc11b6e420cafa1e0c4799a53f2",
+    "contesto": "12123455d904b3ada5b7bec0673adee3a5e592e4a1dd9d5f79236744a424d27e"
+  },
+  "materia": "Fisica",
+  "classe": "Classe terza, liceo scientifico · Urti e quantità di moto",
+  "esercizi": {
+    "1": {
+      "titolo": "Urto completamente anelastico",
+      "testo": "Un carrello di massa $\\um{0.50}{kg}$ si muove a $\\um{4.0}{m/s}$ lungo una rotaia orizzontale senza attrito e urta un secondo carrello di massa $\\um{1.5}{kg}$, fermo. Dopo l'urto i due carrelli restano agganciati. Determina la velocità finale e l'energia cinetica dissipata nell'urto.",
+      "punti": {
+        "intero": {
+          "E01.1": "Non agiscono forze esterne orizzontali sul sistema dei due carrelli: la quantità di moto totale si conserva.",
+          "E01.2": "L'energia cinetica non si conserva, perché l'urto è completamente anelastico.",
+          "E02.1": "$m_1v_1=(m_1+m_2)\\,V$, da cui $V=\\ris{es1.V_lett}$.",
+          "E02.2": "$V=\\dfrac{\\SI{0.50}{kg}\\cdot\\SI{4.0}{m/s}}{\\ris{es1.Mtot}}=\\ris{es1.V}$.",
+          "E03.1": "$K_i=\\tfrac12 m_1v_1^2=\\ris{es1.Ki}$.",
+          "E03.2": "$K_f=\\tfrac12(m_1+m_2)V^2=\\ris{es1.Kf}$.",
+          "E03.3": "$|\\Delta K|=K_i-K_f=\\ris{es1.dK}$, il $\\ris{es1.perc}\\%$ dell'energia iniziale.",
+          "E04.1": "Le formule sono scritte in lettere prima della sostituzione dei dati.",
+          "E04.2": "Ogni risultato ha l'unità di misura al termine dell'espressione."
+        }
+      }
+    },
+    "2": {
+      "titolo": "Urto elastico",
+      "testo": "Un blocco di massa $\\um{2.0}{kg}$ con velocità $\\um{4.0}{m/s}$ urta in modo elastico un blocco fermo di massa $\\um{3.0}{kg}$ su un piano orizzontale liscio. Determina le velocità dei due blocchi dopo l'urto, commenta il segno della velocità del primo e verifica la conservazione dell'energia cinetica.",
+      "punti": {
+        "intero": {
+          "E05.1": "Nell'urto elastico si conservano la quantità di moto e l'energia cinetica totale.",
+          "E05.2": "Il sistema è: $m_1v_1=m_1u_1+m_2u_2$ e $\\tfrac12m_1v_1^2=\\tfrac12m_1u_1^2+\\tfrac12m_2u_2^2$.",
+          "E06.1": "Dal sistema: $u_1=\\dfrac{m_1-m_2}{m_1+m_2}\\,v_1$ e $u_2=\\dfrac{2m_1}{m_1+m_2}\\,v_1$.",
+          "E06.2": "$u_1=\\dfrac{\\SI{2.0}{kg}-\\SI{3.0}{kg}}{\\ris{es2.Mtot}}\\cdot\\SI{4.0}{m/s}=\\ris{es2.u1}$.",
+          "E06.3": "$u_2=\\dfrac{2\\cdot\\SI{2.0}{kg}}{\\ris{es2.Mtot}}\\cdot\\SI{4.0}{m/s}=\\ris{es2.u2}$.",
+          "E07.1": "$u_1<0$: il blocco più leggero rimbalza e torna indietro.",
+          "E07.2": "$K_i=\\ris{es2.Ki}$ e $K_f=\\ris{es2.Ku1}+\\ris{es2.Ku2}=\\ris{es2.Kf}$: l'energia cinetica si conserva."
+        }
+      }
+    },
+    "3": {
+      "titolo": "Pendolo balistico",
+      "testo": "In un pendolo balistico un proiettile di massa $\\um{20}{g}$ si conficca in un blocco di legno di massa $\\um{1.98}{kg}$, sospeso a un filo. Dopo l'impatto il sistema sale di $\\um{10.0}{cm}$ in altezza. Determina la velocità del proiettile e spiega perché non si può applicare la conservazione dell'energia meccanica dall'istante prima dell'urto.",
+      "punti": {
+        "intero": {
+          "E08.1": "L'urto è brevissimo e completamente anelastico: si conserva la quantità di moto.",
+          "E08.2": "Dopo l'urto agisce solo la gravità: si conserva l'energia meccanica del sistema.",
+          "E09.1": "$\\tfrac12(m+M)V^2=(m+M)\\,g\\,h$, da cui $V=\\sqrt{2gh}$.",
+          "E09.2": "$V=\\sqrt{2\\cdot\\SI{9.81}{m/s^2}\\cdot\\ris{es3.h}}=\\ris{es3.V}$.",
+          "E10.1": "$mv=(m+M)\\,V$, da cui $v=\\dfrac{m+M}{m}\\,V$.",
+          "E10.2": "$v=\\dfrac{\\ris{es3.Mtot}}{\\ris{es3.m}}\\cdot\\ris{es3.V}\\approx\\ris{es3.v}$.",
+          "E11.1": "Durante l'urto agiscono forze interne dissipative: parte dell'energia cinetica diventa energia interna.",
+          "E11.2": "Per questo l'energia meccanica si conserva solo dopo l'urto, non prima.",
+          "E12.1": "Le due fasi sono separate e le formule sono scritte in lettere prima di sostituire.",
+          "E12.2": "Le unità compaiono nei risultati intermedi e finali."
+        }
+      }
+    }
+  },
+  "evidenze": {
+    "E01": {
+      "passaggi": [
+        "E01.1",
+        "E01.2"
+      ],
+      "livelli": [
+        "Non individua la legge di conservazione adatta.",
+        "",
+        "Sceglie la conservazione della quantità di moto con la condizione sul sistema isolato.",
+        "",
+        "Aggiunge che l'energia cinetica non si conserva."
+      ]
+    },
+    "E02": {
+      "passaggi": [
+        "E02.1",
+        "E02.2"
+      ],
+      "livelli": [
+        "Non ricava la velocità finale.",
+        "",
+        "Ricava $V$ in lettere e sostituisce i dati, con eventuali imprecisioni.",
+        "",
+        "Ricava $V$ in lettere e la calcola con unità e verso corretti."
+      ],
+      "criteri": [
+        "Ammessa la sostituzione diretta della formula del corpo unico purché derivata dalla conservazione."
+      ]
+    },
+    "E03": {
+      "passaggi": [
+        "E03.1",
+        "E03.2",
+        "E03.3"
+      ],
+      "livelli": [
+        "Non calcola l'energia dissipata.",
+        "",
+        "Calcola $K_i$ e $K_f$ ma sbaglia la differenza o l'unità.",
+        "",
+        "Calcola $|\\Delta K|=\\ris{es1.dK}$ con unità."
+      ]
+    },
+    "E04": {
+      "passaggi": [
+        "E04.1",
+        "E04.2"
+      ],
+      "livelli": [
+        "Formule e unità mancano.",
+        "",
+        "Usa formule e unità con qualche omissione.",
+        "",
+        "Formule in lettere e unità sempre corrette."
+      ]
+    },
+    "E05": {
+      "passaggi": [
+        "E05.1",
+        "E05.2"
+      ],
+      "livelli": [
+        "Sceglie una sola conservazione o nessuna.",
+        "",
+        "Scrive entrambe le leggi, con qualche imprecisione.",
+        "",
+        "Scrive correttamente il sistema delle due leggi."
+      ]
+    },
+    "E06": {
+      "passaggi": [
+        "E06.1",
+        "E06.2",
+        "E06.3"
+      ],
+      "livelli": [
+        "Non ricava le velocità.",
+        "",
+        "Ricava una velocità o commette errori di segno.",
+        "",
+        "Ricava entrambe le velocità in lettere e con unità."
+      ],
+      "criteri": [
+        "Ammessa la risoluzione del sistema per sostituzione o con la velocità relativa $u_2-u_1=v_1$."
+      ]
+    },
+    "E07": {
+      "passaggi": [
+        "E07.1",
+        "E07.2"
+      ],
+      "livelli": [
+        "Nessun commento o verifica.",
+        "",
+        "Commenta il segno oppure verifica $K$, non entrambi.",
+        "",
+        "Commenta il segno e verifica la conservazione di $K$ con i valori."
+      ]
+    },
+    "E08": {
+      "passaggi": [
+        "E08.1",
+        "E08.2"
+      ],
+      "livelli": [
+        "Applica una sola legge a tutto il fenomeno.",
+        "",
+        "Distingue le due fasi con qualche confusione.",
+        "",
+        "Distingue le due fasi e assegna a ciascuna la legge corretta."
+      ]
+    },
+    "E09": {
+      "passaggi": [
+        "E09.1",
+        "E09.2"
+      ],
+      "livelli": [
+        "Non determina $V$.",
+        "",
+        "Imposta l'energia ma sbaglia la massa o il calcolo.",
+        "",
+        "Ricava $V$ in lettere e la calcola con unità."
+      ]
+    },
+    "E10": {
+      "passaggi": [
+        "E10.1",
+        "E10.2"
+      ],
+      "livelli": [
+        "Non ricava $v$.",
+        "",
+        "Ricava $v$ con errori di unità, di massa o di arrotondamento.",
+        "",
+        "Ricava $v$ in lettere e la calcola con unità e cifre significative corrette."
+      ],
+      "criteri": [
+        "Un errore su $V$ è già penalizzato in E09: qui il seguito coerente vale il massimo."
+      ]
+    },
+    "E11": {
+      "passaggi": [
+        "E11.1",
+        "E11.2"
+      ],
+      "livelli": [
+        "Nessuna spiegazione o spiegazione errata.",
+        "",
+        "Dice che l'urto è anelastico senza spiegare dove va l'energia.",
+        "",
+        "Spiega la dissipazione e distingue prima e dopo l'urto."
+      ]
+    },
+    "E12": {
+      "passaggi": [
+        "E12.1",
+        "E12.2"
+      ],
+      "livelli": [
+        "Percorso non leggibile.",
+        "",
+        "Percorso leggibile con unità mancanti.",
+        "",
+        "Percorso ordinato in due fasi, con formule in lettere e unità."
+      ]
+    },
+    "E13": {
+      "passaggi": [
+        "E04.1",
+        "E12.1"
+      ],
+      "passaggi_docente": [
+        "I simboli distinguono velocità prima e dopo l'urto, con pedici chiari.",
+        "Le cifre significative dei risultati sono coerenti con i dati."
+      ],
+      "livelli": [
+        "Notazione confusa.",
+        "",
+        "Notazione corretta con cifre significative non sempre scelte.",
+        "",
+        "Notazione e cifre significative sempre corrette."
+      ],
+      "criteri": [
+        "Lo stesso errore ripetuto vale una volta sola."
+      ]
+    }
+  }
+}

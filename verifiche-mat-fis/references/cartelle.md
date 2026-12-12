@@ -5,7 +5,7 @@ Valgono per ogni comando che scrive file. Questo è l'**unico** documento dei pe
 ## 1. Regola
 
 - Una cartella per prova o quiz, chiamata `NN_NOME` (`01_VERIFICA_RETTE`, `02_QUIZ_CINEMATICA`). La numerazione è unica e progressiva per tutti i tipi. Il numero successivo è il massimo esistente più uno: non riusa i buchi e non rinumera.
-- **Prima di scrivere qualunque file chiedi al docente in quale radice lavorare** (default: la cartella corrente), poi crea la cartella con `python scripts/cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice DIR]`. Non scrivere mai nella cartella della skill né fuori dallo schema.
+- **Prima di scrivere acquisisci la radice dal docente** (default: la cartella corrente). Riusa quella già indicata. Per una nuova prova o quiz crea la cartella con `python scripts/cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice DIR]`. Non scrivere mai nella cartella della skill né fuori dallo schema.
 - Due tipi, due percorsi:
   - `prova`: verifica, varianti, assenti, adattate, recupero, laboratorio, griglie d'esame (varia solo il contenuto);
   - `quiz`: un solo quiz per cartella.
@@ -23,11 +23,11 @@ NN_NOME/
   scalette/    scaletta_<V>.md
   prove/       prova_<V>.tex|pdf
   registri/    registro_<V>.xlsx  evidenze_<V>.json  derivazioni_<V>.json  copertura_<V>.json
-  correttori/  correttore_<V>.tex|pdf  svolgimento_<V>.tex|pdf
+  correttori/  soluzione_<V>.json  correttore_<V>.tex|pdf  svolgimento_<V>.tex|pdf
   calcoli/     verifica_calcoli.py  esito.txt  risultati.json  (laboratorio: dati e analisi)
   controlli/   check_<V>.txt  lint_<V>.txt  ricette_<V>.txt  confronta_<V1>_<V2>.txt  stato.txt  testo_<V>.txt  chiusura.txt
   consegne/<V>/        S01.pdf o cartella S01/                          (codici, nomi oscurati)
-  correzioni/<V>/      correzioni.json (argomento, classe, data)  schede/S01.pdf  fascicolo/  note_correzione.md
+  correzioni/<V>/      correzioni.json (argomento, classe, data)  feedback.json  schede/S01.pdf  fascicolo/  note_correzione.md
                        (feedback senza punteggi né voti, solo codici)
   statistiche/<V>/     statistiche.md  statistiche_<tabella>.csv  report_classe.md   (anonimo)
 ```
@@ -42,8 +42,8 @@ NN_NOME/
 | Comando | Scrive in |
 |---|---|
 | `nuova-verifica`, `varianti`, `recupero` | `scalette/`, `prove/`, `progetto.json` |
-| `correttore`, `rigenera-correttore` | `registri/`, `controlli/check_<V>.txt` |
-| `genera-correttore` | `correttori/` |
+| `correttore` | `registri/`, `controlli/check_<V>.txt` |
+| `genera-correttore`, `rigenera-correttore` | `correttori/`, `registri/copertura_<V>.json` se richiesto lo svolgimento |
 | `stato`, `confronta`, `copertura` | `controlli/`, `registri/copertura_<V>.json` |
 | `verifica-calcoli`, `risultati-correttore` | `calcoli/`, `controlli/lint_<V>.txt`, `controlli/ricette_<V>.txt` |
 | `compila` | `prove/` o `correttori/`, `controlli/testo_<V>.txt` |
@@ -62,7 +62,7 @@ NN_NOME/
   domande/     domande.xlsx  domande_<tema>.json
   varianti/    quiz_<COD>.tex|pdf  quiz_<COD>_A3.tex|pdf  quiz_chiavi.json|xlsx    (anonima)
   stampa/      quiz_stampa.pdf
-  controlli/   controllo_domande.txt  chiusura.txt
+  controlli/   scaletta_domande.md  controllo_domande.txt  anteprima_domande.pdf  chiusura.txt
   consegne/    Cognome_Nome.pdf|jpg (o S01.pdf): fogli risposte scansionati; con nomi solo se l'agente non li apre
   correzioni/  risposte_studenti.xlsx  risposte_scansioni.xlsx  letture/  anomalie_lettura.txt  quiz_risultati.xlsx  valutazioni.md   (con nomi)
   statistiche/ statistiche.md  statistiche_{classe,domande,distrattori,indicatori,distribuzione}.csv  report_classe.md   (anonimo)
@@ -74,7 +74,7 @@ NN_NOME/
 
 | Comando | Scrive in |
 |---|---|
-| `quiz-domande` | `domande/`, `controlli/controllo_domande.txt` |
+| `quiz-domande` | `domande/`, `controlli/` (scaletta, validazione e anteprima PDF) |
 | `banca-domande` | `_banca/`, `domande/` |
 | `quiz` (`genera`) | `varianti/`, `stampa/`, `correzioni/risposte_studenti.xlsx` |
 | `correggi-quiz` (`leggi`, `rivedi`, `correggi`) | `correzioni/`, `statistiche/` |

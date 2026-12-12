@@ -203,8 +203,9 @@ def confronta(path, before, after, derivazioni=None):
     return result
 
 
-def copertura(path, name):
-    data = leggi_json(cartelle.percorso(path, 'copertura', name))
+def copertura(path, name, data=None):
+    if data is None:
+        data = leggi_json(cartelle.percorso(path, 'copertura', name))
     if not isinstance(data, dict):
         raise ValueError('matrice: oggetto atteso')
     requests = data.get('richieste')

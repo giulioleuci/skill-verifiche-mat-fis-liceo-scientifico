@@ -21,7 +21,7 @@ Testi e alternative sono LaTeX (matematica tra `$...$`, `\um{valore}{unità}`, `
 
 ## 2. Parametri da chiedere
 
-Numero di varianti (predefinito 2), eventuali pesi per indicatore, punti per risposta corretta, non data ed errata (predefiniti 4, 1, 0), punti per risposta **annullata** (due cerchi, `--annullata`; predefinito come non data) ed eventuale **punteggio minimo** del quiz (`--minimo`, predefinito nessuno: con `--errata` negativa evita totali negativi; con gli indicatori il totale è portato al minimo e i punti per indicatore scalano in proporzione, così il voto dagli indicatori coincide ancora con quello dai punti), soglia di sufficienza (predefinita 0,58, ereditata dal progetto originale: vale solo per il flag «sufficiente» delle statistiche; per i voti usa la [griglia ufficiale](griglia_valutazione.md)). Non chiedere dati personali.
+Riepiloga i valori predefiniti e chiedi insieme i soli parametri mancanti che richiedono una decisione. Numero di varianti (predefinito 2), eventuali pesi per indicatore, punti per risposta corretta, non data ed errata (predefiniti 4, 1, 0), punti per risposta **annullata** (due cerchi, `--annullata`; predefinito come non data) ed eventuale **punteggio minimo** del quiz (`--minimo`, predefinito nessuno: con `--errata` negativa evita totali negativi; con gli indicatori il totale è portato al minimo e i punti per indicatore scalano in proporzione, così il voto dagli indicatori coincide ancora con quello dai punti), soglia di sufficienza (predefinita 0,58, ereditata dal progetto originale: vale solo per il flag «sufficiente» delle statistiche; per i voti usa la [griglia ufficiale](griglia_valutazione.md)). Non chiedere dati personali.
 
 ## 3. Generazione
 

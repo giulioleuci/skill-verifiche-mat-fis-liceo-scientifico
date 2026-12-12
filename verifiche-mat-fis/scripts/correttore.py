@@ -1,0 +1,219 @@
+"""Compone il correttore e, su richiesta, lo svolgimento dagli stessi passaggi verificati."""
+import argparse
+import re
+import sys
+import tempfile
+from collections import Counter, defaultdict
+from itertools import groupby
+from pathlib import Path
+
+import calc_risultati
+import cartelle
+import progetto
+from fascicolo import elenco, tex
+from registro_xlsx import GRIGLIE, _griglia, read
+
+ASSET = Path(__file__).resolve().parents[1] / "assets"
+GLOBALE = progetto.EVIDENZA_GLOBALE
+
+
+def macro(nome, *argomenti):
+    return "\\" + nome + "".join(f"{{{a}}}" for a in argomenti)
+
+
+def testo_registro(valore):
+    """Protegge il testo Excel e conserva le formule LaTeX delimitate da dollari."""
+    parti = re.split(r"((?<!\\)\$(?:\\.|[^$\\])+\$)", str(valore))
+    return "".join(p if i % 2 else tex(p.replace(r"\$", "$")) for i, p in enumerate(parti))
+
+
+def documento(modello, soluzione, righe):
+    preambolo = (ASSET / modello).read_text(encoding="utf-8").split(r"\begin{document}", 1)[0]
+    stile = [macro("renewcommand", r"\materia", tex(soluzione["materia"])),
+             macro("renewcommand", r"\classe", tex(soluzione["classe"]))]
+    titolo = "Correttore" if modello == "correttore_template.tex" else "Svolgimento"
+    return "\n".join([preambolo, *stile, r"\begin{document}", r"\begin{center}",
+                      rf"{{\LARGE\bfseries {titolo}\ \materia}}\\[3pt]", r"\classe",
+                      r"\end{center}", *righe, r"\end{document}", ""])
+
+
+def tabella(colonne, righe):
+    return "\n".join([r"\begin{tabular}{@{}l" + "r" * (len(colonne) - 1) + r"@{}}\toprule",
+                      " & ".join(colonne) + r"\\\midrule",
+                      *(" & ".join(map(str, riga)) + r"\\" for riga in righe[:-1]),
+                      r"\midrule", " & ".join(map(str, righe[-1])) + r"\\\bottomrule", r"\end{tabular}"])
+
+
+def registro(righe, indicatori):
+    per_esercizio = defaultdict(Counter)
+    per_argomento = Counter()
+    totali = Counter()
+    for riga in righe:
+        esercizio = str(riga["Esercizio"])
+        indicatore, argomento, massimo = (riga["Indicatore"], riga["Sigla argomento"], riga["Max"])
+        per_esercizio[esercizio][indicatore] += massimo
+        per_argomento[argomento] += massimo
+        totali[indicatore] += massimo
+
+    yield r"\sez{Registro delle evidenze}"
+    for (esercizio, argomento), gruppo in groupby(righe, lambda r: (r["Esercizio"], r["Sigla argomento"])):
+        tab = []
+        for r in gruppo:
+            celle = [r["ID evidenza"], testo_registro(r["Descrizione evidenza"]), tex(r["Punto/gruppo"]),
+                     macro("sigla", r["Indicatore"]), str(r["Max"])]
+            tab.append(" & ".join(celle) + r"\\")
+        yield macro("registrogruppo", tex(esercizio), tex(argomento), "\n" + "\n".join(tab) + "\n")
+
+    valori = []
+    for esercizio, pesi in [*per_esercizio.items(), ("Totale", totali)]:
+        nome = esercizio if esercizio in (GLOBALE, "Totale") else f"Esercizio {esercizio}"
+        valori.append([tex(nome), *(pesi[i] for i in indicatori), sum(pesi.values())])
+    yield macro("riepiloghi",
+                tabella(["", *(rf"\h{i}" for i in indicatori), "Tot"], valori),
+                tabella(["Argomento", "Max"], [(tex(s), m) for s, m in per_argomento.items()]
+                        + [("Totale", sum(per_argomento.values()))]))
+
+
+def struttura(soluzione, righe):
+    esercizi, evidenze = soluzione["esercizi"], soluzione["evidenze"]
+    if not esercizi or GLOBALE in esercizi or set(evidenze) != {r["ID evidenza"] for r in righe}:
+        raise ValueError("La soluzione deve identificare gli esercizi e tutte le evidenze del registro.")
+    passaggi, richieste = {}, []
+    for numero, esercizio in esercizi.items():
+        if not esercizio["testo"].strip() or not esercizio["punti"]:
+            raise ValueError(f"Esercizio {numero}: testo e punti obbligatori.")
+        for punto, sviluppi in esercizio["punti"].items():
+            if not sviluppi or any(not t.strip() for t in sviluppi.values()) or passaggi.keys() & sviluppi.keys():
+                raise ValueError(f"Esercizio {numero}, punto {punto}: passaggi mancanti, vuoti o con ID duplicato.")
+            passaggi.update(sviluppi)
+            richieste.append({"id": f"{numero}/{punto}", "esercizio": numero, "punto": punto,
+                              "evidenze": [r["ID evidenza"] for r in righe if str(r["Esercizio"]) == numero
+                                           and punto in [p.strip() for p in r["Punto/gruppo"].split(",")]]})
+    for r in righe:
+        numero = str(r["Esercizio"])
+        if numero == GLOBALE:
+            continue
+        punti = {p.strip() for p in r["Punto/gruppo"].split(",")}
+        if numero not in esercizi or punti - esercizi[numero]["punti"].keys():
+            raise ValueError(f"{r['ID evidenza']}: esercizio o punto del registro assente dalla soluzione.")
+    return passaggi, {"richieste": richieste, "passaggi": list(passaggi),
+                       "copertura_evidenze": {id_: e["passaggi"] for id_, e in evidenze.items()}}
+
+
+def corpo_docente(soluzione, righe, passaggi, indicatori, livelli):
+    griglia = soluzione.get("griglia")
+    if "COM" in indicatori:
+        yield r"\legenda"
+    else:
+        if "IND" in indicatori:
+            yield r"\renewcommand{\nomeANA}{Comprendere}"
+        if "DAT" in indicatori:
+            nome_dat = ("Interpretare, rappresentare, elaborare i dati" if griglia == "mista"
+                        else "Interpretare criticamente i dati")
+            yield macro("renewcommand", r"\nomeDAT", nome_dat)
+        yield r"\renewcommand{\nomeSVI}{Sviluppare il processo risolutivo}"
+        yield macro("legendaesame", *indicatori)
+    yield from registro(righe, indicatori)
+
+    esercizi = dict(soluzione["esercizi"])
+    if any(str(r["Esercizio"]) == GLOBALE for r in righe):
+        esercizi[GLOBALE] = {}
+    for numero, esercizio in esercizi.items():
+        yield r"\inizioesercizi"
+        titolo = rf"Esercizio {tex(numero)} — {esercizio['titolo']}" if esercizio else GLOBALE
+        yield macro("esercizio", titolo, "", "", "", "", "")
+        if esercizio:
+            yield "\n".join([r"\begin{enun}", esercizio["testo"], r"\end{enun}"])
+        punto_precedente = None
+        for r in righe:
+            if str(r["Esercizio"]) != numero:
+                continue
+            id_, indicatore, punto = (r["ID evidenza"], r["Indicatore"], r["Punto/gruppo"])
+            if punto != punto_precedente and punto not in ("intero", GLOBALE):
+                yield macro("punto", f"Punto {tex(punto)}")
+            punto_precedente = punto
+            contenuto = soluzione["evidenze"][id_]
+            yield macro("evidenza", id_, tex(f"{numero}/{punto}" if esercizio else GLOBALE),
+                        indicatore, tex(r["Sigla argomento"]), r["Max"])
+            box = f"box{indicatore.lower()}"
+            yield rf"\begin{{{box}}}[{{{testo_registro(r['Descrizione evidenza'])}}}]"
+            sviluppo = [passaggi[p] for p in contenuto["passaggi"]] if esercizio else []
+            sviluppo += contenuto.get("passaggi_docente", [])
+            if not sviluppo:
+                raise ValueError(f"{id_}: servono passaggi risolutivi o azioni osservabili.")
+            yield elenco(sviluppo, "enumerate")
+            if livelli:
+                descrittori = contenuto.get("livelli", [])
+                if (not isinstance(descrittori, list) or len(descrittori) != 5
+                        or not all(isinstance(d, str) for d in descrittori)
+                        or not all(descrittori[i].strip() for i in (0, 2, 4))):
+                    raise ValueError(f"{id_}: descrittori obbligatori per non raggiunto, base e avanzato.")
+                yield macro("livelli", *descrittori)
+            criteri = list(contenuto.get("criteri", []))
+            if r["Note utente"]:
+                criteri.append("Nota del docente. " + testo_registro(r["Note utente"]))
+            if criteri:
+                yield macro("criteri", "\n".join(macro("item", c) for c in criteri))
+            yield rf"\end{{{box}}}"
+
+
+def corpo_studenti(esercizi):
+    for numero, esercizio in esercizi.items():
+        yield macro("esercizio", f"{tex(numero)} — {esercizio['titolo']}")
+        for punto, sviluppi in esercizio["punti"].items():
+            if punto != "intero":
+                yield macro("punto", f"{tex(punto)})")
+            yield elenco(sviluppi.values(), "enumerate")
+
+
+def genera(cartella, versione, svolgimento, livelli):
+    dati = progetto.carica(cartella)
+    if versione not in dati["versioni"] or progetto.stato_versione(cartella, dati, versione, "registro") != "approvato":
+        raise ValueError(f"{versione}: serve un registro approvato e allineato alla versione corrente.")
+    approvazione = dati["versioni"][versione]["approvazioni"]["registro"]["revisione"]
+    soluzione = progetto.leggi_json(cartelle.percorso(cartella, "soluzione", versione))
+    if soluzione["revisione_registro"] != approvazione:
+        raise ValueError("La soluzione fa riferimento a un'altra revisione. Aggiorna i collegamenti alle evidenze.")
+    griglia = soluzione.get("griglia")
+    righe = read(cartelle.percorso(cartella, "registro", versione), griglia)
+    passaggi, matrice = struttura(soluzione, righe)
+    problemi = progetto.copertura(cartella, versione, matrice)
+    if problemi:
+        raise ValueError("\n".join(problemi))
+    sorgenti = {"correttore": documento("correttore_template.tex", soluzione,
+                                       corpo_docente(soluzione, righe, passaggi, _griglia(righe, griglia), livelli))}
+    if svolgimento:
+        sorgenti["svolgimento"] = documento("svolgimento_studenti_template.tex", soluzione,
+                                            corpo_studenti(soluzione["esercizi"]))
+    risultati = calc_risultati.Risultati(cartella)
+    destinazioni = {}
+    for ruolo, sorgente in sorgenti.items():
+        testo, mancanti, _ = calc_risultati.applica(sorgente, risultati)
+        if mancanti:
+            raise ValueError(f"{ruolo}: chiavi assenti da risultati.json: {', '.join(mancanti)}")
+        destinazioni[cartelle.percorso(cartella, ruolo, versione)] = testo
+    corrente = progetto.carica(cartella)
+    if (progetto.revisione(cartella, corrente, versione, "registro") != approvazione
+            or progetto.stato_versione(cartella, corrente, versione, "registro") != "approvato"):
+        raise ValueError("Il registro o il contesto è cambiato durante la generazione.")
+    with tempfile.TemporaryDirectory(dir=next(iter(destinazioni)).parent) as tmp:
+        for path, testo in destinazioni.items():
+            (Path(tmp) / path.name).write_text(testo, encoding="utf-8")
+        for path in destinazioni:
+            (Path(tmp) / path.name).replace(path)
+            print(path)
+    if svolgimento:
+        progetto.scrivi(cartelle.percorso(cartella, "copertura", versione), matrice)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cartella", type=Path)
+    parser.add_argument("versione")
+    parser.add_argument("--svolgimento", action="store_true", help="compone anche lo svolgimento studenti")
+    parser.add_argument("--livelli", action="store_true", help="include i descrittori dei livelli nel correttore")
+    args = parser.parse_args()
+    try:
+        genera(args.cartella, args.versione, args.svolgimento, args.livelli)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as errore:
+        sys.exit(str(errore))

@@ -34,10 +34,7 @@ Esempi: ad alta granularità si possono accoppiare la risoluzione di due equazio
 
 **Strategie alternative.** Quando esistono più strategie valide, individua azioni e risultati equivalenti prima di pesare. Distribuisci criteri e massimi in modo che percorsi diversi, se corretti, ottengano punteggi analoghi; esplicita nel correttore le alternative ammesse e non imporre una sequenza esclusiva.
 
-**Strutture di evidenze standardizzate.** Applica sempre le preferenze disciplinari consolidate ([criteri disciplinari](criteri_disciplinari.md)):
-- *Geometria analitica (intersezioni):* in ARG valuta la descrizione esplicita che «intersezione = sistema», associando ciascuna equazione al rispettivo luogo geometrico.
-- *Studio di funzione (tutte le classi):* valuta prioritariamente la coerenza interna tra risultati e grafici. Dominio: impostare TUTTE le condizioni (anche ridondanti) è ANA; calcoli SVI; rappresentazione cartesiana COM; mostrare il risultato come unione di intervalli è COM solo in quinta. Segno e intersezioni assi: impostazione equazioni, disequazioni e sistemi in ANA (peso ridotto); calcoli in SVI; rappresentazione cartesiana in COM. Punti stazionari: derivate e porle $=0$ in ANA; calcoli in SVI. Monotonia: derivate e studio del segno in ANA; calcoli in SVI; grafico con segni $+/- /0$ della derivata prima, frecce e scritte $\max/\min/\text{flesso}$ in ANA. Concavità e flessi: analoghi con derivata seconda (derivata seconda $=0$ per candidati flessi in ANA, calcoli SVI; studio segno derivata seconda in ANA, calcoli SVI; grafico con segni $+/- /0$ della derivata seconda, concavità e scritte flesso in ANA).
-- *Problemi fisici con vettori (cinematica, statica, dinamica, quantità di moto, campo elettrico...):* sequenza standard in 7 passi: 1. Rappresentazione situazione in COM (se non fornita); 2. Rappresentazione di tutti i vettori in COM (peso proporzionale a quanti elementi disegnare/forniti); 3. Scelta del sistema di riferimento in ANA (con freccia circolare e segno $+/-$ per rotazioni perpendicolari); 4. Scomposizione grafica dei vettori sugli assi in COM; 5. Scrittura equazioni per asse: ANA per la scelta corretta dei vettori, SVI per i segni algebrici giusti ($+/-$); 6. Risoluzione algebrica in SVI; 7. Eventuale interpretazione del risultato in ARG (es. segno dell'accelerazione).
+**Criteri per contenuto.** Consulta le voci pertinenti dei [criteri disciplinari](criteri_disciplinari.md#criteri-comuni-classi-15) e della scheda di classe. Per le intersezioni in geometria analitica, valuta in ARG la spiegazione «intersezione = sistema» con l'associazione di ogni equazione al suo luogo. Per lo studio di funzione usa la ripartizione degli indicatori dei criteri comuni. Per i problemi con vettori usa la [sequenza di fisica](criteri_disciplinari.md#fisica-riferimenti-validi-in-ogni-classe).
 
 **Numero, campi e ordine.** Ogni versione ha da 1 a 50 evidenze complessive, massimi interi positivi (qualsiasi granularità), totale 1000. Proponi di norma fino a 50 evidenze, senza raggiungere il tetto se la prova non lo giustifica. Le evidenze riferite agli esercizi conservano l’associazione a esercizio e argomento e vengono prima; le eventuali evidenze complessive vanno in fondo, con `Intero elaborato` in `Esercizio` e `Punto/gruppo`, sigla riservata `TRASVERSALE` e nome `Competenze trasversali`, senza associarle a un punto della prova. Proponi COM complessiva solo dopo aver chiesto al docente se la desidera; ARG complessiva non è proposta di default, ma può esserlo per una ragione specifica da spiegare e sottoporre al docente.
 
@@ -75,13 +72,13 @@ COM valuta lo stesso errore ripetuto una volta per evidenza; nessuna detrazione 
 
 ## 6. Registro Excel prima del LaTeX
 
-Mostra la proposta con i riepiloghi per esercizio, indicatore e sigla argomento; offri la calibrazione Base solo come controllo facoltativo (§10). Genera inizialmente soltanto `registri/registro_<V>.xlsx` (partendo da `registri/evidenze_<V>.json`), una riga per evidenza, con questi campi logici:
+Prepara e mostra al docente `registri/registro_<V>.xlsx` (partendo da `registri/evidenze_<V>.json`), una riga per evidenza. In chat collega il file, mostra i riepiloghi di `check` per esercizio, indicatore e sigla, le modifiche e le scelte aperte. Offri la calibrazione Base come controllo facoltativo (§10). Campi:
 
 `ID evidenza`, `Esercizio`, `Punto/gruppo`, `Indicatore`, `Sigla argomento`, `Max`, `% esercizio`, `% verifica`, `Descrizione evidenza`, `Nome completo argomento`, `Livello`, `Note utente`.
 
 Le colonne `% esercizio` e `% verifica` sono calcolate dallo script e non fanno parte dello schema JSON: mostrano, per ogni evidenza, la percentuale del suo `Max` rispetto al totale dell'esercizio e rispetto al totale della verifica (1000), arrotondate all'intero più vicino. Sono puramente indicative: la somma delle percentuali può non fare 100.
 
-`Livello` vale `1`, `2`, `2A` o `3`. `Note utente` è inizialmente vuota. Le due colonne percentuale (`% esercizio`, `% verifica`) sono inserite dallo script tra `Max` e `Descrizione evidenza` e non vanno incluse nel JSON. Il formato predefinito (`merged`) unisce la cella `Descrizione evidenza` su quattro colonne contigue (I:L, dopo lo spostamento delle percentuali) e sposta a destra i campi successivi; non chiedere se applicarlo. Usa `--layout flat` soltanto se il docente chiede esplicitamente un foglio senza celle unite, senza proporgli di scegliere. `check`, `update` e `progetto.py` leggono sia i registri nuovi (con colonne percentuale) sia quelli vecchi (senza) e quelli senza `Livello`, che `check` rifiuta finché non si aggiorna; `update` salva nel layout indicato, `merged` per default. Stile applicato dallo script: fondo carbone `#1C1C1C` in tutte le celle, comprese vuote e unite, senza fondo di input perché il registro non contrassegna campi d’inserimento; intestazioni bianche in grassetto, testo `#E0E0E0`, Open Sans 8 pt, Inconsolata 8 pt per `Max` e per le colonne percentuale, linee `#222222`, testo a capo, colonne larghe al massimo 20 caratteri.
+`Livello` vale `1`, `2`, `2A` o `3`. `Note utente` è inizialmente vuota. Le due colonne percentuale (`% esercizio`, `% verifica`) sono inserite dallo script tra `Max` e `Descrizione evidenza` e non vanno incluse nel JSON. Il formato predefinito (`merged`) unisce la cella `Descrizione evidenza` su quattro colonne contigue (I:L, dopo lo spostamento delle percentuali) e sposta a destra i campi successivi; non chiedere se applicarlo. Usa `--layout flat` soltanto se il docente chiede esplicitamente un foglio senza celle unite, senza proporgli di scegliere. `check`, `update` e `progetto.py` leggono sia i registri nuovi (con colonne percentuale) sia quelli vecchi (senza) e quelli senza `Livello`, che `check` rifiuta finché non si aggiorna; `update` salva nel layout indicato, `merged` per default. Lo script applica lo stile scuro del registro.
 
 Dalla radice della skill (richiede `openpyxl`):
 
@@ -96,7 +93,7 @@ Gli input sono validati prima della sostituzione atomica del file; i formati non
 
 Attendi revisione e conferma esplicita del docente sulla revisione precisa. Il docente può modificare campi e `Note utente`; dopo la conferma rileggi il file e usa `check`, non la proposta originaria. Errori, campi mancanti, associazioni incoerenti, massimi non interi o non positivi, totale diverso da 1000, conteggio fuori 1–50 o livelli fuori dagli intervalli (L1 20–25%, L3 10–20%, accessi sotto il 30% di L2, esercizio senza evidenza `1` o `2A`) impediscono il LaTeX: proponi correzioni, aggiorna esplicitamente conservando le note, chiedi l’approvazione della nuova revisione, poi rileggi e controlla. Non chiedere una seconda approvazione di un registro invariato già approvato. Registra l’approvazione con l’impronta del file tramite `progetto.py approva` ([progetto](progetto.md)).
 
-Chiedi esplicitamente se il docente vuole nel correttore la descrizione scritta dei livelli osservabili. Per impostazione predefinita non inserirla; aggiungila solo su richiesta e registra la scelta per la versione. La scelta riguarda la presenza dei livelli nel documento, non i criteri interni usati per costruire le evidenze.
+Chiedi nello stesso turno, se ancora da decidere, se il docente vuole nel correttore la descrizione scritta dei livelli osservabili. Per impostazione predefinita non inserirla; aggiungila solo su richiesta e registra la scelta per la versione. La scelta riguarda la presenza dei livelli nel documento, non i criteri interni usati per costruire le evidenze.
 
 ## 7. Standard, varianti e prove adattate
 
@@ -108,47 +105,45 @@ Ogni versione ha i propri file con suffisso `_<V>` ([cartelle](cartelle.md#2-per
 
 ## 8. Generazione e consegna
 
-Per le sole revisioni approvate rileggi e valida il registro. Applica note, pesi e criteri a tutte le sezioni; inserisci la descrizione dei livelli solo se richiesta. Non modificare silenziosamente la revisione approvata. Genera `correttori/correttore_<V>.tex` da [assets/correttore_template.tex](../assets/correttore_template.tex) secondo i vincoli sotto e le regole comuni di [latex](latex.md), poi il PDF. Il correttore copre ogni richiesta valutata.
+Rileggi e valida il registro approvato. Usa `scripts/correttore.py` per le griglie ordinarie e d'esame. Il laboratorio usa la griglia autonoma [concordata](criteri_disciplinari.md#laboratorio-di-fisica-classi-15). Per i sorgenti preesistenti senza soluzione strutturata puoi mantenere il TeX e applicare i controlli abituali, oppure migrare i passaggi nel formato seguente.
 
-**Svolgimento studenti solo su richiesta esplicita.** Di default non generare `correttori/svolgimento_<V>.tex`; ricorda al docente che può chiederlo. Quando richiesto, copre ogni richiesta valutata senza metadati valutativi, livelli o errori tipici, e allinea la [matrice di copertura](progetto.md#matrice-di-copertura): ogni richiesta si collega alle evidenze pertinenti e ai passaggi che la spiegano; risolvi richieste senza valutazione, evidenze senza richiesta e valutazioni non coperte dallo svolgimento. Il controllo dei riferimenti non sostituisce la verifica didattica del contenuto.
+### Soluzione condivisa
 
-Applica la revisione linguistica di SKILL.md, esegui la checklist (§11), compila due volte e controlla PDF e testo estratto. In assenza di motore o font consegna i sorgenti e il comando effettivo, indicando il limite. In chat basta il riepilogo dei file, dei totali per indicatore, delle preferenze applicate e degli eventuali punti aperti. Altri formati soltanto se richiesti.
+Scrivi `correttori/soluzione_<V>.json` con i soli contenuti da redigere. Il registro approvato fornisce ordine, titoli delle azioni, indicatori, argomenti, punti, massimi e note del docente. La fonte della revisione è `versioni.<V>.approvazioni.registro.revisione` del progetto.
+
+| Campo | Contenuto |
+|---|---|
+| `revisione_registro` | Oggetto `sha256` e `contesto` della revisione approvata. |
+| `materia`, `classe` | Testo dell'intestazione. |
+| `esercizi` | Oggetto ordinato per numero. Per ciascun esercizio, `titolo`, `testo` della prova (frammento LaTeX) e `punti`. |
+| `punti` | Oggetto con una chiave per richiesta (`a`, `b`, … oppure `intero`). Il valore associa gli ID univoci dei passaggi ai loro frammenti LaTeX, nell'ordine dello svolgimento. Usa `\ris{chiave}` per i risultati, formule e grafici verificati. |
+| `evidenze` | Oggetto per ID del registro. Ogni voce contiene `passaggi` (ID dei passaggi che spiegano l'azione). Facoltativi `passaggi_docente` (aggiunte al percorso o azioni trasversali), `criteri` (alternative, errori, rimandi) e `livelli` (§4). Per le evidenze trasversali, fornisci le azioni osservabili in `passaggi_docente` e collega i passaggi rappresentativi per la copertura. |
+| `griglia` | Solo per esplicitare la griglia concordata, in particolare `mista` per la dicitura DAT propria della prova integrata. |
+
+Usa un passaggio per azione. Descrivi una sola volta gli aspetti condivisi e richiama la scelta o l'errore nel punto pertinente. Le note del registro sono riportate automaticamente. Nel registro usa il testo per le descrizioni e le note, con formule in `$...$` ove necessario. Se una nota richiede un cambiamento didattico, applicalo anche ai passaggi o criteri pertinenti.
+
+```sh
+python scripts/correttore.py NN_NOME V [--svolgimento] [--livelli]
+python scripts/calcoli.py lint NN_NOME V
+```
+
+Usa `--livelli` solo se richiesti. In quel caso ogni `livelli` è una lista di cinque stringhe nell'ordine non raggiunto, iniziale, base, intermedio e avanzato. Lascia vuote le due facoltative ove opportuno. Usa `--svolgimento` solo su richiesta esplicita. Produce anche `registri/copertura_<V>.json`, che si verifica con [progetto.py copertura](progetto.md#matrice-di-copertura). Il controllo dei riferimenti accompagna la verifica didattica.
 
 ### Documenti LaTeX
 
-Apri con intestazione sintetica, contesto e legenda dei quattro indicatori, senza una sezione sui parametri di correzione. Riporta il testo della prova nei singoli esercizi. Il registro iniziale raggruppa esercizio e argomento comune, indicando ID evidenza, nome completo dell’azione, punto/gruppo, indicatore e massimo; per gruppi con argomenti diversi esplicita le associazioni. Il nome dell’azione è identico al titolo del suo svolgimento: questa ripetizione è ammessa.
+Il [template docente](../assets/correttore_template.tex) fornisce macro, box, colori e legenda. Riporta il testo effettivo della prova, il registro raggruppato per esercizio e argomento e i riepiloghi per esercizio, indicatore e argomento. Escludi riepiloghi per punto, tabelle di conversione e campi per percentuali o punti ottenuti. Ogni esercizio inizia su una nuova pagina. Ogni evidenza ha una sola intestazione con ID, sigla colorata e azione, poi passaggi, livelli confermati e criteri specifici. I colori sono riservati agli indicatori. Usa nero, grigi o viola per le figure. Nei riquadri centra i grafici con `\begin{center}\ris{chiave}\end{center}`. Per le figure fuori dai riquadri usa l’ambiente `grafico`. Controlla la posizione nel PDF e consulta l’asset per le macro.
 
-Inserisci soltanto riepiloghi per esercizio, indicatore e argomento, derivati dalle stesse evidenze. Nessun riepilogo per punto/gruppo e nessuna tabella di conversione in voto o giudizio.
-
-Gli esercizi iniziano su una nuova pagina. Ogni evidenza ha una sola intestazione compatta «ID · sigla colorata · azione», passaggi numerati e livelli (solo se richiesti); nel corpo non ripetere esercizio, argomento, massimo o nome completo dell’indicatore. Metadati completi nel sorgente e nel registro, nessun campo per percentuale o punti ottenuti. Alternative, errori e criteri specifici stanno in elenco puntato dopo i livelli dell’evidenza pertinente; ometti la sezione se vuota. Le note condivise stanno dove nasce la scelta o l’errore, con rimandi senza duplicazioni.
-
-| Macro o ambiente | Uso |
-|---|---|
-| `\evidenza{ID}{esercizio/punto}{indicatore}{argomento}{massimo}` | Registra l’evidenza e l’ID del box successivo; per argomento usa la sigla del registro; specifica i punti del gruppo. |
-| `\controllaevidenze` | Conteggio della verifica: da 1 a 50; dalla cinquantunesima evidenza produce errore. Non aggirare il controllo. |
-| `\livelli{non raggiunto}{iniziale}{base}{intermedio}{avanzato}` | Primo, terzo e quinto argomento obbligatori; secondo e quarto vuoti con `{}` quando non necessari. Le fasce non cambiano. |
-| `\sigla{ANA}`, `\indicatore{ANA}` | Colora sigla oppure sigla e nome; analogamente SVI/ARG/COM. Usale per ogni riferimento agli indicatori, anche in tabelle, note e legenda. |
-| `boxana`, `boxsvi`, `boxarg`, `boxcom` | Unica intestazione con ID, sigla e azione; all’interno passaggi `enumerate` in terza persona. |
-| `\registrogruppo{esercizio}{argomento}{righe}` | Raggruppa metadati comuni, senza perdere l’associazione di ogni evidenza. |
-| `\riepiloghi{esercizi/indicatori}{argomenti}` | Affianca i riepiloghi aggregati. |
-| `\inizioesercizi`, `\esercizio`, `\punto`, `\tabpunti`, `\sez`, `enun` | Struttura e comandi del template; i massimi rimangono nei riepiloghi. |
-| `\criteri{elenco}`, `\nota{testo}` | Note puntate dopo i livelli dell’evidenza interessata. |
-| `\ANA{ID}{massimo}` e analoghe | Eventuali chip di riferimento, senza quote interne o detrazioni. |
-| `grafico` | Figura nel passaggio pertinente; conserva `figure[h!]` e `\centering`. `[h!]` non garantisce una posizione impossibile: controlla il PDF e adatta dimensioni o pagina. |
-
-Nelle griglie d'esame usa `\legendaesame`, `\tabpuntiesame`, `boxind`/`boxdat` e `\IND`/`\DAT`; adegua i nomi con `\renewcommand{\nomeANA}{Comprendere}` (matematica) e `\nomeSVI`/`\nomeDAT` come indicato nel template.
-
-I colori rosso/blu/giallo/verde (ANA/SVI/ARG/COM) e arancio/teal (IND/DAT) sono riservati agli indicatori. Nelle figure del correttore usa nero, grigi o viola. Non introdurre un comando `\arg`, già riservato in LaTeX.
-
-Nella scrittura tecnica parti dalle formule dirette e ricava letteralmente l’incognita, sostituendo i dati alla fine della derivazione pertinente. Una grandezza ormai espressa solo con dati noti si calcola subito con unità e il valore si riusa: vale il massimo. Usa formule composte solo quando più convenienti o richieste. Indica le unità nei risultati intermedi e finali e dichiara la convenzione angolare.
+Parti dalle formule dirette, ricava l'incognita letteralmente e sostituisci i dati a fine derivazione. Quando una grandezza dipende ormai solo dai dati noti, calcolala con unità e riusala. Usa formule composte quando richieste o più convenienti. Dichiara la convenzione angolare.
 
 ### Svolgimento studenti
 
-Usa [svolgimento_studenti_template.tex](../assets/svolgimento_studenti_template.tex) e organizza esercizi e sottopunti in passi numerati chiari: strategia, formule, condizioni, sviluppi, motivazioni essenziali, grafici, unità e risultati coprono tutto ciò che viene valutato. Un percorso completo lecito basta; non servono tutte le alternative. Gli aspetti condivisi sono spiegati una volta. Nessun punteggio, massimo, percentuale valutativa, indicatore o colore convenzionale, ID evidenza, livello, registro, riepilogo, errore tipico o istruzione al docente.
+Il [template studenti](../assets/svolgimento_studenti_template.tex) usa i passaggi comuni per esercizio e richiesta. Copri dati, strategia, formule, condizioni, sviluppi, motivazioni essenziali, grafici, unità e risultati. Basta un percorso lecito completo, con gli eventuali secondi metodi chiesti dalla traccia. Escludi note docente, errori tipici, riferimenti, colori e metadati valutativi. Per un font concordato applica le [regole LaTeX](latex.md#compilazione).
+
+Applica la checklist (§11), compila in due passate e controlla i PDF e i testi estratti. In chat collega i file con totali per indicatore, preferenze applicate ed eventuali punti aperti.
 
 ## 9. Rigenerazione
 
-Rileggi il registro aggiornato dal docente, controlla la revisione e applica le note. Riepiloga documenti e controlli interessati: calcoli, registro, descrittori, correttore, svolgimento, copertura e versioni derivate. Ricalcola tutte le quadrature e ripeti solo i controlli pertinenti alle modifiche. Se cambia lo standard, `stato` segnala i derivati da riallineare: propaga le modifiche pertinenti e fai approvare i cambiamenti sostanziali dei loro registri prima dei rispettivi documenti. Non riusare un’approvazione riferita a un’impronta precedente.
+Rileggi il registro aggiornato dal docente, controlla la revisione e applica le note. Aggiorna i passaggi e i collegamenti interessati nella soluzione condivisa, poi la sua revisione di riferimento. Se esiste già uno svolgimento richiesto, ricomponilo con `--svolgimento`. Ricalcola le quadrature e applica i controlli pertinenti alle modifiche. Se cambia lo standard, `stato` segnala i derivati da riallineare: propaga le modifiche pertinenti e fai approvare i cambiamenti sostanziali dei loro registri prima dei rispettivi documenti. Non riusare un’approvazione riferita a un’impronta precedente.
 
 ## 10. Calibrazione Base facoltativa
 
@@ -157,7 +152,7 @@ Solo su richiesta, mai come passaggio obbligatorio che blocca il flusso. Simula 
 ## 11. Checklist di consegna
 
 - Testo, contesto e argomenti del docente acquisiti; tutti i punti risolti e calcoli ripetibili conservati.
-- Da 1 a 40 evidenze per versione, campi validi, ID consecutivi e mappa delle revisioni, un indicatore e una sigla argomento per evidenza, massimi interi positivi e totale 1000.
+- Da 1 a 50 evidenze per versione, campi validi, ID consecutivi e mappa delle revisioni, un indicatore e una sigla argomento per evidenza, massimi interi positivi e totale 1000.
 - Nessuna duplicazione; riepiloghi per esercizio, indicatore e argomento coerenti; richieste fornite o eliminate escluse dalle scelte autonome valutate.
 - Livelli specifici, azioni in terza persona, errore trascinato e alternative pertinenti applicati.
 - Se c’è lo svolgimento: matrice di copertura allineata a richieste, evidenze e passaggi; nessuna valutazione o spiegazione mancante.

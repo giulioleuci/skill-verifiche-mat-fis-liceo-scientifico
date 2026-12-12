@@ -4,20 +4,20 @@ Procedura per `quiz-domande`: produce `domande.xlsx` per `quiz.py genera` ([quiz
 
 ## 1. Intervista
 
-Cartella di lavoro: chiedila e creala ([cartelle](cartelle.md)). Poi, in questo ordine, chiedi solo ciò che manca:
+Acquisisci la [radice di lavoro](cartelle.md#1-regola). Raccogli insieme i dati mancanti che si possono decidere subito. Riepiloga i [parametri predefiniti del quiz](quiz.md#2-parametri-da-chiedere) e chiedi conferma solo delle scelte ancora aperte.
 1. Materia, anno e **livello della classe** (basso, medio, alto); durata prevista del quiz.
 2. **Argomenti**: proponi l'elenco della scheda (`schede/<materia>_classe<N>.md`) come precompilato; il docente seleziona, toglie, aggiunge o rinomina. Conferma di cosa è stato svolto.
 3. **Numero di domande** e di **alternative** (default 4), numero di colonne per le alternative lunghe.
 4. **Indicatori**: con o senza ANA/SVI/ARG/COM. Se sì, i pesi su 1000 (`--pesi` di `quiz.py genera`); con i pesi, ogni domanda ha un indicatore e le varianti conservano le stesse quote.
 5. **Versioni**: quante versioni equivalenti per domanda, perché le varianti ne estraggano una diversa (default 2 per le domande centrali, 1 per le altre).
 6. **Supporti**: formulario o costanti ammessi (numerati: attendi conferma), calcolatrice. Il quiz non riporta formule non concordate.
-7. **Punteggi**: corretta, non data, errata (default 4, 1, 0), annullata (default come non data), minimo del quiz (default nessuno), soglia di sufficienza.
+7. **Punteggi e soglia**: usa le impostazioni del docente e il [riepilogo dei valori predefiniti](quiz.md#2-parametri-da-chiedere).
 7 bis. **Alternative da non mescolare**: «nessuna delle precedenti», «tutte le precedenti» o alternative numeriche in ordine crescente: colonna `Alternative fisse` (vedi [quiz §1](quiz.md)); la corretta compare anche fra le colonne `Alternativa`.
 8. Se esiste una banca (`_banca/banca.xlsx`), chiedi se riusare domande: `banca-domande` (§5).
 
 ## 2. Scaletta e approvazione
 
-Proponi una tabella: numero, argomento, indicatore (se usato), cosa chiede la domanda, difficoltà attesa (facile/media/difficile), versioni. Controlla la copertura degli argomenti e la distribuzione delle difficoltà. **Non scrivere le domande prima dell'approvazione esplicita** della scaletta; il silenzio non approva.
+Salva `controlli/scaletta_domande.md` con una tabella: numero, argomento, indicatore (se usato), cosa chiede la domanda, difficoltà attesa (facile/media/difficile), versioni. Controlla copertura e difficoltà. Collega il file al docente e indica in chat le scelte aperte e le modifiche della revisione. **Non scrivere le domande prima dell'approvazione esplicita** della scaletta; il silenzio non approva.
 
 ## 3. Scrittura
 
@@ -30,8 +30,8 @@ Proponi una tabella: numero, argomento, indicatore (se usato), cosa chiede la do
 ## 4. File e controllo
 
 1. Scrivi `NN_NOME/domande/domande_<tema>.json` (schema in `scripts/domande_xlsx.py`): per ogni domanda `argomento` (solo sigle delle schede, controllate da `domande_xlsx.py check`), `indicatore` (facoltativo, ma se c'è serve ovunque), `versioni` con `testo`, `corretta`, `errate`, `colonne`, `punti`.
-2. `python scripts/domande_xlsx.py write NN_NOME NN_NOME/domande/domande_<tema>.json` scrive `domande/domande.xlsx` con un foglio per domanda (D01, D02...) e controlla il file: errori (alternative ripetute o uguali alla corretta, indicatore mancante) e avvisi (meno di 4 alternative, versioni con numero diverso di alternative). Esce con 1 se trova errori. `domande_xlsx.py check file.xlsx` controlla un file del docente.
-3. Mostra al docente le domande in forma leggibile (testo, alternative, corretta evidenziata) e **attendi la sua approvazione del contenuto**. Registra la modifica nel `progetto.json` della cartella (`fase`).
+2. `python scripts/domande_xlsx.py write NN_NOME NN_NOME/domande/domande_<tema>.json` scrive `domande/domande.xlsx` con un foglio per domanda (D01, D02...) e controlla il file: errori (alternative ripetute o uguali alla corretta, indicatore mancante) e avvisi (meno di 4 alternative, versioni con numero diverso di alternative). Esce con 1 se trova errori. `domande_xlsx.py check NN_NOME` controlla anche un Excel fornito dal docente nel percorso previsto.
+3. Esegui `python scripts/domande_xlsx.py anteprima NN_NOME` per ricavare `controlli/anteprima_domande.pdf` dall’Excel validato. Collega il file al docente: contiene testi, alternative e risposte corrette evidenziate. In chat riporta soltanto modifiche, configurazione e decisioni aperte. Attendi l’approvazione esplicita di quel contenuto prima di generare le varianti e registra la fase in `progetto.json`. Dopo ogni modifica genera una nuova anteprima.
 4. Solo allora `quiz.py genera NN_NOME --varianti N`.
 
 ## 5. Banca delle domande

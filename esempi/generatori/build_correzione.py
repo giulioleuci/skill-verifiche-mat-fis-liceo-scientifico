@@ -4,7 +4,6 @@ né voti) -> fascicolo. Poi il DOCENTE (simulato) compila i punteggi e `importa-
 Alunni fittizi. Esecuzione: python3 build_correzione.py"""
 import json
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -12,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from openpyxl import load_workbook  # noqa: E402
 
-from comune import RADICE, SKILL, script  # noqa: E402
+from comune import RADICE, script  # noqa: E402
 import manoscritto as M  # noqa: E402
 from elaborati import ELAB  # noqa: E402
 
@@ -30,14 +29,6 @@ NOTE = {
          "- S07: nessun risultato giusto con passaggi sbagliati; la foto ha ombra a sinistra ma è leggibile.\n"
          "- Nessuna risposta identica o quasi tra alunni diversi.\n",
 }
-
-
-def pdflatex(tex, cartella):
-    for _ in range(2):
-        subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-output-directory", str(cartella), str(tex)],
-                       check=True, capture_output=True)
-    for e in ("aux", "log", "out"):
-        (cartella / f"{tex.stem}.{e}").unlink(missing_ok=True)
 
 
 def scansioni(v, dst):
@@ -60,30 +51,6 @@ def scansioni(v, dst):
         else:
             for k, i in enumerate(img, 1):
                 M.salva_jpg(i, dst / f"{base}_{k}.jpg")
-
-
-def scheda(nome, e, risultati):
-    """Scheda di feedback dal template: giusto/sbagliato per esercizio, punti di forza e deboli, strategie. Nessun numero di punteggio."""
-    es = sorted(e["schede"])
-    t = (SKILL / "assets" / "scheda_alunno_template.tex").read_text(encoding="utf-8")
-    pre, _ = t.split(r"\begin{document}")
-    body = rf"""\begin{{document}}
-{{\Large\bfseries Verifica \textsc{{{ARGOMENTO}}} --- {nome}}}\\
-Classe {CLASSE} \quad Data {DATA} \quad Feedback descrittivo: nessun punteggio né voto
-"""
-    for k in es:
-        ok, ko = e["schede"][k]
-        okt = "".join(f"\\ok {x}\n" for x in ok) or "\\ok ---\n"
-        kot = "".join(f"\\ko {x}\n" for x in ko) or "\\ko ---\n"
-        body += f"\n\\esercizio{{{k}}}\n\\esito{{{okt}}}{{{kot}}}\n"
-    elenco = lambda titolo, voci, simbolo, extra="": (
-        f"\n\\medskip\\textbf{{{titolo}}}{extra}\n\\begin{{itemize}}[label={simbolo}]\n" + "".join(f" \\item {x}\n" for x in voci) + "\\end{itemize}\n")
-    body += elenco("Punti di forza", e["forza"], "$+$") + elenco("Punti deboli", e["deboli"], "$-$")
-    body += elenco("Come migliorare", [f"\\textbf{{{a}}}: {st}" for a, st in e["migliora"]], "$\\rightarrow$", " (su cosa lavorare e con quale strategia)")
-    tex = risultati / f"{nome}.tex"
-    tex.write_text(pre + body + "\\end{document}\n", encoding="utf-8")
-    pdflatex(tex, risultati)
-    tex.unlink()
 
 
 def punteggi_docente(v, reg):
@@ -109,9 +76,14 @@ def versione(v):
     ris = E1 / "correzioni" / v
     shutil.rmtree(ris, ignore_errors=True); (ris / "schede").mkdir(parents=True)
     (ris / "correzioni.json").write_text(json.dumps({"argomento": ARGOMENTO, "classe": CLASSE, "data": DATA}, ensure_ascii=False, indent=1), encoding="utf-8")
-    for nome, e in ELAB[v].items():
-        scheda(nome, e, ris / "schede")
-    script("fascicolo.py", E1, v)
+    feedback = {codice: {chiave: dati[chiave] for chiave in ("schede", "forza", "deboli", "migliora")}
+                for codice, dati in sorted(ELAB[v].items())}
+    primo = next(iter(feedback))
+    file_feedback = ris / "feedback.json"
+    file_feedback.write_text(json.dumps({primo: feedback[primo]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    script("fascicolo.py", E1, v, "--scheda", primo)  # taratura: il docente conferma il campione
+    file_feedback.write_text(json.dumps(feedback, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    script("fascicolo.py", E1, v, "--genera-schede")
     (ris / "note_correzione.md").write_text(f"# Note di correzione, versione {v}\n\n" + NOTE[v], encoding="utf-8")
     punteggi_docente(v, reg)
     print(v, list(ELAB[v]))

@@ -1,0 +1,287 @@
+{
+  "S01": {
+    "schede": {
+      "1": [
+        [
+          "retta AB, lunghezza e altezza calcolate bene",
+          "area confermata con i vertici",
+          "parallela per C e intersezione con l'asse $x$"
+        ],
+        []
+      ],
+      "2": [
+        [
+          "condizione di perpendicolarità e valore $k=\\frac12$",
+          "caso della retta verticale escluso"
+        ],
+        []
+      ],
+      "3": [
+        [
+          "asse scritto con punto medio e pendenza",
+          "equidistanza verificata con un punto"
+        ],
+        []
+      ],
+      "4": [
+        [
+          "centro $(-1,1)$, retta per $(3,0)$ e $y=1$"
+        ],
+        [
+          "la motivazione sulla generatrice è corretta ma breve: indica anche che occorrerebbe $k\\to\\infty$"
+        ]
+      ]
+    },
+    "forza": [
+      "verifiche eseguite con più metodi (l'area è confermata con i vertici)",
+      "casi particolari del parametro discussi con cura"
+    ],
+    "deboli": [
+      "le motivazioni sulle rette del fascio restano sintetiche"
+    ],
+    "migliora": [
+      [
+        "Motivazioni complete",
+        "chiudi gli esercizi sul fascio con una frase che spieghi anche il caso limite $k\\to\\infty$"
+      ],
+      [
+        "Conclusioni",
+        "scrivi una frase finale con le unità e il significato del risultato"
+      ]
+    ]
+  },
+  "S02": {
+    "schede": {
+      "1": [
+        [
+          "retta AB e lunghezza corrette",
+          "area coerente con il valore trovato di $h$",
+          "parallela per $C$ e intersezione $(11,0)$"
+        ],
+        [
+          "nella distanza: $-3\\cdot(-3)=+9$, non $-9$; il numeratore è $|2+9+5|=16$",
+          "manca la verifica dell'area con un secondo metodo"
+        ]
+      ],
+      "2": [
+        [
+          "condizione di perpendicolarità e $k=\\frac12$"
+        ],
+        [
+          "non è discusso il caso $k=-1$ (retta verticale)"
+        ]
+      ],
+      "3": [
+        [
+          "asse scritto correttamente"
+        ],
+        [
+          "manca la verifica dell'equidistanza di un punto dell'asse"
+        ]
+      ],
+      "4": [
+        [
+          "centro $(-1,1)$ e retta parallela all'asse $x$"
+        ],
+        [
+          "da $7k-6=0$ segue $k=\\frac67$, non $\\frac76$",
+          "manca la motivazione sulla prima generatrice"
+        ]
+      ]
+    },
+    "forza": [
+      "impostazione corretta delle rette e della parallela",
+      "condizione di perpendicolarità usata bene"
+    ],
+    "deboli": [
+      "segni nelle sostituzioni (distanza punto-retta, soluzione di $7k-6=0$)",
+      "controlli finali e casi particolari del parametro omessi"
+    ],
+    "migliora": [
+      [
+        "Segni nelle sostituzioni",
+        "scrivi ogni sostituzione con le parentesi e ricontrolla i segni prima di calcolare"
+      ],
+      [
+        "Verifica del risultato",
+        "calcola l'area con un secondo metodo o prova il risultato su un punto"
+      ],
+      [
+        "Discussione del parametro",
+        "elenca i valori che annullano un denominatore o rendono verticale la retta"
+      ]
+    ]
+  },
+  "S03": {
+    "schede": {
+      "1": [
+        [
+          "retta AB e parallela per $C$ corrette",
+          "intersezione con l'asse $x$: $(11,0)$"
+        ],
+        [
+          "$|AB|=\\sqrt{6^2+2^2}$: i quadrati vanno sui due scarti, non sulla somma",
+          "forma della retta: da $y=\\frac x3+\\frac53$ si ha $b=-1$, non $+1$",
+          "area e secondo metodo non svolti"
+        ]
+      ],
+      "2": [
+        [
+          "risoluzione dell'equazione coerente con la condizione scelta"
+        ],
+        [
+          "rette perpendicolari: $m_s=-\\frac1{m_r}$, non $m_s=m_r$",
+          "caso $k=-1$ non discusso"
+        ]
+      ],
+      "3": [
+        [
+          "asse corretto (continua a pagina 2)",
+          "punto scelto sull'asse, ma $M$ non dimostra molto"
+        ],
+        []
+      ],
+      "4": [
+        [],
+        [
+          "esercizio non svolto"
+        ]
+      ]
+    },
+    "forza": [
+      "metodo giusto per la parallela e per l'intersezione con l'asse",
+      "ordine chiaro: l'asterisco del punto 3 rimanda alla pagina seguente"
+    ],
+    "deboli": [
+      "condizioni di parallelismo e perpendicolarità confuse",
+      "formula della distanza fra due punti",
+      "esercizio 4 non affrontato"
+    ],
+    "migliora": [
+      [
+        "Parallelismo e perpendicolarità",
+        "riscrivi le due condizioni con un esempio numerico e rifai il punto 2"
+      ],
+      [
+        "Distanza fra due punti",
+        "ripassa la formula e controlla tre distanze con il teorema di Pitagora"
+      ],
+      [
+        "Gestione del tempo",
+        "dividi la prova in blocchi e passa all'esercizio successivo allo scadere del tempo previsto"
+      ]
+    ]
+  },
+  "S04": {
+    "schede": {
+      "1": [
+        [],
+        [
+          "$m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{3-1}{4+2}$: i parametri vanno racchiusi fra parentesi",
+          "$y=mx+q$ con $q$ da ricavare dal punto $A$",
+          "$|AB|=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$"
+        ]
+      ],
+      "2": [
+        [],
+        [
+          "esercizio non svolto"
+        ]
+      ],
+      "3": [
+        [],
+        [
+          "esercizio non svolto"
+        ]
+      ],
+      "4": [
+        [],
+        [
+          "esercizio non svolto"
+        ]
+      ]
+    },
+    "forza": [
+      "ha riconosciuto i dati del problema e ha provato a impostare il coefficiente angolare"
+    ],
+    "deboli": [
+      "parentesi nelle espressioni con frazioni",
+      "equazione della retta per due punti e distanza fra due punti",
+      "esercizi 2, 3 e 4 non svolti"
+    ],
+    "migliora": [
+      [
+        "Retta per due punti",
+        "rifai il punto 1a con le formule scritte per esteso, poi cambia i punti e ripeti"
+      ],
+      [
+        "Distanza fra due punti",
+        "applica la formula a tre coppie di punti e controlla con un disegno"
+      ],
+      [
+        "Recupero",
+        "prenota un colloquio per concordare un piano di recupero"
+      ]
+    ]
+  },
+  "S05": {
+    "schede": {
+      "1": [
+        [
+          "retta AB, distanza e area",
+          "parallela per $C$ e intersezione $(11,0)$"
+        ],
+        [
+          "$|AB|$: lascia $\\sqrt{40}$ approssimato a $6{,}32$; scrivi anche $2\\sqrt{10}$",
+          "secondo metodo: $-2\\cdot6+4\\cdot(-4)+2\\cdot(-2)=-32$, non $-24$; i due risultati devono coincidere"
+        ]
+      ],
+      "2": [
+        [
+          "$k=\\frac12$ e discussione del caso verticale"
+        ],
+        []
+      ],
+      "3": [
+        [
+          "punto medio e pendenza dell'asse impostati bene"
+        ],
+        [
+          "$\\frac{4+0}{2}=2$, non $4$: l'asse è $3x-2y-2=0$",
+          "equidistanza non verificata con il calcolo ($|XP|=|XQ|$)"
+        ]
+      ],
+      "4": [
+        [
+          "centro, retta per $(3,0)$ e retta $y=1$"
+        ],
+        [
+          "motivazione sintetica: spiega perché $r_2$ non è proporzionale a $r_1$"
+        ]
+      ]
+    },
+    "forza": [
+      "calcoli ben impostati, con un secondo metodo per l'area",
+      "discussione corretta del caso verticale",
+      "uso solido del fascio di rette"
+    ],
+    "deboli": [
+      "errori di distrazione nel punto medio e in un prodotto con segni",
+      "quando due metodi non coincidono non ne cerca la causa"
+    ],
+    "migliora": [
+      [
+        "Punto medio",
+        "scrivi ogni semisomma separatamente e controlla con una figura"
+      ],
+      [
+        "Due metodi che non coincidono",
+        "rifai entrambi i calcoli prima di consegnare"
+      ],
+      [
+        "Passaggi visibili",
+        "mostra tutti i calcoli di una verifica"
+      ]
+    ]
+  }
+}

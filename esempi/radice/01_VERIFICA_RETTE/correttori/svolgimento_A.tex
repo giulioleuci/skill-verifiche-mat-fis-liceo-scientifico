@@ -52,8 +52,9 @@
 \lhead{\small Svolgimento\ \materia}
 \cfoot{\small Pag.\ \thepage\ di \pageref{LastPage}}
 
+
 \renewcommand{\materia}{Matematica}
-\renewcommand{\classe}{Classe terza, liceo scientifico \textperiodcentered\ Rette e fasci}
+\renewcommand{\classe}{3X}
 % RISULTATI-INIZIO (generato da calcoli.py applica: non modificare)
 \makeatletter
 \newcommand{\ris}[1]{\ifcsname ris@#1\endcsname\csname ris@#1\endcsname\else\PackageError{calcoli}{Risultato mancante: #1}{Esegui calcoli.py esegui}\fi}
@@ -77,45 +78,68 @@
 {\LARGE\bfseries Svolgimento\ \materia}\\[3pt]
 \classe
 \end{center}
-
-\esercizio{1}
+\esercizio{1 — Triangolo $ABC$}
 \punto{a)}
 \begin{enumerate}
-\item I punti hanno ascisse diverse: la retta $AB$ non è verticale e ha coefficiente angolare $m=\dfrac{y_B-y_A}{x_B-x_A}=\dfrac{3-1}{4+2}=\ris{a.m}$.
-\item Dalla forma $y-y_A=m(x-x_A)$: $y-1=\dfrac13(x+2)$, cioè \ris{a.AB}.
-\item $|AB|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}=\sqrt{36+4}=\ris{a.len}$.
+\item { Poiché $x_A\neq x_B$ la retta non è verticale e si scrive $y-y_A=m(x-x_A)$. }
+\item { Il coefficiente angolare si ricava dai dati: $m=\dfrac{y_B-y_A}{x_B-x_A}$. }
+\item { Sostituendo i dati: $m=\dfrac{3-1}{4-(-2)}=\ris{a.m}$. }
+\item { $y-1=\dfrac13(x+2)$. }
+\item { In forma implicita: \ris{a.AB}. }
+\item { $|AB|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$. }
+\item { $|AB|=\sqrt{6^2+2^2}=\sqrt{40}=\ris{a.len}$. }
 \end{enumerate}
+
 \punto{b)}
 \begin{enumerate}
-\item L'altezza relativa ad $AB$ è la distanza di $C$ dalla retta $AB$: $h=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}=\dfrac{|2+9+5|}{\sqrt{10}}=\dfrac{16}{\sqrt{10}}$.
-\item $\mathcal{A}=\dfrac12\,|AB|\,h=\dfrac12\cdot2\sqrt{10}\cdot\dfrac{16}{\sqrt{10}}=\ris{a.area}$.
-\item Secondo metodo: $\mathcal{A}=\dfrac12\bigl|x_A(y_B-y_C)+x_B(y_C-y_A)+x_C(y_A-y_B)\bigr|=\dfrac12\,|-12-16-4|=\ris{a.area}$. I due risultati coincidono.
+\item { L'altezza relativa al lato $AB$ è la distanza di $C$ dalla retta $AB$, misurata sulla perpendicolare. }
+\item { Si usa $d=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$ con la retta in forma implicita. }
+\item { Retta $AB$: $x-3y+5=0$, punto $C(2,-3)$. }
+\item { $h=\dfrac{|2-3(-3)+5|}{\sqrt{1^2+(-3)^2}}=\dfrac{16}{\sqrt{10}}=\ris{a.h}$. }
+\item { $\mathcal{A}=\dfrac12\,|AB|\,h$. }
+\item { $\mathcal{A}=\dfrac12\cdot2\sqrt{10}\cdot\dfrac{16}{\sqrt{10}}=\ris{a.area}$. }
+\item { Con i vertici: $\mathcal{A}=\dfrac12\,\bigl|x_A(y_B-y_C)+x_B(y_C-y_A)+x_C(y_A-y_B)\bigr|$. }
+\item { $\mathcal{A}=\dfrac12\,|-2\cdot6+4\cdot(-4)+2\cdot(-2)|=\dfrac12\cdot32=\ris{a.area}$. }
+\item { I due metodi concordano: il risultato è coerente. }
 \end{enumerate}
+
 \punto{c)}
 \begin{enumerate}
-\item La parallela ha lo stesso coefficiente angolare, $m=\dfrac13$, e passa per $C$: $y+3=\dfrac13(x-2)$, cioè \ris{a.par}.
-\item Con $y=0$: $x=\ris{a.xint}$. L'intersezione con l'asse $x$ è $(\ris{a.xint},0)$.
+\item { Rette parallele non verticali hanno lo stesso coefficiente angolare: $m=\dfrac13$. }
+\item { La retta passa per $C(2,-3)$. }
+\item { $y+3=\dfrac13(x-2)$, cioè \ris{a.par}. }
+\item { Con $y=0$ si ottiene $x=\ris{a.xint}$: il punto è $(\ris{a.xint},0)$. }
 \end{enumerate}
 
-\esercizio{2}
+\esercizio{2 — Perpendicolarità con parametro}
 \begin{enumerate}
-\item $m_r=3$; per $s\perp r$ non verticale deve essere $m_s=-\dfrac13$, con $m_s=-\dfrac{k}{k+1}$ e $k\neq-1$.
-\item $3k=k+1$, quindi $k=\ris{a.k_perp}$.
-\item Se $k=-1$, $s$ è $x=-5$, verticale: non è perpendicolare a $r$. Resta solo $k=\ris{a.k_perp}$.
+\item { $m_r=3$. }
+\item { Per $s\perp r$ con $s$ non verticale: $m_s=-\dfrac1{m_r}=-\dfrac13$, con $m_s=-\dfrac{k}{k+1}$ e $k\neq-1$. }
+\item { $-\dfrac{k}{k+1}=-\dfrac13\ \Rightarrow\ 3k=k+1\ \Rightarrow\ k=\ris{a.k_perp}$. }
+\item { Per $k=-1$ la retta è $-x-5=0$, cioè verticale $x=-5$: non è perpendicolare a $r$, che non è orizzontale. }
+\item { L'unico valore è $k=\ris{a.k_perp}$. }
 \end{enumerate}
 
-\esercizio{3}
+\esercizio{3 — Asse di un segmento}
 \begin{enumerate}
-\item L'asse è la perpendicolare a $PQ$ per il punto medio $M=(2,2)$.
-\item $m_{PQ}=\dfrac{0-4}{5+1}=-\dfrac23$, quindi $m_{\text{asse}}=\dfrac32$ e $y-2=\dfrac32(x-2)$, cioè \ris{a.asse}.
-\item Il punto $X(0,-1)$ sta sull'asse e $|XP|^2=1+25=26=25+1=|XQ|^2$: è equidistante da $P$ e da $Q$.
+\item { L'asse è la perpendicolare a $PQ$ per il punto medio $M$ di $PQ$. }
+\item { $M=\left(\dfrac{x_P+x_Q}{2},\dfrac{y_P+y_Q}{2}\right)$ e $m_{\text{asse}}=-\dfrac{1}{m_{PQ}}$. }
+\item { $M=(2,2)$. }
+\item { $m_{PQ}=\dfrac{0-4}{5+1}=-\dfrac23$, quindi $m_{\text{asse}}=\dfrac32$. }
+\item { $y-2=\dfrac32(x-2)$, cioè \ris{a.asse}. }
+\item { Il punto $X(0,-1)$ soddisfa $3\cdot0-2\cdot(-1)-2=0$: sta sull'asse. }
+\item { $|XP|^2=1+25=26$ e $|XQ|^2=25+1=26$: $X$ è equidistante da $P$ e da $Q$. }
 \end{enumerate}
 
-\esercizio{4}
+\esercizio{4 — Fascio di rette}
 \begin{enumerate}
-\item Il fascio è $k\,r_1+r_2=0$ con $r_1:\ 2x+y+1=0$ e $r_2:\ -x+2y-3=0$; il centro è la loro intersezione: $y=-2x-1$ e $-5x-5=0$, quindi $(-1,1)$.
-\item Per $(3,0)$: $7k-6=0$, $k=\ris{a.k_pt}$, e la retta è \ris{a.retta_pt}.
-\item La retta è parallela all'asse $x$ se il coefficiente di $x$ è nullo, $2k-1=0$, $k=\ris{a.k_par}$: la retta è $y=1$.
-\item $r_1$ non si ottiene per alcun $k$: richiederebbe $r_2$ proporzionale a $r_1$, ma le due rette sono incidenti.
+\item { L'equazione è $k\,r_1+r_2=0$ con $r_1:\ 2x+y+1=0$ e $r_2:\ -x+2y-3=0$. }
+\item { Il centro è il punto comune a $r_1$ e $r_2$: tutte le rette del fascio vi passano. }
+\item { Sistema $\begin{cases}2x+y+1=0\\-x+2y-3=0\end{cases}$: $y=-2x-1$ e $-5x-5=0$, quindi $C_0=(-1,1)$. }
+\item { Per $(3,0)$: $7k-6=0$, $k=\ris{a.k_pt}$, da cui \ris{a.retta_pt}. }
+\item { Parallela all'asse $x$: il coefficiente di $x$, $2k-1$, è nullo, $k=\ris{a.k_par}$; si ottiene $y=1$. }
+\item { $k\,r_1+r_2=0$ coincide con $r_1=0$ solo se $r_2$ è multipla di $r_1$. }
+\item { $r_1$ e $r_2$ sono incidenti, quindi non proporzionali: nessun $k$ reale dà $r_1$ (si avrebbe solo per $k\to\infty$). }
 \end{enumerate}
+
 \end{document}

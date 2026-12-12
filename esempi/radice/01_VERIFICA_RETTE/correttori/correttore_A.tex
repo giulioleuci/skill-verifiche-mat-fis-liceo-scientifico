@@ -23,6 +23,7 @@
 \usepackage{siunitx}
 \sisetup{output-decimal-marker={,},per-mode=symbol,
          inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false,separate-uncertainty}
+\newcommand{\um}[2]{\SI[output-decimal-marker={,}]{#1}{#2}}
 
 % ---------- grafici e figure ----------
 \usepackage{tikz}
@@ -171,8 +172,9 @@
 \rhead{}
 \cfoot{\small Pag.\ \thepage\ di \pageref{LastPage}}
 
+
 \renewcommand{\materia}{Matematica}
-\renewcommand{\classe}{Classe terza, liceo scientifico \textperiodcentered\ Rette e fasci \textperiodcentered\ Versione A}
+\renewcommand{\classe}{3X}
 % RISULTATI-INIZIO (generato da calcoli.py applica: non modificare)
 \makeatletter
 \newcommand{\ris}[1]{\ifcsname ris@#1\endcsname\csname ris@#1\endcsname\else\PackageError{calcoli}{Risultato mancante: #1}{Esegui calcoli.py esegui}\fi}
@@ -196,214 +198,239 @@
 {\LARGE\bfseries Correttore\ \materia}\\[3pt]
 \classe
 \end{center}
-
 \legenda
 \sez{Registro delle evidenze}
-
-\registrogruppo{1}{retta\_analitica, distanza\_punto\_retta (associazione indicata per ogni evidenza)}{
-E01 & Imposta la retta per due punti, retta\_analitica & a & \sigla{ANA} & 40\\
-E02 & Ricava l'equazione della retta $AB$, retta\_analitica & a & \sigla{SVI} & 60\\
-E03 & Calcola $|AB|$, distanza\_punto\_retta & a & \sigla{SVI} & 40\\
-E04 & Riconosce l'altezza come distanza punto-retta, distanza\_punto\_retta & b & \sigla{ANA} & 50\\
-E05 & Calcola la distanza di $C$ da $AB$, distanza\_punto\_retta & b & \sigla{SVI} & 70\\
-E06 & Calcola l'area, distanza\_punto\_retta & b & \sigla{SVI} & 40\\
-E07 & Conferma l'area con un secondo metodo, distanza\_punto\_retta & b & \sigla{ARG} & 30\\
-E08 & Imposta la parallela per $C$, retta\_analitica & c & \sigla{ANA} & 40\\
-E09 & Scrive la parallela e la interseca con l'asse $x$, retta\_analitica & c & \sigla{SVI} & 60\\}
+\registrogruppo{1}{retta\_analitica}{
+E01 & Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati & a & \sigla{ANA} & 40\\
+E02 & Ricava l'equazione della retta AB & a & \sigla{SVI} & 60\\
+}
+\registrogruppo{1}{distanza\_punto\_retta}{
+E03 & Calcola la lunghezza di AB con la formula della distanza & a & \sigla{SVI} & 40\\
+E04 & Riconosce l'altezza relativa ad AB come distanza di C dalla retta AB & b & \sigla{ANA} & 50\\
+E05 & Calcola la distanza di C dalla retta AB & b & \sigla{SVI} & 70\\
+E06 & Calcola l'area del triangolo ABC & b & \sigla{SVI} & 40\\
+E07 & Conferma l'area con un secondo metodo e confronta i risultati & b & \sigla{ARG} & 30\\
+}
+\registrogruppo{1}{retta\_analitica}{
+E08 & Imposta la parallela ad AB per C con lo stesso coefficiente angolare & c & \sigla{ANA} & 40\\
+E09 & Scrive la parallela e ne calcola l'intersezione con l'asse x & c & \sigla{SVI} & 60\\
+}
 \registrogruppo{2}{retta\_analitica}{
-E10 & Traduce la perpendicolarità in una condizione sui coefficienti angolari & intero & \sigla{ANA} & 50\\
-E11 & Risolve per $k$ ed esamina la retta verticale & intero & \sigla{SVI} & 70\\}
+E10 & Traduce la perpendicolarità nella condizione sui coefficienti angolari & intero & \sigla{ANA} & 50\\
+E11 & Risolve per k ed esamina il caso della retta verticale & intero & \sigla{SVI} & 70\\
+}
 \registrogruppo{3}{retta\_analitica}{
-E12 & Individua punto medio e direzione dell'asse & intero & \sigla{ANA} & 50\\
-E13 & Scrive l'equazione dell'asse & intero & \sigla{SVI} & 100\\
-E14 & Verifica l'equidistanza di un punto dell'asse & intero & \sigla{ARG} & 50\\}
+E12 & Individua punto medio e coefficiente angolare perpendicolare per l'asse & intero & \sigla{ANA} & 50\\
+E13 & Scrive l'equazione dell'asse del segmento & intero & \sigla{SVI} & 100\\
+E14 & Verifica con un punto dell'asse l'equidistanza dagli estremi & intero & \sigla{ARG} & 50\\
+}
 \registrogruppo{4}{fasci\_rette}{
-E15 & Riconosce generatrici e centro del fascio & intero & \sigla{ANA} & 60\\
-E16 & Determina centro, retta per il punto e parallela all'asse $x$ & intero & \sigla{SVI} & 80\\
-E17 & Spiega perché la prima generatrice non si ottiene per alcun $k$ & intero & \sigla{ARG} & 50\\}
+E15 & Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione & intero & \sigla{ANA} & 60\\
+E16 & Determina centro, retta per il punto dato e parallela all'asse x & intero & \sigla{SVI} & 80\\
+E17 & Spiega perché la prima generatrice non è ottenibile per alcun k & intero & \sigla{ARG} & 50\\
+}
 \registrogruppo{Intero elaborato}{retta\_analitica}{
-E18 & Usa notazione e passaggi ordinati e leggibili & Intero elaborato & \sigla{COM} & 60\\}
-
-\riepiloghi{%
-\begin{tabular}{@{}lrrrrr@{}}\toprule
+E18 & Usa notazione, unità di misura e passaggi ordinati e leggibili & Intero elaborato & \sigla{COM} & 60\\
+}
+\riepiloghi{\begin{tabular}{@{}lrrrrr@{}}\toprule
  & \hANA & \hSVI & \hARG & \hCOM & Tot\\\midrule
-Esercizio 1 & 130 & 210 & 70 & 0 & 430\\
+Esercizio 1 & 130 & 270 & 30 & 0 & 430\\
 Esercizio 2 & 50 & 70 & 0 & 0 & 120\\
 Esercizio 3 & 50 & 100 & 50 & 0 & 200\\
 Esercizio 4 & 60 & 80 & 50 & 0 & 190\\
-Intero elaborato & 0 & 0 & 0 & 60 & 60\\\midrule
+Intero elaborato & 0 & 0 & 0 & 60 & 60\\
+\midrule
 Totale & 290 & 520 & 130 & 60 & 1000\\\bottomrule
-\end{tabular}}{%
-\begin{tabular}{@{}lr@{}}\toprule
+\end{tabular}}{\begin{tabular}{@{}lr@{}}\toprule
 Argomento & Max\\\midrule
 retta\_analitica & 580\\
 distanza\_punto\_retta & 230\\
-fasci\_rette & 190\\\midrule
+fasci\_rette & 190\\
+\midrule
 Totale & 1000\\\bottomrule
 \end{tabular}}
-
 \inizioesercizi
-\esercizio{Esercizio 1 -- Triangolo $ABC$}{}{}{}{}{}
+\esercizio{Esercizio 1 — Triangolo $ABC$}{}{}{}{}{}
 \begin{enun}
-Dati $A(-2,1)$, $B(4,3)$, $C(2,-3)$: (a) retta $AB$ e lunghezza di $AB$; (b) distanza di $C$ da $AB$, area di $ABC$ e verifica con un secondo metodo; (c) parallela ad $AB$ per $C$ e sua intersezione con l'asse $x$.
-\end{enun}
-
-\punto{a) Retta $AB$ e lunghezza}
-\evidenza{E01}{1/a}{ANA}{retta\_analitica}{40}
-\begin{boxana}[Imposta la retta per due punti]
-\begin{enumerate}
-\item Poiché $x_A\neq x_B$ la retta non è verticale e si scrive $y-y_A=m(x-x_A)$.
-\item Il coefficiente angolare si ricava dai dati: $m=\dfrac{y_B-y_A}{x_B-x_A}$.
+Nel piano cartesiano sono dati i punti $A(-2,1)$, $B(4,3)$ e $C(2,-3)$.
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item Scrivi l'equazione della retta $AB$ e calcola la lunghezza del segmento $AB$.
+\item Calcola la distanza di $C$ dalla retta $AB$ e l'area del triangolo $ABC$.  Verifica l'area con un secondo metodo.
+\item Scrivi l'equazione della retta per $C$ parallela ad $AB$ e determina in quale punto interseca l'asse $x$.
 \end{enumerate}
+\end{enun}
+\punto{Punto a}
+\evidenza{E01}{1/a}{ANA}{retta\_analitica}{40}
+\begin{boxana}[{Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati}]
+\begin{enumerate}
+\item { Poiché $x_A\neq x_B$ la retta non è verticale e si scrive $y-y_A=m(x-x_A)$. }
+\item { Il coefficiente angolare si ricava dai dati: $m=\dfrac{y_B-y_A}{x_B-x_A}$. }
+\end{enumerate}
+
 \end{boxana}
 \evidenza{E02}{1/a}{SVI}{retta\_analitica}{60}
-\begin{boxsvi}[Ricava l'equazione della retta $AB$]
+\begin{boxsvi}[{Ricava l'equazione della retta AB}]
 \begin{enumerate}
-\item Sostituendo i dati: $m=\dfrac{3-1}{4-(-2)}=\ris{a.m}$.
-\item $y-1=\dfrac13(x+2)$.
-\item In forma implicita: \ris{a.AB}.
+\item { Sostituendo i dati: $m=\dfrac{3-1}{4-(-2)}=\ris{a.m}$. }
+\item { $y-1=\dfrac13(x+2)$. }
+\item { In forma implicita: \ris{a.AB}. }
 \end{enumerate}
-\criteri{\item Ammesse la retta per due punti in forma di determinante o il sistema con $y=mx+q$.
-\item Errore su $m$ penalizzato qui; le richieste successive che lo usano coerentemente conservano il punteggio.}
+
+\criteri{\item{Ammesse la retta per due punti in forma di determinante o il sistema con $y=mx+q$.}
+\item{Errore su $m$ penalizzato qui; le richieste successive che lo usano coerentemente conservano il punteggio.}}
 \end{boxsvi}
 \evidenza{E03}{1/a}{SVI}{distanza\_punto\_retta}{40}
-\begin{boxsvi}[Calcola $|AB|$]
+\begin{boxsvi}[{Calcola la lunghezza di AB con la formula della distanza}]
 \begin{enumerate}
-\item $|AB|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$.
-\item $|AB|=\sqrt{6^2+2^2}=\sqrt{40}=\ris{a.len}$.
+\item { $|AB|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$. }
+\item { $|AB|=\sqrt{6^2+2^2}=\sqrt{40}=\ris{a.len}$. }
 \end{enumerate}
-\end{boxsvi}
 
-\punto{b) Distanza, area e verifica}
+\end{boxsvi}
+\punto{Punto b}
 \evidenza{E04}{1/b}{ANA}{distanza\_punto\_retta}{50}
-\begin{boxana}[Riconosce l'altezza come distanza punto-retta]
+\begin{boxana}[{Riconosce l'altezza relativa ad AB come distanza di C dalla retta AB}]
 \begin{enumerate}
-\item L'altezza relativa al lato $AB$ è la distanza di $C$ dalla retta $AB$, misurata sulla perpendicolare.
-\item Si usa $d=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$ con la retta in forma implicita.
+\item { L'altezza relativa al lato $AB$ è la distanza di $C$ dalla retta $AB$, misurata sulla perpendicolare. }
+\item { Si usa $d=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$ con la retta in forma implicita. }
 \end{enumerate}
+
 \end{boxana}
 \evidenza{E05}{1/b}{SVI}{distanza\_punto\_retta}{70}
-\begin{boxsvi}[Calcola la distanza di $C$ da $AB$]
+\begin{boxsvi}[{Calcola la distanza di C dalla retta AB}]
 \begin{enumerate}
-\item Retta $AB$: $x-3y+5=0$, punto $C(2,-3)$.
-\item $h=\dfrac{|2-3(-3)+5|}{\sqrt{1^2+(-3)^2}}=\dfrac{16}{\sqrt{10}}=\ris{a.h}$.
+\item { Retta $AB$: $x-3y+5=0$, punto $C(2,-3)$. }
+\item { $h=\dfrac{|2-3(-3)+5|}{\sqrt{1^2+(-3)^2}}=\dfrac{16}{\sqrt{10}}=\ris{a.h}$. }
 \end{enumerate}
-\criteri{\item Nota del docente: ammesso anche il risultato approssimato $\ris{a.dist}$, purché la forma esatta compaia in un passaggio.}
+
+\criteri{\item{Nota del docente. Ammesso anche il risultato approssimato 5,06 se compare la forma esatta.}}
 \end{boxsvi}
 \evidenza{E06}{1/b}{SVI}{distanza\_punto\_retta}{40}
-\begin{boxsvi}[Calcola l'area del triangolo]
+\begin{boxsvi}[{Calcola l'area del triangolo ABC}]
 \begin{enumerate}
-\item $\mathcal{A}=\dfrac12\,|AB|\,h$.
-\item $\mathcal{A}=\dfrac12\cdot2\sqrt{10}\cdot\dfrac{16}{\sqrt{10}}=\ris{a.area}$.
+\item { $\mathcal{A}=\dfrac12\,|AB|\,h$. }
+\item { $\mathcal{A}=\dfrac12\cdot2\sqrt{10}\cdot\dfrac{16}{\sqrt{10}}=\ris{a.area}$. }
 \end{enumerate}
+
 \end{boxsvi}
 \evidenza{E07}{1/b}{ARG}{distanza\_punto\_retta}{30}
-\begin{boxarg}[Conferma l'area con un secondo metodo]
+\begin{boxarg}[{Conferma l'area con un secondo metodo e confronta i risultati}]
 \begin{enumerate}
-\item Con i vertici: $\mathcal{A}=\dfrac12\,\bigl|x_A(y_B-y_C)+x_B(y_C-y_A)+x_C(y_A-y_B)\bigr|$.
-\item $\mathcal{A}=\dfrac12\,|-2\cdot6+4\cdot(-4)+2\cdot(-2)|=\dfrac12\cdot32=\ris{a.area}$.
-\item I due metodi concordano: il risultato è coerente.
+\item { Con i vertici: $\mathcal{A}=\dfrac12\,\bigl|x_A(y_B-y_C)+x_B(y_C-y_A)+x_C(y_A-y_B)\bigr|$. }
+\item { $\mathcal{A}=\dfrac12\,|-2\cdot6+4\cdot(-4)+2\cdot(-2)|=\dfrac12\cdot32=\ris{a.area}$. }
+\item { I due metodi concordano: il risultato è coerente. }
 \end{enumerate}
-\end{boxarg}
 
-\punto{c) Parallela per $C$}
+\end{boxarg}
+\punto{Punto c}
 \evidenza{E08}{1/c}{ANA}{retta\_analitica}{40}
-\begin{boxana}[Imposta la parallela ad $AB$ per $C$]
+\begin{boxana}[{Imposta la parallela ad AB per C con lo stesso coefficiente angolare}]
 \begin{enumerate}
-\item Rette parallele non verticali hanno lo stesso coefficiente angolare: $m=\dfrac13$.
-\item La retta passa per $C(2,-3)$.
+\item { Rette parallele non verticali hanno lo stesso coefficiente angolare: $m=\dfrac13$. }
+\item { La retta passa per $C(2,-3)$. }
 \end{enumerate}
+
 \end{boxana}
 \evidenza{E09}{1/c}{SVI}{retta\_analitica}{60}
-\begin{boxsvi}[Scrive la parallela e la interseca con l'asse $x$]
+\begin{boxsvi}[{Scrive la parallela e ne calcola l'intersezione con l'asse x}]
 \begin{enumerate}
-\item $y+3=\dfrac13(x-2)$, cioè \ris{a.par}.
-\item Con $y=0$ si ottiene $x=\ris{a.xint}$: il punto è $(\ris{a.xint},0)$.
+\item { $y+3=\dfrac13(x-2)$, cioè \ris{a.par}. }
+\item { Con $y=0$ si ottiene $x=\ris{a.xint}$: il punto è $(\ris{a.xint},0)$. }
 \end{enumerate}
-\end{boxsvi}
 
-\esercizio{Esercizio 2 -- Perpendicolarità con parametro}{}{}{}{}{}
-\begin{enun}
-Date $r:\ y=3x+2$ e $s:\ kx+(k+1)y-5=0$, determinare $k$ perché $s\perp r$ e discutere il caso senza coefficiente angolare.
-\end{enun}
-\evidenza{E10}{2}{ANA}{retta\_analitica}{50}
-\begin{boxana}[Traduce la perpendicolarità sui coefficienti angolari]
-\begin{enumerate}
-\item $m_r=3$.
-\item Per $s\perp r$ con $s$ non verticale: $m_s=-\dfrac1{m_r}=-\dfrac13$, con $m_s=-\dfrac{k}{k+1}$ e $k\neq-1$.
-\end{enumerate}
-\end{boxana}
-\evidenza{E11}{2}{SVI}{retta\_analitica}{70}
-\begin{boxsvi}[Risolve per $k$ ed esamina la retta verticale]
-\begin{enumerate}
-\item $-\dfrac{k}{k+1}=-\dfrac13\ \Rightarrow\ 3k=k+1\ \Rightarrow\ k=\ris{a.k_perp}$.
-\item Per $k=-1$ la retta è $-x-5=0$, cioè verticale $x=-5$: non è perpendicolare a $r$, che non è orizzontale.
-\item L'unico valore è $k=\ris{a.k_perp}$.
-\end{enumerate}
 \end{boxsvi}
+\inizioesercizi
+\esercizio{Esercizio 2 — Perpendicolarità con parametro}{}{}{}{}{}
+\begin{enun}
+Date le rette $r:\ y=3x+2$ e $s:\ kx+(k+1)y-5=0$, determina il valore di $k$ per cui $s$ è perpendicolare a $r$. Discuti il caso in cui $s$ non ha coefficiente angolare.
+\end{enun}
+\evidenza{E10}{2/intero}{ANA}{retta\_analitica}{50}
+\begin{boxana}[{Traduce la perpendicolarità nella condizione sui coefficienti angolari}]
+\begin{enumerate}
+\item { $m_r=3$. }
+\item { Per $s\perp r$ con $s$ non verticale: $m_s=-\dfrac1{m_r}=-\dfrac13$, con $m_s=-\dfrac{k}{k+1}$ e $k\neq-1$. }
+\end{enumerate}
 
-\esercizio{Esercizio 3 -- Asse di un segmento}{}{}{}{}{}
-\begin{enun}
-Asse del segmento $PQ$ con $P(-1,4)$, $Q(5,0)$ e verifica dell'equidistanza di un suo punto.
-\end{enun}
-\evidenza{E12}{3}{ANA}{retta\_analitica}{50}
-\begin{boxana}[Individua punto medio e direzione dell'asse]
-\begin{enumerate}
-\item L'asse è la perpendicolare a $PQ$ per il punto medio $M$ di $PQ$.
-\item $M=\left(\dfrac{x_P+x_Q}{2},\dfrac{y_P+y_Q}{2}\right)$ e $m_{\text{asse}}=-\dfrac{1}{m_{PQ}}$.
-\end{enumerate}
 \end{boxana}
-\evidenza{E13}{3}{SVI}{retta\_analitica}{100}
-\begin{boxsvi}[Scrive l'equazione dell'asse]
+\evidenza{E11}{2/intero}{SVI}{retta\_analitica}{70}
+\begin{boxsvi}[{Risolve per k ed esamina il caso della retta verticale}]
 \begin{enumerate}
-\item $M=(2,2)$.
-\item $m_{PQ}=\dfrac{0-4}{5+1}=-\dfrac23$, quindi $m_{\text{asse}}=\dfrac32$.
-\item $y-2=\dfrac32(x-2)$, cioè \ris{a.asse}.
+\item { $-\dfrac{k}{k+1}=-\dfrac13\ \Rightarrow\ 3k=k+1\ \Rightarrow\ k=\ris{a.k_perp}$. }
+\item { Per $k=-1$ la retta è $-x-5=0$, cioè verticale $x=-5$: non è perpendicolare a $r$, che non è orizzontale. }
+\item { L'unico valore è $k=\ris{a.k_perp}$. }
 \end{enumerate}
-\criteri{\item Ammesso il luogo dei punti equidistanti: $|XP|^2=|XQ|^2$ porta alla stessa equazione.}
+
 \end{boxsvi}
-\evidenza{E14}{3}{ARG}{retta\_analitica}{50}
-\begin{boxarg}[Verifica l'equidistanza di un punto dell'asse]
+\inizioesercizi
+\esercizio{Esercizio 3 — Asse di un segmento}{}{}{}{}{}
+\begin{enun}
+Scrivi l'equazione dell'asse del segmento di estremi $P(-1,4)$ e $Q(5,0)$ e verifica che un suo punto, a tua scelta, è equidistante da $P$ e da $Q$.
+\end{enun}
+\evidenza{E12}{3/intero}{ANA}{retta\_analitica}{50}
+\begin{boxana}[{Individua punto medio e coefficiente angolare perpendicolare per l'asse}]
 \begin{enumerate}
-\item Il punto $X(0,-1)$ soddisfa $3\cdot0-2\cdot(-1)-2=0$: sta sull'asse.
-\item $|XP|^2=1+25=26$ e $|XQ|^2=25+1=26$: $X$ è equidistante da $P$ e da $Q$.
+\item { L'asse è la perpendicolare a $PQ$ per il punto medio $M$ di $PQ$. }
+\item { $M=\left(\dfrac{x_P+x_Q}{2},\dfrac{y_P+y_Q}{2}\right)$ e $m_{\text{asse}}=-\dfrac{1}{m_{PQ}}$. }
 \end{enumerate}
+
+\end{boxana}
+\evidenza{E13}{3/intero}{SVI}{retta\_analitica}{100}
+\begin{boxsvi}[{Scrive l'equazione dell'asse del segmento}]
+\begin{enumerate}
+\item { $M=(2,2)$. }
+\item { $m_{PQ}=\dfrac{0-4}{5+1}=-\dfrac23$, quindi $m_{\text{asse}}=\dfrac32$. }
+\item { $y-2=\dfrac32(x-2)$, cioè \ris{a.asse}. }
+\end{enumerate}
+
+\criteri{\item{Ammesso il luogo dei punti equidistanti: $|XP|^2=|XQ|^2$ porta alla stessa equazione.}}
+\end{boxsvi}
+\evidenza{E14}{3/intero}{ARG}{retta\_analitica}{50}
+\begin{boxarg}[{Verifica con un punto dell'asse l'equidistanza dagli estremi}]
+\begin{enumerate}
+\item { Il punto $X(0,-1)$ soddisfa $3\cdot0-2\cdot(-1)-2=0$: sta sull'asse. }
+\item { $|XP|^2=1+25=26$ e $|XQ|^2=25+1=26$: $X$ è equidistante da $P$ e da $Q$. }
+\end{enumerate}
+
 \end{boxarg}
-
-\esercizio{Esercizio 4 -- Fascio di rette}{}{}{}{}{}
+\inizioesercizi
+\esercizio{Esercizio 4 — Fascio di rette}{}{}{}{}{}
 \begin{enun}
-Fascio $k(2x+y+1)+(-x+2y-3)=0$: centro, retta per $(3,0)$, parallela all'asse $x$ e motivazione sulla prima generatrice.
+Dato il fascio di rette $k\,(2x+y+1)+(-x+2y-3)=0$, determina il centro del fascio, la retta del fascio che passa per il punto $(3,0)$ e quella parallela all'asse $x$. Spiega perché la retta $2x+y+1=0$ non si ottiene per nessun valore di $k$.
 \end{enun}
-\evidenza{E15}{4}{ANA}{fasci\_rette}{60}
-\begin{boxana}[Riconosce generatrici e centro del fascio]
+\evidenza{E15}{4/intero}{ANA}{fasci\_rette}{60}
+\begin{boxana}[{Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione}]
 \begin{enumerate}
-\item L'equazione è $k\,r_1+r_2=0$ con $r_1:\ 2x+y+1=0$ e $r_2:\ -x+2y-3=0$.
-\item Il centro è il punto comune a $r_1$ e $r_2$: tutte le rette del fascio vi passano.
+\item { L'equazione è $k\,r_1+r_2=0$ con $r_1:\ 2x+y+1=0$ e $r_2:\ -x+2y-3=0$. }
+\item { Il centro è il punto comune a $r_1$ e $r_2$: tutte le rette del fascio vi passano. }
 \end{enumerate}
-\end{boxana}
-\evidenza{E16}{4}{SVI}{fasci\_rette}{80}
-\begin{boxsvi}[Determina centro, retta per il punto e parallela all'asse $x$]
-\begin{enumerate}
-\item Sistema $\begin{cases}2x+y+1=0\\-x+2y-3=0\end{cases}$: $y=-2x-1$ e $-5x-5=0$, quindi $C_0=(-1,1)$.
-\item Per $(3,0)$: $7k-6=0$, $k=\ris{a.k_pt}$, da cui \ris{a.retta_pt}.
-\item Parallela all'asse $x$: il coefficiente di $x$, $2k-1$, è nullo, $k=\ris{a.k_par}$; si ottiene $y=1$.
-\end{enumerate}
-\end{boxsvi}
-\evidenza{E17}{4}{ARG}{fasci\_rette}{50}
-\begin{boxarg}[Spiega perché la prima generatrice non si ottiene]
-\begin{enumerate}
-\item $k\,r_1+r_2=0$ coincide con $r_1=0$ solo se $r_2$ è multipla di $r_1$.
-\item $r_1$ e $r_2$ sono incidenti, quindi non proporzionali: nessun $k$ reale dà $r_1$ (si avrebbe solo per $k\to\infty$).
-\end{enumerate}
-\end{boxarg}
 
+\end{boxana}
+\evidenza{E16}{4/intero}{SVI}{fasci\_rette}{80}
+\begin{boxsvi}[{Determina centro, retta per il punto dato e parallela all'asse x}]
+\begin{enumerate}
+\item { Sistema $\begin{cases}2x+y+1=0\\-x+2y-3=0\end{cases}$: $y=-2x-1$ e $-5x-5=0$, quindi $C_0=(-1,1)$. }
+\item { Per $(3,0)$: $7k-6=0$, $k=\ris{a.k_pt}$, da cui \ris{a.retta_pt}. }
+\item { Parallela all'asse $x$: il coefficiente di $x$, $2k-1$, è nullo, $k=\ris{a.k_par}$; si ottiene $y=1$. }
+\end{enumerate}
+
+\end{boxsvi}
+\evidenza{E17}{4/intero}{ARG}{fasci\_rette}{50}
+\begin{boxarg}[{Spiega perché la prima generatrice non è ottenibile per alcun k}]
+\begin{enumerate}
+\item { $k\,r_1+r_2=0$ coincide con $r_1=0$ solo se $r_2$ è multipla di $r_1$. }
+\item { $r_1$ e $r_2$ sono incidenti, quindi non proporzionali: nessun $k$ reale dà $r_1$ (si avrebbe solo per $k\to\infty$). }
+\end{enumerate}
+
+\end{boxarg}
+\inizioesercizi
 \esercizio{Intero elaborato}{}{}{}{}{}
 \evidenza{E18}{Intero elaborato}{COM}{retta\_analitica}{60}
-\begin{boxcom}[Usa notazione e passaggi ordinati e leggibili]
+\begin{boxcom}[{Usa notazione, unità di misura e passaggi ordinati e leggibili}]
 \begin{enumerate}
-\item Le equazioni sono scritte per intero con il segno $=$, gli estremi dei segmenti e i punti sono indicati.
-\item I passaggi sono ordinati e ogni risultato è evidenziato.
+\item { Le equazioni sono scritte per intero con il segno $=$, gli estremi dei segmenti e i punti sono indicati. }
+\item { I passaggi sono ordinati e ogni risultato è evidenziato. }
 \end{enumerate}
-\criteri{\item Lo stesso errore di notazione ripetuto vale una volta sola. Non si valuta la grafia.}
+
+\criteri{\item{Lo stesso errore di notazione ripetuto vale una volta sola. Non si valuta la grafia.}}
 \end{boxcom}
 \end{document}

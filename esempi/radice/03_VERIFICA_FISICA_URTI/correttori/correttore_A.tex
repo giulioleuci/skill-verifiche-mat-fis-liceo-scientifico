@@ -23,6 +23,7 @@
 \usepackage{siunitx}
 \sisetup{output-decimal-marker={,},per-mode=symbol,
          inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false,separate-uncertainty}
+\newcommand{\um}[2]{\SI[output-decimal-marker={,}]{#1}{#2}}
 
 % ---------- grafici e figure ----------
 \usepackage{tikz}
@@ -171,8 +172,9 @@
 \rhead{}
 \cfoot{\small Pag.\ \thepage\ di \pageref{LastPage}}
 
+
 \renewcommand{\materia}{Fisica}
-\renewcommand{\classe}{Classe terza, liceo scientifico \textperiodcentered\ Urti e quantità di moto}
+\renewcommand{\classe}{Classe terza, liceo scientifico · Urti e quantità di moto}
 % RISULTATI-INIZIO (generato da calcoli.py applica: non modificare)
 \makeatletter
 \newcommand{\ris}[1]{\ifcsname ris@#1\endcsname\csname ris@#1\endcsname\else\PackageError{calcoli}{Risultato mancante: #1}{Esegui calcoli.py esegui}\fi}
@@ -202,168 +204,186 @@
 {\LARGE\bfseries Correttore\ \materia}\\[3pt]
 \classe
 \end{center}
-
 \legenda
 \sez{Registro delle evidenze}
 \registrogruppo{1}{urti\_qdm}{
-E01 & Riconosce la conservazione della quantità di moto & intero & \sigla{ANA} & 40\\
-E02 & Ricava e calcola la velocità finale & intero & \sigla{SVI} & 100\\
+E01 & Riconosce che nell'urto completamente anelastico si conserva la quantità di moto & intero & \sigla{ANA} & 40\\
+E02 & Ricava in lettere la velocità finale e la calcola con l'unità & intero & \sigla{SVI} & 100\\
 E03 & Calcola l'energia cinetica dissipata & intero & \sigla{SVI} & 80\\
-E04 & Scrive formule, risultati e unità & intero & \sigla{COM} & 40\\}
+E04 & Scrive formule, risultati e unità in modo corretto & intero & \sigla{COM} & 40\\
+}
 \registrogruppo{2}{urti\_qdm}{
-E05 & Sceglie quantità di moto ed energia cinetica & intero & \sigla{ANA} & 50\\
-E06 & Ricava le velocità finali & intero & \sigla{SVI} & 120\\
-E07 & Commenta il segno e verifica l'energia cinetica & intero & \sigla{ARG} & 60\\}
-\registrogruppo{3}{urti\_qdm, conservazione\_energia\_mecc (indicati per evidenza)}{
-E08 & Separa urto e risalita, conservazione\_energia\_mecc & intero & \sigla{ANA} & 70\\
-E09 & Velocità del sistema dopo l'urto, conservazione\_energia\_mecc & intero & \sigla{SVI} & 110\\
-E10 & Velocità del proiettile, urti\_qdm & intero & \sigla{SVI} & 110\\
-E11 & Spiega la non conservazione dell'energia, conservazione\_energia\_mecc & intero & \sigla{ARG} & 70\\
-E12 & Organizza il percorso con unità, conservazione\_energia\_mecc & intero & \sigla{COM} & 80\\}
+E05 & Sceglie conservazione della quantità di moto e dell'energia cinetica per l'urto elastico & intero & \sigla{ANA} & 50\\
+E06 & Ricava le velocità finali dal sistema delle due leggi & intero & \sigla{SVI} & 120\\
+E07 & Commenta il segno della velocità e verifica la conservazione dell'energia cinetica & intero & \sigla{ARG} & 60\\
+}
+\registrogruppo{3}{conservazione\_energia\_mecc}{
+E08 & Separa il fenomeno in urto (quantità di moto) e risalita (energia meccanica) & intero & \sigla{ANA} & 70\\
+E09 & Ricava dalla risalita la velocità del sistema subito dopo l'urto & intero & \sigla{SVI} & 110\\
+}
+\registrogruppo{3}{urti\_qdm}{
+E10 & Ricava dalla quantità di moto la velocità del proiettile & intero & \sigla{SVI} & 110\\
+}
+\registrogruppo{3}{conservazione\_energia\_mecc}{
+E11 & Spiega che nell'urto anelastico l'energia meccanica non si conserva & intero & \sigla{ARG} & 70\\
+E12 & Organizza il percorso con formule in lettere, sostituzione finale e unità & intero & \sigla{COM} & 80\\
+}
 \registrogruppo{Intero elaborato}{urti\_qdm}{
-E13 & Notazione, unità e cifre significative & Intero elaborato & \sigla{COM} & 70\\}
-
-\riepiloghi{%
-\begin{tabular}{@{}lrrrrr@{}}\toprule
+E13 & Usa notazione, unità di misura e cifre significative corrette & Intero elaborato & \sigla{COM} & 70\\
+}
+\riepiloghi{\begin{tabular}{@{}lrrrrr@{}}\toprule
  & \hANA & \hSVI & \hARG & \hCOM & Tot\\\midrule
 Esercizio 1 & 40 & 180 & 0 & 40 & 260\\
 Esercizio 2 & 50 & 120 & 60 & 0 & 230\\
 Esercizio 3 & 70 & 220 & 70 & 80 & 440\\
-Intero elaborato & 0 & 0 & 0 & 70 & 70\\\midrule
+Intero elaborato & 0 & 0 & 0 & 70 & 70\\
+\midrule
 Totale & 160 & 520 & 130 & 190 & 1000\\\bottomrule
-\end{tabular}}{%
-\begin{tabular}{@{}lr@{}}\toprule
+\end{tabular}}{\begin{tabular}{@{}lr@{}}\toprule
 Argomento & Max\\\midrule
 urti\_qdm & 670\\
-conservazione\_energia\_mecc & 330\\\midrule
+conservazione\_energia\_mecc & 330\\
+\midrule
 Totale & 1000\\\bottomrule
 \end{tabular}}
-
 \inizioesercizi
-\esercizio{Esercizio 1 -- Urto completamente anelastico}{}{}{}{}{}
+\esercizio{Esercizio 1 — Urto completamente anelastico}{}{}{}{}{}
 \begin{enun}
-Carrello $m_1=\SI{0.50}{kg}$ a $v_1=\SI{4.0}{m/s}$ contro $m_2=\SI{1.5}{kg}$ fermo; restano agganciati. Velocità finale ed energia dissipata.
+Un carrello di massa $\um{0.50}{kg}$ si muove a $\um{4.0}{m/s}$ lungo una rotaia orizzontale senza attrito e urta un secondo carrello di massa $\um{1.5}{kg}$, fermo. Dopo l'urto i due carrelli restano agganciati. Determina la velocità finale e l'energia cinetica dissipata nell'urto.
 \end{enun}
-\evidenza{E01}{1}{ANA}{urti\_qdm}{40}
-\begin{boxana}[Riconosce la conservazione della quantità di moto]
+\evidenza{E01}{1/intero}{ANA}{urti\_qdm}{40}
+\begin{boxana}[{Riconosce che nell'urto completamente anelastico si conserva la quantità di moto}]
 \begin{enumerate}
-\item Non agiscono forze esterne orizzontali sul sistema dei due carrelli: la quantità di moto totale si conserva.
-\item L'energia cinetica non si conserva, perché l'urto è completamente anelastico.
+\item { Non agiscono forze esterne orizzontali sul sistema dei due carrelli: la quantità di moto totale si conserva. }
+\item { L'energia cinetica non si conserva, perché l'urto è completamente anelastico. }
 \end{enumerate}
+
 \livelli{Non individua la legge di conservazione adatta.}{}{Sceglie la conservazione della quantità di moto con la condizione sul sistema isolato.}{}{Aggiunge che l'energia cinetica non si conserva.}
 \end{boxana}
-\evidenza{E02}{1}{SVI}{urti\_qdm}{100}
-\begin{boxsvi}[Ricava e calcola la velocità finale]
+\evidenza{E02}{1/intero}{SVI}{urti\_qdm}{100}
+\begin{boxsvi}[{Ricava in lettere la velocità finale e la calcola con l'unità}]
 \begin{enumerate}
-\item $m_1v_1=(m_1+m_2)\,V$, da cui $V=\ris{es1.V_lett}$.
-\item $V=\dfrac{\SI{0.50}{kg}\cdot\SI{4.0}{m/s}}{\ris{es1.Mtot}}=\ris{es1.V}$.
+\item { $m_1v_1=(m_1+m_2)\,V$, da cui $V=\ris{es1.V_lett}$. }
+\item { $V=\dfrac{\SI{0.50}{kg}\cdot\SI{4.0}{m/s}}{\ris{es1.Mtot}}=\ris{es1.V}$. }
 \end{enumerate}
+
 \livelli{Non ricava la velocità finale.}{}{Ricava $V$ in lettere e sostituisce i dati, con eventuali imprecisioni.}{}{Ricava $V$ in lettere e la calcola con unità e verso corretti.}
-\criteri{\item Ammessa la sostituzione diretta della formula del corpo unico purché derivata dalla conservazione.}
+\criteri{\item{Ammessa la sostituzione diretta della formula del corpo unico purché derivata dalla conservazione.}}
 \end{boxsvi}
-\evidenza{E03}{1}{SVI}{urti\_qdm}{80}
-\begin{boxsvi}[Calcola l'energia cinetica dissipata]
+\evidenza{E03}{1/intero}{SVI}{urti\_qdm}{80}
+\begin{boxsvi}[{Calcola l'energia cinetica dissipata}]
 \begin{enumerate}
-\item $K_i=\tfrac12 m_1v_1^2=\ris{es1.Ki}$.
-\item $K_f=\tfrac12(m_1+m_2)V^2=\ris{es1.Kf}$.
-\item $|\Delta K|=K_i-K_f=\ris{es1.dK}$, il $\ris{es1.perc}\%$ dell'energia iniziale.
+\item { $K_i=\tfrac12 m_1v_1^2=\ris{es1.Ki}$. }
+\item { $K_f=\tfrac12(m_1+m_2)V^2=\ris{es1.Kf}$. }
+\item { $|\Delta K|=K_i-K_f=\ris{es1.dK}$, il $\ris{es1.perc}\%$ dell'energia iniziale. }
 \end{enumerate}
+
 \livelli{Non calcola l'energia dissipata.}{}{Calcola $K_i$ e $K_f$ ma sbaglia la differenza o l'unità.}{}{Calcola $|\Delta K|=\ris{es1.dK}$ con unità.}
 \end{boxsvi}
-\evidenza{E04}{1}{COM}{urti\_qdm}{40}
-\begin{boxcom}[Scrive formule, risultati e unità]
+\evidenza{E04}{1/intero}{COM}{urti\_qdm}{40}
+\begin{boxcom}[{Scrive formule, risultati e unità in modo corretto}]
 \begin{enumerate}
-\item Le formule sono scritte in lettere prima della sostituzione dei dati.
-\item Ogni risultato ha l'unità di misura al termine dell'espressione.
+\item { Le formule sono scritte in lettere prima della sostituzione dei dati. }
+\item { Ogni risultato ha l'unità di misura al termine dell'espressione. }
 \end{enumerate}
+
 \livelli{Formule e unità mancano.}{}{Usa formule e unità con qualche omissione.}{}{Formule in lettere e unità sempre corrette.}
 \end{boxcom}
-
-\esercizio{Esercizio 2 -- Urto elastico}{}{}{}{}{}
+\inizioesercizi
+\esercizio{Esercizio 2 — Urto elastico}{}{}{}{}{}
 \begin{enun}
-Blocco $m_1=\SI{2.0}{kg}$ a $v_1=\SI{4.0}{m/s}$ contro $m_2=\SI{3.0}{kg}$ fermo, urto elastico: velocità finali, segno e verifica dell'energia cinetica.
+Un blocco di massa $\um{2.0}{kg}$ con velocità $\um{4.0}{m/s}$ urta in modo elastico un blocco fermo di massa $\um{3.0}{kg}$ su un piano orizzontale liscio. Determina le velocità dei due blocchi dopo l'urto, commenta il segno della velocità del primo e verifica la conservazione dell'energia cinetica.
 \end{enun}
-\evidenza{E05}{2}{ANA}{urti\_qdm}{50}
-\begin{boxana}[Sceglie quantità di moto ed energia cinetica]
+\evidenza{E05}{2/intero}{ANA}{urti\_qdm}{50}
+\begin{boxana}[{Sceglie conservazione della quantità di moto e dell'energia cinetica per l'urto elastico}]
 \begin{enumerate}
-\item Nell'urto elastico si conservano la quantità di moto e l'energia cinetica totale.
-\item Il sistema è: $m_1v_1=m_1u_1+m_2u_2$ e $\tfrac12m_1v_1^2=\tfrac12m_1u_1^2+\tfrac12m_2u_2^2$.
+\item { Nell'urto elastico si conservano la quantità di moto e l'energia cinetica totale. }
+\item { Il sistema è: $m_1v_1=m_1u_1+m_2u_2$ e $\tfrac12m_1v_1^2=\tfrac12m_1u_1^2+\tfrac12m_2u_2^2$. }
 \end{enumerate}
+
 \livelli{Sceglie una sola conservazione o nessuna.}{}{Scrive entrambe le leggi, con qualche imprecisione.}{}{Scrive correttamente il sistema delle due leggi.}
 \end{boxana}
-\evidenza{E06}{2}{SVI}{urti\_qdm}{120}
-\begin{boxsvi}[Ricava le velocità finali]
+\evidenza{E06}{2/intero}{SVI}{urti\_qdm}{120}
+\begin{boxsvi}[{Ricava le velocità finali dal sistema delle due leggi}]
 \begin{enumerate}
-\item Dal sistema: $u_1=\dfrac{m_1-m_2}{m_1+m_2}\,v_1$ e $u_2=\dfrac{2m_1}{m_1+m_2}\,v_1$.
-\item $u_1=\dfrac{\SI{2.0}{kg}-\SI{3.0}{kg}}{\ris{es2.Mtot}}\cdot\SI{4.0}{m/s}=\ris{es2.u1}$.
-\item $u_2=\dfrac{2\cdot\SI{2.0}{kg}}{\ris{es2.Mtot}}\cdot\SI{4.0}{m/s}=\ris{es2.u2}$.
+\item { Dal sistema: $u_1=\dfrac{m_1-m_2}{m_1+m_2}\,v_1$ e $u_2=\dfrac{2m_1}{m_1+m_2}\,v_1$. }
+\item { $u_1=\dfrac{\SI{2.0}{kg}-\SI{3.0}{kg}}{\ris{es2.Mtot}}\cdot\SI{4.0}{m/s}=\ris{es2.u1}$. }
+\item { $u_2=\dfrac{2\cdot\SI{2.0}{kg}}{\ris{es2.Mtot}}\cdot\SI{4.0}{m/s}=\ris{es2.u2}$. }
 \end{enumerate}
+
 \livelli{Non ricava le velocità.}{}{Ricava una velocità o commette errori di segno.}{}{Ricava entrambe le velocità in lettere e con unità.}
-\criteri{\item Ammessa la risoluzione del sistema per sostituzione o con la velocità relativa $u_2-u_1=v_1$.}
+\criteri{\item{Ammessa la risoluzione del sistema per sostituzione o con la velocità relativa $u_2-u_1=v_1$.}}
 \end{boxsvi}
-\evidenza{E07}{2}{ARG}{urti\_qdm}{60}
-\begin{boxarg}[Commenta il segno e verifica l'energia cinetica]
+\evidenza{E07}{2/intero}{ARG}{urti\_qdm}{60}
+\begin{boxarg}[{Commenta il segno della velocità e verifica la conservazione dell'energia cinetica}]
 \begin{enumerate}
-\item $u_1<0$: il blocco più leggero rimbalza e torna indietro.
-\item $K_i=\ris{es2.Ki}$ e $K_f=\ris{es2.Ku1}+\ris{es2.Ku2}=\ris{es2.Kf}$: l'energia cinetica si conserva.
+\item { $u_1<0$: il blocco più leggero rimbalza e torna indietro. }
+\item { $K_i=\ris{es2.Ki}$ e $K_f=\ris{es2.Ku1}+\ris{es2.Ku2}=\ris{es2.Kf}$: l'energia cinetica si conserva. }
 \end{enumerate}
+
 \livelli{Nessun commento o verifica.}{}{Commenta il segno oppure verifica $K$, non entrambi.}{}{Commenta il segno e verifica la conservazione di $K$ con i valori.}
 \end{boxarg}
-
-\esercizio{Esercizio 3 -- Pendolo balistico}{}{}{}{}{}
+\inizioesercizi
+\esercizio{Esercizio 3 — Pendolo balistico}{}{}{}{}{}
 \begin{enun}
-Proiettile $m=\SI{20}{g}$ in un blocco $M=\SI{1.98}{kg}$; il sistema sale di $\SI{10.0}{cm}$. Velocità del proiettile e perché l'energia meccanica non si conserva nell'urto. Costante concessa: accelerazione di gravità $\SI{9.81}{m/s^2}$ (non valutata).
+In un pendolo balistico un proiettile di massa $\um{20}{g}$ si conficca in un blocco di legno di massa $\um{1.98}{kg}$, sospeso a un filo. Dopo l'impatto il sistema sale di $\um{10.0}{cm}$ in altezza. Determina la velocità del proiettile e spiega perché non si può applicare la conservazione dell'energia meccanica dall'istante prima dell'urto.
 \end{enun}
-\evidenza{E08}{3}{ANA}{conservazione\_energia\_mecc}{70}
-\begin{boxana}[Separa urto e risalita]
+\evidenza{E08}{3/intero}{ANA}{conservazione\_energia\_mecc}{70}
+\begin{boxana}[{Separa il fenomeno in urto (quantità di moto) e risalita (energia meccanica)}]
 \begin{enumerate}
-\item L'urto è brevissimo e completamente anelastico: si conserva la quantità di moto.
-\item Dopo l'urto agisce solo la gravità: si conserva l'energia meccanica del sistema.
+\item { L'urto è brevissimo e completamente anelastico: si conserva la quantità di moto. }
+\item { Dopo l'urto agisce solo la gravità: si conserva l'energia meccanica del sistema. }
 \end{enumerate}
+
 \livelli{Applica una sola legge a tutto il fenomeno.}{}{Distingue le due fasi con qualche confusione.}{}{Distingue le due fasi e assegna a ciascuna la legge corretta.}
 \end{boxana}
-\evidenza{E09}{3}{SVI}{conservazione\_energia\_mecc}{110}
-\begin{boxsvi}[Ricava la velocità subito dopo l'urto]
+\evidenza{E09}{3/intero}{SVI}{conservazione\_energia\_mecc}{110}
+\begin{boxsvi}[{Ricava dalla risalita la velocità del sistema subito dopo l'urto}]
 \begin{enumerate}
-\item $\tfrac12(m+M)V^2=(m+M)\,g\,h$, da cui $V=\sqrt{2gh}$.
-\item $V=\sqrt{2\cdot\SI{9.81}{m/s^2}\cdot\ris{es3.h}}=\ris{es3.V}$.
+\item { $\tfrac12(m+M)V^2=(m+M)\,g\,h$, da cui $V=\sqrt{2gh}$. }
+\item { $V=\sqrt{2\cdot\SI{9.81}{m/s^2}\cdot\ris{es3.h}}=\ris{es3.V}$. }
 \end{enumerate}
+
 \livelli{Non determina $V$.}{}{Imposta l'energia ma sbaglia la massa o il calcolo.}{}{Ricava $V$ in lettere e la calcola con unità.}
 \end{boxsvi}
-\evidenza{E10}{3}{SVI}{urti\_qdm}{110}
-\begin{boxsvi}[Ricava la velocità del proiettile]
+\evidenza{E10}{3/intero}{SVI}{urti\_qdm}{110}
+\begin{boxsvi}[{Ricava dalla quantità di moto la velocità del proiettile}]
 \begin{enumerate}
-\item $mv=(m+M)\,V$, da cui $v=\dfrac{m+M}{m}\,V$.
-\item $v=\dfrac{\ris{es3.Mtot}}{\ris{es3.m}}\cdot\ris{es3.V}\approx\ris{es3.v}$.
+\item { $mv=(m+M)\,V$, da cui $v=\dfrac{m+M}{m}\,V$. }
+\item { $v=\dfrac{\ris{es3.Mtot}}{\ris{es3.m}}\cdot\ris{es3.V}\approx\ris{es3.v}$. }
 \end{enumerate}
+
 \livelli{Non ricava $v$.}{}{Ricava $v$ con errori di unità, di massa o di arrotondamento.}{}{Ricava $v$ in lettere e la calcola con unità e cifre significative corrette.}
-\criteri{\item Un errore su $V$ è già penalizzato in E09: qui il seguito coerente vale il massimo.}
+\criteri{\item{Un errore su $V$ è già penalizzato in E09: qui il seguito coerente vale il massimo.}}
 \end{boxsvi}
-\evidenza{E11}{3}{ARG}{conservazione\_energia\_mecc}{70}
-\begin{boxarg}[Spiega la non conservazione dell'energia]
+\evidenza{E11}{3/intero}{ARG}{conservazione\_energia\_mecc}{70}
+\begin{boxarg}[{Spiega che nell'urto anelastico l'energia meccanica non si conserva}]
 \begin{enumerate}
-\item Durante l'urto agiscono forze interne dissipative: parte dell'energia cinetica diventa energia interna.
-\item Per questo l'energia meccanica si conserva solo dopo l'urto, non prima.
+\item { Durante l'urto agiscono forze interne dissipative: parte dell'energia cinetica diventa energia interna. }
+\item { Per questo l'energia meccanica si conserva solo dopo l'urto, non prima. }
 \end{enumerate}
+
 \livelli{Nessuna spiegazione o spiegazione errata.}{}{Dice che l'urto è anelastico senza spiegare dove va l'energia.}{}{Spiega la dissipazione e distingue prima e dopo l'urto.}
 \end{boxarg}
-\evidenza{E12}{3}{COM}{conservazione\_energia\_mecc}{80}
-\begin{boxcom}[Organizza il percorso con unità]
+\evidenza{E12}{3/intero}{COM}{conservazione\_energia\_mecc}{80}
+\begin{boxcom}[{Organizza il percorso con formule in lettere, sostituzione finale e unità}]
 \begin{enumerate}
-\item Le due fasi sono separate e le formule sono scritte in lettere prima di sostituire.
-\item Le unità compaiono nei risultati intermedi e finali.
+\item { Le due fasi sono separate e le formule sono scritte in lettere prima di sostituire. }
+\item { Le unità compaiono nei risultati intermedi e finali. }
 \end{enumerate}
+
 \livelli{Percorso non leggibile.}{}{Percorso leggibile con unità mancanti.}{}{Percorso ordinato in due fasi, con formule in lettere e unità.}
 \end{boxcom}
-
+\inizioesercizi
 \esercizio{Intero elaborato}{}{}{}{}{}
 \evidenza{E13}{Intero elaborato}{COM}{urti\_qdm}{70}
-\begin{boxcom}[Usa notazione, unità e cifre significative]
+\begin{boxcom}[{Usa notazione, unità di misura e cifre significative corrette}]
 \begin{enumerate}
-\item I simboli distinguono velocità prima e dopo l'urto, con pedici chiari.
-\item Le cifre significative dei risultati sono coerenti con i dati.
+\item { I simboli distinguono velocità prima e dopo l'urto, con pedici chiari. }
+\item { Le cifre significative dei risultati sono coerenti con i dati. }
 \end{enumerate}
+
 \livelli{Notazione confusa.}{}{Notazione corretta con cifre significative non sempre scelte.}{}{Notazione e cifre significative sempre corrette.}
-\criteri{\item Lo stesso errore ripetuto vale una volta sola.}
+\criteri{\item{Lo stesso errore ripetuto vale una volta sola.}}
 \end{boxcom}
 \end{document}

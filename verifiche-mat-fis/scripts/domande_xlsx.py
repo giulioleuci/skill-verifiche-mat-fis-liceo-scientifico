@@ -3,6 +3,7 @@
 
 Uso: domande_xlsx.py write NN_QUIZ domande/domande_<tema>.json    scrive NN_QUIZ/domande/domande.xlsx e lo controlla
      domande_xlsx.py check NN_QUIZ                               controlla NN_QUIZ/domande/domande.xlsx
+     domande_xlsx.py anteprima NN_QUIZ                           scrive controlli/anteprima_domande.pdf per il docente
 domande.json: [{"argomento": "retta_analitica", "indicatore": "ANA", "versioni": [
     {"testo": "...", "corretta": "...", "errate": ["...", "...", "..."], "colonne": 2, "punti": [4, 1, 0]}]}]
 Una domanda = un foglio (D01, D02...); ogni versione e' una riga, quiz.py ne sceglie una per variante.
@@ -10,12 +11,14 @@ Una domanda = un foglio (D01, D02...); ogni versione e' una riga, quiz.py ne sce
 """
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
 
 import cartelle
 import quiz
+from fascicolo import elenco, pdflatex, tex
 
 SIGLE = cartelle.sigle_schede()
 
@@ -74,12 +77,48 @@ def controlla(path):
     return err, avv, f"{len(fogli)} domande, {n_v} versioni; indicatori: " + ", ".join(f"{k} {v}" for k, v in sorted(ind.items()))
 
 
+def anteprima(path, dst):
+    preambolo = quiz.TEMPLATE.read_text(encoding="utf-8").split(r"\begin{document}", 1)[0]
+    preambolo = preambolo.replace("%%PUNTEGGI%%", "").replace("%%CODICE%%", "")
+    righe = [preambolo, r"\firstpageheader{}{}{}", r"\runningheader{}{}{}", r"\begin{document}",
+             r"\section*{Domande del quiz per l'approvazione}"]
+    for foglio, domande in quiz.leggi_domande(path).items():
+        righe.append(rf"\subsection*{{{tex(foglio)}}}")
+        for n, domanda in enumerate(domande, 1):
+            metadati = [x for x in (domanda["arg"], domanda["ind"]) if x]
+            if any(p is not None for p in domanda["punti"]):
+                punti = " / ".join("predefinito" if p is None else quiz.fmt(p) for p in domanda["punti"])
+                metadati.append(f"Punti corretta / non data / errata ({punti})")
+            righe += [rf"\paragraph{{Versione {n}}} {tex(' · '.join(metadati))}", r"\par", domanda["testo"]]
+            corretta = domanda["corretta"]
+            ordine = domanda["ordine"] if corretta in domanda["ordine"] else [corretta, *domanda["ordine"]]
+            fisse = ordine[-domanda["fisse"]:] if domanda["fisse"] else ()
+            voci = []
+            for alternativa in ordine:
+                etichette = []
+                if alternativa == corretta:
+                    etichette.append(r"\textbf{Corretta}")
+                if alternativa in fisse:
+                    etichette.append("posizione fissa")
+                voci.append(alternativa + (f" ({', '.join(etichette)})" if etichette else ""))
+            righe.append(elenco(voci, "enumerate"))
+    sorgente = "\n".join([*righe, r"\end{document}", ""])
+    with tempfile.TemporaryDirectory(dir=dst.parent) as tmp:
+        for _ in range(2):
+            pdf = pdflatex(sorgente, Path(tmp), dst.stem)
+        pdf.replace(dst)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("write", "check") or len(sys.argv) != 3 + (sys.argv[1] == "write"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("write", "check", "anteprima") or len(sys.argv) != 3 + (sys.argv[1] == "write"):
         sys.exit(__doc__)
     xlsx = cartelle.percorso(sys.argv[2], "domande", crea=True)
     if sys.argv[1] == "write":
         scrivi(json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")), xlsx)
     e, a, riepilogo = controlla(xlsx)
     print("\n".join(["Errore: " + x for x in e] + ["Avviso: " + x for x in a] + ([riepilogo] if riepilogo else [])))
+    if sys.argv[1] == "anteprima" and not e:
+        dst = cartelle.percorso(sys.argv[2], "controlli", crea=True) / "anteprima_domande.pdf"
+        anteprima(xlsx, dst)
+        print(dst)
     sys.exit(1 if e else 0)
