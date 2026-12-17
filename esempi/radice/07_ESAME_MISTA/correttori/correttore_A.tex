@@ -36,7 +36,7 @@
 
 % ---------- impaginazione ----------
 \usepackage[a4paper,left=1.8cm,right=1.8cm,top=2.3cm,bottom=2.2cm]{geometry}
-\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx}
+\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx,longtable}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \setlength{\headheight}{14pt}
@@ -110,12 +110,14 @@
 % Metadati mantenuti nel sorgente; nel corpo il titolo viene emesso solo dal box.
 \newcommand{\idevidenza}{}
 \newcommand{\evidenza}[5]{\controllaevidenze\def\idevidenza{#1}\needspace{8\baselineskip}}
-% Registro raggruppato: esercizio, argomento comune, righe ID/nome/punto/indicatore/massimo.
-\newcommand{\registrogruppo}[3]{\needspace{6\baselineskip}\par\smallskip{\small
-  \textbf{Esercizio #1}\enspace #2\par
-  \begin{tabularx}{\linewidth}{@{}lXllr@{}}\toprule
-  ID & Evidenza & Punto & Ind. & Max\\\midrule
-  #3\bottomrule\end{tabularx}\par}}
+% Registro delle evidenze: una tabella, righe ID/evidenza e poi, adiacenti e in quest'ordine,
+% Esercizio (con il punto, es. 1a), Indicatore, Argomento (sigla) e Pnt max.
+\newcommand{\registroevidenze}[1]{\par\smallskip{\small\setlength{\tabcolsep}{4pt}
+  \begin{longtable}{@{}l>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.11\linewidth}l>{\raggedright\arraybackslash}p{.2\linewidth}r@{}}
+  \toprule ID & Evidenza & Esercizio & Indicatore & Argomento & Pnt max\\\midrule\endfirsthead
+  \toprule ID & Evidenza & Esercizio & Indicatore & Argomento & Pnt max\\\midrule\endhead
+  \bottomrule\endlastfoot
+  #1\end{longtable}}}
 \newcommand{\inizioesercizi}{\clearpage}
 \newcommand{\riepiloghi}[2]{\sez{Riepiloghi}
   \noindent\begin{minipage}[t]{0.58\linewidth}#1\end{minipage}\hfill
@@ -199,20 +201,18 @@
 
 \legendaesame{ANA}{SVI}{DAT}{ARG}
 \sez{Registro delle evidenze}
-\registrogruppo{1}{eq\_diff}{
-E01 & Riconosce la condizione di velocità limite & intero & \sigla{ANA} & 70\\
-E02 & Calcola la velocità limite & intero & \sigla{SVI} & 60\\
-E03 & Rappresenta i dati e individua la saturazione & intero & \sigla{DAT} & 80\\
-E04 & Confronta i dati con il modello e stima $\tau$ & intero & \sigla{DAT} & 100\\
-E05 & Valuta la compatibilità fra dati e modello & intero & \sigla{ARG} & 100\\
-}
-\registrogruppo{2}{integrale\_definito}{
-E06 & Collega accelerazione e derivata di $v$ & intero & \sigla{ANA} & 120\\
-E07 & Calcola $a(t)$ e $a(0)$ & intero & \sigla{SVI} & 120\\
-E08 & Integra $v(t)$ per lo spazio & intero & \sigla{SVI} & 120\\
-E09 & Rappresenta $s(t)$ e confronta con la caduta libera & intero & \sigla{DAT} & 70\\
-E10 & Giustifica il limite e la coerenza fisica & intero & \sigla{ARG} & 100\\
-E11 & Imposta lo spazio come integrale & intero & \sigla{ANA} & 60\\
+\registroevidenze{
+E01 & Riconosce la condizione di velocità limite & 1 & \sigla{ANA} & eq\_diff & 70\\
+E02 & Calcola la velocità limite & 1 & \sigla{SVI} & eq\_diff & 60\\
+E03 & Rappresenta i dati e individua la saturazione & 1 & \sigla{DAT} & eq\_diff & 80\\
+E04 & Confronta i dati con il modello e stima $\tau$ & 1 & \sigla{DAT} & eq\_diff & 100\\
+E05 & Valuta la compatibilità fra dati e modello & 1 & \sigla{ARG} & eq\_diff & 100\\
+E06 & Collega accelerazione e derivata di $v$ & 2 & \sigla{ANA} & integrale\_definito & 120\\
+E07 & Calcola $a(t)$ e $a(0)$ & 2 & \sigla{SVI} & integrale\_definito & 120\\
+E08 & Integra $v(t)$ per lo spazio & 2 & \sigla{SVI} & integrale\_definito & 120\\
+E09 & Rappresenta $s(t)$ e confronta con la caduta libera & 2 & \sigla{DAT} & integrale\_definito & 70\\
+E10 & Giustifica il limite e la coerenza fisica & 2 & \sigla{ARG} & integrale\_definito & 100\\
+E11 & Imposta lo spazio come integrale & 2 & \sigla{ANA} & integrale\_definito & 60\\
 }
 \riepiloghi{%
 \begin{tabular}{@{}lrrrrr@{}}\toprule

@@ -36,7 +36,7 @@
 
 % ---------- impaginazione ----------
 \usepackage[a4paper,left=1.8cm,right=1.8cm,top=2.3cm,bottom=2.2cm]{geometry}
-\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx}
+\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx,longtable}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \setlength{\headheight}{14pt}
@@ -110,12 +110,14 @@
 % Metadati mantenuti nel sorgente; nel corpo il titolo viene emesso solo dal box.
 \newcommand{\idevidenza}{}
 \newcommand{\evidenza}[5]{\controllaevidenze\def\idevidenza{#1}\needspace{8\baselineskip}}
-% Registro raggruppato: esercizio, argomento comune, righe ID/nome/punto/indicatore/massimo.
-\newcommand{\registrogruppo}[3]{\needspace{6\baselineskip}\par\smallskip{\small
-  \textbf{Esercizio #1}\enspace #2\par
-  \begin{tabularx}{\linewidth}{@{}lXllr@{}}\toprule
-  ID & Evidenza & Punto & Ind. & Max\\\midrule
-  #3\bottomrule\end{tabularx}\par}}
+% Registro delle evidenze: una tabella, righe ID/evidenza e poi, adiacenti e in quest'ordine,
+% Esercizio (con il punto, es. 1a), Indicatore, Argomento (sigla) e Pnt max.
+\newcommand{\registroevidenze}[1]{\par\smallskip{\small\setlength{\tabcolsep}{4pt}
+  \begin{longtable}{@{}l>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.11\linewidth}l>{\raggedright\arraybackslash}p{.2\linewidth}r@{}}
+  \toprule ID & Evidenza & Esercizio & Indicatore & Argomento & Pnt max\\\midrule\endfirsthead
+  \toprule ID & Evidenza & Esercizio & Indicatore & Argomento & Pnt max\\\midrule\endhead
+  \bottomrule\endlastfoot
+  #1\end{longtable}}}
 \newcommand{\inizioesercizi}{\clearpage}
 \newcommand{\riepiloghi}[2]{\sez{Riepiloghi}
   \noindent\begin{minipage}[t]{0.58\linewidth}#1\end{minipage}\hfill
@@ -197,22 +199,20 @@
 
 \legendaesame{ANA}{IND}{SVI}{ARG}
 \sez{Registro delle evidenze}
-\registrogruppo{1}{integrale\_definito, studio\_funzione}{
-E01 & Individua dominio e limiti da calcolare & intero & \sigla{ANA} & 70\\
-E02 & Calcola limiti e asintoto & intero & \sigla{SVI} & 40\\
-E03 & Sceglie il segno della derivata prima & intero & \sigla{IND} & 100\\
-E04 & Calcola $f'$ e individua il massimo & intero & \sigla{SVI} & 50\\
-E05 & Sceglie la derivata seconda & intero & \sigla{IND} & 70\\
-E06 & Calcola $f''$ e il flesso & intero & \sigla{SVI} & 40\\
-E07 & Traduce l'area in un integrale & intero & \sigla{ANA} & 130\\
-E08 & Sceglie l'integrazione per parti & intero & \sigla{IND} & 80\\
-E09 & Calcola l'integrale & intero & \sigla{SVI} & 120\\
-E10 & Commenta la coerenza con il grafico & intero & \sigla{ARG} & 150\\
-}
-\registrogruppo{2}{continuita\_asintoti}{
-E11 & Individua le proprietà utili & intero & \sigla{ANA} & 50\\
-E12 & Sceglie valori intermedi e monotonia & intero & \sigla{IND} & 50\\
-E13 & Motiva e localizza le due soluzioni & intero & \sigla{ARG} & 50\\
+\registroevidenze{
+E01 & Individua dominio e limiti da calcolare & 1 & \sigla{ANA} & studio\_funzione & 70\\
+E02 & Calcola limiti e asintoto & 1 & \sigla{SVI} & studio\_funzione & 40\\
+E03 & Sceglie il segno della derivata prima & 1 & \sigla{IND} & studio\_funzione & 100\\
+E04 & Calcola $f'$ e individua il massimo & 1 & \sigla{SVI} & studio\_funzione & 50\\
+E05 & Sceglie la derivata seconda & 1 & \sigla{IND} & studio\_funzione & 70\\
+E06 & Calcola $f''$ e il flesso & 1 & \sigla{SVI} & studio\_funzione & 40\\
+E07 & Traduce l'area in un integrale & 1 & \sigla{ANA} & integrale\_definito & 130\\
+E08 & Sceglie l'integrazione per parti & 1 & \sigla{IND} & integrale\_definito & 80\\
+E09 & Calcola l'integrale & 1 & \sigla{SVI} & integrale\_definito & 120\\
+E10 & Commenta la coerenza con il grafico & 1 & \sigla{ARG} & studio\_funzione & 150\\
+E11 & Individua le proprietà utili & 2 & \sigla{ANA} & continuita\_asintoti & 50\\
+E12 & Sceglie valori intermedi e monotonia & 2 & \sigla{IND} & continuita\_asintoti & 50\\
+E13 & Motiva e localizza le due soluzioni & 2 & \sigla{ARG} & continuita\_asintoti & 50\\
 }
 \riepiloghi{%
 \begin{tabular}{@{}lrrrrr@{}}\toprule

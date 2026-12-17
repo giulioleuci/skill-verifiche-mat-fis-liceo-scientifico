@@ -36,7 +36,7 @@
 
 % ---------- impaginazione ----------
 \usepackage[a4paper,left=1.8cm,right=1.8cm,top=2.3cm,bottom=2.2cm]{geometry}
-\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx}
+\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx,longtable}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \setlength{\headheight}{14pt}
@@ -110,12 +110,14 @@
 % Metadati mantenuti nel sorgente; nel corpo il titolo viene emesso solo dal box.
 \newcommand{\idevidenza}{}
 \newcommand{\evidenza}[5]{\controllaevidenze\def\idevidenza{#1}\needspace{8\baselineskip}}
-% Registro raggruppato: esercizio, argomento comune, righe ID/nome/punto/indicatore/massimo.
-\newcommand{\registrogruppo}[3]{\needspace{6\baselineskip}\par\smallskip{\small
-  \textbf{Esercizio #1}\enspace #2\par
-  \begin{tabularx}{\linewidth}{@{}lXllr@{}}\toprule
-  ID & Evidenza & Punto & Ind. & Max\\\midrule
-  #3\bottomrule\end{tabularx}\par}}
+% Registro delle evidenze: una tabella, righe ID/evidenza e poi, adiacenti e in quest'ordine,
+% Esercizio (con il punto, es. 1a), Indicatore, Argomento (sigla) e Pnt max.
+\newcommand{\registroevidenze}[1]{\par\smallskip{\small\setlength{\tabcolsep}{4pt}
+  \begin{longtable}{@{}l>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.11\linewidth}l>{\raggedright\arraybackslash}p{.2\linewidth}r@{}}
+  \toprule ID & Evidenza & Esercizio & Indicatore & Argomento & Pnt max\\\midrule\endfirsthead
+  \toprule ID & Evidenza & Esercizio & Indicatore & Argomento & Pnt max\\\midrule\endhead
+  \bottomrule\endlastfoot
+  #1\end{longtable}}}
 \newcommand{\inizioesercizi}{\clearpage}
 \newcommand{\riepiloghi}[2]{\sez{Riepiloghi}
   \noindent\begin{minipage}[t]{0.58\linewidth}#1\end{minipage}\hfill
@@ -198,15 +200,15 @@
 \end{center}
 \legenda
 \sez{Registro delle evidenze}
-\registrogruppo{1}{retta\_analitica}{
-E01 & Verifica per sostituzione l’appartenenza di P a r. & a & \sigla{SVI} & 100\\
-E02 & Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria retta. & b & \sigla{ARG} & 104\\
-E03 & Imposta il sistema con le equazioni di r e s. & b & \sigla{ANA} & 156\\
-E04 & Risolve il sistema e determina entrambe le coordinate di I. & c & \sigla{SVI} & 390\\
-E05 & Traduce la condizione di punto medio in una relazione fra I, K e N. & d & \sigla{ANA} & 60\\
-E06 & Ricava N dalla relazione di punto medio e determina l’equazione di t. & d & \sigla{SVI} & 60\\
-E07 & Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti. & d & \sigla{ARG} & 30\\
-E08 & Verifica per sostituzione l’appartenenza di U a s. & e & \sigla{SVI} & 100\\
+\registroevidenze{
+E01 & Verifica per sostituzione l’appartenenza di P a r. & 1a & \sigla{SVI} & retta\_analitica & 100\\
+E02 & Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria retta. & 1b & \sigla{ARG} & retta\_analitica & 104\\
+E03 & Imposta il sistema con le equazioni di r e s. & 1b & \sigla{ANA} & retta\_analitica & 156\\
+E04 & Risolve il sistema e determina entrambe le coordinate di I. & 1c & \sigla{SVI} & retta\_analitica & 390\\
+E05 & Traduce la condizione di punto medio in una relazione fra I, K e N. & 1d & \sigla{ANA} & retta\_analitica & 60\\
+E06 & Ricava N dalla relazione di punto medio e determina l’equazione di t. & 1d & \sigla{SVI} & retta\_analitica & 60\\
+E07 & Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti. & 1d & \sigla{ARG} & retta\_analitica & 30\\
+E08 & Verifica per sostituzione l’appartenenza di U a s. & 1e & \sigla{SVI} & retta\_analitica & 100\\
 }
 \riepiloghi{\begin{tabular}{@{}lrrrrr@{}}\toprule
  & \hANA & \hSVI & \hARG & \hCOM & Tot\\\midrule

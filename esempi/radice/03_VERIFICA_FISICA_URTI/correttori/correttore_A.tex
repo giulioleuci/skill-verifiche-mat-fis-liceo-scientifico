@@ -36,7 +36,7 @@
 
 % ---------- impaginazione ----------
 \usepackage[a4paper,left=1.8cm,right=1.8cm,top=2.3cm,bottom=2.2cm]{geometry}
-\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx}
+\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx,longtable}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \setlength{\headheight}{14pt}
@@ -110,12 +110,14 @@
 % Metadati mantenuti nel sorgente; nel corpo il titolo viene emesso solo dal box.
 \newcommand{\idevidenza}{}
 \newcommand{\evidenza}[5]{\controllaevidenze\def\idevidenza{#1}\needspace{8\baselineskip}}
-% Registro raggruppato: esercizio, argomento comune, righe ID/nome/punto/indicatore/massimo.
-\newcommand{\registrogruppo}[3]{\needspace{6\baselineskip}\par\smallskip{\small
-  \textbf{Esercizio #1}\enspace #2\par
-  \begin{tabularx}{\linewidth}{@{}lXllr@{}}\toprule
-  ID & Evidenza & Punto & Ind. & Max\\\midrule
-  #3\bottomrule\end{tabularx}\par}}
+% Registro delle evidenze: una tabella, righe ID/evidenza e poi, adiacenti e in quest'ordine,
+% Esercizio (con il punto, es. 1a), Indicatore, Argomento (sigla) e Pnt max.
+\newcommand{\registroevidenze}[1]{\par\smallskip{\small\setlength{\tabcolsep}{4pt}
+  \begin{longtable}{@{}l>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.11\linewidth}l>{\raggedright\arraybackslash}p{.2\linewidth}r@{}}
+  \toprule ID & Evidenza & Esercizio & Indicatore & Argomento & Pnt max\\\midrule\endfirsthead
+  \toprule ID & Evidenza & Esercizio & Indicatore & Argomento & Pnt max\\\midrule\endhead
+  \bottomrule\endlastfoot
+  #1\end{longtable}}}
 \newcommand{\inizioesercizi}{\clearpage}
 \newcommand{\riepiloghi}[2]{\sez{Riepiloghi}
   \noindent\begin{minipage}[t]{0.58\linewidth}#1\end{minipage}\hfill
@@ -206,30 +208,20 @@
 \end{center}
 \legenda
 \sez{Registro delle evidenze}
-\registrogruppo{1}{urti\_qdm}{
-E01 & Riconosce che nell'urto completamente anelastico si conserva la quantità di moto & intero & \sigla{ANA} & 70\\
-E02 & Ricava in lettere la velocità finale e la calcola con l'unità & intero & \sigla{SVI} & 50\\
-E03 & Calcola l'energia cinetica dissipata & intero & \sigla{SVI} & 40\\
-E04 & Scrive formule, risultati e unità in modo corretto & intero & \sigla{COM} & 20\\
-}
-\registrogruppo{2}{urti\_qdm}{
-E05 & Sceglie conservazione della quantità di moto e dell'energia cinetica per l'urto elastico & intero & \sigla{ANA} & 50\\
-E06 & Ricava le velocità finali dal sistema delle due leggi & intero & \sigla{SVI} & 70\\
-E07 & Commenta il segno della velocità e verifica la conservazione dell'energia cinetica & intero & \sigla{ARG} & 40\\
-}
-\registrogruppo{3}{conservazione\_energia\_mecc}{
-E08 & Separa il fenomeno in urto (quantità di moto) e risalita (energia meccanica) & intero & \sigla{ANA} & 100\\
-E09 & Ricava dalla risalita la velocità del sistema subito dopo l'urto & intero & \sigla{SVI} & 180\\
-}
-\registrogruppo{3}{urti\_qdm}{
-E10 & Ricava dalla quantità di moto la velocità del proiettile & intero & \sigla{SVI} & 180\\
-}
-\registrogruppo{3}{conservazione\_energia\_mecc}{
-E11 & Spiega che nell'urto anelastico l'energia meccanica non si conserva & intero & \sigla{ARG} & 110\\
-E12 & Organizza il percorso con formule in lettere, sostituzione finale e unità & intero & \sigla{COM} & 60\\
-}
-\registrogruppo{Intero elaborato}{urti\_qdm}{
-E13 & Usa notazione, unità di misura e cifre significative corrette & Intero elaborato & \sigla{COM} & 30\\
+\registroevidenze{
+E01 & Riconosce che nell'urto completamente anelastico si conserva la quantità di moto & 1 & \sigla{ANA} & urti\_qdm & 70\\
+E02 & Ricava in lettere la velocità finale e la calcola con l'unità & 1 & \sigla{SVI} & urti\_qdm & 50\\
+E03 & Calcola l'energia cinetica dissipata & 1 & \sigla{SVI} & urti\_qdm & 40\\
+E04 & Scrive formule, risultati e unità in modo corretto & 1 & \sigla{COM} & urti\_qdm & 20\\
+E05 & Sceglie conservazione della quantità di moto e dell'energia cinetica per l'urto elastico & 2 & \sigla{ANA} & urti\_qdm & 50\\
+E06 & Ricava le velocità finali dal sistema delle due leggi & 2 & \sigla{SVI} & urti\_qdm & 70\\
+E07 & Commenta il segno della velocità e verifica la conservazione dell'energia cinetica & 2 & \sigla{ARG} & urti\_qdm & 40\\
+E08 & Separa il fenomeno in urto (quantità di moto) e risalita (energia meccanica) & 3 & \sigla{ANA} & conservazione\_energia\_mecc & 100\\
+E09 & Ricava dalla risalita la velocità del sistema subito dopo l'urto & 3 & \sigla{SVI} & conservazione\_energia\_mecc & 180\\
+E10 & Ricava dalla quantità di moto la velocità del proiettile & 3 & \sigla{SVI} & urti\_qdm & 180\\
+E11 & Spiega che nell'urto anelastico l'energia meccanica non si conserva & 3 & \sigla{ARG} & conservazione\_energia\_mecc & 110\\
+E12 & Organizza il percorso con formule in lettere, sostituzione finale e unità & 3 & \sigla{COM} & conservazione\_energia\_mecc & 60\\
+E13 & Usa notazione, unità di misura e cifre significative corrette & Intero elaborato & \sigla{COM} & urti\_qdm & 30\\
 }
 \riepiloghi{\begin{tabular}{@{}lrrrrr@{}}\toprule
  & \hANA & \hSVI & \hARG & \hCOM & Tot\\\midrule

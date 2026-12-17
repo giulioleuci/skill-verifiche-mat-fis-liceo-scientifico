@@ -2,68 +2,67 @@ C ORRETTORE M ATEMATICA
 
 
 
-                                        Correttore Matematica
-                                                                3X
+                                       Correttore Matematica
+                                                                   3X
 
-ANA: Analizzare       SVI: Sviluppare e calcolare
-ARG: Argomentare           COM: Comunicare
+ANA: Analizzare      SVI: Sviluppare e calcolare
+ARG: Argomentare        COM: Comunicare
 
 Registro delle evidenze
 
-Esercizio 1 retta_analitica
-ID    Evidenza                                                                                          Punto     Ind.   Max
-E01   Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati             a         ANA     70
-E02   Ricava l’equazione della retta AB                                                                 a         SVI     40
 
-Esercizio 1 distanza_punto_retta
-ID    Evidenza                                                                                          Punto     Ind.   Max
-E03   Calcola la lunghezza di AB con la formula della distanza                                          a         SVI     40
-E04   Riconosce l’altezza relativa ad AB come distanza di C dalla retta AB                              b         ANA     50
-E05   Calcola la distanza di C dalla retta AB                                                           b         SVI     80
-E06   Calcola l’area del triangolo ABC                                                                  b         SVI     40
-E07   Conferma l’area con un secondo metodo e confronta i risultati                                     b         ARG     30
+     ID   Evidenza                                       Esercizio         Indicatore Argomento                    Pnt max
+     E01 Riconosce che la retta per due punti si         1a                ANA            retta_analitica               70
+         imposta con il coefficiente angolare dai dati
+     E02 Ricava l’equazione della retta AB               1a                SVI            retta_analitica               40
+     E03 Calcola la lunghezza di AB con la formula       1a                SVI            distanza_punto_retta          40
+         della distanza
+     E04 Riconosce l’altezza relativa ad AB come         1b                ANA            distanza_punto_retta          50
+         distanza di C dalla retta AB
+     E05 Calcola la distanza di C dalla retta AB         1b                SVI            distanza_punto_retta          80
+     E06 Calcola l’area del triangolo ABC                1b                SVI            distanza_punto_retta          40
+     E07 Conferma l’area con un secondo metodo e         1b                ARG            distanza_punto_retta          30
+         confronta i risultati
+     E08 Imposta la parallela ad AB per C con lo         1c                ANA            retta_analitica               50
+         stesso coefficiente angolare
+     E09 Scrive la parallela e ne calcola                1c                SVI            retta_analitica               60
+         l’intersezione con l’asse x
+     E10 Traduce la perpendicolarità nella               2                 ANA            retta_analitica               50
+         condizione sui coefficienti angolari
+     E11 Risolve per k ed esamina il caso della retta    2                 SVI            retta_analitica               80
+         verticale
+     E12 Individua punto medio e coefficiente            3                 ANA            retta_analitica               50
+         angolare perpendicolare per l’asse
+     E13 Scrive l’equazione dell’asse del segmento       3                 SVI            retta_analitica               90
+     E14 Verifica con un punto dell’asse                 3                 ARG            retta_analitica               50
+         l’equidistanza dagli estremi
+     E15 Riconosce nel fascio due rette generatrici e    4                 ANA            fasci_rette                   60
+         il suo centro come loro intersezione
+     E16 Determina centro, retta per il punto dato e     4                 SVI            fasci_rette                   50
+         parallela all’asse x
+     E17 Spiega perché la prima generatrice non è        4                 ARG            fasci_rette                   50
+         ottenibile per alcun k
+     E18 Usa notazione, unità di misura e passaggi       Intero            COM            retta_analitica               60
+         ordinati e leggibili                            elaborato
 
-Esercizio 1 retta_analitica
-ID    Evidenza                                                                                          Punto     Ind.   Max
-E08   Imposta la parallela ad AB per C con lo stesso coefficiente angolare                              c         ANA     50
-E09   Scrive la parallela e ne calcola l’intersezione con l’asse x                                      c         SVI     60
-
-Esercizio 2 retta_analitica
-ID    Evidenza                                                                                          Punto     Ind.   Max
-E10   Traduce la perpendicolarità nella condizione sui coefficienti angolari                            intero    ANA     50
-E11   Risolve per k ed esamina il caso della retta verticale                                            intero    SVI     80
-
-Esercizio 3 retta_analitica
-ID    Evidenza                                                                                          Punto     Ind.   Max
-E12   Individua punto medio e coefficiente angolare perpendicolare per l’asse                           intero    ANA     50
-E13   Scrive l’equazione dell’asse del segmento                                                         intero    SVI     90
-E14   Verifica con un punto dell’asse l’equidistanza dagli estremi                                      intero    ARG     50
-
-Esercizio 4 fasci_rette
-ID    Evidenza                                                                                          Punto     Ind.   Max
-E15   Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione                 intero    ANA     60
-E16   Determina centro, retta per il punto dato e parallela all’asse x                                  intero    SVI     50
-E17   Spiega perché la prima generatrice non è ottenibile per alcun k                                   intero    ARG     50
-
-Esercizio Intero elaborato retta_analitica
-ID    Evidenza                                                                                Punto               Ind.   Max
-E18   Usa notazione, unità di misura e passaggi ordinati e leggibili                          Intero elaborato    COM     60
 
 
 Riepiloghi
 
-                     ANA        SVI   ARG     COM         Tot
-                                                                               Argomento                Max
-Esercizio 1               170   260      30        0      460
-Esercizio 2                50    80       0        0      130                  retta_analitica              600
-Esercizio 3                50    90      50        0      190                  distanza_punto_retta         240
-Esercizio 4                60    50      50        0      160                  fasci_rette                  160
-Intero elaborato            0     0       0       60       60
-                                                                               Totale                   1000
-Totale                    330   480    130        60    1000
+                    ANA      SVI     ARG      COM            Tot
+                                                                                 Argomento                  Max
+Esercizio 1           170     260       30         0      460
+Esercizio 2            50      80        0         0      130                    retta_analitica             600
+Esercizio 3            50      90       50         0      190                    distanza_punto_retta        240
+Esercizio 4            60      50       50         0      160                    fasci_rette                 160
+Intero elaborato        0       0        0        60       60
+                                                                                 Totale                     1000
+Totale                330     480      130        60     1000
 
 
-                                                          Pag. 1 di 7
+
+
+                                                             Pag. 1 di 7
 C ORRETTORE M ATEMATICA
 
 

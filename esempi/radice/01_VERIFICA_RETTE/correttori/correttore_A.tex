@@ -36,7 +36,7 @@
 
 % ---------- impaginazione ----------
 \usepackage[a4paper,left=1.8cm,right=1.8cm,top=2.3cm,bottom=2.2cm]{geometry}
-\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx}
+\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx,longtable}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \setlength{\headheight}{14pt}
@@ -110,12 +110,14 @@
 % Metadati mantenuti nel sorgente; nel corpo il titolo viene emesso solo dal box.
 \newcommand{\idevidenza}{}
 \newcommand{\evidenza}[5]{\controllaevidenze\def\idevidenza{#1}\needspace{8\baselineskip}}
-% Registro raggruppato: esercizio, argomento comune, righe ID/nome/punto/indicatore/massimo.
-\newcommand{\registrogruppo}[3]{\needspace{6\baselineskip}\par\smallskip{\small
-  \textbf{Esercizio #1}\enspace #2\par
-  \begin{tabularx}{\linewidth}{@{}lXllr@{}}\toprule
-  ID & Evidenza & Punto & Ind. & Max\\\midrule
-  #3\bottomrule\end{tabularx}\par}}
+% Registro delle evidenze: una tabella, righe ID/evidenza e poi, adiacenti e in quest'ordine,
+% Esercizio (con il punto, es. 1a), Indicatore, Argomento (sigla) e Pnt max.
+\newcommand{\registroevidenze}[1]{\par\smallskip{\small\setlength{\tabcolsep}{4pt}
+  \begin{longtable}{@{}l>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.11\linewidth}l>{\raggedright\arraybackslash}p{.2\linewidth}r@{}}
+  \toprule ID & Evidenza & Esercizio & Indicatore & Argomento & Pnt max\\\midrule\endfirsthead
+  \toprule ID & Evidenza & Esercizio & Indicatore & Argomento & Pnt max\\\midrule\endhead
+  \bottomrule\endlastfoot
+  #1\end{longtable}}}
 \newcommand{\inizioesercizi}{\clearpage}
 \newcommand{\riepiloghi}[2]{\sez{Riepiloghi}
   \noindent\begin{minipage}[t]{0.58\linewidth}#1\end{minipage}\hfill
@@ -200,37 +202,25 @@
 \end{center}
 \legenda
 \sez{Registro delle evidenze}
-\registrogruppo{1}{retta\_analitica}{
-E01 & Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati & a & \sigla{ANA} & 70\\
-E02 & Ricava l'equazione della retta AB & a & \sigla{SVI} & 40\\
-}
-\registrogruppo{1}{distanza\_punto\_retta}{
-E03 & Calcola la lunghezza di AB con la formula della distanza & a & \sigla{SVI} & 40\\
-E04 & Riconosce l'altezza relativa ad AB come distanza di C dalla retta AB & b & \sigla{ANA} & 50\\
-E05 & Calcola la distanza di C dalla retta AB & b & \sigla{SVI} & 80\\
-E06 & Calcola l'area del triangolo ABC & b & \sigla{SVI} & 40\\
-E07 & Conferma l'area con un secondo metodo e confronta i risultati & b & \sigla{ARG} & 30\\
-}
-\registrogruppo{1}{retta\_analitica}{
-E08 & Imposta la parallela ad AB per C con lo stesso coefficiente angolare & c & \sigla{ANA} & 50\\
-E09 & Scrive la parallela e ne calcola l'intersezione con l'asse x & c & \sigla{SVI} & 60\\
-}
-\registrogruppo{2}{retta\_analitica}{
-E10 & Traduce la perpendicolarità nella condizione sui coefficienti angolari & intero & \sigla{ANA} & 50\\
-E11 & Risolve per k ed esamina il caso della retta verticale & intero & \sigla{SVI} & 80\\
-}
-\registrogruppo{3}{retta\_analitica}{
-E12 & Individua punto medio e coefficiente angolare perpendicolare per l'asse & intero & \sigla{ANA} & 50\\
-E13 & Scrive l'equazione dell'asse del segmento & intero & \sigla{SVI} & 90\\
-E14 & Verifica con un punto dell'asse l'equidistanza dagli estremi & intero & \sigla{ARG} & 50\\
-}
-\registrogruppo{4}{fasci\_rette}{
-E15 & Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione & intero & \sigla{ANA} & 60\\
-E16 & Determina centro, retta per il punto dato e parallela all'asse x & intero & \sigla{SVI} & 50\\
-E17 & Spiega perché la prima generatrice non è ottenibile per alcun k & intero & \sigla{ARG} & 50\\
-}
-\registrogruppo{Intero elaborato}{retta\_analitica}{
-E18 & Usa notazione, unità di misura e passaggi ordinati e leggibili & Intero elaborato & \sigla{COM} & 60\\
+\registroevidenze{
+E01 & Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati & 1a & \sigla{ANA} & retta\_analitica & 70\\
+E02 & Ricava l'equazione della retta AB & 1a & \sigla{SVI} & retta\_analitica & 40\\
+E03 & Calcola la lunghezza di AB con la formula della distanza & 1a & \sigla{SVI} & distanza\_punto\_retta & 40\\
+E04 & Riconosce l'altezza relativa ad AB come distanza di C dalla retta AB & 1b & \sigla{ANA} & distanza\_punto\_retta & 50\\
+E05 & Calcola la distanza di C dalla retta AB & 1b & \sigla{SVI} & distanza\_punto\_retta & 80\\
+E06 & Calcola l'area del triangolo ABC & 1b & \sigla{SVI} & distanza\_punto\_retta & 40\\
+E07 & Conferma l'area con un secondo metodo e confronta i risultati & 1b & \sigla{ARG} & distanza\_punto\_retta & 30\\
+E08 & Imposta la parallela ad AB per C con lo stesso coefficiente angolare & 1c & \sigla{ANA} & retta\_analitica & 50\\
+E09 & Scrive la parallela e ne calcola l'intersezione con l'asse x & 1c & \sigla{SVI} & retta\_analitica & 60\\
+E10 & Traduce la perpendicolarità nella condizione sui coefficienti angolari & 2 & \sigla{ANA} & retta\_analitica & 50\\
+E11 & Risolve per k ed esamina il caso della retta verticale & 2 & \sigla{SVI} & retta\_analitica & 80\\
+E12 & Individua punto medio e coefficiente angolare perpendicolare per l'asse & 3 & \sigla{ANA} & retta\_analitica & 50\\
+E13 & Scrive l'equazione dell'asse del segmento & 3 & \sigla{SVI} & retta\_analitica & 90\\
+E14 & Verifica con un punto dell'asse l'equidistanza dagli estremi & 3 & \sigla{ARG} & retta\_analitica & 50\\
+E15 & Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione & 4 & \sigla{ANA} & fasci\_rette & 60\\
+E16 & Determina centro, retta per il punto dato e parallela all'asse x & 4 & \sigla{SVI} & fasci\_rette & 50\\
+E17 & Spiega perché la prima generatrice non è ottenibile per alcun k & 4 & \sigla{ARG} & fasci\_rette & 50\\
+E18 & Usa notazione, unità di misura e passaggi ordinati e leggibili & Intero elaborato & \sigla{COM} & retta\_analitica & 60\\
 }
 \riepiloghi{\begin{tabular}{@{}lrrrrr@{}}\toprule
  & \hANA & \hSVI & \hARG & \hCOM & Tot\\\midrule
