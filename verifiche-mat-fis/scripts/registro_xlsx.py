@@ -51,10 +51,10 @@ GLOBALE, TRASVERSALE = "Intero elaborato", ("TRASVERSALE", "Competenze trasversa
 COLS = ["ID evidenza", "Esercizio", "Punto/gruppo", "Indicatore", "Sigla argomento", "Max",
         "Descrizione evidenza", "Nome completo argomento", "Livello", "Note utente"]
 COLS_OLD = [c for c in COLS if c != "Livello"]  # registri precedenti ai livelli: leggibili, da aggiornare
-# Ordine delle colonne nel foglio Excel: Esercizio, Indicatore, Argomento e Max adiacenti in quest'ordine (le percentuali
-# seguono Max, il punto segue le percentuali). COLS resta l'ordine dei campi del JSON; i fogli con l'ordine di COLS si leggono ancora.
-FOGLIO = ["ID evidenza", "Esercizio", "Indicatore", "Sigla argomento", "Max", "Punto/gruppo",
-          "Descrizione evidenza", "Nome completo argomento", "Livello", "Note utente"]
+# Ordine delle colonne nel foglio Excel: come COLS, con «Descrizione evidenza» subito dopo l'ID (le percentuali seguono Max).
+# COLS resta l'ordine dei campi del JSON; i fogli con l'ordine di COLS si leggono ancora.
+FOGLIO = ["ID evidenza", "Descrizione evidenza", "Esercizio", "Punto/gruppo", "Indicatore", "Sigla argomento", "Max",
+          "Nome completo argomento", "Livello", "Note utente"]
 
 # Livello 1/2/3 di difficoltà dell'evidenza; "A" = di accesso (svolgibile anche da chi non completa la richiesta).
 LIVELLI = ("1", "1A", "2", "2A", "3", "3A")
@@ -107,17 +107,18 @@ _HEADERS = [(pct, span, cols, _intestazione(cols, pct, span))
 def _format_sheet(ws, layout):
     ws.sheet_view.showGridLines = False
     ws.freeze_panes = "A2"
-    # Colonne: ID, Esercizio, Indicatore, Sigla, Max, %Es, %Ver, Punto, Desc(x4 merged/x1 flat), Nome, Livello, Note
+    # Colonne: ID, Desc(x4 merged/x1 flat), Esercizio, Punto, Indicatore, Sigla, Max, %Es, %Ver, Nome, Livello, Note
     if layout == "merged":
-        widths = [12, 12, 12, 16, 8, 8, 8, 20, 15, 15, 15, 15, 20, 8, 18]
+        widths = [12, 15, 15, 15, 15, 12, 20, 12, 16, 8, 8, 8, 20, 8, 18]
     else:
-        widths = [12, 12, 12, 16, 8, 8, 8, 20, 20, 20, 8, 18]
+        widths = [12, 20, 12, 20, 12, 16, 8, 8, 8, 20, 8, 18]
     for column, width in enumerate(widths, start=1):
         ws.column_dimensions[get_column_letter(column)].width = width
     edge = Side(style="hair", color=GRID)
     intestazione = [cell.value for cell in ws[1]]
     max_col, desc_col = intestazione.index("Max") + 1, intestazione.index("Descrizione evidenza") + 1
     pct_col_set = set(range(max_col + 1, max_col + 1 + N_PCT))  # le colonne percentuali seguono Max
+    CENTRATE = {"ID evidenza", "Esercizio", "Indicatore", "Max", "Livello", *PCT_COLS}
     for row in ws.iter_rows():
         is_header = row[0].row == 1
         for cell in row:
@@ -125,7 +126,7 @@ def _format_sheet(ws, layout):
             cell.font = Font(name="Open Sans", size=8, bold=is_header,
                              color=TEXT if is_header else MUTED)
             cell.alignment = Alignment(
-                horizontal="center" if cell.column in ({1, 2, 3, max_col} | pct_col_set) or ws.cell(1, cell.column).value == "Livello" else "left",
+                horizontal="center" if ws.cell(1, cell.column).value in CENTRATE else "left",
                 vertical="center",
                 wrap_text=True,
             )

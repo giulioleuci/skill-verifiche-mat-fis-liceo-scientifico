@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as d:
     c = run("check", str(d), "OK", "--classe", "medio"); assert c.returncode == 0 and "L1=20%" in c.stdout, c
     from openpyxl import load_workbook
     intestazione = [x.value for x in load_workbook(d / "registri/registro_OK.xlsx").active[1]]
-    i = intestazione.index("Esercizio"); assert intestazione[i:i + 4] == ["Esercizio", "Indicatore", "Sigla argomento", "Max"], intestazione
+    assert intestazione[:2] == ["ID evidenza", "Descrizione evidenza"] and "Esercizio" in intestazione[2:], intestazione
     # esercizio 2 con livello 3 ma senza 3A
     assert "esercizio 2: livello 3 senza evidenza 3A" in prova("e", base[:4] + [ev(5, 2, 150, "3")]).stderr
     # esercizio 1 con 2A ma senza evidenza 2 non di accesso

@@ -45,7 +45,7 @@ Generazione, formattazione scura (`#1C1C1C`), validazione e aggiornamento del re
 | `check NN_NOME V --classe …` | Valida schema, campi, totale 1000, 1–50 evidenze, livelli e quote; stampa i riepiloghi per esercizio, indicatore, sigla e livello. |
 | `update NN_NOME V --classe …` | Solo per aggiornamenti espliciti: conserva le note per ID e rifiuta eliminazioni di evidenze annotate o note in conflitto. |
 
-Campi del foglio, in quest'ordine: `ID evidenza`, `Esercizio`, `Indicatore`, `Sigla argomento`, `Max`, `% esercizio`, `% verifica`, `Punto/gruppo`, `Descrizione evidenza`, `Nome completo argomento`, `Livello`, `Note utente`. Le sigle degli argomenti devono essere quelle delle schede. La scrittura è atomica e i formati non riconosciuti sono rifiutati.
+Campi del foglio, in quest'ordine: `ID evidenza`, `Descrizione evidenza`, `Esercizio`, `Punto/gruppo`, `Indicatore`, `Sigla argomento`, `Max`, `% esercizio`, `% verifica`, `Nome completo argomento`, `Livello`, `Note utente`. Le sigle degli argomenti devono essere quelle delle schede. La scrittura è atomica e i formati non riconosciuti sono rifiutati.
 
 ### `correttore.py`
 

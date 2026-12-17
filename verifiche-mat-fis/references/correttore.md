@@ -85,7 +85,7 @@ COM valuta lo stesso errore ripetuto una volta per evidenza; nessuna detrazione 
 
 Prepara e mostra al docente `registri/registro_<V>.xlsx` (partendo da `registri/evidenze_<V>.json`), una riga per evidenza. In chat collega il file, mostra i riepiloghi di `check` per esercizio, indicatore e sigla, le modifiche e le scelte aperte. Offri la calibrazione Base come controllo facoltativo (§10). Campi:
 
-`ID evidenza`, `Esercizio`, `Indicatore`, `Sigla argomento`, `Max`, `% esercizio`, `% verifica`, `Punto/gruppo`, `Descrizione evidenza`, `Nome completo argomento`, `Livello`, `Note utente`. Nel foglio `Esercizio`, `Indicatore`, `Sigla argomento` (l'id dell'argomento) e `Max` sono adiacenti e in quest'ordine. Il JSON conserva l'ordine dei campi dello schema (`Punto/gruppo` dopo `Esercizio`): l'ordine delle colonne vale solo per il foglio Excel, e `check` e `update` leggono ancora i fogli con il vecchio ordine.
+`ID evidenza`, `Descrizione evidenza`, `Esercizio`, `Punto/gruppo`, `Indicatore`, `Sigla argomento`, `Max`, `% esercizio`, `% verifica`, `Nome completo argomento`, `Livello`, `Note utente`. Nel foglio `Descrizione evidenza` è subito dopo l'ID; il JSON conserva l'ordine dei campi dello schema (`Descrizione evidenza` dopo `Max`). `check` e `update` leggono ancora i fogli con l'ordine dello schema.
 
 Le colonne `% esercizio` e `% verifica` sono calcolate dallo script e non fanno parte dello schema JSON: mostrano, per ogni evidenza, la percentuale del suo `Max` rispetto al totale dell'esercizio e rispetto al totale della verifica (1000), arrotondate all'intero più vicino. Sono puramente indicative: la somma delle percentuali può non fare 100.
 

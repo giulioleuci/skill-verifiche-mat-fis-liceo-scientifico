@@ -12,13 +12,13 @@
       }
     },
     "E05": {
-      "Max": {
-        "prima": 80,
-        "dopo": 90
-      },
       "Descrizione evidenza": {
         "prima": "Calcola la distanza di C dalla retta AB",
         "dopo": "Calcola distanza di C da AB e area del triangolo ABC"
+      },
+      "Max": {
+        "prima": 80,
+        "dopo": 90
       },
       "Note utente": {
         "prima": "Ammesso anche il risultato approssimato 5,06 se compare la forma esatta.",
@@ -26,6 +26,14 @@
       }
     },
     "E06": {
+      "Descrizione evidenza": {
+        "prima": "Calcola l'area del triangolo ABC",
+        "dopo": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare"
+      },
+      "Punto/gruppo": {
+        "prima": "b",
+        "dopo": "c"
+      },
       "Indicatore": {
         "prima": "SVI",
         "dopo": "ANA"
@@ -38,14 +46,6 @@
         "prima": 40,
         "dopo": 60
       },
-      "Punto/gruppo": {
-        "prima": "b",
-        "dopo": "c"
-      },
-      "Descrizione evidenza": {
-        "prima": "Calcola l'area del triangolo ABC",
-        "dopo": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare"
-      },
       "Nome completo argomento": {
         "prima": "Distanza punto-retta e semipiani",
         "dopo": "Retta"
@@ -56,6 +56,14 @@
       }
     },
     "E07": {
+      "Descrizione evidenza": {
+        "prima": "Conferma l'area con un secondo metodo e confronta i risultati",
+        "dopo": "Scrive la parallela e ne calcola l'intersezione con l'asse x"
+      },
+      "Punto/gruppo": {
+        "prima": "b",
+        "dopo": "c"
+      },
       "Indicatore": {
         "prima": "ARG",
         "dopo": "SVI"
@@ -68,56 +76,52 @@
         "prima": 30,
         "dopo": 70
       },
-      "Punto/gruppo": {
-        "prima": "b",
-        "dopo": "c"
-      },
-      "Descrizione evidenza": {
-        "prima": "Conferma l'area con un secondo metodo e confronta i risultati",
-        "dopo": "Scrive la parallela e ne calcola l'intersezione con l'asse x"
-      },
       "Nome completo argomento": {
         "prima": "Distanza punto-retta e semipiani",
         "dopo": "Retta"
       }
     },
     "E08": {
+      "Descrizione evidenza": {
+        "prima": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare",
+        "dopo": "Traduce la perpendicolarità nella condizione sui coefficienti angolari"
+      },
       "Esercizio": {
         "prima": 1,
         "dopo": 2
+      },
+      "Punto/gruppo": {
+        "prima": "c",
+        "dopo": "intero"
       },
       "Max": {
         "prima": 50,
         "dopo": 60
-      },
-      "Punto/gruppo": {
-        "prima": "c",
-        "dopo": "intero"
-      },
-      "Descrizione evidenza": {
-        "prima": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare",
-        "dopo": "Traduce la perpendicolarità nella condizione sui coefficienti angolari"
       }
     },
     "E09": {
+      "Descrizione evidenza": {
+        "prima": "Scrive la parallela e ne calcola l'intersezione con l'asse x",
+        "dopo": "Risolve per k ed esamina il caso della retta verticale"
+      },
       "Esercizio": {
         "prima": 1,
         "dopo": 2
       },
-      "Max": {
-        "prima": 60,
-        "dopo": 70
-      },
       "Punto/gruppo": {
         "prima": "c",
         "dopo": "intero"
       },
-      "Descrizione evidenza": {
-        "prima": "Scrive la parallela e ne calcola l'intersezione con l'asse x",
-        "dopo": "Risolve per k ed esamina il caso della retta verticale"
+      "Max": {
+        "prima": 60,
+        "dopo": 70
       }
     },
     "E10": {
+      "Descrizione evidenza": {
+        "prima": "Traduce la perpendicolarità nella condizione sui coefficienti angolari",
+        "dopo": "Individua punto medio e coefficiente angolare perpendicolare per l'asse"
+      },
       "Esercizio": {
         "prima": 2,
         "dopo": 3
@@ -125,13 +129,13 @@
       "Max": {
         "prima": 50,
         "dopo": 60
-      },
-      "Descrizione evidenza": {
-        "prima": "Traduce la perpendicolarità nella condizione sui coefficienti angolari",
-        "dopo": "Individua punto medio e coefficiente angolare perpendicolare per l'asse"
       }
     },
     "E11": {
+      "Descrizione evidenza": {
+        "prima": "Risolve per k ed esamina il caso della retta verticale",
+        "dopo": "Scrive l'equazione dell'asse del segmento"
+      },
       "Esercizio": {
         "prima": 2,
         "dopo": 3
@@ -139,13 +143,13 @@
       "Max": {
         "prima": 80,
         "dopo": 100
-      },
-      "Descrizione evidenza": {
-        "prima": "Risolve per k ed esamina il caso della retta verticale",
-        "dopo": "Scrive l'equazione dell'asse del segmento"
       }
     },
     "E12": {
+      "Descrizione evidenza": {
+        "prima": "Individua punto medio e coefficiente angolare perpendicolare per l'asse",
+        "dopo": "Verifica con un punto dell'asse l'equidistanza dagli estremi"
+      },
       "Indicatore": {
         "prima": "ANA",
         "dopo": "ARG"
@@ -154,16 +158,16 @@
         "prima": 50,
         "dopo": 80
       },
-      "Descrizione evidenza": {
-        "prima": "Individua punto medio e coefficiente angolare perpendicolare per l'asse",
-        "dopo": "Verifica con un punto dell'asse l'equidistanza dagli estremi"
-      },
       "Livello": {
         "prima": "2A",
         "dopo": "2"
       }
     },
     "E13": {
+      "Descrizione evidenza": {
+        "prima": "Scrive l'equazione dell'asse del segmento",
+        "dopo": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione"
+      },
       "Esercizio": {
         "prima": 3,
         "dopo": 4
@@ -180,10 +184,6 @@
         "prima": 90,
         "dopo": 70
       },
-      "Descrizione evidenza": {
-        "prima": "Scrive l'equazione dell'asse del segmento",
-        "dopo": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione"
-      },
       "Nome completo argomento": {
         "prima": "Retta",
         "dopo": "Fasci di rette"
@@ -194,6 +194,10 @@
       }
     },
     "E14": {
+      "Descrizione evidenza": {
+        "prima": "Verifica con un punto dell'asse l'equidistanza dagli estremi",
+        "dopo": "Determina centro, retta per il punto dato e parallela all'asse x"
+      },
       "Esercizio": {
         "prima": 3,
         "dopo": 4
@@ -210,10 +214,6 @@
         "prima": 50,
         "dopo": 80
       },
-      "Descrizione evidenza": {
-        "prima": "Verifica con un punto dell'asse l'equidistanza dagli estremi",
-        "dopo": "Determina centro, retta per il punto dato e parallela all'asse x"
-      },
       "Nome completo argomento": {
         "prima": "Retta",
         "dopo": "Fasci di rette"
@@ -224,8 +224,16 @@
       }
     },
     "E15": {
+      "Descrizione evidenza": {
+        "prima": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione",
+        "dopo": "Usa notazione, unità di misura e passaggi ordinati e leggibili"
+      },
       "Esercizio": {
         "prima": 4,
+        "dopo": "Intero elaborato"
+      },
+      "Punto/gruppo": {
+        "prima": "intero",
         "dopo": "Intero elaborato"
       },
       "Indicatore": {
@@ -239,14 +247,6 @@
       "Max": {
         "prima": 60,
         "dopo": 50
-      },
-      "Punto/gruppo": {
-        "prima": "intero",
-        "dopo": "Intero elaborato"
-      },
-      "Descrizione evidenza": {
-        "prima": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione",
-        "dopo": "Usa notazione, unità di misura e passaggi ordinati e leggibili"
       },
       "Nome completo argomento": {
         "prima": "Fasci di rette",
