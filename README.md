@@ -1,96 +1,163 @@
 # verifiche-mat-fis
 
-Skill per assistere docenti della scuola secondaria di secondo grado (in particolare del liceo scientifico) nella progettazione, stesura e correzione di verifiche scritte di matematica, fisica e laboratorio di fisica.
+Skill per assistenti IA (Claude, Codex, OpenCode e compatibili) che aiuta i docenti della scuola secondaria di secondo grado, in particolare del liceo scientifico, a **progettare, scrivere, compilare e correggere** le verifiche di **matematica, fisica e laboratorio di fisica** (classi 1ª–5ª).
 
-Supporta la creazione di verifiche standard, varianti di fila (Fila A/B), prove di recupero con griglia dedicata, prove adattate (BES/DSA e tempi ridotti), correttori con evidenze e punteggi su scala 1000, generazione di sorgenti LaTeX e registri Excel.
+La skill non sostituisce il docente: propone, calcola e compone, ma ogni documento nasce da una scaletta o da un registro che il docente approva esplicitamente, e **punteggi e voti degli alunni restano sempre al docente**.
 
-Per grafici, planimetrie e illustrazioni dei problemi di realtà, la [guida alle figure](verifiche-mat-fis/references/figure.md) usa TikZ e PGFPlots e prevede l'esportazione locale con Inkscape o Matplotlib.
+## Obiettivo
+
+Ridurre il tempo di preparazione e correzione senza perdere controllo didattico:
+
+- prove coerenti con il programma svolto, il livello della classe e le difficoltà attese;
+- correttori con evidenze osservabili e punteggi su scala 1000, già pronti per la correzione;
+- calcoli verificati da script, non scritti a mano dal modello;
+- feedback utile agli alunni e statistiche oggettive per la classe;
+- rispetto della normativa sull'uso dell'IA a scuola (DM MIM n. 215/2026).
+
+## Che cosa produce
+
+| Prodotto | Formato |
+|---|---|
+| Verifiche scritte di matematica, fisica, laboratorio e prove miste | PDF e sorgente LaTeX, monocromatico, anonimo, pronto da fotocopiare |
+| Varianti ordinarie equivalenti (Fila A/B), prove per assenti | PDF e LaTeX |
+| Prove adattate (BES/DSA, tempi ridotti) con formulario o mappa | PDF e LaTeX, anche OpenDyslexic |
+| Prove di recupero con griglia NR/PR/R e recuperi personalizzati da 90 minuti | PDF e LaTeX |
+| Registro delle evidenze (1–50 evidenze, totale 1000, indicatori ANA/SVI/ARG/COM, livelli 1/2/3 e accessi) | Excel `.xlsx` |
+| Correttore del docente e svolgimento per gli studenti (su richiesta) | PDF e LaTeX |
+| Quiz a scelta multipla randomizzati con foglio risposte a cerchi, chiavi e correzione da scansione | PDF, Excel |
+| Feedback descrittivo per alunno sugli elaborati scansionati, senza punteggi né voti | Schede PDF e fascicolo |
+| Statistiche anonime (difficoltà, discriminazione, affidabilità, distrattori), storico e report di classe | Markdown, CSV, Excel |
+| Analisi per alunno del registro online e file degli insufficienti | Excel |
+
+## Come funziona in breve
+
+1. **Dai un comando** all'assistente in linguaggio naturale, per esempio *«nuova-verifica di fisica per la 4ª, urti e quantità di moto, 90 minuti»*.
+2. L'assistente **raccoglie in un turno** i dati mancanti (argomenti svolti, livello della classe, supporti, struttura).
+3. Ti mostra la **scaletta**; tu la approvi; l'assistente genera il PDF dopo averne verificato i calcoli con Python.
+4. Per il **correttore** costruisce il registro delle evidenze in Excel; tu lo rivedi e lo approvi; poi viene composto il correttore.
+5. Tutti i file stanno in una **cartella numerata** `NN_NOME` nella radice che scegli tu, mai dentro la skill.
+
+Esempi di richieste:
+
+> *«Fammi una verifica di matematica per la 3ª sulle disequazioni, 100 minuti, livello medio.»*
+> *«varianti: Fila B per gli assenti della verifica 01.»*
+> *«correttore per la versione A.»*
+> *«quiz-domande sulla cinematica per la 1ª, 20 domande, 4 alternative.»*
+> *«analisi-registro del file 3A_MAT.»*
+
+## Comandi
+
+Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output e guide in [docs/comandi.md](docs/comandi.md).
+
+| Comando | Scopo | Guida |
+|---|---|---|
+| `nuova-verifica` | Scaletta da approvare e prova | [generatore.md](verifiche-mat-fis/references/generatore.md) |
+| `varianti` | Varianti ordinarie, per assenti, ridotte e adattate | [generatore.md](verifiche-mat-fis/references/generatore.md) |
+| `recupero` | Prova mirata con griglia NR/PR/R | [generatore.md](verifiche-mat-fis/references/generatore.md) |
+| `correttore` | Evidenze e registro Excel | [correttore.md](verifiche-mat-fis/references/correttore.md) |
+| `genera-correttore` | Correttore dal registro approvato; svolgimento su richiesta | [correttore.md](verifiche-mat-fis/references/correttore.md) |
+| `rigenera-correttore` | Aggiornamento dopo modifiche al registro | [correttore.md](verifiche-mat-fis/references/correttore.md) |
+| `stato`, `confronta`, `copertura` | Approvazioni, confronto fra registri, matrice di copertura | [progetto.md](verifiche-mat-fis/references/progetto.md) |
+| `verifica-calcoli`, `risultati-correttore` | Script sympy a due vie; numeri e grafici con `\ris{chiave}` | [calcoli.md](verifiche-mat-fis/references/calcoli.md) |
+| `cartelle` | Cartelle `NN_NOME`: creazione, elenco, verifica, migrazione | [cartelle.md](verifiche-mat-fis/references/cartelle.md) |
+| `compila` | Compilazione LaTeX in locale con controllo del PDF | [latex.md](verifiche-mat-fis/references/latex.md) |
+| `quiz-domande` | Intervista, scaletta e `domande.xlsx` con anteprima | [quiz_domande.md](verifiche-mat-fis/references/quiz_domande.md) |
+| `banca-domande` | Banca con difficoltà misurata e composizione di quiz | [quiz_domande.md](verifiche-mat-fis/references/quiz_domande.md#5-banca-delle-domande) |
+| `quiz` | Varianti randomizzate, foglio risposte, chiavi | [quiz.md](verifiche-mat-fis/references/quiz.md) |
+| `correggi-quiz` | Lettura delle scansioni, revisione nel browser, correzione e statistiche | [quiz.md](verifiche-mat-fis/references/quiz.md#5-correzione-e-statistiche) |
+| `correggi` | Feedback descrittivo per alunno, **nessun punteggio né voto** | [correzione.md](verifiche-mat-fis/references/correzione.md) |
+| `importa-punteggi` | Totali, voti e statistiche dai punteggi decisi dal docente | [statistiche.md](verifiche-mat-fis/references/statistiche.md#2-importa-punteggi) |
+| `statistiche` | Lettura delle statistiche anonime | [statistiche.md](verifiche-mat-fis/references/statistiche.md) |
+| `chiudi-prova`, `report-classe` | Storico e sintesi anonima di classe | [statistiche.md](verifiche-mat-fis/references/statistiche.md#3-chiudi-prova-e-report-classe) |
+| `analisi-registro` | Analisi per alunno del CSV anonimo del registro online | [analisi_registro.md](verifiche-mat-fis/references/analisi_registro.md) |
+| `recupero-personalizzato` | Prove di recupero da 90 minuti per gruppo di argomenti | [analisi_registro.md](verifiche-mat-fis/references/analisi_registro.md#4-recupero-personalizzato) |
+| `aiuto` | Comandi pertinenti; sintesi stampabile su richiesta | [SKILL.md](verifiche-mat-fis/SKILL.md) |
+
+## Regole di progetto
+
+- **Approvazione prima del TeX.** La scaletta approvata precede la prova; il registro approvato precede il correttore. Le prove adattate hanno un'approvazione distinta, dopo lo standard e le varianti ordinarie. Le approvazioni sono legate all'impronta del file: se il file cambia, serve una nuova conferma.
+- **Evidenze e punteggi.** Da 1 a 50 evidenze per versione, massimi interi positivi, somma esattamente 1000. Ogni evidenza ha un indicatore (ANA, SVI, ARG, COM), una sigla di argomento delle schede e un livello (`1`, `1A`, `2`, `2A`, `3`, `3A`). Regole in [docs/valutazione.md](docs/valutazione.md).
+- **Livello della classe.** Basso, medio o alto: sempre chiesto, mai presunto. Fissa le quote dei livelli di difficoltà.
+- **Calcoli verificati.** Ogni numero di una traccia, di un correttore o di un quiz viene da uno script Python con controllo a due vie.
+- **Prove anonime.** Le prove degli studenti sono monocromatiche, senza soluzioni, fila o titolo. Colori e barre dei punteggi stanno solo nel correttore del docente.
+- **Nessun punteggio dall'assistente.** L'assistente non assegna né stima punteggi, percentuali, livelli o voti agli elaborati. I voti vengono da software deterministico (`quiz.py`, `importa.py`) a partire da risposte univoche o da punteggi decisi dal docente.
+
+## Privacy e uso dell'IA a scuola
+
+La skill tiene conto del DM MIM n. 215 del 6 novembre 2026 e del relativo Allegato tecnico. In sintesi: nei prompt non vanno dati personali degli studenti; per `correggi` il docente **oscura i nomi** dalle scansioni e usa codici (`S01`); le prove adattate non indicano alunno né diagnosi; gli script locali (`quiz.py`, `fascicolo.py`, `importa.py`) lavorano sul tuo computer senza inviare nulla all'esterno. Prima dell'uso verifica con il dirigente scolastico e il DPO che lo strumento IA sia autorizzato dalla scuola. Regole complete in [docs/privacy.md](docs/privacy.md).
 
 ## Requisiti
 
-- **Sistema operativo**: il codice è scritto e testato solo su Linux. Usa `bash`, `pdflatex`, `pdfinfo`, `pdftoppm` e `pdfunite` (poppler-utils); su macOS e Windows non è verificato.
-- Un ambiente compatibile con le skill di agenti (Claude, Codex, OpenCode, Antigravity, ecc.).
-- Python 3.9+ con i moduli `openpyxl` e `sympy`:
+- **Sistema operativo**: il codice è scritto e testato solo su Linux (`bash`, `pdflatex`, `pdfinfo`, `pdftoppm`, `pdfunite`, `pdftotext`, `latexmk`). Su macOS e Windows non è verificato.
+- Un assistente compatibile con le skill (Claude, Codex, OpenCode, Antigravity, …).
+- **Python 3.9+** con `openpyxl`, `opencv-python-headless`, `numpy`, `sympy`:
   ```bash
   python3 -m pip install -r verifiche-mat-fis/requirements.txt
   ```
-- Una distribuzione LaTeX (come TeX Live) con `pdflatex` (oppure `xelatex`/`lualatex` se si usa OpenDyslexic) e i pacchetti `exam`, `newpxtext`, `newpxmath`, `siunitx`, `physics`, `tcolorbox`, `tikz`, `pgfplots`.
-- Per i comandi locali di compilazione servono anche `latexmk` e `pdftotext` (Poppler).
+- **LaTeX** (per esempio TeX Live) con `pdflatex` (oppure `xelatex`/`lualatex` per OpenDyslexic) e i pacchetti `exam`, `newpxtext`, `newpxmath`, `siunitx`, `physics`, `tcolorbox`, `tikz`, `pgfplots`; per i quiz anche `qrcode`; per i fascicoli `pdfpages`.
 
 ## Installazione
 
-Esegui lo script dalla radice del repository:
+Dalla radice del repository:
 
 ```bash
 ./installa-verifiche-mat-fis.sh
 ```
-
-Senza argomenti, lo script installa o aggiorna la skill nei percorsi standard dell'utente (`~/.claude/skills`, `~/.codex/skills`, `~/.config/opencode/skills`, `~/.agents/skills`).
-
-Opzioni disponibili:
-- `--dest <cartella>`: specifica una cartella di installazione personalizzata.
-- `install`: installa solo se la cartella di destinazione e' vuota.
-- `update`: aggiorna solo installazioni gia' presenti.
-- `--plugin`: prepara il pacchetto plugin e l'archivio ZIP distributivo.
-
-In alternativa puoi copiare la cartella `verifiche-mat-fis/` direttamente nella directory delle skill del tuo assistente.
-
-## Verifiche e correttori da terminale
-
-Per una verifica breve di terza sulla retta, `rette.py` genera scaletta, prova, varianti, evidenze e correttore in locale dopo le approvazioni del docente. `compila.py` compila le prove già scritte e genera i PDF dei correttori da registro approvato e soluzione strutturata. Vedi la [guida al flusso parametrico](verifiche-mat-fis/references/generatore.md#verifica-parametrica-sulle-rette) e l’[esempio completo](esempi/radice/17_RETTE_PARAMETRICHE).
-
-## Comandi per l'assistente
-
-I comandi seguenti vanno indicati nelle richieste all'assistente (non sono comandi da eseguire nel terminale):
-
-| Comando | Descrizione | Riferimento |
-|---|---|---|
-| `nuova-verifica` | Prepara la scaletta da approvare e genera la prova dopo la conferma | [references/generatore.md](verifiche-mat-fis/references/generatore.md) |
-| `varianti` | Crea varianti ordinarie equivalenti (Fila A, B, ecc.) | [references/generatore.md](verifiche-mat-fis/references/generatore.md) |
-| `recupero` | Genera una prova mirata con griglia di recupero (NR/PR/R) | [references/generatore.md](verifiche-mat-fis/references/generatore.md) |
-| `correttore` | Ricava evidenze e compila il registro Excel della prova | [references/correttore.md](verifiche-mat-fis/references/correttore.md) |
-| `genera-correttore` | Compila il correttore dal registro approvato. Su richiesta produce anche lo svolgimento | [references/correttore.md](verifiche-mat-fis/references/correttore.md) |
-| `rigenera-correttore`| Aggiorna il correttore recependo modifiche al registro Excel | [references/correttore.md](verifiche-mat-fis/references/correttore.md) |
-| `stato`, `confronta`, `copertura` | Gestisce lo stato delle revisioni e la matrice di copertura | [references/progetto.md](verifiche-mat-fis/references/progetto.md) |
-| `verifica-calcoli`, `risultati-correttore` | Script Python con ricette sympy per verificare ogni passaggio; numeri e grafici del correttore inseriti da `risultati.json` con `\ris{chiave}` e controllati dal lint | [references/calcoli.md](verifiche-mat-fis/references/calcoli.md) |
-| `quiz` | Quiz a scelta multipla da Excel: varianti randomizzate, griglia sul foglio, chiavi | [references/quiz.md](verifiche-mat-fis/references/quiz.md) |
-| `correggi` | Feedback sugli elaborati scansionati: scheda per alunno con cosa è giusto o sbagliato, punti di forza e deboli, strategie di miglioramento. **Nessun punteggio né voto** | [references/correzione.md](verifiche-mat-fis/references/correzione.md) |
-| `correggi-quiz` | Corregge i quiz (risposta univoca, calcolo deterministico) e produce statistiche (studenti, domande, distrattori, classe, affidabilità) | [references/quiz.md](verifiche-mat-fis/references/quiz.md) |
-| `quiz-domande` | Scaletta, `domande.xlsx` validato e anteprima PDF per l’approvazione | [references/quiz_domande.md](verifiche-mat-fis/references/quiz_domande.md) |
-| `cartelle` | Cartella numerata `NN_NOME` per ogni prova o quiz, scelta dal docente | [references/cartelle.md](verifiche-mat-fis/references/cartelle.md) |
-| `statistiche`, `importa-punteggi` | Statistiche oggettive per evidenza, domanda, indicatore, argomento; totali, voti e statistiche dai punteggi decisi dal docente (una colonna per alunno) | [references/statistiche.md](verifiche-mat-fis/references/statistiche.md) |
-| `analisi-registro`, `recupero-personalizzato` | Analisi per alunno del CSV anonimo di un registro online (voto medio, forza, debolezza, consigli, argomenti da recuperare), file dei soli insufficienti (≤ 5,75) e recuperi di 90 minuti per gruppo di argomenti | [references/analisi_registro.md](verifiche-mat-fis/references/analisi_registro.md) |
-| `chiudi-prova`, `report-classe` | Storico delle prove e sintesi anonima di classe | [references/statistiche.md](verifiche-mat-fis/references/statistiche.md#3-chiudi-prova-e-report-classe) |
-| `banca-domande` | Banca delle domande con difficoltà misurata | [references/quiz_domande.md](verifiche-mat-fis/references/quiz_domande.md#5-banca-delle-domande) |
-| `compila` | Compila i file LaTeX verificando pacchetti e testo estratto | [references/latex.md](verifiche-mat-fis/references/latex.md) |
-| `aiuto` | Mostra i comandi pertinenti al contesto | [SKILL.md](verifiche-mat-fis/SKILL.md) |
+Senza argomenti installa o aggiorna la skill in `~/.claude/skills`, `~/.codex/skills`, `~/.config/opencode/skills`, `~/.agents/skills`. Opzioni: `--dest <cartella>`, `install` (solo se la destinazione è vuota), `update` (solo installazioni presenti), `--plugin` (pacchetto plugin e ZIP). In alternativa copia la cartella `verifiche-mat-fis/` nella directory delle skill del tuo assistente. Dettagli in [docs/sviluppo.md](docs/sviluppo.md#5-installazione-e-pacchetto-plugin).
 
 ## Struttura del repository
 
-- `verifiche-mat-fis/SKILL.md`: definizione delle regole, dei vincoli e dei flussi della skill.
-- `verifiche-mat-fis/scripts/registro_xlsx.py`: utility per la creazione e validazione del registro evidenze Excel (foglio .xlsx con sfondo scuro `#1C1C1C`, indicatori ANA/SVI/ARG/COM (o, su richiesta, le griglie d'esame con `--griglia`), punteggio totale 1000 e colonne con percentuali per esercizio e complessive).
-- `verifiche-mat-fis/scripts/correttore.py`: compone il correttore dal registro approvato e riusa i passaggi nello svolgimento richiesto.
-- `verifiche-mat-fis/scripts/fascicolo.py`: compila le schede da feedback descrittivo e unisce i PDF.
-- `verifiche-mat-fis/scripts/registro_online.py`: analisi del registro online per alunno, file degli insufficienti e gruppi di recupero.
-- `verifiche-mat-fis/scripts/progetto.py`: utility per il tracciamento del ciclo di vita del progetto, delle approvazioni e delle revisioni.
-- `verifiche-mat-fis/scripts/quiz.py`: generazione (`genera`), lettura dei fogli scansionati (`leggi`), revisione nel browser delle letture (`rivedi`) e correzione con statistiche (`correggi`) dei quiz a scelta multipla; `test_quiz.py` ne verifica il flusso. Adattato da [multiple-choice-randomizer-latex](https://github.com/giulioleuci/multiple-choice-randomizer-latex) (GPL-3.0).
-- `verifiche-mat-fis/assets/`: modelli LaTeX per le prove, i correttori docenti e gli svolgimenti studenti.
-- `verifiche-mat-fis/references/`: criteri disciplinari, schede argomenti per classe (1ª–5ª) e guide operative.
-- `esempi/`: flussi completi di esempio per ogni comando (prove, registri, correttori, quiz, scansioni di alunni fittizi scritte a mano e correzioni); si rigenerano con `python3 esempi/genera_esempi.py`, mappa in `esempi/README.md`.
+```
+README.md  AGENTS.md  CLAUDE.md   panoramica, regole per gli agenti (stesso contenuto in AGENTS.md e CLAUDE.md)
+docs/                             documentazione di dettaglio
+installa-verifiche-mat-fis.sh     installatore
+esempio.csv                       tracciato di esempio del CSV del registro online
+verifiche-mat-fis/                sorgente unico della skill
+  SKILL.md                        ingresso per l'agente: comandi, vincoli, flussi
+  references/                     guide operative, criteri, griglie, schede per materia e anno
+  assets/                         template LaTeX, figure, editor del browser per i quiz
+  scripts/                        utility Python e test
+esempi/                           flussi completi con alunni fittizi per ogni comando
+```
 
-## Privacy e uso dell'IA a scuola
+## Documentazione di supporto
 
-La skill tiene conto del DM MIM n. 215 del 6 novembre 2026 e del relativo Allegato tecnico (parere favorevole del Garante n. 787 del 22 ottobre 2026): nei prompt non vanno mai dati personali degli studenti, nemmeno indiretti (nomi, iniziali, foto, diagnosi, BES/DSA/PDP/PEI, rendimento di un singolo alunno riconoscibile).
+| Documento | Contenuto |
+|---|---|
+| [docs/architettura.md](docs/architettura.md) | Livelli della skill, albero dei file, guide, script, template, schema delle cartelle `NN_NOME`, progetto e approvazioni. |
+| [docs/comandi.md](docs/comandi.md) | Ogni comando: scopo, domande, passaggi, output, guida di riferimento. |
+| [docs/flussi.md](docs/flussi.md) | Percorsi completi (verifica, varianti, recupero, quiz, correzione, registro online, rette parametriche) con i punti di approvazione. |
+| [docs/script.md](docs/script.md) | Riferimento degli script e dei moduli di calcolo, opzioni e test. |
+| [docs/valutazione.md](docs/valutazione.md) | Evidenze, indicatori, livelli 1/2/3 e accessi, griglie, conversione in voto, quiz. |
+| [docs/privacy.md](docs/privacy.md) | Privacy, DM MIM 215/2026, divieto di punteggi dall'assistente. |
+| [docs/sviluppo.md](docs/sviluppo.md) | Ambiente, test, esempi, installazione, documentazione da tenere allineata, convenzioni. |
+| [esempi/README.md](esempi/README.md) | Mappa comando → esempio e opzione → esempio; [limiti noti](esempi/LIMITI.md). |
 
-- **Oscura i nomi dalle scansioni prima di lanciare la skill.** Nel comando `correggi` l'assistente guarda gli elaborati scansionati o fotografati: le immagini sono inviate al modello come prompt. Per rispettare la normativa vigente, **oscura manualmente i nomi** (intestazione e ogni altro punto in cui compaiono) e rinomina i file con un codice (`S01.pdf`, `S01_1.jpg`). Conserva la tabella codice → alunno solo tu, fuori dalla cartella della prova, e riassocia i nomi a correzione finita. Un codice non rende anonimi i dati: resta un dato personale.
-- **Nessun obbligo di oscurare per `quiz.py leggi`, `rivedi`, `correggi` e per gli script locali** (`fascicolo.py`, `importa.py`): le scansioni dei quiz sono lette con OpenCV sul tuo computer e l'editor funziona su `127.0.0.1`, senza inviare nulla all'esterno. I nomi sono ammessi solo se l'assistente non apre, non mostra e non stampa quei file; l'assistente lavora sulle statistiche anonime in `statistiche/`. Se gli serve vedere un foglio, oscura prima i nomi.
-- **Prove adattate**: non indicare all'assistente per quale alunno è la versione né la diagnosi; descrivi i bisogni in modo generico.
-- **Nessun punteggio né voto dall'assistente**: l'Allegato classifica come ad alto rischio i sistemi che valutano compiti validi per il voto finale. Nel comando `correggi` l'assistente descrive soltanto che cosa l'alunno ha fatto bene e male, i punti di forza e deboli e come migliorare; non assegna né stima punteggi, percentuali, livelli o voti. Punteggi e voti li decidi tu; i totali e il voto in decimi li calcola un software deterministico (`importa-punteggi` sul tuo file Excel; i quiz a risposta univoca con `quiz.py`). La skill non va usata per ammissioni, orientamento, comportamento né per dedurre emozioni o personalità.
-- **Strumento IA**: la skill non rende conforme l'assistente che la esegue. Prima dell'uso verifica con il dirigente scolastico e il DPO che lo strumento sia autorizzato dalla scuola (dichiarazione di conformità del fornitore, nessun addestramento su prompt e risposte, dati nello Spazio economico europeo, cancellazione a fine anno, informativa agli utenti).
+Le guide operative per l'agente sono in [`verifiche-mat-fis/references/`](verifiche-mat-fis/references); le schede degli argomenti in [`references/schede/`](verifiche-mat-fis/references/schede).
 
-## Regole principali di progettazione
+## Esempi
 
-- **Approvazione dei file**. L’assistente mostra la scaletta o il registro completo, riepiloga le decisioni aperte e genera il sorgente LaTeX dopo la conferma esplicita della revisione.
-- **Evidenze e punteggi**: ogni prova include da 1 a 50 evidenze. I punteggi sono numeri interi positivi con somma totale pari a 1000, con qualsiasi granularita' scelta dal docente (non c'e' alcun vincolo che siano multipli di 5).
-- **Registro Excel**: include le colonne calcolate `% esercizio` e `% verifica` per mostrare il peso relativo di ciascuna evidenza.
-- **Prove adattate**: derivano sempre dalla prova standard approvata, preservando livello di difficolta' e profondita' concettuale.
+La cartella [`esempi/`](esempi/README.md) contiene un flusso completo per ogni comando e opzione, con file generati dagli script reali e scansioni simulate di alunni fittizi (matematica, fisica, laboratorio, griglie d'esame, quiz con e senza indicatori, importazione, registro online, recuperi). Si rigenera con:
+
+```bash
+python3 esempi/genera_esempi.py
+```
+
+## Verifiche automatiche
+
+```bash
+python3 verifiche-mat-fis/scripts/test_livelli.py
+python3 verifiche-mat-fis/scripts/test_quiz.py
+python3 verifiche-mat-fis/scripts/test_correzione.py
+python3 verifiche-mat-fis/scripts/test_statistiche.py
+python3 verifiche-mat-fis/scripts/test_registro_online.py
+python3 verifiche-mat-fis/scripts/test_calcoli.py
+```
+
+## Manutenzione della documentazione
+
+README, `docs/`, `AGENTS.md`, `CLAUDE.md`, `SKILL.md` ed `esempi/README.md` vanno aggiornati a ogni modifica della struttura della skill (file, comandi, opzioni, schemi, regole). Elenco e criteri in [docs/sviluppo.md §6](docs/sviluppo.md#6-documentazione-da-tenere-allineata).
+
+## Licenza e provenienza
+
+`verifiche-mat-fis/scripts/quiz.py` è adattato da [multiple-choice-randomizer-latex](https://github.com/giulioleuci/multiple-choice-randomizer-latex) (GPL-3.0).

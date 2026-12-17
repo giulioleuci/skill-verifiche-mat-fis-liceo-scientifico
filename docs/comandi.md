@@ -1,0 +1,326 @@
+# Comandi della skill
+
+I comandi si danno **all'assistente** in linguaggio naturale, nominando il comando o descrivendo l'obiettivo («fammi una nuova verifica di fisica per la 4ª»). Non sono comandi da terminale: l'assistente li traduce in passaggi e, quando serve, lancia gli [script](script.md). Per ogni comando questo documento indica a che cosa serve, che cosa l'assistente chiede, che cosa produce e dove, e quale guida regola il flusso.
+
+Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architettura §6](architettura.md#6-cartelle-di-lavoro-del-docente)); `<V>` è l'ID della versione (`A`, `B`, `ASS`, `REC`, `A_TEMPO`…). I flussi completi che combinano più comandi sono in [flussi.md](flussi.md).
+
+## Indice
+
+| Famiglia | Comandi |
+|---|---|
+| Progettare la prova | [`nuova-verifica`](#nuova-verifica) · [`varianti`](#varianti) · [`recupero`](#recupero) |
+| Correttore e registro | [`correttore`](#correttore) · [`genera-correttore`](#genera-correttore) · [`rigenera-correttore`](#rigenera-correttore) |
+| Controllo del progetto | [`stato`, `confronta`, `copertura`](#stato-confronta-copertura) · [`verifica-calcoli`, `risultati-correttore`](#verifica-calcoli-risultati-correttore) · [`compila`](#compila) · [`cartelle`](#cartelle) |
+| Quiz | [`quiz-domande`](#quiz-domande) · [`banca-domande`](#banca-domande) · [`quiz`](#quiz) · [`correggi-quiz`](#correggi-quiz) |
+| Elaborati e statistiche | [`correggi`](#correggi) · [`importa-punteggi`](#importa-punteggi) · [`statistiche`](#statistiche) · [`chiudi-prova`, `report-classe`](#chiudi-prova-report-classe) |
+| Registro online | [`analisi-registro`](#analisi-registro) · [`recupero-personalizzato`](#recupero-personalizzato) |
+| Aiuto | [`aiuto`](#aiuto) |
+
+## Regole valide per tutti i comandi
+
+- **Radice e cartelle.** Prima di scrivere l'assistente chiede la radice di lavoro (default: cartella corrente) e crea la cartella con `cartelle.py nuova`. Non scrive mai dentro la skill. Alla fine esegue `cartelle.py verifica NN_NOME`.
+- **Approvazioni.** L'assistente mostra il file completo da approvare e riepiloga in chat revisione, scelte aperte e modifiche. Il TeX della prova si genera dopo l'approvazione esplicita della scaletta, quello del correttore dopo l'approvazione del registro. Il silenzio non approva.
+- **Domande raccolte insieme.** L'assistente raccoglie in un solo turno i dati mancanti che si possono decidere subito e riusa le scelte già fatte nella stessa revisione.
+- **Livello della classe.** `basso`, `medio` o `alto`: è sempre chiesto, mai presunto.
+- **Argomenti.** Le schede in `references/schede/` forniscono una proposta modificabile. L'assistente chiede quali argomenti dell'anno in corso sono stati svolti; per gli anni precedenti usa i contenuti disponibili.
+- **Calcoli.** Ogni numero di una traccia, di un correttore o di un quiz è verificato con uno script Python ([calcoli.md](../verifiche-mat-fis/references/calcoli.md)).
+- **Nessun punteggio dall'assistente.** Nessun comando assegna o stima punteggi, livelli o voti agli elaborati degli alunni. Vedi [privacy.md](privacy.md).
+- **Consegna.** L'assistente rivede la prosa, controlla PDF e testo estratto e in chat indica file, esiti dei controlli, limiti e decisioni aperte.
+
+---
+
+## Progettare la prova
+
+### `nuova-verifica`
+
+**Scopo.** Prepara una verifica scritta di matematica, fisica, laboratorio o una prova mista (classi 1ª–5ª) e genera il PDF dopo la tua conferma.
+
+**Che cosa chiede.** Materia, anno, argomenti da verificare o escludere, programma svolto, durata effettiva, livello della classe, struttura e tipo di richieste, strumenti, griglia in calce (competenze, recupero o nessuna), supporti (costanti e formule, uno per uno, in elenco numerato), eventuali risultati intermedi forniti per i punti dipendenti, bisogno di prove adattate o varianti. Non chiede dati identificativi degli studenti.
+
+**Che cosa fa.**
+1. Propone una scaletta con ID stabili per argomento, livelli `1/2/3` di esercizi e punti (distribuzione per classe in [valutazione.md §3](valutazione.md#3-livelli-di-difficoltà)), tempi e supporti.
+2. Attende l'approvazione esplicita della scaletta (`progetto.py approva NN_NOME V scaletta`).
+3. Deriva il sorgente da `modello_verifica.tex`, verifica i calcoli con Python, compila due volte con `pdflatex` e controlla il testo estratto.
+
+**Output.** `scalette/scaletta_<V>.md`, `prove/prova_<V>.tex` e `.pdf`, `controlli/testo_<V>.txt`, `calcoli/`.
+
+**Formato di matematica in 3ª–5ª** (almeno 100 minuti): un problema in 3 o 4 punti e 3 o 4 quesiti singoli, salvo esigenze diverse.
+
+**Caratteristiche della prova.** Monocromatica, senza soluzioni, risultati, fila o titolo; testata vuota e identificativi su riga aperta; esercizi di seguito, senza righe di risposta; supporti e identificativi insieme in fondo dopo l'unico `\vfill`. Per i problemi di realtà si prevede una figura quando aiuta ([figure.md](../verifiche-mat-fis/references/figure.md)).
+
+**Variante locale.** Per una verifica breve di 3ª sulla retta (45 minuti) esiste il flusso parametrico `rette.py` ([flussi.md §H](flussi.md#h-verifica-parametrica-sulle-rette)).
+
+**Guida.** [generatore.md §1–4](../verifiche-mat-fis/references/generatore.md), [criteri_disciplinari.md](../verifiche-mat-fis/references/criteri_disciplinari.md), [supporti_prova.md](../verifiche-mat-fis/references/supporti_prova.md), scheda di materia e anno.
+
+### `varianti`
+
+**Scopo.** Crea versioni equivalenti della prova approvata.
+
+**Tipi.**
+- **Ordinarie / per assenti**: massima variazione compatibile con gli stessi obiettivi, argomenti, processi cognitivi, difficoltà e profondità (contesti, dati, impostazione, quesiti equivalenti). Durata comparabile. I dati si cercano con `calc_varianti.cerca_dati` e si confronta l'onere di calcolo con `confronta_onere`.
+- **Ridotta** (meno tempo) e **adattate** (BES inclusi DSA, esigenze combinate): derivano dallo standard approvato; si eliminano pochi sottopunti ripetitivi o si riduce il carico accessorio, mantenendo copertura, livelli e profondità. Formulario e mappa, OpenDyslexic e durata sono chiesti esplicitamente. La scaletta adattata richiede un'**approvazione distinta**, dopo quella degli standard.
+
+**Output.** File con suffisso `_<V>` in `scalette/` e `prove/`; ID versione neutri (nessun riferimento a diagnosi o alunno); corrispondenza dei punti con lo standard conservata nel progetto.
+
+**Guida.** [generatore.md §5 e §7](../verifiche-mat-fis/references/generatore.md).
+
+### `recupero`
+
+**Scopo.** Genera una prova mirata sui nuclei da recuperare con griglia NR/PR/R.
+
+**Che cosa fa.** Seleziona con te i nuclei e isola i passaggi che rendono osservabili le lacune. Usa la macro `\grigliarecupero` con una `\linearecupero` per argomento. I livelli di difficoltà 1/2/3 non valgono per il recupero. Per i recuperi personalizzati per alunno vedi [`recupero-personalizzato`](#recupero-personalizzato).
+
+**Output.** `scalette/`, `prove/prova_REC.*`.
+
+**Guida.** [generatore.md §6](../verifiche-mat-fis/references/generatore.md).
+
+---
+
+## Correttore e registro
+
+### `correttore`
+
+**Scopo.** Costruisce le **evidenze** e il **registro Excel** della prova: l'elenco delle azioni osservabili, ciascuna con indicatore, argomento, livello e massimo, per un totale di 1000 punti.
+
+**Che cosa chiede.** Testo completo della prova, argomenti confermati, standard di riferimento, pesi imposti, soluzione e metodi del docente, adattamenti, granularità (alta di default, media o bassa, anche per esercizio), se vuoi una COM complessiva, se vuoi nel correttore la descrizione dei livelli osservabili.
+
+**Regole principali.**
+- 1–50 evidenze per versione, massimi interi positivi, somma 1000; ID consecutivi `E01…`.
+- Una sola sigla di indicatore (ANA, SVI, ARG, COM) e una sigla di argomento (solo quelle delle schede) per evidenza.
+- Livello `1`, `1A`, `2`, `2A`, `3`, `3A` con quote e obblighi per esercizio ([valutazione.md §3](valutazione.md#3-livelli-di-difficoltà)).
+- In fisica le sostituzioni numeriche sono separate dai calcoli letterali.
+
+**Che cosa fa.** Risolve ogni richiesta, scrive `registri/evidenze_<V>.json`, lo converte in Excel con `registro_xlsx.py write`, valida con `check`, mostra i riepiloghi per esercizio, indicatore, sigla e livello. Attende la conferma del docente, che può modificare campi e `Note utente`; poi rilegge il file e registra l'approvazione.
+
+**Opzioni.** `--griglia matematica|fisica|mista` per le griglie d'esame (solo su richiesta); `--layout flat` per un foglio senza celle unite (solo su richiesta); calibrazione Base facoltativa.
+
+**Output.** `registri/registro_<V>.xlsx`, `controlli/check_<V>.txt`.
+
+**Guida.** [correttore.md §1–7](../verifiche-mat-fis/references/correttore.md).
+
+### `genera-correttore`
+
+**Scopo.** Compone il **correttore del docente** (PDF a colori) dal registro approvato e dalla soluzione strutturata. Su richiesta produce anche lo **svolgimento per gli studenti**.
+
+**Che cosa fa.** L'assistente scrive `correttori/soluzione_<V>.json` (esercizi, passaggi per richiesta, evidenze → passaggi, criteri, livelli opzionali); `correttore.py` la combina con il registro; `calcoli.py applica` inserisce i risultati con `\ris{chiave}`; `calcoli.py lint` segnala i numeri scritti a mano; poi compilazione.
+
+**Opzioni.** `--svolgimento` (solo su richiesta), `--livelli` (solo se richiesti), griglia autonoma per il laboratorio.
+
+**Output.** `correttori/correttore_<V>.tex/.pdf`, `correttori/svolgimento_<V>.tex/.pdf`, `registri/copertura_<V>.json` (con lo svolgimento).
+
+**Guida.** [correttore.md §8](../verifiche-mat-fis/references/correttore.md#8-generazione-e-consegna).
+
+### `rigenera-correttore`
+
+**Scopo.** Aggiorna il correttore dopo le modifiche del docente al registro Excel o alle note.
+
+**Che cosa fa.** Rilegge il registro, controlla la revisione approvata, applica le note, aggiorna soluzione e collegamenti, ricompone con `correttore.py` (con `--svolgimento` se già prodotto). Se cambia lo standard, `stato` segnala i derivati da riallineare; le modifiche sostanziali dei loro registri vanno riapprovate.
+
+**Guida.** [correttore.md §9](../verifiche-mat-fis/references/correttore.md#9-rigenerazione).
+
+---
+
+## Controllo del progetto
+
+### `stato`, `confronta`, `copertura`
+
+- **`stato`**: per ogni versione, standard, durata, font, fase e stato di scaletta e registro (`mancante`, `da revisionare`, `approvato`, `da riallineare`). Scrive `controlli/stato.txt`.
+- **`confronta V1 V2`**: valida e confronta due registri per ID evidenza (mantenute, modificate, eliminate, aggiunte), copertura degli argomenti e pesi per indicatore e argomento. Legge `registri/derivazioni_<V2>.json` per accorpamenti e separazioni. Scrive `controlli/confronta_<V1>_<V2>.txt`. Non certifica l'equivalenza didattica.
+- **`copertura V`**: controlla la matrice `registri/copertura_<V>.json` (richieste senza valutazione, evidenze senza richiesta, passaggi mancanti). Exit 1 se rileva problemi.
+
+**Guida.** [progetto.md](../verifiche-mat-fis/references/progetto.md).
+
+### `verifica-calcoli`, `risultati-correttore`
+
+- **`verifica-calcoli`**: scrive in `calcoli/verifica_calcoli.py` (un file per versione se serve) ogni passaggio quantitativo con i moduli sympy esatti e il controllo a **due vie** (sostituzione, numerico, conservazione, Monte Carlo). `calcoli.py esegui` lo lancia e scrive `calcoli/esito.txt`; un controllo che non torna interrompe tutto. `calcoli.py ricette` indica la ricetta per ogni argomento; `calcoli.py costanti` stampa le costanti con la fonte (quelle CODATA vanno confermate dal docente).
+- **`risultati-correttore`**: i numeri, le formule e i grafici del correttore e dello svolgimento vengono da `risultati.json` tramite `\ris{chiave}`. `calcoli.py applica` inserisce il blocco nel preambolo, `calcoli.py lint` elenca i numeri orfani.
+
+**Guida.** [calcoli.md](../verifiche-mat-fis/references/calcoli.md). Moduli: [script.md §Calcoli](script.md#calcoli).
+
+### `compila`
+
+**Scopo.** Compila i file LaTeX in locale verificando pacchetti e testo estratto.
+
+**Comandi.**
+```sh
+python3 scripts/compila.py prova NN_NOME V [--motore pdflatex|xelatex|lualatex]
+python3 scripts/compila.py correttore NN_NOME V --classe medio [--svolgimento] [--livelli]
+```
+Usa `latexmk`, `pdfinfo` e `pdftotext`; due passate; riporta il numero di pagine; salva il testo estratto in `controlli/`. OpenDyslexic richiede `xelatex` o `lualatex` e il font installato, solo dopo scelta esplicita. Nessuna sostituzione silenziosa del font.
+
+**Guida.** [latex.md](../verifiche-mat-fis/references/latex.md).
+
+### `cartelle`
+
+**Scopo.** Gestisce le cartelle numerate `NN_NOME`.
+
+```sh
+python3 scripts/cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice DIR]
+python3 scripts/cartelle.py elenco [--radice DIR]
+python3 scripts/cartelle.py verifica NN_NOME
+python3 scripts/cartelle.py migra NN_NOME [--versione V] [--applica]
+```
+`migra` senza `--applica` elenca soltanto gli spostamenti dal vecchio layout (`risultati/`, `scansioni/`, `quiz_out/`…).
+
+**Guida.** [cartelle.md](../verifiche-mat-fis/references/cartelle.md).
+
+---
+
+## Quiz
+
+### `quiz-domande`
+
+**Scopo.** Guida la scrittura di `domande.xlsx` per un quiz a scelta multipla, con la stessa disciplina della prova scritta.
+
+**Che cosa fa.**
+1. **Intervista**: materia, anno, livello classe, durata, argomenti (da scheda), numero di domande e alternative (default 4), indicatori ANA/SVI/ARG/COM con pesi su 1000, versioni equivalenti per domanda, supporti, punteggi, alternative da non mescolare.
+2. **Scaletta** in `controlli/scaletta_domande.md` (numero, argomento, indicatore, richiesta, difficoltà attesa, versioni). Le domande non si scrivono prima dell'approvazione.
+3. **Scrittura**: una sola risposta corretta; distrattori plausibili che corrispondono a errori tipici (generati con `calc_varianti.domanda` per le domande numeriche); versioni che valutano la stessa abilità con dati diversi.
+4. **File**: `domande/domande_<tema>.json` → `domande_xlsx.py write` → `domande/domande.xlsx` (un foglio per domanda); `domande_xlsx.py anteprima` produce `controlli/anteprima_domande.pdf` da approvare prima di generare le varianti.
+
+**Guida.** [quiz_domande.md §1–4](../verifiche-mat-fis/references/quiz_domande.md).
+
+### `banca-domande`
+
+**Scopo.** Raccoglie le domande dei quiz con la difficoltà misurata sugli alunni e compone quiz bilanciati.
+
+```sh
+python3 scripts/banca.py aggiungi NN_QUIZ     # dopo correggi-quiz: unisce domande e difficoltà misurata in _banca/banca.xlsx
+python3 scripts/banca.py componi NN_QUIZ [--argomento A] [--indicatore ANA] [--difficolta 0.3-0.7] [--n 10]
+```
+Difficoltà = 1 − quota di risposte corrette; con più quiz è la media pesata sugli alunni. `aggiungi` vale una volta per quiz. `componi` estrae a caso fra le domande che rispettano i filtri e scrive un `domande.xlsx` pronto per `quiz.py genera`; l'elenco va confermato prima di generare. Sotto 20 alunni la difficoltà è indicativa.
+
+**Guida.** [quiz_domande.md §5](../verifiche-mat-fis/references/quiz_domande.md#5-banca-delle-domande).
+
+### `quiz`
+
+**Scopo.** Da `domande.xlsx` produce varianti randomizzate con foglio risposte a cerchi, chiavi e file di stampa.
+
+```sh
+python3 scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 --errata 0 --annullata 0 --minimo 0 --soglia 0.58 --pesi ANA=250,SVI=400,ARG=200,COM=150 --no-pdf]
+```
+
+**Parametri chiesti.** Numero di varianti (default 2), pesi per indicatore, punti per risposta corretta/non data/errata (default 4, 1, 0), punti per risposta annullata (due cerchi), punteggio minimo, soglia di sufficienza (default 0,58).
+
+**Il foglio.** Anonimo: nessun titolo, materia o fila; codice di 4 caratteri della variante (per esempio `K7Q2`) in intestazione e nel QR; foglio risposte con cerchi A…J, quattro quadrati neri di riferimento e casella per cognome e nome. Lo studente annerisce un cerchio; per annullare ne annerisce due o più; nessuna correzione. Numero pari di pagine per la stampa fronte-retro; fascicolo A3 con 3 o più pagine.
+
+**Output.** `varianti/quiz_<COD>.tex/.pdf`, `varianti/quiz_<COD>_A3.pdf`, `varianti/quiz_chiavi.json/.xlsx`, `stampa/quiz_stampa.pdf`, `correzioni/risposte_studenti.xlsx` (modello vuoto).
+
+**Attenzione.** Se `quiz_chiavi.json` esiste, `genera` si ferma: codici nuovi renderebbero incorreggibili i quiz stampati. Si rigenera solo cancellando `varianti/` e `stampa/` prima della stampa.
+
+**Guida.** [quiz.md §1–3](../verifiche-mat-fis/references/quiz.md).
+
+### `correggi-quiz`
+
+**Scopo.** Corregge i quiz con calcolo deterministico e produce le statistiche.
+
+**Con scansioni** (facoltativo): `quiz.py leggi` legge i fogli con OpenCV in locale, `quiz.py rivedi` apre l'editor nel browser (`127.0.0.1`), poi `quiz.py correggi`.
+
+```sh
+python3 scripts/quiz.py leggi NN_NOME
+python3 scripts/quiz.py rivedi NN_NOME [--no-browser]
+python3 scripts/quiz.py correggi NN_NOME [--risposte file.xlsx] [--soglia 0.58]
+```
+
+**Lettura.** Ogni risposta riceve uno stato: `ok` (riempimento ≥ 50% e secondo segno < 15%), `proposta` (probabile, da confermare), `annullata` (due cerchi, scritto `*`), `vuota`. Ogni domanda ha una confidenza 0–1; l'editor mostra prima i dubbi maggiori. Rilanciare `leggi` aggiunge solo i file nuovi.
+
+**Output.** `correzioni/risposte_scansioni.xlsx` (con foglio `Anomalie`), `correzioni/letture/`, `correzioni/quiz_risultati.xlsx` (Studenti, Domande, Distrattori, Classe), `statistiche/`.
+
+**Voto.** Totale su 1000 e voto in decimi con passo 0,25 e minimo 2, da software ([valutazione.md §6](valutazione.md#6-dal-totale-al-voto)).
+
+**Guida.** [quiz.md §4–5](../verifiche-mat-fis/references/quiz.md#4-lettura-dei-fogli-risposte-scansionati-facoltativa).
+
+---
+
+## Elaborati e statistiche
+
+### `correggi`
+
+**Scopo.** Produce **feedback qualitativo** sugli elaborati scansionati: una scheda per alunno con che cosa è giusto, che cosa è sbagliato, punti di forza, punti deboli e strategie di miglioramento. **Nessun punteggio, percentuale, livello o voto**, nemmeno in chat o nelle note. Punteggi e voti li decide il docente.
+
+**Prerequisiti.** Registro della versione approvato (serve per sapere che cosa era atteso). Nomi **oscurati** dal docente nelle scansioni e file rinominati con un codice (`S01.pdf`, `S01/` con foto, `S01_1.jpg`) in `consegne/<V>/`.
+
+**Flusso.**
+1. Controllo iniziale: codici, pagine, file illeggibili; assegnazione dei codici alle versioni.
+2. Lettura delle scansioni (`pdftoppm -r 150`, HEIC → JPG) e analisi per esercizio rispetto alle evidenze del registro.
+3. **Taratura** sul primo alunno: `fascicolo.py NN_NOME V --scheda S01`; il docente conferma tono e dettaglio.
+4. Feedback degli altri in `correzioni/<V>/feedback.json`; `fascicolo.py NN_NOME V --genera-schede` produce le schede PDF di una pagina A4 e il fascicolo.
+5. Note in `correzioni/<V>/note_correzione.md`: parti illeggibili, casi da decidere (errore trascinato, metodo alternativo), risposte identiche tra alunni.
+
+**Output.** `correzioni/<V>/`: `correzioni.json`, `feedback.json`, `schede/<codice>.pdf`, `fascicolo/Schede_complete.pdf` e `Schede_complete_fronteretro.pdf`, `note_correzione.md`.
+
+**Guida.** [correzione.md](../verifiche-mat-fis/references/correzione.md).
+
+### `importa-punteggi`
+
+**Scopo.** Ottiene totali, voti e statistiche a partire dai **punteggi decisi dal docente**, anche per prove corrette con altri strumenti.
+
+```sh
+python3 scripts/importa.py prova NN_NOME V consegne/V/punteggi.xlsx [--formato percentuali|punti]
+python3 scripts/importa.py quiz NN_NOME consegne/punteggi.xlsx [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
+```
+
+**Prova scritta.** Il file è una copia del registro approvato (ID evidenza in colonna A, riga 1 intestazioni) con **una colonna per alunno** (percentuale 0–100 o punti). Il formato è riconosciuto dai massimi; se ambiguo serve `--formato`. Celle vuote = 0 con avviso.
+
+**Quiz.** Una riga per domanda, una colonna per alunno, più una riga «Variante». Con `--chiavi` le celle sono lettere (e si hanno i distrattori), senza chiavi 1/0/vuoto.
+
+Gli alunni diventano A01, A02… e i nomi non sono mai scritti nei risultati. L'assistente non apre né compila il file dei punteggi.
+
+**Guida.** [statistiche.md §2](../verifiche-mat-fis/references/statistiche.md#2-importa-punteggi).
+
+### `statistiche`
+
+**Scopo.** Lettura delle statistiche anonime di una prova o di un quiz.
+
+**Tabelle** (`statistiche/<tabella>.csv` e `statistiche.md`): `classe` (media, mediana, deviazione, quartili, % sufficienti, affidabilità alpha di Cronbach o KR-20, errore standard di misura), `evidenze` (prove: difficoltà, discriminazione), `domande` e `distrattori` (quiz), `indicatori`, `livelli`, `argomenti`, `distribuzione`. Segnalazioni «rivedere»: discriminazione negativa; item raggiunto da meno del 10% o da oltre il 95%. Sotto 20 alunni i dati sono poco attendibili: l'assistente lo dice.
+
+**Guida.** [statistiche.md §1](../verifiche-mat-fis/references/statistiche.md#1-cosa-producono).
+
+### `chiudi-prova`, `report-classe`
+
+```sh
+python3 scripts/statistiche.py chiudi NN_NOME    # _storico/storico.csv e storico.xlsx (con grafico), fase = chiusa
+python3 scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle statistiche
+```
+`chiudi` è idempotente: richiamarlo aggiorna le righe della stessa prova. `report` elenca indicatori e argomenti dal più debole (candidati al recupero), le segnalazioni e, con almeno due prove, l'andamento. Nessun nome. Dopo `chiudi` l'assistente propone revisioni di evidenze e domande segnalate.
+
+**Guida.** [statistiche.md §3](../verifiche-mat-fis/references/statistiche.md#3-chiudi-prova-e-report-classe).
+
+---
+
+## Registro online
+
+### `analisi-registro`
+
+**Scopo.** Analizza per alunno il CSV **anonimo** di un registro online e produce due Excel: `analisi.xlsx` (tutti gli alunni più foglio «Classe») e `insufficienti.xlsx` (solo voto medio ≤ 5,75).
+
+**Che cosa fa.**
+1. `registro_online.py analizza CM FILE.csv [--nome sigla="Nome completo"] [--radice DIR]` scrive `registro.csv`, `digest.json`, `analisi.xlsx`, `insufficienti.xlsx` in `_registro/<CM>/`. Gli alunni diventano `S01`, `S02`… nell'ordine delle colonne.
+2. L'assistente legge **solo** `digest.json` e scrive `testi.json` con forza, debolezza e consigli per codice (senza voti, percentuali o giudizi sintetici).
+3. Rilancia `analizza CM` per inserire i testi.
+
+**Regole di calcolo (software).** Voto medio pesato su peso prova; fra prove con lo stesso titolo vale la più recente; argomento/indicatore debole sotto il 60%, forte da 80%; insufficiente con voto medio ≤ 5,75.
+
+**Guida.** [analisi_registro.md §1–3](../verifiche-mat-fis/references/analisi_registro.md).
+
+### `recupero-personalizzato`
+
+**Scopo.** Prove di recupero da **90 minuti** sugli obiettivi minimi: ogni alunno svolge solo gli esercizi dei suoi argomenti insufficienti, simili a quelli già assegnati.
+
+**Che cosa fa.**
+1. `registro_online.py gruppi CM`: raggruppa gli alunni con gli stessi argomenti, assegna una versione `REC1`, `REC2`… e scrive `gruppi_recupero.json` (senza codici).
+2. `registro_online.py fonti CM`: elenca in `fonti_recupero.json` le evidenze delle prove già assegnate per ogni argomento; gli abbinamenti incerti si confermano col docente.
+3. L'assistente propone blocchi di esercizi di livello 1 e accessi `1A`/`2A`, riscritti con dati nuovi, con tempi stimati; il docente conferma.
+4. Si compone ogni `RECn` per un totale di **90 minuti** (mai oltre) in una nuova cartella `NN_RECUPERO_<CM>`; scaletta, approvazione, TeX come per `recupero`. Registro e correttore solo su richiesta.
+
+Le versioni sono ID neutri: l'assistente non dice quale alunno ha quale versione.
+
+**Guida.** [analisi_registro.md §4](../verifiche-mat-fis/references/analisi_registro.md#4-recupero-personalizzato).
+
+---
+
+## Aiuto
+
+### `aiuto`
+
+Mostra i comandi pertinenti al contesto. Su richiesta compila una **sintesi stampabile** di una pagina (`article`, A4, 11 pt) del flusso: contesto, standard, supporti, approvazioni, generazione, prove adattate, calcoli, revisioni. File in `_sintesi/`. Guida: [generatore.md](../verifiche-mat-fis/references/generatore.md#sintesi-stampabile).

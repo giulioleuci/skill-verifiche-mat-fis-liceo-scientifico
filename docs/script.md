@@ -1,0 +1,183 @@
+# Riferimento degli script
+
+Tutti gli script stanno in `verifiche-mat-fis/scripts/`. Si lanciano dalla radice della skill (o dal percorso in cui è installata) con `python3 scripts/<nome>.py`. Prendono la cartella `NN_NOME` (e, per le prove, l'ID versione) e ricavano i percorsi da `cartelle.py`: non esistono `--out` o percorsi liberi. Di solito li lancia l'assistente; puoi lanciarli anche tu. Per i comandi della skill che li usano vedi [comandi.md](comandi.md).
+
+Dipendenze: `python3 -m pip install -r verifiche-mat-fis/requirements.txt` (`openpyxl`, `opencv-python-headless`, `numpy`, `sympy`). Programmi esterni: `pdflatex` (o `xelatex`/`lualatex`), `latexmk`, `pdfinfo`, `pdftotext`, `pdftoppm`, `pdfunite` (Poppler). Solo su Linux è verificato.
+
+## Indice
+
+[Cartelle e progetto](#cartelle-e-progetto) · [Registro e correttore](#registro-e-correttore) · [Compilazione e verifica parametrica](#compilazione-e-verifica-parametrica) · [Calcoli](#calcoli) · [Quiz](#quiz) · [Correzione, importazione e statistiche](#correzione-importazione-e-statistiche) · [Registro online](#registro-online) · [Test](#test)
+
+## Cartelle e progetto
+
+### `cartelle.py`
+
+Schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e gestione delle cartelle numerate.
+
+| Sottocomando | Effetto |
+|---|---|
+| `nuova NOME --tipo prova\|quiz [--importata] [--radice DIR]` | Crea la cartella successiva (`NN_NOME`) con `progetto.json` e `.gitignore`; stampa il percorso. |
+| `elenco [--radice DIR]` | Tipo, fase e file di statistiche di ogni cartella. |
+| `verifica NN_NOME` | Elenca le difformità dallo schema (exit 1). |
+| `migra NN_NOME [--versione V] [--applica]` | Porta il vecchio layout a quello attuale; senza `--applica` elenca soltanto. |
+
+### `progetto.py`
+
+Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche-mat-fis/references/progetto.md)).
+
+| Sottocomando | Effetto |
+|---|---|
+| `versione NN_NOME ID --durata MIN --font FONT [--standard ID] [--fase FASE]` | Registra una versione in `progetto.json`. |
+| `stato NN_NOME` | Stato di scaletta e registro per versione. |
+| `approva NN_NOME ID scaletta\|registro` | Registra l'impronta SHA-256 dopo la conferma del docente; per il registro esegue la validazione completa. |
+| `confronta NN_NOME ID_PRIMA ID_DOPO` | Confronto fra registri; legge `registri/derivazioni_<ID_DOPO>.json`; scrive `controlli/confronta_*.txt`. |
+| `copertura NN_NOME ID` | Controlla `registri/copertura_<ID>.json` (exit 1 se incoerente). |
+
+## Registro e correttore
+
+### `registro_xlsx.py`
+
+Generazione, formattazione scura (`#1C1C1C`), validazione e aggiornamento del registro delle evidenze.
+
+| Sottocomando | Effetto |
+|---|---|
+| `write NN_NOME V --classe basso\|medio\|alto [--layout merged\|flat] [--griglia matematica\|fisica\|mista]` | Crea `registri/registro_<V>.xlsx` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti. Le colonne `% esercizio` e `% verifica` sono calcolate. |
+| `check NN_NOME V --classe …` | Valida schema, campi, totale 1000, 1–50 evidenze, livelli e quote; stampa i riepiloghi per esercizio, indicatore, sigla e livello. |
+| `update NN_NOME V --classe …` | Solo per aggiornamenti espliciti: conserva le note per ID e rifiuta eliminazioni di evidenze annotate o note in conflitto. |
+
+Campi: `ID evidenza`, `Esercizio`, `Punto/gruppo`, `Indicatore`, `Sigla argomento`, `Max`, `% esercizio`, `% verifica`, `Descrizione evidenza`, `Nome completo argomento`, `Livello`, `Note utente`. Le sigle degli argomenti devono essere quelle delle schede. La scrittura è atomica e i formati non riconosciuti sono rifiutati.
+
+### `correttore.py`
+
+```sh
+python3 scripts/correttore.py NN_NOME V [--svolgimento] [--livelli]
+```
+Compone il correttore (e, su richiesta, lo svolgimento studenti) dal registro approvato e da `correttori/soluzione_<V>.json`. Con `--svolgimento` scrive anche `registri/copertura_<V>.json`. Usa `correttore_template.tex` e `svolgimento_studenti_template.tex`.
+
+## Compilazione e verifica parametrica
+
+### `compila.py`
+
+```sh
+python3 scripts/compila.py prova NN_NOME V [--motore pdflatex|xelatex|lualatex]
+python3 scripts/compila.py correttore NN_NOME V --classe medio [--svolgimento] [--livelli]
+```
+Compila con `latexmk`, controlla le pagine con `pdfinfo`, estrae il testo con `pdftotext` in `controlli/testo_<V>.txt`; per il correttore esegue prima validazione del registro, composizione e lint dei calcoli. Pubblica i PDF solo se tutti i documenti richiesti sono compilati.
+
+### `rette.py`
+
+Verifica breve di 3ª sulla retta nel piano cartesiano (45 minuti): appartenenza, intersezione, punto medio, equazione di una retta.
+
+```sh
+python3 scripts/rette.py proponi NN_NOME V --classe medio --griglia competenze|nessuna --senza-supporti [--seme N] [--standard A] [--ridotta]
+python3 scripts/rette.py genera NN_NOME V
+python3 scripts/rette.py correttore NN_NOME V [--svolgimento]
+```
+`proponi` scrive la scaletta e i dati; `genera` produce la prova dopo l'approvazione; `correttore` compone il correttore dal registro approvato. Per gli assenti: `--standard A --seme 12` (dati e contesto diversi, stesso carico, 45 minuti). Per la prova ridotta: `A_TEMPO` con `--standard A --ridotta` (35 minuti, omette l'ultima verifica di appartenenza, quote ricalibrate a 1000 con aritmetica intera). I risultati esatti sono in `calcoli/risultati_<V>.json`.
+
+## Calcoli
+
+### `calcoli.py`
+
+| Sottocomando | Effetto |
+|---|---|
+| `esegui NN_NOME [FILE]` | Esegue `calcoli/FILE` (default `verifica_calcoli.py`), riparte da `risultati.json` vuoto, scrive `calcoli/esito.txt`; un controllo che non torna dà exit 1. |
+| `applica NN_NOME V` | Inserisce nel preambolo di correttore e svolgimento il blocco `% RISULTATI-INIZIO … % RISULTATI-FINE` con le definizioni `\ris{chiave}`. Una chiave assente è un errore. |
+| `lint NN_NOME V [--avviso]` | Elenca i numeri che non vengono dai calcoli, dalla prova o dalle costanti (`controlli/lint_<V>.txt`, exit 1). Una riga con `% ok-numeri` è esclusa. |
+| `ricette [NN_NOME V]` | Ricetta di calcolo per ogni argomento delle schede (o delle evidenze di `V`). |
+| `costanti` | Costanti della skill con la fonte; quelle «CODATA» vanno proposte e confermate. |
+
+### Moduli di calcolo (importati dagli script di `calcoli/`)
+
+| Modulo | Contenuto |
+|---|---|
+| `calc_risultati.py` | Classe `Risultati`: `num` (cifre significative), `incertezza`, `expr` (sympy → LaTeX), `tex` (codice grezzo, per i grafici). Scrive `calcoli/risultati[_<V>].json`. |
+| `calc_mat.py` | Equazioni, sistemi, disequazioni, domini, tabelle dei segni, derivate, integrali, limiti, asintoti, `studio_funzione`, equazioni differenziali, metodi numerici, geometria analitica, statistica e probabilità, algebra, solidi, trigonometria, complessi, `tikz_funzione`. |
+| `calc_fis.py` | `COSTANTI` (fonte unica), unità e dimensioni, formule letterali, plausibilità, modelli per le classi 1–5 (cinematica, dinamica, urti, rotazioni, fluidi, termodinamica, ottica, onde, elettromagnetismo, relatività, quantistica, nucleare). |
+| `calc_lab.py` | `misura`, `propaga` (formula e Monte Carlo con seme fisso), `compatibilita`, `regressione` pesata, `linearizza`, esperimenti modellati (`pendolo`, `boyle`, `zero_assoluto`, `calore_lavoro`, `balmer`, `e_su_m`, `carica_elementare`, `conservazione_qdm`), `tikz_dati`, `tikz_istogramma`. |
+| `calc_varianti.py` | `cerca_dati`, `onere`, `confronta_onere`, `errori_tipici`, `domanda` (risposta e distrattori da formula e dati). |
+
+Regole: ogni risultato si verifica per due vie diverse; nessun numero del correttore copiato a mano; i dati delle varianti restano da approvare dal docente.
+
+## Quiz
+
+### `quiz.py`
+
+Adattato da [multiple-choice-randomizer-latex](https://github.com/giulioleuci/multiple-choice-randomizer-latex) (GPL-3.0).
+
+| Sottocomando | Effetto |
+|---|---|
+| `genera NN_NOME [--varianti 2] [--corretta 4] [--non-data 1] [--errata 0] [--annullata P] [--minimo P] [--soglia 0.58] [--pesi ANA=250,…] [--no-pdf]` | `domande/domande.xlsx` → `varianti/`, `stampa/quiz_stampa.pdf`, `correzioni/risposte_studenti.xlsx`. Non sovrascrive `quiz_chiavi.json`. |
+| `leggi NN_NOME` | Legge `consegne/` con OpenCV e scrive `correzioni/risposte_scansioni.xlsx` e `letture/`. Rilanciabile: aggiunge solo i file nuovi. |
+| `rivedi NN_NOME [--no-browser]` | Server locale (`127.0.0.1`, porta casuale, token) con l'editor di `assets/rivedi/`. Tasti: `A`–`J` imposta, `0` svuota, `*` annulla, `Invio` conferma, frecce e `[` `]` navigano. Salvataggio automatico. |
+| `correggi NN_NOME [--risposte FILE] [--soglia S]` | `quiz_risultati.xlsx` (Studenti, Domande, Distrattori, Classe) e `statistiche/`. Si ferma per ID duplicati o codici sconosciuti. |
+
+Colonne di `domande.xlsx`: obbligatorie `Testo della domanda`, `Risposta corretta`, almeno una `Alternativa N`; facoltative `Numero Colonne Alternative`, `Punteggio corretta/non data/errata`, `Indicatore` (ANA, SVI, ARG, COM), `Alternative fisse` (vuota = tutto mescolato; `tutte` = ordine scritto; `N` = ultime N in fondo). Al massimo 10 alternative (A–J). Un `%` senza `\` ferma lo script.
+
+### `omr.py`
+
+Modulo (non da terminale): geometria del foglio risposte, TikZ del foglio e lettura OpenCV (quadrati di riferimento, QR, riempimento dei cerchi). La geometria è salvata in `quiz_chiavi.json`, quindi stampa e lettura usano gli stessi numeri.
+
+### `domande_xlsx.py`
+
+| Sottocomando | Effetto |
+|---|---|
+| `write NN_QUIZ domande/domande_<tema>.json` | Controlla e scrive `domande/domande.xlsx`, un foglio per domanda (D01, D02…). Exit 1 se trova errori; segnala avvisi. |
+| `check NN_QUIZ` | Controlla un `domande.xlsx` fornito dal docente. |
+| `anteprima NN_QUIZ` | Scrive `controlli/anteprima_domande.pdf` con testi, alternative e risposte corrette evidenziate. |
+
+### `banca.py`
+
+`aggiungi NN_QUIZ` e `componi NN_QUIZ [--argomento A] [--indicatore ANA] [--difficolta 0.3-0.7] [--n 10]` sulla banca `_banca/banca.xlsx` ([comandi.md](comandi.md#banca-domande)).
+
+## Correzione, importazione e statistiche
+
+### `correzione.py`
+
+Solo conversione deterministica del totale su 1000 in voto in decimi, usata da `quiz.py`, `importa.py` e `statistiche.py`. Vedi [valutazione.md §6](valutazione.md#6-dal-totale-al-voto).
+
+### `fascicolo.py`
+
+```sh
+python3 scripts/fascicolo.py NN_NOME V --scheda S01       # compila una scheda (taratura o aggiornamento)
+python3 scripts/fascicolo.py NN_NOME V --genera-schede    # tutte le schede e il fascicolo
+python3 scripts/fascicolo.py NN_NOME V                    # unisce i PDF già disponibili
+```
+Usa `scheda_alunno_template.tex`, compila due volte e richiede una pagina A4 per scheda. Scrive `schede/<codice>.pdf`, `fascicolo/Schede_complete.pdf` e `Schede_complete_fronteretro.pdf`. Richiede `pdflatex`, `pdfpages`, `pdfinfo`.
+
+### `importa.py`
+
+`prova NN_NOME V PUNTEGGI.xlsx [--formato percentuali|punti]` e `quiz NN_NOME PUNTEGGI.xlsx [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]`. Si ferma se mancano evidenze, se un valore non è numerico o supera il massimo.
+
+### `statistiche.py`
+
+`chiudi NN_NOME` (storico nella radice, fase chiusa) e `report NN_NOME` (`report_classe.md`). Il calcolo comune (descrittive, difficoltà, discriminazione al 27%, affidabilità, errore standard di misura, segnalazioni) è usato anche da `quiz.py` e `importa.py`.
+
+## Registro online
+
+### `registro_online.py`
+
+| Sottocomando | Effetto |
+|---|---|
+| `analizza CM [FILE.csv] [--nome sigla="Nome completo"]… [--radice DIR]` | CSV anonimo → `_registro/<CM>/{registro.csv, digest.json, analisi.xlsx, insufficienti.xlsx}`. Usa `testi.json` se presente. Senza `FILE.csv` rilegge `registro.csv`. |
+| `gruppi CM` | Legge `insufficienti.xlsx` (anche modificato), assegna `REC1`, `REC2`… e scrive `gruppi_recupero.json`. |
+| `fonti CM` | Esercizi già assegnati per argomento → `fonti_recupero.json`. |
+
+`CM` è classe_materia in maiuscolo (`3A_MAT`, `4B_FIS`). Il CSV ha colonne fisse fino a «Quota individuale», poi una colonna per alunno; righe `Scritto`, `Evidenza`, `Stato recupero`, `Voto finale`, `Orale` (in centesimi). Vedi [analisi_registro.md](../verifiche-mat-fis/references/analisi_registro.md). `esempio.csv` nella radice del repository mostra il tracciato.
+
+## Test
+
+Tutti con dati fittizi e senza dipendenze di test esterne.
+
+| File | Verifica |
+|---|---|
+| `test_livelli.py` | Livelli delle evidenze, quote e obblighi del registro. |
+| `test_quiz.py` | Generazione, compilazione PDF, lettura e correzione dei quiz; controlla i punteggi. |
+| `test_correzione.py` | Conversione totale → voto. |
+| `test_statistiche.py` | Cartelle, statistiche, importazione, banca e domande, migrazione. |
+| `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
+| `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
+
+```sh
+for t in livelli quiz correzione statistiche registro_online calcoli; do python3 verifiche-mat-fis/scripts/test_$t.py; done
+```

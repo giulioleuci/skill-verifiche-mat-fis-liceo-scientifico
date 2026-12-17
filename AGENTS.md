@@ -10,8 +10,24 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 - Correttori per docenti con evidenze, punteggi su scala 1000 e indicatori ANA/SVI/ARG/COM;
 - Quiz a scelta multipla randomizzati con fogli di risposta e correttore statistico con openpyxl.
 
+## Generalità e Obiettivo
+
+`verifiche-mat-fis` è una skill per assistenti IA (Claude, Codex, OpenCode e compatibili). **Obiettivo**: ridurre il tempo di preparazione e correzione delle verifiche di matematica, fisica e laboratorio (classi 1ª–5ª) mantenendo il controllo didattico al docente. Prove coerenti con programma, livello della classe e difficoltà attese; correttori con evidenze osservabili e punteggi su 1000; calcoli verificati da script e non scritti dal modello; feedback agli alunni e statistiche oggettive per la classe; rispetto del DM MIM 215/2026.
+
+**Come lavora.** L'agente riceve un comando (`nuova-verifica`, `varianti`, `recupero`, `correttore`, `genera-correttore`, `rigenera-correttore`, `stato`, `confronta`, `copertura`, `verifica-calcoli`, `risultati-correttore`, `cartelle`, `compila`, `quiz-domande`, `banca-domande`, `quiz`, `correggi-quiz`, `correggi`, `importa-punteggi`, `statistiche`, `chiudi-prova`, `report-classe`, `analisi-registro`, `recupero-personalizzato`, `aiuto`), apre solo le sezioni di `SKILL.md` e `references/` della fase corrente, raccoglie in un turno i dati mancanti, mostra scaletta o registro da approvare e solo dopo l'approvazione esplicita genera i file in una cartella numerata `NN_NOME` fuori dalla skill. Gli script Python in `scripts/` sono deterministici (registro, correttore, compilazione, quiz, statistiche, calcoli) e non valutano elaborati.
+
+**Vincoli che non si aggirano.** Approvazione prima del TeX (scaletta → prova, registro → correttore); da 1 a 50 evidenze con somma 1000; livello della classe sempre chiesto; calcoli convalidati con Python; prove studenti anonime e monocromatiche; nessun punteggio né voto dall'agente; nessun dato personale degli studenti nel contesto.
+
+**Documentazione di dettaglio.** [README.md](README.md) (panoramica e comandi) e `docs/`: [architettura](docs/architettura.md), [comandi](docs/comandi.md), [flussi](docs/flussi.md), [script](docs/script.md), [valutazione](docs/valutazione.md), [privacy](docs/privacy.md), [sviluppo](docs/sviluppo.md).
+
+## Manutenzione di questi file (obbligatoria)
+
+**`AGENTS.md` e `CLAUDE.md` hanno lo stesso contenuto e vanno modificati insieme, nello stesso commit, a ogni modifica della struttura della skill**: file o cartelle aggiunti, rinominati o rimossi; nuovi comandi, sottocomandi, opzioni o formati; cambi allo schema delle cartelle `NN_NOME`, a `progetto.json`, al registro, alle chiavi dei quiz; nuove regole di valutazione o di privacy. Nello stesso commit aggiorna anche `README.md`, i file di `docs/` interessati ([elenco](docs/sviluppo.md#6-documentazione-da-tenere-allineata)), la tabella dei comandi di `verifiche-mat-fis/SKILL.md` ed `esempi/README.md`. Prima di chiudere il lavoro verifica che l'elenco della sezione «Struttura della Directory» corrisponda ai file effettivi (`git ls-files`) e che `diff AGENTS.md CLAUDE.md` sia vuoto.
+
 ## Struttura della Directory
 
+- `docs/`: documentazione di dettaglio (`architettura.md`, `comandi.md`, `flussi.md`, `script.md`, `valutazione.md`, `privacy.md`, `sviluppo.md`).
+- `esempio.csv`: tracciato di esempio del CSV di un registro online.
 - `verifiche-mat-fis/`: sorgente unica e modificabile della skill.
   - `SKILL.md`: punto di ingresso della skill, vincoli operativi, flussi e tabella comandi per l'agente.
   - `references/`: guide operative e criteri disciplinari:
@@ -23,6 +39,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
     - `analisi_registro.md`: analisi per alunno del CSV di un registro online (`_registro/<CM>/`, forza, debolezza, consigli, argomenti da recuperare, insufficienti) e recuperi personalizzati di 90 minuti.
     - `progetto.py` / `progetto.md`: ciclo di vita del progetto, tracciamento versioni e matrici di copertura.
     - `calcoli.md`: flusso `calcoli/` → `risultati.json` → `\ris{chiave}`, moduli e regole.
+    - `figure.md`: grafici e figure per prove e correttori (TikZ, PGFPlots, Inkscape, Matplotlib, schemi di meccanica).
     - `correzione.md`: feedback sugli elaborati scansionati, schede qualitative per alunno e fascicolo; nessun punteggio né voto assegnato dall'agente.
     - `quiz.md`: generazione e correzione dei quiz a scelta multipla con analisi dei distrattori.
     - `latex.md`: preambolo canonico, convenzioni tipografiche e regole di compilazione.
@@ -34,9 +51,13 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
     - `svolgimento_studenti_template.tex`: risoluzione per gli studenti (solo su richiesta esplicita).
     - `scheda_alunno_template.tex`: scheda di feedback per l'alunno, una pagina, senza punteggi né voti (✓ verde e ✗ rosso accesi ammessi solo qui).
     - `quiz_template.tex`: foglio quiz anonimo con griglia risposte.
+    - `figure/piano_carrucola.tex`: frammento TikZ riutilizzabile (piano inclinato scabro con molla, carrucola e massetta).
     - `rivedi/`: editor delle letture dei quiz nel browser (`rivedi.html`, `rivedi.ts` e `rivedi.js` compilato: dopo ogni modifica al `.ts` esegui `npx -p typescript tsc -p verifiche-mat-fis/assets/rivedi` e versiona anche il `.js`; nessuna dipendenza a runtime).
   - `scripts/`: utility Python a supporto:
     - `registro_xlsx.py`: generazione, formattazione dark `#1C1C1C`, validazione (`check`) e aggiornamento (`update`) del registro evidenze.
+    - `correttore.py`: compone il correttore (e, su richiesta, lo svolgimento studenti) da registro approvato e `soluzione_<V>.json`.
+    - `compila.py`: `prova` e `correttore`: compilazione locale con `latexmk`, controllo delle pagine e testo estratto in `controlli/`.
+    - `rette.py`: `proponi`, `genera`, `correttore` per la verifica parametrica di 45 minuti sulle rette (3ª), con assenti (`--standard --seme`) e ridotta (`--ridotta`).
     - `progetto.py`: registrazione delle versioni, stati, log revisioni, approvazioni e matrice di copertura (prende `NN_NOME`).
     - `correzione.py`: sola conversione deterministica del totale su 1000 in voto in decimi (passo 0,25, minimo 2), usata da `quiz.py`, `importa.py` e `statistiche.py`.
     - `fascicolo.py`: schede di feedback unite in `Schede_complete*.pdf` (anche fronte-retro) con pdflatex e pdfpages.
@@ -54,7 +75,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 - `esempi/`: flussi completi di esempio per ogni comando e opzione della skill, con alunni fittizi (non fa parte della skill né del pacchetto plugin).
   - `README.md`: mappa comando → cartella/file e opzione → esempio; `LIMITI.md`: limiti noti (font assenti, scansioni simulate).
   - `genera_esempi.py`: rigenera tutto eseguendo gli script reali della skill e compilando i sorgenti; si ferma se un comando di `SKILL.md` manca nel README degli esempi.
-  - `radice/`: una sola radice con le cartelle `NN_NOME` degli esempi, nello schema della skill: `01_VERIFICA_RETTE` (verifica standard, Fila B per assenti, prova adattata, registri, revisione, stato/confronta/copertura, correttore, svolgimento, correzione `correggi` con scansioni scritte a mano), `02_RECUPERO_RETTE`, `03_VERIFICA_FISICA_URTI`, `04_LABORATORIO_PENDOLO`, `05_ESAME_MATEMATICA`, `06_ESAME_FISICA`, `07_ESAME_MISTA` (griglie d'esame), `08_QUIZ_MATEMATICA_SCANSIONI`, `09_QUIZ_FISICA_INDICATORI`, `10_QUIZ_A3_FASCICOLO`, `11`-`15` (domande del quiz, importazione di punteggi anonimi, quiz dalla banca), `16_RECUPERO_3A_MAT` (recupero personalizzato di 90 minuti), più `_storico/`, `_banca/`, `_registro/3A_MAT` (analisi del registro online) e `_sintesi/` (sintesi del flusso).
+  - `radice/`: una sola radice con le cartelle `NN_NOME` degli esempi, nello schema della skill: `01_VERIFICA_RETTE` (verifica standard, Fila B per assenti, prova adattata, registri, revisione, stato/confronta/copertura, correttore, svolgimento, correzione `correggi` con scansioni scritte a mano), `02_RECUPERO_RETTE`, `03_VERIFICA_FISICA_URTI`, `04_LABORATORIO_PENDOLO`, `05_ESAME_MATEMATICA`, `06_ESAME_FISICA`, `07_ESAME_MISTA` (griglie d'esame), `08_QUIZ_MATEMATICA_SCANSIONI`, `09_QUIZ_FISICA_INDICATORI`, `10_QUIZ_A3_FASCICOLO`, `11`-`15` (domande del quiz, importazione di punteggi anonimi, quiz dalla banca), `16_RECUPERO_3A_MAT` (recupero personalizzato di 90 minuti), `17_RETTE_PARAMETRICHE` (verifica parametrica con `rette.py`), più `_storico/`, `_banca/`, `_registro/3A_MAT` (analisi del registro online) e `_sintesi/` (sintesi del flusso).
   - `generatori/`: script degli esempi (non fanno parte dello schema): `comune.py`, `genera_*.py`, `build_correzione.py`, `elaborati.py` (dati fittizi), `manoscritto.py` (simulazione di scrittura a mano, solo per gli esempi).
 - `installa-verifiche-mat-fis.sh`: script bash/python per installare o aggiornare la skill nei path utente standard (`~/.claude/skills`, `~/.codex/skills`, `~/.config/opencode/skills`, `~/.agents/skills`) o creare il pacchetto `--plugin`.
 - `README.md`: documentazione utente e panoramica della skill.
@@ -94,7 +115,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 - **LaTeX**: seguire il layout definito nei template in `assets/`. Prove studenti rigorosamente anonime (nessuna indicazione di fila o soluzioni), monocromatiche; evidenze colorate e barre punteggio riservate esclusivamente al correttore docente.
 - **Evidenze e punteggi**:
   - Tra 1 e 50 evidenze positive con somma totale esattamente uguale a 1000.
-  - Livelli di difficoltà obbligatori: 1 (base, 20–25%), 2 (intermedio, con accesso 2A ≥ 30% di L2), 3 (avanzato, 10–20%).
+  - Livelli: scaletta con `1/2/3` (esercizi e punti); evidenze `1, 1A, 2, 2A, 3, 3A`. L1 20–25%, L3 10–20%; ogni A almeno 30% del proprio livello; per esercizio una A per livello presente e una non A per i livelli 2 e 3.
 - **Calcoli quantitativi**: ogni passaggio numerico o algebrico deve essere convalidato tramite script Python autonomo prima di essere integrato in tracce o correttori.
 
 ## Esempi (da aggiornare a ogni modifica della skill)
