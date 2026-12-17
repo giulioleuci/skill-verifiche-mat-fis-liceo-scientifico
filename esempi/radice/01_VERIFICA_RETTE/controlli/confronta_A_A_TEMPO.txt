@@ -30,10 +30,6 @@
         "prima": "Calcola l'area del triangolo ABC",
         "dopo": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare"
       },
-      "Punto/gruppo": {
-        "prima": "b",
-        "dopo": "c"
-      },
       "Indicatore": {
         "prima": "SVI",
         "dopo": "ANA"
@@ -45,6 +41,10 @@
       "Max": {
         "prima": 40,
         "dopo": 60
+      },
+      "Punto/gruppo": {
+        "prima": "b",
+        "dopo": "c"
       },
       "Nome completo argomento": {
         "prima": "Distanza punto-retta e semipiani",
@@ -60,10 +60,6 @@
         "prima": "Conferma l'area con un secondo metodo e confronta i risultati",
         "dopo": "Scrive la parallela e ne calcola l'intersezione con l'asse x"
       },
-      "Punto/gruppo": {
-        "prima": "b",
-        "dopo": "c"
-      },
       "Indicatore": {
         "prima": "ARG",
         "dopo": "SVI"
@@ -75,6 +71,10 @@
       "Max": {
         "prima": 30,
         "dopo": 70
+      },
+      "Punto/gruppo": {
+        "prima": "b",
+        "dopo": "c"
       },
       "Nome completo argomento": {
         "prima": "Distanza punto-retta e semipiani",
@@ -90,13 +90,13 @@
         "prima": 1,
         "dopo": 2
       },
-      "Punto/gruppo": {
-        "prima": "c",
-        "dopo": "intero"
-      },
       "Max": {
         "prima": 50,
         "dopo": 60
+      },
+      "Punto/gruppo": {
+        "prima": "c",
+        "dopo": "intero"
       }
     },
     "E09": {
@@ -108,13 +108,13 @@
         "prima": 1,
         "dopo": 2
       },
-      "Punto/gruppo": {
-        "prima": "c",
-        "dopo": "intero"
-      },
       "Max": {
         "prima": 60,
         "dopo": 70
+      },
+      "Punto/gruppo": {
+        "prima": "c",
+        "dopo": "intero"
       }
     },
     "E10": {
@@ -232,10 +232,6 @@
         "prima": 4,
         "dopo": "Intero elaborato"
       },
-      "Punto/gruppo": {
-        "prima": "intero",
-        "dopo": "Intero elaborato"
-      },
       "Indicatore": {
         "prima": "ANA",
         "dopo": "COM"
@@ -247,6 +243,10 @@
       "Max": {
         "prima": 60,
         "dopo": 50
+      },
+      "Punto/gruppo": {
+        "prima": "intero",
+        "dopo": "Intero elaborato"
       },
       "Nome completo argomento": {
         "prima": "Fasci di rette",
