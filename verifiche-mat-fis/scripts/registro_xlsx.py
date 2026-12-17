@@ -8,8 +8,9 @@ Esercizio: testo non vuoto o intero positivo; Punto/gruppo: testo non vuoto
 ("intero" per quesiti singoli). Max: intero positivo. Gli altri campi sono
 testi non vuoti; Note utente è una stringa opzionale. 
 
-Livello: 1, 2, 2A (livello 2 di accesso) o 3; --classe basso|medio|alto verifica
-L1 20-25%, L3 10-20%, accessi 2A >= 30% di L2, un 1 o 2A per esercizio.
+Livello: 1, 1A, 2, 2A, 3, 3A (A = accesso); --classe basso|medio|alto verifica
+L1 20-25%, L3 10-20%, ogni A >= 30% del proprio livello; per esercizio (esclusa
+"Intero elaborato"): per ogni livello presente una A, e una non A per i livelli 2 e 3.
 
 Griglie d'esame (solo su richiesta del docente), --griglia matematica|fisica|mista:
 indicatori e massimi per indicatore fissi, uguali in proporzione al quadro
@@ -43,14 +44,16 @@ from openpyxl.utils.exceptions import InvalidFileException
 import cartelle
 
 SIGLE = cartelle.sigle_schede()
+# Evidenze complessive: riga "Intero elaborato" (come progetto.EVIDENZA_GLOBALE, non importabile: import circolare).
+GLOBALE, TRASVERSALE = "Intero elaborato", ("TRASVERSALE", "Competenze trasversali")
 
 
 COLS = ["ID evidenza", "Esercizio", "Punto/gruppo", "Indicatore", "Sigla argomento", "Max",
         "Descrizione evidenza", "Nome completo argomento", "Livello", "Note utente"]
 COLS_OLD = [c for c in COLS if c != "Livello"]  # registri precedenti ai livelli: leggibili, da aggiornare
 
-# Livello 1/2/3 di difficoltà della richiesta; "2A" = livello 2 di accesso (svolgibile anche da chi ha solo le basi).
-LIVELLI = ("1", "2", "2A", "3")
+# Livello 1/2/3 di difficoltà dell'evidenza; "A" = di accesso (svolgibile anche da chi non completa la richiesta).
+LIVELLI = ("1", "1A", "2", "2A", "3", "3A")
 # Percentuali bersaglio L1-L2-L3 per livello classe. Intervalli duri: L1 20-25%, L3 10-20%.
 BERSAGLIO = {"basso": (25, 65, 10), "medio": (20, 65, 15), "alto": (20, 60, 20)}
 
@@ -156,7 +159,7 @@ def validate(rows, row_numbers=None, livelli=True, griglia=None):
             value = row.get(column, "" if column == "Note utente" else None)
             if column == "Livello":
                 if value not in LIVELLI:
-                    _error(number, column, "ammessi 1, 2, 2A, 3 (2A = livello 2 di accesso)")
+                    _error(number, column, "ammessi 1, 1A, 2, 2A, 3, 3A (A = accesso)")
                 continue
             if column == "Max":
                 if type(value) is not int or value <= 0:
@@ -174,7 +177,12 @@ def validate(rows, row_numbers=None, livelli=True, griglia=None):
         eid, tid, name = row["ID evidenza"], row["Sigla argomento"], row["Nome completo argomento"].strip()
         if eid in ids:
             _error(number, "ID evidenza", f"ID duplicato: {eid}")
-        if tid not in SIGLE:
+        if tid == TRASVERSALE[0]:
+            if str(row["Esercizio"]) != GLOBALE:
+                _error(number, "Sigla argomento", f"{tid} è riservata alle evidenze con Esercizio {GLOBALE!r}")
+            if name != TRASVERSALE[1]:
+                _error(number, "Nome completo argomento", f"per la sigla {tid} il nome è {TRASVERSALE[1]!r}")
+        elif tid not in SIGLE:
             _error(number, "Sigla argomento", f"{tid!r} non è una sigla delle schede (references/schede): `calcoli.py ricette` le elenca")
         elif name != SIGLE[tid][0]:
             _error(number, "Nome completo argomento", f"per la sigla {tid} il nome è quello della scheda: {SIGLE[tid][0]!r}")
@@ -315,21 +323,27 @@ def livelli(rows, classe):
     if any(row["Livello"] is None for row in rows):
         raise ValueError("registro senza colonna Livello: aggiungerla con update")
     punti = lambda *ls: sum(row["Max"] for row in rows if row["Livello"] in ls)
-    l1, l2, acc, l3 = punti("1"), punti("2", "2A"), punti("2A"), punti("3")
+    tot = {n: punti(n, n + "A") for n in "123"}
+    acc = {n: punti(n + "A") for n in "123"}
     print(f"classe {classe}: " + ", ".join(
-        f"L{n}={p / 10:g}% (bersaglio {t}%)" + (" AVVISO scostamento > 2,5 punti" if abs(p / 10 - t) > 2.5 else "")
-        for n, p, t in zip((1, 2, 3), (l1, l2, l3), BERSAGLIO[classe])))
-    print(f"accesso L2: {acc / 10:g}% del totale = {acc / l2 * 100 if l2 else 0:.0f}% di L2")
+        f"L{n}={tot[n] / 10:g}% (bersaglio {t}%)" + (" AVVISO scostamento > 2,5 punti" if abs(tot[n] / 10 - t) > 2.5 else "")
+        for n, t in zip("123", BERSAGLIO[classe])))
+    print("accesso: " + ", ".join(f"{n}A={acc[n] / tot[n] * 100 if tot[n] else 0:.0f}% di L{n}" for n in "123"))
     errori = []
-    if not 200 <= l1 <= 250:
-        errori.append(f"L1 deve valere 20-25% del totale (ora {l1 / 10:g}%)")
-    if not 100 <= l3 <= 200:
-        errori.append(f"L3 deve valere 10-20% del totale (ora {l3 / 10:g}%)")
-    if acc * 10 < l2 * 3:
-        errori.append(f"le evidenze di accesso (2A) devono valere almeno il 30% di L2 (ora {acc / l2 * 100 if l2 else 0:.0f}%)")
-    for es in sorted({str(row["Esercizio"]) for row in rows}):
-        if not any(str(row["Esercizio"]) == es and row["Livello"] in ("1", "2A") for row in rows):
-            errori.append(f"esercizio {es}: serve almeno un'evidenza di livello 1 o 2A")
+    if not 200 <= tot["1"] <= 250:
+        errori.append(f"L1 deve valere 20-25% del totale (ora {tot['1'] / 10:g}%): non cambiare il livello di evidenze già scritte, aggiungi o riscrivi l'evidenza di L1")
+    if not 100 <= tot["3"] <= 200:
+        errori.append(f"L3 deve valere 10-20% del totale (ora {tot['3'] / 10:g}%): non cambiare il livello di evidenze già scritte, aggiungi o riscrivi l'evidenza di L3")
+    for n in "123":
+        if tot[n] and acc[n] * 10 < tot[n] * 3:
+            errori.append(f"le evidenze di accesso {n}A devono valere almeno il 30% di L{n} (ora {acc[n] / tot[n] * 100:.0f}%): non promuovere evidenze già scritte, aggiungi o riscrivi l'evidenza di accesso")
+    for es in sorted({str(row["Esercizio"]) for row in rows} - {GLOBALE}):
+        liv = {row["Livello"] for row in rows if str(row["Esercizio"]) == es}
+        for n in "123":
+            if liv & {n, n + "A"} and n + "A" not in liv:
+                errori.append(f"esercizio {es}: livello {n} senza evidenza {n}A di accesso")
+            if n in "23" and n + "A" in liv and n not in liv:
+                errori.append(f"esercizio {es}: livello {n} senza evidenza {n} non di accesso")
     if errori:
         raise ValueError("; ".join(errori))
 

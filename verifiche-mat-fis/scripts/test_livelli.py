@@ -12,8 +12,8 @@ def ev(i, es, mx, liv):
     return {"ID evidenza": f"E{i:02d}", "Esercizio": es, "Punto/gruppo": "intero", "Indicatore": "SVI",
             "Sigla argomento": "retta_analitica", "Max": mx, "Descrizione evidenza": "d", "Nome completo argomento": "Retta", "Livello": liv}
 
-# classe medio: L1 200, L2 650 (di cui 2A 250 = 38%), L3 150
-base = [ev(1, 1, 200, "1"), ev(2, 1, 250, "2A"), ev(3, 1, 400, "2"), ev(4, 2, 150, "3")]
+# classe medio: L1 200 (solo 1A, ammesso), L2 650 (2A 250 = 38%), L3 150 (3A 60 = 40%)
+base = [ev(1, 1, 120, "1A"), ev(2, 1, 250, "2A"), ev(3, 1, 400, "2"), ev(4, 2, 80, "1A"), ev(5, 2, 60, "3A"), ev(6, 2, 90, "3")]
 with tempfile.TemporaryDirectory() as d:
     d = cartelle.nuova(d, "livelli", "prova")
     def scrivi(nome, rows):
@@ -21,23 +21,33 @@ with tempfile.TemporaryDirectory() as d:
     def prova(nome, rows, classe="medio", *extra):
         scrivi(nome.upper(), rows)
         return run("write", str(d), nome.upper(), "--classe", classe, *extra)
-    # esercizio 2 solo L3: manca 1/2A
-    assert "esercizio 2" in prova("e", base).stderr
-    ok = base[:3] + [ev(4, 2, 100, "3"), ev(5, 2, 50, "1")]
-    r = prova("ok", ok); assert r.returncode == 0, r.stderr
-    c = run("check", str(d), "OK", "--classe", "medio"); assert c.returncode == 0 and "L1=25%" in c.stdout, c
+    r = prova("ok", base); assert r.returncode == 0, r.stderr
+    c = run("check", str(d), "OK", "--classe", "medio"); assert c.returncode == 0 and "L1=20%" in c.stdout, c
+    # esercizio 2 con livello 3 ma senza 3A
+    assert "esercizio 2: livello 3 senza evidenza 3A" in prova("e", base[:4] + [ev(5, 2, 150, "3")]).stderr
+    # esercizio 1 con 2A ma senza evidenza 2 non di accesso
+    assert "livello 2 senza evidenza 2 non" in prova("n", [ev(1, 1, 120, "1A"), ev(2, 1, 650, "2A")] + base[3:]).stderr
     # L1 oltre 25%
-    assert "L1 deve valere" in prova("l1", [ev(1, 1, 300, "1"), ev(2, 1, 250, "2A"), ev(3, 2, 350, "2"), ev(4, 2, 100, "3")]).stderr
-    # accessi < 30% di L2: 100 su 650
-    assert "accesso" in prova("acc", [ev(1, 1, 200, "1"), ev(2, 1, 100, "2A"), ev(3, 1, 550, "2"), ev(4, 2, 150, "3")]).stderr
+    assert "L1 deve valere" in prova("l1", [ev(1, 1, 220, "1A"), ev(2, 1, 250, "2A"), ev(3, 1, 300, "2")] + base[3:]).stderr
+    # 2A < 30% di L2: 100 su 650
+    assert "2A devono valere" in prova("acc", [ev(1, 1, 120, "1A"), ev(2, 1, 100, "2A"), ev(3, 1, 550, "2")] + base[3:]).stderr
+    # 3A < 30% di L3: 30 su 150
+    assert "3A devono valere" in prova("a3", base[:4] + [ev(5, 2, 30, "3A"), ev(6, 2, 120, "3")]).stderr
     # griglie d'esame: massimi per indicatore fissi (fisica 250/300/250/200)
     def es(i, ind, mx, liv):
         return {**ev(i, 1, mx, liv), "Indicatore": ind}
-    fis = [es(1, "ANA", 250, "1"), es(2, "SVI", 300, "2A"), es(3, "DAT", 250, "2"), es(4, "ARG", 200, "3")]
+    fis = [es(1, "ANA", 250, "1A"), es(2, "SVI", 300, "2A"), es(3, "DAT", 250, "2"), es(4, "ARG", 80, "3A"), es(5, "ARG", 120, "3")]
     r = prova("f", fis, "medio", "--griglia", "fisica"); assert r.returncode == 0, r.stderr
     assert run("check", str(d), "F", "--classe", "medio").returncode == 0  # rilevata da DAT
-    bad = [es(1, "ANA", 300, "1"), es(2, "SVI", 250, "2A"), es(3, "DAT", 250, "2"), es(4, "ARG", 200, "3")]
+    bad = [es(1, "ANA", 300, "1A"), es(2, "SVI", 250, "2A"), es(3, "DAT", 250, "2"), es(4, "ARG", 80, "3A"), es(5, "ARG", 120, "3")]
     assert "ANA deve sommare 250" in prova("b", bad, "medio", "--griglia", "mista").stderr
     assert "ammessi" in prova("g", fis, "medio", "--griglia", "matematica").stderr
+    # evidenza complessiva: TRASVERSALE solo con Esercizio "Intero elaborato" e nome riservato
+    tr = {**ev(7, "Intero elaborato", 50, "2A"), "Punto/gruppo": "Intero elaborato", "Indicatore": "COM",
+          "Sigla argomento": "TRASVERSALE", "Nome completo argomento": "Competenze trasversali"}
+    glob = [ev(1, 1, 120, "1A"), ev(2, 1, 250, "2A"), ev(3, 1, 350, "2"), ev(4, 2, 80, "1A"), ev(5, 2, 60, "3A"), ev(6, 2, 90, "3"), {**tr, "ID evidenza": "E07"}]
+    r = prova("t", glob); assert r.returncode == 0, r.stderr
+    assert "riservata" in prova("t2", glob[:6] + [{**tr, "Esercizio": 2}]).stderr
+    assert "TRASVERSALE" in prova("t3", glob[:6] + [{**tr, "Nome completo argomento": "Altro"}]).stderr
     assert cartelle.verifica(d) == [] or all("non registrata" in e for e in cartelle.verifica(d))  # nomi registro_<ID>.xlsx secondo lo schema
 print("ok")

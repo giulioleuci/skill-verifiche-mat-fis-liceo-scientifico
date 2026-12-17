@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as d:
     # prova scritta importata dal correttore Excel con una colonna per alunno (anche con colonna vuota e senza nomi)
     ev = lambda i, mx, liv, ind: {"ID evidenza": f"E{i:02d}", "Esercizio": 1 if i < 4 else 2, "Punto/gruppo": "x", "Indicatore": ind, "Sigla argomento": "retta_analitica",
                                   "Max": mx, "Descrizione evidenza": "d", "Nome completo argomento": "Retta", "Livello": liv}
-    (d / "r.json").write_text(json.dumps([ev(1, 200, "1", "ANA"), ev(2, 250, "2A", "SVI"), ev(3, 400, "2", "SVI"), ev(4, 100, "3", "ARG"), ev(5, 50, "1", "ANA")]))
+    (d / "r.json").write_text(json.dumps([ev(1, 200, "1A", "ANA"), ev(2, 250, "2A", "SVI"), ev(3, 450, "2", "SVI"), ev(4, 50, "3A", "ARG"), ev(5, 50, "3", "ARG")]))
     (t6 / "registri/evidenze_A.json").write_bytes((d / "r.json").read_bytes())
     py(S / "registro_xlsx.py", "write", t6, "A", "--classe", "medio")
     assert (t6 / "registri/registro_A.xlsx").exists() and "evidenze=5" in py(S / "registro_xlsx.py", "check", t6, "A", "--classe", "medio").stdout
