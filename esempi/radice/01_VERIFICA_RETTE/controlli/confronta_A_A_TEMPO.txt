@@ -26,10 +26,6 @@
       }
     },
     "E06": {
-      "Punto/gruppo": {
-        "prima": "b",
-        "dopo": "c"
-      },
       "Indicatore": {
         "prima": "SVI",
         "dopo": "ANA"
@@ -41,6 +37,10 @@
       "Max": {
         "prima": 40,
         "dopo": 60
+      },
+      "Punto/gruppo": {
+        "prima": "b",
+        "dopo": "c"
       },
       "Descrizione evidenza": {
         "prima": "Calcola l'area del triangolo ABC",
@@ -56,10 +56,6 @@
       }
     },
     "E07": {
-      "Punto/gruppo": {
-        "prima": "b",
-        "dopo": "c"
-      },
       "Indicatore": {
         "prima": "ARG",
         "dopo": "SVI"
@@ -71,6 +67,10 @@
       "Max": {
         "prima": 30,
         "dopo": 70
+      },
+      "Punto/gruppo": {
+        "prima": "b",
+        "dopo": "c"
       },
       "Descrizione evidenza": {
         "prima": "Conferma l'area con un secondo metodo e confronta i risultati",
@@ -86,13 +86,13 @@
         "prima": 1,
         "dopo": 2
       },
-      "Punto/gruppo": {
-        "prima": "c",
-        "dopo": "intero"
-      },
       "Max": {
         "prima": 50,
         "dopo": 60
+      },
+      "Punto/gruppo": {
+        "prima": "c",
+        "dopo": "intero"
       },
       "Descrizione evidenza": {
         "prima": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare",
@@ -104,13 +104,13 @@
         "prima": 1,
         "dopo": 2
       },
-      "Punto/gruppo": {
-        "prima": "c",
-        "dopo": "intero"
-      },
       "Max": {
         "prima": 60,
         "dopo": 70
+      },
+      "Punto/gruppo": {
+        "prima": "c",
+        "dopo": "intero"
       },
       "Descrizione evidenza": {
         "prima": "Scrive la parallela e ne calcola l'intersezione con l'asse x",
@@ -228,10 +228,6 @@
         "prima": 4,
         "dopo": "Intero elaborato"
       },
-      "Punto/gruppo": {
-        "prima": "intero",
-        "dopo": "Intero elaborato"
-      },
       "Indicatore": {
         "prima": "ANA",
         "dopo": "COM"
@@ -243,6 +239,10 @@
       "Max": {
         "prima": 60,
         "dopo": 50
+      },
+      "Punto/gruppo": {
+        "prima": "intero",
+        "dopo": "Intero elaborato"
       },
       "Descrizione evidenza": {
         "prima": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione",

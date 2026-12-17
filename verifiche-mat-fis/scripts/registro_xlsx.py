@@ -51,6 +51,10 @@ GLOBALE, TRASVERSALE = "Intero elaborato", ("TRASVERSALE", "Competenze trasversa
 COLS = ["ID evidenza", "Esercizio", "Punto/gruppo", "Indicatore", "Sigla argomento", "Max",
         "Descrizione evidenza", "Nome completo argomento", "Livello", "Note utente"]
 COLS_OLD = [c for c in COLS if c != "Livello"]  # registri precedenti ai livelli: leggibili, da aggiornare
+# Ordine delle colonne nel foglio Excel: Esercizio, Indicatore, Argomento e Max adiacenti in quest'ordine (le percentuali
+# seguono Max, il punto segue le percentuali). COLS resta l'ordine dei campi del JSON; i fogli con l'ordine di COLS si leggono ancora.
+FOGLIO = ["ID evidenza", "Esercizio", "Indicatore", "Sigla argomento", "Max", "Punto/gruppo",
+          "Descrizione evidenza", "Nome completo argomento", "Livello", "Note utente"]
 
 # Livello 1/2/3 di difficoltà dell'evidenza; "A" = di accesso (svolgibile anche da chi non completa la richiesta).
 LIVELLI = ("1", "1A", "2", "2A", "3", "3A")
@@ -77,39 +81,43 @@ def _griglia(rows, griglia):
 PCT_COLS = ["% esercizio", "% verifica"]
 N_PCT = len(PCT_COLS)
 
-# Colonna 1-based di «Descrizione evidenza» nel foglio con le colonne percentuale.
-_DESC_COL = 6 + N_PCT + 1  # = 9
-
 CARBON = "1C1C1C"
 TEXT = "FFFFFF"
 MUTED = "E0E0E0"
 GRID = "222222"
 
-# Intestazioni attese per tutti i formati supportati in lettura: (has_pct, span, header).
-def _headers(cols):
-    return [
-        (True,  4, cols[:6] + PCT_COLS + ["Descrizione evidenza", None, None, None] + cols[7:], cols),
-        (True,  1, cols[:6] + PCT_COLS + cols[6:], cols),
-        (False, 4, cols[:7] + [None, None, None] + cols[7:], cols),
-        (False, 1, list(cols), cols),
-    ]
+# Intestazioni attese per tutti i formati supportati in lettura: (has_pct, span, colonne logiche, intestazione).
+# Le percentuali stanno dopo Max; «Descrizione evidenza» occupa `span` celle (4 se unite).
+def _intestazione(cols, has_pct, span):
+    h = []
+    for c in cols:
+        h.append(c)
+        if c == "Max" and has_pct:
+            h += PCT_COLS
+        if c == "Descrizione evidenza":
+            h += [None] * (span - 1)
+    return h
 
 
-_HEADERS = _headers(COLS) + _headers(COLS_OLD)
+_HEADERS = [(pct, span, cols, _intestazione(cols, pct, span))
+            for base in (FOGLIO, COLS) for cols in (base, [c for c in base if c != "Livello"])
+            for pct in (True, False) for span in (4, 1)]
 
 
 def _format_sheet(ws, layout):
     ws.sheet_view.showGridLines = False
     ws.freeze_panes = "A2"
-    # Colonne: ID, Esercizio, Punto/gruppo, Indicatore, Sigla, Max, %Es, %Ver, Desc(x4 merged/x1 flat), Nome, Note
+    # Colonne: ID, Esercizio, Indicatore, Sigla, Max, %Es, %Ver, Punto, Desc(x4 merged/x1 flat), Nome, Livello, Note
     if layout == "merged":
-        widths = [12, 12, 20, 12, 16, 8, 8, 8, 15, 15, 15, 15, 20, 8, 18]
+        widths = [12, 12, 12, 16, 8, 8, 8, 20, 15, 15, 15, 15, 20, 8, 18]
     else:
-        widths = [12, 12, 20, 12, 16, 8, 8, 8, 20, 20, 8, 18]
+        widths = [12, 12, 12, 16, 8, 8, 8, 20, 20, 20, 8, 18]
     for column, width in enumerate(widths, start=1):
         ws.column_dimensions[get_column_letter(column)].width = width
     edge = Side(style="hair", color=GRID)
-    pct_col_set = set(range(7, 7 + N_PCT))  # 1-based: {7, 8}
+    intestazione = [cell.value for cell in ws[1]]
+    max_col, desc_col = intestazione.index("Max") + 1, intestazione.index("Descrizione evidenza") + 1
+    pct_col_set = set(range(max_col + 1, max_col + 1 + N_PCT))  # le colonne percentuali seguono Max
     for row in ws.iter_rows():
         is_header = row[0].row == 1
         for cell in row:
@@ -117,12 +125,12 @@ def _format_sheet(ws, layout):
             cell.font = Font(name="Open Sans", size=8, bold=is_header,
                              color=TEXT if is_header else MUTED)
             cell.alignment = Alignment(
-                horizontal="center" if cell.column in ({1, 2, 4, 6} | pct_col_set) or ws.cell(1, cell.column).value == "Livello" else "left",
+                horizontal="center" if cell.column in ({1, 2, 3, max_col} | pct_col_set) or ws.cell(1, cell.column).value == "Livello" else "left",
                 vertical="center",
                 wrap_text=True,
             )
             cell.border = Border(bottom=edge)
-            if cell.column == 6 and not is_header:
+            if cell.column == max_col and not is_header:
                 cell.font = Font(name="Inconsolata", size=8, color=TEXT)
             if cell.column in pct_col_set and not is_header:
                 # Valore già moltiplicato per 100; '"%" letterale per non ri-moltiplicare.
@@ -130,8 +138,8 @@ def _format_sheet(ws, layout):
         if is_header:
             ws.row_dimensions[1].height = 28
         else:
-            desc_width = sum(widths[_DESC_COL - 1: _DESC_COL + 2]) if layout == "merged" else widths[_DESC_COL - 1]
-            description = ws.cell(row[0].row, _DESC_COL).value
+            desc_width = sum(widths[desc_col - 1: desc_col + 2]) if layout == "merged" else widths[desc_col - 1]
+            description = ws.cell(row[0].row, desc_col).value
             lines = max(1, (len(str(description or "")) + desc_width - 1) // desc_width)
             ws.row_dimensions[row[0].row].height = min(60, max(18, lines * 12))
 
@@ -216,12 +224,11 @@ def _read(path, griglia=None):
         ws = wb.active
         header = [ws.cell(1, column).value for column in range(1, ws.max_column + 1)]
         # Rileva formato: colonne percentuale presenti e ampiezza merge di Descrizione evidenza.
-        match = next(((hp, sp, cols) for hp, sp, h, cols in _HEADERS if header == h), None)
+        match = next(((hp, sp, cols, h) for hp, sp, cols, h in _HEADERS if header == h), None)
         if match is None:
-            _error(1, "intestazioni", f"schema non valido; colonne richieste: {', '.join(COLS)}. Nessuna migrazione automatica")
-        has_pct, span, cols = match
-        pct_skip = N_PCT if has_pct else 0
-        desc_col = 7 + pct_skip          # 1-based, es. 9 (new) o 7 (old)
+            _error(1, "intestazioni", f"schema non valido; colonne richieste: {', '.join(FOGLIO)}. Nessuna migrazione automatica")
+        has_pct, span, cols, _ = match
+        desc_col = header.index("Descrizione evidenza") + 1  # 1-based
         last = get_column_letter(desc_col - 1 + span)
         desc_letter = get_column_letter(desc_col)
         rows, numbers = [], []
@@ -233,9 +240,8 @@ def _read(path, griglia=None):
             if span > 1:
                 expected_merges.add(f"{desc_letter}{number}:{last}{number}")
             row = {}
-            # Legge le 6 colonne iniziali, salta le colonne percentuale, poi Descrizione (1 logica), poi resto.
-            logical_cells = cells[:6] + cells[6 + pct_skip: 7 + pct_skip] + cells[6 + pct_skip + span:]
-            for column, cell in zip(cols, logical_cells):
+            # Legge per nome di colonna: salta le colonne percentuale e le celle unite di Descrizione.
+            for column, cell in ((h, c) for h, c in zip(header, cells) if h in cols):
                 if cell.data_type in ("f", "e"):
                     _error(cell.row, column, "formule ed errori Excel non ammessi")
                 row[column] = "" if column == "Note utente" and cell.value is None else cell.value
@@ -244,7 +250,7 @@ def _read(path, griglia=None):
         actual_merges = {str(merged_range) for merged_range in ws.merged_cells.ranges}
         if actual_merges != expected_merges:
             _error(1, "celle unite", "le celle unite non corrispondono al formato previsto")
-        return validate(rows, numbers, livelli=cols is COLS, griglia=griglia), numbers
+        return validate(rows, numbers, livelli="Livello" in cols, griglia=griglia), numbers
     finally:
         wb.close()
 
@@ -265,42 +271,26 @@ def _save(rows, dst, previous=None, layout="merged", griglia=None):
         ex = str(row["Esercizio"])
         exercise_totals[ex] = exercise_totals.get(ex, 0) + row["Max"]
 
-    desc_col = _DESC_COL  # = 9 (1-based)
+    span = 4 if layout == "merged" else 1
+    header = _intestazione(FOGLIO, True, span)
+    desc_col = header.index("Descrizione evidenza") + 1  # 1-based
     desc_letter = get_column_letter(desc_col)
 
     wb = Workbook()
     ws = wb.active
+    ws.append(header)
     if layout == "merged":
-        ws.append(COLS[:6] + PCT_COLS + ["Descrizione evidenza", None, None, None] + COLS[7:])
-        ws.merge_cells(f"{desc_letter}1:{get_column_letter(desc_col + 3)}1")
-        for row in rows:
-            ex = str(row["Esercizio"])
-            pct_ex = round(row["Max"] / exercise_totals[ex] * 100)
-            pct_tot = round(row["Max"] / 1000 * 100)
-            ws.append([row[column] for column in COLS[:6]] +
-                      [pct_ex, pct_tot,
-                       row["Descrizione evidenza"], None, None, None,
-                       row["Nome completo argomento"], row["Livello"], row["Note utente"]])
-            number = ws.max_row
-            # Nome, Livello e Note (desc_col+4..+6) sono dopo il merge di 4 celle.
-            for column in list(range(1, 7)) + [desc_col] + list(range(desc_col + 4, desc_col + 7)):
-                cell = ws.cell(number, column)
-                if isinstance(cell.value, str):
-                    cell.data_type = "s"
-            ws.merge_cells(start_row=number, start_column=desc_col,
-                           end_row=number, end_column=desc_col + 3)
-    else:
-        ws.append(COLS[:6] + PCT_COLS + COLS[6:])
-        for row in rows:
-            ex = str(row["Esercizio"])
-            pct_ex = round(row["Max"] / exercise_totals[ex] * 100)
-            pct_tot = round(row["Max"] / 1000 * 100)
-            ws.append([row[column] for column in COLS[:6]] +
-                      [pct_ex, pct_tot] +
-                      [row[column] for column in COLS[6:]])
-            for cell in ws[ws.max_row]:
-                if isinstance(cell.value, str):
-                    cell.data_type = "s"
+        ws.merge_cells(f"{desc_letter}1:{get_column_letter(desc_col + span - 1)}1")
+    for row in rows:
+        calcolate = {"% esercizio": round(row["Max"] / exercise_totals[str(row["Esercizio"])] * 100),
+                     "% verifica": round(row["Max"] / 1000 * 100)}
+        ws.append([calcolate[h] if h in calcolate else row[h] if h else None for h in header])
+        number = ws.max_row
+        for cell in ws[number]:
+            if isinstance(cell.value, str):
+                cell.data_type = "s"
+        if layout == "merged":
+            ws.merge_cells(start_row=number, start_column=desc_col, end_row=number, end_column=desc_col + span - 1)
     _format_sheet(ws, layout)
     fd, temporary = tempfile.mkstemp(prefix=f".{dst.name}.", suffix=".xlsx", dir=dst.parent)
     os.close(fd)
