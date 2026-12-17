@@ -2,45 +2,37 @@ C ORRETTORE M ATEMATICA
 
 
 
-                                       Correttore Matematica
-                                                         Classe terza
+                                      Correttore Matematica
+                                                      Classe terza
 
-ANA: Analizzare       SVI: Sviluppare e calcolare
-ARG: Argomentare        COM: Comunicare
+ANA: Analizzare        SVI: Sviluppare e calcolare
+ARG: Argomentare         COM: Comunicare
 
 Registro delle evidenze
 
-
-     ID   Evidenza                                       Esercizio      Indicatore Argomento             Pnt max
-     E01 Verifica per sostituzione l’appartenenza di     1a             SVI            retta_analitica       100
-         P a r.
-     E02 Spiega che il punto comune soddisfa             1b             ARG            retta_analitica       104
-         entrambe le equazioni e associa ciascuna
-         alla propria retta.
-     E03 Imposta il sistema con le equazioni di r e s.   1b             ANA            retta_analitica       156
-     E04 Risolve il sistema e determina entrambe le      1c             SVI            retta_analitica       390
-         coordinate di I.
-     E05 Traduce la condizione di punto medio in         1d             ANA            retta_analitica        60
-         una relazione fra I, K e N.
-     E06 Ricava N dalla relazione di punto medio e       1d             SVI            retta_analitica        60
-         determina l’equazione di t.
-     E07 Giustifica l’unicità di t usando la relazione   1d             ARG            retta_analitica        30
-         di punto medio e i due punti distinti.
-     E08 Verifica per sostituzione l’appartenenza di     1e             SVI            retta_analitica       100
-         U a s.
-
+Esercizio 1 retta_analitica
+ID    Evidenza                                                                                    Punto   Ind.   Max
+E01   Verifica per sostituzione l’appartenenza di P a r.                                          a       SVI    100
+E02   Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria   b       ARG    104
+      retta.
+E03   Imposta il sistema con le equazioni di r e s.                                               b       ANA    156
+E04   Risolve il sistema e determina entrambe le coordinate di I.                                 c       SVI    390
+E05   Traduce la condizione di punto medio in una relazione fra I, K e N.                         d       ANA     60
+E06   Ricava N dalla relazione di punto medio e determina l’equazione di t.                       d       SVI     60
+E07   Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.        d       ARG     30
+E08   Verifica per sostituzione l’appartenenza di U a s.                                          e       SVI    100
 
 
 Riepiloghi
 
-              ANA      SVI     ARG      COM        Tot                        Argomento           Max
-Esercizio 1     216     650      134         0   1000                         retta_analitica     1000
-Totale          216     650      134         0   1000                         Totale              1000
+               ANA      SVI    ARG    COM       Tot                     Argomento         Max
+Esercizio 1      216     650    134        0   1000                     retta_analitica   1000
+Totale           216     650    134        0   1000                     Totale            1000
 
 
 
 
-                                                          Pag. 1 di 2
+                                                       Pag. 1 di 2
 C ORRETTORE M ATEMATICA
 
 

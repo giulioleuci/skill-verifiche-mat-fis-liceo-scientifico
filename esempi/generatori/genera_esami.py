@@ -113,8 +113,10 @@ def correttore(c, nome, d, rows):
     b = [f"\\renewcommand{{\\materia}}{{{nome.capitalize()}}}\n\\renewcommand{{\\classe}}{{{d['classe']}}}\n{d['rinomina']}\n\\begin{{document}}\n"
          "\\begin{center}\n{\\LARGE\\bfseries Correttore\\ \\materia}\\\\[3pt]\n\\classe\n\\end{center}\n\n"
          f"\\legendaesame{{{ordine[0]}}}{{{ordine[1]}}}{{{ordine[2]}}}{{{ordine[3]}}}\n\\sez{{Registro delle evidenze}}\n"]
-    righe = "".join(f"{r['ID evidenza']} & {r['Descrizione evidenza']} & {r['Esercizio']} & \\sigla{{{r['Indicatore']}}} & {r['Sigla argomento'].replace('_', chr(92) + '_')} & {r['Max']}\\\\\n" for r in rows)
-    b.append(f"\\registroevidenze{{\n{righe}}}\n")
+    for e in es:
+        righe = "".join(f"{r['ID evidenza']} & {r['Descrizione evidenza']} & intero & \\sigla{{{r['Indicatore']}}} & {r['Max']}\\\\\n" for r in rows if str(r["Esercizio"]) == e)
+        sig = ", ".join(sorted({r['Sigla argomento'] for r in rows if str(r['Esercizio']) == e})).replace("_", "\\_")
+        b.append(f"\\registrogruppo{{{e}}}{{{sig}}}{{\n{righe}}}\n")
     tr = "".join(f"Esercizio {e} & " + " & ".join(str(sum(r['Max'] for r in rows if str(r['Esercizio']) == e and r['Indicatore'] == i)) for i in ordine)
                  + f" & {sum(r['Max'] for r in rows if str(r['Esercizio']) == e)}\\\\\n" for e in es)
     arg = "".join(f"{s.replace('_', chr(92) + '_')} & {sum(r['Max'] for r in rows if r['Sigla argomento'] == s)}\\\\\n" for s, n in d["sigle"].items())

@@ -4,6 +4,7 @@ import re
 import sys
 import tempfile
 from collections import Counter, defaultdict
+from itertools import groupby
 from pathlib import Path
 
 import calc_risultati
@@ -55,14 +56,13 @@ def registro(righe, indicatori):
         totali[indicatore] += massimo
 
     yield r"\sez{Registro delle evidenze}"
-    tab = []
-    for r in righe:
-        esercizio, punti = str(r["Esercizio"]), [p.strip() for p in r["Punto/gruppo"].split(",")]
-        posizione = esercizio if esercizio == GLOBALE or punti == ["intero"] else ", ".join(esercizio + p for p in punti)
-        celle = [r["ID evidenza"], testo_registro(r["Descrizione evidenza"]), tex(posizione),
-                 macro("sigla", r["Indicatore"]), tex(r["Sigla argomento"]), str(r["Max"])]
-        tab.append(" & ".join(celle) + r"\\")
-    yield macro("registroevidenze", "\n" + "\n".join(tab) + "\n")
+    for (esercizio, argomento), gruppo in groupby(righe, lambda r: (r["Esercizio"], r["Sigla argomento"])):
+        tab = []
+        for r in gruppo:
+            celle = [r["ID evidenza"], testo_registro(r["Descrizione evidenza"]), tex(r["Punto/gruppo"]),
+                     macro("sigla", r["Indicatore"]), str(r["Max"])]
+            tab.append(" & ".join(celle) + r"\\")
+        yield macro("registrogruppo", tex(esercizio), tex(argomento), "\n" + "\n".join(tab) + "\n")
 
     valori = []
     for esercizio, pesi in [*per_esercizio.items(), ("Totale", totali)]:
