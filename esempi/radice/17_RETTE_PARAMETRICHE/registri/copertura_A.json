@@ -31,7 +31,8 @@
       "punto": "d",
       "evidenze": [
         "E05",
-        "E06"
+        "E06",
+        "E07"
       ]
     },
     {
@@ -39,7 +40,7 @@
       "esercizio": "1",
       "punto": "e",
       "evidenze": [
-        "E07"
+        "E08"
       ]
     }
   ],
@@ -48,6 +49,7 @@
     "b.ARG",
     "b.ANA",
     "c.SVI",
+    "d.ANA",
     "d.SVI",
     "d.ARG",
     "e.SVI"
@@ -66,12 +68,15 @@
       "c.SVI"
     ],
     "E05": [
-      "d.SVI"
+      "d.ANA"
     ],
     "E06": [
-      "d.ARG"
+      "d.SVI"
     ],
     "E07": [
+      "d.ARG"
+    ],
+    "E08": [
       "e.SVI"
     ]
   }

@@ -17,15 +17,16 @@ E02   Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascu
       retta.
 E03   Imposta il sistema con le equazioni di r e s.                                               b       ANA    156
 E04   Risolve il sistema e determina entrambe le coordinate di I.                                 c       SVI    390
-E05   Ricava N dalla relazione di punto medio e determina l’equazione di t.                       d       SVI    100
-E06   Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.        d       ARG     50
+E05   Traduce la condizione di punto medio in una relazione fra I, K e N.                         d       ANA     60
+E06   Ricava N dalla relazione di punto medio e determina l’equazione di t.                       d       SVI     60
+E07   Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.        d       ARG     30
 
 
 Riepiloghi
 
                ANA      SVI    ARG    COM       Tot                     Argomento         Max
-Esercizio 1      156     690    154        0   1000                     retta_analitica   1000
-Totale           156     690    154        0   1000                     Totale            1000
+Esercizio 1      216     650    134        0   1000                     retta_analitica   1000
+Totale           216     650    134        0   1000                     Totale            1000
 
 
 
@@ -64,13 +65,16 @@ Punto c
      coordinate (5, 22).
 
 Punto d
-  E05 SVI Ricava N dalla relazione di punto medio e determina l’equazione di t.
-  1. Ricava N con N = 2I − K, ottenendo (0, 18). Calcola la pendenza da N a K: mt = 26 −18  4
-                                                                                     10−0 = 5 . L’ordinata di N è
-                              4x
-     l’intercetta, quindi y = 5 + 18.
+  E05 ANA Traduce la condizione di punto medio in una relazione fra I, K e N.
+  1. Poiché I è il punto medio di KN, vale N = 2I − K.
 
-  E06 ARG Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.
+  E06 SVI Ricava N dalla relazione di punto medio e determina l’equazione di t.
+  1. Ricava N, ottenendo (0, 18). Calcola la pendenza da N a K: mt = 26 −18  4
+                                                                      10−0 = 5 . L’ordinata di N è l’intercetta, quindi
+     y = 4x
+          5 + 18.
+
+  E07 ARG Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.
   1. La relazione di punto medio determina un solo N. I punti K e N hanno ascisse diverse e determinano una sola retta.
 
 

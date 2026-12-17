@@ -1,6 +1,6 @@
 evidenze=11 (1-50) somma Max=1000 (1000)
-Esercizio: 1=400, 2=600
+Esercizio: 1=410, 2=590
 Indicatore: ANA=250, SVI=300, DAT=250, ARG=200
-Sigla argomento: eq_diff=400, integrale_definito=600
-classe medio: L1=20% (bersaglio 20%), L2=60% (bersaglio 65%) AVVISO scostamento > 2,5 punti, L3=20% (bersaglio 15%) AVVISO scostamento > 2,5 punti
-accesso L2: 31% del totale = 52% di L2
+Sigla argomento: eq_diff=410, integrale_definito=590
+classe medio: L1=21% (bersaglio 20%), L2=63% (bersaglio 65%), L3=16% (bersaglio 15%)
+accesso: 1A=33% di L1, 2A=35% di L2, 3A=38% di L3

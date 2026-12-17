@@ -1,20 +1,10 @@
 {
   "mantenuti": [
-    "E01"
+    "E01",
+    "E02",
+    "E03"
   ],
   "modificati": {
-    "E02": {
-      "Max": {
-        "prima": 60,
-        "dopo": 70
-      }
-    },
-    "E03": {
-      "Max": {
-        "prima": 40,
-        "dopo": 50
-      }
-    },
     "E04": {
       "Max": {
         "prima": 50,
@@ -23,8 +13,8 @@
     },
     "E05": {
       "Max": {
-        "prima": 70,
-        "dopo": 100
+        "prima": 80,
+        "dopo": 90
       },
       "Descrizione evidenza": {
         "prima": "Calcola la distanza di C dalla retta AB",
@@ -50,7 +40,7 @@
       },
       "Max": {
         "prima": 40,
-        "dopo": 50
+        "dopo": 60
       },
       "Descrizione evidenza": {
         "prima": "Calcola l'area del triangolo ABC",
@@ -59,6 +49,10 @@
       "Nome completo argomento": {
         "prima": "Distanza punto-retta e semipiani",
         "dopo": "Retta"
+      },
+      "Livello": {
+        "prima": "2",
+        "dopo": "2A"
       }
     },
     "E07": {
@@ -85,10 +79,6 @@
       "Nome completo argomento": {
         "prima": "Distanza punto-retta e semipiani",
         "dopo": "Retta"
-      },
-      "Livello": {
-        "prima": "3",
-        "dopo": "2"
       }
     },
     "E08": {
@@ -101,16 +91,12 @@
         "dopo": "intero"
       },
       "Max": {
-        "prima": 40,
-        "dopo": 50
+        "prima": 50,
+        "dopo": 60
       },
       "Descrizione evidenza": {
         "prima": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare",
         "dopo": "Traduce la perpendicolarità nella condizione sui coefficienti angolari"
-      },
-      "Livello": {
-        "prima": "2",
-        "dopo": "1"
       }
     },
     "E09": {
@@ -121,6 +107,10 @@
       "Punto/gruppo": {
         "prima": "c",
         "dopo": "intero"
+      },
+      "Max": {
+        "prima": 60,
+        "dopo": 70
       },
       "Descrizione evidenza": {
         "prima": "Scrive la parallela e ne calcola l'intersezione con l'asse x",
@@ -139,10 +129,6 @@
       "Descrizione evidenza": {
         "prima": "Traduce la perpendicolarità nella condizione sui coefficienti angolari",
         "dopo": "Individua punto medio e coefficiente angolare perpendicolare per l'asse"
-      },
-      "Livello": {
-        "prima": "1",
-        "dopo": "2A"
       }
     },
     "E11": {
@@ -151,16 +137,12 @@
         "dopo": 3
       },
       "Max": {
-        "prima": 70,
+        "prima": 80,
         "dopo": 100
       },
       "Descrizione evidenza": {
         "prima": "Risolve per k ed esamina il caso della retta verticale",
         "dopo": "Scrive l'equazione dell'asse del segmento"
-      },
-      "Livello": {
-        "prima": "2",
-        "dopo": "2A"
       }
     },
     "E12": {
@@ -170,7 +152,7 @@
       },
       "Max": {
         "prima": 50,
-        "dopo": 100
+        "dopo": 80
       },
       "Descrizione evidenza": {
         "prima": "Individua punto medio e coefficiente angolare perpendicolare per l'asse",
@@ -178,7 +160,7 @@
       },
       "Livello": {
         "prima": "2A",
-        "dopo": "3"
+        "dopo": "2"
       }
     },
     "E13": {
@@ -195,7 +177,7 @@
         "dopo": "fasci_rette"
       },
       "Max": {
-        "prima": 100,
+        "prima": 90,
         "dopo": 70
       },
       "Descrizione evidenza": {
@@ -205,6 +187,10 @@
       "Nome completo argomento": {
         "prima": "Retta",
         "dopo": "Fasci di rette"
+      },
+      "Livello": {
+        "prima": "2",
+        "dopo": "3A"
       }
     },
     "E14": {
@@ -233,8 +219,8 @@
         "dopo": "Fasci di rette"
       },
       "Livello": {
-        "prima": "3",
-        "dopo": "2"
+        "prima": "2",
+        "dopo": "3"
       }
     },
     "E15": {
@@ -256,7 +242,7 @@
       },
       "Max": {
         "prima": 60,
-        "dopo": 40
+        "dopo": 50
       },
       "Descrizione evidenza": {
         "prima": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione",
@@ -267,7 +253,7 @@
         "dopo": "Retta"
       },
       "Livello": {
-        "prima": "2A",
+        "prima": "3A",
         "dopo": "1"
       }
     }
@@ -328,52 +314,60 @@
   },
   "pesi_argomenti": {
     "distanza_punto_retta": {
-      "prima": 230,
-      "dopo": 210
+      "prima": 240,
+      "dopo": 190
     },
     "fasci_rette": {
-      "prima": 190,
+      "prima": 160,
       "dopo": 150
     },
     "retta_analitica": {
-      "prima": 580,
-      "dopo": 640
+      "prima": 600,
+      "dopo": 660
     }
   },
   "pesi_indicatori": {
     "ANA": {
-      "prima": 290,
-      "dopo": 330
+      "prima": 330,
+      "dopo": 380
     },
     "ARG": {
       "prima": 130,
-      "dopo": 100
+      "dopo": 80
     },
     "COM": {
       "prima": 60,
-      "dopo": 40
+      "dopo": 50
     },
     "SVI": {
-      "prima": 520,
-      "dopo": 530
+      "prima": 480,
+      "dopo": 490
     }
   },
   "pesi_livelli": {
     "1": {
-      "prima": 250,
-      "dopo": 250
+      "prima": 140,
+      "dopo": 130
+    },
+    "1A": {
+      "prima": 70,
+      "dopo": 70
     },
     "2": {
-      "prima": 290,
-      "dopo": 260
+      "prima": 430,
+      "dopo": 410
     },
     "2A": {
-      "prima": 330,
-      "dopo": 390
+      "prima": 200,
+      "dopo": 240
     },
     "3": {
-      "prima": 130,
-      "dopo": 100
+      "prima": 100,
+      "dopo": 80
+    },
+    "3A": {
+      "prima": 60,
+      "dopo": 70
     }
   },
   "obiettivi": {

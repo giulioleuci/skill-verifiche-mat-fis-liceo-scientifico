@@ -5,10 +5,10 @@
   "Punto/gruppo": "a",
   "Indicatore": "ANA",
   "Sigla argomento": "retta_analitica",
-  "Max": 40,
+  "Max": 70,
   "Descrizione evidenza": "Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati",
   "Nome completo argomento": "Retta",
-  "Livello": "1"
+  "Livello": "1A"
  },
  {
   "ID evidenza": "E02",
@@ -16,7 +16,7 @@
   "Punto/gruppo": "a",
   "Indicatore": "SVI",
   "Sigla argomento": "retta_analitica",
-  "Max": 60,
+  "Max": 40,
   "Descrizione evidenza": "Ricava l'equazione della retta AB",
   "Nome completo argomento": "Retta",
   "Livello": "1"
@@ -49,10 +49,10 @@
   "Punto/gruppo": "b",
   "Indicatore": "SVI",
   "Sigla argomento": "distanza_punto_retta",
-  "Max": 70,
+  "Max": 80,
   "Descrizione evidenza": "Calcola la distanza di C dalla retta AB",
   "Nome completo argomento": "Distanza punto-retta e semipiani",
-  "Livello": "2A"
+  "Livello": "2"
  },
  {
   "ID evidenza": "E06",
@@ -74,7 +74,7 @@
   "Max": 30,
   "Descrizione evidenza": "Conferma l'area con un secondo metodo e confronta i risultati",
   "Nome completo argomento": "Distanza punto-retta e semipiani",
-  "Livello": "3"
+  "Livello": "2"
  },
  {
   "ID evidenza": "E08",
@@ -82,10 +82,10 @@
   "Punto/gruppo": "c",
   "Indicatore": "ANA",
   "Sigla argomento": "retta_analitica",
-  "Max": 40,
+  "Max": 50,
   "Descrizione evidenza": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare",
   "Nome completo argomento": "Retta",
-  "Livello": "2"
+  "Livello": "2A"
  },
  {
   "ID evidenza": "E09",
@@ -107,7 +107,7 @@
   "Max": 50,
   "Descrizione evidenza": "Traduce la perpendicolarità nella condizione sui coefficienti angolari",
   "Nome completo argomento": "Retta",
-  "Livello": "1"
+  "Livello": "2A"
  },
  {
   "ID evidenza": "E11",
@@ -115,7 +115,7 @@
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
   "Sigla argomento": "retta_analitica",
-  "Max": 70,
+  "Max": 80,
   "Descrizione evidenza": "Risolve per k ed esamina il caso della retta verticale",
   "Nome completo argomento": "Retta",
   "Livello": "2"
@@ -137,10 +137,10 @@
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
   "Sigla argomento": "retta_analitica",
-  "Max": 100,
+  "Max": 90,
   "Descrizione evidenza": "Scrive l'equazione dell'asse del segmento",
   "Nome completo argomento": "Retta",
-  "Livello": "2A"
+  "Livello": "2"
  },
  {
   "ID evidenza": "E14",
@@ -151,7 +151,7 @@
   "Max": 50,
   "Descrizione evidenza": "Verifica con un punto dell'asse l'equidistanza dagli estremi",
   "Nome completo argomento": "Retta",
-  "Livello": "3"
+  "Livello": "2"
  },
  {
   "ID evidenza": "E15",
@@ -162,7 +162,7 @@
   "Max": 60,
   "Descrizione evidenza": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione",
   "Nome completo argomento": "Fasci di rette",
-  "Livello": "2A"
+  "Livello": "3A"
  },
  {
   "ID evidenza": "E16",
@@ -170,10 +170,10 @@
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
   "Sigla argomento": "fasci_rette",
-  "Max": 80,
+  "Max": 50,
   "Descrizione evidenza": "Determina centro, retta per il punto dato e parallela all'asse x",
   "Nome completo argomento": "Fasci di rette",
-  "Livello": "2"
+  "Livello": "3"
  },
  {
   "ID evidenza": "E17",

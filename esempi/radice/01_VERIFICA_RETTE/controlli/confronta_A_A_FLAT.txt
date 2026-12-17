@@ -25,22 +25,22 @@
   "derivazioni": {},
   "pesi_argomenti": {
     "distanza_punto_retta": {
-      "prima": 230,
-      "dopo": 230
+      "prima": 240,
+      "dopo": 240
     },
     "fasci_rette": {
-      "prima": 190,
-      "dopo": 190
+      "prima": 160,
+      "dopo": 160
     },
     "retta_analitica": {
-      "prima": 580,
-      "dopo": 580
+      "prima": 600,
+      "dopo": 600
     }
   },
   "pesi_indicatori": {
     "ANA": {
-      "prima": 290,
-      "dopo": 290
+      "prima": 330,
+      "dopo": 330
     },
     "ARG": {
       "prima": 130,
@@ -51,26 +51,34 @@
       "dopo": 60
     },
     "SVI": {
-      "prima": 520,
-      "dopo": 520
+      "prima": 480,
+      "dopo": 480
     }
   },
   "pesi_livelli": {
     "1": {
-      "prima": 250,
-      "dopo": 250
+      "prima": 140,
+      "dopo": 140
+    },
+    "1A": {
+      "prima": 70,
+      "dopo": 70
     },
     "2": {
-      "prima": 290,
-      "dopo": 290
+      "prima": 430,
+      "dopo": 430
     },
     "2A": {
-      "prima": 330,
-      "dopo": 330
+      "prima": 200,
+      "dopo": 200
     },
     "3": {
-      "prima": 130,
-      "dopo": 130
+      "prima": 100,
+      "dopo": 100
+    },
+    "3A": {
+      "prima": 60,
+      "dopo": 60
     }
   },
   "obiettivi": {

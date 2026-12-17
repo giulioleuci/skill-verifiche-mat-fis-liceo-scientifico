@@ -2,7 +2,7 @@
 
 Dati aggregati e anonimi.
 
-- Alunni: 5 · media 62.42% · mediana 72.9% · deviazione standard 34.52%
+- Alunni: 5 · media 62.9% · mediana 73.3% · deviazione standard 34.51%
 - Sufficienti: 60.0%
 - Affidabilità (alpha di Cronbach / KR-20): 0.97
 - Avviso: meno di 20 alunni: discriminazione e affidabilità poco attendibili
@@ -11,21 +11,23 @@ Dati aggregati e anonimi.
 
 - ARG: 33.4% · **debole** (candidato al recupero)
 - COM: 60.0%
-- SVI: 64.4%
-- ANA: 72.4%
+- SVI: 64.1%
+- ANA: 73.3%
 
 ## Argomenti (dal più debole)
 
-- fasci_rette: 47.9% · **debole** (candidato al recupero)
-- distanza_punto_retta: 55.2% · **debole** (candidato al recupero)
-- retta_analitica: 70.0%
+- fasci_rette: 47.5% · **debole** (candidato al recupero)
+- distanza_punto_retta: 54.8% · **debole** (candidato al recupero)
+- retta_analitica: 70.2%
 
 ## Livelli di difficoltà (dal più debole)
 
-- 3: 33.4% · **debole** (candidato al recupero)
-- 2: 65.6%
-- 2A: 67.3%
-- 1: 67.4%
+- 3: 40.0% · **debole** (candidato al recupero)
+- 2: 59.7% · **debole** (candidato al recupero)
+- 3A: 60.0%
+- 1: 64.6%
+- 2A: 75.0%
+- 1A: 80.0%
 
 ## Da rivedere in una prossima prova
 
@@ -33,5 +35,5 @@ Dati aggregati e anonimi.
 
 ## Andamento (media % totale)
 
-- 01_VERIFICA_RETTE/A: 62.42%
-- 01_VERIFICA_RETTE/B: 80.75%
+- 01_VERIFICA_RETTE/A: 62.9%
+- 01_VERIFICA_RETTE/B: 81.2%

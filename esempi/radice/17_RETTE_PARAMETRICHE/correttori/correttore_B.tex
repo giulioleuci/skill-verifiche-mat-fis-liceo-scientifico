@@ -203,15 +203,16 @@ E01 & Verifica per sostituzione l’appartenenza di P a r. & a & \sigla{SVI} & 1
 E02 & Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria retta. & b & \sigla{ARG} & 104\\
 E03 & Imposta il sistema con le equazioni di r e s. & b & \sigla{ANA} & 156\\
 E04 & Risolve il sistema e determina entrambe le coordinate di I. & c & \sigla{SVI} & 390\\
-E05 & Ricava N dalla relazione di punto medio e determina l’equazione di t. & d & \sigla{SVI} & 100\\
-E06 & Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti. & d & \sigla{ARG} & 50\\
-E07 & Verifica per sostituzione l’appartenenza di U a s. & e & \sigla{SVI} & 100\\
+E05 & Traduce la condizione di punto medio in una relazione fra I, K e N. & d & \sigla{ANA} & 60\\
+E06 & Ricava N dalla relazione di punto medio e determina l’equazione di t. & d & \sigla{SVI} & 60\\
+E07 & Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti. & d & \sigla{ARG} & 30\\
+E08 & Verifica per sostituzione l’appartenenza di U a s. & e & \sigla{SVI} & 100\\
 }
 \riepiloghi{\begin{tabular}{@{}lrrrrr@{}}\toprule
  & \hANA & \hSVI & \hARG & \hCOM & Tot\\\midrule
-Esercizio 1 & 156 & 690 & 154 & 0 & 1000\\
+Esercizio 1 & 216 & 650 & 134 & 0 & 1000\\
 \midrule
-Totale & 156 & 690 & 154 & 0 & 1000\\\bottomrule
+Totale & 216 & 650 & 134 & 0 & 1000\\\bottomrule
 \end{tabular}}{\begin{tabular}{@{}lr@{}}\toprule
 Argomento & Max\\\midrule
 retta\_analitica & 1000\\
@@ -262,14 +263,21 @@ Su una carta, due percorsi rettilinei sono rappresentati dalle rette $r$ di equa
 
 \end{boxsvi}
 \punto{Punto d}
-\evidenza{E05}{1/d}{SVI}{retta\_analitica}{100}
+\evidenza{E05}{1/d}{ANA}{retta\_analitica}{60}
+\begin{boxana}[{Traduce la condizione di punto medio in una relazione fra I, K e N.}]
+\begin{enumerate}
+\item { Poiché $I$ è il punto medio di $KN$, vale \ris{d.riflessione}. }
+\end{enumerate}
+
+\end{boxana}
+\evidenza{E06}{1/d}{SVI}{retta\_analitica}{60}
 \begin{boxsvi}[{Ricava N dalla relazione di punto medio e determina l’equazione di t.}]
 \begin{enumerate}
-\item { Ricava $N$ con \ris{d.riflessione}, ottenendo \ris{d.punto}. Calcola la pendenza da $N$ a $K$: \ris{d.pendenza}. L’ordinata di $N$ è l’intercetta, quindi \ris{d.retta}. }
+\item { Ricava $N$, ottenendo \ris{d.punto}. Calcola la pendenza da $N$ a $K$: \ris{d.pendenza}. L’ordinata di $N$ è l’intercetta, quindi \ris{d.retta}. }
 \end{enumerate}
 
 \end{boxsvi}
-\evidenza{E06}{1/d}{ARG}{retta\_analitica}{50}
+\evidenza{E07}{1/d}{ARG}{retta\_analitica}{30}
 \begin{boxarg}[{Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.}]
 \begin{enumerate}
 \item { La relazione di punto medio determina un solo $N$. I punti $K$ e $N$ hanno ascisse diverse e determinano una sola retta. }
@@ -277,7 +285,7 @@ Su una carta, due percorsi rettilinei sono rappresentati dalle rette $r$ di equa
 
 \end{boxarg}
 \punto{Punto e}
-\evidenza{E07}{1/e}{SVI}{retta\_analitica}{100}
+\evidenza{E08}{1/e}{SVI}{retta\_analitica}{100}
 \begin{boxsvi}[{Verifica per sostituzione l’appartenenza di U a s.}]
 \begin{enumerate}
 \item { Con l’ascissa di $U$ si ottiene \ris{e.verifica}; è la sua ordinata, quindi $U$ appartiene a $s$. }

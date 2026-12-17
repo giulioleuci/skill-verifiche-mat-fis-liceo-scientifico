@@ -53,24 +53,26 @@ def esercizio(dati, contesto, ridotta):
     introduzione += f"$r$ di equazione {tex(eq(r))} e $s$ di equazione {tex(eq(s))}."
     punti = [
         (10, "1", f"Verifica se il punto $P$ di coordinate {tex(p)} appartiene a $r$.",
-         [("SVI", 1, "Verifica per sostituzione l’appartenenza di P a r.", r"Con l’ascissa di $P$ si ottiene \ris{a.verifica}; è la sua ordinata, quindi $P$ appartiene a $r$.")]),
-        (8, "2A", "Spiega perché un sistema permette di trovare l’intersezione. Scrivilo.",
+         [("SVI", 1, "Verifica per sostituzione l’appartenenza di P a r.", r"Con l’ascissa di $P$ si ottiene \ris{a.verifica}; è la sua ordinata, quindi $P$ appartiene a $r$.", "1A")]),
+        (8, "2", "Spiega perché un sistema permette di trovare l’intersezione. Scrivilo.",
          [("ARG", 2, "Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria retta.",
-           "Un punto comune appartiene sia a $r$ sia a $s$: le sue coordinate soddisfano insieme l’equazione di $r$ e quella di $s$."),
-          ("ANA", 3, "Imposta il sistema con le equazioni di r e s.", r"Imposta il sistema: \ris{b.sistema}.")]),
+           "Un punto comune appartiene sia a $r$ sia a $s$: le sue coordinate soddisfano insieme l’equazione di $r$ e quella di $s$.", "2A"),
+          ("ANA", 3, "Imposta il sistema con le equazioni di r e s.", r"Imposta il sistema: \ris{b.sistema}.", "2A")]),
         (7, "2", "Risolvi il sistema e determina il punto di intersezione $I$.",
          [("SVI", 1, "Risolve il sistema e determina entrambe le coordinate di I.",
-           r"Uguaglia le ordinate: \ris{c.uguaglianza}. Si ottiene \ris{c.ascissa}. Sostituendo nell’equazione di $r$ si ha \ris{c.ordinata}, quindi $I$ ha coordinate \ris{c.punto}.")]),
+           r"Uguaglia le ordinate: \ris{c.uguaglianza}. Si ottiene \ris{c.ascissa}. Sostituendo nell’equazione di $r$ si ha \ris{c.ordinata}, quindi $I$ ha coordinate \ris{c.punto}.", "2")]),
         (10, "3", f"Trova l’equazione della retta $t$ che passa per $K$ di coordinate {tex(k)} e intercetta "
          "l’asse delle ordinate in un punto $N$ tale che $I$ sia il punto medio di $KN$. Giustifica l’unicità di $t$.",
-         [("SVI", 2, "Ricava N dalla relazione di punto medio e determina l’equazione di t.",
-           r"Ricava $N$ con \ris{d.riflessione}, ottenendo \ris{d.punto}. Calcola la pendenza da $N$ a $K$: \ris{d.pendenza}. L’ordinata di $N$ è l’intercetta, quindi \ris{d.retta}."),
+         [("ANA", 1, "Traduce la condizione di punto medio in una relazione fra I, K e N.",
+           r"Poiché $I$ è il punto medio di $KN$, vale \ris{d.riflessione}.", "3A"),
+          ("SVI", 2, "Ricava N dalla relazione di punto medio e determina l’equazione di t.",
+           r"Ricava $N$, ottenendo \ris{d.punto}. Calcola la pendenza da $N$ a $K$: \ris{d.pendenza}. L’ordinata di $N$ è l’intercetta, quindi \ris{d.retta}.", "3"),
           ("ARG", 1, "Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.",
-           "La relazione di punto medio determina un solo $N$. I punti $K$ e $N$ hanno ascisse diverse e determinano una sola retta.")]),
+           "La relazione di punto medio determina un solo $N$. I punti $K$ e $N$ hanno ascisse diverse e determinano una sola retta.", "3")]),
     ]
     if not ridotta:
         punti.append((10, "1", f"Verifica se il punto $U$ di coordinate {tex(u)} appartiene a $s$.",
-                      [("SVI", 1, "Verifica per sostituzione l’appartenenza di U a s.", r"Con l’ascissa di $U$ si ottiene \ris{e.verifica}; è la sua ordinata, quindi $U$ appartiene a $s$.")]))
+                      [("SVI", 1, "Verifica per sostituzione l’appartenenza di U a s.", r"Con l’ascissa di $U$ si ottiene \ris{e.verifica}; è la sua ordinata, quindi $U$ appartiene a $s$.", "1A")]))
     risultati = {
         "a.verifica": sostituzione("P", r, p),
         "b.sistema": r"\ensuremath{\begin{cases}" + sp.latex(eq(r)) + r"\\" + sp.latex(eq(s)) + r"\end{cases}}",
@@ -102,7 +104,7 @@ def scaletta(config):
              "", "| Punto | Minuti | Difficoltà | Azioni osservabili |",
              "|---|---:|:---:|---|"]
     for punto, (minuti, livello, _, azioni) in zip("abcde", punti):
-        descrizioni = " ".join(f"{ind}: {azione}" for ind, _, azione, _ in azioni)
+        descrizioni = " ".join(f"{ind}: {azione}" for ind, _, azione, _, _ in azioni)
         righe.append(f"| {punto} | {minuti} | {livello} | {descrizioni} |")
     righe.extend(["", "Dipendenze: c usa il sistema di b, d usa il punto I di c.",
                   "I punti di appartenenza sono indipendenti. La versione ridotta omette il secondo.",
@@ -113,15 +115,20 @@ def scaletta(config):
 def contenuti(config):
     testo, punti, risultati, _ = esercizio(config["dati"], config["contesto"], config["ridotta"])
     base, intermedio, avanzato = registro_xlsx.BERSAGLIO[config["classe"]]
-    accesso = intermedio * 4
-    quote = {"1": base * 10, "2A": accesso, "2": intermedio * 10 - accesso, "3": avanzato * 10}
-    totali = {livello: sum(peso for _, liv, _, azioni in punti if liv == livello
-                           for _, peso, _, _ in azioni) for livello in quote}
+    livelli = {"1": base * 10, "2": intermedio * 10, "3": avanzato * 10}
+    presenti = {liv for _, _, _, azioni in punti for *_, liv in azioni}
+    quote = {}  # le evidenze di accesso valgono il 40% del livello, se il livello ha anche evidenze non di accesso
+    for n, totale in livelli.items():
+        if {n, n + "A"} <= presenti:
+            quote[n + "A"], quote[n] = totale * 2 // 5, totale - totale * 2 // 5
+        else:
+            quote[n + "A" if n + "A" in presenti else n] = totale
+    totali = {liv: sum(peso for _, _, _, azioni in punti for _, peso, _, _, l in azioni if l == liv) for liv in quote}
     registro, svolgimenti, evidenze = [], {}, {}
     progressivi = dict.fromkeys(quote, 0)
-    for punto, (_, livello, _, azioni) in zip("abcde", punti):
+    for punto, (_, _, _, azioni) in zip("abcde", punti):
         svolgimenti[punto] = {}
-        for indicatore, peso, descrizione, svolgimento in azioni:
+        for indicatore, peso, descrizione, svolgimento, livello in azioni:
             eid = f"E{len(registro) + 1:02d}"
             prima = quote[livello] * progressivi[livello] // totali[livello]
             progressivi[livello] += peso

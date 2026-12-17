@@ -195,32 +195,32 @@
 \legendaesame{ANA}{SVI}{DAT}{ARG}
 \sez{Registro delle evidenze}
 \registrogruppo{1}{lab1\_hooke}{
-E01 & Riconosce la legge di Hooke come modello & intero & \sigla{ANA} & 60\\
+E01 & Riconosce la legge di Hooke come modello & intero & \sigla{ANA} & 70\\
 E02 & Rappresenta i dati con barre di errore & intero & \sigla{DAT} & 80\\
 E03 & Esegue la regressione e ricava $k$ con incertezza & intero & \sigla{DAT} & 100\\
 E04 & Riporta $k$ con unità e cifre corrette & intero & \sigla{SVI} & 60\\
 E05 & Valuta la pertinenza del modello & intero & \sigla{ARG} & 100\\
 }
 \registrogruppo{2}{moto\_armonico}{
-E06 & Riconosce il moto armonico & intero & \sigla{ANA} & 90\\
+E06 & Riconosce il moto armonico & intero & \sigla{ANA} & 120\\
 E07 & Calcola pulsazione e periodo & intero & \sigla{SVI} & 120\\
 E08 & Calcola velocità massima ed energia & intero & \sigla{SVI} & 120\\
 E09 & Confronta energia e lavoro & intero & \sigla{DAT} & 70\\
 E10 & Giustifica la coerenza dei risultati & intero & \sigla{ARG} & 100\\
-E11 & Imposta la legge oraria & intero & \sigla{ANA} & 100\\
+E11 & Imposta la legge oraria & intero & \sigla{ANA} & 60\\
 }
 \riepiloghi{%
 \begin{tabular}{@{}lrrrrr@{}}\toprule
  & \hANA & \hSVI & \hDAT & \hARG & Tot\\\midrule
-Esercizio 1 & 60 & 60 & 180 & 100 & 400\\
-Esercizio 2 & 190 & 240 & 70 & 100 & 600\\
+Esercizio 1 & 70 & 60 & 180 & 100 & 410\\
+Esercizio 2 & 180 & 240 & 70 & 100 & 590\\
 \midrule
 Totale & 250 & 300 & 250 & 200 & 1000\\\bottomrule
 \end{tabular}}{%
 \begin{tabular}{@{}lr@{}}\toprule
 Argomento & Max\\\midrule
-lab1\_hooke & 400\\
-moto\_armonico & 600\\
+lab1\_hooke & 410\\
+moto\_armonico & 590\\
 \midrule
 Totale & 1000\\\bottomrule
 \end{tabular}}
@@ -230,8 +230,8 @@ Totale & 1000\\\bottomrule
 \begin{enun}
 Una molla è allungata da forze $F=0{,}5;\,1{,}0;\,1{,}5;\,2{,}0;\,2{,}5\ \si{N}$ (errore $\SI{0.01}{N}$) e si misurano gli allungamenti $x=21;\,40;\,62;\,81;\,101\ \si{mm}$ (errore $\SI{1}{mm}$). (a) Rappresenta i dati $F$--$x$ con le barre di errore. (b) Determina la costante elastica con una regressione lineare e la sua incertezza. (c) Discuti se la legge di Hooke è pertinente ai dati.
 \end{enun}
-\tabpuntiesame{ANA}{SVI}{DAT}{ARG}{60}{60}{180}{100}{400}
-\evidenza{E01}{1}{ANA}{lab1\_hooke}{60}
+\tabpuntiesame{ANA}{SVI}{DAT}{ARG}{70}{60}{180}{100}{410}
+\evidenza{E01}{1}{ANA}{lab1\_hooke}{70}
 \begin{boxana}[Riconosce la legge di Hooke come modello]
 \begin{enumerate}
 \item La forza elastica è proporzionale all'allungamento: $F=kx$.
@@ -269,8 +269,8 @@ Una molla è allungata da forze $F=0{,}5;\,1{,}0;\,1{,}5;\,2{,}0;\,2{,}5\ \si{N}
 \begin{enun}
 Alla molla è appesa una massa di $\SI{0.500}{kg}$ che oscilla verticalmente con ampiezza $\SI{5.0}{cm}$; trascura gli attriti e usa la costante trovata. Scrivi la legge oraria, determina periodo, velocità massima ed energia meccanica, e verifica la coerenza fra l'energia e il lavoro necessario per allungare la molla di $\SI{5.0}{cm}$.
 \end{enun}
-\tabpuntiesame{ANA}{SVI}{DAT}{ARG}{190}{240}{70}{100}{600}
-\evidenza{E06}{2}{ANA}{moto\_armonico}{90}
+\tabpuntiesame{ANA}{SVI}{DAT}{ARG}{180}{240}{70}{100}{590}
+\evidenza{E06}{2}{ANA}{moto\_armonico}{120}
 \begin{boxana}[Riconosce il moto armonico]
 \begin{enumerate}
 \item La forza di richiamo $F=-kx$ proporzionale all'allungamento dà un moto armonico semplice.
@@ -303,7 +303,7 @@ Alla molla è appesa una massa di $\SI{0.500}{kg}$ che oscilla verticalmente con
 \item Il valore di $T$ è compatibile con quello atteso per $k$ e $m$ di questo ordine di grandezza.
 \end{enumerate}
 \end{boxarg}
-\evidenza{E11}{2}{ANA}{moto\_armonico}{100}
+\evidenza{E11}{2}{ANA}{moto\_armonico}{60}
 \begin{boxana}[Imposta la legge oraria]
 \begin{enumerate}
 \item $x(t)=A\cos(\omega t+\varphi)$ con $A=\SI{5.0}{cm}$ e fase iniziale scelta dalle condizioni iniziali.

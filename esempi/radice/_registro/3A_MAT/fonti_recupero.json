@@ -8,8 +8,8 @@
         "Esercizio": 1,
         "Punto/gruppo": "a",
         "Indicatore": "ANA",
-        "Livello": "1",
-        "Max": 40,
+        "Livello": "1A",
+        "Max": 70,
         "Descrizione evidenza": "Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati"
       },
       {
@@ -20,7 +20,7 @@
         "Punto/gruppo": "a",
         "Indicatore": "SVI",
         "Livello": "1",
-        "Max": 60,
+        "Max": 40,
         "Descrizione evidenza": "Ricava l'equazione della retta AB"
       },
       {
@@ -30,8 +30,8 @@
         "Esercizio": 1,
         "Punto/gruppo": "c",
         "Indicatore": "ANA",
-        "Livello": "2",
-        "Max": 40,
+        "Livello": "2A",
+        "Max": 50,
         "Descrizione evidenza": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare"
       },
       {
@@ -52,7 +52,7 @@
         "Esercizio": 2,
         "Punto/gruppo": "intero",
         "Indicatore": "ANA",
-        "Livello": "1",
+        "Livello": "2A",
         "Max": 50,
         "Descrizione evidenza": "Traduce la perpendicolarità nella condizione sui coefficienti angolari"
       },
@@ -64,7 +64,7 @@
         "Punto/gruppo": "intero",
         "Indicatore": "SVI",
         "Livello": "2",
-        "Max": 70,
+        "Max": 80,
         "Descrizione evidenza": "Risolve per k ed esamina il caso della retta verticale"
       },
       {
@@ -85,8 +85,8 @@
         "Esercizio": 3,
         "Punto/gruppo": "intero",
         "Indicatore": "SVI",
-        "Livello": "2A",
-        "Max": 100,
+        "Livello": "2",
+        "Max": 90,
         "Descrizione evidenza": "Scrive l'equazione dell'asse del segmento"
       },
       {
@@ -96,7 +96,7 @@
         "Esercizio": 3,
         "Punto/gruppo": "intero",
         "Indicatore": "ARG",
-        "Livello": "3",
+        "Livello": "2",
         "Max": 50,
         "Descrizione evidenza": "Verifica con un punto dell'asse l'equidistanza dagli estremi"
       },
@@ -118,8 +118,8 @@
         "Esercizio": 1,
         "Punto/gruppo": "a",
         "Indicatore": "ANA",
-        "Livello": "1",
-        "Max": 40,
+        "Livello": "1A",
+        "Max": 70,
         "Descrizione evidenza": "Riconosce che la retta per due punti si imposta con il coefficiente angolare dai dati"
       },
       {
@@ -130,7 +130,7 @@
         "Punto/gruppo": "a",
         "Indicatore": "SVI",
         "Livello": "1",
-        "Max": 60,
+        "Max": 40,
         "Descrizione evidenza": "Ricava l'equazione della retta AB"
       },
       {
@@ -140,8 +140,8 @@
         "Esercizio": 1,
         "Punto/gruppo": "c",
         "Indicatore": "ANA",
-        "Livello": "2",
-        "Max": 40,
+        "Livello": "2A",
+        "Max": 50,
         "Descrizione evidenza": "Imposta la parallela ad AB per C con lo stesso coefficiente angolare"
       },
       {
@@ -162,7 +162,7 @@
         "Esercizio": 2,
         "Punto/gruppo": "intero",
         "Indicatore": "ANA",
-        "Livello": "1",
+        "Livello": "2A",
         "Max": 50,
         "Descrizione evidenza": "Traduce la perpendicolarità nella condizione sui coefficienti angolari"
       },
@@ -174,7 +174,7 @@
         "Punto/gruppo": "intero",
         "Indicatore": "SVI",
         "Livello": "2",
-        "Max": 70,
+        "Max": 80,
         "Descrizione evidenza": "Risolve per k ed esamina il caso della retta verticale"
       },
       {
@@ -195,8 +195,8 @@
         "Esercizio": 3,
         "Punto/gruppo": "intero",
         "Indicatore": "SVI",
-        "Livello": "2A",
-        "Max": 100,
+        "Livello": "2",
+        "Max": 90,
         "Descrizione evidenza": "Scrive l'equazione dell'asse del segmento"
       },
       {
@@ -206,7 +206,7 @@
         "Esercizio": 3,
         "Punto/gruppo": "intero",
         "Indicatore": "ARG",
-        "Livello": "3",
+        "Livello": "2",
         "Max": 50,
         "Descrizione evidenza": "Verifica con un punto dell'asse l'equidistanza dagli estremi"
       },
@@ -330,6 +330,160 @@
         "Livello": "1",
         "Max": 60,
         "Descrizione evidenza": "Usa notazione, unità di misura e passaggi ordinati e leggibili"
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "A",
+        "ID evidenza": "E01",
+        "Esercizio": 1,
+        "Punto/gruppo": "a",
+        "Indicatore": "SVI",
+        "Livello": "1",
+        "Max": 100,
+        "Descrizione evidenza": "Verifica per sostituzione l’appartenenza di P a r."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "A",
+        "ID evidenza": "E02",
+        "Esercizio": 1,
+        "Punto/gruppo": "b",
+        "Indicatore": "ARG",
+        "Livello": "2A",
+        "Max": 104,
+        "Descrizione evidenza": "Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria retta."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "A",
+        "ID evidenza": "E03",
+        "Esercizio": 1,
+        "Punto/gruppo": "b",
+        "Indicatore": "ANA",
+        "Livello": "2A",
+        "Max": 156,
+        "Descrizione evidenza": "Imposta il sistema con le equazioni di r e s."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "A",
+        "ID evidenza": "E04",
+        "Esercizio": 1,
+        "Punto/gruppo": "c",
+        "Indicatore": "SVI",
+        "Livello": "2",
+        "Max": 390,
+        "Descrizione evidenza": "Risolve il sistema e determina entrambe le coordinate di I."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "A",
+        "ID evidenza": "E05",
+        "Esercizio": 1,
+        "Punto/gruppo": "d",
+        "Indicatore": "SVI",
+        "Livello": "3",
+        "Max": 100,
+        "Descrizione evidenza": "Ricava N dalla relazione di punto medio e determina l’equazione di t."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "A",
+        "ID evidenza": "E06",
+        "Esercizio": 1,
+        "Punto/gruppo": "d",
+        "Indicatore": "ARG",
+        "Livello": "3",
+        "Max": 50,
+        "Descrizione evidenza": "Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "A",
+        "ID evidenza": "E07",
+        "Esercizio": 1,
+        "Punto/gruppo": "e",
+        "Indicatore": "SVI",
+        "Livello": "1",
+        "Max": 100,
+        "Descrizione evidenza": "Verifica per sostituzione l’appartenenza di U a s."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "B",
+        "ID evidenza": "E01",
+        "Esercizio": 1,
+        "Punto/gruppo": "a",
+        "Indicatore": "SVI",
+        "Livello": "1",
+        "Max": 100,
+        "Descrizione evidenza": "Verifica per sostituzione l’appartenenza di P a r."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "B",
+        "ID evidenza": "E02",
+        "Esercizio": 1,
+        "Punto/gruppo": "b",
+        "Indicatore": "ARG",
+        "Livello": "2A",
+        "Max": 104,
+        "Descrizione evidenza": "Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria retta."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "B",
+        "ID evidenza": "E03",
+        "Esercizio": 1,
+        "Punto/gruppo": "b",
+        "Indicatore": "ANA",
+        "Livello": "2A",
+        "Max": 156,
+        "Descrizione evidenza": "Imposta il sistema con le equazioni di r e s."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "B",
+        "ID evidenza": "E04",
+        "Esercizio": 1,
+        "Punto/gruppo": "c",
+        "Indicatore": "SVI",
+        "Livello": "2",
+        "Max": 390,
+        "Descrizione evidenza": "Risolve il sistema e determina entrambe le coordinate di I."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "B",
+        "ID evidenza": "E05",
+        "Esercizio": 1,
+        "Punto/gruppo": "d",
+        "Indicatore": "SVI",
+        "Livello": "3",
+        "Max": 100,
+        "Descrizione evidenza": "Ricava N dalla relazione di punto medio e determina l’equazione di t."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "B",
+        "ID evidenza": "E06",
+        "Esercizio": 1,
+        "Punto/gruppo": "d",
+        "Indicatore": "ARG",
+        "Livello": "3",
+        "Max": 50,
+        "Descrizione evidenza": "Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti."
+      },
+      {
+        "cartella": "17_RETTE_PARAMETRICHE",
+        "versione": "B",
+        "ID evidenza": "E07",
+        "Esercizio": 1,
+        "Punto/gruppo": "e",
+        "Indicatore": "SVI",
+        "Livello": "1",
+        "Max": 100,
+        "Descrizione evidenza": "Verifica per sostituzione l’appartenenza di U a s."
       }
     ],
     "Fasci di rette": [
@@ -340,7 +494,7 @@
         "Esercizio": 4,
         "Punto/gruppo": "intero",
         "Indicatore": "ANA",
-        "Livello": "2A",
+        "Livello": "3A",
         "Max": 60,
         "Descrizione evidenza": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione"
       },
@@ -351,8 +505,8 @@
         "Esercizio": 4,
         "Punto/gruppo": "intero",
         "Indicatore": "SVI",
-        "Livello": "2",
-        "Max": 80,
+        "Livello": "3",
+        "Max": 50,
         "Descrizione evidenza": "Determina centro, retta per il punto dato e parallela all'asse x"
       },
       {
@@ -373,7 +527,7 @@
         "Esercizio": 4,
         "Punto/gruppo": "intero",
         "Indicatore": "ANA",
-        "Livello": "2A",
+        "Livello": "3A",
         "Max": 60,
         "Descrizione evidenza": "Riconosce nel fascio due rette generatrici e il suo centro come loro intersezione"
       },
@@ -384,8 +538,8 @@
         "Esercizio": 4,
         "Punto/gruppo": "intero",
         "Indicatore": "SVI",
-        "Livello": "2",
-        "Max": 80,
+        "Livello": "3",
+        "Max": 50,
         "Descrizione evidenza": "Determina centro, retta per il punto dato e parallela all'asse x"
       },
       {
@@ -544,6 +698,18 @@
     {
       "cartella": "14_VERIFICA_RETTE_IMPORTATA",
       "versione": "A",
+      "sigla": "retta_analitica",
+      "nome": "Retta"
+    },
+    {
+      "cartella": "17_RETTE_PARAMETRICHE",
+      "versione": "A",
+      "sigla": "retta_analitica",
+      "nome": "Retta"
+    },
+    {
+      "cartella": "17_RETTE_PARAMETRICHE",
+      "versione": "B",
       "sigla": "retta_analitica",
       "nome": "Retta"
     }

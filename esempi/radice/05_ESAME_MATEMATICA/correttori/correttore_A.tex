@@ -198,35 +198,35 @@
 \legendaesame{ANA}{IND}{SVI}{ARG}
 \sez{Registro delle evidenze}
 \registrogruppo{1}{integrale\_definito, studio\_funzione}{
-E01 & Individua dominio e limiti da calcolare & intero & \sigla{ANA} & 50\\
-E02 & Calcola limiti e asintoto & intero & \sigla{SVI} & 50\\
-E03 & Sceglie il segno della derivata prima & intero & \sigla{IND} & 80\\
-E04 & Calcola $f'$ e individua il massimo & intero & \sigla{SVI} & 80\\
+E01 & Individua dominio e limiti da calcolare & intero & \sigla{ANA} & 70\\
+E02 & Calcola limiti e asintoto & intero & \sigla{SVI} & 40\\
+E03 & Sceglie il segno della derivata prima & intero & \sigla{IND} & 100\\
+E04 & Calcola $f'$ e individua il massimo & intero & \sigla{SVI} & 50\\
 E05 & Sceglie la derivata seconda & intero & \sigla{IND} & 70\\
-E06 & Calcola $f''$ e il flesso & intero & \sigla{SVI} & 50\\
-E07 & Traduce l'area in un integrale & intero & \sigla{ANA} & 100\\
-E08 & Sceglie l'integrazione per parti & intero & \sigla{IND} & 70\\
-E09 & Calcola l'integrale & intero & \sigla{SVI} & 70\\
-E10 & Commenta la coerenza con il grafico & intero & \sigla{ARG} & 100\\
+E06 & Calcola $f''$ e il flesso & intero & \sigla{SVI} & 40\\
+E07 & Traduce l'area in un integrale & intero & \sigla{ANA} & 130\\
+E08 & Sceglie l'integrazione per parti & intero & \sigla{IND} & 80\\
+E09 & Calcola l'integrale & intero & \sigla{SVI} & 120\\
+E10 & Commenta la coerenza con il grafico & intero & \sigla{ARG} & 150\\
 }
 \registrogruppo{2}{continuita\_asintoti}{
-E11 & Individua le proprietà utili & intero & \sigla{ANA} & 100\\
-E12 & Sceglie valori intermedi e monotonia & intero & \sigla{IND} & 80\\
-E13 & Motiva e localizza le due soluzioni & intero & \sigla{ARG} & 100\\
+E11 & Individua le proprietà utili & intero & \sigla{ANA} & 50\\
+E12 & Sceglie valori intermedi e monotonia & intero & \sigla{IND} & 50\\
+E13 & Motiva e localizza le due soluzioni & intero & \sigla{ARG} & 50\\
 }
 \riepiloghi{%
 \begin{tabular}{@{}lrrrrr@{}}\toprule
  & \hANA & \hIND & \hSVI & \hARG & Tot\\\midrule
-Esercizio 1 & 150 & 220 & 250 & 100 & 720\\
-Esercizio 2 & 100 & 80 & 0 & 100 & 280\\
+Esercizio 1 & 200 & 250 & 250 & 150 & 850\\
+Esercizio 2 & 50 & 50 & 0 & 50 & 150\\
 \midrule
 Totale & 250 & 300 & 250 & 200 & 1000\\\bottomrule
 \end{tabular}}{%
 \begin{tabular}{@{}lr@{}}\toprule
 Argomento & Max\\\midrule
-studio\_funzione & 480\\
-integrale\_definito & 240\\
-continuita\_asintoti & 280\\
+studio\_funzione & 520\\
+integrale\_definito & 330\\
+continuita\_asintoti & 150\\
 \midrule
 Totale & 1000\\\bottomrule
 \end{tabular}}
@@ -236,29 +236,29 @@ Totale & 1000\\\bottomrule
 \begin{enun}
 Sia $f(x)=x\,e^{-x}$. (a) Determina dominio, limiti agli estremi e asintoti. (b) Studia monotonia ed estremi. (c) Studia concavità e flessi. (d) Calcola l'area della regione fra il grafico, l'asse $x$ e le rette $x=0$ e $x=1$. (e) Commenta la coerenza dei risultati con l'andamento del grafico.
 \end{enun}
-\tabpuntiesame{ANA}{IND}{SVI}{ARG}{150}{220}{250}{100}{720}
-\evidenza{E01}{1}{ANA}{studio\_funzione}{50}
+\tabpuntiesame{ANA}{IND}{SVI}{ARG}{200}{250}{250}{150}{850}
+\evidenza{E01}{1}{ANA}{studio\_funzione}{70}
 \begin{boxana}[Individua dominio e limiti da calcolare]
 \begin{enumerate}
 \item La funzione è definita e continua su $\mathbb R$: nessuna condizione di esistenza.
 \item I limiti rilevanti sono per $x\to-\infty$ e $x\to+\infty$.
 \end{enumerate}
 \end{boxana}
-\evidenza{E02}{1}{SVI}{studio\_funzione}{50}
+\evidenza{E02}{1}{SVI}{studio\_funzione}{40}
 \begin{boxsvi}[Calcola limiti e asintoto]
 \begin{enumerate}
 \item $\lim_{x\to-\infty}xe^{-x}=-\infty$.
 \item $\lim_{x\to+\infty}xe^{-x}=0$ (l'esponenziale prevale): asintoto orizzontale $y=0$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E03}{1}{IND}{studio\_funzione}{80}
+\evidenza{E03}{1}{IND}{studio\_funzione}{100}
 \begin{boxind}[Sceglie il segno della derivata prima]
 \begin{enumerate}
 \item Monotonia ed estremi si studiano con il segno di $f'$.
 \item I punti stazionari si trovano con $f'(x)=0$.
 \end{enumerate}
 \end{boxind}
-\evidenza{E04}{1}{SVI}{studio\_funzione}{80}
+\evidenza{E04}{1}{SVI}{studio\_funzione}{50}
 \begin{boxsvi}[Calcola $f'$ e individua il massimo]
 \begin{enumerate}
 \item $f'(x)=(1-x)e^{-x}$.
@@ -272,33 +272,33 @@ Sia $f(x)=x\,e^{-x}$. (a) Determina dominio, limiti agli estremi e asintoti. (b)
 \item Concavità e flessi si studiano con il segno di $f''$.
 \end{enumerate}
 \end{boxind}
-\evidenza{E06}{1}{SVI}{studio\_funzione}{50}
+\evidenza{E06}{1}{SVI}{studio\_funzione}{40}
 \begin{boxsvi}[Calcola $f''$ e il flesso]
 \begin{enumerate}
 \item $f''(x)=(x-2)e^{-x}$.
 \item Flesso in $\left(2,\frac2{e^2}\right)$: concavità verso il basso per $x<2$, verso l'alto per $x>2$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E07}{1}{ANA}{integrale\_definito}{100}
+\evidenza{E07}{1}{ANA}{integrale\_definito}{130}
 \begin{boxana}[Traduce l'area in un integrale]
 \begin{enumerate}
 \item Su $[0,1]$ è $f\ge0$: l'area è $\int_0^1 xe^{-x}\,dx$.
 \end{enumerate}
 \end{boxana}
-\evidenza{E08}{1}{IND}{integrale\_definito}{70}
+\evidenza{E08}{1}{IND}{integrale\_definito}{80}
 \begin{boxind}[Sceglie l'integrazione per parti]
 \begin{enumerate}
 \item Il prodotto $x\cdot e^{-x}$ si integra per parti con $u=x$ e $dv=e^{-x}dx$.
 \end{enumerate}
 \end{boxind}
-\evidenza{E09}{1}{SVI}{integrale\_definito}{70}
+\evidenza{E09}{1}{SVI}{integrale\_definito}{120}
 \begin{boxsvi}[Calcola l'integrale]
 \begin{enumerate}
 \item $\int xe^{-x}dx=-xe^{-x}-e^{-x}+c$.
 \item $\int_0^1xe^{-x}dx=1-\frac2e\approx\ris{m.area}$.
 \end{enumerate}
 \end{boxsvi}
-\evidenza{E10}{1}{ARG}{studio\_funzione}{100}
+\evidenza{E10}{1}{ARG}{studio\_funzione}{150}
 \begin{boxarg}[Commenta la coerenza con il grafico]
 \begin{enumerate}
 \item Il massimo vale $\frac1e\approx\ris{m.max}$: su $[0,1]$ l'area è minore di $\ris{m.max}$, coerente con $\ris{m.area}$.
@@ -310,21 +310,21 @@ Sia $f(x)=x\,e^{-x}$. (a) Determina dominio, limiti agli estremi e asintoti. (b)
 \begin{enun}
 Dimostra che l'equazione $x\,e^{-x}=\tfrac14$ ha esattamente due soluzioni reali e localizzale in intervalli di ampiezza $1$.
 \end{enun}
-\tabpuntiesame{ANA}{IND}{SVI}{ARG}{100}{80}{0}{100}{280}
-\evidenza{E11}{2}{ANA}{continuita\_asintoti}{100}
+\tabpuntiesame{ANA}{IND}{SVI}{ARG}{50}{50}{0}{50}{150}
+\evidenza{E11}{2}{ANA}{continuita\_asintoti}{50}
 \begin{boxana}[Individua le proprietà utili]
 \begin{enumerate}
 \item $f$ cresce su $(-\infty,1]$ da $-\infty$ a $\frac1e$ e decresce su $[1,+\infty)$ da $\frac1e$ a $0$.
 \item Per $x\le0$ è $f\le0<\frac14$: le soluzioni sono in $x>0$.
 \end{enumerate}
 \end{boxana}
-\evidenza{E12}{2}{IND}{continuita\_asintoti}{80}
+\evidenza{E12}{2}{IND}{continuita\_asintoti}{50}
 \begin{boxind}[Sceglie valori intermedi e monotonia]
 \begin{enumerate}
 \item Su ogni tratto monotono la continuità assicura l'esistenza e la monotonia l'unicità.
 \end{enumerate}
 \end{boxind}
-\evidenza{E13}{2}{ARG}{continuita\_asintoti}{100}
+\evidenza{E13}{2}{ARG}{continuita\_asintoti}{50}
 \begin{boxarg}[Motiva e localizza le due soluzioni]
 \begin{enumerate}
 \item $f(0)=0<\frac14<f(1)=\frac1e$: una soluzione in $(0,1)$, unica per la crescita.

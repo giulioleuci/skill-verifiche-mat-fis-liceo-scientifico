@@ -1,2 +1,2 @@
-classe medio: L1=25% (bersaglio 20%) AVVISO scostamento > 2,5 punti, L2=62% (bersaglio 65%) AVVISO scostamento > 2,5 punti, L3=13% (bersaglio 15%)
-accesso L2: 33% del totale = 53% di L2
+classe medio: L1=21% (bersaglio 20%), L2=63% (bersaglio 65%), L3=16% (bersaglio 15%)
+accesso: 1A=33% di L1, 2A=32% di L2, 3A=38% di L3

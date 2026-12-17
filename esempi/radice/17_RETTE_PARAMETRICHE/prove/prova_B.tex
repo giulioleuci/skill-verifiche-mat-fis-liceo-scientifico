@@ -113,24 +113,35 @@ Comunicare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
 \end{minipage}
 }
 
-% --- OPZIONE 2: Griglia Recupero per Argomenti (senza legenda) ---
+% --- OPZIONE 2: Griglia Recupero per Argomenti con Legenda a Destra ---
 \newcommand{\linearecupero}[1]{#1 & \cbox & \cbox & \cbox & \\}
 
 \newcommand{\grigliarecupero}[1]{
 \vspace{1mm}
 \noindent
-\begin{center}
+\begin{minipage}[c]{0.62\linewidth}
 \footnotesize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{p{0.54\textwidth} ccc p{0.24\textwidth}}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.44\linewidth} ccc p{0.2\linewidth}}
 \toprule
-\rowcolor{gray!12}
+\rowcolor{gray!10}
 \textbf{Nucleo tematico / Obiettivo} & \textbf{NR} & \textbf{PR} & \textbf{R} & \textbf{Note / Esito} \\
 \midrule
 #1
 \bottomrule
 \end{tabular}
-\end{center}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+\scriptsize \color{black!75}
+\textbf{Legenda esiti:}\par\vspace{1mm}
+\begin{tabular}{@{}l@{}}
+\textbf{NR}: Non recuperato \\
+\textbf{PR}: Parzialmente recuperato \\
+\textbf{R}: Recuperato \\
+\end{tabular}
+\end{minipage}
 }
 
 % Contenuto facoltativo: soltanto costanti, formule o supporti approvati.

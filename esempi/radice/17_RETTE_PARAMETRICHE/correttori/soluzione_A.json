@@ -17,7 +17,8 @@
           "c.SVI": "Uguaglia le ordinate: \\ris{c.uguaglianza}. Si ottiene \\ris{c.ascissa}. Sostituendo nell’equazione di $r$ si ha \\ris{c.ordinata}, quindi $I$ ha coordinate \\ris{c.punto}."
         },
         "d": {
-          "d.SVI": "Ricava $N$ con \\ris{d.riflessione}, ottenendo \\ris{d.punto}. Calcola la pendenza da $N$ a $K$: \\ris{d.pendenza}. L’ordinata di $N$ è l’intercetta, quindi \\ris{d.retta}.",
+          "d.ANA": "Poiché $I$ è il punto medio di $KN$, vale \\ris{d.riflessione}.",
+          "d.SVI": "Ricava $N$, ottenendo \\ris{d.punto}. Calcola la pendenza da $N$ a $K$: \\ris{d.pendenza}. L’ordinata di $N$ è l’intercetta, quindi \\ris{d.retta}.",
           "d.ARG": "La relazione di punto medio determina un solo $N$. I punti $K$ e $N$ hanno ascisse diverse e determinano una sola retta."
         },
         "e": {
@@ -49,22 +50,27 @@
     },
     "E05": {
       "passaggi": [
-        "d.SVI"
+        "d.ANA"
       ]
     },
     "E06": {
       "passaggi": [
-        "d.ARG"
+        "d.SVI"
       ]
     },
     "E07": {
+      "passaggi": [
+        "d.ARG"
+      ]
+    },
+    "E08": {
       "passaggi": [
         "e.SVI"
       ]
     }
   },
   "revisione_registro": {
-    "sha256": "f2d9a7bf87bb711b99f845df89f2b62da4abff730b02ae8f16816a38155a2e97",
-    "contesto": "0d7a3243dadcc1c4ccd9048b931e3b0f67afc625bba96cfbdb1a5ff1fbc5f98e"
+    "sha256": "37ee7277059a95c237d9400305a5fb5c5a54e89da8b189539eb4b96aecf00b8d",
+    "contesto": "db393f7b16362c4f0036c360d63ab7a527cc5ec45a04f6495206addc9511d25d"
   }
 }

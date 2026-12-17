@@ -200,32 +200,32 @@
 \legendaesame{ANA}{SVI}{DAT}{ARG}
 \sez{Registro delle evidenze}
 \registrogruppo{1}{eq\_diff}{
-E01 & Riconosce la condizione di velocità limite & intero & \sigla{ANA} & 60\\
+E01 & Riconosce la condizione di velocità limite & intero & \sigla{ANA} & 70\\
 E02 & Calcola la velocità limite & intero & \sigla{SVI} & 60\\
 E03 & Rappresenta i dati e individua la saturazione & intero & \sigla{DAT} & 80\\
 E04 & Confronta i dati con il modello e stima $\tau$ & intero & \sigla{DAT} & 100\\
 E05 & Valuta la compatibilità fra dati e modello & intero & \sigla{ARG} & 100\\
 }
 \registrogruppo{2}{integrale\_definito}{
-E06 & Collega accelerazione e derivata di $v$ & intero & \sigla{ANA} & 90\\
+E06 & Collega accelerazione e derivata di $v$ & intero & \sigla{ANA} & 120\\
 E07 & Calcola $a(t)$ e $a(0)$ & intero & \sigla{SVI} & 120\\
 E08 & Integra $v(t)$ per lo spazio & intero & \sigla{SVI} & 120\\
 E09 & Rappresenta $s(t)$ e confronta con la caduta libera & intero & \sigla{DAT} & 70\\
 E10 & Giustifica il limite e la coerenza fisica & intero & \sigla{ARG} & 100\\
-E11 & Imposta lo spazio come integrale & intero & \sigla{ANA} & 100\\
+E11 & Imposta lo spazio come integrale & intero & \sigla{ANA} & 60\\
 }
 \riepiloghi{%
 \begin{tabular}{@{}lrrrrr@{}}\toprule
  & \hANA & \hSVI & \hDAT & \hARG & Tot\\\midrule
-Esercizio 1 & 60 & 60 & 180 & 100 & 400\\
-Esercizio 2 & 190 & 240 & 70 & 100 & 600\\
+Esercizio 1 & 70 & 60 & 180 & 100 & 410\\
+Esercizio 2 & 180 & 240 & 70 & 100 & 590\\
 \midrule
 Totale & 250 & 300 & 250 & 200 & 1000\\\bottomrule
 \end{tabular}}{%
 \begin{tabular}{@{}lr@{}}\toprule
 Argomento & Max\\\midrule
-eq\_diff & 400\\
-integrale\_definito & 600\\
+eq\_diff & 410\\
+integrale\_definito & 590\\
 \midrule
 Totale & 1000\\\bottomrule
 \end{tabular}}
@@ -235,8 +235,8 @@ Totale & 1000\\\bottomrule
 \begin{enun}
 Una sfera di massa $\SI{0.50}{kg}$ cade in un fluido con resistenza $-bv$, $b=\SI{2.0}{kg/s}$. Sono misurate le velocità $v=0{,}81;\,1{,}35;\,1{,}95;\,2{,}23;\,2{,}35\ \si{m/s}$ agli istanti $t=0{,}1;\,0{,}2;\,0{,}4;\,0{,}6;\,0{,}8\ \si{s}$. (a) Determina la velocità limite. (b) Rappresenta i dati $v$--$t$ e individua l'andamento. (c) Confronta i dati con $v(t)=\frac{mg}{b}\left(1-e^{-bt/m}\right)$ e stima la costante di tempo. (d) Discuti la compatibilità fra dati e modello.
 \end{enun}
-\tabpuntiesame{ANA}{SVI}{DAT}{ARG}{60}{60}{180}{100}{400}
-\evidenza{E01}{1}{ANA}{eq\_diff}{60}
+\tabpuntiesame{ANA}{SVI}{DAT}{ARG}{70}{60}{180}{100}{410}
+\evidenza{E01}{1}{ANA}{eq\_diff}{70}
 \begin{boxana}[Riconosce la condizione di velocità limite]
 \begin{enumerate}
 \item A velocità limite l'accelerazione è nulla: la forza peso uguaglia la resistenza, $mg=bv_\ell$.
@@ -273,8 +273,8 @@ Una sfera di massa $\SI{0.50}{kg}$ cade in un fluido con resistenza $-bv$, $b=\S
 \begin{enun}
 Con $v(t)=\frac{mg}{b}\left(1-e^{-bt/m}\right)$: (a) ricava l'accelerazione $a(t)$ e interpreta $a(0)$; (b) imposta e calcola lo spazio percorso nel primo secondo; (c) rappresenta $s(t)$ e confrontalo con la caduta libera; (d) giustifica il comportamento per $t\to\infty$ e la coerenza fisica.
 \end{enun}
-\tabpuntiesame{ANA}{SVI}{DAT}{ARG}{190}{240}{70}{100}{600}
-\evidenza{E06}{2}{ANA}{integrale\_definito}{90}
+\tabpuntiesame{ANA}{SVI}{DAT}{ARG}{180}{240}{70}{100}{590}
+\evidenza{E06}{2}{ANA}{integrale\_definito}{120}
 \begin{boxana}[Collega accelerazione e derivata di $v$]
 \begin{enumerate}
 \item $a(t)=\dfrac{dv}{dt}$; $a(0)$ è l'accelerazione iniziale quando la resistenza è nulla.
@@ -308,7 +308,7 @@ Con $v(t)=\frac{mg}{b}\left(1-e^{-bt/m}\right)$: (a) ricava l'accelerazione $a(t
 \item Lo spazio nel primo secondo è minore di quello in caduta libera, come atteso.
 \end{enumerate}
 \end{boxarg}
-\evidenza{E11}{2}{ANA}{integrale\_definito}{100}
+\evidenza{E11}{2}{ANA}{integrale\_definito}{60}
 \begin{boxana}[Imposta lo spazio come integrale]
 \begin{enumerate}
 \item $s(t)=\int_0^tv(t')\,dt'$ con $s(0)=0$.

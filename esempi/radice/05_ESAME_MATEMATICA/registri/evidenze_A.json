@@ -5,10 +5,10 @@
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
   "Sigla argomento": "studio_funzione",
-  "Max": 50,
+  "Max": 70,
   "Descrizione evidenza": "Individua dominio e limiti da calcolare",
   "Nome completo argomento": "Studio di funzione",
-  "Livello": "1"
+  "Livello": "1A"
  },
  {
   "ID evidenza": "E02",
@@ -16,7 +16,7 @@
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
   "Sigla argomento": "studio_funzione",
-  "Max": 50,
+  "Max": 40,
   "Descrizione evidenza": "Calcola limiti e asintoto",
   "Nome completo argomento": "Studio di funzione",
   "Livello": "1"
@@ -27,7 +27,7 @@
   "Punto/gruppo": "intero",
   "Indicatore": "IND",
   "Sigla argomento": "studio_funzione",
-  "Max": 80,
+  "Max": 100,
   "Descrizione evidenza": "Sceglie il segno della derivata prima",
   "Nome completo argomento": "Studio di funzione",
   "Livello": "2A"
@@ -38,7 +38,7 @@
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
   "Sigla argomento": "studio_funzione",
-  "Max": 80,
+  "Max": 50,
   "Descrizione evidenza": "Calcola $f'$ e individua il massimo",
   "Nome completo argomento": "Studio di funzione",
   "Livello": "1"
@@ -60,7 +60,7 @@
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
   "Sigla argomento": "studio_funzione",
-  "Max": 50,
+  "Max": 40,
   "Descrizione evidenza": "Calcola $f''$ e il flesso",
   "Nome completo argomento": "Studio di funzione",
   "Livello": "1"
@@ -71,7 +71,7 @@
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
   "Sigla argomento": "integrale_definito",
-  "Max": 100,
+  "Max": 130,
   "Descrizione evidenza": "Traduce l'area in un integrale",
   "Nome completo argomento": "Integrale definito e impropri",
   "Livello": "2A"
@@ -82,7 +82,7 @@
   "Punto/gruppo": "intero",
   "Indicatore": "IND",
   "Sigla argomento": "integrale_definito",
-  "Max": 70,
+  "Max": 80,
   "Descrizione evidenza": "Sceglie l'integrazione per parti",
   "Nome completo argomento": "Integrale definito e impropri",
   "Livello": "2"
@@ -93,7 +93,7 @@
   "Punto/gruppo": "intero",
   "Indicatore": "SVI",
   "Sigla argomento": "integrale_definito",
-  "Max": 70,
+  "Max": 120,
   "Descrizione evidenza": "Calcola l'integrale",
   "Nome completo argomento": "Integrale definito e impropri",
   "Livello": "2"
@@ -104,10 +104,10 @@
   "Punto/gruppo": "intero",
   "Indicatore": "ARG",
   "Sigla argomento": "studio_funzione",
-  "Max": 100,
+  "Max": 150,
   "Descrizione evidenza": "Commenta la coerenza con il grafico",
   "Nome completo argomento": "Studio di funzione",
-  "Livello": "3"
+  "Livello": "2"
  },
  {
   "ID evidenza": "E11",
@@ -115,10 +115,10 @@
   "Punto/gruppo": "intero",
   "Indicatore": "ANA",
   "Sigla argomento": "continuita_asintoti",
-  "Max": 100,
+  "Max": 50,
   "Descrizione evidenza": "Individua le proprietà utili",
   "Nome completo argomento": "Continuità e asintoti",
-  "Livello": "2A"
+  "Livello": "3A"
  },
  {
   "ID evidenza": "E12",
@@ -126,10 +126,10 @@
   "Punto/gruppo": "intero",
   "Indicatore": "IND",
   "Sigla argomento": "continuita_asintoti",
-  "Max": 80,
+  "Max": 50,
   "Descrizione evidenza": "Sceglie valori intermedi e monotonia",
   "Nome completo argomento": "Continuità e asintoti",
-  "Livello": "2"
+  "Livello": "3"
  },
  {
   "ID evidenza": "E13",
@@ -137,7 +137,7 @@
   "Punto/gruppo": "intero",
   "Indicatore": "ARG",
   "Sigla argomento": "continuita_asintoti",
-  "Max": 100,
+  "Max": 50,
   "Descrizione evidenza": "Motiva e localizza le due soluzioni",
   "Nome completo argomento": "Continuità e asintoti",
   "Livello": "3"

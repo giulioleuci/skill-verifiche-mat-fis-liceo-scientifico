@@ -1,6 +1,6 @@
 evidenze=13 (1-50) somma Max=1000 (1000)
-Esercizio: 1=260, 2=230, 3=440, Intero elaborato=70
-Indicatore: ANA=160, SVI=520, COM=190, ARG=130
-Sigla argomento: urti_qdm=670, conservazione_energia_mecc=330
-classe medio: L1=25% (bersaglio 20%) AVVISO scostamento > 2,5 punti, L2=62% (bersaglio 65%) AVVISO scostamento > 2,5 punti, L3=13% (bersaglio 15%)
-accesso L2: 24% del totale = 39% di L2
+Esercizio: 1=180, 2=160, 3=630, Intero elaborato=30
+Indicatore: ANA=220, SVI=520, COM=110, ARG=150
+Sigla argomento: urti_qdm=550, conservazione_energia_mecc=450
+classe medio: L1=21% (bersaglio 20%), L2=63% (bersaglio 65%), L3=16% (bersaglio 15%)
+accesso: 1A=33% di L1, 2A=33% di L2, 3A=31% di L3

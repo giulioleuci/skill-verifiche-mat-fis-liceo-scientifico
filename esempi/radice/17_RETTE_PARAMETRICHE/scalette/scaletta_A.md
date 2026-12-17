@@ -6,9 +6,9 @@ Griglia in calce: nessuna. Supporti aggiuntivi e risultati intermedi: nessuno.
 | Punto | Minuti | Difficoltà | Azioni osservabili |
 |---|---:|:---:|---|
 | a | 10 | 1 | SVI: Verifica per sostituzione l’appartenenza di P a r. |
-| b | 8 | 2A | ARG: Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria retta. ANA: Imposta il sistema con le equazioni di r e s. |
+| b | 8 | 2 | ARG: Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria retta. ANA: Imposta il sistema con le equazioni di r e s. |
 | c | 7 | 2 | SVI: Risolve il sistema e determina entrambe le coordinate di I. |
-| d | 10 | 3 | SVI: Ricava N dalla relazione di punto medio e determina l’equazione di t. ARG: Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti. |
+| d | 10 | 3 | ANA: Traduce la condizione di punto medio in una relazione fra I, K e N. SVI: Ricava N dalla relazione di punto medio e determina l’equazione di t. ARG: Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti. |
 | e | 10 | 1 | SVI: Verifica per sostituzione l’appartenenza di U a s. |
 
 Dipendenze: c usa il sistema di b, d usa il punto I di c.

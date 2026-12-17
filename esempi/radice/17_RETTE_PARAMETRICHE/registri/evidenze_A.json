@@ -8,7 +8,7 @@
     "Max": 100,
     "Descrizione evidenza": "Verifica per sostituzione l’appartenenza di P a r.",
     "Nome completo argomento": "Retta",
-    "Livello": "1",
+    "Livello": "1A",
     "Note utente": ""
   },
   {
@@ -51,22 +51,22 @@
     "ID evidenza": "E05",
     "Esercizio": 1,
     "Punto/gruppo": "d",
-    "Indicatore": "SVI",
+    "Indicatore": "ANA",
     "Sigla argomento": "retta_analitica",
-    "Max": 100,
-    "Descrizione evidenza": "Ricava N dalla relazione di punto medio e determina l’equazione di t.",
+    "Max": 60,
+    "Descrizione evidenza": "Traduce la condizione di punto medio in una relazione fra I, K e N.",
     "Nome completo argomento": "Retta",
-    "Livello": "3",
+    "Livello": "3A",
     "Note utente": ""
   },
   {
     "ID evidenza": "E06",
     "Esercizio": 1,
     "Punto/gruppo": "d",
-    "Indicatore": "ARG",
+    "Indicatore": "SVI",
     "Sigla argomento": "retta_analitica",
-    "Max": 50,
-    "Descrizione evidenza": "Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.",
+    "Max": 60,
+    "Descrizione evidenza": "Ricava N dalla relazione di punto medio e determina l’equazione di t.",
     "Nome completo argomento": "Retta",
     "Livello": "3",
     "Note utente": ""
@@ -74,13 +74,25 @@
   {
     "ID evidenza": "E07",
     "Esercizio": 1,
+    "Punto/gruppo": "d",
+    "Indicatore": "ARG",
+    "Sigla argomento": "retta_analitica",
+    "Max": 30,
+    "Descrizione evidenza": "Giustifica l’unicità di t usando la relazione di punto medio e i due punti distinti.",
+    "Nome completo argomento": "Retta",
+    "Livello": "3",
+    "Note utente": ""
+  },
+  {
+    "ID evidenza": "E08",
+    "Esercizio": 1,
     "Punto/gruppo": "e",
     "Indicatore": "SVI",
     "Sigla argomento": "retta_analitica",
     "Max": 100,
     "Descrizione evidenza": "Verifica per sostituzione l’appartenenza di U a s.",
     "Nome completo argomento": "Retta",
-    "Livello": "1",
+    "Livello": "1A",
     "Note utente": ""
   }
 ]
