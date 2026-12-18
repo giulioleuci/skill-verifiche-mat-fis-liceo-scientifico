@@ -27,6 +27,15 @@ def leggi(banca):
     return [list(r) for r in load_workbook(banca).active.iter_rows(min_row=2, max_col=len(HEAD), values_only=True)] if banca.exists() else []
 
 
+def verifica_argomenti(righe, nomi):
+    for r in righe:
+        if not r[5]:
+            continue
+        salvato = json.loads(r[9] or "{}").get("nome_argomento")
+        if r[5] not in nomi or (salvato and salvato != nomi[r[5]]):
+            sys.exit(f"Argomento della banca assente o ambiguo: {r[5]}")
+
+
 def aggiungi(quiz_dir):
     q = Path(quiz_dir).resolve()
     radice = q.parent
@@ -45,6 +54,7 @@ def aggiungi(quiz_dir):
     righe = {(r[0], r[1]): r for r in leggi(banca)}
     if any(q.name in (r[8] or "").split(", ") for r in righe.values()):
         sys.exit(f"{q.name} è già nella banca: aggiungerlo di nuovo conterebbe due volte gli stessi alunni")
+    nomi = cartelle.nomi_file(cartelle.percorso(q, "domande"))
     for foglio, qs in quiz.leggi_domande(cartelle.percorso(q, "domande")).items():
         for d in qs:
             n, ok = dif.get((foglio, d["riga"]), (0, 0))
@@ -54,6 +64,16 @@ def aggiungi(quiz_dir):
                 k0 = json.loads(vecchia[9])["corrette"]
             alunni = n0 + n
             dati = {"errate": d["errate"], "corrette": k0 + ok}
+            if d["arg"]:
+                if d["arg"] not in nomi:
+                    sys.exit(f"Argomento sconosciuto: {d['arg']}")
+                dati["nome_argomento"] = nomi[d["arg"]]
+                if any(r[5] and r[5] != d["arg"] and json.loads(r[9] or "{}").get("nome_argomento") == nomi[d["arg"]]
+                       for r in righe.values()):
+                    sys.exit(f"Nome ambiguo nella banca: {nomi[d['arg']]}")
+                verifica_argomenti((r for r in righe.values() if r[5] == d["arg"]), nomi)
+            if vecchia and vecchia[5] != (d["arg"] or None):
+                sys.exit("Stessa domanda con argomenti diversi")
             if any(p is not None for p in d["punti"]):
                 dati["punti"] = d["punti"]
             if d["fisse"] is not None:
@@ -87,6 +107,7 @@ def componi(quiz_dir, argomento, indicatore, difficolta, n):
         sys.exit("--n: serve un numero positivo di domande")
     if len(ok) < n:
         sys.exit(f"Nella banca ci sono solo {len(ok)} domande con questi filtri (richieste {n})")
+    verifica_argomenti(ok, cartelle.nomi_file(out))
     scelte = random.SystemRandom().sample(ok, n)
     con_indicatori = all(r[4] for r in scelte)
     errori, _, _ = domande_xlsx.scrivi([{"versioni": [{"testo": r[0], "corretta": r[1], "colonne": r[3] or 1,

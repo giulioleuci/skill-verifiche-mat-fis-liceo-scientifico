@@ -55,6 +55,14 @@ assert sp.simplify(a["asse"] - (3 * x - 2 * y - 2)) == 0 and a["M"] == (2, 2) an
 assert a["centro"] == (-1, 1) and a["k_pt"] == R(6, 7) and sp.simplify(a["retta_pt"] - (x + 4 * y - 3)) == 0 and a["k_par"] == R(1, 2)
 b = fila(*punti_b, -2, ((1, 0), (1, -1)), (0, 5), (6, -1), 2 * x - y - 5, x + 3 * y + 1, (0, 4))
 assert b["AB"] == (2, -3, -4) and b["AB2"] == 52 and b["area"] == 14 and b["x_int"] == 9 and b["k_perp"] == sp.FiniteSet(R(1, 3))
+# ASS inverte dati e incognite. Stazione, bordo passante per D, soglia e posizioni della guida.
+assert sp.Point(1, 0).distance(sp.Point(0, 5))**2 == sp.Point(1, 0).distance(sp.Point(6, -1))**2 == 26
+assert sp.solve(b["par"].subs(x, 3), y) == [-4] and b["area"] > 13
+assert sp.solve(b["par"].subs(x, 9), y) == [0]
+assert sp.solve((k-1), k) == [1] and sp.solve((k+1), k) == [-1]
+assert sp.det(sp.Matrix([[2, -1], [1, 3]])) != 0  # generatrici indipendenti
+print("ASS: stazione equidistante, distanze al quadrato 26. C=(3,-4). Area superiore a 13. "
+      "Generatrici indipendenti, prima esclusa. Verticale per k=1. Altri risultati:", b)
 assert b["M"] == (3, 2) and sp.simplify(b["asse"] - (x - y - 1)) == 0
 assert b["centro"] == (2, -1) and b["k_pt"] == R(13, 9) and b["k_par"] == R(-1, 2)
 
@@ -80,7 +88,7 @@ equipollenti, scarti = var.confronta_onere(oA, oB, tolleranza=0.5)
 assert equipollenti, (oA, oB, scarti)
 
 
-# Proposta di dati per una terza versione (assenti): ricerca deterministica di punti a coordinate intere con area intera (almeno 4)
+# Proposta di dati per una terza fila parallela: ricerca deterministica di punti a coordinate intere con area intera (almeno 4)
 # e intersezione con l'asse x della parallela per C intera; mai gli stessi punti della A e della B
 def punti(rng):
     return tuple(rng.randint(-6, 6) for _ in range(6))
@@ -97,7 +105,7 @@ def valido(d):
 
 nuovi = var.cerca_dati(punti, valido, quanti=2, seed=2026, esclusi=[(-2, 1, 4, 3, 2, -3), (-1, -2, 5, 2, 3, -4)])
 print("ok: Fila A e B verificate; onere A", oA, "onere B", oB, "scarti", {k: round(v, 2) for k, v in scarti.items()})
-print("dati proposti per la versione ASS (xA, yA, xB, yB, xC, yC):", nuovi)
+print("dati proposti per la fila C (xA, yA, xB, yB, xC, yC):", nuovi)
 
 figure = Path(__file__).parent / "figure"
 figure.mkdir(exist_ok=True)

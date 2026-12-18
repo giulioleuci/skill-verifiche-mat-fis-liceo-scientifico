@@ -1,6 +1,6 @@
 # Scaletta del quiz di cinematica
 
-Sei domande, quattro alternative per domanda. Durata prevista 20 minuti.
+Sei domande, quattro alternative per domanda. Disponibili 20 minuti. Stima in sospeso fino alla lettura delle domande complete.
 
 | Domanda | Argomento | Indicatore | Richiesta | Difficoltà attesa | Versioni |
 |---|---|---|---|---|---|

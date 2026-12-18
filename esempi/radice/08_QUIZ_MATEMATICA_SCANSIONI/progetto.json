@@ -5,5 +5,10 @@
   "nome": "QUIZ_MATEMATICA_SCANSIONI",
   "fase": "nuova",
   "preferenze": {},
-  "versioni": {}
+  "versioni": {},
+  "anteprima": {
+    "excel": "1c814e6ca0420898e6da79a17a672c3e8c0c2e43cd929f1e66dfe4555acd33e9",
+    "pdf": "6df5ca873a185feda34b6c391656114a9aeab5170c9252815600e5d39cb87716",
+    "approvata": true
+  }
 }

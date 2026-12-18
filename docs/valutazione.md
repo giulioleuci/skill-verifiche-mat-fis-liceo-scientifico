@@ -1,13 +1,13 @@
 # Valutazione: evidenze, indicatori, livelli e voto
 
-Questo documento riassume le regole con cui la skill costruisce il **correttore** e il **registro delle evidenze** e come passa dal punteggio al voto. Le regole complete e vincolanti sono nelle guide: [correttore.md](../verifiche-mat-fis/references/correttore.md), [criteri_disciplinari.md](../verifiche-mat-fis/references/criteri_disciplinari.md), [griglia_valutazione.md](../verifiche-mat-fis/references/griglia_valutazione.md).
+Questo documento riassume le regole con cui la skill costruisce il **correttore** e il **registro delle evidenze** e come passa dal punteggio al voto. Le regole complete e vincolanti sono nelle guide: [registro_evidenze.md](../verifiche-mat-fis/references/registro_evidenze.md), [criteri_disciplinari.md](../verifiche-mat-fis/references/criteri_disciplinari.md), [griglia_valutazione.md](../verifiche-mat-fis/references/griglia_valutazione.md).
 
 **Premessa.** L'assistente costruisce gli strumenti con cui il **docente** valuta. Non assegna né stima punteggi, percentuali, livelli o voti agli elaborati degli alunni ([privacy.md](privacy.md)). I totali e i voti vengono dai punteggi decisi dal docente o da quiz a risposta univoca, calcolati da software.
 
 ## 1. Scala 1000, evidenze e indicatori
 
 - Ogni prova ha da **1 a 50 evidenze** (mai un altro tetto). Ogni evidenza è un'azione osservabile, con un **massimo intero positivo**; la somma dei massimi è **esattamente 1000**. Non esiste vincolo di multipli.
-- Ogni evidenza ha **un solo indicatore** e **una sola sigla di argomento** (solo quelle delle schede). Un aspetto va a un solo indicatore, senza doppio conteggio.
+- Ogni evidenza ha **un solo indicatore** e **una sola sigla di argomento** (canonica o locale confermata). Un aspetto va a un solo indicatore, senza doppio conteggio.
 - ID consecutivi `E01`, `E02`… nell'ordine delle righe; dopo inserimenti, eliminazioni o riordini si rinumera e si conserva la mappa fra revisioni (`registri/derivazioni_<V>.json`).
 - Punti ottenuti = massimo × percentuale / 100. Percentuale aggregata = 100 × somma ottenuti / somma massimi, senza arrotondare prima di determinare il livello. I riepiloghi per esercizio, indicatore e argomento sono viste dello stesso totale e non si sommano.
 - Evidenze complessive (`Intero elaborato`, sigla `TRASVERSALE`, nome «Competenze trasversali») in fondo al registro; COM complessiva solo dopo aver chiesto al docente.
@@ -64,7 +64,7 @@ Due fasi distinte:
 - Per ogni esercizio e per ogni livello N presente: almeno una evidenza `NA`; per N = 2 e 3 anche almeno una non A. Le evidenze `Intero elaborato` ne sono escluse.
 - Il livello di un'evidenza già scritta non si cambia per raggiungere una soglia: si aggiunge o riscrive l'evidenza e si ripesa.
 
-Recupero e quiz sono esclusi dai livelli.
+I quiz non usano il registro. Con `--finalita recupero` resta la griglia NR/PR/R. Il registro facoltativo mantiene 1–50 evidenze positive per 1000 senza quote di difficoltà. Il prefisso REC non basta.
 
 ## 4. Granularità e costruzione delle evidenze
 
@@ -86,7 +86,7 @@ Nelle griglie d'esame non c'è COM. IND (arancio) e DAT (teal) sono propri di qu
 
 ## 6. Dal totale al voto
 
-`correzione.py` è la sola sede della conversione, usata da `quiz.py`, `importa.py` e `statistiche.py`:
+`conversione_voto.py` è la sola sede della conversione, usata da `quiz.py`, `importa.py` e `statistiche.py`:
 
 - il totale su 1000 è arrotondato al multiplo di **25** più vicino, con **minimo 200** (voto 2);
 - il voto in decimi è totale/100 con passo 0,25;

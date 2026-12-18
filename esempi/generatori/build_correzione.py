@@ -73,6 +73,7 @@ def versione(v):
     reg = E1 / "registri" / f"registro_{v}.xlsx"  # approvato, invariato: riferimento delle azioni attese
     shutil.rmtree(E1 / "statistiche" / v, ignore_errors=True)
     scansioni(v, E1 / "consegne" / v)
+    script("cartelle.py", "controlla-consegne", E1, v)
     ris = E1 / "correzioni" / v
     shutil.rmtree(ris, ignore_errors=True); (ris / "schede").mkdir(parents=True)
     (ris / "correzioni.json").write_text(json.dumps({"argomento": ARGOMENTO, "classe": CLASSE, "data": DATA}, ensure_ascii=False, indent=1), encoding="utf-8")

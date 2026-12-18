@@ -146,6 +146,9 @@ assert "7" in q2["versioni"][0]["errate"] and q2["versioni"][0]["corretta"] == "
 # ---------- giro completo: risultati -> applica -> lint -> compilazione ----------
 with tempfile.TemporaryDirectory() as t:
     c = cartelle.nuova(t, "calcoli", "prova")
+    import json
+    progetto = c / "progetto.json"
+    progetto.write_text(json.dumps({**cartelle.progetto(c), "risultati_condivisi": True}))
     ris = cr.Risultati(c)
     ris.num("es1.V", u["u1"], "m/s", 3)
     ris.incertezza("lab.g", r["g"], r["sg"], "m/s^2")
@@ -205,5 +208,16 @@ with tempfile.TemporaryDirectory() as t:
     (c / "registri/evidenze_A.json").write_text('[{"Sigla argomento": "eq_2grado"}, {"Sigla argomento": "logica"}, {"Sigla argomento": "xx"}]')
     out = cli("ricette", c, "A").stdout
     assert "eq_2grado: mat.risolvi" in out and "logica: sigla delle schede senza ricetta" in out and "xx: sigla non delle schede" in out
+    script_b = c / "calcoli/verifica_calcoli_B.py"
+    programma = (c / "calcoli/verifica_calcoli.py").read_text()
+    script_b.write_text(programma)
+    assert cli("esegui", c, script_b.name, "--versione", "B").returncode == 0
+    script_b.write_text(programma.replace("r.num('es1.V', 1.0, 'm/s', 3)", ""))
+    assert cli("esegui", c, script_b.name).returncode == 0
+    assert "es1.V" not in cr.Risultati.leggi_versione(c, "B").d
+    script_b.write_text(programma + "assert False\n")
+    assert cli("esegui", c, script_b.name).returncode
+    assert cli("lint", c, "B").returncode and cli("applica", c, "B").returncode
+    assert "es1.V" in cr.Risultati.leggi_versione(c, "A").d
     assert not cartelle.verifica(c), cartelle.verifica(c)  # lo schema resta in regola: calcoli/ e controlli/ sono liberi
 print("ok")

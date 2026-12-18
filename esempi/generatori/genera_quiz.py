@@ -15,7 +15,7 @@ from openpyxl import Workbook, load_workbook
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comune import SKILL, prepara, script, verifica  # noqa: E402
+from comune import approva_domande, SKILL, prepara, script, verifica  # noqa: E402
 import manoscritto as M  # noqa: E402
 import omr  # noqa: E402
 import quiz as quiz_py  # noqa: E402
@@ -162,6 +162,7 @@ def report(d, dst):
 def quiz_scansioni():
     d = prepara("08_QUIZ_MATEMATICA_SCANSIONI", "quiz", pulisci=GENERATE)
     excel(RETTE, d / "domande/domande.xlsx", False)
+    approva_domande(d)
     quiz("genera", d, "--varianti", 4, "--errata", -1, "--annullata", 0, "--minimo", 0)
     out = d / "varianti"
     chiavi = json.loads((out / "quiz_chiavi.json").read_text())
@@ -198,14 +199,22 @@ def quiz_scansioni():
     for f in lett.glob("*.png"):  # solo per ridurre lo spazio nel repository (dopo la revisione, che rilegge Sxx.png): metà risoluzione, 48 colori
         im = Image.open(f).convert("RGB")
         im.resize((im.width // 2, im.height // 2)).quantize(48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(f, optimize=True)
-    quiz("correggi", d, "--risposte", cor / "risposte_scansioni.xlsx")
+    quiz("correggi", d, "--revisione-confermata", "--risposte", cor / "risposte_scansioni.xlsx")
+    risultati = d / "statistiche/statistiche_classe.csv"
+    prima = risultati.read_bytes()
+    manuale = Workbook()
+    for riga in load_workbook(cor / "risposte_scansioni.xlsx").active.values:
+        manuale.active.append(riga)
+    manuale.save(cor / "risposte_studenti.xlsx")
+    quiz("correggi", d)
+    assert risultati.read_bytes() == prima
     report(d, cor / "valutazioni.md")
     (cor / "LEGGIMI.md").write_text(
-        "# Quiz di matematica con scansioni\n\n`domande.xlsx` (10 domande, 2 con versioni alternative) -> `quiz.py genera` (4 varianti) -> "
+        "# Quiz di matematica con scansioni\n\n`domande.xlsx` (10 domande, 2 con versioni alternative) -> controllo, anteprima e conferma -> `quiz.py genera` (4 varianti) -> "
         "fogli compilati a mano simulati in `consegne/` (PDF singoli, un PDF fronte-retro intero, un JPG da foto, uno capovolto, una foto ritagliata e quindi non leggibile) -> "
-        "`quiz.py leggi` (`correzioni/risposte_scansioni.xlsx`, `correzioni/letture/`) -> `quiz.py correggi` (`correzioni/quiz_risultati.xlsx`, statistiche anonime in `statistiche/`).\n\n"
-        "Il nome è precompilato dal nome del file; l'agente lo confronta con `letture/Sxx_nome.png`. Anomalie della lettura automatica: `anomalie_lettura.txt` "
-        "(Gamma Chiara: domanda 3 annullata, 6 proposta C per la gomma, 7 proposta A per un segno debole; Theta Hugo: domanda 8 annullata; la foto di Iota Ilaria non è leggibile perché ritagliata: l'agente chiede al docente una nuova foto e non corregge quel foglio; "
+        "`quiz.py leggi` (`correzioni/risposte_scansioni.xlsx`, `correzioni/letture/`) -> revisione docente -> `quiz.py correggi` con `--revisione-confermata` e `--risposte`. La correzione con Excel manuale produce le stesse statistiche (`correzioni/quiz_risultati.xlsx`, statistiche anonime in `statistiche/`).\n\n"
+        "Il nome è precompilato dal nome del file; il docente lo confronta con `letture/Sxx_nome.png`. Anomalie della lettura automatica: `anomalie_lettura.txt` "
+        "(Gamma Chiara: domanda 3 annullata, 6 proposta C per la gomma, 7 proposta A per un segno debole; Theta Hugo: domanda 8 annullata; la foto di Iota Ilaria non è leggibile perché ritagliata: il docente richiede una nuova foto e non corregge quel foglio; "
         "Kappa Luca ha il QR coperto da un'etichetta: codice non letto).\n\n"
         "Il foglio di Kappa Luca arriva dopo: `quiz.py leggi` rilanciato sulla stessa cartella legge solo il file nuovo (`leggi_seconda_volta.txt`) e lascia le letture precedenti. "
         "`quiz.py rivedi` apre l'editor nel browser: il docente sceglie il codice di Kappa Luca leggendolo accanto a «Codice:» sull'immagine (i cerchi si leggono in quel momento), conferma le proposte, lascia annullata la 3 di Gamma Chiara (`*`: 0 punti con `--annullata 0`) e segna a mano B alla 8 di Theta Hugo. "
@@ -218,6 +227,7 @@ def quiz_scansioni():
 def quiz_indicatori():
     d = prepara("09_QUIZ_FISICA_INDICATORI", "quiz", pulisci=GENERATE)
     excel(URTI, d / "domande/domande.xlsx", True)
+    approva_domande(d)
     quiz("genera", d, "--varianti", 3, "--pesi", "ANA=375,SVI=250,ARG=250,COM=125", "--corretta", 4, "--non-data", 1, "--errata", 0)
     out, cor = d / "varianti", d / "correzioni"
     chiavi = json.loads((out / "quiz_chiavi.json").read_text())
@@ -235,7 +245,7 @@ def quiz_indicatori():
     wb = load_workbook(cor / "risposte_scansioni.xlsx"); ws = wb.active  # un alunno senza scansione: il docente aggiunge la riga a mano
     ws.append(["S06", "Omega Olga", V[1]["codice"], *risposte_studente(V[1], .7, rng, {})])
     wb.save(cor / "risposte_scansioni.xlsx")
-    quiz("correggi", d, "--risposte", cor / "risposte_scansioni.xlsx", "--soglia", 0.6)
+    quiz("correggi", d, "--revisione-confermata", "--risposte", cor / "risposte_scansioni.xlsx", "--soglia", 0.6)
     report(d, cor / "valutazioni.md")
     (cor / "LEGGIMI.md").write_text(
         "# Quiz di fisica con indicatori e scansioni\n\nColonna `Indicatore` per riga; `--pesi ANA=375,SVI=250,ARG=250,COM=125` impone la stessa quota di punti per indicatore in ogni variante: voto dagli indicatori = voto dai punti. "

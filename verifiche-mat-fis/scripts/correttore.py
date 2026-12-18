@@ -11,7 +11,7 @@ import calc_risultati
 import cartelle
 import progetto
 from fascicolo import elenco, tex
-from registro_xlsx import GRIGLIE, _griglia, read
+from registro_xlsx import GRIGLIE, _griglia, check
 
 ASSET = Path(__file__).resolve().parents[1] / "assets"
 GLOBALE = progetto.EVIDENZA_GLOBALE
@@ -166,8 +166,9 @@ def corpo_studenti(esercizi):
             yield elenco(sviluppi.values(), "enumerate")
 
 
-def genera(cartella, versione, svolgimento, livelli):
+def genera(cartella, versione, svolgimento, livelli, classe=None):
     dati = progetto.carica(cartella)
+    progetto.controlla_traccia(cartella, dati, versione)
     if versione not in dati["versioni"] or progetto.stato_versione(cartella, dati, versione, "registro") != "approvato":
         raise ValueError(f"{versione}: serve un registro approvato e allineato alla versione corrente.")
     approvazione = dati["versioni"][versione]["approvazioni"]["registro"]["revisione"]
@@ -175,9 +176,12 @@ def genera(cartella, versione, svolgimento, livelli):
     if soluzione["revisione_registro"] != approvazione:
         raise ValueError("La soluzione fa riferimento a un'altra revisione. Aggiorna i collegamenti alle evidenze.")
     griglia = soluzione.get("griglia")
-    righe = read(cartelle.percorso(cartella, "registro", versione), griglia)
+    livello = dati["versioni"][versione]["approvazioni"]["registro"].get("classe")
+    if classe and classe != livello:
+        raise ValueError("Livello classe diverso da quello approvato")
+    righe = check(cartelle.percorso(cartella, "registro", versione), livello, griglia)
     passaggi, matrice = struttura(soluzione, righe)
-    problemi = progetto.copertura(cartella, versione, matrice)
+    problemi = progetto.copertura(cartella, versione, matrice, righe)
     if problemi:
         raise ValueError("\n".join(problemi))
     sorgenti = {"correttore": documento("correttore_template.tex", soluzione,

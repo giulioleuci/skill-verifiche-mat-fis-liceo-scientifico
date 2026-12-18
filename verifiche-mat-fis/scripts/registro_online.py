@@ -24,10 +24,10 @@ from pathlib import Path
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 
+import cartelle
 import registro_xlsx
 import statistiche
 
-SCHEDE = Path(__file__).resolve().parent.parent / "references" / "schede"
 SOGLIA = 5.75   # voto medio insufficiente: da 5,75 in giù
 FORTE = 80      # % di un argomento o indicatore sopra la quale è punto di forza (sotto statistiche.DEBOLE è debole)
 PREFISSO = "CONOSCENZE E COMPETENZE DA RECUPERARE: "
@@ -37,11 +37,7 @@ COL_ARG, COL_VER = "Conoscenze e competenze da recuperare", "Versione recupero"
 
 def nomi_argomenti():
     """sigla -> nome completo dalle schede della skill (ID | sigla | argomento)."""
-    r = {}
-    for f in SCHEDE.glob("*.md"):
-        for m in re.finditer(r"^\|\s*\d+(?:bis)?\s*\|\s*([a-z0-9_]+)\s*\|\s*(.+?)\s*\|\s*$", f.read_text(encoding="utf-8"), re.M):
-            r[m[1]] = m[2]
-    return r
+    return {sigla: nome for sigla, (nome, _) in cartelle.sigle_schede().items()}
 
 
 def num(x):
@@ -57,10 +53,19 @@ def num(x):
 def nomi_cm(d, extra=()):
     """Nomi delle schede più quelli dati con --nome, conservati in nomi.json per i comandi successivi."""
     f = d / "nomi.json"
-    mio = (json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}) | dict(x.split("=", 1) for x in extra)
+    mio = (json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {})
+    canonici = nomi_argomenti()
+    for voce in extra:
+        sigla, _, nome = voce.partition("=")
+        if (not sigla or not nome.strip() or mio.get(sigla, nome) != nome
+                or any(s != sigla and n.casefold() == nome.casefold() for s, n in (canonici | mio).items())):
+            raise ValueError(f"--nome: associazione ambigua per {sigla}")
+        if sigla in canonici and canonici[sigla] != nome:
+            print(f"Avviso: {sigla} usa la dicitura locale al posto di {canonici[sigla]}", file=sys.stderr)
+        mio[sigla] = nome
     if mio:
         f.write_text(json.dumps(mio, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return nomi_argomenti() | mio
+    return canonici | mio
 
 
 def cartella(radice, cm):
@@ -79,7 +84,7 @@ def leggi(path):
         sys.exit("CSV: servono l'intestazione con «Quota individuale» e almeno una riga di dati")
     p = h.index("Quota individuale") + 1
     if any(c.strip() for c in h[p:]):
-        print("Attenzione: intestazioni nelle colonne degli alunni, ignorate (gli alunni sono S01, S02...)", file=sys.stderr)
+        sys.exit("CSV: rimuovere le intestazioni individuali prima di procedere")
     n = max(len(h), max(len(r) for _, r in righe)) - p
     if not n:
         sys.exit("CSV: nessuna colonna alunno dopo «Quota individuale»")
@@ -98,7 +103,7 @@ def leggi(path):
             prove[i] = {"titolo": r[2], "data": r[6], "peso": peso, "voto": [None] * n}
         elif t == "Evidenza":
             if r[5] and not re.fullmatch(r"[A-Za-z0-9_]+", r[5]):
-                sys.exit(f"Argomento {r[5]!r} non valido: solo la sigla della scheda (lettere, cifre, underscore)")
+                sys.exit(f"CSV riga {linea}: argomento non valido: solo la sigla della scheda (lettere, cifre, underscore)")
             evid.append({"prova": i, "ind": r[4], "arg": r[5], "peso": peso, "q": v})
         elif t == "Voto finale":
             if i not in prove:
@@ -243,9 +248,10 @@ def cmd_analizza(cm, csv_path, radice, extra_nomi):
         a["consigli"] = t.get("consigli", "")
         a["recupero"] = PREFISSO + ", ".join(nome(g, nomi) for g in a["deboli"]) if a["deboli"] else ""
     (d / "digest.json").write_text(json.dumps({"classe_materia": cm, "alunni": [{
-        "codice": a["codice"], "voto_medio": a["voto"], "andamento": None if a["andamento"] is None else "in crescita" if a["andamento"] >= 1 else "in calo" if a["andamento"] <= -1 else "stabile",
+        "codice": a["codice"], "andamento": None if a["andamento"] is None else "in crescita" if a["andamento"] >= 1 else "in calo" if a["andamento"] <= -1 else "stabile",
         "argomenti_forti": [nome(g, nomi) for g in a["forti"]], "argomenti_deboli": [nome(g, nomi) for g in a["deboli"]],
-        "indicatori_forti": a["ind_forti"], "indicatori_deboli": a["ind_deboli"], "orale_meno_scritto": None if a["orali"] is None or a["scritti"] is None else round(a["orali"] - a["scritti"], 2)}
+        "indicatori_forti": a["ind_forti"], "indicatori_deboli": a["ind_deboli"], "confronto_orale": None if a["orali"] is None or a["scritti"] is None else (
+            "superiore" if a["orali"] > a["scritti"] else "inferiore" if a["orali"] < a["scritti"] else "pari")}
         for a in alunni]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     rc = classe(alunni, nomi)
     scrivi(d / "analisi.xlsx", alunni, rc)
@@ -293,7 +299,8 @@ def cmd_fonti(cm, radice):
     out, registri = defaultdict(list), set()
     for c in sorted(Path(radice).glob("[0-9][0-9]_*/registri/registro_*.xlsx")):
         v = c.stem.removeprefix("registro_")
-        if "_" in v or v.startswith("REC"):  # solo prove ordinarie: niente adattate né recuperi
+        info = cartelle.progetto(c.parent.parent).get("versioni", {}).get(v, {})
+        if "_" in v or info.get("finalita") == "recupero":  # solo prove ordinarie: niente adattate né recuperi
             continue
         try:
             righe = registro_xlsx.read(c)

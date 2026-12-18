@@ -1,5 +1,7 @@
 # Statistiche, storico e report di classe
 
+Applica la [tabella privacy](cartelle.md#5-privacy) prima di aprire file.
+
 Le statistiche sono oggettive (calcolate, non commentate a occhio) e uguali per prove scritte e quiz. Si producono con `correggi-quiz` (`scripts/quiz.py correggi`) o `importa-punteggi` (`scripts/importa.py`: nelle prove scritte i punteggi li decide il docente, `correggi` non ne assegna), nella cartella `statistiche/` della prova (per versione nelle prove scritte: [cartelle](cartelle.md)). Il calcolo comune sta in `scripts/statistiche.py`. Dati sempre anonimi.
 
 ## 1. Cosa producono
@@ -27,9 +29,9 @@ python scripts/importa.py prova NN_NOME V consegne/V/punteggi.xlsx [--formato pe
 python scripts/importa.py quiz NN_NOME consegne/punteggi.xlsx [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]   # scrive correzioni/ e statistiche/
 ```
 
-**Prova scritta**: stesso schema del correttore Excel: le colonne del registro (ID evidenza in colonna A, riga 1 intestazioni), eventuali colonne vuote, poi **una colonna per alunno**. Il docente parte da una copia del registro approvato e aggiunge le colonne. Celle: percentuale 0-100 per evidenza oppure punti. Il formato si riconosce dai massimi del registro; se i valori sono validi in entrambi i modi lo script si ferma e chiede `--formato`: chiedi al docente. Celle vuote = 0 punti, con avviso. Si ferma se mancano evidenze, se un valore non è un numero o se supera il massimo.
+**Prova scritta**: stesso schema del correttore Excel: le colonne del registro (prima intestazione `ID evidenza`), eventuali colonne vuote, poi **una colonna per alunno**. Il docente parte da una copia del registro approvato e aggiunge le colonne. Celle: percentuale 0-100 per evidenza oppure punti. Il formato si riconosce dai massimi del registro; se i valori sono validi in entrambi i modi lo script si ferma e chiede `--formato`: chiedi al docente. Celle vuote = 0 punti, con avviso. Si ferma se mancano evidenze, se un valore non è un numero o se supera il massimo.
 
-**Quiz**: una riga per domanda (colonna A = numero), **una colonna per alunno**, più una riga con A = «Variante» e il codice della variante di ciascuno. Con `--chiavi` (il `quiz_chiavi.json` della skill) le celle sono lettere e si hanno anche le statistiche sui distrattori. Senza chiavi le celle sono 1 (corretta), 0 (errata) o vuote (non data): niente distrattori.
+**Quiz**: una riga per domanda (numero nel primo campo), **una colonna per alunno**, più una riga con «Variante» nel primo campo e il codice della variante di ciascuno. Con `--chiavi` (il `quiz_chiavi.json` della skill) le celle sono lettere e si hanno anche le statistiche sui distrattori. Senza chiavi le celle sono 1 (corretta), 0 (errata) o vuote (non data): niente distrattori.
 
 In entrambi i formati usa un codice nell’intestazione o nella riga «Variante» per includere anche chi non ha risposto ad alcuna domanda. Senza chiavi, la riga «Variante» è facoltativa e i suoi codici servono solo a identificare le colonne da includere.
 

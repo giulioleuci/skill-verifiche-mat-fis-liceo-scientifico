@@ -26,9 +26,10 @@ from bisect import bisect_right
 from pathlib import Path
 
 import cartelle
+import progetto
 import omr
 import statistiche
-from correzione import voto  # voto in decimi dalla scala 1000, come le altre verifiche
+from conversione_voto import voto  # voto in decimi dalla scala 1000, come le altre verifiche
 from fascicolo import pagine
 from openpyxl import Workbook, load_workbook
 from openpyxl.chart import BarChart, Reference
@@ -118,7 +119,7 @@ def leggi_domande(path):
         col = {s(h).lower(): i for i, h in enumerate(rows[0]) if s(h)}
         if "testo della domanda" not in col or "risposta corretta" not in col:
             continue
-        alt = [i for h, i in col.items() if h.startswith("alternativa")]
+        alt = [i for i, h in enumerate(rows[0]) if s(h).lower().startswith("alternativa")]
         for n, r in enumerate(rows[1:], start=2):
             get = lambda k: r[col[k]] if k in col and col[k] < len(r) else None
             testo, ok = s(get("testo della domanda")), s(get("risposta corretta"))
@@ -127,7 +128,9 @@ def leggi_domande(path):
             dove = f"Foglio {ws.title!r} riga {n}"
             if not testo or not ok:
                 sys.exit(f"{dove}: testo e risposta corretta obbligatori")
-            ordine = list(dict.fromkeys(x for x in (s(r[i]) for i in alt if i < len(r)) if x))
+            ordine = [s(r[i]) for i in alt if i < len(r) and s(r[i])]
+            if len(set(ordine)) != len(ordine):
+                sys.exit(f"{dove}: alternative ripetute")
             errate = [x for x in ordine if x != ok]  # testi distinti: chiave dei distrattori
             if not errate:
                 sys.exit(f"Foglio {ws.title!r} riga {n}: nessuna alternativa errata")
@@ -287,7 +290,13 @@ def cmd_genera(a):
     domande = cartelle.percorso(c, "domande")
     if not domande.is_file():
         sys.exit(f"Manca {domande}: scrivi le domande con domande_xlsx.py (quiz-domande) o con banca.py componi")
-    varianti = crea_varianti(leggi_domande(domande), a.varianti, base, random.SystemRandom(), pesi)
+    impronta = progetto.digest(domande.read_bytes())
+    fogli = leggi_domande(domande)
+    anteprima = cartelle.progetto(c).get("anteprima", {})
+    if (not anteprima.get("approvata") or anteprima.get("excel") != impronta
+            or progetto.digest(domande.read_bytes()) != impronta):
+        sys.exit("Esegui check e anteprima dell’Excel corrente, poi chiedi conferma e usa domande_xlsx.py approva")
+    varianti = crea_varianti(fogli, a.varianti, base, random.SystemRandom(), pesi)
     for v in varianti:
         v["foglio"] = omr.layout([len(q["alternative"]) for q in v["domande"]])
     altezza = max(v["foglio"]["h"] for v in varianti)
@@ -369,9 +378,12 @@ def pubblica_quiz(a, stage, out, chiavi, nota):
 
 # -------------------------------------------------------------- correggi
 
-def correggi_studenti(chiavi, path):
+def correggi_studenti(chiavi, path, revisione_confermata=False):
     per_codice = {v["codice"]: v for v in chiavi["varianti"]}
-    righe = list(load_workbook(path, data_only=True).active.iter_rows(values_only=True))
+    wb = load_workbook(path, data_only=True)
+    if not revisione_confermata and ("Anomalie" in wb.sheetnames or Path(path).name == "risposte_scansioni.xlsx"):
+        sys.exit("Scansioni: dopo la revisione del docente aggiungi --revisione-confermata")
+    righe = list(wb.active.iter_rows(values_only=True))
     head = [(s(h).lower(), i) for i, h in enumerate(righe[0] if righe else ()) if s(h)]
     col = dict(head)  # colonne per intestazione: 'Nome' e' facoltativa
     if len(col) != len(head):
@@ -474,16 +486,17 @@ def distrattori(chiavi, studenti):
 def cmd_correggi(a):
     chiavi = json.loads(cartelle.percorso(a.cartella, "chiavi").read_text(encoding="utf-8"))
     dest = cartelle.percorso(a.cartella, "correzioni", crea=True)
-    correggi(chiavi, a.risposte or dest / "risposte_studenti.xlsx", a.soglia, dest, cartelle.percorso(a.cartella, "statistiche", crea=True))
+    correggi(chiavi, a.risposte or dest / "risposte_studenti.xlsx", a.soglia, dest,
+             cartelle.percorso(a.cartella, "statistiche", crea=True), a.revisione_confermata)
 
 
-def correggi(chiavi, risposte, soglia, dest, stat=None):
+def correggi(chiavi, risposte, soglia, dest, stat=None, revisione_confermata=False):
     """Scrive quiz_risultati.xlsx in dest, statistiche_*.csv e statistiche.md in stat (default: dest)."""
     dest.mkdir(parents=True, exist_ok=True)
     soglia = soglia if soglia is not None else chiavi["soglia"]
     if not 0 <= soglia <= 1:
         sys.exit("--soglia: serve una frazione da 0 a 1")
-    studenti = correggi_studenti(chiavi, risposte)
+    studenti = correggi_studenti(chiavi, risposte, revisione_confermata)
     domande, classe, perc = calcola_statistiche(studenti, soglia)
     wb = Workbook()
     ws = wb.active
@@ -624,7 +637,7 @@ def cmd_leggi(a):
     scrivi_letture(dest, L)
     da_rivedere = sum(d["stato"] in ("proposta", "annullata") for f in L["fogli"] for d in f["domande"])
     print(f"{len(L['fogli'])} fogli letti, {da_rivedere} domande da rivedere. Controlla e correggi con: quiz.py rivedi {a.cartella}"
-          + f"\nPoi: quiz.py correggi {a.cartella} --risposte {dest}/risposte_scansioni.xlsx")
+          + f"\nDopo la revisione del docente: quiz.py correggi {a.cartella} --revisione-confermata --risposte {dest}/risposte_scansioni.xlsx")
 
 
 def applica_modifiche(L, m, lett):
@@ -750,6 +763,7 @@ def main():
     r.set_defaults(f=cmd_rivedi)
     c = sub.add_parser("correggi", help="corregge correzioni/risposte_studenti.xlsx e produce quiz_risultati.xlsx e statistiche/")
     c.add_argument("cartella")
+    c.add_argument("--revisione-confermata", action="store_true", help="il docente ha rivisto le scansioni")
     c.add_argument("--risposte", help="default: correzioni/risposte_studenti.xlsx")
     c.add_argument("--soglia", type=float, help="sovrascrive la soglia salvata da genera")
     c.set_defaults(f=cmd_correggi)

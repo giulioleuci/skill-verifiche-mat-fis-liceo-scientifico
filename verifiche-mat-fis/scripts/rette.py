@@ -52,16 +52,16 @@ def esercizio(dati, contesto, ridotta):
                     if contesto else "Nel piano cartesiano considera le rette ")
     introduzione += f"$r$ di equazione {tex(eq(r))} e $s$ di equazione {tex(eq(s))}."
     punti = [
-        (10, "1", f"Verifica se il punto $P$ di coordinate {tex(p)} appartiene a $r$.",
+        ((1, 1, 1, 0, 1, 1), "1", f"Verifica se il punto $P$ di coordinate {tex(p)} appartiene a $r$.",
          [("SVI", 1, "Verifica per sostituzione l’appartenenza di P a r.", r"Con l’ascissa di $P$ si ottiene \ris{a.verifica}; è la sua ordinata, quindi $P$ appartiene a $r$.", "1A")]),
-        (8, "2", "Spiega perché un sistema permette di trovare l’intersezione. Scrivilo.",
+        ((1, 2, 0, 0, 3, 1), "2", "Spiega perché un sistema permette di trovare l’intersezione. Scrivilo.",
          [("ARG", 2, "Spiega che il punto comune soddisfa entrambe le equazioni e associa ciascuna alla propria retta.",
            "Un punto comune appartiene sia a $r$ sia a $s$: le sue coordinate soddisfano insieme l’equazione di $r$ e quella di $s$.", "2A"),
           ("ANA", 3, "Imposta il sistema con le equazioni di r e s.", r"Imposta il sistema: \ris{b.sistema}.", "2A")]),
-        (7, "2", "Risolvi il sistema e determina il punto di intersezione $I$.",
+        ((1, 1, 3, 0, 1, 1), "2", "Risolvi il sistema e determina il punto di intersezione $I$.",
          [("SVI", 1, "Risolve il sistema e determina entrambe le coordinate di I.",
            r"Uguaglia le ordinate: \ris{c.uguaglianza}. Si ottiene \ris{c.ascissa}. Sostituendo nell’equazione di $r$ si ha \ris{c.ordinata}, quindi $I$ ha coordinate \ris{c.punto}.", "2")]),
-        (10, "3", f"Trova l’equazione della retta $t$ che passa per $K$ di coordinate {tex(k)} e intercetta "
+        ((2, 3, 4, 1, 3, 1), "3", f"Trova l’equazione della retta $t$ che passa per $K$ di coordinate {tex(k)} e intercetta "
          "l’asse delle ordinate in un punto $N$ tale che $I$ sia il punto medio di $KN$. Giustifica l’unicità di $t$.",
          [("ANA", 1, "Traduce la condizione di punto medio in una relazione fra I, K e N.",
            r"Poiché $I$ è il punto medio di $KN$, vale \ris{d.riflessione}.", "3A"),
@@ -71,7 +71,7 @@ def esercizio(dati, contesto, ridotta):
            "La relazione di punto medio determina un solo $N$. I punti $K$ e $N$ hanno ascisse diverse e determinano una sola retta.", "3")]),
     ]
     if not ridotta:
-        punti.append((10, "1", f"Verifica se il punto $U$ di coordinate {tex(u)} appartiene a $s$.",
+        punti.append(((1, 1, 1, 0, 1, 1), "1", f"Verifica se il punto $U$ di coordinate {tex(u)} appartiene a $s$.",
                       [("SVI", 1, "Verifica per sostituzione l’appartenenza di U a s.", r"Con l’ascissa di $U$ si ottiene \ris{e.verifica}; è la sua ordinata, quindi $U$ appartiene a $s$.", "1A")]))
     risultati = {
         "a.verifica": sostituzione("P", r, p),
@@ -97,18 +97,29 @@ def traccia(testo, punti, prova=True):
 
 def scaletta(config):
     testo, punti, _, _ = esercizio(config["dati"], config["contesto"], config["ridotta"])
-    durata = sum(p[0] for p in punti)
-    righe = [f"# Scaletta di matematica · terza · {durata} minuti", "",
-             f"Argomento: Retta ({SIGLA}). Livello della classe: {config['classe']}.",
-             f"Griglia in calce: {config['griglia']}. Supporti aggiuntivi e risultati intermedi: nessuno.",
-             "", "| Punto | Minuti | Difficoltà | Azioni osservabili |",
-             "|---|---:|:---:|---|"]
-    for punto, (minuti, livello, _, azioni) in zip("abcde", punti):
-        descrizioni = " ".join(f"{ind}: {azione}" for ind, _, azione, _, _ in azioni)
-        righe.append(f"| {punto} | {minuti} | {livello} | {descrizioni} |")
-    righe.extend(["", "Dipendenze: c usa il sistema di b, d usa il punto I di c.",
-                  "I punti di appartenenza sono indipendenti. La versione ridotta omette il secondo.",
-                  "", "## Consegne", "", "~~~latex", traccia(testo, punti), "~~~", ""])
+    durata = 35 if config["ridotta"] else 45
+    righe = ["# Retta · terza · " + config["classe"],
+             "Calcolatrice scientifica. Nessun supporto o risultato intermedio. Griglia " + config["griglia"] + ".",
+             "Fila parallela, inadatta agli assenti." if config["contesto"] else "",
+             "", testo, "", "Minuti per lettura, metodo, calcolo, figura, scrittura e controllo.",
+             "Un solo schizzo al punto d. La lettura comune è inclusa in a.",
+             "", "| Punto | Difficoltà | Consegna | Minuti | Azioni |", "|---|---|---|---|---|",
+             "| 1 | 3 | Rette e punto medio | — | |"]
+    stima = 0
+    for punto, (tempi, livello, consegna, azioni) in zip("abcde", punti):
+        descrizioni = " ".join(azione for _, _, azione, _, _ in azioni)
+        minuti = list(tempi)
+        if punto == "a" and config["contesto"]:
+            minuti[0] += 1
+        if punto in "bcd" and config["classe"] != "medio":
+            minuti[1] += 1 if config["classe"] == "basso" else -1
+        stima += sum(minuti)
+        ripartizione = "+".join(map(str, minuti))
+        righe.append(f"| {punto} | {livello} | {consegna} | {ripartizione} = {sum(minuti)} | {descrizioni} |")
+    righe.extend(["", "c usa il sistema di b, d usa I di c. La ridotta omette la seconda sostituzione.",
+                  f"Stima {stima} min. Disponibili {durata} min. Margine {durata - stima} min.", ""])
+    if stima > durata:
+        raise ValueError(f"Stima {stima} min su {durata}: concorda una revisione nel flusso generale")
     return "\n".join(righe), durata
 
 
@@ -236,6 +247,7 @@ def genera(cartella, versione):
     evidenze = cartelle.percorso(cartella, "evidenze", versione)
     registro = cartelle.percorso(cartella, "registro", versione)
     salva_testo(prova, latex)
+    progetto.traccia(cartella, versione)
     if not evidenze.exists():
         progetto.scrivi(evidenze, righe)
     if not registro.exists():
@@ -263,6 +275,7 @@ def correttore(cartella, versione, svolgimento):
         if precedente != soluzione:
             raise ValueError(f"{path}: la soluzione contiene modifiche del docente.")
     risultati = Risultati(cartella, versione)
+    risultati.d.clear()
     for chiave, valore in valori.items():
         if isinstance(valore, str):
             risultati.tex(chiave, valore)

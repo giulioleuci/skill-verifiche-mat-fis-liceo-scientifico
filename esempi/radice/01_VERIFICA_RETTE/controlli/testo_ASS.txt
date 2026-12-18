@@ -1,0 +1,31 @@
+     È consentito l’uso di penne nere o blu (non è consentito l’uso del lapis e del bianchetto). È consentito l’uso della calcolatrice scientifica
+     non grafica. Scrivere i passaggi in modo chiaro e leggibile, esplicitando formule, passaggi fondamentali e motivando le scelte principali.
+
+
+
+ 1      Due antenne 𝑃(0, 5) e 𝑄(6, −1) emettono insieme segnali alla stessa velocità. La stazione in (1, 0) li riceve insieme? Descrivi
+      con un’equazione tutte le posizioni adatte.
+ 2      Una striscia di terreno ha un bordo per 𝐴(−1, −2) e 𝐵(5, 2) e l’altro parallelo per 𝐷(9, 0). Il vertice 𝐶 sul secondo bordo ha
+      ascissa 3.
+        a) Per tracciare il primo bordo servono la sua equazione e la lunghezza di 𝐴𝐵. Ricavale.
+        b) Ricostruisci la posizione di 𝐶 e determina la larghezza della striscia.
+        c) Il lotto triangolare 𝐴𝐵𝐶 supera 13 unità quadrate? Verifica con due metodi.
+ 3     Un dispositivo traccia le rette 𝑘(2𝑥 − 𝑦 − 5) + (𝑥 + 3𝑦 + 1) = 0. Un tecnico sostiene che possa tracciare sia 2𝑥 − 𝑦 − 5 = 0 sia
+      una retta orizzontale. Valuta le due affermazioni. Dove si trova il perno comune? Come regoleresti 𝑘 per mirare a (0, 4)?
+
+ 4      La guida 𝑘𝑥 + (𝑘 − 1)𝑦 + 4 = 0 deve formare un angolo retto con 2𝑥 + 𝑦 − 1 = 0. Un operatore propone la posizione
+      verticale. Trova la regolazione verticale, valuta la proposta e determina il valore corretto di 𝑘.
+
+
+
+
+Cognome e Nome:                                                                      Classe:                                  Data:
+
+ Indicatori        N     Q     S    D     B    O       Voto
+ Analizzare                                                                                      Legenda giudizi:
+                                                                                                 N: Non sufficiente     D: Discreto
+ Sviluppare
+                                                                                                 Q: Quasi sufficiente   B: Buono
+ Argomentare                                                                                     S: Sufficiente         O: Ottimo
+ Comunicare
+

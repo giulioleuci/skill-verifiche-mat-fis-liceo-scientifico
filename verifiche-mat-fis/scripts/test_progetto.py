@@ -1,0 +1,179 @@
+"""Revisione, consensi, privacy e argomenti. Solo materiali fittizi."""
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from unittest import TestCase
+from unittest.mock import patch
+
+from openpyxl import load_workbook
+
+import banca
+import cartelle
+import compila
+import domande_xlsx
+import progetto
+import registro_online
+import registro_xlsx
+import rette
+
+error = TestCase().assertRaisesRegex
+scripts = Path(__file__).parent
+
+
+def esegui(file, *args):
+    return subprocess.run([sys.executable, scripts / file, *args], capture_output=True, text=True)
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    c = cartelle.nuova(tmp, "prova", "prova")
+    conf = dict(dati=[3, 10, 4], contesto=False, ridotta=False, classe="medio", griglia="nessuna")
+    righe, _, _ = rette.contenuti(conf)
+    for v in ("A", "B"):
+        progetto.versione(c, v, 45, "Palatino", "A" if v == "B" else None)
+        cartelle.percorso(c, "scaletta", v).write_text("Quesito sul segno")
+        progetto.approva(c, v, "scaletta")
+        prova = cartelle.percorso(c, "prova", v)
+        figura = c / f"calcoli/grafico_{v}.tex"
+        figura.write_text("x")
+        testo = rf"$x+1$ \input{{../calcoli/grafico_{v}.tex}}"
+        prova.write_text(testo)
+        progetto.traccia(c, v)
+        src = cartelle.percorso(c, "evidenze", v)
+        dst = cartelle.percorso(c, "registro", v)
+        src.write_text(json.dumps(righe))
+        registro_xlsx.write(src, dst, "medio")
+        with error(ValueError, "--classe"):
+            progetto.approva(c, v, "registro")
+        progetto.approva(c, v, "registro", "medio")
+
+    prima = (c / "progetto.json").read_bytes()
+    prova.write_text(testo.replace("+", "-"))
+    stato = progetto.stato(c)
+    assert stato["A"]["registro"] == "approvato" and stato["B"]["registro"] == "da riallineare"
+    assert "x-1" in stato["B"]["prossima_azione"]
+    with error(ValueError, "prova_B"):
+        compila.compila(c, "B", ("prova",))
+    with error(ValueError, "prova_B"):
+        compila.genera_correttore(c, "B", "medio")
+    with error(ValueError, "riallinea"):
+        progetto.traccia(c, "B")
+    prova.write_text(testo)
+    figura.write_text("y")
+    assert "grafico_B" in progetto.stato(c)["B"]["prossima_azione"]
+    figura.write_text("x")
+    assert (c / "progetto.json").read_bytes() == prima
+    prova.write_text(testo + "\n")
+    progetto.traccia(c, "B", "A capo finale verificato")
+    assert progetto.stato(c)["B"]["registro"] == "approvato"
+
+    wb = load_workbook(dst)
+    ws = wb.active
+    col = {cell.value: cell.column for cell in ws[1]}
+    for i, r in enumerate(righe, 2):
+        if r["Livello"].startswith("3"):
+            ws.cell(i, col["Livello"]).value = "2"
+    wb.save(dst)
+    prima = (c / "progetto.json").read_bytes()
+    with error(ValueError, "L3 deve"):
+        progetto.approva(c, "B", "registro", "medio")
+    assert (c / "progetto.json").read_bytes() == prima
+    for i, r in enumerate(righe, 2):
+        ws.cell(i, col["Livello"]).value = r["Livello"]
+    ws.cell(6, col["Note utente"]).value = "Nota didattica"
+    wb.save(dst)
+    righe[4]["Max"] += 1
+    righe[5]["Max"] -= 1
+    src.write_text(json.dumps(righe))
+    registro_xlsx.update(src, dst, "medio")
+    assert registro_xlsx.read(dst)[4]["Note utente"] == "Nota didattica"
+    righe[4]["ID evidenza"], righe[5]["ID evidenza"] = "E06", "E05"
+    src.write_text(json.dumps(righe))
+    cartelle.percorso(c, "derivazioni", "B").write_text('{"E06":["E05"]}')
+    prima = dst.read_bytes()
+    with error(ValueError, "Prima: .*Dopo: .*Proposte: .*E06"):
+        registro_xlsx.update(src, dst, "medio")
+    assert dst.read_bytes() == prima
+    registro_xlsx.update(src, dst, "medio", note={"E05": "E06"})
+    assert [r["ID evidenza"] for r in registro_xlsx.read(dst) if r["Note utente"]] == ["E06"]
+
+    cartelle.percorso(c, "scaletta", "A").write_text("Seconda dimostrazione")
+    assert "scaletta_A.md" in progetto.stato(c)["B"]["prossima_azione"]
+    consegne = cartelle.percorso(c, "consegne", "A", crea=True)
+    (consegne / "S01.pdf").touch()
+    cartelle.controlla_consegne(c, "A")
+    (consegne / "Nome_Fittizio.pdf").touch()
+    r = esegui("cartelle.py", "controlla-consegne", c, "A")
+    assert r.returncode and "Fittizio" not in r.stdout + r.stderr
+
+    progetto.versione(c, "REC1", 90, "Palatino")
+    src = cartelle.percorso(c, "evidenze", "REC1")
+    dst = cartelle.percorso(c, "registro", "REC1")
+    src.write_text(json.dumps([{**righe[0], "Max": 1000, "Livello": "1"}]))
+    with error(ValueError, "L3 deve"):
+        registro_xlsx.write(src, dst, "medio")
+    progetto.versione(c, "REC1", 90, "Palatino", metadati={"finalita": "recupero"})
+    registro_xlsx.write(src, dst, "medio")
+    progetto.approva(c, "REC1", "registro", "medio")
+
+    for ruolo in ("correttore", "svolgimento"):
+        tex = cartelle.percorso(c, ruolo, "A")
+        tex.write_text(r"\documentclass{article}\begin{document}" +
+                       ("Ok" if ruolo == "correttore" else r"\inesistente") + r"\end{document}")
+        tex.with_suffix(".pdf").write_bytes(b"precedente")
+    with error(ValueError, "latexmk"):
+        compila.compila(c, "A", ("correttore", "svolgimento"))
+    assert all(f.read_bytes() == b"precedente" for f in (c / "correttori").glob("*.pdf"))
+
+    dest = cartelle.nuova(tmp, "altra", "prova")
+    for folder, pref in [(c, dict(struttura="problema", classe="terza", programma="rette",
+                                  strumenti="righello", livello_classe="medio", supporti="approvati")),
+                         (dest, dict(strumenti="compasso"))]:
+        progetto.scrivi(folder / "progetto.json", {**cartelle.progetto(folder), "preferenze": pref})
+    progetto.preferenze(dest, "riprendi", ["struttura", "strumenti"], c, True)
+    assert cartelle.progetto(dest)["preferenze"] == dict(strumenti="compasso", struttura="problema")
+    with error(ValueError, "riusabili"):
+        progetto.preferenze(dest, "riprendi", ["programma"], c, True)
+
+    q = cartelle.nuova(tmp, "quiz", "quiz")
+    for folder in (q, dest):
+        progetto.argomento(folder, "retta_param", "Percorsi")
+        progetto.argomento(folder, "locale", "Percorsi locali", True)
+    nomi = cartelle.nomi_file(cartelle.percorso(q, "domande"))
+    assert nomi["retta_param"] == registro_online.nomi_argomenti()["retta_param"] == "Retta nel piano in forma parametrica"
+    assert registro_online.nomi_cm(dest / "controlli", ["esterna=Tema esterno"])["esterna"] == "Tema esterno"
+    with error(ValueError, "ambiguo"):
+        progetto.argomento(q, "nuova", "Percorsi", True)
+    src = cartelle.percorso(dest, "evidenze", "A")
+    dst = cartelle.percorso(dest, "registro", "A")
+    for r in righe:
+        sigla = "locale" if r["ID evidenza"] == "E01" else "retta_param"
+        r.update({"Sigla argomento": sigla, "Nome completo argomento": nomi[sigla]})
+    src.write_text(json.dumps(righe))
+    registro_xlsx.write(src, dst, "medio")
+    xlsx = cartelle.percorso(q, "domande")
+    domande = [dict(argomento=s, versioni=[dict(testo=s, corretta="1", errate=["2", "3"])])
+               for s in ("locale", "retta_param")]
+    assert not domande_xlsx.scrivi(domande, xlsx)[0]
+    banca.aggiungi(q)
+    q2 = cartelle.nuova(tmp, "banca", "quiz")
+    progetto.argomento(q2, "locale", "Altro", True)
+    with error(SystemExit, "ambiguo"):
+        banca.componi(q2, "locale", None, None, 1)
+    with patch.object(domande_xlsx, "anteprima", lambda _, pdf: pdf.write_bytes(b"PDF")):
+        domande_xlsx.conferma(q, mostra=True)
+    assert esegui("quiz.py", "genera", q, "--no-pdf").returncode
+    domande_xlsx.conferma(q)
+    wb = load_workbook(xlsx)
+    wb.active["B2"] = "5"
+    wb.save(xlsx)
+    assert "anteprima" in esegui("quiz.py", "genera", q, "--no-pdf").stderr
+    assert not cartelle.percorso(q, "chiavi").exists()
+    wb.active["D2"] = "2"
+    wb.save(xlsx)
+    for file, cmd in [("domande_xlsx.py", "check"), ("domande_xlsx.py", "anteprima"), ("quiz.py", "genera")]:
+        r = esegui(file, cmd, q)
+        assert r.returncode and "Foglio 'D01' riga 2: alternative ripetute" in r.stdout + r.stderr
+
+print("ok")

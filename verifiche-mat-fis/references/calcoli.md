@@ -4,9 +4,9 @@ Ogni numero, formula e grafico del correttore e dello svolgimento viene da uno s
 
 ## 1. Flusso
 
-1. Scrivi `calcoli/verifica_calcoli.py` (uno per prova; per le varianti un file per versione, `verifica_calcoli_<V>.py`). Il file importa i moduli, calcola ogni passaggio, verifica a due vie e registra i risultati con `Risultati(Path(__file__).resolve().parent.parent)`.
-2. `python3 scripts/calcoli.py esegui NN_NOME [FILE]` lo esegue con i moduli nel percorso, riparte da `risultati.json` vuoto e scrive `calcoli/esito.txt` (`esito_<FILE>.txt` per gli altri file). Un controllo che non torna interrompe tutto (exit 1): non usare i risultati.
-3. Nel correttore e nello svolgimento scrivi `\ris{chiave}` al posto del valore. `calcoli.py applica NN_NOME V` inserisce nel preambolo il blocco `% RISULTATI-INIZIO … % RISULTATI-FINE` (rigenerabile); una chiave assente dà un errore LaTeX, non un valore vuoto.
+1. Scrivi `calcoli/verifica_calcoli_<V>.py`. Calcola e verifica a due vie. Registra con `Risultati(Path(__file__).resolve().parent.parent, "V")` sostituendo V.
+2. Esegui `python3 scripts/calcoli.py esegui NN_NOME verifica_calcoli_<V>.py`. Per altri nomi indica `--versione V`. Ogni esecuzione riparte vuota. Se fallisce, correggi e riesegui. Il marcatore `.incompleto` blocca anche i risultati precedenti.
+3. Usa `\ris{chiave}` in [soluzione](soluzione.md). Per PDF esegui solo `python3 scripts/compila.py correttore NN_NOME V --classe medio` col livello dichiarato. Senza LaTeX segui [soli sorgenti](correttore.md). Riserva `risultati-correttore` ai TeX preesistenti senza soluzione strutturata. In quel caso usa `calcoli.py applica NN_NOME V` e poi `lint`.
 4. `calcoli.py lint NN_NOME V` elenca i numeri scritti a mano che non vengono da `risultati.json`, dalla prova o dalle costanti (`controlli/lint_<V>.txt`, exit 1). Correggi i numeri orfani con `\ris` o, se sono dati del testo, nella prova. Una riga con il commento `% ok-numeri` è esclusa.
 5. `calcoli.py ricette [NN_NOME V]` indica per ogni argomento delle schede (o delle evidenze di V, in `controlli/ricette_<V>.txt`) la ricetta da usare; gli argomenti concettuali o testuali non ne hanno.
 6. `calcoli.py costanti` stampa le costanti con la fonte: quelle «CODATA» vanno proposte e confermate dal docente prima di entrare in una prova; `g`, `k`, `ε₀`, `c`, `μ₀` sono quelle dei supporti ([supporti_prova](supporti_prova.md)).
@@ -15,7 +15,7 @@ Il lint guarda solo decimali, notazioni scientifiche e interi ≥ 100 dentro for
 
 ## 2. Registrare i risultati
 
-`Risultati(cartella, versione)` scrive in `calcoli/risultati_<V>.json`. La composizione, `applica` e `lint` leggono quel file se presente e altrimenti usano il consueto `calcoli/risultati.json`.
+`Risultati(cartella, versione)` usa `calcoli/risultati_<V>.json`. Solo per risultati condivisi dichiara `"risultati_condivisi": true` nel progetto ed esegui `calcoli.py esegui NN_NOME` con `verifica_calcoli.py` e `Risultati(cartella)`. Una versione con risultati propri o calcoli interrotti non ripiega sul file comune.
 
 | Metodo | Uso |
 |---|---|
@@ -38,5 +38,5 @@ Chiavi: lettere, cifre, punto, trattino, underscore (`es1.V`, `lab.g`). Lo svolg
 - Ogni risultato si verifica per due vie diverse (sostituzione, numerico con mpmath, conservazione, Monte Carlo): una sola via non basta.
 - Lo script non contiene numeri del correttore copiati a mano: i dati del testo si leggono dalla prova o si dichiarano una volta.
 - Il quiz usa `calc_varianti.domanda` per le domande numeriche: i distrattori derivano da errori tipici della formula, non da numeri scelti a occhio; `controlli/distrattori.txt` dice quale errore produce ogni alternativa.
-- Le varianti (Fila B, assenti) si cercano con `cerca_dati` e si confrontano con `confronta_onere`; i dati restano da approvare dal docente.
+- Usa `cerca_dati` e `confronta_onere` per file parallele. Per assenti applica il [controllo didattico](generatore.md#5-varianti-ordinarie).
 - L'agente non assegna punteggi né voti: i calcoli riguardano la soluzione di riferimento, non gli elaborati degli alunni.

@@ -3,7 +3,7 @@ import csv, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import banca, cartelle, correzione as c, domande_xlsx, statistiche
+import banca, cartelle, conversione_voto as c, domande_xlsx, statistiche
 from openpyxl import Workbook, load_workbook
 
 S = Path(__file__).parent
@@ -89,6 +89,8 @@ with tempfile.TemporaryDirectory() as d:
     ws.append(["Argomento", "Risposta corretta", "Testo della domanda", "Alternativa 1", "Alternativa 2", "Alternative fisse"])
     ws.append(["retta_analitica", "2", "Quanto fa $1+1$?", "2", "Nessuna delle precedenti", 1]); wb.save(d / "fisse.xlsx")
     assert domande_xlsx.controlla(d / "fisse.xlsx")[0] == []
+    domande_xlsx.conferma(q, mostra=True)
+    domande_xlsx.conferma(q)
     py(S / "quiz.py", "genera", q, "--varianti", "2", "--no-pdf")
     k = json.loads((q / "varianti/quiz_chiavi.json").read_text())["varianti"]
     wb = Workbook(); ws = wb.active

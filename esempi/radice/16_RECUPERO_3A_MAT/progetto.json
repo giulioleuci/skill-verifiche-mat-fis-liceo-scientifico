@@ -9,27 +9,119 @@
     "REC1": {
       "durata_minuti": 90,
       "font": "Palatino",
-      "fase": "nuova"
+      "fase": "nuova",
+      "finalita": "recupero",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "44b9971a551fd2d157092b59dadf9ac54f492df56346dc6078dab5b27ca61276",
+            "contesto": "b0d11eefbd0908257b24297258d52f2836b64d09a4c7a687e7eae72162eddc43"
+          }
+        }
+      }
     },
     "REC2": {
       "durata_minuti": 90,
       "font": "Palatino",
-      "fase": "nuova"
+      "fase": "nuova",
+      "finalita": "recupero",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "6c718313360916ee58c6ad08ce574cff5aca2f105f5c4d27c3478d51302f18dc",
+            "contesto": "b0d11eefbd0908257b24297258d52f2836b64d09a4c7a687e7eae72162eddc43"
+          }
+        }
+      }
     },
     "REC3": {
       "durata_minuti": 90,
       "font": "Palatino",
-      "fase": "nuova"
+      "fase": "nuova",
+      "finalita": "recupero",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "7bf7d08f6b86aaae00dc94f5fce8b7b4b59619bf5e7d33d1394f12e02ee9c884",
+            "contesto": "b0d11eefbd0908257b24297258d52f2836b64d09a4c7a687e7eae72162eddc43"
+          }
+        }
+      }
     },
     "REC4": {
       "durata_minuti": 90,
       "font": "Palatino",
-      "fase": "nuova"
+      "fase": "nuova",
+      "finalita": "recupero",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "8c2c591d72152a0309baed65458def5137ec3243ca4fd3b23110f5f80550c25c",
+            "contesto": "b0d11eefbd0908257b24297258d52f2836b64d09a4c7a687e7eae72162eddc43"
+          }
+        }
+      }
     },
     "REC5": {
       "durata_minuti": 90,
       "font": "Palatino",
-      "fase": "nuova"
+      "fase": "nuova",
+      "finalita": "recupero",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "81d3cba5c5e976a3dae5d31edbffcecdecfc7669d4e7fca5bacc99bb1a7a4870",
+            "contesto": "b0d11eefbd0908257b24297258d52f2836b64d09a4c7a687e7eae72162eddc43"
+          }
+        }
+      }
+    }
+  },
+  "tracce": {
+    "REC1": {
+      "scaletta": {
+        "sha256": "44b9971a551fd2d157092b59dadf9ac54f492df56346dc6078dab5b27ca61276",
+        "contesto": "b0d11eefbd0908257b24297258d52f2836b64d09a4c7a687e7eae72162eddc43"
+      },
+      "file": {
+        "prove/prova_REC1.tex": "4d462d8424102f6a8fa8edca0cb6371fb747aa3f60cdb6f8500014fc483aba08"
+      }
+    },
+    "REC2": {
+      "scaletta": {
+        "sha256": "6c718313360916ee58c6ad08ce574cff5aca2f105f5c4d27c3478d51302f18dc",
+        "contesto": "b0d11eefbd0908257b24297258d52f2836b64d09a4c7a687e7eae72162eddc43"
+      },
+      "file": {
+        "prove/prova_REC2.tex": "ff1d86c47fc4ab667fd2b4e92129542b1db0243422bbcc38f4b33e76f995a170"
+      }
+    },
+    "REC3": {
+      "scaletta": {
+        "sha256": "7bf7d08f6b86aaae00dc94f5fce8b7b4b59619bf5e7d33d1394f12e02ee9c884",
+        "contesto": "b0d11eefbd0908257b24297258d52f2836b64d09a4c7a687e7eae72162eddc43"
+      },
+      "file": {
+        "prove/prova_REC3.tex": "1a6bacf1514a984a40bcaf1520eee02f1e68139be1e2f59c5bc52f71b3083676"
+      }
+    },
+    "REC4": {
+      "scaletta": {
+        "sha256": "8c2c591d72152a0309baed65458def5137ec3243ca4fd3b23110f5f80550c25c",
+        "contesto": "b0d11eefbd0908257b24297258d52f2836b64d09a4c7a687e7eae72162eddc43"
+      },
+      "file": {
+        "prove/prova_REC4.tex": "a3999b80eb407127bb1d2094a69514bd8561af66e3980502d57569d3e04d2a55"
+      }
+    },
+    "REC5": {
+      "scaletta": {
+        "sha256": "81d3cba5c5e976a3dae5d31edbffcecdecfc7669d4e7fca5bacc99bb1a7a4870",
+        "contesto": "b0d11eefbd0908257b24297258d52f2836b64d09a4c7a687e7eae72162eddc43"
+      },
+      "file": {
+        "prove/prova_REC5.tex": "9cf178b86b198ee3d26d7064791dd52a4d3a97a908fbc445db86282ab99bb300"
+      }
     }
   }
 }

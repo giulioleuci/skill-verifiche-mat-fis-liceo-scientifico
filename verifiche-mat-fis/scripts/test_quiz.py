@@ -5,6 +5,14 @@ from openpyxl import Workbook, load_workbook
 
 sys.path.insert(0, str(Path(__file__).parent))
 import cartelle
+import domande_xlsx
+
+
+def approva(q):
+    domande_xlsx.conferma(q, mostra=True)
+    domande_xlsx.conferma(q)
+    return q
+
 
 Q = Path(__file__).with_name("quiz.py")
 def nuovo(d, nome, xlsx):
@@ -23,6 +31,7 @@ with tempfile.TemporaryDirectory() as d:
         ws.append([f"Quanto fa $1+{i}$?", str(1 + i), "7", "8", "9", 6 if i == 2 else None])
     wb.save(d / "d.xlsx")
     q = nuovo(d, "q", d / "d.xlsx")
+    approva(q)
     run("genera", str(q), "--varianti", "3")
     pdf = [f for f in (q / "varianti").glob("quiz_*.pdf") if f.stem != "quiz_stampa" and not f.stem.endswith("_A3")]
     assert len(pdf) == 3, "PDF mancanti"
@@ -74,6 +83,10 @@ with tempfile.TemporaryDirectory() as d:
     g = cv2.warpAffine(g, cv2.getRotationMatrix2D((g.shape[1] / 2, g.shape[0] / 2), 1.5, .97), g.shape[::-1], borderValue=255)
     cv2.imwrite(str(q / "consegne/Verdi_Anna.png"), cv2.rotate(g, cv2.ROTATE_180))
     run("leggi", str(q))
+    scansioni = str(q / "correzioni/risposte_scansioni.xlsx")
+    r = subprocess.run([sys.executable, str(Q), "correggi", str(q), "--risposte", scansioni],
+                       capture_output=True, text=True)
+    assert r.returncode and "--revisione-confermata" in r.stderr
     xl = lambda: list(load_workbook(q / "correzioni/risposte_scansioni.xlsx").active.iter_rows(min_row=2, values_only=True))[0]
     anomalie = lambda: {x[2]: x[3] for x in load_workbook(q / "correzioni/risposte_scansioni.xlsx")["Anomalie"].iter_rows(min_row=2, values_only=True)}
     r = xl()
@@ -141,6 +154,7 @@ with tempfile.TemporaryDirectory() as d:
         ws.append([f"Q{i}", "1", "1", "2", "Nessuna delle precedenti", 1 if i == 0 else None, "ANA" if i else "SVI"])
     wb.save(d / "d.xlsx")
     q = nuovo(d, "q", d / "d.xlsx")
+    approva(q)
     run("genera", str(q), "--varianti", "6", "--errata", "-1", "--annullata", "0", "--minimo", "0", "--no-pdf")
     k = json.loads((q / "varianti/quiz_chiavi.json").read_text())["varianti"]
     assert all(v["domande"][[q["foglio"] for q in v["domande"]].index("q0")]["alternative"][-1] == "Nessuna delle precedenti" for v in k), "alternativa fissa spostata"
@@ -167,11 +181,12 @@ with tempfile.TemporaryDirectory() as d:
     wb = Workbook(); ws = wb.active
     ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1"]); ws.append(["Rossi & Verdi?", "1", "2"]); wb.save(d / "d.xlsx")
     q = nuovo(d, "q", d / "d.xlsx")
-    r = subprocess.run([sys.executable, str(Q), "genera", str(q), "--varianti", "1"], capture_output=True, text=True)
-    assert r.returncode and "compilazione fallita" in r.stdout and not list((q / "varianti").iterdir()), r
-    assert list((q / "controlli").glob("*.log")) and cartelle.verifica(q) == []
+    r = subprocess.run([sys.executable, str(Q.with_name("domande_xlsx.py")), "anteprima", str(q)],
+                       capture_output=True, text=True)
+    assert r.returncode and "anteprima" not in cartelle.progetto(q) and not list((q / "varianti").iterdir())
     ws["A2"] = r"Rossi \& Verdi?"
     wb.save(q / "domande/domande.xlsx")
+    approva(q)
     for arg, val in (("--varianti", "0"), ("--soglia", "nan"), ("--pesi", "ANA=1000")):
         r = subprocess.run([sys.executable, str(Q), "genera", str(q), arg, val, "--no-pdf"], capture_output=True, text=True)
         assert r.returncode and arg in r.stderr and not list((q / "varianti").iterdir()), r
@@ -189,6 +204,7 @@ with tempfile.TemporaryDirectory() as d:
             ws.append([f"Q{i}.{k}", "1", "2", "3", ind])
     wb.save(d / "d.xlsx")
     q = nuovo(d, "q", d / "d.xlsx")
+    approva(q)
     run("genera", str(q), "--varianti", "4", "--pesi", "ANA=500,SVI=500", "--no-pdf")
     ch = json.loads((q / "varianti/quiz_chiavi.json").read_text())
     assert ch["pesi"] == {"ANA": 500, "SVI": 500}, ch["pesi"]
@@ -208,6 +224,6 @@ with tempfile.TemporaryDirectory() as d:
     wb = load_workbook(d / "d.xlsx"); wb["q1"]["E3"] = None; wb.save(d / "m.xlsx")
     r = subprocess.run([sys.executable, str(Q), "genera", str(nuovo(d, "m", d / "m.xlsx")), "--no-pdf"], capture_output=True, text=True)
     assert r.returncode and "Indicatore" in r.stderr, r
-    r = subprocess.run([sys.executable, str(Q), "genera", str(nuovo(d, "x", d / "d.xlsx")), "--pesi", "ANA=600,SVI=400", "--no-pdf"], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(Q), "genera", str(approva(nuovo(d, "x", d / "d.xlsx"))), "--pesi", "ANA=600,SVI=400", "--no-pdf"], capture_output=True, text=True)
     assert r.returncode and "identiche" in r.stderr, r  # 4 quesiti non possono dare 60/40
 print("ok")

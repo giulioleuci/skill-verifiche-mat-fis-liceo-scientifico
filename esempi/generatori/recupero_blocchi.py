@@ -1,8 +1,4 @@
-"""Blocchi di esercizi del recupero personalizzato di 3A_MAT (esempio): obiettivi minimi, 15 minuti ciascuno, simili agli esercizi della verifica 01_VERIFICA_RETTE.
-Ogni argomento ha tre esercizi; una versione da 90 minuti ne prende 6 (ripartizione a turno fra i suoi argomenti)."""
-MINUTI = 15
-TOTALE = 90
-
+"""Sei richieste sui minimi, da verificare nei 90 minuti disponibili."""
 BLOCCHI = {  # nome completo dell'argomento (come nelle schede) -> (voce della griglia, [esercizi])
     "Disequazioni e sistemi di disequazioni": ("Disequazioni e sistemi: studio del segno e insieme delle soluzioni", [
         r"Risolvi la disequazione $2x-5>3x+1$ e rappresenta l'insieme delle soluzioni sulla retta reale.",
@@ -28,6 +24,18 @@ BLOCCHI = {  # nome completo dell'argomento (come nelle schede) -> (voce della g
 
 
 def esercizi(argomenti):
-    """[(argomento, [esercizi])] per una versione: TOTALE/MINUTI esercizi in tutto, a turno fra gli argomenti (primi argomenti con un esercizio in più)."""
-    n, k = TOTALE // MINUTI, len(argomenti)
+    """[(argomento, [esercizi])] per una versione: sei esercizi in tutto, a turno fra gli argomenti (primi argomenti con un esercizio in più)."""
+    n, k = 6, len(argomenti)
     return [(a, BLOCCHI[a][1][:n // k + (i < n % k)]) for i, a in enumerate(argomenti)]
+
+
+def tempi(testo):
+    if "rappresenta" in testo:
+        return (2, 2, 3, 2, 2, 1)
+    if "segno" in testo or "sistema" in testo:
+        return (2, 2, 4, 2, 2, 2)
+    if "Verifica" in testo or "distanza" in testo:
+        return (2, 2, 3, 0, 2, 2)
+    if "lunghezza" in testo or "perpendicolare" in testo or "cartesiana" in testo:
+        return (2, 3, 5, 0, 3, 2)
+    return (2, 3, 4, 0, 3, 2)

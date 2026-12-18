@@ -11,12 +11,32 @@
       "font": "Palatino",
       "fase": "nuova",
       "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "160aedce30314cdbddc0dad3fd8c06ad56cc248a0aea99de7ce0cae5b2c2bb19",
+            "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
+          }
+        },
         "registro": {
           "revisione": {
-            "sha256": "a3a552449c1d36893c0e32dd882eec91bf5f50cc9a73fd5636123f16833e835d",
-            "contesto": "12123455d904b3ada5b7bec0673adee3a5e592e4a1dd9d5f79236744a424d27e"
-          }
+            "sha256": "903ec1594c2e3b95c51ce3b410b4469bda06f1cf6aa45401eb7bac00feb396f0",
+            "contesto": "ad4c227d7f5a23355c27878892cca0ec9a6d3ec1f7184448ce4b90a563e52d2d"
+          },
+          "classe": "medio"
         }
+      }
+    }
+  },
+  "risultati_condivisi": true,
+  "tracce": {
+    "A": {
+      "scaletta": {
+        "sha256": "160aedce30314cdbddc0dad3fd8c06ad56cc248a0aea99de7ce0cae5b2c2bb19",
+        "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
+      },
+      "file": {
+        "prove/prova_A.tex": "88bc81c737a3fed4aa7ba1e9838b74187c9b421cb6aa0db0b8d02ccef1e8b1e6",
+        "calcoli/figure/carrelli_A.pdf": "ad521331390280112863a767db461b8e2043a8cb9515a9415602bb07e451bd87"
       }
     }
   }

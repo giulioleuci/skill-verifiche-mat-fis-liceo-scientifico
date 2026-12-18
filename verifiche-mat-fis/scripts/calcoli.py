@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Calcoli automatici delle prove: esecuzione degli script, numeri del correttore dai risultati, controllo dei numeri, ricette per argomento.
 
-Uso: calcoli.py esegui NN_NOME [FILE]       esegue calcoli/FILE (default verifica_calcoli.py, che riparte da risultati.json vuoto) con le ricette della skill; salva calcoli/esito.txt (esito_<FILE>.txt se non il default)
+Uso: calcoli.py esegui NN_NOME [FILE] [--versione V]       esegue calcoli/FILE (default verifica_calcoli.py, che riparte da risultati.json vuoto) con le ricette della skill; salva calcoli/esito.txt (esito_<FILE>.txt se non il default)
      calcoli.py applica NN_NOME V           inserisce in correttore e svolgimento di V le definizioni \\ris{chiave} da calcoli/risultati.json (exit 1 se manca una chiave)
      calcoli.py lint NN_NOME V [--avviso]   numeri del correttore e dello svolgimento che non vengono dai calcoli, dalla prova o dalle costanti (exit 1; --avviso: solo elenco)
      calcoli.py ricette [NN_NOME V]         ricetta per ogni argomento delle schede; con cartella e versione, per gli argomenti delle evidenze (controlli/ricette_<V>.txt)
@@ -14,6 +14,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import cartelle
@@ -100,21 +101,37 @@ def ricette():
     return r
 
 
-def esegui(c, file="verifica_calcoli.py"):
+def esegui(c, file="verifica_calcoli.py", versione=None):
     d = cartelle.percorso(c, "calcoli", crea=True)
+    variante = re.fullmatch(r"verifica_calcoli_(" + cartelle.V + r")\.py", file)
+    if variante:
+        if versione and versione != variante[1]:
+            sys.exit("Versione incompatibile con il nome dello script")
+        versione = variante[1]
+    nome = f"risultati_{cartelle.valida_versione(versione)}.json" if versione else "risultati.json"
+    if Path(file).name != file or not file.endswith(".py"):
+        sys.exit("Indica un file Python di calcoli/")
+    blocco = (d / nome).with_suffix(".incompleto")
+    blocco.touch()
     if not (d / file).is_file():
         sys.exit(f"{d / file}: script dei calcoli inesistente")
-    if file == "verifica_calcoli.py":  # lo script principale riscrive tutti i risultati: niente chiavi vecchie
-        (d / "risultati.json").unlink(missing_ok=True)
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(AQUI), os.environ.get("PYTHONPATH", "")])}
-    r = subprocess.run([sys.executable, file], cwd=d, capture_output=True, text=True, env=env)
-    out = r.stdout + r.stderr
-    (d / ("esito.txt" if file == "verifica_calcoli.py" else f"esito_{Path(file).stem}.txt")).write_text(out, encoding="utf-8")
-    print(out, end="")
-    if r.returncode:
-        sys.exit(f"{file}: un controllo non e' tornato (exit {r.returncode}): non usare i risultati")
-    n = len(json.loads((d / "risultati.json").read_text(encoding="utf-8"))) if (d / "risultati.json").is_file() else 0
-    print(f"ok: {file}, {n} risultati in risultati.json")
+    with tempfile.TemporaryDirectory(dir=d) as tmp:
+        destinazione = Path(tmp).resolve() / nome
+        env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(AQUI), os.environ.get("PYTHONPATH", "")]),
+               "CALCOLI_OUTPUT": str(destinazione), "PYTHONOPTIMIZE": "0"}
+        r = subprocess.run([sys.executable, file], cwd=d, capture_output=True, text=True, env=env)
+        out = r.stdout + r.stderr
+        esito = "esito.txt" if file == "verifica_calcoli.py" else f"esito_{Path(file).stem}.txt"
+        (d / esito).write_text(out, encoding="utf-8")
+        print(out, end="")
+        if r.returncode:
+            sys.exit(f"{file}: un controllo non e' tornato (exit {r.returncode}): non usare i risultati")
+        if not destinazione.exists():
+            destinazione.write_text("{}\n")
+        n = len(json.loads(destinazione.read_text(encoding="utf-8")))
+        destinazione.replace(d / nome)
+        blocco.unlink()
+    print(f"ok: {file}, {n} risultati in {nome}")
 
 
 def documenti(c, v):
@@ -144,7 +161,11 @@ def lint(c, v, avviso=False, ruoli=None):
     for ruolo, p in documenti(c, v):
         if ruoli is not None and ruolo not in ruoli:
             continue
-        orfani = cr.lint(p.read_text(encoding="utf-8"), ok)
+        testo = p.read_text(encoding="utf-8")
+        aggiornato, assenti, _ = cr.applica(testo, ris)
+        if assenti or (cr.INIZIO in testo and aggiornato != testo):
+            sys.exit(f"{p.name}: risultati mancanti o superati, ricomponi il sorgente")
+        orfani = cr.lint(testo, ok)
         righe.append(f"{p.name}: " + (f"{len(orfani)} numeri senza origine nei calcoli: {', '.join(orfani)}" if orfani else "ok"))
         righe += [f"  -> registra il valore in calcoli/ (Risultati.num) e scrivi \\ris{{chiave}}, oppure giustificalo con «% ok-numeri» sulla riga"] * bool(orfani)
     out = cartelle.percorso(c, "controlli", crea=True) / f"lint_{v}.txt"
@@ -182,6 +203,7 @@ if __name__ == "__main__":
         if n != "costanti":
             p.add_argument("cartella", nargs=None if n != "ricette" else "?")
         if n == "esegui":
+            p.add_argument("--versione")
             p.add_argument("file", nargs="?", default="verifica_calcoli.py")
         if n in ("applica", "lint"):
             p.add_argument("versione")
@@ -190,6 +212,6 @@ if __name__ == "__main__":
         if n == "lint":
             p.add_argument("--avviso", action="store_true")
     a = ap.parse_args()
-    {"esegui": lambda: esegui(a.cartella, a.file), "applica": lambda: applica(a.cartella, a.versione),
+    {"esegui": lambda: esegui(a.cartella, a.file, a.versione), "applica": lambda: applica(a.cartella, a.versione),
      "lint": lambda: lint(a.cartella, a.versione, a.avviso), "ricette": lambda: elenco_ricette(a.cartella, a.versione),
      "costanti": costanti}[a.cmd]()

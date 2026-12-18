@@ -20,13 +20,19 @@ Usa gli argomenti confermati o personalizzati e associa a ciascuno un ID stabile
 
 - **Figure**: indica nella scaletta quelle che fanno parte della consegna e quali informazioni mostrano. Per un problema di realtà valuta se affiancare uno schema o un'illustrazione che renda riconoscibile la situazione. Usa la [guida alle figure](figure.md) per generarle e verificarle.
 
-Salva la scaletta in `scalette/scaletta_<V>.md`: esercizio e punto, obiettivo e sigla, livello cognitivo, **livello di difficoltà `1`, `2` o `3` dell’esercizio e di ogni suo punto** (senza A, secondo la distribuzione per classe dei [criteri](criteri_disciplinari.md#livelli-di-difficoltà-della-richiesta)), tempi parziali e totale, dipendenze, risultati intermedi e supporti. Aggiungi le quote stimate per livello rispetto al bersaglio della classe. Gli accessi `A` e il livello delle singole evidenze non stanno nella scaletta: si classificano nel [correttore](correttore.md#2bis-livelli-delle-evidenze), dove un’evidenza può avere un livello diverso da quello del suo punto.
+Salva `scalette/scaletta_<V>.md`. Per ogni esercizio e punto indica consegna in linguaggio naturale, obiettivo, sigla, livello cognitivo e una sola colonna `Difficoltà` con un solo valore 1, 2 o 3. Riporta dipendenze, figure, supporti, tempi e quote per livello. Riserva 1A, 2A, 3A al [registro](registro_evidenze.md#2bis-livelli-delle-evidenze). Uno stesso punto può comprendere evidenze di livelli diversi. Usa in scaletta le [diciture concordate](progetto.md#preferenze).
+
+### Stima dei tempi
+
+Per ogni versione, inclusi quiz, parametriche, adattamenti e recuperi, distingui disponibilità (`durata_minuti`) e stima. Senza consegne complete scrivi «stima in sospeso». Risolvi il testo con metodi, strumenti e supporti della classe. Per punto motiva i minuti di lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Conta una volta le attività comuni. Somma con Python. Solo ora confronta con la disponibilità e dichiara il margine.
+
+Dopo ogni modifica rileggi tutto, inclusi dati, figure, dipendenze e supporti. Ristima da zero senza consultare i vecchi tempi. Puoi conservare solo attività identiche e indipendenti dalla modifica. Vietati proporzioni, distribuzione del residuo e sottrazioni dal totale precedente. Cambiare solo la disponibilità cambia solo il margine. Una seconda dimostrazione impone il riesame completo. Ripeti sul testo definitivo. Se sfori, proponi tagli concreti, ristima e chiedi approvazione della nuova scaletta prima di proseguire.
 
 Mostra il file. In chat riporta la revisione, le modifiche e le scelte aperte. Se la scaletta riporta già contenuti esatti e versioni destinatarie dei supporti, chiedi nello stesso messaggio due conferme esplicite, per i supporti e per la revisione mostrata. Se la scelta cambia quella revisione, mostra la scaletta aggiornata. Registra la conferma della revisione nel [progetto](progetto.md#file-di-progetto). Presenta prima lo standard e le varianti ordinarie. Lo standard pronto può essere generato prima di progettare gli adattamenti.
 
 ## 3. Generazione
 
-Deriva il sorgente dal [modello canonico](../assets/modello_verifica.tex), conservando struttura, macro e box delle consegne. Applica [LaTeX](latex.md#regole-comuni), [calcoli a due vie](calcoli.md#1-flusso) e revisione linguistica. [Compila](latex.md#compilazione), controlla PDF e testo estratto e consegna entrambi i formati. Registra nel progetto i supporti e i risultati intermedi concordati, anche per il passaggio al correttore.
+Deriva il sorgente dal [modello canonico](../assets/modello_verifica.tex), conservando struttura, macro e box delle consegne. Applica [LaTeX](latex.md#regole-comuni), [calcoli a due vie](calcoli.md#1-flusso) e revisione linguistica. Ristima dal testo finale. Registra [traccia e figure](progetto.md#traccia). [Compila](latex.md#compilazione), controlla PDF e testo estratto e consegna entrambi i formati. Registra nel progetto i supporti e i risultati intermedi concordati, anche per il passaggio al correttore.
 
 Per una verifica breve di terza sulla retta puoi usare il [flusso parametrico locale](#verifica-parametrica-sulle-rette) per scaletta, prova, varianti, evidenze e correttore.
 
@@ -40,22 +46,15 @@ Per una verifica breve di terza sulla retta puoi usare il [flusso parametrico lo
 
 ## 4. Revisioni
 
-Per le modifiche applica il [flusso di revisione del progetto](progetto.md#file-di-progetto). Se cambia la revisione approvata della scaletta o dei suoi supporti, mostra le modifiche e registra la conferma esplicita della nuova revisione prima del TeX interessato. Riusa le approvazioni delle revisioni invariate.
+Con `rivedi-prova` leggi `stato`, identifica versione e revisione. Riprendi le scelte note senza nuova intervista. Mostra in chat il solo cambiamento prima e dopo. Riesamina l’intero testo (§2), segnala impatto su dipendenze, tempi, figure, calcoli, registro e derivate. Conserva intatti scaletta e TeX approvati mentre il docente esamina la proposta. Dopo conferma della nuova scaletta completa salvala, registra l’approvazione e rigenera solo i prodotti interessati. Per modifiche manuali segui [traccia](progetto.md#traccia).
 
 ## 5. Varianti ordinarie
 
-Valgono anche, per i criteri di derivazione, nel [correttore](correttore.md#7-standard-varianti-e-prove-adattate); le due approvazioni riguardano oggetti distinti: scaletta della prova e registro del correttore.
+Chiarisci solo la finalità mancante. Per file parallele usa anche dati o contesti isomorfi. Per riduzioni applica §7.
 
-Se lo standard è stato creato con `rette.py`, usa il [flusso parametrico locale](#verifica-parametrica-sulle-rette) per la variante per assenti o a tempo ridotto.
+**Assenti, anche con adattamenti.** Presumi noti traccia e svolgimento. Estrai per obiettivo conoscenze, abilità, competenze, autonomia, difficoltà e profondità. Parti dalla sintesi senza seguire la sequenza originale. Cambia situazione, informazioni disponibili, incognite e legami fra richieste. Scegli contesti familiari. Per esempio, parti dalla ricezione simultanea presso una stazione e ricava il luogo delle posizioni ammissibili.
 
-Prima di proporre la variante, se la finalità non è già chiara, chiedi al docente quale obiettivo ha: per assenti, ridotta per esigenze di tempo, entrambe le cose o un'altra esigenza da specificare. Riusa quanto già esplicitato e chiarisci solo i vincoli mancanti. La finalità guida l'entità delle modifiche e la strategia, che va concordata con il docente.
-
-- **Per assenti**: proponi la massima variazione compatibile con gli stessi obiettivi, argomenti, processi cognitivi, difficoltà e profondità, per rendere la prova distinta dall'originale. Cambia per quanto possibile impostazione, contesti, dati e formulazione dei quesiti, usando anche quesiti equivalenti; non limitarti a sostituire i numeri. Mantieni comparabile la durata, salvo esigenze diverse concordate. Conserva il livello di difficoltà di ogni richiesta.
-- **Ridotta**: concorda il tempo disponibile e applica i criteri per le prove adattate (§7), limitando le modifiche a quelle necessarie per ridurre il carico e mantenere copertura e profondità.
-- **Per assenti e ridotta**: combina la massima variazione didatticamente compatibile con la riduzione del carico e la durata concordata; applica anche il flusso e l'approvazione distinta delle prove adattate (§7).
-- **Altra finalità**: concorda il grado di variazione e i vincoli pertinenti in funzione dello scopo.
-
-Per le varianti ordinarie conserva tempi comparabili. Proponi, secondo la finalità, variazione numerica, contesto isomorfo, inversione di dati e incognite, quesiti equivalenti o una combinazione per esercizio. Non presumere che cambiare numeri garantisca equipollenza: risolvi i punti e confronta onere dei calcoli, dipendenze e tempi.
+Risolvi entrambe le prove. Mostra al docente per obiettivo dove è verificato e quale decisione richiede ora. Confronta carico e durata (§2). Togli nomi e numeri. Se parole, figura o ordine dei punti rivelano ancora i passaggi, riscrivi prima dell’approvazione. Il confronto numerico da solo non basta. Usa il flusso generale anche se A proviene da `rette.py`.
 
 Verifica con Python dati, domini, unità e risultati di ogni versione e conserva gli script in `calcoli/`; proponi i dati della variante con `calc_varianti.cerca_dati` e confronta il carico di calcolo con `confronta_onere` ([calcoli](calcoli.md#3-moduli)). I file di ogni versione hanno il suffisso `_<V>` ([cartelle](cartelle.md#2-percorso-non-quiz-tipo-prova)): scalette in `scalette/`, prove in `prove/`; gli ID versione sono neutri; fila, materia e titolo non compaiono nelle prove stampate. I risultati intermedi seguono l’eccezione concordata. Riusa le scelte sui supporti già confermate per le versioni coperte; per aggiunte o modifiche mostra il nuovo elenco e attendi conferma. Aggiorna valori e risultati in tutte le versioni pertinenti e conserva le associazioni tra punti originari e derivati. Registra standard di riferimento, durata, font e revisione nel progetto.
 
@@ -63,13 +62,14 @@ Rigenera le figure che dipendono da dati o contesto modificati. Confronta le inf
 
 ## 6. Recupero
 
+Registra `--finalita recupero`. Mantieni NR/PR/R. Solo su richiesta prepara registro e correttore con 1–50 evidenze positive per 1000, senza quote ordinarie.
 Seleziona con il docente i nuclei da recuperare e isola i passaggi che rendono osservabili le lacune. Usa la macro canonica `\grigliarecupero` con una `\linearecupero` per argomento; esiti NR/PR/R secondo la griglia del modello. Nessuna griglia di contenuto precompilata nel template. Per i recuperi personalizzati da `insufficienti.xlsx` (una versione per gruppo di argomenti, 90 minuti) vedi [analisi_registro §4](analisi_registro.md#4-recupero-personalizzato).
 
 ## 7. Prove adattate
 
 Chiama **prove adattate** le personalizzazioni per BES, inclusi DSA, e per esigenze di tempo. Prima completa revisione e approvazione degli standard; solo dopo approfondisci i bisogni mancanti e proponi le prove adattate dalla rispettiva versione approvata, ereditandone metodi, preferenze, stile, criteri e scelte pertinenti. La loro scaletta richiede una conferma distinta; lo standard può già essere generato.
 
-- **Meno tempo**: acquisisci la durata effettiva. Se manca, proponi 15 minuti in meno; con durata ordinaria di 15 minuti o meno chiedi il tempo disponibile.
+- **Meno tempo**: acquisisci la durata effettiva. Ristima l’intera prova secondo §2.
 - **BES, inclusi DSA**: concorda durata, carico, bisogni operativi di lettura, scrittura e calcolo, strumenti e adattamenti indicati dal docente. Non applicare automaticamente la riduzione temporale.
 - **Formulario e mappa**: chiedi esplicitamente se servono un formulario specifico, una mappa concettuale specifica, entrambi o nessuno; concorda contenuto e formato secondo i [supporti](supporti_prova.md#prove-adattate) e attendi la conferma esplicita.
 - **Dislessia dichiarata**: chiedi esplicitamente se usare OpenDyslexic per il testo e attendi la scelta; applicalo solo al testo delle versioni concordate, con font e motore verificati, senza sostituzioni silenziose. Non dedurre diagnosi dal testo né richiedere documentazione personale.
@@ -77,7 +77,7 @@ Chiama **prove adattate** le personalizzazioni per BES, inclusi DSA, e per esige
 
 Conserva sempre argomenti verificati, difficoltà, livelli delle richieste e profondità dello standard; dopo la ricalibrazione a 1000 gli intervalli per livello restano obbligatori: se non si rispettano, segnala il conflitto e concorda la soluzione con il docente, senza ricalibrare in automatico. Preferisci eliminare pochi sottopunti ripetitivi o ridurre lettura, scrittura e calcoli accessori, mantenendo testi e struttura dove possibile. Non rimuovere l’unica richiesta di un obiettivo. Controlla che i punti rimasti non dipendano da richieste eliminate e aggiorna numerazione e rimandi. Se tempo e obiettivi sono incompatibili, segnala il conflitto e concorda una soluzione prima di generare.
 
-La scaletta della prova adattata specifica versione di origine, durata, richieste mantenute/modificate/eliminate, tempo risparmiato, copertura, font e supporti confermati. Conserva la corrispondenza dei punti e degli ID evidenza fra standard e derivati nel progetto. Usa `confronta` per verificare richieste e pesi e motiva l’equivalenza didattica con il docente: il confronto automatico non la certifica. Quando cambia lo standard segnala i derivati da riallineare e sottoponi di nuovo soltanto le revisioni sostanziali interessate. Non scrivere diagnosi o motivazioni personali nei file per gli studenti.
+La scaletta della prova adattata specifica versione di origine, durata, richieste mantenute/modificate/eliminate, stima e margine, copertura, font e supporti confermati. Conserva la corrispondenza dei punti e degli ID evidenza fra standard e derivati nel progetto. Usa `confronta` per verificare richieste e pesi e motiva l’equivalenza didattica con il docente: il confronto automatico non la certifica. Quando cambia lo standard segnala i derivati da riallineare e sottoponi di nuovo soltanto le revisioni sostanziali interessate. Non scrivere diagnosi o motivazioni personali nei file per gli studenti.
 
 ## Verifica parametrica sulle rette
 
@@ -95,10 +95,10 @@ python3 scripts/progetto.py approva 01_RETTE A registro
 python3 scripts/rette.py correttore 01_RETTE A
 ```
 
-- Per gli assenti, proponi `B` con `--standard A --seme 12`. Lo script cambia dati e contesto, controlla il carico di calcolo e mantiene i 45 minuti. Il seme rende la proposta riproducibile.
-- Per la prova ridotta, proponi `A_TEMPO` con `--standard A --ridotta`. La versione dura 35 minuti e omette l’ultima verifica di appartenenza, che ripete la prima. Conserva gli ID delle evidenze comuni e ricalibra le quote sui 1000 punti con aritmetica intera. Il docente conferma la durata e l’equivalenza didattica.
+- Solo per file parallele usa `--standard A --seme 12`. Verifica il carico e ristima dalla proposta. I 45 minuti indicano la disponibilità.
+- Per la prova ridotta, proponi `A_TEMPO` con `--standard A --ridotta`. La versione prevede 35 minuti disponibili e omette l’ultima verifica di appartenenza, che ripete la prima. Conserva gli ID delle evidenze comuni e ricalibra le quote sui 1000 punti con aritmetica intera. Il docente conferma la durata e l’equivalenza didattica.
 - Per ogni derivata usa il livello e la griglia dello standard, poi ripeti le approvazioni della singola versione. Approva gli adattamenti dopo standard e varianti ordinarie.
-- `correttore` usa il registro approvato. Aggiungi `--svolgimento` solo su richiesta. Dopo modifiche ai massimi o note da riportare nel documento, ripeti l’approvazione del registro e rilancia lo stesso comando. Se la nota cambia il metodo risolutivo o sono cambiate le azioni valutate, aggiorna la soluzione con il [flusso ordinario](correttore.md#9-rigenerazione).
+- `correttore` usa il registro approvato. Aggiungi `--svolgimento` solo su richiesta. Dopo modifiche ai massimi o note da riportare nel documento, ripeti l’approvazione del registro e rilancia lo stesso comando. Se la nota cambia il metodo risolutivo o sono cambiate le azioni valutate, aggiorna la soluzione con il [flusso ordinario](correttore.md).
 
 I risultati esatti da `rette.py` sono in `calcoli/risultati_<V>.json`, separati per versione. I dati scelti sono nel progetto.
 

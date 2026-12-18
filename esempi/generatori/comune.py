@@ -51,3 +51,59 @@ def verifica(c):
     e = cartelle.verifica(c)
     if e:
         sys.exit(f"{c.name} fuori schema:\n" + "\n".join(e))
+
+
+def approva_domande(c):
+    import quiz
+
+    # Stime dei testi fittizi, in secondi. Nessun grafico da costruire.
+    fogli = quiz.leggi_domande(c / "domande/domande.xlsx")
+    righe = ["# Quiz · livello medio, calcolatrice, nessun formulario",
+             "Secondi per lettura, metodo, calcolo, figura, marcatura e controllo. "
+             "Contare una sola volta 60 secondi per le istruzioni. Per foglio usare la versione più lunga."]
+    totale = 60
+    for foglio, domande in fogli.items():
+        durate = []
+        for domanda in domande:
+            testo = domanda["testo"]
+            if c.name.startswith("10"):
+                tempi = (50, 15, 20, 0, 10, 10)
+            elif c.name.startswith(("11", "15")):
+                tempi = (25, 30, 65, 0, 10, 25) if "SI{" in testo else (20, 30, 0, 0, 10, 15)
+            else:
+                # Pendenze, distanze, condizioni, intercetta, punto medio, fascio, asse.
+                calcoli = (45, 30, 50, 0, 45, 30, 60, 0, 85, 40)
+                if c.name.startswith("09"):  # carrelli, conversione di unità nel quesito sul proiettile
+                    calcoli = (0, 45, 0, 70, 0, 0, 0, 0)
+                secondi = calcoli[int(foglio[1:]) - 1]
+                tempi = (25, 30, secondi, 0, 10, 20) if secondi else (20, 35, 0, 0, 10, 20)
+            durate.append(sum(tempi))
+            righe.append(f"- {foglio}, riga {domanda['riga']}. {testo} {tempi} = {sum(tempi)} s")
+        totale += max(durate)
+    disponibili = {"08": 30, "09": 25, "10": 60, "11": 20, "15": 10}[c.name[:2]]
+    assert totale <= disponibili * 60
+    righe.append(f"Disponibili {disponibili} min. Stima massima {totale} s. Margine {disponibili * 60 - totale} s.")
+    (c / "controlli/tempi.md").write_text("\n".join(righe) + "\n")
+    for azione in ("check", "anteprima", "approva"):
+        script("domande_xlsx.py", azione, c)
+
+
+def scaletta(c, v, durata, punti, note):
+    """Minuti motivati dal testo per ciascuna attività, prima del confronto con l'orario."""
+    righe = [f"# Versione {v} · classe di livello medio · calcolatrice scientifica", "", note, "",
+             "Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. "
+             "Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.",
+             "", "| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |", "|---|---|---|---|"]
+    totale = 0
+    for punto, livello, testo, tempi in punti:
+        minuti = "—"
+        if tempi:
+            assert len(tempi) == 6
+            totale += sum(tempi)
+            minuti = "+".join(map(str, tempi)) + f" = {sum(tempi)}"
+        righe.append(f"| {punto} | {livello} | {testo} | {minuti} |")
+    if totale > durata:
+        raise ValueError(f"{v}: carico eccessivo")
+    righe.extend(["", f"Stima {totale} min. Disponibili {durata} min. Margine {durata - totale} min.", ""])
+    (c / f"scalette/scaletta_{v}.md").write_text("\n".join(righe), encoding="utf-8")
+    return totale

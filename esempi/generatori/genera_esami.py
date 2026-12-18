@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comune import PY, RADICE, SKILL, prepara, script, verifica  # noqa: E402
+from comune import PY, RADICE, SKILL, prepara, scaletta, script, verifica  # noqa: E402
 
 CARTELLE = {"matematica": "05_ESAME_MATEMATICA", "fisica": "06_ESAME_FISICA", "mista": "07_ESAME_MISTA"}
 QUI = Path(__file__).resolve().parent
@@ -158,7 +158,25 @@ def main():
         script("registro_xlsx.py", "check", c, "A", "--classe", "medio", "--griglia", nome, out=c / "controlli/check_A.txt")
         shutil.copy(QUI / f"calcoli_{nome}.py", c / "calcoli/verifica_calcoli.py")  # verifica-calcoli: scrive calcoli/risultati.json
         script("calcoli.py", "esegui", c)
+        tempi = {
+            "matematica": [(3, 2, 6, 0, 3, 1), (1, 2, 6, 2, 2, 2), (1, 2, 6, 2, 3, 2),
+                           (2, 3, 8, 1, 3, 2), (1, 2, 0, 3, 4, 1), (3, 6, 8, 2, 9, 3)],
+            "fisica": [(5, 3, 5, 11, 3, 3), (2, 4, 9, 0, 4, 3), (1, 3, 1, 0, 6, 2), (4, 7, 17, 2, 10, 5)],
+            "mista": [(4, 2, 3, 0, 2, 1), (1, 2, 2, 7, 2, 1), (2, 3, 6, 0, 3, 2), (1, 2, 2, 0, 4, 1),
+                      (2, 2, 4, 0, 3, 2), (1, 3, 6, 0, 4, 2), (1, 3, 4, 5, 3, 2), (1, 3, 3, 0, 5, 2)]
+        }
+        stime = iter(tempi[nome])
+        punti = []
+        for n, (_, testo) in d["esercizi"].items():
+            intro, *parti = re.split(r" \([a-e]\) ", testo)
+            punti.append((n, 2 if n == "1" else 3, intro, None if parti else next(stime)))
+            for i, t in enumerate(parti):
+                punti.append((n + "abcde"[i], 1 if not i else 2, t, next(stime)))
+        scaletta(c, "A", 120, punti, f"Griglia di esame {nome}. Nessun formulario.")
+        script("progetto.py", "approva", c, "A", "scaletta")
         prova(c, nome, d)
+        script("progetto.py", "traccia", c, "A")
+        script("progetto.py", "approva", c, "A", "registro", "--classe", "medio")
         correttore(c, nome, d, rows)
         verifica(c)
         print(nome, "ok")

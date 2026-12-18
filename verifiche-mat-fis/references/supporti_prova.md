@@ -6,7 +6,7 @@ Nelle proposte e nel testo stampato usa il **nome delle costanti, non il simbolo
 
 ## Proposta predefinita per fisica
 
-Presenta sempre queste voci numerate, segnalando quelle non pertinenti agli argomenti, senza inserirle automaticamente:
+Seleziona dal catalogo solo le voci utili alle consegne. Rinumera la proposta. Per ciascuna indica contenuto, versioni e azione già svolta dalla formula. Escludi il richiamo autonomo dal registro se la fornisci. Offri «nessun supporto» e «mostra catalogo completo». Per urti con pendolo proponi l’accelerazione di gravità, ometti le costanti elettrostatiche.
 
 1. **Accelerazione di gravità**: valore terrestre di riferimento circa \(9{,}81\,\mathrm{m/s^2}\), salvo valore diverso concordato. È un'approssimazione locale, non una costante universale.
 2. **Costante di Coulomb**: circa \(8{,}99\times10^9\,\mathrm{N\,m^2/C^2}\), per il vuoto.

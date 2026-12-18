@@ -2,7 +2,7 @@
 
 Età indicativa: 16–17 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri. Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri.
 
-Ricava le grandezze in lettere in SVI e sostituisce i dati numerici solo al termine della derivazione; valuta questa sequenza, la forma letterale e le unità in COM. Nel moto parabolico parte dalle leggi orarie e delle velocità e ricava altezza massima e gittata senza formule preconfezionate.
+Nel moto parabolico parti dalle leggi orarie e delle velocità. Ricava altezza massima e gittata senza formule preconfezionate.
 
 ## Argomenti predefiniti
 

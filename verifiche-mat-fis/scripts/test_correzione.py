@@ -1,9 +1,12 @@
-"""Check di correzione.py (conversione in voto) e fascicolo.py: python scripts/test_correzione.py (nessun dato reale)"""
+"""Check di conversione_voto.py (conversione in voto) e fascicolo.py: python scripts/test_correzione.py (nessun dato reale)"""
 import json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import correzione as c
+import conversione_voto as c
+from correzione import voto
+
+assert voto is c.voto
 
 # conversione: esempi del docente, minimo 2, arrotondamento a 25 per eccesso sul mezzo passo
 for t, v in [(500, "5"), (525, "5+"), (550, "5½"), (575, "6-"), (600, "6"), (1000, "10"), (975, "10-"),

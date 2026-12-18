@@ -4,6 +4,7 @@ L'agente non digita mai un valore calcolato nel .tex: scrive \\ris{es1.V} e `cal
 le definizioni generate (blocco marcato, rigenerabile). `lint` segnala i numeri del correttore che non vengono dai calcoli.
 """
 import json
+import os
 import re
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -38,12 +39,24 @@ class Risultati:
         import cartelle
         nome = f"risultati_{cartelle.valida_versione(versione)}.json" if versione is not None else "risultati.json"
         self.file = cartelle.percorso(cartella, "calcoli", crea=True) / nome
+        if output := os.environ.get("CALCOLI_OUTPUT"):
+            if versione and Path(output).name != nome:
+                raise ValueError(f"{nome}: specifica la versione corretta in calcoli.py esegui")
+            self.file = Path(output)
         self.d = json.loads(self.file.read_text(encoding="utf-8")) if self.file.is_file() else {}
 
     @classmethod
     def leggi_versione(cls, cartella, versione):
-        risultati = cls(cartella, versione)
-        return risultati if risultati.file.is_file() else cls(cartella)
+        import cartelle
+        d = cartelle.percorso(cartella, "calcoli")
+        file = d / f"risultati_{cartelle.valida_versione(versione)}.json"
+        if not file.exists() and not file.with_suffix(".incompleto").exists():
+            if cartelle.progetto(cartella).get("risultati_condivisi") is True:
+                versione = None
+                file = d / "risultati.json"
+        if file.with_suffix(".incompleto").exists():
+            raise ValueError(f"{file.name}: calcoli incompleti, riesegui i controlli")
+        return cls(cartella, versione)
 
     def _scrivi(self, chiave, **kw):
         if not CHIAVE.fullmatch(chiave):

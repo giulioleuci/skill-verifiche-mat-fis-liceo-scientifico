@@ -14,7 +14,13 @@
     ],
     "formato": "un problema in 3 punti e 3 quesiti singoli",
     "risultati_intermedi": "nessuno",
-    "supporti": "nessuno sullo standard; formulario solo per la prova adattata"
+    "supporti": "nessuno sullo standard; formulario solo per la prova adattata",
+    "diciture": {
+      "retta_analitica": "Retta nel piano"
+    },
+    "locali": {
+      "mappe_locali": "Lettura di planimetrie"
+    }
   },
   "versioni": {
     "A": {
@@ -31,15 +37,16 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "fa89660d673628c09c74331714de977e1f498bc260f544be2e47d30c6e0a90da",
-            "contesto": "2ee82f30ebd3f3a5b01d9f4260d610beb197d53609e9019eb66d5850398ddb5f"
+            "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
+            "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
           }
         },
         "registro": {
           "revisione": {
-            "sha256": "55b1d69ebf614869603b0ec6682e064a8ab5c71330a707190815ab49e712a661",
-            "contesto": "844a12b4e5ff1baedd225cf522dca53b156d1e058461bc2463b1a3dd39e0df76"
-          }
+            "sha256": "5f318b52d7c18b1671c99871ff075497e126182535a3ddc9bf28dc41a0c0a89f",
+            "contesto": "e2bc7cf9543591b0938c2031c1022456df6b09ddd5f1bfed18c5932614fc6d43"
+          },
+          "classe": "medio"
         }
       }
     },
@@ -47,20 +54,30 @@
       "standard": "A",
       "durata_minuti": 100,
       "font": "OpenDyslexic",
-      "fase": "chiusa"
+      "fase": "chiusa",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "d8b151343762c975232e6113552d725d49a27ce76636abe8a09e31a506a88d14",
+            "contesto": "58726a4ca05ccdd3856b2b7cfd7342f05efeec49dc0d1f75c7ebeb9fcbf22269"
+          },
+          "standard": {
+            "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
+            "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
+          }
+        }
+      }
     },
     "A_FLAT": {
       "standard": "A",
       "durata_minuti": 100,
       "font": "Palatino",
-      "fase": "chiusa",
-      "approvazioni": {}
+      "fase": "chiusa"
     },
     "A_REV1": {
       "durata_minuti": 100,
       "font": "Palatino",
-      "fase": "chiusa",
-      "approvazioni": {}
+      "fase": "chiusa"
     },
     "A_TEMPO": {
       "standard": "A",
@@ -73,22 +90,23 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "f1007a6a82dc2d9630f77a703e6be5fed7a72934e85581b85c656e7a4a22ef85",
-            "contesto": "0d8d26344ffc6bfac616461c58c026e59603cbcdbc69dc3b139636e1b6afc795"
+            "sha256": "a1454af1f90fb6282ce3d812349d3663562072a6c4faf12312e528571e07def1",
+            "contesto": "98d9493f7636dcf6de4468aa652c3a59ab115043d56efa6aa62402419ca83b76"
           },
           "standard": {
-            "sha256": "fa89660d673628c09c74331714de977e1f498bc260f544be2e47d30c6e0a90da",
-            "contesto": "2ee82f30ebd3f3a5b01d9f4260d610beb197d53609e9019eb66d5850398ddb5f"
+            "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
+            "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
           }
         },
         "registro": {
           "revisione": {
-            "sha256": "4b4317577633337d4d718ec396f2c3af6f2614942f0ed7a7889f50fe2319963d",
-            "contesto": "e7934388e003ae5d491ce771151e428747584ad0d395d7dae6f394def7a0ce38"
+            "sha256": "8ce1f781d0d49171a4ffcfd76983dbe318a3ada9aef57bcf569cb4300b0ff28e",
+            "contesto": "2ace20ba8571fd29a2f567c3991037e3d8838e39e086e82b7bbe798dd16624ad"
           },
+          "classe": "medio",
           "standard": {
-            "sha256": "55b1d69ebf614869603b0ec6682e064a8ab5c71330a707190815ab49e712a661",
-            "contesto": "844a12b4e5ff1baedd225cf522dca53b156d1e058461bc2463b1a3dd39e0df76"
+            "sha256": "5f318b52d7c18b1671c99871ff075497e126182535a3ddc9bf28dc41a0c0a89f",
+            "contesto": "e2bc7cf9543591b0938c2031c1022456df6b09ddd5f1bfed18c5932614fc6d43"
           }
         }
       }
@@ -101,24 +119,95 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "5827ca737e4f3f30eecd9a2f46b3ca3e87a8fb59a9a58de2892f968e707f1435",
-            "contesto": "ee336841bb9d9af6daec53c5c1707b1882c5a0ba1524fca33954c2e0700e9810"
+            "sha256": "cc57d9399885ad0aeee03b6d61b5dcd0ef22781f309502722b9d2f2413efcb32",
+            "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
           },
           "standard": {
-            "sha256": "fa89660d673628c09c74331714de977e1f498bc260f544be2e47d30c6e0a90da",
-            "contesto": "2ee82f30ebd3f3a5b01d9f4260d610beb197d53609e9019eb66d5850398ddb5f"
+            "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
+            "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
           }
         },
         "registro": {
           "revisione": {
-            "sha256": "885013fbf217252a181f00149f555c4922bdbfbfd5119e4bf57aec902466d86a",
-            "contesto": "2b408c0cc5395c60bb918eda8a6fc32a59a54c0cb9bf2992cb18edeae77624b8"
+            "sha256": "5b064355742342117cb579e14c64af604ce23e5d1afad84451bb2ada83e2649f",
+            "contesto": "a184ce45a505bf7a759a8b1d52797be6dbb296dd507c9960eb07ea08fc355461"
           },
+          "classe": "medio",
           "standard": {
-            "sha256": "55b1d69ebf614869603b0ec6682e064a8ab5c71330a707190815ab49e712a661",
-            "contesto": "844a12b4e5ff1baedd225cf522dca53b156d1e058461bc2463b1a3dd39e0df76"
+            "sha256": "5f318b52d7c18b1671c99871ff075497e126182535a3ddc9bf28dc41a0c0a89f",
+            "contesto": "e2bc7cf9543591b0938c2031c1022456df6b09ddd5f1bfed18c5932614fc6d43"
           }
         }
+      }
+    },
+    "ASS": {
+      "durata_minuti": 100,
+      "font": "Palatino",
+      "fase": "chiusa",
+      "standard": "A",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "d63ffc3a52a274196f96702cbfddf3216f6b50fa657529f0f936011d630a48a6",
+            "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
+          },
+          "standard": {
+            "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
+            "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
+          }
+        }
+      }
+    }
+  },
+  "risultati_condivisi": true,
+  "tracce": {
+    "A": {
+      "scaletta": {
+        "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
+        "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
+      },
+      "file": {
+        "prove/prova_A.tex": "d87760dd7ea0d110e4b28b3d1f60d76d22968933188de5f9e516211d8ae1957f",
+        "calcoli/figure/planimetria_A.tex": "8f670a482df2c90d4b6c8a7aec08ff22193e55d0ba03dd56ffadbc1b4c588c1a"
+      }
+    },
+    "ASS": {
+      "scaletta": {
+        "sha256": "d63ffc3a52a274196f96702cbfddf3216f6b50fa657529f0f936011d630a48a6",
+        "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
+      },
+      "file": {
+        "prove/prova_ASS.tex": "61a36ff909e161a2ba187601832d01bb7eb38185662938af61d6825e750171ca"
+      }
+    },
+    "A_DSA": {
+      "scaletta": {
+        "sha256": "d8b151343762c975232e6113552d725d49a27ce76636abe8a09e31a506a88d14",
+        "contesto": "58726a4ca05ccdd3856b2b7cfd7342f05efeec49dc0d1f75c7ebeb9fcbf22269"
+      },
+      "file": {
+        "prove/prova_A_DSA.tex": "7150a5332e1638498164c0e1decf0a91d26496fc8452e7b745b57179930e0fca",
+        "calcoli/figure/planimetria_A.tex": "8f670a482df2c90d4b6c8a7aec08ff22193e55d0ba03dd56ffadbc1b4c588c1a"
+      }
+    },
+    "B": {
+      "scaletta": {
+        "sha256": "cc57d9399885ad0aeee03b6d61b5dcd0ef22781f309502722b9d2f2413efcb32",
+        "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
+      },
+      "file": {
+        "prove/prova_B.tex": "f41fef709ec39da487d0bf1d55d9c9fd3d02e0fb427f40a69445aa3ed8f687ee",
+        "calcoli/figure/planimetria_B.tex": "6699910e26aa433d049d75d8331c55f893091e430ecbe63ddf45056b2775d9eb"
+      }
+    },
+    "A_TEMPO": {
+      "scaletta": {
+        "sha256": "a1454af1f90fb6282ce3d812349d3663562072a6c4faf12312e528571e07def1",
+        "contesto": "98d9493f7636dcf6de4468aa652c3a59ab115043d56efa6aa62402419ca83b76"
+      },
+      "file": {
+        "prove/prova_A_TEMPO.tex": "164317df7300dddda48d195cca39b05fc6f9d447f4955d6b81a94065ee4eb71b",
+        "calcoli/figure/planimetria_A.tex": "8f670a482df2c90d4b6c8a7aec08ff22193e55d0ba03dd56ffadbc1b4c588c1a"
       }
     }
   }

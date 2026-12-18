@@ -26,8 +26,31 @@ def sigle_schede():
         for riga in f.read_text(encoding="utf-8").splitlines():
             m = re.match(r"\| \d+(?:bis)? \| (\w+) \| (.+?) \|", riga)
             if m:
-                r.setdefault(m[1], (m[2], f.stem))
+                if r.setdefault(m[1], (m[2], f.stem))[0] != m[2]:
+                    raise ValueError(f"Sigla ambigua nelle schede: {m[1]}")
     return r
+
+
+def argomenti(preferenze):
+    """Le rinomine cambiano solo la dicitura mostrata, mai la coppia negli scambi."""
+    nomi = {s: n for s, (n, _) in sigle_schede().items()}
+    usati = {n.casefold(): s for s, n in nomi.items()}
+    for campo in ("diciture", "locali"):
+        for sigla, nome in preferenze.get(campo, {}).items():
+            if (not re.fullmatch(r"[a-z0-9_]+", sigla) or sigla == "trasversale"
+                    or not isinstance(nome, str) or not nome.strip() or nome != nome.strip()
+                    or (sigla in nomi) != (campo == "diciture")
+                    or usati.get(nome.casefold(), sigla) != sigla):
+                raise ValueError(f"Argomento ambiguo o non valido: {sigla} = {nome}")
+            usati[nome.casefold()] = sigla
+            if campo == "locali":
+                nomi[sigla] = nome
+    return nomi
+
+
+def nomi_file(path):
+    c = Path(path).parent.parent
+    return argomenti(progetto(c).get("preferenze", {}) if (c / "progetto.json").is_file() else {})
 
 
 V = r"[A-Z0-9]+(?:_[A-Z0-9]+)*"  # ID versione: A, B, ASS, REC, A_DSA, A_TEMPO...
@@ -95,6 +118,29 @@ def percorso(c, ruolo, versione=None, crea=False):
     if crea:
         (p if "." not in p.name else p.parent).mkdir(parents=True, exist_ok=True)
     return p
+
+
+def controlla_consegne(c, versione):
+    """Controlla i soli percorsi senza riportare nomi potenzialmente identificativi."""
+    if progetto(c)["tipo"] != "prova":
+        sys.exit("Scansioni quiz riservate al docente")
+    base = percorso(c, "consegne", versione)
+    codice = rf"(?:{versione}_)?S[0-9]{{2,}}"
+    pagina = r"\.(?:pdf|jpe?g|png|heic)"
+    try:
+        if base.is_symlink() or base.parent.is_symlink() or not base.is_dir():
+            raise ValueError
+        for p in base.rglob("*"):
+            if p.is_symlink():
+                raise ValueError
+            nome = p.relative_to(base).as_posix()
+            if nome == "punteggi.xlsx" and p.is_file():
+                continue
+            formato = codice if p.is_dir() else codice + r"(?:_[0-9]+|/[0-9]+)?" + pagina
+            if not re.fullmatch(formato, nome, re.I):
+                raise ValueError
+    except (OSError, ValueError):
+        sys.exit("Controllo interrotto. Verifica cartella e codifica delle scansioni prima della lettura.")
 
 
 def unita_statistiche(c):
@@ -272,6 +318,9 @@ if __name__ == "__main__":
     for x in s.choices.values():
         x.add_argument("--radice", default=".")
     s.add_parser("verifica").add_argument("cartella")
+    privacy = s.add_parser("controlla-consegne")
+    privacy.add_argument("cartella")
+    privacy.add_argument("versione")
     m = s.add_parser("migra")
     m.add_argument("cartella"); m.add_argument("--versione"); m.add_argument("--applica", action="store_true")
     x = a.parse_args()
@@ -279,6 +328,8 @@ if __name__ == "__main__":
         print(nuova(x.radice, x.nome, x.tipo, x.importata))
     elif x.cmd == "elenco":
         print(json.dumps(elenco(x.radice), ensure_ascii=False, indent=2))
+    elif x.cmd == "controlla-consegne":
+        controlla_consegne(x.cartella, x.versione)
     elif x.cmd == "verifica":
         e = verifica(x.cartella)
         print("\n".join(e) if e else "Struttura in regola")

@@ -3,6 +3,7 @@
 
 Uso: domande_xlsx.py write NN_QUIZ domande/domande_<tema>.json    scrive NN_QUIZ/domande/domande.xlsx e lo controlla
      domande_xlsx.py check NN_QUIZ                               controlla NN_QUIZ/domande/domande.xlsx
+     domande_xlsx.py approva NN_QUIZ                             conferma dopo consenso del docente
      domande_xlsx.py anteprima NN_QUIZ                           scrive controlli/anteprima_domande.pdf per il docente
 domande.json: [{"argomento": "retta_analitica", "indicatore": "ANA", "versioni": [
     {"testo": "...", "corretta": "...", "errate": ["...", "...", "..."], "colonne": 2, "punti": [4, 1, 0]}]}]
@@ -15,13 +16,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-from openpyxl import Workbook, load_workbook
+from openpyxl import Workbook
 
 import cartelle
+import progetto
 import quiz
 from fascicolo import elenco, pdflatex, tex
-
-SIGLE = cartelle.sigle_schede()
 
 
 def scrivi(domande, dst):
@@ -53,39 +53,27 @@ def scrivi(domande, dst):
     with tempfile.TemporaryDirectory(dir=dst.parent) as tmp:
         provvisorio = Path(tmp) / dst.name
         wb.save(provvisorio)
-        esito = controlla(provvisorio)
+        esito = controlla(provvisorio, dst)
         if not esito[0]:
             provvisorio.replace(dst)
     return esito
 
 
-def controlla(path):
+def controlla(path, origine=None):
     """Ritorna (errori, avvisi, riepilogo)."""
     try:
         fogli = quiz.leggi_domande(path)
     except SystemExit as e:  # leggi_domande segnala gli errori di formato con sys.exit
         return [str(e)], [], ""
     err, avv = [], []
-    for ws in load_workbook(path, data_only=True).worksheets:  # alternative ripetute: leggi_domande le unisce in silenzio
-        rows = list(ws.iter_rows(values_only=True))
-        col = {quiz.s(h).lower(): i for i, h in enumerate(rows[0] if rows else ()) if quiz.s(h)}
-        if "testo della domanda" not in col or "risposta corretta" not in col:
-            continue
-        cella = lambda r, k: quiz.s(r[col[k]]) if k in col else ""
-        alt = [i for h, i in col.items() if h.startswith("alternativa")]
-        for n, r in enumerate(rows[1:], 2):
-            raw = [quiz.s(r[i]) for i in alt if quiz.s(r[i])]
-            if not cella(r, "testo della domanda"):
-                continue
-            if len(set(raw)) < len(raw):
-                err.append(f"{ws.title} riga {n}: alternative ripetute")
-            elif cella(r, "risposta corretta") in raw and not cella(r, "alternative fisse"):  # con 'Alternative fisse' e' obbligatoria
-                avv.append(f"{ws.title} riga {n}: la risposta corretta compare anche fra le alternative (conta una volta sola)")
+    nomi = cartelle.nomi_file(origine or path)
     for f, qs in fogli.items():
         if len({len(q["errate"]) for q in qs}) > 1:
             avv.append(f"{f}: le versioni hanno un numero diverso di alternative")
         for q in qs:
-            if q["arg"] and q["arg"] not in SIGLE:
+            if q["fisse"] is None and q["corretta"] in q["ordine"]:
+                avv.append(f"{f} riga {q['riga']}: la risposta corretta compare anche fra le alternative")
+            if q["arg"] and q["arg"] not in nomi:
                 err.append(f"{f} riga {q['riga']}: argomento {q['arg']!r} non è una sigla delle schede (references/schede)")
             if len(q["errate"]) < 3:
                 avv.append(f"{f} riga {q['riga']}: solo {len(q['errate']) + 1} alternative (consigliate almeno 4)")
@@ -128,17 +116,39 @@ def anteprima(path, dst):
         pdf.replace(dst)
 
 
+def conferma(c, mostra=False):
+    xlsx = cartelle.percorso(c, "domande")
+    dst = cartelle.percorso(c, "controlli", crea=True) / "anteprima_domande.pdf"
+    data = cartelle.progetto(c)
+    impronta = progetto.digest(xlsx.read_bytes())
+    errori, avvisi, riepilogo = controlla(xlsx)
+    if errori:
+        sys.exit("\n".join(errori))
+    print(riepilogo, *avvisi, sep="\n")
+    if mostra:
+        anteprima(xlsx, dst)
+        print(dst)
+    if not dst.is_file() or impronta != progetto.digest(xlsx.read_bytes()):
+        sys.exit("Serve una nuova anteprima")
+    revisione = {"excel": impronta, "pdf": progetto.digest(dst.read_bytes())}
+    if not mostra:
+        precedente = data.get("anteprima", {})
+        if any(precedente.get(k) != v for k, v in revisione.items()):
+            sys.exit("File cambiato: serve una nuova anteprima")
+    data["anteprima"] = {**revisione, "approvata": not mostra}
+    progetto.scrivi(Path(c) / "progetto.json", data)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("write", "check", "anteprima") or len(sys.argv) != 3 + (sys.argv[1] == "write"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("write", "check", "anteprima", "approva") or len(sys.argv) != 3 + (sys.argv[1] == "write"):
         sys.exit(__doc__)
+    if sys.argv[1] in ("anteprima", "approva"):
+        conferma(sys.argv[2], sys.argv[1] == "anteprima")
+        sys.exit(0)
     xlsx = cartelle.percorso(sys.argv[2], "domande", crea=True)
     if sys.argv[1] == "write":
         e, a, riepilogo = scrivi(json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")), xlsx)
     else:
         e, a, riepilogo = controlla(xlsx)
     print("\n".join(["Errore: " + x for x in e] + ["Avviso: " + x for x in a] + ([riepilogo] if riepilogo else [])))
-    if sys.argv[1] == "anteprima" and not e:
-        dst = cartelle.percorso(sys.argv[2], "controlli", crea=True) / "anteprima_domande.pdf"
-        anteprima(xlsx, dst)
-        print(dst)
     sys.exit(1 if e else 0)

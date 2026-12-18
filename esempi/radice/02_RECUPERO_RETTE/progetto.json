@@ -9,7 +9,34 @@
     "REC": {
       "durata_minuti": 50,
       "font": "Palatino",
-      "fase": "nuova"
+      "fase": "nuova",
+      "finalita": "recupero",
+      "approvazioni": {
+        "scaletta": {
+          "revisione": {
+            "sha256": "e68aeb6080855e21bfd77ea732a05054ebb7c94a6cbf8fe038c15ef3d3bff21b",
+            "contesto": "1a533db94da372387874f313601acdc45ccc9ee1d62bc6a557251c642ec88606"
+          }
+        },
+        "registro": {
+          "revisione": {
+            "sha256": "23fcc7f3d7bc9327a558b0e99e725178a52f59ade79514f35b73faa67f65b121",
+            "contesto": "51c4685421f0b4b4cf080d08aef3a556fed27ddc10c575488c645195a6062d3a"
+          },
+          "classe": "medio"
+        }
+      }
+    }
+  },
+  "tracce": {
+    "REC": {
+      "scaletta": {
+        "sha256": "e68aeb6080855e21bfd77ea732a05054ebb7c94a6cbf8fe038c15ef3d3bff21b",
+        "contesto": "1a533db94da372387874f313601acdc45ccc9ee1d62bc6a557251c642ec88606"
+      },
+      "file": {
+        "prove/prova_REC.tex": "d9a400f615599ec839450c255bb1a995fc395a79df1b350dd7659d6b2f44b0d8"
+      }
     }
   }
 }

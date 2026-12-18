@@ -15,7 +15,7 @@ La skill è organizzata a livelli. L'agente carica solo quello che serve alla fa
 | Template | `verifiche-mat-fis/assets/` | Modelli LaTeX canonici, frammenti di figure, editor del browser per i quiz. |
 | Esempi | `esempi/` | Flussi completi con alunni fittizi, rigenerati dagli script reali. Non fanno parte della skill installata. |
 
-Le guide, gli script e i template si rimandano a vicenda con link relativi. Ogni informazione ha una sola sede: lo schema dei percorsi è solo in [cartelle.md](../verifiche-mat-fis/references/cartelle.md), le regole del registro solo in [correttore.md](../verifiche-mat-fis/references/correttore.md), la privacy solo in cartelle.md §5.
+Le guide, gli script e i template si rimandano a vicenda con link relativi. Ogni informazione ha una sola sede: lo schema dei percorsi è solo in [cartelle.md](../verifiche-mat-fis/references/cartelle.md), le regole del registro solo in [registro_evidenze.md](../verifiche-mat-fis/references/registro_evidenze.md), la privacy solo in cartelle.md §5.
 
 ## 2. Albero del repository
 
@@ -39,7 +39,7 @@ esempi/                                     flussi di esempio (sezione 7)
 | File | Contenuto |
 |---|---|
 | `generatore.md` | Contesto e parametri, scaletta, generazione, revisioni, varianti ordinarie e per assenti, recupero, prove adattate, flusso parametrico sulle rette, sintesi stampabile. |
-| `correttore.md` | Costruzione delle evidenze, livelli, pesi, livelli osservabili, regole di valutazione, registro Excel, standard e derivati, soluzione condivisa, correttore e svolgimento, rigenerazione, calibrazione, checklist. |
+| `registro_evidenze.md`, `soluzione.md`, `correttore.md` | Evidenze e Excel, passaggi strutturati, composizione e consegna. |
 | `criteri_disciplinari.md` | Confini degli indicatori, criteri comuni per classi 1–5, livelli di difficoltà 1/2/3 e accesso A, pesi orientativi, difficoltà del calcolo per anno, fisica, laboratorio. |
 | `griglia_valutazione.md` | Griglia ordinaria ANA/SVI/ARG/COM con cinque livelli e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista. |
 | `schede/` | Argomenti predefiniti per materia e anno, con ID e sigla stabile. L'elenco è una proposta, non attesta il programma svolto. |
@@ -49,9 +49,9 @@ esempi/                                     flussi di esempio (sezione 7)
 | `calcoli.md` | Flusso `calcoli/` → `risultati.json` → `\ris{chiave}`, moduli di calcolo e regole. |
 | `figure.md` | Grafici e figure per prove e correttori: TikZ, PGFPlots, Inkscape, Matplotlib, schemi di meccanica. |
 | `latex.md` | Regole comuni e compilazione. |
-| `quiz.md` | Generazione, lettura delle scansioni, correzione e statistiche dei quiz. |
+| `quiz.md`, `quiz_scansioni.md`, `quiz_esiti.md` | Preparazione e stampa, revisione locale, correzione e statistiche. |
 | `quiz_domande.md` | Intervista, scaletta, scrittura di `domande.xlsx`, banca delle domande. |
-| `correzione.md` | Feedback qualitativo su elaborati scansionati, scheda dell'alunno, fascicolo. Nessun punteggio. |
+| `feedback_elaborati.md` | Feedback qualitativo su elaborati scansionati, scheda dell'alunno, fascicolo. Nessun punteggio. |
 | `statistiche.md` | Statistiche comuni, importazione dei punteggi del docente, storico, report di classe. |
 | `analisi_registro.md` | Analisi per alunno del CSV di un registro online e recuperi personalizzati di 90 minuti. |
 
@@ -65,9 +65,9 @@ Gli script prendono sempre la cartella `NN_NOME` (e l'ID versione) e ricavano i 
 | Registro e correttore | `registro_xlsx.py`, `correttore.py`, `compila.py`, `rette.py` |
 | Calcoli | `calcoli.py`, `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py` |
 | Quiz | `quiz.py`, `omr.py`, `domande_xlsx.py`, `banca.py` |
-| Correzione e statistiche | `correzione.py`, `fascicolo.py`, `importa.py`, `statistiche.py` |
+| Correzione e statistiche | `conversione_voto.py`, `fascicolo.py`, `importa.py`, `statistiche.py` |
 | Registro online | `registro_online.py` |
-| Test | `test_livelli.py`, `test_quiz.py`, `test_correzione.py`, `test_statistiche.py`, `test_registro_online.py`, `test_calcoli.py` |
+| Test | `test_progetto.py`, `test_livelli.py`, `test_quiz.py`, `test_correzione.py`, `test_statistiche.py`, `test_registro_online.py`, `test_calcoli.py` |
 
 ## 5. Template (`assets/`)
 
@@ -132,10 +132,11 @@ Il `.gitignore` di ogni cartella `NN_NOME` esclude `consegne/` e `correzioni/`. 
 
 ## 7. Progetto, versioni e approvazioni
 
-`progetto.json` è nella radice di ogni cartella `NN_NOME` e contiene solo ID di versione, preferenze concordate e approvazioni. I percorsi non vi compaiono mai.
+`progetto.json` è nella radice di ogni cartella `NN_NOME` e contiene metadati, preferenze e approvazioni. Le impronte delle tracce usano percorsi relativi allo schema.
 
 - **Versioni**: ID in maiuscole, cifre e underscore. `A`, `B` (fila), `ASS` (assenti), `REC` o `REC1…` (recupero), `<base>_<ADT>` per le adattate (`A_DSA`, `A_TEMPO`, `A_BES`). Si registrano con `progetto.py versione NN_NOME V --durata MIN --font FONT [--standard V0]`. Le derivate indicano lo standard da cui provengono.
-- **Approvazioni**: `progetto.py approva NN_NOME V scaletta|registro` salva l'impronta SHA-256 del file approvato, con contesto e standard di riferimento. L'agente lo esegue solo dopo la conferma esplicita del docente sulla revisione precisa mostrata.
+- `finalita` distingue i recuperi. `tracce` conserva le impronte di TeX e figure per versione. Per i quiz `anteprima` conserva impronte di Excel e PDF e consenso. In `preferenze`, `diciture` e `locali` separano rinomine e nuove coppie. Vedi [progetto](../verifiche-mat-fis/references/progetto.md).
+- **Approvazioni**: `progetto.py approva NN_NOME V scaletta|registro [--classe medio]` salva l'impronta SHA-256 del file approvato, con contesto e standard di riferimento. L'agente lo esegue solo dopo la conferma esplicita del docente sulla revisione precisa mostrata.
 - **Stato** (`progetto.py stato`), distinto per scaletta e registro: `mancante`, `da revisionare` (nessuna approvazione, oppure file o contesto cambiati), `approvato`, `da riallineare` (derivata approvata rispetto a uno standard cambiato dopo).
 - **Ordine delle approvazioni**: scaletta → TeX della prova → registro → TeX del correttore. Standard e varianti ordinarie prima delle adattate, che richiedono un'approvazione distinta.
 - **Confronto e copertura**: `confronta` mette a confronto due registri per ID evidenza; `copertura` controlla la matrice richieste → evidenze → passaggi dello svolgimento. Non certificano l'equivalenza didattica. Vedi [progetto.md](../verifiche-mat-fis/references/progetto.md).

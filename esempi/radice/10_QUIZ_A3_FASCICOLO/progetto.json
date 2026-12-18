@@ -5,5 +5,10 @@
   "nome": "QUIZ_A3_FASCICOLO",
   "fase": "nuova",
   "preferenze": {},
-  "versioni": {}
+  "versioni": {},
+  "anteprima": {
+    "excel": "ddc8d34cbf64ea3e184338b46b3ef3d5532f3881e075e75db86e50568da141ce",
+    "pdf": "23598dedd7b747bbc17f9d1605f7ffb8d6bc67c6ac160ea03a41f93c1d3746b9",
+    "approvata": true
+  }
 }

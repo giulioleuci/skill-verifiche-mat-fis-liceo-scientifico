@@ -11,7 +11,7 @@ from pathlib import Path
 from openpyxl import Workbook, load_workbook
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comune import QUI, RADICE, prepara, script, verifica  # noqa: E402
+from comune import approva_domande, QUI, RADICE, prepara, script, verifica  # noqa: E402
 import domande_cinematica  # noqa: E402
 
 E1 = RADICE / "01_VERIFICA_RETTE"
@@ -29,7 +29,7 @@ def main():
     shutil.copy(QUI / "scaletta_quiz_cinematica.md", q / "controlli/scaletta_domande.md")  # scaletta concordata
     domande_cinematica.scrivi(q)  # risposte e distrattori calcolati da calc_varianti; controlli/distrattori.txt spiega ogni errore
     script("domande_xlsx.py", "write", q, q / "domande/domande_cinematica.json", out=q / "controlli/controllo_domande.txt")
-    script("domande_xlsx.py", "anteprima", q)  # il docente approva il contenuto mostrato
+    approva_domande(q)  # il docente approva il contenuto mostrato
     script("quiz.py", "genera", q, "--varianti", 3)
     ch = json.loads((q / "varianti/quiz_chiavi.json").read_text(encoding="utf-8"))["varianti"]
     # 12 quiz già corretto dal docente: lettere + riga «Variante», una colonna per alunno (anonimo)
@@ -75,6 +75,7 @@ def main():
     script("banca.py", "aggiungi", RADICE / "08_QUIZ_MATEMATICA_SCANSIONI")  # conserva anche l'alternativa fissa della D04
     q6 = prepara("15_QUIZ_DALLA_BANCA", "quiz", pulisci=TUTTO)
     script("banca.py", "componi", q6, "--indicatore", "SVI", "--n", 2)
+    approva_domande(q6)
     (RADICE / "_sintesi/elenco_cartelle.json").write_text(script("cartelle.py", "elenco", "--radice", RADICE).stdout + "\n", encoding="utf-8")
     script("progetto.py", "stato", q, out=q / "controlli/stato.txt")
     for c in (q, q4, q5, p3, q6):

@@ -5,5 +5,10 @@
   "nome": "QUIZ_DALLA_BANCA",
   "fase": "nuova",
   "preferenze": {},
-  "versioni": {}
+  "versioni": {},
+  "anteprima": {
+    "excel": "21b726b2d96901ad580dee2cd3c096cae1a11bd308657016ddf37c4b993c883a",
+    "pdf": "0118e7040e2cef9c89cef1e6d05f34740aaf1c1eed0edd66bde6f16b7145ea7a",
+    "approvata": true
+  }
 }

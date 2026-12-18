@@ -1,0 +1,235 @@
+C ORRETTORE F ISICA
+
+
+
+                                               Correttore Fisica
+                                 Classe terza, liceo scientifico · Urti e quantità di moto
+
+ANA: Analizzare        SVI: Sviluppare e calcolare
+ARG: Argomentare         COM: Comunicare
+
+Registro delle evidenze
+
+Esercizio 1 urti_qdm
+ID    Evidenza                                                                                            Punto      Ind.    Max
+E01   Riconosce che nell’urto completamente anelastico si conserva la quantità di moto                    intero     ANA      70
+E02   Ricava in lettere la velocità finale e la calcola con l’unità                                       intero     SVI      50
+E03   Calcola l’energia cinetica dissipata                                                                intero     SVI      40
+E04   Scrive formule, risultati e unità in modo corretto                                                  intero     COM      20
+
+Esercizio 2 urti_qdm
+ID    Evidenza                                                                                             Punto     Ind.    Max
+E05   Sceglie conservazione della quantità di moto e dell’energia cinetica per l’urto elastico             intero    ANA      50
+E06   Ricava le velocità finali dal sistema delle due leggi                                                intero    SVI      70
+E07   Commenta il segno della velocità e verifica la conservazione dell’energia cinetica                   intero    ARG      40
+
+Esercizio 3 conservazione_energia_mecc
+ID    Evidenza                                                                                             Punto     Ind.    Max
+E08   Separa il fenomeno in urto (quantità di moto) e risalita (energia meccanica)                         intero    ANA     100
+E09   Ricava dalla risalita la velocità del sistema subito dopo l’urto                                     intero    SVI     180
+
+Esercizio 3 urti_qdm
+ID    Evidenza                                                                                              Punto     Ind.   Max
+E10   Ricava dalla quantità di moto la velocità del proiettile                                              intero    SVI    180
+
+Esercizio 3 conservazione_energia_mecc
+ID    Evidenza                                                                                            Punto      Ind.    Max
+E11   Spiega che nell’urto anelastico l’energia meccanica non si conserva                                 intero     ARG     110
+E12   Organizza il percorso con formule in lettere, sostituzione finale e unità                           intero     COM      60
+
+Esercizio Intero elaborato urti_qdm
+ID    Evidenza                                                                                   Punto               Ind.    Max
+E13   Usa notazione, unità di misura e cifre significative corrette                              Intero elaborato    COM      30
+
+
+Riepiloghi
+
+                    ANA       SVI     ARG      COM        Tot
+                                                                             Argomento                               Max
+Esercizio 1             70     90         0        20     180
+Esercizio 2             50     70        40         0     160                urti_qdm                                 550
+Esercizio 3            100    360       110        60     630                conservazione_energia_mecc               450
+Intero elaborato         0      0         0        30      30
+                                                                             Totale                                  1000
+Totale                 220    520       150       110    1000
+
+
+
+
+                                                          Pag. 1 di 5
+C ORRETTORE F ISICA
+
+
+
+Esercizio 1 — Urto completamente anelastico
+  Un carrello di massa 0,50 kg si muove a 4,0 m/s lungo una rotaia orizzontale senza attrito e urta un secondo carrello di
+  massa 1,5 kg, fermo. Dopo l’urto i due carrelli restano agganciati. Determina la velocità finale e l’energia cinetica dissipata
+  nell’urto.
+                                              In moto                           Fermo
+
+
+
+
+                                                Prima dell’urto (schema non in scala).
+
+  E01 ANA Riconosce che nell’urto completamente anelastico si conserva la quantità di moto
+   1. Non agiscono forze esterne orizzontali sul sistema dei due carrelli: la quantità di moto totale si conserva.
+   2. L’energia cinetica non si conserva, perché l’urto è completamente anelastico.
+  Non raggiunto          Non individua la legge di conservazione adatta.
+  Base                   Sceglie la conservazione della quantità di moto con la condizione sul sistema isolato.
+  Avanzato               Aggiunge che l’energia cinetica non si conserva.
+
+  E02 SVI Ricava in lettere la velocità finale e la calcola con l’unità
+   1. m1 v1 = (m1 + m2 ) V, da cui V = mm1 +
+                                           1 v1
+                                              m2 .
+             0,50 kg · 4,0 m/s
+   2. V =                      = 1,0 m/s.
+                   2,0 kg
+  Non raggiunto          Non ricava la velocità finale.
+  Base                   Ricava V in lettere e sostituisce i dati, con eventuali imprecisioni.
+  Avanzato               Ricava V in lettere e la calcola con unità e verso corretti.
+
+  Alternative, errori e criteri
+  • Ammessa la sostituzione diretta della formula del corpo unico purché derivata dalla conservazione.
+
+  E03 SVI Calcola l’energia cinetica dissipata
+   1. Ki = 12 m1 v21 = 4,0 J.
+   2. K f = 12 (m1 + m2 )V 2 = 1,0 J.
+   3. |∆K | = Ki − K f = 3,0 J, il 75% dell’energia iniziale.
+  Non raggiunto          Non calcola l’energia dissipata.
+  Base                   Calcola Ki e K f ma sbaglia la differenza o l’unità.
+  Avanzato               Calcola |∆K | = 3,0 J con unità.
+
+  E04 COM Scrive formule, risultati e unità in modo corretto
+   1. Le formule sono scritte in lettere prima della sostituzione dei dati.
+   2. Ogni risultato ha l’unità di misura al termine dell’espressione.
+  Non raggiunto          Formule e unità mancano.
+  Base                   Usa formule e unità con qualche omissione.
+  Avanzato               Formule in lettere e unità sempre corrette.
+
+
+
+
+                                                                Pag. 2 di 5
+C ORRETTORE F ISICA
+
+
+
+Esercizio 2 — Urto elastico
+  Un blocco di massa 2,0 kg con velocità 4,0 m/s urta in modo elastico un blocco fermo di massa 3,0 kg su un piano
+  orizzontale liscio. Determina le velocità dei due blocchi dopo l’urto, commenta il segno della velocità del primo e verifica
+  la conservazione dell’energia cinetica.
+
+  E05 ANA Sceglie conservazione della quantità di moto e dell’energia cinetica per l’urto elastico
+   1. Nell’urto elastico si conservano la quantità di moto e l’energia cinetica totale.
+   2. Il sistema è: m1 v1 = m1 u1 + m2 u2 e 12 m1 v21 = 21 m1 u21 + 21 m2 u22 .
+  Non raggiunto          Sceglie una sola conservazione o nessuna.
+  Base                   Scrive entrambe le leggi, con qualche imprecisione.
+  Avanzato               Scrive correttamente il sistema delle due leggi.
+
+  E06 SVI Ricava le velocità finali dal sistema delle due leggi
+                            m − m2               2m1
+   1. Dal sistema: u1 = 1            v e u2 =         v .
+                            m1 + m2 1          m1 + m2 1
+            2,0 kg − 3,0 kg
+   2. u1 =                    · 4,0 m/s = −0,80 m/s.
+                  5,0 kg
+            2 · 2,0 kg
+   3. u2 =             · 4,0 m/s = 3,2 m/s.
+              5,0 kg
+  Non raggiunto          Non ricava le velocità.
+  Base                   Ricava una velocità o commette errori di segno.
+  Avanzato               Ricava entrambe le velocità in lettere e con unità.
+
+  Alternative, errori e criteri
+  • Ammessa la risoluzione del sistema per sostituzione o con la velocità relativa u2 − u1 = v1 .
+
+  E07 ARG Commenta il segno della velocità e verifica la conservazione dell’energia cinetica
+   1. u1 < 0: il blocco più leggero rimbalza e torna indietro.
+   2. Ki = 16 J e K f = 0,64 J + 15,36 J = 16 J: l’energia cinetica si conserva.
+  Non raggiunto          Nessun commento o verifica.
+  Base                   Commenta il segno oppure verifica K, non entrambi.
+  Avanzato               Commenta il segno e verifica la conservazione di K con i valori.
+
+
+
+
+                                                                Pag. 3 di 5
+C ORRETTORE F ISICA
+
+
+
+Esercizio 3 — Pendolo balistico
+  In un pendolo balistico un proiettile di massa 20 g si conficca in un blocco di legno di massa 1,98 kg, sospeso a un filo.
+  Dopo l’impatto il sistema sale di 10,0 cm in altezza. Determina la velocità del proiettile e spiega perché non si può applicare
+  la conservazione dell’energia meccanica dall’istante prima dell’urto.
+
+  E08 ANA Separa il fenomeno in urto (quantità di moto) e risalita (energia meccanica)
+   1. L’urto è brevissimo e completamente anelastico: si conserva la quantità di moto.
+   2. Dopo l’urto agisce solo la gravità: si conserva l’energia meccanica del sistema.
+  Non raggiunto          Applica una sola legge a tutto il fenomeno.
+  Base                   Distingue le due fasi con qualche confusione.
+  Avanzato               Distingue le due fasi e assegna a ciascuna la legge corretta.
+
+  E09 SVI Ricava dalla risalita la velocità del sistema subito dopo l’urto
+   1. 12 (m + M )V 2 = (m + M ) g h, da cui V = 2gh.
+                                               p
+            p
+   2. V = 2 · 9,81 m/s2 · 0,100 m = 1,40 m/s.
+  Non raggiunto          Non determina V.
+  Base                   Imposta l’energia ma sbaglia la massa o il calcolo.
+  Avanzato               Ricava V in lettere e la calcola con unità.
+
+  E10 SVI Ricava dalla quantità di moto la velocità del proiettile
+                                         m+M
+   1. mv = (m + M ) V, da cui v =            V.
+                                          m
+             2,00 kg
+   2. v =            · 1,40 m/s ≈ 1,4 × 102 m/s.
+            0,020 kg
+  Non raggiunto          Non ricava v.
+  Base                   Ricava v con errori di unità, di massa o di arrotondamento.
+  Avanzato               Ricava v in lettere e la calcola con unità e cifre significative corrette.
+
+  Alternative, errori e criteri
+  • Un errore su V è già penalizzato in E09: qui il seguito coerente vale il massimo.
+
+  E11 ARG Spiega che nell’urto anelastico l’energia meccanica non si conserva
+   1. Durante l’urto agiscono forze interne dissipative: parte dell’energia cinetica diventa energia interna.
+   2. Per questo l’energia meccanica si conserva solo dopo l’urto, non prima.
+  Non raggiunto          Nessuna spiegazione o spiegazione errata.
+  Base                   Dice che l’urto è anelastico senza spiegare dove va l’energia.
+  Avanzato               Spiega la dissipazione e distingue prima e dopo l’urto.
+
+  E12 COM Organizza il percorso con formule in lettere, sostituzione finale e unità
+   1. Le due fasi sono separate e le formule sono scritte in lettere prima di sostituire.
+   2. Le unità compaiono nei risultati intermedi e finali.
+  Non raggiunto          Percorso non leggibile.
+  Base                   Percorso leggibile con unità mancanti.
+  Avanzato               Percorso ordinato in due fasi, con formule in lettere e unità.
+
+
+
+
+                                                                Pag. 4 di 5
+C ORRETTORE F ISICA
+
+
+
+Intero elaborato
+  E13 COM Usa notazione, unità di misura e cifre significative corrette
+   1. I simboli distinguono velocità prima e dopo l’urto, con pedici chiari.
+   2. Le cifre significative dei risultati sono coerenti con i dati.
+  Non raggiunto          Notazione confusa.
+  Base                   Notazione corretta con cifre significative non sempre scelte.
+  Avanzato               Notazione e cifre significative sempre corrette.
+
+  Alternative, errori e criteri
+  • Lo stesso errore ripetuto vale una volta sola.
+
+
+
+
+                                                             Pag. 5 di 5
+

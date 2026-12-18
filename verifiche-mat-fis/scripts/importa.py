@@ -24,7 +24,7 @@ from pathlib import Path
 from openpyxl import Workbook, load_workbook
 
 import cartelle
-import correzione
+import conversione_voto
 import quiz
 import registro_xlsx
 import statistiche
@@ -88,7 +88,7 @@ def prova(registro, punteggi, dest, formato=None):
         w = csv.writer(f)
         w.writerow(["alunno", "punti", "voto"])
         for a, t in zip(sorted(punti), tot):  # il registro somma sempre 1000
-            w.writerow([a, round(t, 2), correzione.voto(t)[0]])
+            w.writerow([a, round(t, 2), conversione_voto.voto(t)[0]])
     print(f"{len(punti)} alunni importati (formato {formato}). Statistiche in {dest}")
 
 

@@ -87,13 +87,13 @@ def affidabilita_righe(M, n, unita):
 
 def prova(rows, punti):
     """Tabelle di una prova scritta. rows: righe del registro; punti: {alunno: {ID evidenza: punti}}."""
-    import correzione
+    import conversione_voto
     alunni = sorted(punti)
     M = [[punti[a].get(r["ID evidenza"], 0) for a in alunni] for r in rows]
     mx = sum(r["Max"] for r in rows)
     tot = [sum(c) for c in zip(*M)]
     perc = [100 * t / mx for t in tot]
-    voti = [correzione.voto(t * 1000 / mx)[1] for t in tot]
+    voti = [conversione_voto.voto(t * 1000 / mx)[1] for t in tot]
     classe = descrittive(perc) + [("Media voto (decimi)", round(st.fmean(voti), 2)),
                                   ("Sufficienti % (voto ≥ 6)", round(100 * sum(v >= 6 for v in voti) / len(voti), 2))]
     classe += affidabilita_righe(M, len(alunni), "punti su 1000" if mx == 1000 else "punti")

@@ -13,6 +13,7 @@ Per gli esempi servono anche `Pillow`, `pdflatex`, `pdftoppm`, `pdfinfo`; `soffi
 ## 2. Test
 
 ```sh
+python3 verifiche-mat-fis/scripts/test_progetto.py
 python3 verifiche-mat-fis/scripts/test_livelli.py
 python3 verifiche-mat-fis/scripts/test_quiz.py
 python3 verifiche-mat-fis/scripts/test_correzione.py

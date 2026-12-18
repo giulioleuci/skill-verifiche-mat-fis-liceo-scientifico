@@ -58,6 +58,15 @@ def prova():
         assert wb["Classe"]["B3"].value is None
         ro.cmd_analizza("3A_MAT", d / "registro.csv", t, [])
     assert ro.elenco("", set()) == []
+    with tempfile.TemporaryDirectory() as t:
+        fonte = Path(t) / "prova.csv"
+        fonte.write_text(",".join(H + ["Nome_Fittizio"]) + "\n" + ",".join(RIGHE[0]))
+        try:
+            ro.leggi(fonte)
+        except SystemExit as errore:
+            assert "Nome_Fittizio" not in str(errore)
+        else:
+            raise AssertionError("Intestazione individuale accettata")
     print("test_registro_online: ok")
 
 

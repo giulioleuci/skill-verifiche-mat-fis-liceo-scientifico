@@ -1,9 +1,17 @@
-# Scaletta, prova adattata (tempo ridotto, formulario concordato)
+# Versione A_TEMPO · classe di livello medio · calcolatrice scientifica
 
-Origine: versione A approvata. Durata 85 minuti (100 meno 15). Formulario concordato con il docente: distanza fra due punti, punto medio, distanza punto-retta, condizioni di parallelismo e perpendicolarità, equazione del fascio (nessun risultato della prova).
+Retta nel piano e fasci già svolti. La piantina mostra solo i dati. b e c possono riusare AB. Nessun risultato fornito. Argomenti retta_analitica, distanza_punto_retta, fasci_rette. Da A. Formulario confermato per distanze, punto medio, parallelismo, perpendicolarità e fascio. Restano applicazioni e discussione. Omessi secondo metodo in 1b e giustificazione finale in 4. Vedi registri/derivazioni_A_TEMPO.json.
 
-Esercizio 1. La piantina del parco riprende i punti della versione A.
+Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
 
-Richieste mantenute: 1a, 1b (senza il secondo metodo per l'area), 1c, 2, 3, 4 (senza la motivazione sulla prima generatrice). Eliminate: ARG di 1b e di 4 (circa 15 minuti risparmiati); nessun obiettivo perde la sua unica richiesta. Evidenze: 15 (E05 unisce E05 e E06 della versione A; ID rinumerati, mappa in `registri/derivazioni_adattata.json`). Livelli dopo la ricalibrazione a 1000: L1 25%, L2 65%, L3 10%; accessi 60% di L2.
+| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |
+|---|---|---|---|
+| 1 | 2 | Nella piantina di un parco sono segnati tre punti di riferimento $A(-2,1)$, $B(4,3)$ e $C(2,-3)$. | — |
+| 1a | 1 | Scrivi l'equazione della retta $AB$ e calcola la lunghezza del segmento $AB$. | 2+1+4+1+2+1 = 11 |
+| 1b | 2 | Calcola la distanza di $C$ dalla retta $AB$ e l'area del triangolo $ABC$. | 1+2+5+0+2+1 = 11 |
+| 1c | 2 | Scrivi l'equazione della retta per $C$ parallela ad $AB$ e determina in quale punto interseca l'asse $x$. | 1+2+4+0+2+1 = 10 |
+| 2 | 2 | Date le rette $r:\ y=3x+2$ e $s:\ kx+(k+1)y-5=0$, determina il valore di $k$ per cui $s$ è perpendicolare a $r$. Discuti il caso in cui $s$ non ha coefficiente angolare. | 2+3+5+0+3+2 = 15 |
+| 3 | 2 | Scrivi l'equazione dell'asse del segmento di estremi $P(-1,4)$ e $Q(5,0)$ e verifica che un suo punto, a tua scelta, è equidistante da $P$ e da $Q$. | 2+3+6+1+3+2 = 17 |
+| 4 | 3 | Dato il fascio di rette $k\,(2x+y+1)+(-x+2y-3)=0$, determina il centro del fascio, la retta del fascio che passa per il punto $(3,0)$ e quella parallela all'asse $x$. | 2+3+8+0+3+2 = 18 |
 
-Font ordinario (Palatino). La variante OpenDyslexic è stata richiesta dal docente: sorgente in `prove/prova_adattata_DSA_opendyslexic.tex`, non compilata perché il font non è installato in questo ambiente (vedi `LIMITI.md`).
+Stima 82 min. Disponibili 85 min. Margine 3 min.

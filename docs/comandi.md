@@ -8,8 +8,8 @@ Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architet
 
 | Famiglia | Comandi |
 |---|---|
-| Progettare la prova | [`nuova-verifica`](#nuova-verifica) · [`varianti`](#varianti) · [`recupero`](#recupero) |
-| Correttore e registro | [`correttore`](#correttore) · [`genera-correttore`](#genera-correttore) · [`rigenera-correttore`](#rigenera-correttore) |
+| Progettare la prova | [`nuova-verifica`](#nuova-verifica) · [`varianti`](#varianti) · [`recupero`](#recupero) · [`rivedi-prova`](#rivedi-prova) · [`preferenze`](#preferenze) |
+| Correttore e registro | [`prepara-registro`](#prepara-registro) · [`genera-correttore`](#genera-correttore) |
 | Controllo del progetto | [`stato`, `confronta`, `copertura`](#stato-confronta-copertura) · [`verifica-calcoli`, `risultati-correttore`](#verifica-calcoli-risultati-correttore) · [`compila`](#compila) · [`cartelle`](#cartelle) |
 | Quiz | [`quiz-domande`](#quiz-domande) · [`banca-domande`](#banca-domande) · [`quiz`](#quiz) · [`correggi-quiz`](#correggi-quiz) |
 | Elaborati e statistiche | [`correggi`](#correggi) · [`importa-punteggi`](#importa-punteggi) · [`statistiche`](#statistiche) · [`chiudi-prova`, `report-classe`](#chiudi-prova-report-classe) |
@@ -31,6 +31,15 @@ Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architet
 
 ## Progettare la prova
 
+### `rivedi-prova`
+
+Leggi `stato` e confronta il prima e il dopo per la sola modifica richiesta. Ristima tutto dal testo aggiornato. Segnala effetti su figure, calcoli, registro e derivate. Attendi conferma prima di sostituire i file. Vedi [revisioni](../verifiche-mat-fis/references/generatore.md#4-revisioni).
+
+### `preferenze`
+
+Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta attuale prevale. Escludi livello, programma, supporti confermati, approvazioni e dati individuali. Vedi [preferenze](../verifiche-mat-fis/references/progetto.md#preferenze).
+
+
 ### `nuova-verifica`
 
 **Scopo.** Prepara una verifica scritta di matematica, fisica, laboratorio o una prova mista (classi 1ª–5ª) e genera il PDF dopo la tua conferma.
@@ -40,7 +49,7 @@ Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architet
 **Che cosa fa.**
 1. Propone una scaletta con ID stabili per argomento, livelli `1/2/3` di esercizi e punti (distribuzione per classe in [valutazione.md §3](valutazione.md#3-livelli-di-difficoltà)), tempi e supporti.
 2. Attende l'approvazione esplicita della scaletta (`progetto.py approva NN_NOME V scaletta`).
-3. Deriva il sorgente da `modello_verifica.tex`, verifica i calcoli con Python, compila due volte con `pdflatex` e controlla il testo estratto.
+3. Verifica i calcoli con Python. Deriva il TeX dal modello, registra con `progetto.py traccia NN_NOME V`, compila e controlla il testo estratto.
 
 **Output.** `scalette/scaletta_<V>.md`, `prove/prova_<V>.tex` e `.pdf`, `controlli/testo_<V>.txt`, `calcoli/`.
 
@@ -57,7 +66,7 @@ Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architet
 **Scopo.** Crea versioni equivalenti della prova approvata.
 
 **Tipi.**
-- **Ordinarie / per assenti**: massima variazione compatibile con gli stessi obiettivi, argomenti, processi cognitivi, difficoltà e profondità (contesti, dati, impostazione, quesiti equivalenti). Durata comparabile. I dati si cercano con `calc_varianti.cerca_dati` e si confronta l'onere di calcolo con `confronta_onere`.
+- **Assenti**. Presumi già nota la soluzione. Cambia decisioni, dati, incognite, figura e dipendenze. Confronta le due soluzioni per obiettivo e [ristima i tempi](../verifiche-mat-fis/references/generatore.md#stima-dei-tempi). Anche per adattamenti.
 - **Ridotta** (meno tempo) e **adattate** (BES inclusi DSA, esigenze combinate): derivano dallo standard approvato; si eliminano pochi sottopunti ripetitivi o si riduce il carico accessorio, mantenendo copertura, livelli e profondità. Formulario e mappa, OpenDyslexic e durata sono chiesti esplicitamente. La scaletta adattata richiede un'**approvazione distinta**, dopo quella degli standard.
 
 **Output.** File con suffisso `_<V>` in `scalette/` e `prove/`; ID versione neutri (nessun riferimento a diagnosi o alunno); corrispondenza dei punti con lo standard conservata nel progetto.
@@ -78,7 +87,9 @@ Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architet
 
 ## Correttore e registro
 
-### `correttore`
+### `prepara-registro`
+
+Sinonimo accettato `correttore`.
 
 **Scopo.** Costruisce le **evidenze** e il **registro Excel** della prova: l'elenco delle azioni osservabili, ciascuna con indicatore, argomento, livello e massimo, per un totale di 1000 punti.
 
@@ -86,7 +97,7 @@ Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architet
 
 **Regole principali.**
 - 1–50 evidenze per versione, massimi interi positivi, somma 1000; ID consecutivi `E01…`.
-- Una sola sigla di indicatore (ANA, SVI, ARG, COM) e una sigla di argomento (solo quelle delle schede) per evidenza.
+- Una sola sigla di indicatore (ANA, SVI, ARG, COM) e una sigla di argomento (canonica o locale confermata) per evidenza.
 - Livello `1`, `1A`, `2`, `2A`, `3`, `3A` con quote e obblighi per esercizio ([valutazione.md §3](valutazione.md#3-livelli-di-difficoltà)).
 - In fisica le sostituzioni numeriche sono separate dai calcoli letterali.
 
@@ -96,27 +107,19 @@ Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architet
 
 **Output.** `registri/registro_<V>.xlsx`, `controlli/check_<V>.txt`.
 
-**Guida.** [correttore.md §1–7](../verifiche-mat-fis/references/correttore.md).
+**Guida.** [Registro ed evidenze](../verifiche-mat-fis/references/registro_evidenze.md).
 
 ### `genera-correttore`
 
 **Scopo.** Compone il **correttore del docente** (PDF a colori) dal registro approvato e dalla soluzione strutturata. Su richiesta produce anche lo **svolgimento per gli studenti**.
 
-**Che cosa fa.** L'assistente scrive `correttori/soluzione_<V>.json` (esercizi, passaggi per richiesta, evidenze → passaggi, criteri, livelli opzionali); `correttore.py` la combina con il registro; `calcoli.py applica` inserisce i risultati con `\ris{chiave}`; `calcoli.py lint` segnala i numeri scritti a mano; poi compilazione.
+**Procedura.** Rileggi il registro approvato. Aggiorna note, passaggi e riferimenti nella [soluzione](../verifiche-mat-fis/references/soluzione.md). Usa `compila.py correttore` per i PDF. Il sinonimo `rigenera-correttore` segue gli stessi controlli.
 
 **Opzioni.** `--svolgimento` (solo su richiesta), `--livelli` (solo se richiesti), griglia autonoma per il laboratorio.
 
 **Output.** `correttori/correttore_<V>.tex/.pdf`, `correttori/svolgimento_<V>.tex/.pdf`, `registri/copertura_<V>.json` (con lo svolgimento).
 
 **Guida.** [correttore.md §8](../verifiche-mat-fis/references/correttore.md#8-generazione-e-consegna).
-
-### `rigenera-correttore`
-
-**Scopo.** Aggiorna il correttore dopo le modifiche del docente al registro Excel o alle note.
-
-**Che cosa fa.** Rilegge il registro, controlla la revisione approvata, applica le note, aggiorna soluzione e collegamenti, ricompone con `correttore.py` (con `--svolgimento` se già prodotto). Se cambia lo standard, `stato` segnala i derivati da riallineare; le modifiche sostanziali dei loro registri vanno riapprovate.
-
-**Guida.** [correttore.md §9](../verifiche-mat-fis/references/correttore.md#9-rigenerazione).
 
 ---
 
@@ -133,7 +136,7 @@ Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architet
 ### `verifica-calcoli`, `risultati-correttore`
 
 - **`verifica-calcoli`**: scrive in `calcoli/verifica_calcoli.py` (un file per versione se serve) ogni passaggio quantitativo con i moduli sympy esatti e il controllo a **due vie** (sostituzione, numerico, conservazione, Monte Carlo). `calcoli.py esegui` lo lancia e scrive `calcoli/esito.txt`; un controllo che non torna interrompe tutto. `calcoli.py ricette` indica la ricetta per ogni argomento; `calcoli.py costanti` stampa le costanti con la fonte (quelle CODATA vanno confermate dal docente).
-- **`risultati-correttore`**: i numeri, le formule e i grafici del correttore e dello svolgimento vengono da `risultati.json` tramite `\ris{chiave}`. `calcoli.py applica` inserisce il blocco nel preambolo, `calcoli.py lint` elenca i numeri orfani.
+- **`risultati-correttore`** aggiorna e controlla solo sorgenti preesistenti. Usa risultati della versione o il file esplicitamente condiviso.
 
 **Guida.** [calcoli.md](../verifiche-mat-fis/references/calcoli.md). Moduli: [script.md §Calcoli](script.md#calcoli).
 
@@ -196,6 +199,7 @@ Difficoltà = 1 − quota di risposte corrette; con più quiz è la media pesata
 
 **Scopo.** Da `domande.xlsx` produce varianti randomizzate con foglio risposte a cerchi, chiavi e file di stampa.
 
+Per qualunque provenienza verifica `domande.xlsx` con `check` e `anteprima`. Dopo conferma del PDF esegui `domande_xlsx.py approva NN_NOME`. Se cambia il file ripeti i controlli.
 ```sh
 python3 scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 --errata 0 --annullata 0 --minimo 0 --soglia 0.58 --pesi ANA=250,SVI=400,ARG=200,COM=150 --no-pdf]
 ```
@@ -214,12 +218,12 @@ python3 scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 -
 
 **Scopo.** Corregge i quiz con calcolo deterministico e produce le statistiche.
 
-**Con scansioni** (facoltativo): `quiz.py leggi` legge i fogli con OpenCV in locale, `quiz.py rivedi` apre l'editor nel browser (`127.0.0.1`), poi `quiz.py correggi`.
+**Con scansioni** (facoltativo): `quiz.py leggi` legge i fogli con OpenCV in locale, `quiz.py rivedi` apre l'editor nel browser (`127.0.0.1`), attendi la conferma del docente e usa `quiz.py correggi` con `--revisione-confermata`.
 
 ```sh
 python3 scripts/quiz.py leggi NN_NOME
 python3 scripts/quiz.py rivedi NN_NOME [--no-browser]
-python3 scripts/quiz.py correggi NN_NOME [--risposte file.xlsx] [--soglia 0.58]
+python3 scripts/quiz.py correggi NN_NOME [--risposte file.xlsx] [--revisione-confermata] [--soglia 0.58]
 ```
 
 **Lettura.** Ogni risposta riceve uno stato: `ok` (riempimento ≥ 50% e secondo segno < 15%), `proposta` (probabile, da confermare), `annullata` (due cerchi, scritto `*`), `vuota`. Ogni domanda ha una confidenza 0–1; l'editor mostra prima i dubbi maggiori. Rilanciare `leggi` aggiunge solo i file nuovi.
@@ -228,7 +232,7 @@ python3 scripts/quiz.py correggi NN_NOME [--risposte file.xlsx] [--soglia 0.58]
 
 **Voto.** Totale su 1000 e voto in decimi con passo 0,25 e minimo 2, da software ([valutazione.md §6](valutazione.md#6-dal-totale-al-voto)).
 
-**Guida.** [quiz.md §4–5](../verifiche-mat-fis/references/quiz.md#4-lettura-dei-fogli-risposte-scansionati-facoltativa).
+**Guide.** [Scansioni](../verifiche-mat-fis/references/quiz_scansioni.md) solo se servono. Con Excel compilato passa agli [esiti](../verifiche-mat-fis/references/quiz_esiti.md).
 
 ---
 
@@ -249,7 +253,7 @@ python3 scripts/quiz.py correggi NN_NOME [--risposte file.xlsx] [--soglia 0.58]
 
 **Output.** `correzioni/<V>/`: `correzioni.json`, `feedback.json`, `schede/<codice>.pdf`, `fascicolo/Schede_complete.pdf` e `Schede_complete_fronteretro.pdf`, `note_correzione.md`.
 
-**Guida.** [correzione.md](../verifiche-mat-fis/references/correzione.md).
+**Guida.** [feedback_elaborati.md](../verifiche-mat-fis/references/feedback_elaborati.md).
 
 ### `importa-punteggi`
 
@@ -311,7 +315,7 @@ python3 scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle
 1. `registro_online.py gruppi CM`: raggruppa gli alunni con gli stessi argomenti, assegna una versione `REC1`, `REC2`… e scrive `gruppi_recupero.json` (senza codici).
 2. `registro_online.py fonti CM`: elenca in `fonti_recupero.json` le evidenze delle prove già assegnate per ogni argomento; gli abbinamenti incerti si confermano col docente.
 3. L'assistente propone blocchi di esercizi di livello 1 e accessi `1A`/`2A`, riscritti con dati nuovi, con tempi stimati; il docente conferma.
-4. Si compone ogni `RECn` per un totale di **90 minuti** (mai oltre) in una nuova cartella `NN_RECUPERO_<CM>`; scaletta, approvazione, TeX come per `recupero`. Registro e correttore solo su richiesta.
+4. Si compone ogni `RECn` con **90 minuti disponibili** e stima indipendente in una nuova cartella `NN_RECUPERO_<CM>`; scaletta, approvazione, TeX come per `recupero`. Registro e correttore solo su richiesta.
 
 Le versioni sono ID neutri: l'assistente non dice quale alunno ha quale versione.
 

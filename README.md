@@ -40,8 +40,8 @@ Ridurre il tempo di preparazione e correzione senza perdere controllo didattico:
 Esempi di richieste:
 
 > *«Fammi una verifica di matematica per la 3ª sulle disequazioni, 100 minuti, livello medio.»*
-> *«varianti: Fila B per gli assenti della verifica 01.»*
-> *«correttore per la versione A.»*
+> *«varianti: nuova prova per assenti sugli obiettivi della verifica 01.»*
+> *«prepara-registro per la versione A.»*
 > *«quiz-domande sulla cinematica per la 1ª, 20 domande, 4 alternative.»*
 > *«analisi-registro del file 3A_MAT.»*
 
@@ -54,9 +54,10 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 | `nuova-verifica` | Scaletta da approvare e prova | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `varianti` | Varianti ordinarie, per assenti, ridotte e adattate | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `recupero` | Prova mirata con griglia NR/PR/R | [generatore.md](verifiche-mat-fis/references/generatore.md) |
-| `correttore` | Evidenze e registro Excel | [correttore.md](verifiche-mat-fis/references/correttore.md) |
-| `genera-correttore` | Correttore dal registro approvato; svolgimento su richiesta | [correttore.md](verifiche-mat-fis/references/correttore.md) |
-| `rigenera-correttore` | Aggiornamento dopo modifiche al registro | [correttore.md](verifiche-mat-fis/references/correttore.md) |
+| `rivedi-prova` | Proposta circoscritta, tempi e dipendenze prima di modificare la traccia | [Revisioni](verifiche-mat-fis/references/generatore.md#4-revisioni) |
+| `preferenze` | Mostra, riprendi da una prova o ripristina le scelte selezionate | [Preferenze](verifiche-mat-fis/references/progetto.md#preferenze) |
+| `prepara-registro` (alias `correttore`) | Evidenze e registro Excel | [Registro](verifiche-mat-fis/references/registro_evidenze.md) |
+| `genera-correttore` (alias `rigenera-correttore`) | Prima stesura e aggiornamenti. Svolgimento facoltativo | [Composizione](verifiche-mat-fis/references/correttore.md) e [soluzione](verifiche-mat-fis/references/soluzione.md) |
 | `stato`, `confronta`, `copertura` | Approvazioni, confronto fra registri, matrice di copertura | [progetto.md](verifiche-mat-fis/references/progetto.md) |
 | `verifica-calcoli`, `risultati-correttore` | Script sympy a due vie; numeri e grafici con `\ris{chiave}` | [calcoli.md](verifiche-mat-fis/references/calcoli.md) |
 | `cartelle` | Cartelle `NN_NOME`: creazione, elenco, verifica, migrazione | [cartelle.md](verifiche-mat-fis/references/cartelle.md) |
@@ -64,8 +65,8 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 | `quiz-domande` | Intervista, scaletta e `domande.xlsx` con anteprima | [quiz_domande.md](verifiche-mat-fis/references/quiz_domande.md) |
 | `banca-domande` | Banca con difficoltà misurata e composizione di quiz | [quiz_domande.md](verifiche-mat-fis/references/quiz_domande.md#5-banca-delle-domande) |
 | `quiz` | Varianti randomizzate, foglio risposte, chiavi | [quiz.md](verifiche-mat-fis/references/quiz.md) |
-| `correggi-quiz` | Lettura delle scansioni, revisione nel browser, correzione e statistiche | [quiz.md](verifiche-mat-fis/references/quiz.md#5-correzione-e-statistiche) |
-| `correggi` | Feedback descrittivo per alunno, **nessun punteggio né voto** | [correzione.md](verifiche-mat-fis/references/correzione.md) |
+| `correggi-quiz` | Revisione locale delle scansioni oppure Excel già compilato | [Scansioni](verifiche-mat-fis/references/quiz_scansioni.md) e [esiti](verifiche-mat-fis/references/quiz_esiti.md) |
+| `correggi` | Feedback descrittivo per alunno, **nessun punteggio né voto** | [feedback_elaborati.md](verifiche-mat-fis/references/feedback_elaborati.md) |
 | `importa-punteggi` | Totali, voti e statistiche dai punteggi decisi dal docente | [statistiche.md](verifiche-mat-fis/references/statistiche.md#2-importa-punteggi) |
 | `statistiche` | Lettura delle statistiche anonime | [statistiche.md](verifiche-mat-fis/references/statistiche.md) |
 | `chiudi-prova`, `report-classe` | Storico e sintesi anonima di classe | [statistiche.md](verifiche-mat-fis/references/statistiche.md#3-chiudi-prova-e-report-classe) |
@@ -74,6 +75,10 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 | `aiuto` | Comandi pertinenti; sintesi stampabile su richiesta | [SKILL.md](verifiche-mat-fis/SKILL.md) |
 
 ## Regole di progetto
+
+- `stato` indica cosa aprire e dove riprendere. Verifica le impronte del TeX e delle figure prima della consegna. Per migrare un progetto esistente controlla la [traccia](verifiche-mat-fis/references/progetto.md#traccia) e riapprova il registro col livello della classe.
+- Stima i tempi dal testo completo. Per assenti cambia problemi e decisioni conservando gli obiettivi. Riserva `rette.py --standard` alle file parallele e alle riduzioni.
+- Per i quiz approva l’anteprima del file Excel definitivo. Una modifica richiede nuova anteprima. I risultati di calcolo comuni richiedono `risultati_condivisi` esplicito.
 
 - **Approvazione prima del TeX.** La scaletta approvata precede la prova; il registro approvato precede il correttore. Le prove adattate hanno un'approvazione distinta, dopo lo standard e le varianti ordinarie. Le approvazioni sono legate all'impronta del file: se il file cambia, serve una nuova conferma.
 - **Evidenze e punteggi.** Da 1 a 50 evidenze per versione, massimi interi positivi, somma esattamente 1000. Ogni evidenza ha un indicatore (ANA, SVI, ARG, COM), una sigla di argomento delle schede e un livello (`1`, `1A`, `2`, `2A`, `3`, `3A`). Regole in [docs/valutazione.md](docs/valutazione.md).
@@ -146,6 +151,7 @@ python3 esempi/genera_esempi.py
 ## Verifiche automatiche
 
 ```bash
+python3 verifiche-mat-fis/scripts/test_progetto.py
 python3 verifiche-mat-fis/scripts/test_livelli.py
 python3 verifiche-mat-fis/scripts/test_quiz.py
 python3 verifiche-mat-fis/scripts/test_correzione.py

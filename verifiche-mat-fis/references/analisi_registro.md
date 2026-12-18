@@ -4,11 +4,11 @@ Due comandi in sequenza: `analisi-registro` (CSV del registro → Excel per alun
 
 ## 1. Privacy
 
-Il CSV è **anonimo**: una colonna per alunno, nessuna intestazione con nomi (come `esempi/generatori/registro_3A_MAT.csv`). Gli alunni diventano `S01`, `S02`... **nell'ordine delle colonne**: la tabella codice → alunno resta al docente, fuori dal contesto. Se vedi un nome nel CSV, in un file o in chat: fermati, non trascriverlo e chiedi di rimuoverlo. Nel contesto entrano solo `digest.json` (codici, argomenti, indicatori) e i gruppi di argomenti (senza codici): non aprire `analisi.xlsx` né `insufficienti.xlsx` oltre al necessario. `_registro/<CM>/` ha un `.gitignore` che esclude tutto: una riga per alunno è un dato personale anche senza nome ([cartelle §5](cartelle.md#5-privacy)).
+Applica la [tabella privacy](cartelle.md#5-privacy) prima di aprire file. Solo il docente e gli script aprono CSV e fogli individuali. Usa il minimo necessario del digest. La corrispondenza fra colonne e codici resta al docente.
 
 ## 2. Formato del CSV
 
-Colonne fisse fino a «Quota individuale» (tipo riga, ID prova, prova, evidenza, indicatore, argomento, data, peso prova, peso evidenza in punti), poi una colonna per alunno. Righe: `Scritto` (intestazione della prova), `Evidenza` (quota 0-100 di ogni alunno; vuoto = assente), `Stato recupero`, `Voto finale` (in decimi), `Orale` (voto in centesimi: 68 = 6,8). Decimali con la virgola, pesi in percentuale.
+Colonne fisse fino a «Quota individuale» (tipo riga, ID prova, prova, evidenza, indicatore, argomento, data, peso prova, peso evidenza in punti), poi una colonna per alunno senza intestazione. Righe: `Scritto` (intestazione della prova), `Evidenza` (quota 0-100 di ogni alunno; vuoto = assente), `Stato recupero`, `Voto finale` (in decimi), `Orale` (voto in centesimi: 68 = 6,8). Decimali con la virgola, pesi in percentuale.
 
 Regole di calcolo (software, nessun giudizio dell'agente; i dati sono i punteggi e i voti decisi dal docente):
 
@@ -26,8 +26,8 @@ Regole di calcolo (software, nessun giudizio dell'agente; i dati sono i punteggi
    - `debolezza`: argomenti e indicatori deboli, cosa lascia pensare la combinazione (per esempio SVI debole con ANA forte: imposta ma sbaglia i calcoli); solo ipotesi sul metodo, non su carattere, impegno o situazione personale;
    - `consigli`: 2-3 azioni concrete e verificabili (esercizi da rifare, abitudini di controllo, cosa ripassare per primo), in frasi dirette.
 
-   Nei testi niente voti, punteggi, percentuali, livelli o giudizi sintetici («insufficiente», «bravo»): sono nel foglio, calcolati da software. Nomi degli argomenti identici a `digest.json`. Dopo la scrittura applica `humanizer:humanizer` se disponibile.
-4. Rilancia `analizza CM` (senza `FILE.csv`): l'Excel usa `testi.json`. Controlla che nessuna cella sia vuota per errore e commenta con il docente il foglio «Classe» (argomenti più deboli).
+4. Rilancia `analizza CM` senza CSV. Il docente controlla i fogli in locale e può condividere i soli aggregati anonimi.
+Usa solo feedback descrittivo. Escludi voti, punteggi, percentuali, livelli e giudizi sintetici.
 5. Il docente può modificare `analisi.xlsx` e `insufficienti.xlsx` (voto, testi, elenco degli argomenti). Rilanciare `analizza` riscrive entrambi: dopo le modifiche a mano usa solo `gruppi`.
 
 Colonne di «Alunni»: Codice, Voto medio, Punti di forza, Punti di debolezza, Consigli per migliorare, Conoscenze e competenze da recuperare (`CONOSCENZE E COMPETENZE DA RECUPERARE: ` seguito dai nomi completi separati da `, `), medie di scritti e orali, scritti svolti, mancati e insufficienti, interrogazioni, andamento, differenza dalla media di classe, posizione, ANA/SVI/ARG/COM in % dei punti. Il foglio «Classe» ha media, mediana, deviazione, quota di insufficienti e la tabella degli argomenti.
@@ -38,9 +38,9 @@ Obiettivo: prove sugli **obiettivi minimi** di **90 minuti**, con tutti gli argo
 
 1. `python scripts/registro_online.py gruppi CM`: legge `insufficienti.xlsx` com'è (anche modificato), raggruppa gli alunni con gli stessi argomenti, assegna la colonna «Versione recupero» (`REC1`, `REC2`...) e scrive `gruppi_recupero.json` senza codici. Le versioni sono ID neutri: non dire quale alunno ha quale versione né perché. Un alunno senza argomenti riceve un avviso: decidi con il docente.
 2. `python scripts/registro_online.py fonti CM`: elenca in `fonti_recupero.json` le evidenze dei registri delle prove ordinarie nella radice (`NN_NOME/registri/registro_<V>.xlsx`, senza adattate né recuperi) per ogni argomento, per sigla o per nome completo. Per gli argomenti senza corrispondenza abbina a mano, con `argomenti_dei_registri`, quello più vicino e **conferma l'abbinamento col docente**. Senza esercizi già assegnati: chiedi al docente il materiale (non inventarlo).
-3. Per ogni argomento scegli, fra le prove già assegnate (leggi `prove/prova_<V>.tex` della cartella citata), uno o due **blocchi** di esercizi su obiettivi minimi (livello 1 e accessi `1A`, `2A`), riscritti con dati nuovi e stessa struttura e difficoltà, con un tempo stimato per blocco. Presenta al docente la tabella argomento → blocchi → minuti e attendi la conferma.
-4. Componi ogni versione `RECn` con i blocchi dei suoi argomenti per un totale di **90 minuti**: con molti argomenti un blocco ridotto ciascuno (un solo punto minimo), con pochi due blocchi. Se la somma non entra in 90 minuti, dillo e concorda cosa togliere; non superare mai i 90.
-5. Flusso di `recupero` ([generatore §6](generatore.md#6-recupero)) per ciascuna versione, in una nuova cartella `NN_RECUPERO_<CM>` (`cartelle.py nuova`, tipo `prova`), `progetto.py versione NN_NOME RECn --durata 90 --font Palatino`: scaletta con tempi per blocco, approvazione, poi LaTeX. Il registro delle evidenze e il correttore (somma 1000) si fanno solo se il docente li chiede; i livelli di difficoltà non valgono per il recupero.
+3. Riprendi dalle fonti confermate i soli obiettivi minimi. Riscrivi con dati nuovi. Mostra i blocchi e la [stima dal testo completo](generatore.md#stima-dei-tempi).
+4. Per ogni gruppo considera 90 minuti disponibili. Somma i tempi con Python. Dichiara il margine. Se sfori, proponi tagli, ristima e chiedi conferma.
+5. Registra ogni versione con `progetto.py versione NN_NOME RECn --durata 90 --font Palatino --finalita recupero`. Applica [recupero](generatore.md#6-recupero), griglia NR/PR/R e registro facoltativo senza quote.
 6. Verifica con `verifica-calcoli` ([calcoli](calcoli.md)) ogni risultato numerico o algebrico dei nuovi esercizi. A fine flusso `cartelle.py verifica NN_NOME`.
 
 Per rifare tutto dopo nuove prove: `analizza` con il nuovo CSV, poi di nuovo `gruppi`.

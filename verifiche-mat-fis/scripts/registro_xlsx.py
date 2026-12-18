@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Registro da 1 a 50 evidenze, totale Max 1000; JSON: lista di oggetti COLS.
 
-Sigla argomento: solo sigle delle schede (references/schede), con il nome della scheda in
+Sigla argomento: sigle locali confermate o delle schede (references/schede), con il nome della scheda in
 Nome completo argomento. ID evidenza: stringa non vuota senza spazi esterni. ID evidenza
 è assegnato dall'autore; nelle revisioni rinumerate serve una mappa delle azioni.
 Esercizio: testo non vuoto o intero positivo; Punto/gruppo: testo non vuoto
@@ -43,7 +43,6 @@ from openpyxl.utils.exceptions import InvalidFileException
 
 import cartelle
 
-SIGLE = cartelle.sigle_schede()
 # Evidenze complessive: riga "Intero elaborato" (come progetto.EVIDENZA_GLOBALE, non importabile: import circolare).
 GLOBALE, TRASVERSALE = "Intero elaborato", ("TRASVERSALE", "Competenze trasversali")
 
@@ -150,13 +149,15 @@ def _error(row, column, problem):
     raise ValueError(f"riga {row}, colonna '{column}': {problem}")
 
 
-def validate(rows, row_numbers=None, livelli=True, griglia=None):
+def validate(rows, row_numbers=None, livelli=True, griglia=None, nomi=None):
     """Valida il JSON o righe Excel; restituisce copie con Note utente presente."""
     if not isinstance(rows, list):
         _error(1, "registro", "attesa una lista di oggetti")
     if not 1 <= len(rows) <= 50:
         _error(1, "ID evidenza", "servono da 1 a 50 evidenze")
     ids, topics, names, result = set(), {}, {}, []
+    if nomi is None:
+        nomi = cartelle.argomenti({})
     ammessi = _griglia(rows, griglia)
     for number, row in zip(row_numbers or range(2, len(rows) + 2), rows):
         if not isinstance(row, dict):
@@ -192,10 +193,10 @@ def validate(rows, row_numbers=None, livelli=True, griglia=None):
                 _error(number, "Sigla argomento", f"{tid} è riservata alle evidenze con Esercizio {GLOBALE!r}")
             if name != TRASVERSALE[1]:
                 _error(number, "Nome completo argomento", f"per la sigla {tid} il nome è {TRASVERSALE[1]!r}")
-        elif tid not in SIGLE:
+        elif tid not in nomi:
             _error(number, "Sigla argomento", f"{tid!r} non è una sigla delle schede (references/schede): `calcoli.py ricette` le elenca")
-        elif name != SIGLE[tid][0]:
-            _error(number, "Nome completo argomento", f"per la sigla {tid} il nome è quello della scheda: {SIGLE[tid][0]!r}")
+        elif name != nomi[tid]:
+            _error(number, "Nome completo argomento", f"per la sigla {tid} il nome atteso è: {nomi[tid]!r}")
         if tid in topics and topics[tid] != name:
             _error(number, "Nome completo argomento", f"Sigla argomento {tid} associata a nomi diversi")
         if name in names and names[name] != tid:
@@ -217,7 +218,7 @@ def read(path, griglia=None):
     return _read(path, griglia)[0]
 
 
-def _read(path, griglia=None):
+def _read(path, griglia=None, origine=None):
     try:
         wb = load_workbook(path, data_only=False)
     except (BadZipFile, InvalidFileException, KeyError, SyntaxError) as error:
@@ -252,14 +253,15 @@ def _read(path, griglia=None):
         actual_merges = {str(merged_range) for merged_range in ws.merged_cells.ranges}
         if actual_merges != expected_merges:
             _error(1, "celle unite", "le celle unite non corrispondono al formato previsto")
-        return validate(rows, numbers, livelli="Livello" in cols, griglia=griglia), numbers
+        return validate(rows, numbers, livelli="Livello" in cols, griglia=griglia,
+                        nomi=cartelle.nomi_file(origine or path)), numbers
     finally:
         wb.close()
 
 
 def _source(src, griglia=None):
     with open(src, encoding="utf-8") as source:
-        return validate(json.load(source), griglia=griglia)
+        return validate(json.load(source), griglia=griglia, nomi=cartelle.nomi_file(src))
 
 
 def _save(rows, dst, previous=None, layout="merged", griglia=None):
@@ -340,34 +342,61 @@ def livelli(rows, classe):
         raise ValueError("; ".join(errori))
 
 
+def verifica_livelli(path, rows, classe):
+    if classe not in BERSAGLIO:
+        raise ValueError("Chiedi il livello della classe e indica --classe basso|medio|alto")
+    c = Path(path).parent.parent
+    if (c / "progetto.json").is_file():
+        versione = Path(path).stem.removeprefix("registro_")
+        dati = cartelle.progetto(c).get("versioni", {}).get(versione, {})
+        if dati.get("finalita") == "recupero":
+            print("Recupero NR/PR/R: quote ordinarie escluse")
+            return
+    livelli(rows, classe)
+
+
 def write(src, dst, classe, layout="merged", griglia=None):
     """Crea un nuovo registro; una destinazione esistente è sempre rifiutata."""
     if os.path.lexists(dst):
         raise FileExistsError(f"destinazione già esistente: {dst}; usare update per aggiornarla")
     rows = _source(src, griglia)
-    livelli(rows, classe)
+    verifica_livelli(dst, rows, classe)
     _save(rows, dst, layout=layout, griglia=griglia)
 
 
-def update(src, dst, classe, layout="merged", griglia=None):
+def update(src, dst, classe, layout="merged", griglia=None, note=None):
     """Aggiorna esplicitamente conservando tutte le note per ID evidenza."""
     dst = Path(dst)
     if dst.is_symlink():
         raise ValueError("update richiede un registro regolare, non un collegamento simbolico")
     previous = dst.read_bytes()
-    old_rows, numbers = _read(BytesIO(previous))
+    old_rows, numbers = _read(BytesIO(previous), origine=dst)
     rows = _source(src, griglia)
-    livelli(rows, classe)
+    verifica_livelli(dst, rows, classe)
     by_id = {row["ID evidenza"]: row for row in rows}
+    mappa_note = note or {}
+    annotati = {r["ID evidenza"] for r in old_rows if r["Note utente"]}
+    if mappa_note.keys() - annotati or set(mappa_note.values()) - by_id.keys():
+        raise ValueError("--nota richiede un ID annotato e una destinazione esistente")
+    azione = ("Esercizio", "Punto/gruppo", "Indicatore", "Sigla argomento",
+              "Nome completo argomento", "Descrizione evidenza")
+    destinazioni = set()
     for number, old in zip(numbers, old_rows):
-        note, eid = old["Note utente"], old["ID evidenza"]
-        if not note:
+        nota, eid = old["Note utente"], old["ID evidenza"]
+        if not nota:
             continue
-        if eid not in by_id:
-            _error(number, "Note utente", f"eliminazione dell'ID {eid} con note: archiviare e gestire esplicitamente le note prima di riprovare")
-        if by_id[eid]["Note utente"] not in ("", note):
-            _error(number, "Note utente", f"nota in conflitto per ID {eid}; conservare e gestire esplicitamente la nota esistente")
-        by_id[eid]["Note utente"] = note
+        target = mappa_note.get(eid, eid)
+        nuova = by_id.get(target)
+        if eid not in mappa_note and (not nuova or any(old[k] != nuova[k] for k in azione)):
+            mappa = dst.with_name(dst.stem.replace("registro_", "derivazioni_", 1) + ".json")
+            legami = json.loads(mappa.read_text(encoding="utf-8")) if mappa.exists() else {}
+            proposte = [k for k, ids in legami.items() if eid in ids and k in by_id]
+            _error(number, "Note utente", f"{eid}: azione cambiata. Prima: {old}. Dopo: {nuova}. "
+                   f"Proposte: {proposte}. Chiedi la destinazione e usa --nota {eid}=ID")
+        if target in destinazioni or nuova["Note utente"] not in ("", nota):
+            _error(number, "Note utente", f"nota in conflitto per ID {target}")
+        destinazioni.add(target)
+        nuova["Note utente"] = nota
     _save(rows, dst, previous, layout, griglia)
 
 
@@ -379,7 +408,8 @@ def check(path, classe, griglia=None):
         for row in rows:
             totals[str(row[field])] += row["Max"]
         print(f"{field}: " + ", ".join(f"{key}={value}" for key, value in totals.items()))
-    livelli(rows, classe)
+    verifica_livelli(path, rows, classe)
+    return rows
 
 
 def main(argv=None):
@@ -393,6 +423,7 @@ def main(argv=None):
         command.add_argument("--classe", choices=sorted(BERSAGLIO), required=True, help="livello della classe")
         command.add_argument("--layout", choices=("merged", "flat"), default="merged",
                              help="formato Excel (default: merged; flat solo se richiesto)")
+    commands.choices["update"].add_argument("--nota", action="append", default=[], metavar="ID=DEST")
     command = commands.add_parser("check", help="valida schema, campi, evidenze, totale e livelli; stampa i riepiloghi per esercizio, indicatore, argomento e livello")
     command.add_argument("cartella", help="NN_NOME: controlla registri/registro_<V>.xlsx")
     command.add_argument("versione", help="ID versione (A, B, A_DSA...)")
@@ -405,7 +436,13 @@ def main(argv=None):
             check(cartelle.percorso(args.cartella, "registro", args.versione), args.classe, args.griglia)
         else:
             src, dst = (cartelle.percorso(args.cartella, r, args.versione, crea=True) for r in ("evidenze", "registro"))
-            {"write": write, "update": update}[args.command](src, dst, args.classe, args.layout, args.griglia)
+            if args.command == "write":
+                write(src, dst, args.classe, args.layout, args.griglia)
+            else:
+                note = dict(x.split("=", 1) for x in args.nota)
+                if len(note) != len(args.nota):
+                    raise ValueError("--nota: destinazione duplicata")
+                update(src, dst, args.classe, args.layout, args.griglia, note)
     except (ValueError, OSError, BadZipFile, InvalidFileException, KeyError) as error:
         print(f"Errore: {error}", file=sys.stderr)
         return 1

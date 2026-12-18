@@ -1,0 +1,38 @@
+     È consentito l’uso di penne nere o blu (non è consentito l’uso del lapis e del bianchetto). È consentito l’uso della calcolatrice scientifica
+     non grafica. Scrivere i passaggi in modo chiaro e leggibile, esplicitando formule, passaggi fondamentali e motivando le scelte principali.
+
+
+
+ 1      Un carrello di massa 0,50 kg si muove a 4,0 m/s lungo una rotaia orizzontale senza attrito e urta un secondo carrello di
+      massa 1,5 kg, fermo. Dopo l’urto i due carrelli restano agganciati. Determina la velocità finale e l’energia cinetica dissipata
+      nell’urto.
+
+                                                     In moto                             Fermo
+
+
+
+
+                                                         Prima dell’urto (schema non in scala).
+
+ 2      Un blocco di massa 2,0 kg con velocità 4,0 m/s urta in modo elastico un blocco fermo di massa 3,0 kg su un piano
+      orizzontale liscio. Determina le velocità dei due blocchi dopo l’urto, commenta il segno della velocità del primo e verifica la
+      conservazione dell’energia cinetica.
+ 3      In un pendolo balistico un proiettile di massa 20 g si conficca in un blocco di legno di massa 1,98 kg, sospeso a un filo.
+      Dopo l’impatto il sistema sale di 10,0 cm in altezza. Determina la velocità del proiettile e spiega perché non si può applicare
+      la conservazione dell’energia meccanica dall’istante prima dell’urto.
+
+
+
+
+Costanti. Accelerazione di gravità: 9,81 m/s2 .
+
+Cognome e Nome:                                                                      Classe:                                  Data:
+
+ Indicatori        N     Q     S    D     B    O       Voto
+ Analizzare                                                                                      Legenda giudizi:
+                                                                                                 N: Non sufficiente     D: Discreto
+ Sviluppare
+                                                                                                 Q: Quasi sufficiente   B: Buono
+ Argomentare                                                                                     S: Sufficiente         O: Ottimo
+ Comunicare
+

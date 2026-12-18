@@ -62,7 +62,7 @@ La griglia ordinaria valuta quattro competenze (indicatori). Per ciascuna si ott
 
 ## Applicazione per evidenze
 
-Ogni evidenza ha un solo indicatore, una sigla argomento e un massimo; le associazioni e la costruzione sono in [correttore](correttore.md#2-costruzione-delle-evidenze). Ogni versione ha da 1 a 50 evidenze e somma dei massimi 1000. Punti ottenuti = massimo × percentuale assegnata / 100.
+Ogni evidenza ha un solo indicatore, una sigla argomento e un massimo; le associazioni e la costruzione sono in [correttore](registro_evidenze.md#2-costruzione-delle-evidenze). Ogni versione ha da 1 a 50 evidenze e somma dei massimi 1000. Punti ottenuti = massimo × percentuale assegnata / 100.
 
 Percentuale aggregata = 100 × somma punti ottenuti / somma massimi. Un indicatore o argomento con massimo 0 è non valutato. I riepiloghi sono viste alternative dello stesso totale e non si sommano fra loro.
 

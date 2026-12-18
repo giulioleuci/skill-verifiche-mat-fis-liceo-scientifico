@@ -9,6 +9,7 @@ import tempfile
 import calcoli
 import cartelle
 import correttore
+import progetto
 import registro_xlsx
 
 
@@ -24,6 +25,8 @@ def esegui(*comando, cwd=None):
 
 
 def compila(cartella, versione, ruoli, motore="pdflatex"):
+    if "prova" in ruoli:
+        progetto.controlla_traccia(cartella, progetto.carica(cartella), versione)
     controlli = cartelle.percorso(cartella, "controlli", crea=True)
     modo, opzione = MOTORI[motore]
     with tempfile.TemporaryDirectory(dir=controlli) as directory:
@@ -54,8 +57,7 @@ def compila(cartella, versione, ruoli, motore="pdflatex"):
 
 
 def genera_correttore(cartella, versione, classe, svolgimento=False, livelli=False):
-    registro_xlsx.check(cartelle.percorso(cartella, "registro", versione), classe)
-    correttore.genera(cartella, versione, svolgimento, livelli)
+    correttore.genera(cartella, versione, svolgimento, livelli, classe)
     ruoli = ("correttore", "svolgimento") if svolgimento else ("correttore",)
     calcoli.lint(cartella, versione, ruoli=ruoli)
     compila(cartella, versione, ruoli)

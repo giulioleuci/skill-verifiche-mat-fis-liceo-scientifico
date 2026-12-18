@@ -1,0 +1,18 @@
+# Soluzione condivisa
+
+Scrivi `correttori/soluzione_<V>.json` con i soli contenuti da redigere. Il registro approvato fornisce ordine, titoli delle azioni, indicatori, argomenti, punti, massimi e note del docente. La fonte della revisione è `versioni.<V>.approvazioni.registro.revisione` del progetto.
+
+| Campo | Contenuto |
+|---|---|
+| `revisione_registro` | Oggetto `sha256` e `contesto` della revisione approvata. |
+| `materia`, `classe` | Testo dell'intestazione. |
+| `esercizi` | Oggetto ordinato per numero. Per ciascun esercizio, `titolo`, `testo` della prova (frammento LaTeX) e `punti`. |
+| `punti` | Oggetto con una chiave per richiesta (`a`, `b`, … oppure `intero`). Il valore associa gli ID univoci dei passaggi ai loro frammenti LaTeX, nell'ordine dello svolgimento. Usa `\ris{chiave}` per i risultati, formule e grafici verificati. |
+| `evidenze` | Oggetto per ID del registro. Ogni voce contiene `passaggi` (ID dei passaggi che spiegano l'azione). Facoltativi `passaggi_docente` (aggiunte al percorso o azioni trasversali), `criteri` (alternative, errori, rimandi) e `livelli` ([descrittori](registro_evidenze.md#4-livelli-osservabili)). Per le evidenze trasversali, fornisci le azioni osservabili in `passaggi_docente` e collega i passaggi rappresentativi per la copertura. |
+| `griglia` | Solo per esplicitare la griglia concordata, in particolare `mista` per la dicitura DAT propria della prova integrata. |
+
+Usa un passaggio per azione. Descrivi una sola volta gli aspetti condivisi e richiama la scelta o l'errore nel punto pertinente. Le note del registro sono riportate automaticamente. Nel registro usa il testo per le descrizioni e le note, con formule in `$...$` ove necessario. Se una nota richiede un cambiamento didattico, applicalo anche ai passaggi o criteri pertinenti.
+
+Su richiesta `--livelli` richiede cinque stringhe ordinate (non raggiunto, iniziale, base, intermedio, avanzato). Solo iniziale e intermedio possono essere vuote. `--svolgimento` produce anche [copertura](progetto.md#matrice-di-copertura).
+
+[Composizione e consegna](correttore.md).
