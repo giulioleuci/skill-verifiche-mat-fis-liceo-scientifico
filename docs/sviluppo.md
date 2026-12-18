@@ -41,7 +41,7 @@ A runtime l'editor non ha dipendenze.
 4. Rimozione o rinomina di un comando: elimina o rinomina l'esempio e la riga del README.
 5. Solo dati fittizi: nessun nome reale di alunni.
 
-La struttura di `esempi/` è in [architettura.md §8](architettura.md#8-esempi-esempi). I limiti noti (OpenDyslexic non installato, scansioni simulate) sono in `esempi/LIMITI.md`.
+La struttura di `esempi/` è in [architettura.md §8](architettura.md#8-esempi-esempi). I limiti noti (requisiti per OpenDyslexic, scansioni simulate) sono in `esempi/LIMITI.md`.
 
 ## 5. Installazione e pacchetto plugin
 
@@ -51,7 +51,9 @@ La struttura di `esempi/` è in [architettura.md §8](architettura.md#8-esempi-e
 ./installa-verifiche-mat-fis.sh --dest CARTELLA     # destinazione personalizzata (ripetibile)
 ./installa-verifiche-mat-fis.sh --plugin            # genera plugin-verifiche-mat-fis/ e plugin-verifiche-mat-fis.zip
 ```
-L'aggiornamento sostituisce l'intero contenuto della skill. I pacchetti plugin e gli zip si generano **solo** con `--plugin`, mai a mano. Le cache `__pycache__`, `*.pyc` e `*.pyo` sono escluse.
+L'aggiornamento sostituisce l'intero contenuto della skill. Per il plugin e il relativo ZIP usa solo `--plugin`. Le cache `__pycache__`, `*.pyc` e `*.pyo` sono escluse.
+
+Per i caricamenti web esegui `python3 crea-distribution.py` dalla radice. Il comando ricrea `distribution/` per Claude, ChatGPT e Gemini. Sposta prima eventuali file personali fuori da quella cartella. Versiona lo script e lascia fuori da Git gli archivi generati. Se aggiungi o rinomini guide, aggiorna `GRUPPI` per includerle anche nella conoscenza del GPT personalizzato.
 
 ## 6. Documentazione da tenere allineata
 

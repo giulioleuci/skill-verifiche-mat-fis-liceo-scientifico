@@ -23,6 +23,7 @@ Le guide, gli script e i template si rimandano a vicenda con link relativi. Ogni
 README.md  AGENTS.md  CLAUDE.md             documentazione di progetto (vedi sviluppo.md §6)
 docs/                                       questa documentazione di dettaglio
 installa-verifiche-mat-fis.sh               installatore della skill e del pacchetto plugin
+crea-distribution.py                        distribuzioni web per Claude, ChatGPT e Gemini
 esempio.csv                                 esempio del CSV di un registro online (dati fittizi)
 verifiche-mat-fis/                          sorgente unico della skill
   SKILL.md
@@ -143,4 +144,4 @@ Il `.gitignore` di ogni cartella `NN_NOME` esclude `consegne/` e `correzioni/`. 
 
 ## 8. Esempi (`esempi/`)
 
-`esempi/radice/` è una radice completa con una cartella per ogni famiglia di comandi (`01_VERIFICA_RETTE` … `17_RETTE_PARAMETRICHE`, più `_storico/`, `_banca/`, `_registro/3A_MAT`, `_sintesi/`). `esempi/README.md` mappa ogni comando e ogni opzione a un esempio; `esempi/LIMITI.md` elenca i limiti noti (font assenti, scansioni simulate). `esempi/genera_esempi.py` rigenera tutto eseguendo gli script reali e fallisce se un comando della tabella di `SKILL.md` non compare nel README degli esempi. Dettagli in [sviluppo.md](sviluppo.md).
+`esempi/radice/` è una radice completa con una cartella per ogni famiglia di comandi (`01_VERIFICA_RETTE` … `17_RETTE_PARAMETRICHE`, più `_storico/`, `_banca/`, `_registro/3A_MAT`, `_sintesi/`). `esempi/README.md` mappa ogni comando e ogni opzione a un esempio; `esempi/LIMITI.md` elenca i limiti noti (requisiti dei font, scansioni simulate). `esempi/genera_esempi.py` rigenera tutto eseguendo gli script reali e fallisce se un comando della tabella di `SKILL.md` non compare nel README degli esempi. Dettagli in [sviluppo.md](sviluppo.md).

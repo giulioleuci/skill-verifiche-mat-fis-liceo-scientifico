@@ -7,7 +7,8 @@ quiz) e compilando i sorgenti LaTeX. Da lanciare dalla radice del repository dop
 I sorgenti scritti a mano (testi delle prove, evidenze, correttori, dati degli alunni fittizi) restano nelle
 cartelle; i file generati (registri, PDF, Excel, scansioni simulate, esiti dei controlli) si riscrivono.
 Se cambiano template, comandi o formati della skill, aggiorna prima i sorgenti dell'esempio interessato e README.md.
-Richiede: openpyxl, opencv-python-headless, numpy, Pillow, sympy, pdflatex, latexmk, pdftoppm, pdfinfo, pdftotext, Inkscape."""
+Richiede: openpyxl, opencv-python-headless, numpy, Pillow, sympy, pdflatex, latexmk, pdftoppm, pdfinfo, pdftotext, Inkscape.
+Per il PDF adattato servono anche XeLaTeX e OpenDyslexic."""
 import json
 import re
 import shutil
@@ -162,6 +163,11 @@ Stesse applicazioni, controllo indipendente e discussione dei casi limite. Caric
     progetto("approva", E1, "A_DSA", "scaletta")
     progetto("traccia", E1, "A_DSA")
     script("compila.py", "prova", E1, "ASS")
+    if (shutil.which("xelatex") and shutil.which("fc-match")
+            and run("fc-match", "-f", "%{family}", "OpenDyslexic").stdout.strip() == "OpenDyslexic"):
+        script("compila.py", "prova", E1, "A_DSA", "--motore", "xelatex")
+    else:
+        print("PDF A_DSA non rigenerato. Servono XeLaTeX, fontconfig e OpenDyslexic.")
 
 
 def controlla_difficolta(path):

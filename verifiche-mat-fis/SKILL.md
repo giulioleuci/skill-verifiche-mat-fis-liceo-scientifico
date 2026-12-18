@@ -1,6 +1,6 @@
 ---
 name: verifiche-mat-fis
-description: Progetta verifiche, varianti anche per assenti, prove adattate e recuperi di matematica, fisica e laboratorio per la secondaria di secondo grado (1ª–5ª). Prepara correttori, registri Excel, griglie ordinarie e d'esame, svolgimenti e PDF LaTeX. Gestisce quiz, banca di domande, feedback su scansioni senza voti, statistiche, punteggi anonimi, analisi del registro online, recuperi personalizzati, stato, confronto e copertura delle prove.
+description: Verifiche, varianti, recuperi, correttori, quiz e feedback di matematica e fisica per le superiori (1ª–5ª). Prove LaTeX, registri Excel, statistiche, analisi del registro online.
 ---
 
 # verifiche-mat-fis

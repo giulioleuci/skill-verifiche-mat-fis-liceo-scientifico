@@ -110,12 +110,15 @@ Dalla radice del repository:
 ```
 Senza argomenti installa o aggiorna la skill in `~/.claude/skills`, `~/.codex/skills`, `~/.config/opencode/skills`, `~/.agents/skills`. Opzioni: `--dest <cartella>`, `install` (solo se la destinazione è vuota), `update` (solo installazioni presenti), `--plugin` (pacchetto plugin e ZIP). In alternativa copia la cartella `verifiche-mat-fis/` nella directory delle skill del tuo assistente. Dettagli in [docs/sviluppo.md](docs/sviluppo.md#5-installazione-e-pacchetto-plugin).
 
+Per preparare i file da caricare nelle chat web, esegui `python3 crea-distribution.py`. Il comando ricrea `distribution/` con una cartella per Claude, ChatGPT e Gemini. Conserva altrove eventuali file personali.
+
 ## Struttura del repository
 
 ```
 README.md  AGENTS.md  CLAUDE.md   panoramica, regole per gli agenti (stesso contenuto in AGENTS.md e CLAUDE.md)
 docs/                             documentazione di dettaglio
 installa-verifiche-mat-fis.sh     installatore
+crea-distribution.py              genera distribution/ (file per le chat web di Claude, ChatGPT, Gemini; in .gitignore)
 esempio.csv                       tracciato di esempio del CSV del registro online
 verifiche-mat-fis/                sorgente unico della skill
   SKILL.md                        ingresso per l'agente: comandi, vincoli, flussi
@@ -147,6 +150,8 @@ La cartella [`esempi/`](esempi/README.md) contiene un flusso completo per ogni c
 ```bash
 python3 esempi/genera_esempi.py
 ```
+
+Per rigenerare anche la [prova adattata](esempi/radice/01_VERIFICA_RETTE/prove/prova_A_DSA.pdf) servono XeLaTeX, fontconfig e OpenDyslexic. Su Ubuntu il pacchetto del font si chiama `fonts-opendyslexic`.
 
 ## Verifiche automatiche
 

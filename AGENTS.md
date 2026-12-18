@@ -75,11 +75,12 @@ Distingui file parallele e nuove prove per assenti. Stima ogni versione sul test
     - `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py`: moduli di calcolo (sympy esatto, controlli a due vie) importati dagli script di `calcoli/`; guida in `references/calcoli.md`. `test_calcoli.py`: test di regressione.
   - `requirements.txt`: dipendenze Python (`openpyxl`, `opencv-python-headless`, `numpy`, `sympy`).
 - `esempi/`: flussi completi di esempio per ogni comando e opzione della skill, con alunni fittizi (non fa parte della skill né del pacchetto plugin).
-  - `README.md`: mappa comando → cartella/file e opzione → esempio; `LIMITI.md`: limiti noti (font assenti, scansioni simulate).
+  - `README.md`: mappa comando → cartella/file e opzione → esempio; `LIMITI.md`: limiti noti (requisiti dei font, scansioni simulate).
   - `genera_esempi.py`: rigenera tutto eseguendo gli script reali della skill e compilando i sorgenti; si ferma se un comando di `SKILL.md` manca nel README degli esempi.
   - `radice/`: una sola radice con le cartelle `NN_NOME` degli esempi, nello schema della skill: `01_VERIFICA_RETTE` (verifica standard, Fila B parallela e prova nuova ASS per assenti, prova adattata, registri, revisione, stato/confronta/copertura, correttore, svolgimento, correzione `correggi` con scansioni scritte a mano), `02_RECUPERO_RETTE`, `03_VERIFICA_FISICA_URTI`, `04_LABORATORIO_PENDOLO`, `05_ESAME_MATEMATICA`, `06_ESAME_FISICA`, `07_ESAME_MISTA` (griglie d'esame), `08_QUIZ_MATEMATICA_SCANSIONI`, `09_QUIZ_FISICA_INDICATORI`, `10_QUIZ_A3_FASCICOLO`, `11`-`15` (domande del quiz, importazione di punteggi anonimi, quiz dalla banca), `16_RECUPERO_3A_MAT` (recupero personalizzato di 90 minuti), `17_RETTE_PARAMETRICHE` (verifica parametrica con `rette.py`), più `_storico/`, `_banca/`, `_registro/3A_MAT` (analisi del registro online) e `_sintesi/` (sintesi del flusso).
   - `generatori/`: script degli esempi (non fanno parte dello schema): `comune.py`, `genera_*.py`, `calcoli_*.py`, `domande_*.py`, `recupero_blocchi.py`, dati `*.csv`, `*.md` e `*.json`, `build_correzione.py`, `elaborati.py` (dati fittizi), `manoscritto.py` (simulazione di scrittura a mano, solo per gli esempi).
 - `installa-verifiche-mat-fis.sh`: script bash/python per installare o aggiornare la skill nei path utente standard (`~/.claude/skills`, `~/.codex/skills`, `~/.config/opencode/skills`, `~/.agents/skills`) o creare il pacchetto `--plugin`.
+- `crea-distribution.py`: genera `distribution/{claude,chatgpt,gemini}` (in `.gitignore`): zip della skill (senza test) per i caricamenti web delle skill, più `chatgpt/gpt_personalizzato/` (istruzioni e conoscenza unita) per i piani senza skill.
 - `README.md`: documentazione utente e panoramica della skill.
 
 ## Ambiente e Comandi di Sviluppo
@@ -98,7 +99,7 @@ Distingui file parallele e nuove prove per assenti. Stima ogni versione sul test
   python3 verifiche-mat-fis/scripts/test_registro_online.py
   python3 verifiche-mat-fis/scripts/test_calcoli.py
   ```
-- **Rigenerazione degli esempi** (dalla radice, richiede anche `Pillow`, `sympy`, `pdflatex`, `pdftoppm`, `pdfinfo`; `soffice` facoltativo):
+- **Rigenerazione degli esempi** (dalla radice, richiede anche `Pillow`, `sympy`, `pdflatex`, `pdftoppm`, `pdfinfo` e, per il PDF adattato, XeLaTeX, fontconfig e OpenDyslexic. `soffice` facoltativo):
   ```bash
   python3 esempi/genera_esempi.py
   ```

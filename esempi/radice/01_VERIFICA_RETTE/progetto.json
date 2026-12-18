@@ -43,7 +43,7 @@
         },
         "registro": {
           "revisione": {
-            "sha256": "5f318b52d7c18b1671c99871ff075497e126182535a3ddc9bf28dc41a0c0a89f",
+            "sha256": "af77b794b26689a1d7236e3a703b4c26582771b749b2c2d70c7ebfd0f9e6394b",
             "contesto": "e2bc7cf9543591b0938c2031c1022456df6b09ddd5f1bfed18c5932614fc6d43"
           },
           "classe": "medio"
@@ -100,12 +100,12 @@
         },
         "registro": {
           "revisione": {
-            "sha256": "8ce1f781d0d49171a4ffcfd76983dbe318a3ada9aef57bcf569cb4300b0ff28e",
+            "sha256": "af71a3c7f5a3759989d214a76035d04dbee1500801f94dd6ec960eb90ea680be",
             "contesto": "2ace20ba8571fd29a2f567c3991037e3d8838e39e086e82b7bbe798dd16624ad"
           },
           "classe": "medio",
           "standard": {
-            "sha256": "5f318b52d7c18b1671c99871ff075497e126182535a3ddc9bf28dc41a0c0a89f",
+            "sha256": "af77b794b26689a1d7236e3a703b4c26582771b749b2c2d70c7ebfd0f9e6394b",
             "contesto": "e2bc7cf9543591b0938c2031c1022456df6b09ddd5f1bfed18c5932614fc6d43"
           }
         }
@@ -129,12 +129,12 @@
         },
         "registro": {
           "revisione": {
-            "sha256": "5b064355742342117cb579e14c64af604ce23e5d1afad84451bb2ada83e2649f",
+            "sha256": "949f488eebacd144f774cadbc67030972fba7855cb6880be16e5525251926b9f",
             "contesto": "a184ce45a505bf7a759a8b1d52797be6dbb296dd507c9960eb07ea08fc355461"
           },
           "classe": "medio",
           "standard": {
-            "sha256": "5f318b52d7c18b1671c99871ff075497e126182535a3ddc9bf28dc41a0c0a89f",
+            "sha256": "af77b794b26689a1d7236e3a703b4c26582771b749b2c2d70c7ebfd0f9e6394b",
             "contesto": "e2bc7cf9543591b0938c2031c1022456df6b09ddd5f1bfed18c5932614fc6d43"
           }
         }

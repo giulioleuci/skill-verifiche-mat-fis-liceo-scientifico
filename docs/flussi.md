@@ -38,7 +38,7 @@ Se modifichi il registro dopo la consegna: `genera-correttore`. Per il laborator
 
 ## B. Varianti, assenti e prove adattate
 
-Esempio: `01_VERIFICA_RETTE/prove/prova_B.*` (parallela), `prova_ASS.*` (assenti), `prova_A_TEMPO.*` (tempo ridotto), `prova_A_DSA.tex`.
+Esempio: `01_VERIFICA_RETTE/prove/prova_B.*` (parallela), `prova_ASS.*` (assenti), `prova_A_TEMPO.*` (tempo ridotto), [`prova_A_DSA.pdf`](../esempi/radice/01_VERIFICA_RETTE/prove/prova_A_DSA.pdf) e `prova_A_DSA.tex`.
 
 1. Completa e approva **prima** lo standard (scaletta e registro del flusso A).
 2. **▶ Tu** Chiedi `varianti` e indica la finalità: assenti, tempo ridotto, entrambe o altro.
