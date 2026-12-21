@@ -1,43 +1,41 @@
 # Fisica: classe 2
 
-<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
-
 Età indicativa: 15–16 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri. Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento |
-|---|---|
-| cinematica_mru | Moto rettilineo uniforme |
-| cinematica_mrua | Moto uniformemente accelerato |
-| moto_piano_proiettile | Moto nel piano e moto del proiettile |
-| moto_circolare_uniforme | Moto circolare uniforme |
-| moto_armonico | Moto armonico |
-| leggi_dinamica | Leggi della dinamica |
-| applicazioni_dinamica | Applicazioni della dinamica |
-| lavoro_energia_potenza | Lavoro, energia e potenza |
-| conservazione_energia | Conservazione dell'energia |
-| temperatura_calore | Temperatura e calore |
-| dilatazione_propagazione | Dilatazione e propagazione del calore |
-| cambiamenti_stato | Cambiamenti di stato |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| cinematica_mru | Moto rettilineo uniforme | 5.1 |
+| cinematica_mrua | Moto uniformemente accelerato | 5.1 |
+| moto_piano_proiettile | Moto nel piano e moto del proiettile | 5.2 |
+| moto_circolare_uniforme | Moto circolare uniforme | 5.2 |
+| moto_armonico | Moto armonico | 5.2 |
+| leggi_dinamica | Leggi della dinamica | 6.1 |
+| applicazioni_dinamica | Applicazioni della dinamica | 6.1 |
+| lavoro_energia_potenza | Lavoro, energia e potenza | 6.2 |
+| conservazione_energia | Conservazione dell'energia | 6.2 |
+| temperatura_calore | Temperatura e calore | 7.1 |
+| dilatazione_propagazione | Dilatazione e propagazione del calore | 7.1 |
+| cambiamenti_stato | Cambiamenti di stato | 7.2 |
 
 ### Laboratorio
 
-| Sigla | Argomento |
-|---|---|
-| lab2_grafici_andamenti | Grafici dei dati sperimentali, andamenti e linearizzazione |
-| lab2_propagazione_incertezze | Propagazione delle incertezze nelle misure indirette |
-| lab2_compatibilita_modello | Confronto modello teorico-dati, errori sistematici e casuali |
-| lab2_relazione | Relazione scientifica: documentazione, analisi, conclusioni |
-| lab2_rotaia_moti | Studio dei moti con la rotaia a cuscino d'aria |
-| lab2_secondo_principio | Verifica del secondo principio della dinamica con la rotaia a cuscino d'aria |
-| lab2_cons_energia | Verifica della conservazione dell'energia meccanica con la rotaia a cuscino d'aria |
-| lab2_termoscopio | Taratura di un termoscopio |
-| lab2_dilatazione | Verifica della dilatazione termica lineare |
-| lab2_calore_specifico | Determinazione del calore specifico di alcuni solidi |
-| lab2_passaggi_stato | Andamento della temperatura nei passaggi di stato |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| lab2_grafici_andamenti | Grafici dei dati sperimentali, andamenti e linearizzazione | — |
+| lab2_propagazione_incertezze | Propagazione delle incertezze nelle misure indirette | — |
+| lab2_compatibilita_modello | Confronto modello teorico-dati, errori sistematici e casuali | — |
+| lab2_relazione | Relazione scientifica: documentazione, analisi, conclusioni | — |
+| lab2_rotaia_moti | Studio dei moti con la rotaia a cuscino d'aria | — |
+| lab2_secondo_principio | Verifica del secondo principio della dinamica con la rotaia a cuscino d'aria | — |
+| lab2_cons_energia | Verifica della conservazione dell'energia meccanica con la rotaia a cuscino d'aria | — |
+| lab2_termoscopio | Taratura di un termoscopio | — |
+| lab2_dilatazione | Verifica della dilatazione termica lineare | — |
+| lab2_calore_specifico | Determinazione del calore specifico di alcuni solidi | — |
+| lab2_passaggi_stato | Andamento della temperatura nei passaggi di stato | — |
 
 ## Aspettative della classe
 

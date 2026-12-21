@@ -41,7 +41,6 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | criteri_disciplinari.md | 3155 |
 | criteri_fisica.md | 948 |
 | criteri_livelli.md | 2146 |
-| decisioni.md | 696 |
 | feedback_elaborati.md | 2068 |
 | figure.md | 1698 |
 | generatore.md | 3453 |
@@ -55,7 +54,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | quiz_scansioni.md | 1099 |
 | registro_evidenze.md | 3366 |
 | registro_ods.md | 1339 |
-| regole.md | 4575 |
+| regole.md | 5049 |
 | rette_parametriche.md | 689 |
 | soluzione.md | 671 |
 | statistiche.md | 1424 |

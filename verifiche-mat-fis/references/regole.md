@@ -1,6 +1,35 @@
 # Regole
 
-Generato da `regole.json` con `python3 scripts/regole.py genera`: non modificarlo a mano. Gli altri riferimenti richiamano le regole per ID.
+Fonte unica di valori e regole, letta dagli script con `regole.valori()` e `regole.carica()`. I valori stanno nel blocco JSON; ogni regola è una sezione con ID `REGOLA-<AREA>-NN`. Gli altri riferimenti richiamano le regole per ID.
+
+## Valori
+
+```json
+{
+ "bersaglio": {"basso": [25, 65, 10], "medio": [20, 65, 15], "alto": [20, 60, 20]},
+ "margine_minimo_pct": {"basso": 20, "medio": 15, "alto": 10},
+ "scarto_peso_tempo_pp": 15,
+ "similarita_testo": 0.6,
+ "similarita_testo_assenti": 0.35,
+ "n_min_statistiche": 15,
+ "gulpease_min": {"1": 55, "2": 52, "3": 48, "4": 45, "5": 42},
+ "recupero_durate": [60, 90, 120],
+ "recupero_minuti_per_esercizio": 15,
+ "recupero_esercizi_per_argomento": 2,
+ "riuscita_attesa": {"1": 90, "2": 80, "3": 20},
+ "tolleranza_attesa_pp": 10,
+ "effetto_nota": 0.5,
+ "effetto_avviso": 0.8,
+ "soglia_sufficienza": 600,
+ "tetto_esercizio": 400,
+ "tetto_com_pct": 10,
+ "similarita_max": 0.85,
+ "lunghezza_max": 100,
+ "azioni_max": 2,
+ "verbi_vietati": ["Comprende", "Conosce", "Capisce", "Sa", "Ricorda", "Coglie", "Padroneggia", "Apprezza"],
+ "verbi_osservabili": ["Calcola", "Ricava", "Scrive", "Imposta", "Verifica", "Traduce", "Risolve", "Spiega", "Usa", "Determina", "Sceglie", "Giustifica", "Conferma", "Rappresenta", "Commenta", "Valuta", "Confronta", "Separa", "Organizza", "Motiva", "Esegue", "Riporta", "Collega", "Integra", "Indica", "Disegna", "Traccia", "Applica", "Deriva", "Dimostra", "Discute", "Interpreta", "Esprime", "Trasforma", "Semplifica", "Costruisce", "Elenca", "Nomina", "Legge", "Misura", "Stima", "Esamina", "Stabilisce", "Seleziona", "Distingue", "Cita", "Dichiara", "Riscrive", "Sostituisce", "Isola", "Quantifica", "Scompone", "Proietta", "Studia", "Analizza", "Argomenta", "Completa", "Annota", "Mette", "Applica", "Formula", "Associa", "Riconosce", "Individua"]
+}
+```
 
 ## REGOLA-LIV-01 · Quote dei livelli
 
@@ -152,7 +181,7 @@ Gli ID delle evidenze sono `E01`, `E02`… consecutivi, nell'ordine delle righe 
 
 ## REGOLA-EVI-03 · Verbi non osservabili
 
-Una descrizione comincia con un verbo alla terza persona singolare che dice ciò che lo studente scrive, calcola, rappresenta o giustifica. I verbi che indicano uno stato interno (vedi `verbi_vietati` in `regole.json`, per esempio «Riconosce» e «Individua») bloccano. Un verbo fuori dal catalogo `verbi_osservabili` è un avviso.
+Una descrizione comincia con un verbo alla terza persona singolare che dice ciò che lo studente scrive, calcola, rappresenta o giustifica. I verbi che indicano uno stato interno (vedi `verbi_vietati` in `regole.md`, per esempio «Riconosce» e «Individua») bloccano. Un verbo fuori dal catalogo `verbi_osservabili` è un avviso.
 
 ## REGOLA-EVI-04 · Evidenze quasi uguali
 
@@ -172,7 +201,7 @@ Le evidenze di livello 1 e 2 (comprese `1A` e `2A`) sommano almeno `soglia_suffi
 
 ## REGOLA-ARG-01 · Tetti per argomento
 
-I tetti per argomento stanno nello YAML della scheda (`vincoli_argomento`: sigle, massimo, `per` ciascuna o insieme, `solo_con_altri`, `se_presenti`). Si applicano alle evidenze secondo la sigla, anche se distribuite in più esercizi, e solo se la prova comprende anche altri argomenti.
+I tetti per argomento stanno nella sezione «Tetti per argomento» della scheda (`vincoli_argomento`: sigle, massimo, `per` ciascuna o insieme, `solo_con_altri`, `se_presenti`). Si applicano alle evidenze secondo la sigla, anche se distribuite in più esercizi, e solo se la prova comprende anche altri argomenti.
 
 ## REGOLA-COM-03 · Un aspetto COM una sola volta
 

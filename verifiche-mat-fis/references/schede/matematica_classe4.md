@@ -1,34 +1,32 @@
 # Matematica: classe 4
 
-<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
-
 Età indicativa: 17–18 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento |
-|---|---|
-| gon_funzioni | Funzioni goniometriche |
-| gon_grafici | Grafici delle funzioni goniometriche |
-| gon_formule | Formule goniometriche |
-| gon_formule_avanzate | Formule parametriche, prostaferesi e Werner |
-| eq_diseq_gon | Equazioni e disequazioni goniometriche |
-| eq_gon_avanzate | Sistemi ed equazioni parametriche goniometriche |
-| trig_rettangoli | Trigonometria dei triangoli rettangoli |
-| trig_qualunque | Trigonometria dei triangoli qualunque |
-| complessi_algebrica | Numeri complessi in forma algebrica |
-| complessi_trig | Forma trigonometrica e radici complesse |
-| geom_solida | Geometria solida |
-| spazio_analitica | Geometria analitica nello spazio |
-| geom_solida_complementi | Complementi di geometria solida |
-| trasf_geometriche | Traslazioni, simmetrie e omotetia |
-| trasf_avanzate | Rotazioni, isometrie, similitudini e affinità |
-| calcolo_combinatorio | Calcolo combinatorio |
-| prob_eventi_somma_prod | Eventi, somma e prodotto logico |
-| prob_condizionata_bayes | Probabilità condizionata e Bayes |
-| prove_ripetute | Prove ripetute |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| gon_funzioni | Funzioni goniometriche | 5.1 |
+| gon_grafici | Grafici delle funzioni goniometriche | 5.1 |
+| gon_formule | Formule goniometriche | 5.2 |
+| gon_formule_avanzate | Formule parametriche, prostaferesi e Werner | 5.2 |
+| eq_diseq_gon | Equazioni e disequazioni goniometriche | 5.3 |
+| eq_gon_avanzate | Sistemi ed equazioni parametriche goniometriche | 5.3 |
+| trig_rettangoli | Trigonometria dei triangoli rettangoli | 5.4 |
+| trig_qualunque | Trigonometria dei triangoli qualunque | 5.4 |
+| complessi_algebrica | Numeri complessi in forma algebrica | 5.5 |
+| complessi_trig | Forma trigonometrica e radici complesse | 5.5 |
+| geom_solida | Geometria solida | 6.1 |
+| spazio_analitica | Geometria analitica nello spazio | 6.1 |
+| geom_solida_complementi | Complementi di geometria solida | 6.1 |
+| trasf_geometriche | Traslazioni, simmetrie e omotetia | 7.1 |
+| trasf_avanzate | Rotazioni, isometrie, similitudini e affinità | 7.1 |
+| calcolo_combinatorio | Calcolo combinatorio | 8.1 |
+| prob_eventi_somma_prod | Eventi, somma e prodotto logico | 8.2 |
+| prob_condizionata_bayes | Probabilità condizionata e Bayes | 8.2 |
+| prove_ripetute | Prove ripetute | 8.2 |
 
 ## Aspettative della classe
 

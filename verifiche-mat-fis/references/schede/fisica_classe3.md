@@ -1,7 +1,5 @@
 # Fisica: classe 3
 
-<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
-
 Età indicativa: 16–17 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri. Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri.
 
 Nel moto parabolico parti dalle leggi orarie e delle velocità. Ricava altezza massima e gittata senza formule preconfezionate.
@@ -10,45 +8,45 @@ Nel moto parabolico parti dalle leggi orarie e delle velocità. Ricava altezza m
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento |
-|---|---|
-| vettori_cinematica_1d | Vettori e cinematica unidimensionale |
-| moto_parabolico | Moto parabolico |
-| moti_circolari | Moti circolari |
-| principi_dinamica | Principi della dinamica |
-| lavoro_energia_def | Lavoro, energia e potenza |
-| lavoro_traiettorie_generiche | Lavoro lungo traiettorie generiche |
-| conservazione_energia_mecc | Conservazione dell'energia meccanica |
-| relativita_galileiana | Relatività galileiana |
-| sistemi_non_inerziali | Sistemi non inerziali |
-| impulso_momento_angolare | Impulso, quantità di moto e momento angolare |
-| teorema_impulso | Teorema dell'impulso |
-| urti_qdm | Urti e conservazione della quantità di moto |
-| centro_massa | Centro di massa |
-| dinamica_rotazionale | Dinamica del corpo rigido |
-| huygens_rotolamento | Huygens-Steiner e rotolamento |
-| gravitazione | Gravitazione universale |
-| energia_gravitazionale | Energia gravitazionale e orbite |
-| dinamica_fluidi | Dinamica dei fluidi |
-| leggi_gas | Leggi dei gas |
-| lavoro_termodinamico | Lavoro termodinamico |
-| primo_principio | Primo principio della termodinamica |
-| macchine_termiche | Macchine termiche e secondo principio |
-| entropia | Entropia |
-| teoria_cinetica | Teoria cinetica dei gas |
-| maxwell_gas_reali | Maxwell-Boltzmann e gas reali |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| vettori_cinematica_1d | Vettori e cinematica unidimensionale | 0.A |
+| moto_parabolico | Moto parabolico | 0.A |
+| moti_circolari | Moti circolari | 0.A |
+| principi_dinamica | Principi della dinamica | 0.B |
+| lavoro_energia_def | Lavoro, energia e potenza | 0.B |
+| lavoro_traiettorie_generiche | Lavoro lungo traiettorie generiche | 0.B |
+| conservazione_energia_mecc | Conservazione dell'energia meccanica | 0.B |
+| relativita_galileiana | Relatività galileiana | 1.1 |
+| sistemi_non_inerziali | Sistemi non inerziali | 1.1 |
+| impulso_momento_angolare | Impulso, quantità di moto e momento angolare | 1.2 |
+| teorema_impulso | Teorema dell'impulso | 1.2 |
+| urti_qdm | Urti e conservazione della quantità di moto | 1.3 |
+| centro_massa | Centro di massa | 1.3 |
+| dinamica_rotazionale | Dinamica del corpo rigido | 1.4 |
+| huygens_rotolamento | Huygens-Steiner e rotolamento | 1.4 |
+| gravitazione | Gravitazione universale | 1.5 |
+| energia_gravitazionale | Energia gravitazionale e orbite | 1.5 |
+| dinamica_fluidi | Dinamica dei fluidi | 1.6 |
+| leggi_gas | Leggi dei gas | 2.1 |
+| lavoro_termodinamico | Lavoro termodinamico | 2.2 |
+| primo_principio | Primo principio della termodinamica | 2.2 |
+| macchine_termiche | Macchine termiche e secondo principio | 2.3 |
+| entropia | Entropia | 2.3 |
+| teoria_cinetica | Teoria cinetica dei gas | 2.4 |
+| maxwell_gas_reali | Maxwell-Boltzmann e gas reali | 2.4 |
 
 ### Laboratorio
 
-| Sigla | Argomento |
-|---|---|
-| lab3_analisi_regressione | Analisi dei dati e regressione lineare |
-| lab3_errori_sist_casuali | Errori sistematici e casuali e loro discussione |
-| lab3_relazione | Relazione scientifica: documentazione, analisi, conclusioni |
-| lab3_meccanica_recupero | Esperienze di meccanica del primo biennio non ancora svolte |
-| lab3_cons_qdm | Verifica della conservazione della quantità di moto con la rotaia a cuscino d'aria |
-| lab3_leggi_gas | Verifica delle leggi di Boyle-Mariotte, Charles, Gay-Lussac |
-| lab3_calore_lavoro | Verifica dell'equivalenza tra calore e lavoro |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| lab3_analisi_regressione | Analisi dei dati e regressione lineare | — |
+| lab3_errori_sist_casuali | Errori sistematici e casuali e loro discussione | — |
+| lab3_relazione | Relazione scientifica: documentazione, analisi, conclusioni | — |
+| lab3_meccanica_recupero | Esperienze di meccanica del primo biennio non ancora svolte | — |
+| lab3_cons_qdm | Verifica della conservazione della quantità di moto con la rotaia a cuscino d'aria | — |
+| lab3_leggi_gas | Verifica delle leggi di Boyle-Mariotte, Charles, Gay-Lussac | — |
+| lab3_calore_lavoro | Verifica dell'equivalenza tra calore e lavoro | — |
 
 ## Aspettative della classe
 

@@ -2,7 +2,7 @@
 """Regole didattiche sul registro delle evidenze: ogni problema è {regola, severita, posizione, messaggio, correzione}.
 
 Errori (bloccano): ID consecutivi, verbi vietati, evidenze quasi uguali, tetto COM, tetto di un esercizio, soglia di sufficienza,
-tetti per argomento. Avvisi: verbo fuori catalogo, lunghezza, più di due azioni. Valori in references/regole.json (`valori()`).
+tetti per argomento. Avvisi: verbo fuori catalogo, lunghezza, più di due azioni. Valori in references/regole.md (`valori()`).
 `controlla(righe)` non conosce le quote dei livelli: stanno in registro_evidenze.livelli_problemi.
 """
 import difflib

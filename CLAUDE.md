@@ -45,13 +45,13 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `feedback_elaborati.md`: feedback sugli elaborati scansionati, schede qualitative per alunno e fascicolo; nessun punteggio né voto assegnato dall'agente.
     - `quiz.md` per preparazione e stampa, `quiz_scansioni.md` per letture e revisione locale, `quiz_esiti.md` per correzione e distrattori.
     - `verbi_comando.json`: glossario aperto dei verbi di comando (verbo, output atteso, indicatore tipico), controllato da `prova_lint.py` come avviso.
-    - `indice.md`: indice generato comando → sezioni da leggere → token (`scripts/riferimenti.py indice`); ogni file di riferimento resta sotto 4.000 token (`regole.md`, generato, escluso).
+    - `indice.md`: indice generato comando → sezioni da leggere → token (`scripts/riferimenti.py indice`); ogni file di riferimento resta sotto 4.000 token (`regole.md`, valori e regole, escluso).
     - `glossario.md`: termini canonici (esercizio, punto, domanda, livello cognitivo, versione + aggettivo) e sinonimi vietati; `scripts/glossario.py` li controlla.
-    - `brief.json`: parametri del brief (tipo, valori, default, stato obbligatorio/da_chiedere/non_chiedere) e approvazioni; `decisioni.md` è la tabella generata da `scripts/brief.py genera`.
-    - `regole.json`: fonte unica dei valori e delle regole (ID `REGOLA-<AREA>-NN`); `regole.md` è generato da `scripts/regole.py genera`. Gli altri riferimenti richiamano le regole per ID.
+    - `brief.json`: parametri del brief (tipo, valori, default, stato obbligatorio/da_chiedere/non_chiedere) e approvazioni; `scripts/brief.py genera` ne stampa la tabella decisione/default/quando chiedere (non versionata).
+    - `regole.md`: fonte unica dei valori (blocco JSON) e delle regole (sezioni con ID `REGOLA-<AREA>-NN`), modificata a mano. Gli altri riferimenti richiamano le regole per ID.
     - `latex.md`: preambolo canonico, convenzioni tipografiche e regole di compilazione.
     - `supporti_prova.md`: formule, costanti e formulari ammessi.
-    - `schede/`: schede tematiche per materia e classe. Sorgente: `matematica_classe*.yaml` e `fisica_classe*.yaml` (argomenti con sigla come unico identificatore, aspettative, criteri, `unita` e `obiettivi_minimi` dal programma); i `.md` omonimi sono generati da `scripts/schede.py genera`: non modificarli a mano.
+    - `schede/`: schede tematiche per materia e classe. Un solo `.md` per scheda (`matematica_classe*.md`, `fisica_classe*.md`), unica fonte: argomenti con sigla come unico identificatore e `unita`, aspettative, criteri, tetti per argomento e `obiettivi_minimi` dal programma. `scripts/schede.py formatta` li riporta alla forma canonica.
   - `assets/`: template LaTeX canonici:
     - `modello_verifica.tex`: layout della prova per lo studente (senza soluzioni né intestazioni di versione).
     - `correttore_template.tex`: layout del correttore docente (a colori, con riquadri evidenze).
@@ -62,15 +62,15 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `rivedi/`: editor delle letture dei quiz nel browser (`tsconfig.json`, `rivedi.html`, `rivedi.ts` e `rivedi.js` compilato: dopo ogni modifica al `.ts` esegui `npx -p typescript tsc -p verifiche-mat-fis/assets/rivedi` e versiona anche il `.js`; nessuna dipendenza a runtime).
   - `scripts/`: utility Python a supporto:
     - `brief.py`: `nuova`, `imposta`, `verifica` (decisioni pendenti in JSON, exit 3) e `genera` per il brief `controlli/brief.ods` (anche `progetto.py brief …`).
-    - `regole_didattiche.py`: regole didattiche di `registro_evidenze.py check` (errori e avvisi in JSON); i tetti per argomento stanno in `vincoli_argomento` degli YAML delle schede.
+    - `regole_didattiche.py`: regole didattiche di `registro_evidenze.py check` (errori e avvisi in JSON); i tetti per argomento stanno nella sezione «Tetti per argomento» delle schede.
     - `prova_lint.py`: lint del TeX di prova, correttore e svolgimento (notazioni per anno, virgola decimale, prova anonima), eseguito da `compila.py`.
     - `storico_dati.py`: storico dei dati usati per anno scolastico (`_storico/dati_usati.json`), controllo delle prove per assenti, tabella obiettivo → punto originale → punto derivato.
     - `riferimenti.py`: verifica link e ancore dei `.md`, limite di 4.000 token per file di riferimento e generazione di `references/indice.md`.
     - `tempi.py` e `references/tempi_standard.json`: stima dei minuti per profilo di classe, margine minimo, fattore di tempo delle versioni ridotte o adattate (anche `progetto.py tempi …`).
     - `scaletta.py`: scaletta a tabella fissa (`ID | Consegna | Obiettivo | Sigla | Livello | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`): `verifica` (errori, avvisi) e `scheletro` delle evidenze (anche `progetto.py scaletta …`).
-    - `regole.py`: legge `regole.json` (`valori()`) e genera/verifica `regole.md`.
+    - `regole.py`: legge `regole.md` (`valori()`, `carica()`) e ne verifica ID e blocco dei valori.
     - `glossario.py`: lint dei sinonimi vietati nei riferimenti, nelle docs e nel README (exit 1).
-    - `schede.py`: schema, `genera` (.md dagli YAML), `verifica` e `importa DOCX` (obiettivi minimi: voci con asterisco del programma del dipartimento). Richiede PyYAML.
+    - `schede.py`: lettura e schema delle schede `.md`, `verifica`, `formatta` e `importa DOCX` (obiettivi minimi: voci con asterisco del programma del dipartimento).
     - `registro_evidenze.py`: generazione, formattazione dark `#1C1C1C`, validazione (`check`) e aggiornamento (`update` con `--nota` per trasferimenti espliciti) del registro evidenze.
     - `correttore.py`: compone il correttore (e, su richiesta, lo svolgimento studenti) da registro approvato e `soluzione_<V>.json`.
     - `compila.py`: `prova` e `correttore`: compilazione locale con `latexmk`, controllo delle pagine e testo estratto in `controlli/`.
@@ -90,7 +90,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`, `test_regole.py`, `test_schede.py`, `test_brief.py`, `test_scaletta.py`, `test_regole_didattiche.py`, `test_prova_lint.py`, `test_tempi.py`, `test_storico_dati.py`, `test_privacy.py`, `test_recupero.py`, `test_correttore.py`, `test_riferimenti.py`: test di regressione delle utility.
     - `calcoli.py`: `esegui` (script di `calcoli/`, `--versione` per risultati isolati, `risultati_condivisi` esplicito per il file comune), `applica` (`\ris{chiave}` → valori da `risultati.json`), `lint` (numeri senza origine), `ricette`, `costanti`.
     - `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py`: moduli di calcolo (sympy esatto, controlli a due vie) importati dagli script di `calcoli/`; guida in `references/calcoli.md`. `test_calcoli.py`: test di regressione.
-  - `requirements.txt`: dipendenze Python (`pyyaml`, `odfpy`, `openpyxl` solo per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`).
+  - `requirements.txt`: dipendenze Python (`odfpy`, `openpyxl` solo per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`).
 - `esempi/`: flussi completi di esempio per ogni comando e opzione della skill, con alunni fittizi (non fa parte della skill né del pacchetto plugin).
   - `README.md`: mappa comando → cartella/file e opzione → esempio; `LIMITI.md`: limiti noti (requisiti dei font, scansioni simulate).
   - `genera_esempi.py`: rigenera tutto eseguendo gli script reali della skill e compilando i sorgenti; si ferma se un comando di `SKILL.md` manca nel README degli esempi.

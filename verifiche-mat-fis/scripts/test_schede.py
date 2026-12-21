@@ -1,4 +1,4 @@
-"""Schede YAML: schema, .md aggiornati, sigle uniche, importazione degli obiettivi minimi. python scripts/test_schede.py"""
+"""Schede (markdown): schema, forma canonica, sigle uniche, importazione degli obiettivi minimi. python scripts/test_schede.py"""
 import subprocess
 import sys
 import tempfile
@@ -10,8 +10,10 @@ import cartelle
 import schede
 
 assert subprocess.run([sys.executable, str(Path(__file__).parent / "schede.py"), "verifica"]).returncode == 0
-files = sorted(schede.SCHEDE.glob("*.yaml"))
+files = sorted(schede.SCHEDE.glob("*.md"))
 assert len(files) == 10
+for f in files:
+    assert schede.markdown(schede.carica(f)) == f.read_text(encoding="utf-8"), f"{f.name} non in forma canonica: python3 scripts/schede.py formatta"
 sigle = cartelle.sigle_schede()  # solleva se una sigla è ambigua
 assert len(sigle) == sum(len(schede.carica(f)["argomenti"]) for f in files), "sigle duplicate fra schede"
 for f in files:

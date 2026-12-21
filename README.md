@@ -95,7 +95,7 @@ La skill tiene conto del DM MIM n. 215 del 6 novembre 2026 e del relativo Allega
 
 - **Sistema operativo**: il codice è scritto e testato solo su Linux (`bash`, `pdflatex`, `pdfinfo`, `pdftoppm`, `pdfunite`, `pdftotext`, `latexmk`). Su macOS e Windows non è verificato.
 - Un assistente compatibile con le skill (Claude, Codex, OpenCode, Antigravity, …).
-- **Python 3.9+** con `pyyaml`, `odfpy` (`openpyxl` solo per leggere i vecchi XLSX), `opencv-python-headless`, `numpy`, `sympy`:
+- **Python 3.9+** con `odfpy` (`openpyxl` solo per leggere i vecchi XLSX), `opencv-python-headless`, `numpy`, `sympy`:
   ```bash
   python3 -m pip install -r verifiche-mat-fis/requirements.txt
   ```

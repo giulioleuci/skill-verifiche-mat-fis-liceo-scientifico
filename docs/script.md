@@ -2,7 +2,7 @@
 
 Tutti gli script stanno in `verifiche-mat-fis/scripts/`. Si lanciano dalla radice della skill (o dal percorso in cui è installata) con `python3 scripts/<nome>.py`. Prendono la cartella `NN_NOME` (e, per le prove, l'ID versione) e ricavano i percorsi da `cartelle.py`: non esistono `--out` o percorsi liberi. Di solito li lancia l'assistente; puoi lanciarli anche tu. Per i comandi della skill che li usano vedi [comandi.md](comandi.md).
 
-Dipendenze: `python3 -m pip install -r verifiche-mat-fis/requirements.txt` (`pyyaml`, `odfpy`, `openpyxl` per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`). Programmi esterni: `pdflatex` (o `xelatex`/`lualatex`), `latexmk`, `pdfinfo`, `pdftotext`, `pdftoppm`, `pdfunite` (Poppler). Solo su Linux è verificato.
+Dipendenze: `python3 -m pip install -r verifiche-mat-fis/requirements.txt` (`odfpy`, `openpyxl` per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`). Programmi esterni: `pdflatex` (o `xelatex`/`lualatex`), `latexmk`, `pdfinfo`, `pdftotext`, `pdftoppm`, `pdfunite` (Poppler). Solo su Linux è verificato.
 
 ## Indice
 
@@ -52,9 +52,9 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 
 | Sottocomando | Effetto |
 |---|---|
-| `genera` | Riscrive i `.md` di `references/schede/` dagli YAML. |
-| `verifica` | Exit 1 se un `.md` non corrisponde al suo YAML o lo schema è violato (chiavi sconosciute, sigle duplicate, più di 5 obiettivi minimi). |
-| `importa DOCX` | Riscrive `obiettivi_minimi` di ogni argomento dalle voci con asterisco del programma del dipartimento, secondo i codici `unita` dello YAML. Bozza da rivedere con il docente. |
+| `formatta` | Riscrive ogni scheda di `references/schede/` nella forma canonica. |
+| `verifica` | Exit 1 se una scheda viola lo schema (sigle duplicate o sconosciute, tetti non validi, più di 5 obiettivi minimi). |
+| `importa DOCX` | Riscrive `obiettivi_minimi` di ogni argomento dalle voci con asterisco del programma del dipartimento, secondo i codici `unita` della scheda. Bozza da rivedere con il docente. |
 
 ### `brief.py`
 
@@ -63,7 +63,7 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 | `nuova NN_NOME` | Crea `controlli/brief.ods`: una riga per parametro di `references/brief.json` (tipo, valori ammessi, default, stato) con `Valore` vuoto. |
 | `imposta NN_NOME id=valore …` | Scrive i valori scelti dal docente, validati per tipo e valori ammessi. |
 | `verifica NN_NOME` | JSON con `pendenti` (parametri obbligatori o da chiedere senza valore, con le domande) e `valori` (scelti o di default). Exit 3 se ci sono decisioni pendenti. |
-| `genera` | Riscrive `references/decisioni.md`: tabella decisione, default, quando chiedere, da `brief.json`. |
+| `genera` | Stampa la tabella decisione, default, quando chiedere, da `brief.json` (non versionata). |
 
 Gli script non fanno mai domande interattive: le domande le pone l'agente, tutte insieme, dall'uscita di `verifica`.
 
@@ -198,7 +198,7 @@ Usa `scheda_alunno_template.tex`, compila due volte e richiede una pagina A4 per
 
 ### `riferimenti.py`
 
-`verifica` controlla link e ancore dei `.md` (skill, docs, README) e il limite di 4.000 token per file di riferimento (`regole.md`, generato, escluso); `indice` scrive `references/indice.md` (comando → sezioni da leggere → token). Dopo ogni modifica ai riferimenti o alla tabella dei comandi di `SKILL.md` rigenera l'indice.
+`verifica` controlla link e ancore dei `.md` (skill, docs, README) e il limite di 4.000 token per file di riferimento (`regole.md`, valori e regole, escluso); `indice` scrive `references/indice.md` (comando → sezioni da leggere → token). Dopo ogni modifica ai riferimenti o alla tabella dei comandi di `SKILL.md` rigenera l'indice.
 
 ### `recupero.py`
 
@@ -237,9 +237,9 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_prova_lint.py` | Lint TeX: notazioni per anno, virgola decimale, unità, prova anonima, soluzioni nei commenti, verbi di comando, Gulpease. |
 | `test_regole_didattiche.py` | Regole didattiche del registro: ID, verbi, similarità, tetti, soglia, vincoli per argomento. |
 | `test_scaletta.py` | Scaletta: tabella, livelli, sigle, dipendenze, tempi, argomenti del brief, scheletro. |
-| `test_brief.py` | Brief: definizione, foglio, validazione dei valori, decisioni pendenti, `decisioni.md` aggiornato. |
-| `test_schede.py` | Schede YAML: schema, `.md` aggiornati, sigle uniche, importazione degli obiettivi minimi. |
-| `test_regole.py` | `regole.md` aggiornato, ID delle regole esistenti, nessuna frase lunga duplicata fra riferimenti, docs e README, `AGENTS.md` = `CLAUDE.md`. |
+| `test_brief.py` | Brief: definizione, foglio, validazione dei valori, decisioni pendenti, tabella delle decisioni. |
+| `test_schede.py` | Schede markdown: schema, forma canonica, sigle uniche, importazione degli obiettivi minimi. |
+| `test_regole.py` | `regole.md` valido, ID delle regole esistenti, nessuna frase lunga duplicata fra riferimenti, docs e README, `AGENTS.md` = `CLAUDE.md`. |
 | `test_glossario.py` | Lint dei sinonimi vietati su riferimenti, docs e README (`glossario.py`). |
 
 ```sh

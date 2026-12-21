@@ -4,7 +4,7 @@
 Uso: brief.py nuova NN_NOME                      crea controlli/brief.ods (una riga per parametro, Valore vuoto)
      brief.py imposta NN_NOME id=valore ...      scrive i valori scelti dal docente (validati)
      brief.py verifica NN_NOME                   JSON delle decisioni pendenti; exit 3 se ce ne sono
-     brief.py genera                             riscrive references/decisioni.md (tabella decisione/default/quando chiedere)
+     brief.py genera                             stampa la tabella decisione/default/quando chiedere (da brief.json, non versionata)
 Nessuno script chiede nulla in modo interattivo: le domande le fa l'agente, tutte insieme, dall'uscita di `verifica`.
 """
 import json
@@ -17,7 +17,6 @@ import tabelle
 DEFINIZIONE = Path(__file__).resolve().parent.parent / "references" / "brief.json"
 INTESTAZIONE = ["Parametro", "Domanda", "Tipo", "Valori ammessi", "Default", "Stato", "Valore"]
 PENDENTE = 3
-TABELLA = DEFINIZIONE.with_name("decisioni.md")
 
 
 def definizione():
@@ -82,7 +81,7 @@ def verifica(c):
 
 def tabella():
     d = definizione()
-    r = ["# Decisioni del brief", "", "Generato da `brief.json` con `python3 scripts/brief.py genera`: non modificarlo a mano.", "",
+    r = ["# Decisioni del brief", "", "Da `brief.json` (`brief.py genera`).", "",
          "| Decisione | Default | Quando chiedere |", "|---|---|---|"]
     r += [f"| {x['domanda']} (`{x['id']}`) | {x['default'] if x['default'] is not None else '—'} | {d['stati'][x['stato']]} |" for x in d["parametri"]]
     r += [f"| Approvazione della {x['id']} | — | {x['quando']} |" for x in d["approvazioni"]]
@@ -93,7 +92,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     try:
         if cmd == "genera":
-            TABELLA.write_text(tabella() + "\n", encoding="utf-8")
+            print(tabella())
         elif cmd == "nuova" and len(sys.argv) == 3:
             print(nuova(sys.argv[2]))
         elif cmd == "imposta" and len(sys.argv) > 3:

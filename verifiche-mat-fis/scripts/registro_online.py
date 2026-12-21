@@ -35,7 +35,7 @@ COL_ARG, COL_VER = "Conoscenze e competenze da recuperare", "Versione recupero"
 
 
 def nomi_argomenti():
-    """sigla -> nome completo dalle schede della skill (YAML di references/schede)."""
+    """sigla -> nome completo dalle schede della skill (references/schede)."""
     return {sigla: nome for sigla, (nome, _) in cartelle.sigle_schede().items()}
 
 

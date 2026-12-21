@@ -42,5 +42,4 @@ with tempfile.TemporaryDirectory() as t:
     brief.imposta(c, {x["id"]: ("x" if x["tipo"] == "testo" else x["valori"][0]) for x in d["parametri"] if x["stato"] == "da_chiedere"})
     assert cli("brief", "verifica", str(c)).returncode == 0 and not cartelle.verifica(c)
 assert "| Approvazione della scaletta |" in brief.tabella()
-assert brief.TABELLA.read_text(encoding="utf-8") == brief.tabella() + "\n", "decisioni.md non aggiornato: python3 scripts/brief.py genera"
 print("ok")

@@ -1,45 +1,43 @@
 # Matematica: classe 1
 
-<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
-
 Età indicativa: 14–15 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento |
-|---|---|
-| numeri_n_z_q | Insiemi numerici N, Z, Q |
-| divisibilita | Divisibilità, MCD e mcm |
-| sist_numerazione | Sistemi di numerazione |
-| prop_percentuali | Proporzioni e percentuali |
-| numeri_reali | Numeri reali e approssimazioni |
-| insiemi | Insiemi |
-| logica | Logica |
-| relazioni | Relazioni |
-| monomi | Monomi |
-| polinomi | Polinomi |
-| prodotti_notevoli | Prodotti notevoli |
-| funzioni | Funzioni numeriche |
-| funzioni_composizione | Composizione e proprietà delle funzioni |
-| eq_lineari | Equazioni lineari |
-| diseq_lineari | Disequazioni lineari |
-| div_polinomi | Divisione tra polinomi |
-| scomposizione | Scomposizione dei polinomi |
-| frazioni_algebriche | Frazioni algebriche |
-| eq_fratte_letterali | Equazioni fratte e letterali |
-| diseq_fratte | Disequazioni fratte e sistemi |
-| diseq_letterali | Disequazioni letterali |
-| stat_descrittiva | Statistica descrittiva |
-| geom_fondamenti | Fondamenti di geometria euclidea |
-| congruenza_misura | Congruenza e misura |
-| triangoli | Triangoli e congruenza |
-| triangoli_complementi | Disuguaglianze nei triangoli e costruzioni |
-| perpendicolari_parallele | Rette perpendicolari e parallele |
-| quadrilateri | Quadrilateri |
-| talete_fascio | Fascio di rette parallele |
-| isometrie | Isometrie |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| numeri_n_z_q | Insiemi numerici N, Z, Q | 1.1 |
+| divisibilita | Divisibilità, MCD e mcm | 1.1 |
+| sist_numerazione | Sistemi di numerazione | 1.1 |
+| prop_percentuali | Proporzioni e percentuali | 1.2 |
+| numeri_reali | Numeri reali e approssimazioni | 1.2 |
+| insiemi | Insiemi | 1.3 |
+| logica | Logica | 1.3 |
+| relazioni | Relazioni | 1.4 |
+| monomi | Monomi | 2.1 |
+| polinomi | Polinomi | 2.2 |
+| prodotti_notevoli | Prodotti notevoli | 2.2 |
+| funzioni | Funzioni numeriche | 3.1 |
+| funzioni_composizione | Composizione e proprietà delle funzioni | 3.1 |
+| eq_lineari | Equazioni lineari | 3.2 |
+| diseq_lineari | Disequazioni lineari | 3.3 |
+| div_polinomi | Divisione tra polinomi | 4.1 |
+| scomposizione | Scomposizione dei polinomi | 4.2 |
+| frazioni_algebriche | Frazioni algebriche | 4.3 |
+| eq_fratte_letterali | Equazioni fratte e letterali | 4.4 |
+| diseq_fratte | Disequazioni fratte e sistemi | 4.5 |
+| diseq_letterali | Disequazioni letterali | 4.5 |
+| stat_descrittiva | Statistica descrittiva | 5.1 |
+| geom_fondamenti | Fondamenti di geometria euclidea | 6.1 |
+| congruenza_misura | Congruenza e misura | 6.2 |
+| triangoli | Triangoli e congruenza | 6.3 |
+| triangoli_complementi | Disuguaglianze nei triangoli e costruzioni | 6.3 |
+| perpendicolari_parallele | Rette perpendicolari e parallele | 6.4 |
+| quadrilateri | Quadrilateri | 6.5 |
+| talete_fascio | Fascio di rette parallele | 6.2 |
+| isometrie | Isometrie | 6.6 |
 
 ## Aspettative della classe
 

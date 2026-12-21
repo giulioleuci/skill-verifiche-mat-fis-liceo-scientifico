@@ -1,51 +1,49 @@
 # Fisica: classe 1
 
-<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
-
 Età indicativa: 14–15 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri. Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento |
-|---|---|
-| metodo_sperimentale | Metodo sperimentale e leggi fisiche |
-| grandezze_fisiche | Grandezze fisiche e notazione scientifica |
-| grafici_proporzionalita | Grafici e proporzionalità |
-| incertezza_misura | Strumenti di misura e incertezza |
-| propagazione_errori | Propagazione degli errori |
-| vettori | Vettori |
-| forze | Forze |
-| equilibrio_punto_materiale | Equilibrio del punto materiale |
-| equilibrio_corpo_rigido | Equilibrio del corpo rigido |
-| leve_risultante | Leve e risultante di forze |
-| pressione_fluidi | Fluidi e pressione |
-| statica_fluidi | Leggi della statica dei fluidi |
-| riflessione_rifrazione | Riflessione e rifrazione |
-| specchi_lenti | Specchi e lenti |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| metodo_sperimentale | Metodo sperimentale e leggi fisiche | 0 |
+| grandezze_fisiche | Grandezze fisiche e notazione scientifica | 1.1 |
+| grafici_proporzionalita | Grafici e proporzionalità | 1.2 |
+| incertezza_misura | Strumenti di misura e incertezza | 1.3 |
+| propagazione_errori | Propagazione degli errori | 1.3 |
+| vettori | Vettori | 2.1 |
+| forze | Forze | 3.1 |
+| equilibrio_punto_materiale | Equilibrio del punto materiale | 3.1 |
+| equilibrio_corpo_rigido | Equilibrio del corpo rigido | 3.2 |
+| leve_risultante | Leve e risultante di forze | 3.2 |
+| pressione_fluidi | Fluidi e pressione | 3.3 |
+| statica_fluidi | Leggi della statica dei fluidi | 3.3 |
+| riflessione_rifrazione | Riflessione e rifrazione | 4.1 |
+| specchi_lenti | Specchi e lenti | 4.1 |
 
 ### Laboratorio
 
-| Sigla | Argomento |
-|---|---|
-| lab1_strumenti_misura | Strumenti di misura: lettura, sensibilità, portata, incertezza di una misura diretta, cifre significative |
-| lab1_misure_ripetute | Misure ripetute: valore medio, semidispersione e incertezza |
-| lab1_misure_indirette | Misure indirette e propagazione degli errori |
-| lab1_tabelle_grafici | Tabelle e grafici dei dati sperimentali (scale, unità, barre di errore) |
-| lab1_compatibilita | Confronto tra valori sperimentali e attesi, compatibilità e discussione delle discrepanze |
-| lab1_relazione | Struttura della relazione: obiettivo, apparato, procedura, conclusioni |
-| lab1_calibro_palmer | Misure dirette di lunghezze con calibro a corsoio e palmer |
-| lab1_densita | Misure di densità |
-| lab1_pendolo_g | Misura di g con il pendolo semplice |
-| lab1_hooke | Verifica della legge di Hooke |
-| lab1_archimede | Verifica della legge di Archimede |
-| lab1_parallelogramma | Regola del parallelogramma con carrucole e tavolino di Varignon |
-| lab1_piano_inclinato | Studio dell'equilibrio sul piano inclinato |
-| lab1_attrito_statico | Misura dell'attrito radente statico |
-| lab1_leve | Verifica delle leggi sulle leve |
-| lab1_rifl_rifraz | Verifica delle leggi sulla riflessione e rifrazione |
-| lab1_lenti | Verifica delle leggi sulle lenti |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| lab1_strumenti_misura | Strumenti di misura: lettura, sensibilità, portata, incertezza di una misura diretta, cifre significative | — |
+| lab1_misure_ripetute | Misure ripetute: valore medio, semidispersione e incertezza | — |
+| lab1_misure_indirette | Misure indirette e propagazione degli errori | — |
+| lab1_tabelle_grafici | Tabelle e grafici dei dati sperimentali (scale, unità, barre di errore) | — |
+| lab1_compatibilita | Confronto tra valori sperimentali e attesi, compatibilità e discussione delle discrepanze | — |
+| lab1_relazione | Struttura della relazione: obiettivo, apparato, procedura, conclusioni | — |
+| lab1_calibro_palmer | Misure dirette di lunghezze con calibro a corsoio e palmer | — |
+| lab1_densita | Misure di densità | — |
+| lab1_pendolo_g | Misura di g con il pendolo semplice | — |
+| lab1_hooke | Verifica della legge di Hooke | — |
+| lab1_archimede | Verifica della legge di Archimede | — |
+| lab1_parallelogramma | Regola del parallelogramma con carrucole e tavolino di Varignon | — |
+| lab1_piano_inclinato | Studio dell'equilibrio sul piano inclinato | — |
+| lab1_attrito_statico | Misura dell'attrito radente statico | — |
+| lab1_leve | Verifica delle leggi sulle leve | — |
+| lab1_rifl_rifraz | Verifica delle leggi sulla riflessione e rifrazione | — |
+| lab1_lenti | Verifica delle leggi sulle lenti | — |
 
 ## Aspettative della classe
 

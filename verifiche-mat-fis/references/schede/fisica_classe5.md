@@ -1,47 +1,45 @@
 # Fisica: classe 5
 
-<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
-
 Età indicativa: 18–19 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri. Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento |
-|---|---|
-| induzione_elettromagnetica | Induzione elettromagnetica |
-| autoinduzione_energia | Autoinduzione ed energia magnetica |
-| corrente_alternata | Corrente alternata e trasformatore |
-| circuiti_rlc_lc | Circuiti RLC e LC |
-| maxwell_onde_em | Equazioni di Maxwell e onde elettromagnetiche |
-| spettro_em | Spettro elettromagnetico |
-| relativita_tempo_spazio | Relatività del tempo e dello spazio |
-| doppler_relativistico | Effetto Doppler relativistico |
-| spaziotempo_velocita | Spazio-tempo e composizione delle velocità |
-| dinamica_relativistica | Dinamica relativistica |
-| corpo_nero_fotoni | Corpo nero e fotoni |
-| modelli_atomici_bohr | Modelli atomici e modello di Bohr |
-| esperimenti_atomici | Esperimenti di Millikan e Franck-Hertz |
-| indeterminazione_sovrapposizione | Indeterminazione e sovrapposizione |
-| dualismo_onda_corpuscolo | Dualismo onda-corpuscolo |
-| atomo_quantistico_laser | Atomo quantistico e laser |
-| decadimento_fissione_fusione | Decadimento, fissione e fusione |
-| nuclei_radioattivita | Nuclei, radioattività e dosimetria |
-| stato_solido_particelle | Stato solido, particelle e unificazione |
-| relativita_generale_cosmo | Relatività generale e cosmologia |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| induzione_elettromagnetica | Induzione elettromagnetica | 5.1 |
+| autoinduzione_energia | Autoinduzione ed energia magnetica | 5.1 |
+| corrente_alternata | Corrente alternata e trasformatore | 5.2 |
+| circuiti_rlc_lc | Circuiti RLC e LC | 5.2 |
+| maxwell_onde_em | Equazioni di Maxwell e onde elettromagnetiche | 5.3 |
+| spettro_em | Spettro elettromagnetico | 5.3 |
+| relativita_tempo_spazio | Relatività del tempo e dello spazio | 6.1 |
+| doppler_relativistico | Effetto Doppler relativistico | 6.1 |
+| spaziotempo_velocita | Spazio-tempo e composizione delle velocità | 6.2 |
+| dinamica_relativistica | Dinamica relativistica | 6.2 |
+| corpo_nero_fotoni | Corpo nero e fotoni | 7.1 |
+| modelli_atomici_bohr | Modelli atomici e modello di Bohr | 7.1 |
+| esperimenti_atomici | Esperimenti di Millikan e Franck-Hertz | 7.1 |
+| indeterminazione_sovrapposizione | Indeterminazione e sovrapposizione | 7.1 |
+| dualismo_onda_corpuscolo | Dualismo onda-corpuscolo | 7.1 |
+| atomo_quantistico_laser | Atomo quantistico e laser | 7.1 |
+| decadimento_fissione_fusione | Decadimento, fissione e fusione | 8.1 |
+| nuclei_radioattivita | Nuclei, radioattività e dosimetria | 8.1 |
+| stato_solido_particelle | Stato solido, particelle e unificazione | 8.2 |
+| relativita_generale_cosmo | Relatività generale e cosmologia | 8.2 |
 
 ### Laboratorio
 
-| Sigla | Argomento |
-|---|---|
-| lab5_analisi_dati | Analisi dei dati, incertezze e grafici |
-| lab5_compatibilita_modello | Confronto modello teorico-dati e discussione delle discrepanze |
-| lab5_relazione | Relazione scientifica: documentazione, analisi, conclusioni |
-| lab5_induzione | Osservazioni sul fenomeno dell'induzione elettromagnetica |
-| lab5_elettroni_qual | Determinazione qualitativa delle caratteristiche degli elettroni |
-| lab5_righe_spettrali | Verifica delle leggi sulle righe spettrali |
-| lab5_carica_massa | Misura del rapporto carica/massa dell'elettrone |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| lab5_analisi_dati | Analisi dei dati, incertezze e grafici | — |
+| lab5_compatibilita_modello | Confronto modello teorico-dati e discussione delle discrepanze | — |
+| lab5_relazione | Relazione scientifica: documentazione, analisi, conclusioni | — |
+| lab5_induzione | Osservazioni sul fenomeno dell'induzione elettromagnetica | — |
+| lab5_elettroni_qual | Determinazione qualitativa delle caratteristiche degli elettroni | — |
+| lab5_righe_spettrali | Verifica delle leggi sulle righe spettrali | — |
+| lab5_carica_massa | Misura del rapporto carica/massa dell'elettrone | — |
 
 ## Aspettative della classe
 

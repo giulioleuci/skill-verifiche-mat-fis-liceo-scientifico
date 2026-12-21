@@ -3,7 +3,7 @@
 
 Uso: riferimenti.py verifica   link e ancore dei .md (skill, docs, README) e file di riferimento sopra il limite di token (exit 1)
      riferimenti.py indice     scrive references/indice.md: comando -> sezioni da leggere -> token (da SKILL.md)
-Token stimati a 3,6 caratteri ciascuno. regole.md è generato dai dati (regole.json) ed è escluso dal limite.
+Token stimati a 3,6 caratteri ciascuno. regole.md (valori e regole) è escluso dal limite.
 """
 import re
 import sys

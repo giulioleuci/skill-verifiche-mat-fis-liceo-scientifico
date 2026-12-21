@@ -1,33 +1,31 @@
 # Matematica: classe 3
 
-<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
-
 Età indicativa: 16–17 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento |
-|---|---|
-| diseq_algebriche | Disequazioni algebriche |
-| val_ass_irrazionali | Valore assoluto e irrazionali |
-| funzioni_proprieta | Proprietà delle funzioni |
-| successioni_progressioni | Successioni e progressioni |
-| piano_cart_segmento | Piano cartesiano |
-| retta_analitica | Retta |
-| fasci_rette | Fasci di rette |
-| retta_param | Retta nel piano in forma parametrica |
-| parabola_analitica | Parabola |
-| fasci_parabole | Fasci di parabole |
-| circonferenza_analitica | Circonferenza |
-| fasci_circonferenze | Fasci di circonferenze |
-| ellisse_iperbole | Ellisse e iperbole |
-| coniche | Coniche |
-| esponenziali | Esponenziali |
-| logaritmi | Logaritmi |
-| stat_distribuzioni | Distribuzioni statistiche |
-| stat_indici_variabilita | Indici di posizione e variabilità |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| diseq_algebriche | Disequazioni algebriche | 1.1 |
+| val_ass_irrazionali | Valore assoluto e irrazionali | 1.1 |
+| funzioni_proprieta | Proprietà delle funzioni | 1.2 |
+| successioni_progressioni | Successioni e progressioni | 1.2 |
+| piano_cart_segmento | Piano cartesiano | 2.1 |
+| retta_analitica | Retta | 2.1 |
+| fasci_rette | Fasci di rette | 2.1 |
+| retta_param | Retta nel piano in forma parametrica | 2.1 |
+| parabola_analitica | Parabola | 2.2 |
+| fasci_parabole | Fasci di parabole | 2.2 |
+| circonferenza_analitica | Circonferenza | 2.3 |
+| fasci_circonferenze | Fasci di circonferenze | 2.3 |
+| ellisse_iperbole | Ellisse e iperbole | 2.4 |
+| coniche | Coniche | 2.5 |
+| esponenziali | Esponenziali | 3.1 |
+| logaritmi | Logaritmi | 3.1 |
+| stat_distribuzioni | Distribuzioni statistiche | 4.1 |
+| stat_indici_variabilita | Indici di posizione e variabilità | 4.1 |
 
 ## Aspettative della classe
 
@@ -52,9 +50,9 @@ Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scal
 
 Controllati da `registro_evidenze.py check` ([REGOLA-ARG-01](../regole.md#regola-arg-01--tetti-per-argomento)); valgono se la prova comprende anche altri argomenti.
 
-- `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`: al massimo 100 punti su 1000 ciascuna
-- `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`, `retta_param`: al massimo 200 punti su 1000 in totale
-- `retta_param`: al massimo 100 punti su 1000, solo se è presente almeno una fra `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`
+- `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`: al massimo 100 punti su 1000 ciascuna, solo con altri argomenti
+- `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`, `retta_param`: al massimo 200 punti su 1000 in totale, solo con altri argomenti
+- `retta_param`: al massimo 100 punti su 1000, solo con altri argomenti, solo se è presente almeno una fra `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`
 
 ## Obiettivi minimi
 

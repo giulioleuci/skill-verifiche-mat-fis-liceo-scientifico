@@ -1,4 +1,4 @@
-"""Fonte unica delle regole: regole.md aggiornato, ID esistenti, niente frasi lunghe duplicate, AGENTS.md = CLAUDE.md. python scripts/test_regole.py"""
+"""Fonte unica delle regole: regole.md valido, ID esistenti, niente frasi lunghe duplicate, AGENTS.md = CLAUDE.md. python scripts/test_regole.py"""
 import re
 import subprocess
 import sys
@@ -21,8 +21,8 @@ for f in files:
         continue
     t = f.read_text(encoding="utf-8")
     for citato in re.findall(r"REGOLA-[A-Z]+-\d+", t):
-        assert citato in ids, f"{f.name}: {citato} non esiste in regole.json"
-    if f.parent.name == "schede":  # le schede diventano dati YAML (Fase 1): duplicati fra schede ancora ammessi
+        assert citato in ids, f"{f.name}: {citato} non esiste in regole.md"
+    if f.parent.name == "schede":  # schede: dati, duplicati fra schede ammessi
         continue
     for riga in t.splitlines():
         if riga.lstrip().startswith(("python3 ", "```", "|---")):

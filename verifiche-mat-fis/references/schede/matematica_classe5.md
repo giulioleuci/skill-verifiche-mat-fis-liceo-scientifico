@@ -1,37 +1,35 @@
 # Matematica: classe 5
 
-<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
-
 Età indicativa: 18–19 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento |
-|---|---|
-| funzioni_reali | Funzioni reali |
-| successioni_induzione | Successioni e induzione |
-| limiti | Limiti |
-| limiti_calcolo | Calcolo dei limiti |
-| continuita_asintoti | Continuità e asintoti |
-| derivata_definizione | Definizione di derivata |
-| derivate_calcolo | Calcolo di derivate |
-| differenziale | Differenziale |
-| teoremi_calcolo_diff | Teoremi del calcolo differenziale |
-| teorema_cauchy | Teorema di Cauchy |
-| max_min_flessi | Massimi, minimi e flessi |
-| problemi_max_min | Problemi di massimo e minimo |
-| max_min_derivate_succ | Estremi e flessi con derivate successive |
-| studio_funzione | Studio di funzione |
-| risoluzione_approssimata | Risoluzione approssimata di equazioni |
-| integrali_indef_calcolo | Integrali indefiniti |
-| integrale_definito | Integrale definito e impropri |
-| volumi_solidi | Volumi dei solidi |
-| integrazione_numerica | Integrazione numerica |
-| eq_diff | Equazioni differenziali |
-| var_casuali_discrete | Variabili casuali discrete |
-| distribuzioni_notevoli | Distribuzioni di probabilità notevoli |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| funzioni_reali | Funzioni reali | 9.1 |
+| successioni_induzione | Successioni e induzione | 9.1 |
+| limiti | Limiti | 10.1 |
+| limiti_calcolo | Calcolo dei limiti | 10.2 |
+| continuita_asintoti | Continuità e asintoti | 10.2 |
+| derivata_definizione | Definizione di derivata | 11.1 |
+| derivate_calcolo | Calcolo di derivate | 11.1 |
+| differenziale | Differenziale | 11.1 |
+| teoremi_calcolo_diff | Teoremi del calcolo differenziale | 11.2 |
+| teorema_cauchy | Teorema di Cauchy | 11.2 |
+| max_min_flessi | Massimi, minimi e flessi | 11.3 |
+| problemi_max_min | Problemi di massimo e minimo | 11.3 |
+| max_min_derivate_succ | Estremi e flessi con derivate successive | 11.3 |
+| studio_funzione | Studio di funzione | 11.4 |
+| risoluzione_approssimata | Risoluzione approssimata di equazioni | 11.2 |
+| integrali_indef_calcolo | Integrali indefiniti | 12.1 |
+| integrale_definito | Integrale definito e impropri | 12.2 |
+| volumi_solidi | Volumi dei solidi | 12.2 |
+| integrazione_numerica | Integrazione numerica | 12.2 |
+| eq_diff | Equazioni differenziali | 13.1 |
+| var_casuali_discrete | Variabili casuali discrete | 14.1 |
+| distribuzioni_notevoli | Distribuzioni di probabilità notevoli | 14.1 |
 
 ## Aspettative della classe
 

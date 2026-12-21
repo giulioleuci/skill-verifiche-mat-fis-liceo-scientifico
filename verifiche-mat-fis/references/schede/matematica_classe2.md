@@ -1,43 +1,41 @@
 # Matematica: classe 2
 
-<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
-
 Età indicativa: 15–16 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento |
-|---|---|
-| algoritmi | Algoritmi e diagrammi di flusso |
-| radicali | Radicali |
-| piano_cartesiano | Piano cartesiano |
-| funzione_lineare | Funzione lineare |
-| sistemi_lineari | Sistemi lineari |
-| sistemi_letterali_matrici | Sistemi letterali e matrici |
-| retta | Equazione della retta |
-| distanza_punto_retta | Distanza punto-retta e semipiani |
-| eq_2grado | Equazioni di secondo grado |
-| eq_parametriche_2grado | Equazioni parametriche di secondo grado |
-| parabola | Parabola |
-| sistemi_2grado | Sistemi di secondo grado |
-| diseq_2grado | Disequazioni di secondo grado |
-| eq_diseq_grado_sup | Equazioni e disequazioni di grado superiore |
-| eq_polinomiali_sistemi | Equazioni polinomiali e sistemi di grado superiore |
-| eq_diseq_irrazionali | Equazioni e disequazioni irrazionali |
-| eq_diseq_val_assoluto | Equazioni e disequazioni con valore assoluto |
-| prob_eventi | Eventi e definizioni di probabilità |
-| prob_somma_prodotto | Somma e prodotto logico di eventi |
-| circonferenza_cerchio | Circonferenza e cerchio |
-| poligoni_inscr_circoscr | Poligoni inscritti e circoscritti |
-| poligoni_regolari | Poligoni regolari |
-| aree_poligoni | Aree dei poligoni |
-| equiestensione_cerchio | Equiestensione e area del cerchio |
-| pitagora_euclide | Teoremi di Pitagora e di Euclide |
-| talete_similitudine | Teorema di Talete e similitudine |
-| similitudine_complementi | Complementi di similitudine e omotetie |
-| trigonometria_cenni | Cenni di trigonometria |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| algoritmi | Algoritmi e diagrammi di flusso | 7.1 |
+| radicali | Radicali | 8.1 |
+| piano_cartesiano | Piano cartesiano | 8.2 |
+| funzione_lineare | Funzione lineare | 8.2 |
+| sistemi_lineari | Sistemi lineari | 8.3 |
+| sistemi_letterali_matrici | Sistemi letterali e matrici | 8.3 |
+| retta | Equazione della retta | 8.4 |
+| distanza_punto_retta | Distanza punto-retta e semipiani | 8.4 |
+| eq_2grado | Equazioni di secondo grado | 9.1 |
+| eq_parametriche_2grado | Equazioni parametriche di secondo grado | 9.1 |
+| parabola | Parabola | 9.2 |
+| sistemi_2grado | Sistemi di secondo grado | 9.2 |
+| diseq_2grado | Disequazioni di secondo grado | 9.3 |
+| eq_diseq_grado_sup | Equazioni e disequazioni di grado superiore | 9.4 |
+| eq_polinomiali_sistemi | Equazioni polinomiali e sistemi di grado superiore | 9.4 |
+| eq_diseq_irrazionali | Equazioni e disequazioni irrazionali | 9.5 |
+| eq_diseq_val_assoluto | Equazioni e disequazioni con valore assoluto | 9.6 |
+| prob_eventi | Eventi e definizioni di probabilità | 10.1 |
+| prob_somma_prodotto | Somma e prodotto logico di eventi | 10.1 |
+| circonferenza_cerchio | Circonferenza e cerchio | 11.1 |
+| poligoni_inscr_circoscr | Poligoni inscritti e circoscritti | 11.2 |
+| poligoni_regolari | Poligoni regolari | 11.2 |
+| aree_poligoni | Aree dei poligoni | 12.1 |
+| equiestensione_cerchio | Equiestensione e area del cerchio | 12.1 |
+| pitagora_euclide | Teoremi di Pitagora e di Euclide | 12.1 |
+| talete_similitudine | Teorema di Talete e similitudine | 13.1 |
+| similitudine_complementi | Complementi di similitudine e omotetie | 13.1 |
+| trigonometria_cenni | Cenni di trigonometria | 13.1 |
 
 ## Aspettative della classe
 

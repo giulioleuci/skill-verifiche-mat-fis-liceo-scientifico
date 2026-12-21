@@ -1,57 +1,55 @@
 # Fisica: classe 4
 
-<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
-
 Età indicativa: 17–18 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri. Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento |
-|---|---|
-| onde_interferenza | Onde e interferenza |
-| doppler_stazionarie | Effetto Doppler e onde stazionarie |
-| luce_interferenza_diffrazione | Natura, interferenza e diffrazione della luce |
-| luce_approfondimenti | Energia della luce e doppia riflessione |
-| carica_coulomb | Carica elettrica e legge di Coulomb |
-| polarizzazione_isolanti | Polarizzazione degli isolanti |
-| campo_elettrico_gauss | Campo elettrico e teorema di Gauss |
-| campi_distribuzioni_simm | Campi di distribuzioni simmetriche |
-| potenziale_elettrico | Potenziale elettrico |
-| conduttori_equilibrio | Conduttori in equilibrio elettrostatico |
-| condensatori | Condensatori |
-| corrente_ohm | Corrente elettrica e leggi di Ohm |
-| circuiti_cc | Circuiti in corrente continua |
-| circuiti_rc | Circuiti RC |
-| conduzione_metalli | Corrente elettrica nei metalli |
-| conduzione_altri_mezzi | Conduzione in elettroliti e gas |
-| campo_magnetico_lorentz | Campo magnetico e forza di Lorentz |
-| fenomeni_magnetici_applic | Fenomeni magnetici e applicazioni |
-| flusso_circuitazione_magn | Flusso e circuitazione del campo magnetico |
-| spira_momento | Momento magnetico su una spira |
-| magnetismo_complementi | Campi particolari, motori e materiali magnetici |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| onde_interferenza | Onde e interferenza | 3.1 |
+| doppler_stazionarie | Effetto Doppler e onde stazionarie | 3.1 |
+| luce_interferenza_diffrazione | Natura, interferenza e diffrazione della luce | 3.2 |
+| luce_approfondimenti | Energia della luce e doppia riflessione | 3.2 |
+| carica_coulomb | Carica elettrica e legge di Coulomb | 4.1 |
+| polarizzazione_isolanti | Polarizzazione degli isolanti | 4.1 |
+| campo_elettrico_gauss | Campo elettrico e teorema di Gauss | 4.2 |
+| campi_distribuzioni_simm | Campi di distribuzioni simmetriche | 4.2 |
+| potenziale_elettrico | Potenziale elettrico | 4.3 |
+| conduttori_equilibrio | Conduttori in equilibrio elettrostatico | 4.4 |
+| condensatori | Condensatori | 4.4 |
+| corrente_ohm | Corrente elettrica e leggi di Ohm | 4.5 |
+| circuiti_cc | Circuiti in corrente continua | 4.5 |
+| circuiti_rc | Circuiti RC | 4.5 |
+| conduzione_metalli | Corrente elettrica nei metalli | 4.6 |
+| conduzione_altri_mezzi | Conduzione in elettroliti e gas | 4.6 |
+| campo_magnetico_lorentz | Campo magnetico e forza di Lorentz | 4.7 |
+| fenomeni_magnetici_applic | Fenomeni magnetici e applicazioni | 4.7 |
+| flusso_circuitazione_magn | Flusso e circuitazione del campo magnetico | 4.8 |
+| spira_momento | Momento magnetico su una spira | 4.8 |
+| magnetismo_complementi | Campi particolari, motori e materiali magnetici | 4.8 |
 
 ### Laboratorio
 
-| Sigla | Argomento |
-|---|---|
-| lab4_incertezze_elettriche | Incertezze degli strumenti di misura elettrici e analisi dei dati |
-| lab4_grafici_linearizzazione | Grafici, linearizzazione e interpretazione dei dati |
-| lab4_compatibilita_modello | Confronto modello teorico-dati e discussione delle discrepanze |
-| lab4_relazione | Relazione scientifica: documentazione, analisi, conclusioni |
-| lab4_elettrizzazione | Esperienze sull'elettrizzazione dei corpi |
-| lab4_multimetro | Utilizzo del multimetro |
-| lab4_linee_forza | Osservazione delle linee di forza dei campi elettrici e magnetici |
-| lab4_ohm | Verifica delle leggi di Ohm |
-| lab4_kirchhoff | Verifica delle leggi di Kirchhoff |
-| lab4_joule | Verifica dell'effetto Joule |
-| lab4_resistenze | Verifica delle leggi delle resistenze in serie e in parallelo |
-| lab4_campo_terrestre | Misura del campo magnetico terrestre |
-| lab4_ondoscopio | Misura della velocità di un'onda meccanica con l'ondoscopio |
-| lab4_ottica_recupero | Esperienze di ottica geometrica non svolte in prima |
-| lab4_young | Esperimento di Young |
-| lab4_reticoli | Verifica delle leggi sui reticoli di diffrazione |
+| Sigla | Argomento | Unità |
+|---|---|---|
+| lab4_incertezze_elettriche | Incertezze degli strumenti di misura elettrici e analisi dei dati | — |
+| lab4_grafici_linearizzazione | Grafici, linearizzazione e interpretazione dei dati | — |
+| lab4_compatibilita_modello | Confronto modello teorico-dati e discussione delle discrepanze | — |
+| lab4_relazione | Relazione scientifica: documentazione, analisi, conclusioni | — |
+| lab4_elettrizzazione | Esperienze sull'elettrizzazione dei corpi | — |
+| lab4_multimetro | Utilizzo del multimetro | — |
+| lab4_linee_forza | Osservazione delle linee di forza dei campi elettrici e magnetici | — |
+| lab4_ohm | Verifica delle leggi di Ohm | — |
+| lab4_kirchhoff | Verifica delle leggi di Kirchhoff | — |
+| lab4_joule | Verifica dell'effetto Joule | — |
+| lab4_resistenze | Verifica delle leggi delle resistenze in serie e in parallelo | — |
+| lab4_campo_terrestre | Misura del campo magnetico terrestre | — |
+| lab4_ondoscopio | Misura della velocità di un'onda meccanica con l'ondoscopio | — |
+| lab4_ottica_recupero | Esperienze di ottica geometrica non svolte in prima | — |
+| lab4_young | Esperimento di Young | — |
+| lab4_reticoli | Verifica delle leggi sui reticoli di diffrazione | — |
 
 ## Aspettative della classe
 
