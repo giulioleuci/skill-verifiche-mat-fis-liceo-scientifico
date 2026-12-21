@@ -60,3 +60,17 @@ with tempfile.TemporaryDirectory() as d:
     assert "TRASVERSALE" in prova("t3", glob[:6] + [{**tr, "Nome completo argomento": "Altro"}]).stderr
     assert cartelle.verifica(d) == [] or all("non registrata" in e for e in cartelle.verifica(d))  # nomi registro_<ID>.ods secondo lo schema
 print("ok")
+
+# griglia del laboratorio: cinque voci DOC/ANL/RAP/ARG/COM, rilevata dagli indicatori (REGOLA-LAB-01)
+import registro_evidenze as _re
+_nomi = cartelle.argomenti({})
+_lab = [{"ID evidenza": f"E0{i}", "Esercizio": 1, "Punto/gruppo": "intero", "Indicatore": ind, "Sigla argomento": "lab1_relazione", "Max": mx,
+         "Descrizione evidenza": f"Scrive la parte {i} della relazione", "Nome completo argomento": _nomi["lab1_relazione"], "Livello": "1"}
+        for i, (ind, mx) in enumerate([("DOC", 200), ("ANL", 300), ("RAP", 200), ("ARG", 200), ("COM", 100)], 1)]
+assert len(_re.validate(_lab)) == 5 and _re.GRIGLIE["laboratorio"] == {"DOC": 200, "ANL": 300, "RAP": 200, "ARG": 200, "COM": 100}
+try:
+    _re.validate([{**_lab[0], "Max": 150}, {**_lab[1], "Max": 350}, *_lab[2:]])
+    raise AssertionError("massimi diversi da 200/300")
+except ValueError as e:
+    assert "DOC deve sommare 200" in str(e), e
+print("laboratorio ok")

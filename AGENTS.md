@@ -20,7 +20,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 
 **Documentazione di dettaglio.** [README.md](README.md) (panoramica e comandi) e `docs/`: [architettura](docs/architettura.md), [comandi](docs/comandi.md), [flussi](docs/flussi.md), [script](docs/script.md), [valutazione](docs/valutazione.md), [privacy](docs/privacy.md), [sviluppo](docs/sviluppo.md).
 
-Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul testo completo. Usa `durata_minuti` solo per il confronto finale. Registra la finalità del recupero con `--finalita recupero`. Mantieni la griglia NR/PR/R e, se richiesto, il registro da 1–50 evidenze per 1000 punti senza quote ordinarie. Prima di aprire scansioni di scritti esegui `controlla-consegne` e richiedi l'oscuramento. Per i quiz attendi la revisione locale del docente.
+Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul testo completo. Usa `durata_minuti` solo per il confronto finale. Registra la finalità del recupero con `--finalita recupero`. Mantieni la griglia NR/PR/R senza registro del recupero. Prima di aprire scansioni di scritti esegui `controlla-consegne` e richiedi l'oscuramento. Per i quiz attendi la revisione locale del docente.
 
 ## Manutenzione di questi file (obbligatoria)
 

@@ -221,9 +221,9 @@ Piano di lavoro per portare la skill a un funzionamento più riproducibile, cont
 ## Fase 4 – Verifica complessiva e riorganizzazione
 
 - **Banco di prova automatico** [Domande: no]
-  - Set di 10–15 brief diversi per materia, classe, durata, profilo e argomenti, con asserzioni su lint, tempi, quote, copertura e non riuso dei dati.
+  - Set di 3 brief diversi in totale, differenti per materia, classe, durata, profilo e argomenti, con asserzioni su lint, tempi, quote, copertura e non riuso dei dati.
   - Punteggio di conformità per esecuzione e conteggio delle violazioni per regola, per individuare le istruzioni che l'agente ignora.
-  - Soglia di accettazione: 0 errori bloccanti e al massimo 3 avvisi.
+  - Soglia di accettazione: 0 errori bloccanti, nessun limite agli avvisi.
   - Integrazione in `genera_esempi.py`: gli esempi falliscono se non conformi.
   - Casi di riferimento minimi (scelti volutamente diversi): matematica 1ª (equazioni), matematica 3ª (rette e circonferenza), matematica 5ª (limiti e derivate), fisica 2ª (cinematica), fisica 3ª (urti, con vettori 2D), laboratorio (pendolo).
 

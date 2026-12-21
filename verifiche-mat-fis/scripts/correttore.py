@@ -101,6 +101,8 @@ def struttura(soluzione, righe):
 
 
 def corpo_docente(soluzione, righe, passaggi, indicatori, livelli):
+    if set(indicatori) & {"DOC", "ANL", "RAP"}:
+        raise ValueError("il template del correttore ha quattro indicatori: per il laboratorio concorda formato e pesi con il docente (REGOLA-LAB-01)")
     griglia = soluzione.get("griglia")
     if "COM" in indicatori:
         yield r"\legenda"

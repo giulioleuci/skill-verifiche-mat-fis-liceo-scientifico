@@ -12,10 +12,10 @@ Livello: 1, 1A, 2, 2A, 3, 3A (A = accesso); --classe basso|medio|alto verifica
 L1 20-25%, L3 10-20%, ogni A >= 30% del proprio livello; per esercizio (esclusa
 "Intero elaborato"): per ogni livello presente una A, e una non A per i livelli 2 e 3.
 
-Griglie d'esame (solo su richiesta del docente), --griglia matematica|fisica|mista:
+Griglie d'esame (solo su richiesta del docente), --griglia matematica|fisica|mista|laboratorio:
 indicatori e massimi per indicatore fissi, uguali in proporzione al quadro
 ministeriale (5/6/5/4 su 20, qui x50). Senza --griglia: IND => matematica,
-DAT => fisica/mista, altrimenti ordinaria (ANA/SVI/ARG/COM, massimi liberi).
+DAT => fisica/mista, DOC/ANL/RAP => laboratorio (200/300/200/200/100), altrimenti ordinaria (ANA/SVI/ARG/COM, massimi liberi).
 
 write crea senza sovrascrivere; update conserva note per ID e blocca eliminazioni
 di ID annotati o note in conflitto: archiviare e gestire esplicitamente le note
@@ -65,13 +65,15 @@ GRIGLIE = {
     "fisica": {"ANA": 250, "SVI": 300, "DAT": 250, "ARG": 200},
 }
 GRIGLIE["mista"] = GRIGLIE["fisica"]
+# Laboratorio di fisica (REGOLA-LAB-01): cinque voci, massimi di default modificabili dal docente nel brief
+GRIGLIE["laboratorio"] = {"DOC": 200, "ANL": 300, "RAP": 200, "ARG": 200, "COM": 100}
 
 
 def _griglia(rows, griglia):
     if griglia:
         return GRIGLIE[griglia]
     ind = {r.get("Indicatore") for r in rows if isinstance(r, dict)}
-    return GRIGLIE["matematica" if "IND" in ind else "fisica" if "DAT" in ind else "ordinaria"]
+    return GRIGLIE["matematica" if "IND" in ind else "fisica" if "DAT" in ind else "laboratorio" if ind & {"DOC", "ANL", "RAP"} else "ordinaria"]
 
 
 # Colonne calcolate inserite dopo Max nel foglio (non fanno parte dello schema JSON).

@@ -105,4 +105,18 @@ Stessi massimi della fisica: ANA 250, SVI 300, DAT 250, ARG 200.
 
 Nella mista la rappresentazione grafico-simbolica dei dati rientra in DAT (non in COM). Nelle tre griglie ANA, SVI e ARG hanno gli stessi colori della griglia ordinaria; IND (arancio) e DAT (teal) sono propri delle griglie d'esame.
 
+### Laboratorio
+
+Cinque voci, massimi di default su 1000 ([REGOLA-LAB-01](regole.md#regola-lab-01--griglia-del-laboratorio)): `DOC` 200, `ANL` 300, `RAP` 200, `ARG` 200, `COM` 100. Descrittori NR/PR/R per voce:
+
+| Voce | NR | PR | R |
+|---|---|---|---|
+| DOC Documentare le fasi preliminari | Contesto, obiettivi o apparato mancanti o errati; presa dati non documentata. | Contesto e obiettivi presenti, apparato o presa dati incompleti. | Contesto, obiettivi, strumentazione e presa dati documentati. |
+| ANL Analizzare i dati | Calcoli assenti o incoerenti; incertezze non trattate. | Misura ottenuta con errori o incertezze trattate solo in parte. | Misura corretta, incertezze propagate (anche con software) e analisi descritta. |
+| RAP Rappresentare i dati e le analisi | Grafici o tabelle assenti o illeggibili. | Grafici o tabelle presenti con carenze (assi, unità, barre d'errore). | Grafici e tabelle completi di dati e risultati, anche parziali. |
+| ARG Argomentare | Nessuna interpretazione dei risultati. | Interpretazione parziale o senza collegamento al modello. | Risultati interpretati nel contesto teorico; ipotesi per migliorare o spiegare incongruenze. |
+| COM Comunicare | Relazione disordinata, linguaggio impreciso. | Organizzazione e linguaggio accettabili con imprecisioni (cifre significative, unità). | Contenuti organizzati, linguaggio scientifico e cifre significative corretti. |
+
+Strumenti, tipologie di prova e collegamento con le sigle `lab*`: [REGOLA-LAB-02](regole.md#regola-lab-02--tipologie-di-prova-di-laboratorio), [REGOLA-LAB-03](regole.md#regola-lab-03--sigle-del-laboratorio-e-voci-della-griglia).
+
 Per approvazioni e revisione usa il [correttore](correttore.md); per l'impaginazione [correttore](correttore.md#documenti-latex).

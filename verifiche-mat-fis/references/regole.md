@@ -26,6 +26,18 @@ Un livello, un indicatore o un argomento è sotto l'atteso se la media supera in
 
 Le versioni parallele si confrontano con la dimensione dell'effetto standardizzata (d di Cohen) sulla differenza delle medie: nota da `effetto_nota`, avviso di non equivalenza da `effetto_avviso`. Se una versione ha meno di `n_min_statistiche` alunni il confronto non riporta alcun dato (REGOLA-PRI-02). Con classi di circa 20 alunni il test è debole: la tolleranza è indicativa.
 
+## REGOLA-LAB-01 · Griglia del laboratorio
+
+`registro_evidenze.py … --griglia laboratorio` usa cinque voci con massimi di default fissi su 1000: `DOC` Documentare le fasi preliminari 200, `ANL` Analizzare i dati 300, `RAP` Rappresentare i dati e le analisi 200, `ARG` Argomentare 200, `COM` Comunicare 100. Le evidenze (da 1 a 50, somma 1000) stanno dentro le cinque voci; `check`, `update`, importazione e statistiche funzionano come per lo scritto. Descrittori NR/PR/R delle voci in [griglia_valutazione](griglia_valutazione.md#laboratorio).
+
+## REGOLA-LAB-02 · Tipologie di prova di laboratorio
+
+Tre tipologie: relazione su dati forniti, relazione su dati misurati, relazione su esperienze qualitative (senza propagazione numerica). In prova sono ammessi tutti gli strumenti di analisi (software di regressione, foglio di calcolo, altro). I dati sintetici di prove e soluzione di riferimento si generano con `calc_lab` (outlier, errore sistematico, strumenti diversi).
+
+## REGOLA-LAB-03 · Sigle del laboratorio e voci della griglia
+
+Le sigle `lab*` delle schede si collegano alle voci così: `lab*_strumenti_*`, `lab*_misure_*`, `lab*_calibro_*` e le esperienze alimentano DOC (apparato, presa dati); `lab*_propagazione_*`, `lab*_analisi_*`, `lab*_errori_*` e `lab*_compatibilita*` ANL; `lab*_tabelle_grafici`, `lab*_grafici_*` RAP; `lab*_relazione` ARG e COM. Il docente può cambiare il collegamento nel brief.
+
 ## REGOLA-REC-01 · Esiti NR/PR/R e superamento per argomento
 
 **NR** non recuperato; **PR** parzialmente recuperato (voto 5); **R** recuperato (voto 6). Il recupero è superato per argomento, senza soglia complessiva. Il voto lo decide il docente. Per ogni obiettivo minimo da 1 a 3 evidenze minime con descrittori NR/PR/R, ricavate dagli obiettivi minimi delle schede.
