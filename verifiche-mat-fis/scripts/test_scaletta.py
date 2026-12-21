@@ -49,6 +49,18 @@ assert any("stima" in e for e in prova(BUONA, (30, 40, 10))["errori"]), "stima d
 assert any("sforamento" in e for e in prova(BUONA, (36, 30, -6), durata=30)["errori"]), "sforamento"
 assert any("argomento confermato fasci_circonferenze" in e for e in prova(BUONA, brief_argomenti="retta_analitica, fasci_circonferenze")["errori"])
 
+# livelli invertiti: 1a è di livello 3 ma le sue evidenze sono di livello 1; 1b è di livello 1 con evidenze di livello 3
+inv = [BUONA[0].replace("| 2 |", "| 2 |"), BUONA[1].replace("| 1 |", "| 3 |", 1), BUONA[2].replace("| 2 |", "| 1 |", 1), BUONA[3]]
+with tempfile.TemporaryDirectory() as t:
+    c = cartelle.nuova(t, "prova", "prova")
+    progetto.versione(c, "A", 40, "Palatino")
+    cartelle.percorso(c, "scaletta", "A").write_text("# A\n\n" + TESTA + "\n".join(inv) + "\n" + STIMA.format(36, 40, 4), encoding="utf-8")
+    ev = lambda i, es, pt, liv, mx: {"ID evidenza": f"E{i:02d}", "Esercizio": es, "Punto/gruppo": pt, "Indicatore": "SVI", "Sigla argomento": "retta_analitica", "Max": mx,
+                                     "Descrizione evidenza": "Calcola il valore", "Nome completo argomento": "Retta", "Livello": liv, "Note utente": ""}
+    import registro_evidenze
+    righe = [ev(1, 1, "a", "1A", 300), ev(2, 1, "b", "3A", 300), ev(3, 2, "intero", "2A", 400)]
+    registro_evidenze._save(registro_evidenze.validate(righe, griglia=None), cartelle.percorso(c, "registro", "A", crea=True))
+    assert any("REGOLA-LIV-04" in a for a in scaletta.analizza(c, "A")["avvisi"]), scaletta.analizza(c, "A")["avvisi"]
 with tempfile.TemporaryDirectory() as t:
     c = cartelle.nuova(t, "prova", "prova")
     progetto.versione(c, "A", 40, "Palatino")

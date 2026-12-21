@@ -20,8 +20,8 @@ def ev(i, es, mx, liv, ind="SVI", d=None, sigla="retta_analitica", nome="Retta")
             "Max": mx, "Descrizione evidenza": d or D[i - 1], "Nome completo argomento": nome, "Livello": liv}
 
 
-def regole(rows):
-    return {(x["regola"], x["severita"]) for x in rd.controlla(rows)}
+def regole(rows, contesto=None):
+    return {(x["regola"], x["severita"]) for x in rd.controlla(rows, contesto=contesto)}
 
 
 # registro conforme: 4 esercizi, nessun tetto superato
@@ -56,6 +56,28 @@ fasci = lambda mx, altri: [ev(1, 1, mx, "3A", sigla="fasci_rette", nome="Fasci d
 assert ("REGOLA-ARG-01", "errore") in regole(fasci(160, ("retta_analitica", "Retta")))
 assert ("REGOLA-ARG-01", "errore") not in regole(fasci(100, ("retta_analitica", "Retta")))
 assert ("REGOLA-ARG-01", "errore") not in regole([ev(1, 1, 1000, "3A", sigla="fasci_rette", nome="Fasci di rette")]), "unico argomento: nessun tetto"
+
+# COM: aspetto concreto, un aspetto una volta, COM globale solo con conferma
+c1 = lambda i, d, es=1: ev(i, es, 10, "2", "COM", d)
+base = [ev(1, 1, 400, "1A"), ev(2, 1, 450, "2A"), ev(3, 1, 100, "2")]
+assert ("REGOLA-COM-04", "errore") in regole([*base, c1(4, "Cura ordine e leggibilità")]), "COM generica"
+assert ("REGOLA-COM-04", "errore") not in regole([*base, c1(4, "Scrive le unità di misura nei risultati")])
+assert ("REGOLA-COM-03", "errore") in regole([*base, c1(4, "Scrive le unità di misura nei risultati"), c1(5, "Riporta le cifre significative con unità")]), "stesso aspetto"
+assert ("REGOLA-COM-03", "avviso") in regole([*base, c1(4, "Scrive le unità di misura nei risultati"), c1(5, "Disegna lo schizzo delle forze")]), "aspetti distinti"
+glob = [*base, ev(4, "Intero elaborato", 10, "1", "COM", "Usa notazione e unità corrette")]
+assert ("REGOLA-COM-05", "errore") in regole(glob, {"com": "con gli esercizi"}) and ("REGOLA-COM-05", "errore") not in regole(glob, {"com": "globale separata"})
+assert ("REGOLA-COM-05", "errore") not in regole(glob), "senza brief niente controllo"
+
+# sequenza vettoriale: avviso se mancano passi, salvo nota di esclusione
+vett = [ev(1, 1, 400, "1A", d="Rappresenta le forze sul corpo"), ev(2, 1, 450, "2A", d="Scompone le forze lungo gli assi"), ev(3, 1, 150, "2", d="Calcola il modulo")]
+assert ("REGOLA-SEQ-02", "avviso") in regole(vett)
+tutti = [dict(v, **{"Note utente": "passo 1 escluso, passo 3 escluso, passo 5 escluso, passo 6 escluso, passo 7 escluso"}) for v in vett[:1]] + vett[1:]
+assert ("REGOLA-SEQ-02", "avviso") not in regole(tutti), "tutti i passi coperti o esclusi"
+
+# studente soglia (solo con calibrazione_soglia = si)
+facile = [ev(1, 1, 500, "1A"), ev(2, 1, 200, "2A"), ev(3, 1, 300, "2")]
+assert ("REGOLA-LIV-05", "avviso") in regole(facile, {"calibrazione_soglia": "si"}) and ("REGOLA-LIV-05", "avviso") not in regole(facile)
+assert rd.calibrazione(facile) == {"solo_L1": 500, "L1_meta_L2": 750, "L1_L2": 1000}
 
 # check da riga di comando: JSON dei problemi, exit 1 con errori; recupero ignora quote e tetti
 with tempfile.TemporaryDirectory() as t:

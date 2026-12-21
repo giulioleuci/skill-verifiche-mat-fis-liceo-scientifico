@@ -14,6 +14,12 @@ import schede
 GLOBALE = "Intero elaborato"
 GRAFICO = re.compile(r"grafic|tabell|schizz|disegn|figur|diagramm", re.I)
 LIVELLI_BASE = ("1", "1A", "2", "2A")
+ASPETTI = {"unità": r"unit|cifre", "notazione": r"notazion|simbol|operator|pedic", "grafico": r"grafic|\bassi\b|scala",
+           "figura": r"figur|schizz|disegn|diagramm", "formule": r"formul|lettere|sostituzion|passagg|sequenz"}
+PASSI = [("rappresenta la situazione", r"situazione|schema|disegn|figur"), ("rappresenta i vettori", r"vettor|forz"),
+         ("sceglie il sistema di riferimento", r"sistema di riferimento|\bassi\b"), ("scompone i vettori", r"scompon|component"),
+         ("scrive le equazioni per asse", r"equazion\w* (?:per|lungo|di) (?:ogni )?(?:asse|assi|component)|per ogni asse"),
+         ("risolve le equazioni", r"risolv|ricav"), ("interpreta il risultato", r"interpret|commenta|spiega|significat")]
 
 
 def _p(regola, severita, posizione, messaggio, correzione):
@@ -65,6 +71,61 @@ def _pesi(righe, v):
     return out
 
 
+def _com(righe, contesto):
+    out = []
+    com = [r for r in righe if r["Indicatore"] == "COM"]
+    for r in com:
+        aspetti = {a for a, rx in ASPETTI.items() if re.search(rx, r["Descrizione evidenza"], re.I)}
+        r["_aspetti"] = aspetti
+        if not aspetti:
+            out.append(_p("REGOLA-COM-04", "errore", r["ID evidenza"], "descrizione COM generica: nessun aspetto concreto", "Indica che cosa si osserva: unità, notazione, grafico, figura, formule in lettere."))
+        if str(r["Esercizio"]) == GLOBALE and contesto and contesto.get("com") != "globale separata":
+            out.append(_p("REGOLA-COM-05", "errore", r["ID evidenza"], "COM globale senza conferma del docente", "Includi la COM negli esercizi o chiedi la conferma: brief com = globale separata."))
+    for e in sorted({str(r["Esercizio"]) for r in com} - {GLOBALE}):
+        gruppo = [r for r in com if str(r["Esercizio"]) == e]
+        for i, a in enumerate(gruppo):
+            for b in gruppo[i + 1:]:
+                comuni = a["_aspetti"] & b["_aspetti"]
+                if comuni:
+                    out.append(_p("REGOLA-COM-03", "errore", f"{a['ID evidenza']},{b['ID evidenza']}", f"due COM sullo stesso aspetto: {', '.join(sorted(comuni))}", "Unisci le evidenze COM dell'esercizio."))
+                else:
+                    out.append(_p("REGOLA-COM-03", "avviso", f"{a['ID evidenza']},{b['ID evidenza']}", "più COM nello stesso esercizio", "La regola generale è una COM per esercizio."))
+    for r in com:
+        del r["_aspetti"]
+    return out
+
+
+def _sequenza(righe):
+    out = []
+    for e in sorted({str(r["Esercizio"]) for r in righe} - {GLOBALE}):
+        gruppo = [r for r in righe if str(r["Esercizio"]) == e]
+        if not any(re.search(r"vettor|scompon", r["Descrizione evidenza"], re.I) for r in gruppo):
+            continue
+        testo = " ".join(r["Descrizione evidenza"] for r in gruppo)
+        esclusi = {int(n) for r in gruppo for n in re.findall(r"passo\s*(\d)\s*escluso", r.get("Note utente", ""), re.I)}
+        mancanti = [f"{n}. {nome}" for n, (nome, rx) in enumerate(PASSI, 1) if n not in esclusi and not re.search(rx, testo, re.I)]
+        if mancanti:
+            out.append(_p("REGOLA-SEQ-02", "avviso", f"esercizio {e}", "passi senza evidenza: " + "; ".join(mancanti), "Aggiungi l'evidenza o scrivi «passo N escluso» nelle note."))
+    return out
+
+
+def calibrazione(righe):
+    """Punti dei tre profili dello studente soglia: solo L1, L1 più metà di L2, L1 e L2."""
+    somma = lambda *ls: sum(r["Max"] for r in righe if r["Livello"] in ls)
+    l1, l2 = somma("1", "1A"), somma("2", "2A")
+    return {"solo_L1": l1, "L1_meta_L2": l1 + l2 / 2, "L1_L2": l1 + l2}
+
+
+def _soglia(righe):
+    c, soglia = calibrazione(righe), regole.valori()["soglia_sufficienza"]
+    out = []
+    if c["L1_meta_L2"] >= soglia:
+        out.append(_p("REGOLA-LIV-05", "avviso", "registro", f"livello 1 più metà del 2 vale {c['L1_meta_L2']:g} ≥ {soglia}", "La prova è facile: già sufficiente chi completa metà del livello 2."))
+    if c["L1_L2"] < soglia:
+        out.append(_p("REGOLA-LIV-05", "avviso", "registro", f"livelli 1 e 2 valgono {c['L1_L2']:g} < {soglia}", "Chi completa i livelli 1 e 2 non raggiunge la sufficienza."))
+    return out
+
+
 def _argomenti(righe):
     out = []
     punti = {}
@@ -84,8 +145,12 @@ def _argomenti(righe):
     return out
 
 
-def controlla(righe, recupero=False):
-    """Problemi delle regole didattiche; per il recupero (NR/PR/R) solo quelle di stile."""
+def controlla(righe, recupero=False, contesto=None):
+    """Problemi delle regole didattiche; per il recupero (NR/PR/R) solo quelle di stile.
+    `contesto`: valori del brief (`com`, `calibrazione_soglia`); senza brief niente controlli che ne dipendono."""
     v = regole.valori()
-    righe = [r for r in righe]
-    return _stile(righe, v) + ([] if recupero else _pesi(righe, v) + _argomenti(righe))
+    righe = [dict(r) for r in righe]
+    if recupero:
+        return _stile(righe, v)
+    return (_stile(righe, v) + _pesi(righe, v) + _argomenti(righe) + _com(righe, contesto) + _sequenza(righe)
+            + (_soglia(righe) if contesto and contesto.get("calibrazione_soglia") == "si" else []))

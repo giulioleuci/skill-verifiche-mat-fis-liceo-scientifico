@@ -109,11 +109,22 @@ def analizza(c, v):
         confermati = {s for s in re.findall(r"[a-z0-9_]+", str(brief.valori(c).get("argomenti", ""))) if s in nomi}
         errori += [f"argomento confermato {s} assente dalla scaletta" for s in sorted(confermati - {r["Sigla"] for r in righe})]
     if cartelle.percorso(c, "registro", v).is_file():
-        ev = {(str(e["Esercizio"]), p.strip()) for e in registro_evidenze.read(cartelle.percorso(c, "registro", v)) for p in e["Punto/gruppo"].split(",")}
+        righe_reg = registro_evidenze.read(cartelle.percorso(c, "registro", v))
+        ev = {(str(e["Esercizio"]), p.strip()) for e in righe_reg for p in e["Punto/gruppo"].split(",")}
         for p in punti:
             n, lettera = re.match(r"(\d+)(.*)", p["ID"]).groups()
             if not {(n, lettera), (n, "intero")} & ev:
                 avvisi.append(f"punto {p['ID']} senza evidenze nel registro")
+        media = {}
+        for p in punti:
+            n, lettera = re.match(r"(\d+)(.*)", p["ID"]).groups()
+            rs = [e for e in righe_reg if lettera and str(e["Esercizio"]) == n and lettera in {x.strip() for x in e["Punto/gruppo"].split(",")}]
+            if rs:
+                media[p["ID"]] = (int(p["Livello"]), sum(int(e["Livello"][0]) * e["Max"] for e in rs) / sum(e["Max"] for e in rs))
+        for i, (a_id, (la, ma)) in enumerate(media.items()):
+            for b_id, (lb, mb) in list(media.items())[i + 1:]:
+                if re.match(r"\d+", a_id)[0] == re.match(r"\d+", b_id)[0] and (la - lb) * (ma - mb) < 0:
+                    avvisi.append(f"REGOLA-LIV-04: {a_id} (livello {la}) e {b_id} (livello {lb}) hanno evidenze in ordine inverso (medie {ma:.1f} e {mb:.1f})")
     return {"punti": punti, "righe": righe, "minuti": totale, "durata": durata, "quote": quote, "errori": errori, "avvisi": avvisi}
 
 

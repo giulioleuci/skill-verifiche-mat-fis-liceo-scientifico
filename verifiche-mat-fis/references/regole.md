@@ -70,6 +70,30 @@ Le evidenze di livello 1 e 2 (comprese `1A` e `2A`) sommano almeno `soglia_suffi
 
 I tetti per argomento stanno nello YAML della scheda (`vincoli_argomento`: sigle, massimo, `per` ciascuna o insieme, `solo_con_altri`, `se_presenti`). Si applicano alle evidenze secondo la sigla, anche se distribuite in più esercizi, e solo se la prova comprende anche altri argomenti.
 
+## REGOLA-COM-03 · Un aspetto COM una sola volta
+
+Ogni evidenza COM dichiara nella descrizione l'aspetto valutato: unità o cifre, notazione, grafico, figura, formule in lettere e passaggi. Due COM sullo stesso aspetto nello stesso esercizio contano due volte la stessa cosa: blocca. Più COM su aspetti distinti nello stesso esercizio sono un avviso: la regola generale è una COM per esercizio.
+
+## REGOLA-COM-04 · COM non generica
+
+Una descrizione COM senza aspetto concreto («ordine e leggibilità», «chiarezza», «precisione») blocca: indica che cosa si osserva (unità, notazione, grafico, figura, formule in lettere).
+
+## REGOLA-COM-05 · COM globale
+
+Un'evidenza COM con `Intero elaborato` è ammessa solo se il brief dice `com` = `globale separata`, cioè con la conferma esplicita del docente.
+
+## REGOLA-SEQ-02 · Passi della sequenza vettoriale
+
+Negli esercizi con vettori ogni passo di [REGOLA-SEQ-01](#regola-seq-01--sequenza-vettoriale) ha un'evidenza oppure una nota di esclusione («passo N escluso» in `Note utente`). Il controllo avvisa e riconosce i passi dalle parole della descrizione.
+
+## REGOLA-LIV-04 · Livello della scaletta e delle evidenze
+
+Il livello di un punto in scaletta e quello delle sue evidenze non si invertono nell'esercizio: se un punto di livello maggiore ha evidenze in media di livello minore di un punto di livello minore, il controllo avvisa. Ogni livello resta ammesso.
+
+## REGOLA-LIV-05 · Studente soglia
+
+Se il brief chiede la calibrazione (`calibrazione_soglia` = `si`), il controllo simula i punti di tre profili: solo livello 1, livello 1 più metà del livello 2, livelli 1 e 2. Avvisa se il secondo profilo raggiunge già la soglia di sufficienza o se il terzo non la raggiunge. Il peso di un'evidenza A, anche maggiore dell'azione completa, lo decide il docente.
+
 ## REGOLA-COM-01 · Tetto COM per esercizio
 
 Per ogni esercizio, COM non supera il 10% del totale dell'esercizio (`tetto_com_pct`). «Senza grafici e tabelle» vale solo per i grafici e le tabelle costruiti dallo studente: se una COM dell'esercizio li descrive (grafico, tabella, schizzo, disegno, figura) il tetto non si applica; figure e tabelle date dal testo non contano. Deroghe solo per accordo esplicito con il docente.

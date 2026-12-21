@@ -34,6 +34,7 @@ from pathlib import Path
 import sys
 import tempfile
 
+import brief
 import cartelle
 import regole
 import regole_didattiche
@@ -309,7 +310,8 @@ def verifica_regole(path, rows, classe, didattiche=True):
     if (c / "progetto.json").is_file():
         versione = Path(path).stem.removeprefix("registro_")
         recupero = cartelle.progetto(c).get("versioni", {}).get(versione, {}).get("finalita") == "recupero"
-    problemi = regole_didattiche.controlla(rows, recupero) if didattiche else []
+    contesto = brief.verifica(c)["valori"] if cartelle.percorso(c, "brief").is_file() else None
+    problemi = regole_didattiche.controlla(rows, recupero, contesto) if didattiche else []
     if recupero:
         print("Recupero NR/PR/R: quote ordinarie escluse")
     else:
