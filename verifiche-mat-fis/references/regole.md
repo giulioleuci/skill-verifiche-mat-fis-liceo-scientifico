@@ -98,6 +98,18 @@ Il separatore decimale è la virgola (`\num`, `\SI`, `\um`, oppure `2{,}5`): un 
 
 Nel TeX della prova non compaiono titolo, materia o indicazioni di versione nelle intestazioni, né soluzioni o risultati nei commenti.
 
+## REGOLA-TEX-04 · Verbi di comando
+
+Ogni consegna comincia con un verbo del glossario aperto [verbi_comando.json](verbi_comando.json) (verbo, output atteso, indicatore tipico); si estende volta per volta. Un verbo fuori elenco è un avviso, non un errore.
+
+## REGOLA-TEX-05 · Leggibilità delle consegne
+
+L'indice Gulpease del testo senza formule (89 + (300·frasi − 10·lettere)/parole) è almeno `gulpease_min` per anno (1ª 55, 2ª 52, 3ª 48, 4ª 45, 5ª 42): sotto soglia è un avviso. La richiesta ARG non deve essere sempre esplicita nella consegna.
+
+## REGOLA-TEX-06 · Contesti di realtà
+
+I contesti di realtà si usano su richiesta del docente; l'agente può proporli. Checklist: dati plausibili (`calc_fis`), unità, informazioni sufficienti, nessun indizio sulla soluzione, nessun riferimento a persone o luoghi reali.
+
 ## REGOLA-EVI-02 · ID consecutivi
 
 Gli ID delle evidenze sono `E01`, `E02`… consecutivi, nell'ordine delle righe del registro, senza salti. Eliminare o aggiungere un'evidenza rinumera quelle successive solo con `update`.

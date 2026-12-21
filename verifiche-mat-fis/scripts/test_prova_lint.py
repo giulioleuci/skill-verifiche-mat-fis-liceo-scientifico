@@ -26,4 +26,15 @@ assert ("REGOLA-TEX-03", "errore") in regole("testo\n% soluzione: x = 3"), "solu
 assert ("REGOLA-TEX-03", "errore") not in regole("testo\n% soluzione: x = 3", ruolo="correttore")
 assert ("REGOLA-TEX-03", "errore") in {(x["regola"], x["severita"]) for x in pl.controlla("\\firstpageheader{Fisica}{Fila A}{}\n" + PRE + FINE)}, "intestazione con fila"
 assert not [x for x in pl.controlla("\\firstpageheader{}{}{}\n% INTESTAZIONE VUOTA: Divieto di titolo\n" + PRE + FINE) if x["severita"] == "errore"]
+
+# verbi di comando e leggibilità (REGOLA-TEX-04/05): solo avvisi
+t = "\\begin{document}\\begin{parts}\\part Calcola la velocità.\\part Ammira il grafico.\\end{parts}\\end{document}"
+r = {(x["regola"], x["severita"], x["messaggio"]) for x in pl.controlla(t, "prova", 3)}
+assert r == {("REGOLA-TEX-04", "avviso", "verbo di comando fuori elenco: Ammira")}, r
+lungo = "\\begin{document}\\part " + "Il carrello di massa elevata percorre un tratto particolarmente complicato; l'accelerazione dipende dall'inclinazione sufficientemente variabile. " * 8
+assert any(x["regola"] == "REGOLA-TEX-05" and x["severita"] == "avviso" for x in pl.controlla(lungo, "prova", 3))
+assert not any(x["regola"] == "REGOLA-TEX-05" for x in pl.controlla(lungo, "prova", None)), "senza anno nessun controllo"
+corto = "\\begin{document}\\part " + "Calcola la velocità. Il carrello parte da fermo. La massa è nota. " * 6
+assert not any(x["regola"] == "REGOLA-TEX-05" for x in pl.controlla(corto, "prova", 3))
 print("ok")
+

@@ -12,6 +12,7 @@ from pathlib import Path
 
 import brief
 import cartelle
+import regole
 
 ARC = re.compile(r"\\arc(?:sin|sen|cos|tan|tg|ctg|cot)\b|\\arc[a-z]+\b")
 VERSORE = re.compile(r"\\(?:hat|vers|uvec|check)\s*\{?\s*\\?(?:[ijk]|imath|jmath)\b|\\vers\b|\\uvec\b|\\mathbf\{\\hat")
@@ -26,6 +27,21 @@ DECIMALE = re.compile(r"(?<![\w.\\])\d+\.\d+(?![\w.])")
 ARGOMENTI_NUMERICI = re.compile(r"\\(?:um|SI|num|si|ang|qty|ris|SIrange|numrange|includegraphics|vspace\*?|hspace\*?|rule|fbox|parbox|setlength|addtolength|rowcolors|columnsep|rowsep)\b(?:\[[^\]]*\])?(?:\{[^{}]*\}){1,2}")
 AMBIENTI_ESCLUSI = re.compile(r"\\begin\{(tikzpicture|axis|pgfpicture|lstlisting|verbatim)\}.*?\\end\{\1\}", re.S)
 OPZIONI = re.compile(r"\\(?:begin\{[a-z*]+\}|documentclass|usepackage|geometry|usetikzlibrary|pgfplotsset|tikzset|definecolor|newcommand|renewcommand|setlength)\s*(?:\[[^\]]*\])?(?:\{[^{}]*\})*")
+
+
+VERBI = json.loads((Path(__file__).parent.parent / "references" / "verbi_comando.json").read_text(encoding="utf-8"))
+CONSEGNA = re.compile(r"\\(?:part|subpart|subsubpart)\b\s*(?:\[[^\]]*\])?\s*(?:\\textbf\{)?([^\W\d_]+)")
+
+
+def gulpease(testo):
+    """(indice, parole, frasi) del testo senza formule né comandi; None se il testo è troppo breve (meno di 50 parole)."""
+    t = re.sub(r"\$[^$]*\$|\\\[.*?\\\]|\\(?:begin|end)\{[^}]*\}", " ", testo, flags=re.S)
+    t = re.sub(r"\\[a-zA-Z]+\*?(?:\[[^\]]*\])?", " ", t)
+    parole = re.findall(r"[^\W\d_]+", t)
+    frasi = max(1, len(re.findall(r"[.!?]+(?:\s|$)", t)))
+    if len(parole) < 50:
+        return None
+    return 89 + (300 * frasi - 10 * sum(map(len, parole))) / len(parole), len(parole), frasi
 
 
 def _p(regola, severita, riga, messaggio, correzione):
@@ -68,6 +84,13 @@ def controlla(testo, ruolo="prova", anno=None):
         if MODULO.search(r):
             out.append(_p("REGOLA-TEX-01", "errore", n, "modulo con freccia o vettore", "Scrivi il modulo come \\norma{F}."))
     if ruolo == "prova":
+        for n, r in enumerate(pulito.splitlines(), 1):
+            for m in CONSEGNA.finditer(r):
+                if m.group(1).capitalize() not in VERBI and m.group(1)[0].isupper():
+                    out.append(_p("REGOLA-TEX-04", "avviso", n, f"verbo di comando fuori elenco: {m.group(1)}", "Usa un verbo di verbi_comando.json o aggiungilo al glossario."))
+        g = gulpease(pulito)
+        if anno and g and g[0] < regole.valori()["gulpease_min"][str(anno)]:
+            out.append(_p("REGOLA-TEX-05", "avviso", 1, f"indice Gulpease {g[0]:.0f} sotto la soglia {regole.valori()['gulpease_min'][str(anno)]} per la classe {anno}ª", "Accorcia le frasi e semplifica le parole non tecniche."))
         for n, r in enumerate(intero.splitlines(), 1):
             h = INTESTAZIONE.search(_senza_commenti(r))
             if h and FILA.search(h.group(0)):

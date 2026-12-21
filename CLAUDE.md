@@ -44,6 +44,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `figure.md`: grafici e figure per prove e correttori (TikZ, PGFPlots, Inkscape, Matplotlib, schemi di meccanica).
     - `feedback_elaborati.md`: feedback sugli elaborati scansionati, schede qualitative per alunno e fascicolo; nessun punteggio né voto assegnato dall'agente.
     - `quiz.md` per preparazione e stampa, `quiz_scansioni.md` per letture e revisione locale, `quiz_esiti.md` per correzione e distrattori.
+    - `verbi_comando.json`: glossario aperto dei verbi di comando (verbo, output atteso, indicatore tipico), controllato da `prova_lint.py` come avviso.
     - `glossario.md`: termini canonici (esercizio, punto, domanda, livello cognitivo, versione + aggettivo) e sinonimi vietati; `scripts/glossario.py` li controlla.
     - `brief.json`: parametri del brief (tipo, valori, default, stato obbligatorio/da_chiedere/non_chiedere) e approvazioni; `decisioni.md` è la tabella generata da `scripts/brief.py genera`.
     - `regole.json`: fonte unica dei valori e delle regole (ID `REGOLA-<AREA>-NN`); `regole.md` è generato da `scripts/regole.py genera`. Gli altri riferimenti richiamano le regole per ID.
