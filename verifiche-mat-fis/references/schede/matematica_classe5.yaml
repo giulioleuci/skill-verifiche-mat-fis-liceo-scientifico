@@ -1,0 +1,219 @@
+materia: Matematica
+classe: 5
+eta: 18–19 anni
+argomenti:
+- sigla: funzioni_reali
+  nome: Funzioni reali
+  unita:
+  - '9.1'
+  obiettivi_minimi:
+  - Individuare dominio, segno, iniettività, suriettività, biettività, simmetrie, monotonia, periodicità, funzione inversa di una funzione
+  - Determinare la funzione composta di due o più funzioni
+  - Trasformare geometricamente il grafico di una funzione
+  - Funzioni reali di variabile reale
+  - Proprietà delle funzioni
+- sigla: successioni_induzione
+  nome: Successioni e induzione
+  unita:
+  - '9.1'
+  obiettivi_minimi: []
+- sigla: limiti
+  nome: Limiti
+  unita:
+  - '10.1'
+  obiettivi_minimi:
+  - 'Operare con la topologia della retta: intervalli, intorno di un punto, punti isolati e di accumulazione di un insieme'
+  - La topologia della retta
+  - Il limite finito di una funzione per x che tende ad un valore finito e per x che tende ad ad un valore infinito
+  - Il limite infinito di una funzione per x che tende ad un valore finito e per x che tende ad un valore infinito
+  - Primi teoremi sui limiti
+- sigla: limiti_calcolo
+  nome: Calcolo dei limiti
+  unita:
+  - '10.2'
+  obiettivi_minimi:
+  - Calcolare il limite di somme, prodotti, quozienti e potenze di funzioni
+  - Calcolare limiti che si presentano sotto forma indeterminata
+  - Calcolare limiti ricorrendo ai limiti notevoli
+  - Disegnare il grafico probabile di una funzione
+  - Le operazioni sui limiti
+- sigla: continuita_asintoti
+  nome: Continuità e asintoti
+  unita:
+  - '10.2'
+  obiettivi_minimi:
+  - Confrontare infinitesimi e infiniti
+  - Studiare la continuità o discontinuità di una funzione in un punto
+  - Calcolare gli asintoti di una funzione
+  - Gli infinitesimi, gli infiniti e il loro confronto
+  - Le funzioni continue
+- sigla: derivata_definizione
+  nome: Definizione di derivata
+  unita:
+  - '11.1'
+  obiettivi_minimi:
+  - Calcolare la derivata di una funzione mediante la definizione
+  - Applicare le derivate alla fisica
+  - La derivata di una funzione
+  - La continuità e la derivabilità
+  - La derivata di una funzione composta
+- sigla: derivate_calcolo
+  nome: Calcolo di derivate
+  unita:
+  - '11.1'
+  obiettivi_minimi:
+  - Calcolare la retta tangente al grafico di una funzione
+  - Calcolare la derivata di una funzione mediante le derivate fondamentali e le regole di derivazione
+  - Calcolare le derivate di ordine superiore
+  - Le derivate fondamentali
+  - I teoremi sul calcolo delle derivate
+- sigla: differenziale
+  nome: Differenziale
+  unita:
+  - '11.1'
+  obiettivi_minimi:
+  - La retta tangente al grafico di una funzione
+- sigla: teoremi_calcolo_diff
+  nome: Teoremi del calcolo differenziale
+  unita:
+  - '11.2'
+  obiettivi_minimi:
+  - Applicare il teorema di Rolle
+  - Applicare il teorema di De L’Hopital
+  - Il teorema di Lagrange
+  - Il teorema di De L’Hopital
+- sigla: teorema_cauchy
+  nome: Teorema di Cauchy
+  unita:
+  - '11.2'
+  obiettivi_minimi:
+  - Applicare il teorema di Lagrange
+  - Il teorema di Rolle
+  - Le conseguenze del teorema di Lagrange
+- sigla: max_min_flessi
+  nome: Massimi, minimi e flessi
+  unita:
+  - '11.3'
+  obiettivi_minimi:
+  - Determinare i massimi, i minimi e i flessi orizzontali mediante la derivata prima
+  - Le definizioni di massimo, di minimo e di flesso
+  - Massimi, minimi, flessi a tangente orizzontale e derivata prima
+- sigla: problemi_max_min
+  nome: Problemi di massimo e minimo
+  unita:
+  - '11.3'
+  obiettivi_minimi:
+  - Risolvere i problemi di massimo e di minimo
+  - I problemi di massimo e di minimo
+- sigla: max_min_derivate_succ
+  nome: Estremi e flessi con derivate successive
+  unita:
+  - '11.3'
+  obiettivi_minimi:
+  - Determinare i flessi mediante la derivata seconda
+  - Flessi e derivata seconda
+- sigla: studio_funzione
+  nome: Studio di funzione
+  unita:
+  - '11.4'
+  obiettivi_minimi:
+  - Studiare una funzione e tracciare il suo grafico
+  - Passare dal grafico di una funzione a quello della sua derivata e viceversa
+  - Risolvere equazioni e disequazioni per via grafica
+  - Risolvere i problemi con le funzioni
+  - Lo studio di una funzione
+- sigla: risoluzione_approssimata
+  nome: Risoluzione approssimata di equazioni
+  unita:
+  - '11.2'
+  obiettivi_minimi: []
+- sigla: integrali_indef_calcolo
+  nome: Integrali indefiniti
+  unita:
+  - '12.1'
+  obiettivi_minimi:
+  - Calcolare gli integrali indefiniti di funzioni mediante gli integrali immediati e le proprietà di linearità
+  - Calcolare un integrale indefinito con il metodo di sostituzione o di integrazione per parti
+  - Calcolare l’integrale indefinito di funzioni razionali fratte
+  - L’integrale indefinito e le sue proprietà
+  - Gli integrali indefiniti immediati
+- sigla: integrale_definito
+  nome: Integrale definito e impropri
+  unita:
+  - '12.2'
+  obiettivi_minimi:
+  - Calcolare il valor medio di una funzione
+  - Calcolare gli integrali impropri
+  - L’integrale definito e le sue proprietà
+  - Gli integrali impropri
+- sigla: volumi_solidi
+  nome: Volumi dei solidi
+  unita:
+  - '12.2'
+  obiettivi_minimi:
+  - Calcolare l’area di superfici piane
+  - Il calcolo delle aree
+- sigla: integrazione_numerica
+  nome: Integrazione numerica
+  unita:
+  - '12.2'
+  obiettivi_minimi:
+  - Operare con la funzione integrale e la sua derivata
+  - Applicare gli integrali alla fisica
+  - Il teorema fondamentale del calcolo integrale
+  - Applicazioni degli integrali alla fisica
+- sigla: eq_diff
+  nome: Equazioni differenziali
+  unita:
+  - '13.1'
+  obiettivi_minimi: []
+- sigla: var_casuali_discrete
+  nome: Variabili casuali discrete
+  unita:
+  - '14.1'
+  obiettivi_minimi:
+  - Studiare variabili casuali che hanno distribuzione uniforme discreta, binomiale o di Poisson
+  - Standardizzare una variabile casuale
+  - Studiare variabili casuali continue che hanno distribuzione uniforme continua o normale
+  - Le variabili casuali continue
+- sigla: distribuzioni_notevoli
+  nome: Distribuzioni di probabilità notevoli
+  unita:
+  - '14.1'
+  obiettivi_minimi: []
+aspettative:
+- ambito: Pesi orientativi
+  indicatore: ANA / SVI / ARG / COM
+  testo: 'Usa come riferimento su 1000: ANA 350, SVI 400, ARG 100, COM 150. Tara i pesi sul numero di calcoli; in una verifica di solo calcolo ARG può essere quasi nullo o nullo.'
+- ambito: Rigore
+  indicatore: ARG
+  testo: Non aggiunge un requisito generale di rigore oltre ai punti pertinenti al problema e ai criteri specifici del contenuto.
+- ambito: Notazione degli insiemi soluzione
+  indicatore: COM
+  testo: Vale [REGOLA-NOT-01](../regole.md#regola-not-01--notazione-degli-insiemi-soluzione).
+nota_aspettative: Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scale e vettori in modo comprensibile. Indica la convenzione angolare ed esprime gli angoli in radianti.
+criteri:
+- ambito: Verifica dei limiti
+  indicatore: ANA / SVI
+  testo: Non esegue la verifica mediante definizione se il docente non la richiede esplicitamente.
+- ambito: Calcolo dei limiti e continuità
+  indicatore: ARG / COM
+  testo: Per ARG basta cerchiare i limiti notevoli riconosciuti, scrivere H per de l’Hôpital o GI per gerarchia degli infiniti. Accetta l’aritmetizzazione parziale dell’infinito solo come scrittura di comportamento limite. Non accetta infinito senza segno.
+- ambito: Derivate
+  indicatore: SVI
+  testo: Dà più peso al calcolo effettivo e alla semplificazione in una forma compatta.
+- ambito: Teoremi del calcolo differenziale
+  indicatore: ANA / SVI / ARG
+  testo: Elenca le ipotesi in ANA, svolge i calcoli per verificarle in SVI e dichiara in ARG se risultano verificate.
+- ambito: Massimi, minimi, flessi e ottimizzazione
+  indicatore: ANA / SVI / ARG
+  testo: 'Punti stazionari: sapere che si devono usare le derivate e porle $=0$ è ANA, calcoli SVI. Monotonia: sapere che si devono usare le derivate e studiarne il segno è ANA, calcoli SVI; rappresentare graficamente in uno stesso grafico con $+/- /0$ i segni della derivata prima e con frecce e scritte $\max/\min/\text{flesso}$ è ANA. Concavità e flessi sono analoghi: derivata seconda $=0$ per candidati flessi è ANA, calcoli SVI; studio del segno della derivata seconda è ANA, calcoli SVI; sintesi grafica con segni $+/- /0$, concavità e scritte flesso è ANA.'
+- ambito: Studio di funzione
+  indicatore: ANA / SVI / ARG / COM
+  testo: 'Valuta soprattutto la coerenza interna tra risultati e grafici. Ripartizione delle evidenze: 1. Dominio: impostare TUTTE le condizioni (anche quelle ridondanti) è ANA; calcoli SVI; rappresentarlo sul piano cartesiano è COM (indicando i punti esclusi con crocetta `x` sull''asse x); mostrare il risultato anche come unione di intervalli è COM (solo in quinta). 2. Segno e intersezioni assi: impostare equazioni, disequazioni e sistemi è ANA (peso ridotto/vale poco); calcoli SVI; rappresentazione sul piano cartesiano COM. 3. Punti stazionari: derivate e porle $=0$ è ANA, calcoli SVI. 4. Monotonia: studio segno derivata prima è ANA, calcoli SVI, sintesi grafica con segni $+/- /0$, frecce e $\max/\min/\text{flesso}$ è ANA. 5. Concavità e flessi: analoghi a stazionari e monotonia con derivata seconda (riconoscimento/condizioni ANA, calcoli SVI, grafico segni/concavità/flessi ANA). 6. Grafico complessivo cartesiano in COM coerente con tutti gli elementi calcolati. ARG previsto se si chiede interpretazione o giustificazione specifica.'
+- ambito: Integrali indefiniti
+  indicatore: ANA / SVI / ARG / COM
+  testo: Determina pesi e dettaglio in base all’integrale specifico, senza una ripartizione fissa.
+- ambito: Integrali definiti e impropri
+  indicatore: ANA / SVI
+  testo: Dà più importanza alla scelta degli intervalli e del segno rispetto al metodo e ai calcoli.

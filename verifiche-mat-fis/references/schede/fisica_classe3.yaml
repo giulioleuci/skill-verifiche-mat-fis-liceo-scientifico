@@ -1,0 +1,224 @@
+materia: Fisica
+classe: 3
+eta: 16–17 anni
+premessa:
+- Nel moto parabolico parti dalle leggi orarie e delle velocità. Ricava altezza massima e gittata senza formule preconfezionate.
+argomenti:
+- sigla: vettori_cinematica_1d
+  nome: Vettori e cinematica unidimensionale
+  unita:
+  - 0.A
+  obiettivi_minimi:
+  - Comporre e scomporre vettori per via grafica e per via analitica.
+  - Vettori e operazioni con i vettori
+  - Cinematica unidimensionale
+  - Grandezze cinematiche angolari
+- sigla: moto_parabolico
+  nome: Moto parabolico
+  unita:
+  - 0.A
+  obiettivi_minimi:
+  - Descrivere un moto rettilineo rispetto a un dato sistema di riferimento.
+  - Applicare le equazioni del moto rettilineo uniforme e del moto rettilineo uniformemente accelerato.
+  - Moto parabolico dei gravi
+- sigla: moti_circolari
+  nome: Moti circolari
+  unita:
+  - 0.A
+  obiettivi_minimi:
+  - Applicare le leggi del moto circolare uniforme.
+  - Cinematica dei moti in più dimensioni
+  - Cinematica dei moti circolari
+- sigla: principi_dinamica
+  nome: Principi della dinamica
+  unita:
+  - 0.B
+  obiettivi_minimi:
+  - Principi della dinamica
+- sigla: lavoro_energia_def
+  nome: Lavoro, energia e potenza
+  unita:
+  - 0.B
+  obiettivi_minimi:
+  - Definizione di lavoro per forze di intensità costante e intensità variabile
+  - Definizione di energia potenziale
+  - Teorema lavoro energia
+  - La potenza
+- sigla: lavoro_traiettorie_generiche
+  nome: Lavoro lungo traiettorie generiche
+  unita:
+  - 0.B
+  obiettivi_minimi:
+  - Dal lavoro alle forze conservative
+- sigla: conservazione_energia_mecc
+  nome: Conservazione dell'energia meccanica
+  unita:
+  - 0.B
+  obiettivi_minimi:
+  - Definizione di energia cinetica
+  - Teorema dell’energia cinetica
+  - Teorema di conservazione dell’energia meccanica
+- sigla: relativita_galileiana
+  nome: Relatività galileiana
+  unita:
+  - '1.1'
+  obiettivi_minimi:
+  - Composizione di spostamenti, velocità e accelerazioni
+  - Principio di relatività classico
+  - Trasformazioni galileiane
+- sigla: sistemi_non_inerziali
+  nome: Sistemi non inerziali
+  unita:
+  - '1.1'
+  obiettivi_minimi:
+  - Definizione di sistema di riferimento inerziale
+- sigla: impulso_momento_angolare
+  nome: Impulso, quantità di moto e momento angolare
+  unita:
+  - '1.2'
+  obiettivi_minimi:
+  - Definizione di impulso di una forza costante e variabile
+  - Definizione di quantità di moto
+  - Definizione di momento di un vettore rispetto a un polo
+  - Definizione di momento di una forza e momento angolare
+- sigla: teorema_impulso
+  nome: Teorema dell'impulso
+  unita:
+  - '1.2'
+  obiettivi_minimi: []
+- sigla: urti_qdm
+  nome: Urti e conservazione della quantità di moto
+  unita:
+  - '1.3'
+  obiettivi_minimi:
+  - Principio di conservazione della quantità di moto totale di un sistema isolato
+  - Gli urti tra punti materiali
+- sigla: centro_massa
+  nome: Centro di massa
+  unita:
+  - '1.3'
+  obiettivi_minimi:
+  - Urti centrali elastici e anelastici
+- sigla: dinamica_rotazionale
+  nome: Dinamica del corpo rigido
+  unita:
+  - '1.4'
+  obiettivi_minimi:
+  - Momento di inerzia e momento angolare di un punto materiale e di un corpo esteso
+  - Le leggi della dinamica per un corpo rigido
+  - Dinamica rotazionale di un corpo rigido intorno a un asse fisso
+  - Energia cinetica di un corpo rigido
+- sigla: huygens_rotolamento
+  nome: Huygens-Steiner e rotolamento
+  unita:
+  - '1.4'
+  obiettivi_minimi:
+  - Principio di conservazione del momento angolare
+- sigla: gravitazione
+  nome: Gravitazione universale
+  unita:
+  - '1.5'
+  obiettivi_minimi: []
+- sigla: energia_gravitazionale
+  nome: Energia gravitazionale e orbite
+  unita:
+  - '1.5'
+  obiettivi_minimi: []
+- sigla: dinamica_fluidi
+  nome: Dinamica dei fluidi
+  unita:
+  - '1.6'
+  obiettivi_minimi: []
+- sigla: leggi_gas
+  nome: Leggi dei gas
+  unita:
+  - '2.1'
+  obiettivi_minimi: []
+- sigla: lavoro_termodinamico
+  nome: Lavoro termodinamico
+  unita:
+  - '2.2'
+  obiettivi_minimi: []
+- sigla: primo_principio
+  nome: Primo principio della termodinamica
+  unita:
+  - '2.2'
+  obiettivi_minimi: []
+- sigla: macchine_termiche
+  nome: Macchine termiche e secondo principio
+  unita:
+  - '2.3'
+  obiettivi_minimi: []
+- sigla: entropia
+  nome: Entropia
+  unita:
+  - '2.3'
+  obiettivi_minimi: []
+- sigla: teoria_cinetica
+  nome: Teoria cinetica dei gas
+  unita:
+  - '2.4'
+  obiettivi_minimi: []
+- sigla: maxwell_gas_reali
+  nome: Maxwell-Boltzmann e gas reali
+  unita:
+  - '2.4'
+  obiettivi_minimi: []
+- sigla: lab3_analisi_regressione
+  nome: Analisi dei dati e regressione lineare
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab3_errori_sist_casuali
+  nome: Errori sistematici e casuali e loro discussione
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab3_relazione
+  nome: 'Relazione scientifica: documentazione, analisi, conclusioni'
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab3_meccanica_recupero
+  nome: Esperienze di meccanica del primo biennio non ancora svolte
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab3_cons_qdm
+  nome: Verifica della conservazione della quantità di moto con la rotaia a cuscino d'aria
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab3_leggi_gas
+  nome: Verifica delle leggi di Boyle-Mariotte, Charles, Gay-Lussac
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab3_calore_lavoro
+  nome: Verifica dell'equivalenza tra calore e lavoro
+  laboratorio: true
+  obiettivi_minimi: []
+aspettative:
+- ambito: Plausibilità
+  indicatore: ARG
+  testo: Dà maggiore rilievo alla plausibilità della grandezza ricavata quando il confronto nel contesto è evidente.
+- ambito: Unità intermedie
+  indicatore: COM
+  testo: In fisica, in terza, dà maggiore peso alle unità nei passaggi intermedi.
+nota_aspettative: Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scale e vettori in modo comprensibile. Esprime le soluzioni con disuguaglianze e simboli logici.
+criteri:
+- ambito: Vettori e leggi del moto
+  indicatore: ANA / SVI / COM
+  testo: 'Applica la sequenza dei problemi vettoriali: situazione COM (se non fornita), rappresentazione vettori velocità/accelerazione COM (proporzionale a quanto richiesto/fornito), riferimento ANA, scomposizione sugli assi COM, equazioni per asse con vettori in ANA e segni algebrici in SVI, risoluzione SVI.'
+- ambito: Dinamica, lavoro ed energia
+  indicatore: ANA / SVI / ARG / COM
+  testo: 'In dinamica segue i 7 passaggi vettoriali: situazione COM, vettori forza COM, riferimento ANA, scomposizione COM, equazioni $F=ma$ per asse con vettori corretti ANA e segni algebrici giusti SVI, risoluzione SVI, eventuale interpretazione fisica in ARG (es. segno dell''accelerazione).'
+- ambito: Sistemi di riferimento
+  indicatore: ANA / COM
+  testo: 'In COM presenta una tabella con S (terra), S′ (ciclista) e P (oggetto in studio). In ANA parte dalla legge vettoriale $\vec v''=\vec v-\vec V$ e, usando la tabella, la riscrive con i pedici corretti; elimina quindi apici e lettere maiuscole generiche. La tabella corretta è l''elemento fondamentale della valutazione COM: la sua presenza porta almeno al livello base.'
+- ambito: Impulso, quantità di moto e urti
+  indicatore: ANA / SVI / ARG / COM
+  testo: 'Nei problemi con quantità di moto applica i passaggi vettoriali: disegna la situazione e tutti i vettori $\vec{p}$ o $\vec{v}$ in COM (peso proporzionale a quanti elementi disegnare/forniti), sceglie il riferimento in ANA, scompone lungo gli assi in COM, imposta le equazioni di conservazione per asse con vettori corretti in ANA e segni giusti in SVI, risolve in SVI e interpreta i risultati in ARG.'
+- ambito: Dinamica del corpo rigido e rotazioni
+  indicatore: ANA / SVI / ARG / COM
+  testo: Sceglie il sistema di riferimento per le rotazioni lungo un asse perpendicolare al foglio tracciando una freccetta ruotata in verso orario o antiorario con indicazione $+/-$ del verso positivo o negativo (ANA). Applica la sequenza vettoriale ([REGOLA-SEQ-01](../regole.md#regola-seq-01--sequenza-vettoriale)) per forze e momenti (rappresentazione COM, scomposizione COM, equazioni per asse con vettori/bracci ANA e segni giusti SVI, risoluzione SVI, interpretazione ARG). Momenti d'inerzia usati come forniti salvo Huygens-Steiner.
+- ambito: Gravitazione
+  indicatore: SVI
+  testo: Applica i criteri della meccanica e dà particolare peso al calcolo con potenze di dieci. Separa coefficienti e potenze e, quando serve, porta i termini alla stessa potenza di dieci.
+- ambito: Leggi dei gas
+  indicatore: ANA / SVI
+  testo: Dà più peso al riconoscimento delle leggi che ai calcoli.

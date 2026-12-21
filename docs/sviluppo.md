@@ -5,7 +5,7 @@ Per chi modifica la skill. Il sorgente unico è `verifiche-mat-fis/`; tutto il r
 ## 1. Ambiente
 
 ```sh
-python3 -m pip install -r verifiche-mat-fis/requirements.txt    # odfpy, openpyxl (lettura XLSX), opencv-python-headless, numpy, sympy
+python3 -m pip install -r verifiche-mat-fis/requirements.txt    # pyyaml, odfpy, openpyxl (lettura XLSX), opencv-python-headless, numpy, sympy
 ```
 
 Per gli esempi servono anche `Pillow`, `pdflatex`, `pdftoppm`, `pdfinfo`; `soffice` è facoltativo, Inkscape serve per l'illustrazione vettoriale dell'esempio di fisica. Per compilare i correttori e le prove in locale: `latexmk`, `pdftotext`. Pacchetti LaTeX: `exam`, `newpxtext`, `newpxmath`, `siunitx`, `physics`, `tcolorbox`, `tikz`, `pgfplots`, `qrcode`, `pdfpages`. Il codice è scritto e testato solo su Linux.
@@ -23,6 +23,7 @@ python3 verifiche-mat-fis/scripts/test_calcoli.py
 python3 verifiche-mat-fis/scripts/test_tabelle.py
 python3 verifiche-mat-fis/scripts/test_glossario.py
 python3 verifiche-mat-fis/scripts/test_regole.py
+python3 verifiche-mat-fis/scripts/test_schede.py
 ```
 Cosa verifica ciascuno: [script.md §Test](script.md#test). I test usano alunni fittizi.
 

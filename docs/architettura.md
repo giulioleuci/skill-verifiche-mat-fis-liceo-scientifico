@@ -10,7 +10,7 @@ La skill è organizzata a livelli. L'agente carica solo quello che serve alla fa
 |---|---|---|
 | Ingresso | `verifiche-mat-fis/SKILL.md` | Descrizione per l'agente, tabella comando → prima lettura, vincoli comuni (cartelle, approvazioni, evidenze, calcoli, figure, privacy, valutazione, consegna). |
 | Guide operative | `verifiche-mat-fis/references/*.md` | Procedure per fase: generazione, correttore, quiz, correzione, statistiche, registro online, calcoli, LaTeX, figure, supporti, progetto, cartelle. Si aprono solo le sezioni del comando in corso. |
-| Criteri e schede | `references/criteri_disciplinari.md`, `references/griglia_valutazione.md`, `references/schede/` | Contenuto disciplinare: indicatori, livelli, difficoltà del calcolo, griglie, argomenti per materia e anno. |
+| Criteri e schede | `references/criteri_disciplinari.md`, `references/griglia_valutazione.md`, `references/schede/` (YAML + `.md` generati) | Contenuto disciplinare: indicatori, livelli, difficoltà del calcolo, griglie, argomenti per materia e anno. |
 | Script | `verifiche-mat-fis/scripts/` | Utility Python deterministiche: registro, correttore, compilazione, quiz, statistiche, calcoli, cartelle, progetto. Nessuna valutazione di elaborati. |
 | Template | `verifiche-mat-fis/assets/` | Modelli LaTeX canonici, frammenti di figure, editor del browser per i quiz. |
 | Esempi | `esempi/` | Flussi completi con alunni fittizi, rigenerati dagli script reali. Non fanno parte della skill installata. |
@@ -27,7 +27,7 @@ crea-distribution.py                        distribuzioni web per Claude, ChatGP
 esempio.csv                                 esempio del CSV di un registro online (dati fittizi)
 verifiche-mat-fis/                          sorgente unico della skill
   SKILL.md
-  requirements.txt                          odfpy, openpyxl, opencv-python-headless, numpy, sympy
+  requirements.txt                          pyyaml, odfpy, openpyxl, opencv-python-headless, numpy, sympy
   references/                               guide operative (sezione 3)
     schede/                                 argomenti per materia e anno: matematica_classe1-5.md, fisica_classe1-5.md
   assets/                                   template e frammenti (sezione 5)

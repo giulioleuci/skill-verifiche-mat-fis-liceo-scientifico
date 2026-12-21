@@ -1,35 +1,37 @@
 # Matematica: classe 5
 
+<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
+
 Età indicativa: 18–19 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| ID | Sigla | Argomento |
-|---:|---|---|
-| 95 | funzioni_reali | Funzioni reali |
-| 96 | successioni_induzione | Successioni e induzione |
-| 97 | limiti | Limiti |
-| 98 | limiti_calcolo | Calcolo dei limiti |
-| 99 | continuita_asintoti | Continuità e asintoti |
-| 100 | derivata_definizione | Definizione di derivata |
-| 101 | derivate_calcolo | Calcolo di derivate |
-| 102 | differenziale | Differenziale |
-| 103 | teoremi_calcolo_diff | Teoremi del calcolo differenziale |
-| 104 | teorema_cauchy | Teorema di Cauchy |
-| 105 | max_min_flessi | Massimi, minimi e flessi |
-| 106 | problemi_max_min | Problemi di massimo e minimo |
-| 107 | max_min_derivate_succ | Estremi e flessi con derivate successive |
-| 108 | studio_funzione | Studio di funzione |
-| 109 | risoluzione_approssimata | Risoluzione approssimata di equazioni |
-| 110 | integrali_indef_calcolo | Integrali indefiniti |
-| 111 | integrale_definito | Integrale definito e impropri |
-| 112 | volumi_solidi | Volumi dei solidi |
-| 113 | integrazione_numerica | Integrazione numerica |
-| 114 | eq_diff | Equazioni differenziali |
-| 115 | var_casuali_discrete | Variabili casuali discrete |
-| 116 | distribuzioni_notevoli | Distribuzioni di probabilità notevoli |
+| Sigla | Argomento |
+|---|---|
+| funzioni_reali | Funzioni reali |
+| successioni_induzione | Successioni e induzione |
+| limiti | Limiti |
+| limiti_calcolo | Calcolo dei limiti |
+| continuita_asintoti | Continuità e asintoti |
+| derivata_definizione | Definizione di derivata |
+| derivate_calcolo | Calcolo di derivate |
+| differenziale | Differenziale |
+| teoremi_calcolo_diff | Teoremi del calcolo differenziale |
+| teorema_cauchy | Teorema di Cauchy |
+| max_min_flessi | Massimi, minimi e flessi |
+| problemi_max_min | Problemi di massimo e minimo |
+| max_min_derivate_succ | Estremi e flessi con derivate successive |
+| studio_funzione | Studio di funzione |
+| risoluzione_approssimata | Risoluzione approssimata di equazioni |
+| integrali_indef_calcolo | Integrali indefiniti |
+| integrale_definito | Integrale definito e impropri |
+| volumi_solidi | Volumi dei solidi |
+| integrazione_numerica | Integrazione numerica |
+| eq_diff | Equazioni differenziali |
+| var_casuali_discrete | Variabili casuali discrete |
+| distribuzioni_notevoli | Distribuzioni di probabilità notevoli |
 
 ## Aspettative della classe
 
@@ -53,3 +55,95 @@ Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scal
 | Studio di funzione | ANA / SVI / ARG / COM | Valuta soprattutto la coerenza interna tra risultati e grafici. Ripartizione delle evidenze: 1. Dominio: impostare TUTTE le condizioni (anche quelle ridondanti) è ANA; calcoli SVI; rappresentarlo sul piano cartesiano è COM (indicando i punti esclusi con crocetta `x` sull'asse x); mostrare il risultato anche come unione di intervalli è COM (solo in quinta). 2. Segno e intersezioni assi: impostare equazioni, disequazioni e sistemi è ANA (peso ridotto/vale poco); calcoli SVI; rappresentazione sul piano cartesiano COM. 3. Punti stazionari: derivate e porle $=0$ è ANA, calcoli SVI. 4. Monotonia: studio segno derivata prima è ANA, calcoli SVI, sintesi grafica con segni $+/- /0$, frecce e $\max/\min/\text{flesso}$ è ANA. 5. Concavità e flessi: analoghi a stazionari e monotonia con derivata seconda (riconoscimento/condizioni ANA, calcoli SVI, grafico segni/concavità/flessi ANA). 6. Grafico complessivo cartesiano in COM coerente con tutti gli elementi calcolati. ARG previsto se si chiede interpretazione o giustificazione specifica. |
 | Integrali indefiniti | ANA / SVI / ARG / COM | Determina pesi e dettaglio in base all’integrale specifico, senza una ripartizione fissa. |
 | Integrali definiti e impropri | ANA / SVI | Dà più importanza alla scelta degli intervalli e del segno rispetto al metodo e ai calcoli. |
+
+## Obiettivi minimi
+
+Dal programma del dipartimento (voci contrassegnate con asterisco); da rivedere con il docente.
+
+- **Funzioni reali** (`funzioni_reali`)
+  - Individuare dominio, segno, iniettività, suriettività, biettività, simmetrie, monotonia, periodicità, funzione inversa di una funzione
+  - Determinare la funzione composta di due o più funzioni
+  - Trasformare geometricamente il grafico di una funzione
+  - Funzioni reali di variabile reale
+  - Proprietà delle funzioni
+- **Limiti** (`limiti`)
+  - Operare con la topologia della retta: intervalli, intorno di un punto, punti isolati e di accumulazione di un insieme
+  - La topologia della retta
+  - Il limite finito di una funzione per x che tende ad un valore finito e per x che tende ad ad un valore infinito
+  - Il limite infinito di una funzione per x che tende ad un valore finito e per x che tende ad un valore infinito
+  - Primi teoremi sui limiti
+- **Calcolo dei limiti** (`limiti_calcolo`)
+  - Calcolare il limite di somme, prodotti, quozienti e potenze di funzioni
+  - Calcolare limiti che si presentano sotto forma indeterminata
+  - Calcolare limiti ricorrendo ai limiti notevoli
+  - Disegnare il grafico probabile di una funzione
+  - Le operazioni sui limiti
+- **Continuità e asintoti** (`continuita_asintoti`)
+  - Confrontare infinitesimi e infiniti
+  - Studiare la continuità o discontinuità di una funzione in un punto
+  - Calcolare gli asintoti di una funzione
+  - Gli infinitesimi, gli infiniti e il loro confronto
+  - Le funzioni continue
+- **Definizione di derivata** (`derivata_definizione`)
+  - Calcolare la derivata di una funzione mediante la definizione
+  - Applicare le derivate alla fisica
+  - La derivata di una funzione
+  - La continuità e la derivabilità
+  - La derivata di una funzione composta
+- **Calcolo di derivate** (`derivate_calcolo`)
+  - Calcolare la retta tangente al grafico di una funzione
+  - Calcolare la derivata di una funzione mediante le derivate fondamentali e le regole di derivazione
+  - Calcolare le derivate di ordine superiore
+  - Le derivate fondamentali
+  - I teoremi sul calcolo delle derivate
+- **Differenziale** (`differenziale`)
+  - La retta tangente al grafico di una funzione
+- **Teoremi del calcolo differenziale** (`teoremi_calcolo_diff`)
+  - Applicare il teorema di Rolle
+  - Applicare il teorema di De L’Hopital
+  - Il teorema di Lagrange
+  - Il teorema di De L’Hopital
+- **Teorema di Cauchy** (`teorema_cauchy`)
+  - Applicare il teorema di Lagrange
+  - Il teorema di Rolle
+  - Le conseguenze del teorema di Lagrange
+- **Massimi, minimi e flessi** (`max_min_flessi`)
+  - Determinare i massimi, i minimi e i flessi orizzontali mediante la derivata prima
+  - Le definizioni di massimo, di minimo e di flesso
+  - Massimi, minimi, flessi a tangente orizzontale e derivata prima
+- **Problemi di massimo e minimo** (`problemi_max_min`)
+  - Risolvere i problemi di massimo e di minimo
+  - I problemi di massimo e di minimo
+- **Estremi e flessi con derivate successive** (`max_min_derivate_succ`)
+  - Determinare i flessi mediante la derivata seconda
+  - Flessi e derivata seconda
+- **Studio di funzione** (`studio_funzione`)
+  - Studiare una funzione e tracciare il suo grafico
+  - Passare dal grafico di una funzione a quello della sua derivata e viceversa
+  - Risolvere equazioni e disequazioni per via grafica
+  - Risolvere i problemi con le funzioni
+  - Lo studio di una funzione
+- **Integrali indefiniti** (`integrali_indef_calcolo`)
+  - Calcolare gli integrali indefiniti di funzioni mediante gli integrali immediati e le proprietà di linearità
+  - Calcolare un integrale indefinito con il metodo di sostituzione o di integrazione per parti
+  - Calcolare l’integrale indefinito di funzioni razionali fratte
+  - L’integrale indefinito e le sue proprietà
+  - Gli integrali indefiniti immediati
+- **Integrale definito e impropri** (`integrale_definito`)
+  - Calcolare il valor medio di una funzione
+  - Calcolare gli integrali impropri
+  - L’integrale definito e le sue proprietà
+  - Gli integrali impropri
+- **Volumi dei solidi** (`volumi_solidi`)
+  - Calcolare l’area di superfici piane
+  - Il calcolo delle aree
+- **Integrazione numerica** (`integrazione_numerica`)
+  - Operare con la funzione integrale e la sua derivata
+  - Applicare gli integrali alla fisica
+  - Il teorema fondamentale del calcolo integrale
+  - Applicazioni degli integrali alla fisica
+- **Variabili casuali discrete** (`var_casuali_discrete`)
+  - Studiare variabili casuali che hanno distribuzione uniforme discreta, binomiale o di Poisson
+  - Standardizzare una variabile casuale
+  - Studiare variabili casuali continue che hanno distribuzione uniforme continua o normale
+  - Le variabili casuali continue

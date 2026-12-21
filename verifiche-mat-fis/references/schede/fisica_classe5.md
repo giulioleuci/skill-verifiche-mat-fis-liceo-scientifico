@@ -1,45 +1,47 @@
 # Fisica: classe 5
 
+<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
+
 Età indicativa: 18–19 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri. Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| ID | Sigla | Argomento |
-|---:|---|---|
-| 73 | induzione_elettromagnetica | Induzione elettromagnetica |
-| 74 | autoinduzione_energia | Autoinduzione ed energia magnetica |
-| 75 | corrente_alternata | Corrente alternata e trasformatore |
-| 76 | circuiti_rlc_lc | Circuiti RLC e LC |
-| 77 | maxwell_onde_em | Equazioni di Maxwell e onde elettromagnetiche |
-| 78 | spettro_em | Spettro elettromagnetico |
-| 79 | relativita_tempo_spazio | Relatività del tempo e dello spazio |
-| 80 | doppler_relativistico | Effetto Doppler relativistico |
-| 81 | spaziotempo_velocita | Spazio-tempo e composizione delle velocità |
-| 82 | dinamica_relativistica | Dinamica relativistica |
-| 83 | corpo_nero_fotoni | Corpo nero e fotoni |
-| 84 | modelli_atomici_bohr | Modelli atomici e modello di Bohr |
-| 85 | esperimenti_atomici | Esperimenti di Millikan e Franck-Hertz |
-| 86 | indeterminazione_sovrapposizione | Indeterminazione e sovrapposizione |
-| 87 | dualismo_onda_corpuscolo | Dualismo onda-corpuscolo |
-| 88 | atomo_quantistico_laser | Atomo quantistico e laser |
-| 89 | decadimento_fissione_fusione | Decadimento, fissione e fusione |
-| 90 | nuclei_radioattivita | Nuclei, radioattività e dosimetria |
-| 91 | stato_solido_particelle | Stato solido, particelle e unificazione |
-| 92 | relativita_generale_cosmo | Relatività generale e cosmologia |
+| Sigla | Argomento |
+|---|---|
+| induzione_elettromagnetica | Induzione elettromagnetica |
+| autoinduzione_energia | Autoinduzione ed energia magnetica |
+| corrente_alternata | Corrente alternata e trasformatore |
+| circuiti_rlc_lc | Circuiti RLC e LC |
+| maxwell_onde_em | Equazioni di Maxwell e onde elettromagnetiche |
+| spettro_em | Spettro elettromagnetico |
+| relativita_tempo_spazio | Relatività del tempo e dello spazio |
+| doppler_relativistico | Effetto Doppler relativistico |
+| spaziotempo_velocita | Spazio-tempo e composizione delle velocità |
+| dinamica_relativistica | Dinamica relativistica |
+| corpo_nero_fotoni | Corpo nero e fotoni |
+| modelli_atomici_bohr | Modelli atomici e modello di Bohr |
+| esperimenti_atomici | Esperimenti di Millikan e Franck-Hertz |
+| indeterminazione_sovrapposizione | Indeterminazione e sovrapposizione |
+| dualismo_onda_corpuscolo | Dualismo onda-corpuscolo |
+| atomo_quantistico_laser | Atomo quantistico e laser |
+| decadimento_fissione_fusione | Decadimento, fissione e fusione |
+| nuclei_radioattivita | Nuclei, radioattività e dosimetria |
+| stato_solido_particelle | Stato solido, particelle e unificazione |
+| relativita_generale_cosmo | Relatività generale e cosmologia |
 
 ### Laboratorio
 
-| ID | Sigla | Argomento |
-|---:|---|---|
-| 52 | lab5_analisi_dati | Analisi dei dati, incertezze e grafici |
-| 53 | lab5_compatibilita_modello | Confronto modello teorico-dati e discussione delle discrepanze |
-| 54 | lab5_relazione | Relazione scientifica: documentazione, analisi, conclusioni |
-| 55 | lab5_induzione | Osservazioni sul fenomeno dell'induzione elettromagnetica |
-| 56 | lab5_elettroni_qual | Determinazione qualitativa delle caratteristiche degli elettroni |
-| 57 | lab5_righe_spettrali | Verifica delle leggi sulle righe spettrali |
-| 58 | lab5_carica_massa | Misura del rapporto carica/massa dell'elettrone |
+| Sigla | Argomento |
+|---|---|
+| lab5_analisi_dati | Analisi dei dati, incertezze e grafici |
+| lab5_compatibilita_modello | Confronto modello teorico-dati e discussione delle discrepanze |
+| lab5_relazione | Relazione scientifica: documentazione, analisi, conclusioni |
+| lab5_induzione | Osservazioni sul fenomeno dell'induzione elettromagnetica |
+| lab5_elettroni_qual | Determinazione qualitativa delle caratteristiche degli elettroni |
+| lab5_righe_spettrali | Verifica delle leggi sulle righe spettrali |
+| lab5_carica_massa | Misura del rapporto carica/massa dell'elettrone |
 
 ## Aspettative della classe
 
@@ -61,3 +63,60 @@ Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scal
 | Maxwell e onde elettromagnetiche | ANA / SVI / ARG / COM | Esplicita la forma di superfici e linee e la loro relazione. Deduce in SVI le proprietà delle linee dei campi e dei generatori da ciascuna equazione; ne spiega i collegamenti in ARG e cura le rappresentazioni in COM. |
 | Relatività di spazio e tempo | ANA / SVI / ARG | Dà più peso all’impostazione corretta che ai calcoli. Controlla la sensatezza dei risultati rispetto alle trasformazioni fisiche considerate. |
 | Dinamica relativistica e problemi con vettori | ANA / SVI / ARG / COM | Dà più peso all’impostazione corretta che ai calcoli e valuta la sensatezza dei risultati nel contesto fisico. Nei problemi vettoriali (dinamica, quantistica, cariche in campi) applica i 7 passaggi: 1. Situazione COM (se non fornita); 2. Rappresentazione vettori COM (peso proporzionale a quanti elementi disegnare/forniti); 3. Riferimento ANA (con freccia e segno $+/-$ per rotazioni); 4. Scomposizione assi COM; 5. Equazioni per asse con vettori corretti ANA e segni algebrici giusti SVI; 6. Risoluzione SVI; 7. Eventuale interpretazione fisica ARG. |
+
+## Obiettivi minimi
+
+Dal programma del dipartimento (voci contrassegnate con asterisco); da rivedere con il docente.
+
+- **Induzione elettromagnetica** (`induzione_elettromagnetica`)
+  - La corrente indotta
+  - La legge dell'induzione di Faraday
+  - La legge di Lenz
+- **Autoinduzione ed energia magnetica** (`autoinduzione_energia`)
+  - La f.e.m. indotta
+  - Il flusso del campo magnetico
+  - Analisi della f.e.m. indotta
+  - Energia contenuta nel campo magnetico
+- **Corrente alternata e trasformatore** (`corrente_alternata`)
+  - Alternatore
+  - Circuiti in corrente alternata
+  - Trasformatore
+- **Equazioni di Maxwell e onde elettromagnetiche** (`maxwell_onde_em`)
+  - Campo elettrico indotto
+  - Equazioni di Maxwell
+  - Origine e proprietà delle onde elettromagnetiche
+  - Onde elettromagnetiche polarizzate
+- **Spettro elettromagnetico** (`spettro_em`)
+  - Campo magnetico indotto
+- **Relatività del tempo e dello spazio** (`relativita_tempo_spazio`)
+  - Invarianza della velocità della luce
+  - Simultaneità
+  - Contrazione delle lunghezze
+- **Effetto Doppler relativistico** (`doppler_relativistico`)
+  - Assiomi della teoria della relatività ristretta
+  - Dilatazione dei tempi
+  - Trasformazioni di Lorentz
+- **Spazio-tempo e composizione delle velocità** (`spaziotempo_velocita`)
+  - Intervallo invariante
+  - Spazio-tempo
+  - Composizione relativistica delle velocità
+- **Dinamica relativistica** (`dinamica_relativistica`)
+  - Massa ed energia
+  - Energia e quantità di moto
+  - Forza ed accelerazione nella dinamica relativistica
+  - Relatività ed elettromagnetismo
+- **Corpo nero e fotoni** (`corpo_nero_fotoni`)
+  - La radiazione del corpo nero e l'ipotesi di Planck
+  - I fotoni e l'effetto fotoelettrico
+- **Modelli atomici e modello di Bohr** (`modelli_atomici_bohr`)
+  - L'effetto Compton
+  - I primi modelli atomici
+  - Lo spettro dell’idrogeno ed il modello di Bohr
+- **Indeterminazione e sovrapposizione** (`indeterminazione_sovrapposizione`)
+  - Principio di indeterminazione di Heisenberg
+  - Principio di sovrapposizione
+- **Decadimento, fissione e fusione** (`decadimento_fissione_fusione`)
+  - La legge del decadimento radioattivo
+  - La fusione nucleare
+- **Nuclei, radioattività e dosimetria** (`nuclei_radioattivita`)
+  - La fissione nucleare

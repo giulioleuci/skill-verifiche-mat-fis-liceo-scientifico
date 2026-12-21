@@ -1,43 +1,45 @@
 # Matematica: classe 1
 
+<!-- Generato da scripts/schede.py dallo YAML omonimo: non modificare a mano. -->
+
 Età indicativa: 14–15 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| ID | Sigla | Argomento |
-|---:|---|---|
-| 1 | numeri_n_z_q | Insiemi numerici N, Z, Q |
-| 2 | divisibilita | Divisibilità, MCD e mcm |
-| 3 | sist_numerazione | Sistemi di numerazione |
-| 4 | prop_percentuali | Proporzioni e percentuali |
-| 5 | numeri_reali | Numeri reali e approssimazioni |
-| 6 | insiemi | Insiemi |
-| 7 | logica | Logica |
-| 8 | relazioni | Relazioni |
-| 9 | monomi | Monomi |
-| 10 | polinomi | Polinomi |
-| 11 | prodotti_notevoli | Prodotti notevoli |
-| 12 | funzioni | Funzioni numeriche |
-| 13 | funzioni_composizione | Composizione e proprietà delle funzioni |
-| 14 | eq_lineari | Equazioni lineari |
-| 15 | diseq_lineari | Disequazioni lineari |
-| 16 | div_polinomi | Divisione tra polinomi |
-| 17 | scomposizione | Scomposizione dei polinomi |
-| 18 | frazioni_algebriche | Frazioni algebriche |
-| 19 | eq_fratte_letterali | Equazioni fratte e letterali |
-| 20 | diseq_fratte | Disequazioni fratte e sistemi |
-| 21 | diseq_letterali | Disequazioni letterali |
-| 22 | stat_descrittiva | Statistica descrittiva |
-| 23 | geom_fondamenti | Fondamenti di geometria euclidea |
-| 24 | congruenza_misura | Congruenza e misura |
-| 25 | triangoli | Triangoli e congruenza |
-| 26 | triangoli_complementi | Disuguaglianze nei triangoli e costruzioni |
-| 27 | perpendicolari_parallele | Rette perpendicolari e parallele |
-| 28 | quadrilateri | Quadrilateri |
-| 29 | talete_fascio | Fascio di rette parallele |
-| 30 | isometrie | Isometrie |
+| Sigla | Argomento |
+|---|---|
+| numeri_n_z_q | Insiemi numerici N, Z, Q |
+| divisibilita | Divisibilità, MCD e mcm |
+| sist_numerazione | Sistemi di numerazione |
+| prop_percentuali | Proporzioni e percentuali |
+| numeri_reali | Numeri reali e approssimazioni |
+| insiemi | Insiemi |
+| logica | Logica |
+| relazioni | Relazioni |
+| monomi | Monomi |
+| polinomi | Polinomi |
+| prodotti_notevoli | Prodotti notevoli |
+| funzioni | Funzioni numeriche |
+| funzioni_composizione | Composizione e proprietà delle funzioni |
+| eq_lineari | Equazioni lineari |
+| diseq_lineari | Disequazioni lineari |
+| div_polinomi | Divisione tra polinomi |
+| scomposizione | Scomposizione dei polinomi |
+| frazioni_algebriche | Frazioni algebriche |
+| eq_fratte_letterali | Equazioni fratte e letterali |
+| diseq_fratte | Disequazioni fratte e sistemi |
+| diseq_letterali | Disequazioni letterali |
+| stat_descrittiva | Statistica descrittiva |
+| geom_fondamenti | Fondamenti di geometria euclidea |
+| congruenza_misura | Congruenza e misura |
+| triangoli | Triangoli e congruenza |
+| triangoli_complementi | Disuguaglianze nei triangoli e costruzioni |
+| perpendicolari_parallele | Rette perpendicolari e parallele |
+| quadrilateri | Quadrilateri |
+| talete_fascio | Fascio di rette parallele |
+| isometrie | Isometrie |
 
 ## Aspettative della classe
 
@@ -69,3 +71,109 @@ Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinom
 | Prime dimostrazioni su segmenti e angoli | ARG | Il livello base comprende la sola elencazione delle proprietà fondamentali, anche se non comprende tutte quelle necessarie alla dimostrazione completa. |
 | Congruenza dei triangoli | ANA / SVI / ARG / COM | Dà lo stesso peso ad ANA e SVI e meno peso ad ARG. Richiede i segni sul disegno in COM. |
 | Perpendicolari e parallele | SVI / ARG | La figura da sola non basta mai a dimostrare, come in tutta la geometria euclidea dimostrativa. |
+
+## Obiettivi minimi
+
+Dal programma del dipartimento (voci contrassegnate con asterisco); da rivedere con il docente.
+
+- **Monomi** (`monomi`)
+  - Sommare algebricamente i monomi
+  - Calcolare prodotti, potenze e quozienti di monomi
+  - Semplificare espressioni con operazioni e potenze di monomi
+  - Calcolare il M.C.D. e il m.c.m. fra monomi
+  - I monomi
+- **Polinomi** (`polinomi`)
+  - Sommare algebricamente i polinomi
+  - Eseguire addizione, sottrazione e moltiplicazione di polinomi
+  - Semplificare espressioni con operazioni e potenze di polinomi
+  - I polinomi
+  - Le operazioni e le espressioni con i polinomi
+- **Prodotti notevoli** (`prodotti_notevoli`)
+  - Applicare i prodotti notevoli
+  - Utilizzare il calcolo letterale per rappresentare e risolvere problemi
+  - I prodotti notevoli
+- **Funzioni numeriche** (`funzioni`)
+  - Disegnare il grafico di una funzione lineare, quadratica, di proporzionalità diretta e inversa
+  - Le funzioni numeriche (lineari, quadratiche, di proporzionalità diretta e inversa)
+- **Composizione e proprietà delle funzioni** (`funzioni_composizione`)
+  - Le funzioni
+- **Equazioni lineari** (`eq_lineari`)
+  - Stabilire se un valore è soluzione di un’equazione
+  - Applicare i princìpi di equivalenza delle equazioni
+  - Risolvere equazioni intere
+  - Utilizzare le equazioni per rappresentare e risolvere problemi
+  - Le equazioni
+- **Disequazioni lineari** (`diseq_lineari`)
+  - Applicare i princìpi di equivalenza delle disequazioni
+  - Risolvere disequazioni lineari e rappresentarne le soluzioni su una retta
+  - Risolvere sistemi di disequazioni
+  - Utilizzare le disequazioni per rappresentare e risolvere problemi
+  - Le disequazioni
+- **Divisione tra polinomi** (`div_polinomi`)
+  - Eseguire la divisione tra due polinomi
+  - Applicare la regola di Ruffini
+  - Applicare il teorema del resto
+  - Divisione tra due polinomi
+  - Teorema del resto
+- **Scomposizione dei polinomi** (`scomposizione`)
+  - Raccogliere a fattore comune
+  - Fattorizzare un polinomio
+  - Calcolare il M.C.D. e il m.c.m. fra polinomi
+  - La scomposizione in fattori dei polinomi
+  - M.C.D. ed m.c.m. tra polinomi
+- **Frazioni algebriche** (`frazioni_algebriche`)
+  - Determinare le condizioni di esistenza di una frazione algebrica
+  - Semplificare frazioni algebriche
+  - Eseguire operazioni e potenze con le frazioni algebriche
+  - Semplificare espressioni con le frazioni algebriche
+  - Le frazioni algebriche
+- **Equazioni fratte e letterali** (`eq_fratte_letterali`)
+  - Risolvere equazioni fratte
+  - Le equazioni lineari letterali e fratte
+- **Disequazioni fratte e sistemi** (`diseq_fratte`)
+  - Risolvere disequazioni fratte
+  - Risolvere sistemi di disequazioni
+  - Disequazioni prodotto e disequazioni risolubili con procedimento analogo
+- **Disequazioni letterali** (`diseq_letterali`)
+  - Utilizzare le disequazioni per rappresentare e risolvere problemi
+  - Disequazioni frazionarie
+- **Statistica descrittiva** (`stat_descrittiva`)
+  - Raccogliere, organizzare e rappresentare i dati
+  - I dati statistici, la loro organizzazione e la loro rappresentazione
+  - La frequenza e la frequenza relativa
+  - Gli indici di posizione centrale: media aritmetica, media ponderata, mediana e moda
+  - Gli indici di variabilità: campo di variazione, scarto semplice medio, deviazione standard
+- **Fondamenti di geometria euclidea** (`geom_fondamenti`)
+  - Eseguire operazioni tra segmenti e angoli
+  - Definizioni, postulati, teoremi, dimostrazioni
+  - I punti, le rette, i piani, lo spazio
+  - Le parti della retta e le poligonali
+  - Semipiani ed angoli
+- **Congruenza e misura** (`congruenza_misura`)
+  - Confrontare segmenti e angoli
+  - La congruenza ed i segmenti
+  - La congruenza e gli angoli
+  - Misure di segmenti ed angoli
+  - La congruenza delle figure
+- **Triangoli e congruenza** (`triangoli`)
+  - Riconoscere gli elementi di un triangolo e le relazioni tra di essi
+  - Applicare i criteri di congruenza dei triangoli
+  - I triangoli
+  - Criteri di congruenza per i triangoli
+- **Disuguaglianze nei triangoli e costruzioni** (`triangoli_complementi`)
+  - Utilizzare le proprietà dei triangoli isosceli ed equilateri
+  - Dimostrare teoremi sui triangoli
+- **Rette perpendicolari e parallele** (`perpendicolari_parallele`)
+  - Applicare i criteri di congruenza dei triangoli rettangoli
+  - Dimostrare teoremi sugli angoli dei poligoni
+  - Le rette perpendicolari
+  - Le rette parallele
+  - Criteri di parallelismo
+- **Quadrilateri** (`quadrilateri`)
+  - Applicare il teorema delle rette parallele e il suo inverso
+  - Dimostrare teoremi sui parallelogrammi e le loro proprietà
+  - Il parallelogramma
+  - Il rettangolo
+  - Il quadrato
+- **Fascio di rette parallele** (`talete_fascio`)
+  - Dimostrare teoremi su segmenti e angoli

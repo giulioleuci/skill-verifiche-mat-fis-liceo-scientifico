@@ -22,14 +22,13 @@ SCHEDE = Path(__file__).resolve().parent.parent / "references" / "schede"
 
 
 def sigle_schede():
-    """sigla -> (nome, scheda) da tutte le schede (righe `| ID | sigla | argomento |`): le uniche sigle ammesse per gli argomenti."""
+    """sigla -> (nome, scheda) da tutti gli YAML delle schede: le uniche sigle ammesse per gli argomenti."""
+    import schede
     r = {}
-    for f in sorted(SCHEDE.glob("*.md")):
-        for riga in f.read_text(encoding="utf-8").splitlines():
-            m = re.match(r"\| \d+(?:bis)? \| (\w+) \| (.+?) \|", riga)
-            if m:
-                if r.setdefault(m[1], (m[2], f.stem))[0] != m[2]:
-                    raise ValueError(f"Sigla ambigua nelle schede: {m[1]}")
+    for f in sorted(SCHEDE.glob("*.yaml")):
+        for a in schede.carica(f)["argomenti"]:
+            if r.setdefault(a["sigla"], (a["nome"], f.stem))[0] != a["nome"]:
+                raise ValueError(f"Sigla ambigua nelle schede: {a['sigla']}")
     return r
 
 

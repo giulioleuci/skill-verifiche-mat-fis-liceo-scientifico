@@ -1,0 +1,200 @@
+materia: Fisica
+classe: 5
+eta: 18–19 anni
+argomenti:
+- sigla: induzione_elettromagnetica
+  nome: Induzione elettromagnetica
+  unita:
+  - '5.1'
+  obiettivi_minimi:
+  - La corrente indotta
+  - La legge dell'induzione di Faraday
+  - La legge di Lenz
+- sigla: autoinduzione_energia
+  nome: Autoinduzione ed energia magnetica
+  unita:
+  - '5.1'
+  obiettivi_minimi:
+  - La f.e.m. indotta
+  - Il flusso del campo magnetico
+  - Analisi della f.e.m. indotta
+  - Energia contenuta nel campo magnetico
+- sigla: corrente_alternata
+  nome: Corrente alternata e trasformatore
+  unita:
+  - '5.2'
+  obiettivi_minimi:
+  - Alternatore
+  - Circuiti in corrente alternata
+  - Trasformatore
+- sigla: circuiti_rlc_lc
+  nome: Circuiti RLC e LC
+  unita:
+  - '5.2'
+  obiettivi_minimi: []
+- sigla: maxwell_onde_em
+  nome: Equazioni di Maxwell e onde elettromagnetiche
+  unita:
+  - '5.3'
+  obiettivi_minimi:
+  - Campo elettrico indotto
+  - Equazioni di Maxwell
+  - Origine e proprietà delle onde elettromagnetiche
+  - Onde elettromagnetiche polarizzate
+- sigla: spettro_em
+  nome: Spettro elettromagnetico
+  unita:
+  - '5.3'
+  obiettivi_minimi:
+  - Campo magnetico indotto
+- sigla: relativita_tempo_spazio
+  nome: Relatività del tempo e dello spazio
+  unita:
+  - '6.1'
+  obiettivi_minimi:
+  - Invarianza della velocità della luce
+  - Simultaneità
+  - Contrazione delle lunghezze
+- sigla: doppler_relativistico
+  nome: Effetto Doppler relativistico
+  unita:
+  - '6.1'
+  obiettivi_minimi:
+  - Assiomi della teoria della relatività ristretta
+  - Dilatazione dei tempi
+  - Trasformazioni di Lorentz
+- sigla: spaziotempo_velocita
+  nome: Spazio-tempo e composizione delle velocità
+  unita:
+  - '6.2'
+  obiettivi_minimi:
+  - Intervallo invariante
+  - Spazio-tempo
+  - Composizione relativistica delle velocità
+- sigla: dinamica_relativistica
+  nome: Dinamica relativistica
+  unita:
+  - '6.2'
+  obiettivi_minimi:
+  - Massa ed energia
+  - Energia e quantità di moto
+  - Forza ed accelerazione nella dinamica relativistica
+  - Relatività ed elettromagnetismo
+- sigla: corpo_nero_fotoni
+  nome: Corpo nero e fotoni
+  unita:
+  - '7.1'
+  obiettivi_minimi:
+  - La radiazione del corpo nero e l'ipotesi di Planck
+  - I fotoni e l'effetto fotoelettrico
+- sigla: modelli_atomici_bohr
+  nome: Modelli atomici e modello di Bohr
+  unita:
+  - '7.1'
+  obiettivi_minimi:
+  - L'effetto Compton
+  - I primi modelli atomici
+  - Lo spettro dell’idrogeno ed il modello di Bohr
+- sigla: esperimenti_atomici
+  nome: Esperimenti di Millikan e Franck-Hertz
+  unita:
+  - '7.1'
+  obiettivi_minimi: []
+- sigla: indeterminazione_sovrapposizione
+  nome: Indeterminazione e sovrapposizione
+  unita:
+  - '7.1'
+  obiettivi_minimi:
+  - Principio di indeterminazione di Heisenberg
+  - Principio di sovrapposizione
+- sigla: dualismo_onda_corpuscolo
+  nome: Dualismo onda-corpuscolo
+  unita:
+  - '7.1'
+  obiettivi_minimi: []
+- sigla: atomo_quantistico_laser
+  nome: Atomo quantistico e laser
+  unita:
+  - '7.1'
+  obiettivi_minimi: []
+- sigla: decadimento_fissione_fusione
+  nome: Decadimento, fissione e fusione
+  unita:
+  - '8.1'
+  obiettivi_minimi:
+  - La legge del decadimento radioattivo
+  - La fusione nucleare
+- sigla: nuclei_radioattivita
+  nome: Nuclei, radioattività e dosimetria
+  unita:
+  - '8.1'
+  obiettivi_minimi:
+  - La fissione nucleare
+- sigla: stato_solido_particelle
+  nome: Stato solido, particelle e unificazione
+  unita:
+  - '8.2'
+  obiettivi_minimi: []
+- sigla: relativita_generale_cosmo
+  nome: Relatività generale e cosmologia
+  unita:
+  - '8.2'
+  obiettivi_minimi: []
+- sigla: lab5_analisi_dati
+  nome: Analisi dei dati, incertezze e grafici
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab5_compatibilita_modello
+  nome: Confronto modello teorico-dati e discussione delle discrepanze
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab5_relazione
+  nome: 'Relazione scientifica: documentazione, analisi, conclusioni'
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab5_induzione
+  nome: Osservazioni sul fenomeno dell'induzione elettromagnetica
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab5_elettroni_qual
+  nome: Determinazione qualitativa delle caratteristiche degli elettroni
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab5_righe_spettrali
+  nome: Verifica delle leggi sulle righe spettrali
+  laboratorio: true
+  obiettivi_minimi: []
+- sigla: lab5_carica_massa
+  nome: Misura del rapporto carica/massa dell'elettrone
+  laboratorio: true
+  obiettivi_minimi: []
+aspettative:
+- ambito: Pesi orientativi
+  indicatore: ANA / SVI / ARG / COM
+  testo: 'Usa come riferimento su 1000: ANA 350, SVI 400, ARG 100, COM 150. Tara i pesi sul numero di calcoli; in una verifica di solo calcolo ARG può essere quasi nullo o nullo.'
+- ambito: Rigore
+  indicatore: ARG
+  testo: Non aggiunge un requisito generale di rigore oltre ai punti pertinenti al problema e ai criteri specifici del contenuto.
+- ambito: Notazione degli insiemi soluzione
+  indicatore: COM
+  testo: Vale [REGOLA-NOT-01](../regole.md#regola-not-01--notazione-degli-insiemi-soluzione).
+- ambito: Strumenti di analisi in fisica
+  indicatore: ANA / SVI
+  testo: Non usa limiti, derivate o integrali in fisica, neppure in quinta, salvo richiesta esplicita del docente.
+nota_aspettative: Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scale e vettori in modo comprensibile. Indica la convenzione angolare ed esprime gli angoli in radianti.
+criteri:
+- ambito: Induzione elettromagnetica
+  indicatore: ANA / SVI
+  testo: Dà più peso alla scelta dell’impostazione che ai calcoli; non introduce derivate senza richiesta esplicita del docente.
+- ambito: Corrente alternata
+  indicatore: ANA / SVI / COM
+  testo: Non usa mai fasori o numeri complessi.
+- ambito: Maxwell e onde elettromagnetiche
+  indicatore: ANA / SVI / ARG / COM
+  testo: Esplicita la forma di superfici e linee e la loro relazione. Deduce in SVI le proprietà delle linee dei campi e dei generatori da ciascuna equazione; ne spiega i collegamenti in ARG e cura le rappresentazioni in COM.
+- ambito: Relatività di spazio e tempo
+  indicatore: ANA / SVI / ARG
+  testo: Dà più peso all’impostazione corretta che ai calcoli. Controlla la sensatezza dei risultati rispetto alle trasformazioni fisiche considerate.
+- ambito: Dinamica relativistica e problemi con vettori
+  indicatore: ANA / SVI / ARG / COM
+  testo: 'Dà più peso all’impostazione corretta che ai calcoli e valuta la sensatezza dei risultati nel contesto fisico. Nei problemi vettoriali (dinamica, quantistica, cariche in campi) applica i 7 passaggi: 1. Situazione COM (se non fornita); 2. Rappresentazione vettori COM (peso proporzionale a quanti elementi disegnare/forniti); 3. Riferimento ANA (con freccia e segno $+/-$ per rotazioni); 4. Scomposizione assi COM; 5. Equazioni per asse con vettori corretti ANA e segni algebrici giusti SVI; 6. Risoluzione SVI; 7. Eventuale interpretazione fisica ARG.'

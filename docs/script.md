@@ -2,7 +2,7 @@
 
 Tutti gli script stanno in `verifiche-mat-fis/scripts/`. Si lanciano dalla radice della skill (o dal percorso in cui è installata) con `python3 scripts/<nome>.py`. Prendono la cartella `NN_NOME` (e, per le prove, l'ID versione) e ricavano i percorsi da `cartelle.py`: non esistono `--out` o percorsi liberi. Di solito li lancia l'assistente; puoi lanciarli anche tu. Per i comandi della skill che li usano vedi [comandi.md](comandi.md).
 
-Dipendenze: `python3 -m pip install -r verifiche-mat-fis/requirements.txt` (`odfpy`, `openpyxl` per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`). Programmi esterni: `pdflatex` (o `xelatex`/`lualatex`), `latexmk`, `pdfinfo`, `pdftotext`, `pdftoppm`, `pdfunite` (Poppler). Solo su Linux è verificato.
+Dipendenze: `python3 -m pip install -r verifiche-mat-fis/requirements.txt` (`pyyaml`, `odfpy`, `openpyxl` per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`). Programmi esterni: `pdflatex` (o `xelatex`/`lualatex`), `latexmk`, `pdfinfo`, `pdftotext`, `pdftoppm`, `pdfunite` (Poppler). Solo su Linux è verificato.
 
 ## Indice
 
@@ -43,6 +43,14 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 | `copertura NN_NOME ID` | Controlla `registri/copertura_<ID>.json` (exit 1 se incoerente). |
 
 ## Registro e correttore
+
+### `schede.py`
+
+| Sottocomando | Effetto |
+|---|---|
+| `genera` | Riscrive i `.md` di `references/schede/` dagli YAML. |
+| `verifica` | Exit 1 se un `.md` non corrisponde al suo YAML o lo schema è violato (chiavi sconosciute, sigle duplicate, più di 5 obiettivi minimi). |
+| `importa DOCX` | Riscrive `obiettivi_minimi` di ogni argomento dalle voci con asterisco del programma del dipartimento, secondo i codici `unita` dello YAML. Bozza da rivedere con il docente. |
 
 ### `registro_evidenze.py`
 
@@ -189,6 +197,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
 | `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazioni `migra --ods` e `migra --glossario`. |
+| `test_schede.py` | Schede YAML: schema, `.md` aggiornati, sigle uniche, importazione degli obiettivi minimi. |
 | `test_regole.py` | `regole.md` aggiornato, ID delle regole esistenti, nessuna frase lunga duplicata fra riferimenti, docs e README, `AGENTS.md` = `CLAUDE.md`. |
 | `test_glossario.py` | Lint dei sinonimi vietati su riferimenti, docs e README (`glossario.py`). |
 
