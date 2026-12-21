@@ -35,6 +35,7 @@ import sys
 import tempfile
 
 import cartelle
+import regole
 import tabelle
 
 # Evidenze complessive: riga "Intero elaborato" (come progetto.EVIDENZA_GLOBALE, non importabile: import circolare).
@@ -53,7 +54,7 @@ FOGLIO = ["ID evidenza", "Descrizione evidenza", "Esercizio", "Indicatore", "Sig
 # Livello 1/2/3 di difficoltà dell'evidenza; "A" = di accesso (svolgibile anche da chi non completa la richiesta).
 LIVELLI = ("1", "1A", "2", "2A", "3", "3A")
 # Percentuali bersaglio L1-L2-L3 per livello classe. Intervalli duri: L1 20-25%, L3 10-20%.
-BERSAGLIO = {"basso": (25, 65, 10), "medio": (20, 65, 15), "alto": (20, 60, 20)}
+BERSAGLIO = {k: tuple(v) for k, v in regole.valori()["bersaglio"].items()}  # references/regole.json
 
 # Indicatori ammessi e massimo totale per indicatore (None = libero). Mista = fisica.
 GRIGLIE = {

@@ -45,6 +45,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `feedback_elaborati.md`: feedback sugli elaborati scansionati, schede qualitative per alunno e fascicolo; nessun punteggio né voto assegnato dall'agente.
     - `quiz.md` per preparazione e stampa, `quiz_scansioni.md` per letture e revisione locale, `quiz_esiti.md` per correzione e distrattori.
     - `glossario.md`: termini canonici (esercizio, punto, domanda, livello cognitivo, versione + aggettivo) e sinonimi vietati; `scripts/glossario.py` li controlla.
+    - `regole.json`: fonte unica dei valori e delle regole (ID `REGOLA-<AREA>-NN`); `regole.md` è generato da `scripts/regole.py genera`. Gli altri riferimenti richiamano le regole per ID.
     - `latex.md`: preambolo canonico, convenzioni tipografiche e regole di compilazione.
     - `supporti_prova.md`: formule, costanti e formulari ammessi.
     - `schede/`: schede tematiche per materia e classe (`matematica_classe*.md`, `fisica_classe*.md`).
@@ -57,6 +58,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `figure/piano_carrucola.tex`: frammento TikZ riutilizzabile (piano inclinato scabro con molla, carrucola e massetta).
     - `rivedi/`: editor delle letture dei quiz nel browser (`tsconfig.json`, `rivedi.html`, `rivedi.ts` e `rivedi.js` compilato: dopo ogni modifica al `.ts` esegui `npx -p typescript tsc -p verifiche-mat-fis/assets/rivedi` e versiona anche il `.js`; nessuna dipendenza a runtime).
   - `scripts/`: utility Python a supporto:
+    - `regole.py`: legge `regole.json` (`valori()`) e genera/verifica `regole.md`.
     - `glossario.py`: lint dei sinonimi vietati nei riferimenti, nelle docs e nel README (exit 1).
     - `registro_evidenze.py`: generazione, formattazione dark `#1C1C1C`, validazione (`check`) e aggiornamento (`update` con `--nota` per trasferimenti espliciti) del registro evidenze.
     - `correttore.py`: compone il correttore (e, su richiesta, lo svolgimento studenti) da registro approvato e `soluzione_<V>.json`.
@@ -73,7 +75,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `test_statistiche.py`: test di regressione di cartelle, statistiche, importazione, banca e domande.
     - `omr.py`: geometria del foglio risposte, TikZ e lettura OpenCV (quadrati di riferimento, QR, riempimento dei cerchi).
     - `tabelle.py`: lettura e scrittura dei fogli di calcolo (`Libro`, `Foglio`): ODS con tema scuro, celle unite e riquadri bloccati; i vecchi XLSX si leggono soltanto (formato riconosciuto dal contenuto; se manca un `.ods` si apre l'`.xlsx` o `_DEPRECATO.xlsx` omonimo). Grafici non supportati.
-    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`: test di regressione delle utility.
+    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`, `test_regole.py`: test di regressione delle utility.
     - `calcoli.py`: `esegui` (script di `calcoli/`, `--versione` per risultati isolati, `risultati_condivisi` esplicito per il file comune), `applica` (`\ris{chiave}` → valori da `risultati.json`), `lint` (numeri senza origine), `ricette`, `costanti`.
     - `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py`: moduli di calcolo (sympy esatto, controlli a due vie) importati dagli script di `calcoli/`; guida in `references/calcoli.md`. `test_calcoli.py`: test di regressione.
   - `requirements.txt`: dipendenze Python (`odfpy`, `openpyxl` solo per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`).
@@ -103,6 +105,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
   python3 verifiche-mat-fis/scripts/test_calcoli.py
   python3 verifiche-mat-fis/scripts/test_tabelle.py
   python3 verifiche-mat-fis/scripts/test_glossario.py
+  python3 verifiche-mat-fis/scripts/test_regole.py
   ```
 - **Rigenerazione degli esempi** (dalla radice, richiede anche `Pillow`, `sympy`, `pdflatex`, `pdftoppm`, `pdfinfo` e, per il PDF adattato, XeLaTeX, fontconfig e OpenDyslexic. `soffice` facoltativo):
   ```bash

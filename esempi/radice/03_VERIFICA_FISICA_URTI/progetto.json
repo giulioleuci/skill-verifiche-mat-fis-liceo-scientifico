@@ -19,7 +19,7 @@
         },
         "registro": {
           "revisione": {
-            "sha256": "6d9ae5d50daa339ae0833c3961a650518d1f725517dba1931b8f1f91638cd591",
+            "sha256": "677d75ba2fcb387f9a4933c8cae8883cee7e671f64df7485d74961f6366c3bd0",
             "contesto": "e6399d1e04d6c3f141638ccf6ac04834c13a43b507186115c5561b88b56bd2ef"
           },
           "classe": "medio"
@@ -35,8 +35,8 @@
         "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
       },
       "file": {
-        "prove/prova_A.tex": "88bc81c737a3fed4aa7ba1e9838b74187c9b421cb6aa0db0b8d02ccef1e8b1e6",
-        "calcoli/figure/carrelli_A.pdf": "9c1b9545a67ed132d9acd30a008f5c7b32f099a98850b85f1988496cb5efb1a7"
+        "prove/prova_A.tex": "87d3efacdd3b9a23dd49f7e49dafaa322c29d919849ec1124219f355924eb81a",
+        "calcoli/figure/carrelli_A.pdf": "27b5e816bf744191fec48f6f405d908f8333a63066019aa103f4f938c0d50f1b"
       }
     }
   }

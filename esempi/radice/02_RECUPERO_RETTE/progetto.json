@@ -20,7 +20,7 @@
         },
         "registro": {
           "revisione": {
-            "sha256": "3ba00e641f142d1ee31fb8388c799a45b36d22835f4336a60a854a92e1e62e36",
+            "sha256": "f3f117cf9a6fbbed80ad8920a2f1e0776aff5073da515ace12a5009bc4855900",
             "contesto": "ec52f126a1f4e665ae025fb7e9ecfd86a4d45c0e6228dc227e4b47de949d0a75"
           },
           "classe": "medio"
@@ -35,7 +35,7 @@
         "contesto": "1a533db94da372387874f313601acdc45ccc9ee1d62bc6a557251c642ec88606"
       },
       "file": {
-        "prove/prova_REC.tex": "d9a400f615599ec839450c255bb1a995fc395a79df1b350dd7659d6b2f44b0d8"
+        "prove/prova_REC.tex": "4ba19585b70bcdf2c18af903bb8fbf515e412e3de3b6f4b2f0ab92bd6439135b"
       }
     }
   }

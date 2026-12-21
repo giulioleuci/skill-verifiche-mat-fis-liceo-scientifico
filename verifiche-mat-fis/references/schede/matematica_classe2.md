@@ -42,7 +42,7 @@ Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinom
 | Ambito | Indicatore | Cosa osserva e come valuta |
 |---|---|---|
 | Lettura di dati noti e ignoti | ANA | Individua dati noti, sia espliciti sia impliciti, e dati ignoti. Attribuisce a questa azione al massimo il 10% del punteggio totale della verifica. |
-| Esplicitazione dell’impostazione | ANA / COM | Individua e dichiara dati, incognite, ipotesi e tesi in ANA; ne cura ordine, etichette e notazione in COM. Scrive «CVD» o un equivalente al termine di una dimostrazione. Attribuisce agli aspetti COM al massimo il 5% del punteggio totale della verifica. |
+| Esplicitazione dell’impostazione | ANA / COM | Individua e dichiara dati, incognite, ipotesi e tesi in ANA; ne cura ordine, etichette e notazione in COM. Scrive «CVD» o un equivalente al termine di una dimostrazione. Il tetto COM è [REGOLA-COM-01](../regole.md#regola-com-01--tetto-com-per-esercizio). |
 | Convenzioni | COM | Usa correttamente uguaglianza e implicazione, lettere dei punti, unità intermedie, assi e scale e vettori. Scrive le soluzioni con disuguaglianze e simboli logici, senza parentesi di intervallo e infiniti. |
 
 Mantiene la raccolta esplicita e le convenzioni della prima. Distingue la scelta delle condizioni dalla loro risoluzione e applica i criteri specifici del contenuto senza presumere abbreviazioni consentite.

@@ -97,10 +97,7 @@ Le percentuali sono un riferimento per la taratura (si confrontano con le [stati
 
 La sola lettura dei dati e il primo passaggio guidato non sono accesso.
 
-**Obblighi** (verificati da `registro_evidenze.py check`), per **ogni esercizio**; le evidenze `Intero elaborato` ne sono escluse:
-- per ogni livello N presente nell’esercizio c’è almeno un’evidenza `NA`;
-- per N = 2 e 3 c’è anche almeno un’evidenza di livello N non A. Per il livello 1 le evidenze non A non sono obbligatorie: una richiesta di livello 1 può essere fatta solo di `1A`;
-- su tutta la verifica, `1A`, `2A` e `3A` valgono ciascuno almeno il **30% del totale del proprio livello** (`1A` ≥ 30% di L1, dove L1 = `1` + `1A`, e analogamente per L2 e L3), anche in evidenze «tutto o niente».
+**Obblighi** (verificati da `registro_evidenze.py check`): [REGOLA-LIV-03](regole.md#regola-liv-03--livelli-per-esercizio) per ogni esercizio e [REGOLA-LIV-02](regole.md#regola-liv-02--peso-dellaccesso) su tutta la verifica.
 
 **Ogni livello si progetta, non si ottiene cambiando evidenze già scritte.** Classifica le evidenze mentre le costruisci (correttore §2bis), con il motivo: ciò che rende un’azione di accesso, ciò che rende un’azione `3` avanzata (per esempio scelta non guidata, collegamento fra più concetti, giustificazione, caso non standard: non solo più calcoli). Non cambiare il livello di un’evidenza già scritta per raggiungere una soglia: se manca una quota, aggiungi o riscrivi l’evidenza del livello mancante e ripesa gli altri massimi.
 
@@ -112,7 +109,7 @@ La sola lettura dei dati e il primo passaggio guidato non sono accesso.
 | medio | 20% | 65% | 15% |
 | alto | 20% | 60% | 20% |
 
-Sono bersagli. Gli intervalli sono vincolanti: L1 tra 20% e 25%, L3 tra 10% e 20%, L2 il resto. `registro_evidenze.py` segnala come avviso uno scostamento dal bersaglio oltre 2,5 punti e blocca ogni violazione degli intervalli, dell’accesso e dell’esercizio in bianco. Recupero e quiz sono esclusi.
+Sono bersagli; intervalli e avvisi: [REGOLA-LIV-01](regole.md#regola-liv-01--quote-dei-livelli). `registro_evidenze.py` blocca anche le violazioni dell’accesso e dell’esercizio in bianco. Recupero e quiz sono esclusi.
 
 ## Pesi orientativi
 

@@ -37,7 +37,7 @@ Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinom
 |---|---|---|
 | Pesi orientativi | ANA / SVI / ARG / COM | Usa come riferimento su 1000: ANA 350, SVI 400, ARG 100, COM 150. Tara i pesi sul numero di calcoli; in una verifica di solo calcolo ARG può essere quasi nullo o nullo. |
 | Rigore | ARG | Non aggiunge un requisito generale di rigore oltre ai punti pertinenti al problema e ai criteri specifici del contenuto. |
-| Notazione degli insiemi soluzione | COM | Ammette sempre scritture equivalenti con disuguaglianze. Se è attesa la notazione a intervalli con parentesi e infiniti, la scrittura equivalente conserva la correttezza del contenuto ma non ottiene il punteggio pieno COM. |
+| Notazione degli insiemi soluzione | COM | Vale [REGOLA-NOT-01](../regole.md#regola-not-01--notazione-degli-insiemi-soluzione). |
 
 Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scale e vettori in modo comprensibile. Indica la convenzione angolare ed esprime gli angoli in radianti.
 

@@ -38,6 +38,7 @@ Apri soltanto le sezioni della fase corrente. Per gli argomenti leggi la tabella
 
 ## Vincoli comuni
 
+- **Regole.** Valori e regole stanno in [regole.md](references/regole.md) (ID `REGOLA-…`): richiamali, non ripeterli.
 - **Glossario.** Usa solo i termini del [glossario](references/glossario.md): esercizio, punto, domanda (quiz), livello cognitivo 1/2/3, versione + aggettivo (parallela, per assenti, ridotta, adattata).
 - **Cartelle.** La skill **prevede** una cartella per prova o quiz, `NN_NOME`: non proporre strutture alternative. Prima di scrivere, acquisisci la radice dal docente (default cartella corrente) e apri [references/cartelle.md](references/cartelle.md) §2–3. Crea la cartella con `python <percorso skill>/scripts/cartelle.py nuova NOME --tipo prova|quiz` (percorso assoluto dello script installato). Scrivi solo nei percorsi dello schema, fuori dalla skill. Alla fine esegui `cartelle.py verifica NN_NOME`. Schema `prova` (il `_<V>` è l'ID versione, es. `A`, `B`, `ASS`, `REC`):
   ```

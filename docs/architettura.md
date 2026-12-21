@@ -49,6 +49,7 @@ esempi/                                     flussi di esempio (sezione 7)
 | `cartelle.md` | Schema unico dei percorsi `NN_NOME`, radice, tabelle comando → cartella, privacy e uso dell'IA a scuola. |
 | `calcoli.md` | Flusso `calcoli/` → `risultati.json` → `\ris{chiave}`, moduli di calcolo e regole. |
 | `figure.md` | Grafici e figure per prove e correttori: TikZ, PGFPlots, Inkscape, Matplotlib, schemi di meccanica. |
+| `regole.json` · `regole.md` | Fonte unica di valori e regole con ID `REGOLA-<AREA>-NN`; `regole.md` è generato da `regole.py genera`. |
 | `glossario.md` | Termini canonici e sinonimi vietati; `glossario.py` li controlla. |
 | `latex.md` | Regole comuni e compilazione. |
 | `quiz.md`, `quiz_scansioni.md`, `quiz_esiti.md` | Preparazione e stampa, revisione locale, correzione e statistiche. |

@@ -44,10 +44,8 @@ Usa ID consecutivi da E01. Dopo riordini rinumera e conserva le [derivazioni](pr
 
 Fase distinta dalla scaletta: la scaletta fissa solo i livelli `1/2/3` di esercizi e punti. Qui classifichi **ogni evidenza** con `1`, `1A`, `2`, `2A`, `3` o `3A` secondo i [criteri](criteri_disciplinari.md#livelli-cognitivi-di-esercizi-e-punti), con il motivo (cosa fa di una evidenza un accesso, cosa rende avanzata una `3`). Il livello dell’evidenza può differire da quello del punto della scaletta.
 Per recuperi espliciti conserva livelli descrittivi e totale, salta i vincoli seguenti.
-- Per ogni esercizio e per ogni livello N presente: almeno una `NA`; per N = 2 e 3 anche almeno una evidenza non A.
-- Evidenze di livello 1 non A: facoltative.
-- Quote su tutta la verifica: L1 20–25%, L3 10–20%, e `1A`, `2A`, `3A` ciascuna almeno il 30% del proprio livello.
-- Le evidenze `Intero elaborato` non sono soggette agli obblighi per esercizio.
+- Obblighi per esercizio: [REGOLA-LIV-03](regole.md#regola-liv-03--livelli-per-esercizio).
+- Quote su tutta la verifica: [REGOLA-LIV-01](regole.md#regola-liv-01--quote-dei-livelli) e [REGOLA-LIV-02](regole.md#regola-liv-02--peso-dellaccesso).
 
 Costruisci le evidenze già con il livello giusto, non promuoverle dopo. Mostra la classificazione al docente insieme al registro (§6), senza seconda approvazione dedicata. Se cambia la scaletta o l’evidenza, riclassifica.
 
@@ -55,8 +53,8 @@ Costruisci le evidenze già con il livello giusto, non promuoverle dopo. Mostra 
 
 Pesa importanza, difficoltà e tempo delle azioni. Rispetta le soglie applicabili del [§2bis](#2bis-livelli-delle-evidenze) e i limiti per argomento della scheda. Se manca una quota, rivedi le azioni e i pesi. Mantieni il livello coerente con la richiesta. Evita evidenze artificiali.
 
-- Per ogni esercizio o argomento senza grafici e tabelle, COM non supera il 10% del relativo totale, salvo brainstorming e accordo esplicito con il docente.
-- Con grafici, distingui le evidenze grafiche da quelle di sola forma: il grafico pesa nettamente più di notazione, unità e sequenza delle formule dello stesso esercizio; se serve riserva a questi aspetti una piccola parte del COM dell’esercizio, orientativamente il 20%. Ogni grafico riceve un peso motivato dalla sua richiesta; non imporre confronti fra i COM di esercizi diversi, così più esercizi grafici possono coesistere.
+- Tetto COM: [REGOLA-COM-01](regole.md#regola-com-01--tetto-com-per-esercizio).
+- Con grafici: [REGOLA-COM-02](regole.md#regola-com-02--com-con-grafici). Ogni grafico riceve un peso motivato dal suo punto; non imporre confronti fra i COM di esercizi diversi.
 - Riduci o rimuovi ARG quando le argomentazioni sono poche, assenti o estremamente banali.
 - Il peso di SVI rispetto alla sola traduzione ANA cresce con la difficoltà del calcolo nell’anno (tabella nei criteri disciplinari) e con la complessità del problema. A difficoltà 1–2 il calcolo pesa poco e ANA può pesare quanto SVI, più o molto di più; a 3 SVI pesa più della sola traduzione; a 4 riceve il peso maggiore; a 0 il contenuto non è utilizzabile senza averne chiarito il programma. Considera il metodo realmente svolto: può rendere il calcolo più semplice.
 

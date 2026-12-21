@@ -43,7 +43,7 @@
         },
         "registro": {
           "revisione": {
-            "sha256": "35d8cf08575d240dbb681ee565d6f4b57c85ebd18f8fdf160e43320b85aac287",
+            "sha256": "e5bf09984644bcf1d5b3d2570af447215f5e682da97931ec0dc52a2ee1903591",
             "contesto": "21891e5c3210ccd8f226d45e38bc675f669bd3bbc155bf3395e8d7e6605b97be"
           },
           "classe": "medio"
@@ -92,7 +92,7 @@
         },
         "registro": {
           "revisione": {
-            "sha256": "ac24507417ec62ed7089c7bee7ee10b89e8748bac80cb734feb88442abff125d",
+            "sha256": "dbec8cc5c6565fd576ed46c8423853c5a88e47f28518209eec63f3886198bb5a",
             "contesto": "321488b3d433d397962ba2c5f601badb78f6562329c5a8282b5b5c25a83e6542"
           },
           "classe": "medio"
@@ -113,7 +113,7 @@
         },
         "registro": {
           "revisione": {
-            "sha256": "cbdde513d5d1d429ac68104f6d4b5aa32fff1c2822194c15d55171b23edf6b64",
+            "sha256": "c94058e99f714903353520fd6b2c3021d416286110369a403ac7476c4c1f9599",
             "contesto": "5ec0c56ce20aef8ecb01c61f0a482433572a2b217ecbf35cef058519fb6974a3"
           },
           "classe": "medio"
@@ -143,7 +143,7 @@
         "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
       },
       "file": {
-        "prove/prova_A.tex": "d87760dd7ea0d110e4b28b3d1f60d76d22968933188de5f9e516211d8ae1957f",
+        "prove/prova_A.tex": "d758551403b907ef1012bd1a5760826e1f6236386468f141cd470b888e761f5c",
         "calcoli/figure/planimetria_A.tex": "8f670a482df2c90d4b6c8a7aec08ff22193e55d0ba03dd56ffadbc1b4c588c1a"
       }
     },
@@ -153,7 +153,7 @@
         "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
       },
       "file": {
-        "prove/prova_ASS.tex": "61a36ff909e161a2ba187601832d01bb7eb38185662938af61d6825e750171ca"
+        "prove/prova_ASS.tex": "ee2d6c7b274de8e5ff6a876c80e83c834c6ebcede5a791516d714415f5373d1a"
       }
     },
     "A_DSA": {
@@ -162,7 +162,7 @@
         "contesto": "58726a4ca05ccdd3856b2b7cfd7342f05efeec49dc0d1f75c7ebeb9fcbf22269"
       },
       "file": {
-        "prove/prova_A_DSA.tex": "7150a5332e1638498164c0e1decf0a91d26496fc8452e7b745b57179930e0fca",
+        "prove/prova_A_DSA.tex": "a1b4fc35d7f667ebfd4c42deb1e121c9da81a4b9e91ab2f48668a09cad8d72e7",
         "calcoli/figure/planimetria_A.tex": "8f670a482df2c90d4b6c8a7aec08ff22193e55d0ba03dd56ffadbc1b4c588c1a"
       }
     },
@@ -172,7 +172,7 @@
         "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
       },
       "file": {
-        "prove/prova_B.tex": "f41fef709ec39da487d0bf1d55d9c9fd3d02e0fb427f40a69445aa3ed8f687ee",
+        "prove/prova_B.tex": "e1bc7665dd65b4a0cb47483c3deaf9d01b9e13d267a71c2c9589b4ef3af5a7f7",
         "calcoli/figure/planimetria_B.tex": "6699910e26aa433d049d75d8331c55f893091e430ecbe63ddf45056b2775d9eb"
       }
     },
@@ -182,7 +182,7 @@
         "contesto": "98d9493f7636dcf6de4468aa652c3a59ab115043d56efa6aa62402419ca83b76"
       },
       "file": {
-        "prove/prova_A_TEMPO.tex": "164317df7300dddda48d195cca39b05fc6f9d447f4955d6b81a94065ee4eb71b",
+        "prove/prova_A_TEMPO.tex": "f045ea35036bfb6d2081194715b64b590379ae955b6b56c776ad467dbd4a6736",
         "calcoli/figure/planimetria_A.tex": "8f670a482df2c90d4b6c8a7aec08ff22193e55d0ba03dd56ffadbc1b4c588c1a"
       }
     }

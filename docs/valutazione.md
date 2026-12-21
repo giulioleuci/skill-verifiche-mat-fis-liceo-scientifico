@@ -31,7 +31,7 @@ Per ogni indicatore la percentuale ottenuta rispetto al suo massimo corrisponde 
 |---|---|---|---|---|---|
 | % del punteggio dell'indicatore | 0–39 | 40–58 | 59–68 | 69–86 | 87–100 |
 
-Per percentuali decimali le fasce sono contigue: [0,40), [40,59), [59,69), [69,87), [87,100]. Le etichette del correttore «non raggiunto», «intermedio» e «avanzato» corrispondono a Non acquisita, Intermedia e Avanzata. I descrittori completi per ANA, SVI, ARG e COM sono in [griglia_valutazione.md](../verifiche-mat-fis/references/griglia_valutazione.md).
+Fasce decimali ed etichette del correttore: [griglia_valutazione.md](../verifiche-mat-fis/references/griglia_valutazione.md#applicazione-per-evidenze). I descrittori completi per ANA, SVI, ARG e COM sono in [griglia_valutazione.md](../verifiche-mat-fis/references/griglia_valutazione.md).
 
 **Livelli osservabili per evidenza.** Da tre a cinque descrizioni concrete in terza persona: non raggiunto, base e avanzato obbligatori; iniziale e intermedio per azioni complesse. Il correttore li include solo su richiesta (`--livelli`).
 
@@ -62,7 +62,7 @@ Le percentuali tarano le statistiche e non assegnano il livello. Tabella del liv
 
 **Vincoli verificati da `registro_evidenze.py check`:**
 - L1 tra 20% e 25% del totale, L3 tra 10% e 20%, L2 il resto; scostamento dal bersaglio oltre 2,5 punti segnalato come avviso.
-- `1A`, `2A`, `3A` ciascuno almeno il 30% del totale del proprio livello.
+- Peso dell'accesso: [REGOLA-LIV-02](../verifiche-mat-fis/references/regole.md#regola-liv-02--peso-dellaccesso).
 - Per ogni esercizio e per ogni livello N presente: almeno una evidenza `NA`; per N = 2 e 3 anche almeno una non A. Le evidenze `Intero elaborato` ne sono escluse.
 - Il livello di un'evidenza già scritta non si cambia per raggiungere una soglia: si aggiunge o riscrive l'evidenza e si ripesa.
 

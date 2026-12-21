@@ -20,6 +20,9 @@ python3 verifiche-mat-fis/scripts/test_correzione.py
 python3 verifiche-mat-fis/scripts/test_statistiche.py
 python3 verifiche-mat-fis/scripts/test_registro_online.py
 python3 verifiche-mat-fis/scripts/test_calcoli.py
+python3 verifiche-mat-fis/scripts/test_tabelle.py
+python3 verifiche-mat-fis/scripts/test_glossario.py
+python3 verifiche-mat-fis/scripts/test_regole.py
 ```
 Cosa verifica ciascuno: [script.md §Test](script.md#test). I test usano alunni fittizi.
 

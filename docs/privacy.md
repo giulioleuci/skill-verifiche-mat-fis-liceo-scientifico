@@ -10,7 +10,7 @@ La skill tiene conto del **DM MIM n. 215 del 6 novembre 2026** e del relativo Al
 - salute, disabilità, BES, DSA, PDP, PEI, famiglia, religione, rendimento di un singolo alunno riconoscibile;
 - episodi, date, luoghi o classi che rendano riconoscibile un alunno.
 
-Sono ammessi argomenti, livelli generici, categorie ampie («alunni con difficoltà di lettura»), esempi inventati e documenti già anonimizzati. Un codice (`S01`) **non** rende anonimi i dati: la tabella codice → alunno resta solo al docente, fuori dalla cartella della prova e fuori dal contesto dell'assistente.
+Cosa è ammesso e cosa no: [cartelle.md §5](../verifiche-mat-fis/references/cartelle.md). Un codice (`S01`) **non** rende anonimi i dati: la tabella codice → alunno resta solo al docente, fuori dalla cartella della prova e fuori dal contesto dell'assistente.
 
 Se compare un dato identificativo, l'assistente si ferma, non lo trascrive e chiede un input anonimizzato.
 
