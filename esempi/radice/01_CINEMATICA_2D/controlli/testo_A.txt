@@ -1,0 +1,46 @@
+     È consentito l’uso di penne nere o blu (non è consentito l’uso del lapis e del bianchetto). È consentito l’uso della calcolatrice scientifica
+     non grafica. Scrivere i passaggi in modo chiaro e leggibile, esplicitando formule, passaggi fondamentali e motivando le scelte principali.
+
+
+
+ 1
+        Una pallina è lanciata dal bordo di un terrazzo con velocità di modulo
+        14 m/s, inclinata di 35◦ sopra l’orizzontale, su un terreno piano (figura). Si
+        trascura la resistenza dell’aria.                                                                                  35◦
+
+
+                                                                                                8,0 m
+
+
+        a) Disegna la traiettoria, scegli il sistema di riferimento, rappresenta la velocità iniziale e l’accelerazione e scomponi la
+           velocità iniziale.
+        b) Scrivi le leggi orarie e le leggi delle velocità lungo i due assi e ricava la quota massima raggiunta rispetto al terreno.
+        c) Determina dopo quanto tempo la pallina tocca il terreno e a quale distanza dalla base del terrazzo.
+        d) Calcola modulo e direzione della velocità all’impatto e spiega quale componente della velocità non è cambiata rispetto
+           al lancio.
+ 2      Un seggiolino di una giostra descrive in un piano orizzontale una circonferenza di raggio 5,0 m e compie un giro ogni
+      6,0 s con moto uniforme. All’istante 𝑡 = 0 si trova nel punto (𝑅, 0) rispetto al centro.
+        a) Calcola frequenza, velocità angolare e modulo della velocità.
+        b) Calcola il modulo dell’accelerazione e rappresenta, nella posizione iniziale, i vettori velocità e accelerazione.
+        c) Scrivi le componenti cartesiane della velocità e dell’accelerazione all’istante 𝑡 = 1,0 s e verificane i moduli.
+ 3
+        Un nuotatore attraversa un canale largo 60 m, dove l’acqua scorre parallela
+        alle rive con velocità di modulo 0,80 m/s (figura). Rispetto all’acqua può
+        nuotare con velocità di modulo 1,5 m/s.                                                                corrente   60 m
+
+
+
+                                                                                                        partenza
+
+        a) Individua come orientare la direzione di nuoto rispetto alla riva per approdare di fronte al punto di partenza e calcola
+           la durata della traversata.
+        b) Determina di quanto sarebbe trascinato dalla corrente nuotando perpendicolarmente alla riva e confronta le durate
+           delle due traversate.
+
+
+
+
+Accelerazione di gravità: 𝑔 = 9,81 m/s2 .
+
+Cognome e Nome:                                                                      Classe:                              Data:
+

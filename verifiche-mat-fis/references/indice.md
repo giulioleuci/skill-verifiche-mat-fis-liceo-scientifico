@@ -39,7 +39,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | cartelle.md | 3395 |
 | correttore.md | 1225 |
 | criteri_disciplinari.md | 3155 |
-| criteri_fisica.md | 948 |
+| criteri_fisica.md | 971 |
 | criteri_livelli.md | 2146 |
 | feedback_elaborati.md | 2068 |
 | figure.md | 1698 |

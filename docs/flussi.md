@@ -1,6 +1,6 @@
 # Flussi di lavoro
 
-Percorsi completi che combinano più [comandi](comandi.md), con i punti in cui serve la tua approvazione. Ogni flusso ha un esempio funzionante in [`esempi/`](../esempi/README.md). Nei comandi di shell `scripts/` è il percorso della skill e `NN_NOME` la cartella della prova.
+Percorsi completi che combinano più [comandi](comandi.md), con i punti in cui serve la tua approvazione. La preparazione di una prova ha tre esempi funzionanti in [`esempi/`](../esempi/README.md); gli altri flussi sono descritti qui. Nei comandi di shell `scripts/` è il percorso della skill e `NN_NOME` la cartella della prova.
 
 Legenda: **▶ Tu** = decisione o conferma del docente; **⚙ Skill** = lavoro dell'assistente o di uno script.
 
@@ -19,7 +19,7 @@ Legenda: **▶ Tu** = decisione o conferma del docente; **⚙ Skill** = lavoro d
 
 ## A. Verifica scritta con correttore
 
-Esempio: `esempi/radice/01_VERIFICA_RETTE` (matematica), `03_VERIFICA_FISICA_URTI` (fisica), `04_LABORATORIO_PENDOLO` (laboratorio), `05`–`07` (griglie d'esame).
+Esempi: `esempi/radice/01_CINEMATICA_2D` (fisica), `02_ESAME_MISTA_MAT` (griglia d'esame mista), `03_LABORATORIO_PENDOLO` (laboratorio).
 
 1. **▶ Tu** Chiedi: «nuova-verifica di matematica per la 3ª, disequazioni e sistemi, 100 minuti».
 2. **⚙ Skill** Crea la cartella (`cartelle.py nuova VERIFICA_RETTE --tipo prova`), registra la versione (`progetto.py versione NN_NOME A --durata 100 --font Palatino`), crea il brief (`progetto.py brief nuova NN_NOME`).
@@ -38,8 +38,6 @@ Se modifichi il registro dopo la consegna: `genera-correttore`. Per il laborator
 
 ## B. Versioni, assenti e prove adattate
 
-Esempio: `01_VERIFICA_RETTE/prove/prova_B.*` (parallela), `prova_ASS.*` (assenti), `prova_A_TEMPO.*` (tempo ridotto), [`prova_A_DSA.pdf`](../esempi/radice/01_VERIFICA_RETTE/prove/prova_A_DSA.pdf) e `prova_A_DSA.tex`.
-
 1. Completa e approva **prima** la versione di base (scaletta e registro del flusso A).
 2. **▶ Tu** Chiedi `versioni` e indica la finalità: assenti, tempo ridotto, entrambe o altro.
 3. **Skill** Per gli assenti riprogetta dagli obiettivi. Confronta soluzioni, decisioni e durata per versione. Riserva la variazione numerica alle versioni parallele. Registra `--base A`.
@@ -51,8 +49,6 @@ OpenDyslexic richiede `xelatex` o `lualatex` e il font installato (`compila.py p
 
 ## C. Recupero di classe
 
-Esempio: `02_RECUPERO_RETTE`.
-
 1. **▶ Tu** Chiedi `recupero` e indica i nuclei da recuperare.
 2. **⚙ Skill** Isola i passaggi osservabili, scrive scaletta e prova con `\grigliarecupero` (una `\linearecupero` per argomento, esiti NR/PR/R).
 3. **▶ Tu** Approvi; **⚙ Skill** genera e compila `prove/prova_REC.*`.
@@ -60,8 +56,6 @@ Esempio: `02_RECUPERO_RETTE`.
 Per un recupero diverso per ogni alunno insufficiente vedi il [flusso G](#g-registro-online-e-recuperi-personalizzati).
 
 ## D. Quiz a scelta multipla
-
-Esempio: `11_QUIZ_CINEMATICA` (dall'intervista), `08_QUIZ_MATEMATICA_SCANSIONI` (con scansioni), `09_QUIZ_FISICA_INDICATORI`, `10_QUIZ_A3_FASCICOLO`, `15_QUIZ_DALLA_BANCA`.
 
 1. **⚙ Skill** `cartelle.py nuova QUIZ_CINEMATICA --tipo quiz`.
 2. **▶ Tu** `quiz-domande`: intervista (materia, anno, livello, argomenti, numero di domande e alternative, indicatori e pesi, versioni per domanda, supporti, punteggi). Oppure `banca-domande` per comporre da domande esistenti (`banca.py componi`).
@@ -79,8 +73,6 @@ Per un quiz già corretto con altri strumenti: cartella `--importata` e `importa
 
 ## E. Feedback sugli elaborati e punteggi
 
-Esempio: `01_VERIFICA_RETTE/correzioni/{A,B}`, `consegne/{A,B}/punteggi.ods`, `14_VERIFICA_RETTE_IMPORTATA`.
-
 1. **▶ Tu** Scansiona gli elaborati, **oscura i nomi**, rinomina i file con un codice in `consegne/<V>/` (`S01.pdf`, `S02/`…). Conserva la tabella codice → alunno fuori dalla cartella.
 2. **▶ Tu** Chiedi `correggi`. **⚙ Skill** verifica che il registro sia approvato, elenca i codici e chiede conferma dell'assegnazione alle versioni.
 3. **⚙ Skill** Legge le scansioni, confronta con le evidenze e produce la scheda di **un solo** alunno (`fascicolo.py NN_NOME A --scheda S01`). **▶ Tu** confermi tono e dettaglio.
@@ -97,8 +89,6 @@ Esempio: `01_VERIFICA_RETTE/correzioni/{A,B}`, `consegne/{A,B}/punteggi.ods`, `1
 
 ## G. Registro online e recuperi personalizzati
 
-Esempio: `_registro/3A_MAT`, `16_RECUPERO_3A_MAT`. Dati dell'esempio fittizi (`esempi/generatori/registro_3A_MAT.csv`).
-
 1. **▶ Tu** Esporta dal registro online un **CSV anonimo** (una colonna per alunno, nessun nome). Indichi la coppia classe-materia `CM` (`3A_MAT`).
 2. **⚙ Skill** `registro_online.py analizza 3A_MAT registro.csv` → `_registro/3A_MAT/` con `digest.json`, `analisi.ods`, `insufficienti.ods`.
 3. **⚙ Skill** Legge **solo** `digest.json` e scrive `testi.json` (forza, debolezza, consigli per codice, senza voti né percentuali). Rilancia `analizza 3A_MAT` per inserirli.
@@ -111,7 +101,7 @@ Per rifare tutto dopo nuove prove: `analizza` con il nuovo CSV, poi di nuovo `gr
 
 ## H. Verifica parametrica sulle rette
 
-Esempio: `esempi/radice/17_RETTE_PARAMETRICHE`. Genera in locale una prova di 45 minuti sulla retta nel piano cartesiano (3ª): appartenenza, intersezione, punto medio, equazione di una retta. **▶ Tu** confermi che i contenuti sono stati svolti, il livello della classe, la griglia e la rinuncia a supporti e risultati intermedi (per altre scelte vale il flusso A).
+Genera in locale una prova di 45 minuti sulla retta nel piano cartesiano (3ª): appartenenza, intersezione, punto medio, equazione di una retta. **▶ Tu** confermi che i contenuti sono stati svolti, il livello della classe, la griglia e la rinuncia a supporti e risultati intermedi (per altre scelte vale il flusso A).
 
 ```sh
 python3 scripts/cartelle.py nuova RETTE --tipo prova

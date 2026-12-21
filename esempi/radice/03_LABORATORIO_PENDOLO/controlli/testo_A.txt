@@ -1,0 +1,35 @@
+     È consentito l’uso di penne nere o blu (non è consentito l’uso del lapis e del bianchetto). È consentito l’uso della calcolatrice scientifica
+     non grafica. Scrivere i passaggi in modo chiaro e leggibile, esplicitando formule, passaggi fondamentali e motivando le scelte principali.
+
+
+
+ 1       Nell’esperienza del pendolo semplice la classe ha misurato il periodo di oscillazione di una sfera metallica appesa a un
+      filo, con un cronometro manuale. La lunghezza 𝐿 del pendolo, dal punto di sospensione al centro della sfera, è misurata
+      con un’asta graduata e la sua incertezza è trascurabile. Il periodo 𝑇 si ricava cronometrando 10 oscillazioni complete:
+      l’incertezza sul tempo 𝑇10 è 0,2 s, dovuta ai riflessi di chi usa il cronometro. Con 𝐿 = 0,800 m un gruppo ha ripetuto otto
+      volte la misura di 𝑇10 :
+
+      𝑇10 (s)   17,94    18,32    17,94     18,02    18,08    18,09    18,17    18,03
+        a) Descrivi lo scopo dell’esperienza, la strumentazione e il modo in cui sono state raccolte le misure.
+        b) Calcola il valore medio e la semidispersione di 𝑇10 e ricava il periodo 𝑇 con la sua incertezza, scrivendo il risultato con
+           le cifre significative corrette.
+        c) Spiega perché si cronometrano dieci oscillazioni invece di una e commenta la semidispersione rispetto all’incertezza di
+           0,2 s.
+ 2      Lo stesso gruppo ha misurato 𝑇10 per cinque lunghezze del filo, con la stessa incertezza di 0,2 s:
+
+      𝐿 (m)     0,200    0,400    0,600     0,800    1,000
+      𝑇10 (s)   9,15     12,96    15,72     17,98    20,24
+        a) Per ogni lunghezza calcola 𝑇 e 𝑇 2 con le rispettive incertezze e riporta i risultati in una tabella.
+        b) Rappresenta 𝑇 2 in funzione di 𝐿 con le barre di errore e determina con un software la retta di regressione, indicandone
+           pendenza e intercetta.
+        c) Ricava 𝑔 con la sua incertezza e confrontala con il valore noto; interpreta l’intercetta, indica due possibili cause di
+           errore sistematico e proponi un miglioramento dell’esperimento.
+
+
+
+
+Per piccole oscillazioni: 𝑇 = 2𝜋 𝐿/𝑔. Valore di riferimento: 𝑔 = 9,81 m/s2 . Sono ammessi software di regressione e fogli di calcolo.
+                                  p
+
+Cognome e Nome:                                                                      Classe:                             Data:
+

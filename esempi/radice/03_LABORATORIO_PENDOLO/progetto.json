@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "tipo": "prova",
+  "origine": "generata",
+  "nome": "LABORATORIO_PENDOLO",
+  "fase": "nuova",
+  "preferenze": {},
+  "versioni": {
+    "A": {
+      "durata_minuti": 100,
+      "font": "Palatino",
+      "fase": "nuova"
+    }
+  },
+  "tracce": {
+    "A": {
+      "scaletta": {
+        "sha256": "086d4d4ef758b83f07a779516234fea229674a077e31d19016c084ac73edcc0e",
+        "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
+      },
+      "file": {
+        "prove/prova_A.tex": "fa45464ba925d7c7fb04c62651de3cb48a1f31b389479d8d027d2afe3d035858"
+      }
+    }
+  }
+}

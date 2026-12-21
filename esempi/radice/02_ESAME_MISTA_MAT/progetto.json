@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "tipo": "prova",
+  "origine": "generata",
+  "nome": "ESAME_MISTA_MAT",
+  "fase": "nuova",
+  "preferenze": {},
+  "versioni": {
+    "A": {
+      "durata_minuti": 120,
+      "font": "Palatino",
+      "fase": "nuova"
+    }
+  },
+  "tracce": {
+    "A": {
+      "scaletta": {
+        "sha256": "6bbefe54feebe50ece5314e4db5ad53b4b05b9889e7cdacc493cc668c2ca7c0b",
+        "contesto": "6c1776baf3cd02ea2ea19401eb43eab0d460faefdae3e80149be95a094af5dcd"
+      },
+      "file": {
+        "prove/prova_A.tex": "346f183e7cab7e991ca1f9dc94decea449e625557b9bd3e96c3c0711a9534448"
+      }
+    }
+  }
+}

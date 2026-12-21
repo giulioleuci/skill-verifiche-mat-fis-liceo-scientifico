@@ -1,0 +1,23 @@
+{
+  "A": {
+    "scaletta": {
+      "revisione": {
+        "sha256": "f2ae5d772a2a30f4e3174e808642bdcfdf623176624a22f0e4d7df634740a515",
+        "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
+      },
+      "data": "2026-12-21",
+      "esito": "approvato",
+      "conferma": "Approvata dal docente (esempio)"
+    },
+    "registro": {
+      "revisione": {
+        "sha256": "693b4fc62864aabd6ea4bee839ba6d15e474ffdb13654f702fa01a499ff2dc11",
+        "contesto": "b50908d6c27db63b48ca1a47c51d50d32f0adbb42f52569f0866bdf20835d4a8"
+      },
+      "data": "2026-12-21",
+      "esito": "approvato",
+      "conferma": "Approvato dal docente (esempio)",
+      "classe": "medio"
+    }
+  }
+}

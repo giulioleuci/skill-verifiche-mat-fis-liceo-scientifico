@@ -1,0 +1,74 @@
+[
+  {
+    "ID evidenza": "E01",
+    "Esercizio": 1,
+    "Punto/gruppo": "a",
+    "Indicatore": "SVI",
+    "Sigla argomento": "lab1_pendolo_g",
+    "Minimo": "no",
+    "Max": null,
+    "Descrizione evidenza": "Documentare scopo, apparato e presa dati",
+    "Nome completo argomento": "Misura di g con il pendolo semplice",
+    "Livello": "1"
+  },
+  {
+    "ID evidenza": "E02",
+    "Esercizio": 1,
+    "Punto/gruppo": "b",
+    "Indicatore": "SVI",
+    "Sigla argomento": "lab1_misure_ripetute",
+    "Minimo": "no",
+    "Max": null,
+    "Descrizione evidenza": "Misure ripetute: media, semidispersione e periodo con incertezza",
+    "Nome completo argomento": "Misure ripetute: valore medio, semidispersione e incertezza",
+    "Livello": "1"
+  },
+  {
+    "ID evidenza": "E03",
+    "Esercizio": 1,
+    "Punto/gruppo": "c",
+    "Indicatore": "ARG",
+    "Sigla argomento": "lab1_misure_ripetute",
+    "Minimo": "no",
+    "Max": null,
+    "Descrizione evidenza": "Ruolo delle dieci oscillazioni e confronto fra dispersione e incertezza dichiarata",
+    "Nome completo argomento": "Misure ripetute: valore medio, semidispersione e incertezza",
+    "Livello": "2"
+  },
+  {
+    "ID evidenza": "E04",
+    "Esercizio": 2,
+    "Punto/gruppo": "a",
+    "Indicatore": "COM",
+    "Sigla argomento": "lab1_misure_indirette",
+    "Minimo": "no",
+    "Max": null,
+    "Descrizione evidenza": "Misure indirette: periodo, quadrato e propagazione dell'incertezza",
+    "Nome completo argomento": "Misure indirette e propagazione degli errori",
+    "Livello": "2"
+  },
+  {
+    "ID evidenza": "E05",
+    "Esercizio": 2,
+    "Punto/gruppo": "b",
+    "Indicatore": "COM",
+    "Sigla argomento": "lab1_tabelle_grafici",
+    "Minimo": "no",
+    "Max": null,
+    "Descrizione evidenza": "Grafico con barre di errore e regressione lineare",
+    "Nome completo argomento": "Tabelle e grafici dei dati sperimentali (scale, unità, barre di errore)",
+    "Livello": "2"
+  },
+  {
+    "ID evidenza": "E06",
+    "Esercizio": 2,
+    "Punto/gruppo": "c",
+    "Indicatore": "ARG",
+    "Sigla argomento": "lab1_compatibilita",
+    "Minimo": "no",
+    "Max": null,
+    "Descrizione evidenza": "Misura di $g$, compatibilità, intercetta e miglioramenti",
+    "Nome completo argomento": "Confronto tra valori sperimentali e attesi, compatibilità e discussione delle discrepanze",
+    "Livello": "3"
+  }
+]

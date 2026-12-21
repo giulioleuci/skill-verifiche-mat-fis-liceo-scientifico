@@ -1,0 +1,13 @@
+{
+  "errori": [],
+  "avvisi": [
+    "punti su obiettivi minimi: 0% dei minuti; nel registro valgono almeno 600 punti su 1000 (REGOLA-MIN-01)"
+  ],
+  "minuti": 81,
+  "durata": 100,
+  "quote": {
+    "1": 24.7,
+    "2": 55.6,
+    "3": 19.8
+  }
+}

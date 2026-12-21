@@ -13,7 +13,7 @@ La skill è organizzata a livelli. L'agente carica solo quello che serve alla fa
 | Criteri e schede | `references/criteri_disciplinari.md`, `references/griglia_valutazione.md`, `references/schede/` (un `.md` per materia e classe, unica fonte) | Contenuto disciplinare: indicatori, livelli, difficoltà del calcolo, griglie, argomenti per materia e anno. |
 | Script | `verifiche-mat-fis/scripts/` | Utility Python deterministiche: registro, correttore, compilazione, quiz, statistiche, calcoli, cartelle, progetto. Nessuna valutazione di elaborati. |
 | Template | `verifiche-mat-fis/assets/` | Modelli LaTeX canonici, frammenti di figure, editor del browser per i quiz. |
-| Esempi | `esempi/` | Flussi completi con alunni fittizi, rigenerati dagli script reali. Non fanno parte della skill installata. |
+| Esempi | `esempi/` | Tre prove complete con dati fittizi, rigenerate dagli script reali. Non fanno parte della skill installata. |
 
 Le guide, gli script e i template si rimandano a vicenda con link relativi. Ogni informazione ha una sola sede: lo schema dei percorsi è solo in [cartelle.md](../verifiche-mat-fis/references/cartelle.md), le regole del registro solo in [registro_evidenze.md](../verifiche-mat-fis/references/registro_evidenze.md), la privacy solo in cartelle.md §5.
 
@@ -147,4 +147,4 @@ Il `.gitignore` di ogni cartella `NN_NOME` esclude `consegne/` e `correzioni/`. 
 
 ## 8. Esempi (`esempi/`)
 
-`esempi/radice/` è una radice completa con una cartella per ogni famiglia di comandi (`01_VERIFICA_RETTE` … `17_RETTE_PARAMETRICHE`, più `_storico/`, `_banca/`, `_registro/3A_MAT`, `_sintesi/`). `esempi/README.md` mappa ogni comando e ogni opzione a un esempio; `esempi/LIMITI.md` elenca i limiti noti (requisiti dei font, scansioni simulate). `esempi/genera_esempi.py` rigenera tutto eseguendo gli script reali e fallisce se un comando della tabella di `SKILL.md` non compare nel README degli esempi. Dettagli in [sviluppo.md](sviluppo.md).
+`esempi/sorgenti/NN_NOME/` contiene i testi scritti a mano di tre prove (scaletta, corpo della prova, evidenze, soluzione, script dei calcoli); `esempi/genera_esempi.py` li passa agli script reali (`cartelle.py`, `progetto.py`, `calcoli.py`, `registro_evidenze.py`, `compila.py`) e riscrive `esempi/radice/` con `01_CINEMATICA_2D`, `02_ESAME_MISTA_MAT` e `03_LABORATORIO_PENDOLO`. `esempi/README.md` descrive le cartelle; `esempi/LIMITI.md` elenca i limiti noti. Dettagli in [sviluppo.md](sviluppo.md).

@@ -1,0 +1,15 @@
+{
+  "A": {
+    "decisioni_pendenti": [],
+    "base": null,
+    "durata_minuti": 120,
+    "font": "Palatino",
+    "fase": "nuova",
+    "finalita": "ordinaria",
+    "scaletta": "approvato",
+    "registro": "approvato",
+    "prossima_azione": "registro_A.ods: rileggi le note e usa genera-correttore",
+    "documento_da_approvare": null,
+    "comando_successivo": "genera-correttore A"
+  }
+}

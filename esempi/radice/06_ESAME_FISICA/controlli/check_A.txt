@@ -1,6 +1,0 @@
-evidenze=11 (1-50) somma Max=1000 (1000)
-Esercizio: 1=410, 2=590
-Indicatore: ANA=250, DAT=250, SVI=300, ARG=200
-Sigla argomento: lab1_hooke=410, moto_armonico=590
-classe medio: L1=21% (bersaglio 20%), L2=63% (bersaglio 65%), L3=16% (bersaglio 15%)
-accesso: 1A=33% di L1, 2A=35% di L2, 3A=38% di L3

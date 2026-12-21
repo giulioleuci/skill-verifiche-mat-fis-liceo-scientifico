@@ -1,0 +1,34 @@
+\begin{questions}
+\question
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+\textbf{Problema.} Un circuito è formato da un generatore ideale di f.e.m. $\varepsilon=\um{12.0}{V}$, da un resistore di resistenza $R=\um{40}{\ohm}$ e da un induttore di induttanza nominale $L=\um{0.80}{H}$ (tolleranza $10\%$), collegati in serie come in figura. L'interruttore è chiuso all'istante $t=0$, con corrente nulla. Si trascura la resistenza dell'induttore.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+\begin{tikzpicture}[scale=0.62,line width=0.6pt]
+\draw (0,0)--(0,1.1); \draw (-0.35,1.1)--(0.35,1.1); \draw (-0.18,1.45)--(0.18,1.45); \draw (0,1.45)--(0,2.8);
+\node[left] at (-0.4,1.3) {$\varepsilon$};
+\draw (0,2.8)--(1.2,2.8); \draw (1.2,2.8)--(2.2,3.4); \draw (2.2,2.8)--(3.4,2.8);
+\fill (1.2,2.8) circle (1.5pt); \fill (2.2,2.8) circle (1.5pt);
+\node[above] at (1.7,3.3) {\footnotesize $t=0$};
+\draw (3.4,2.55) rectangle (4.8,3.05); \node[above] at (4.1,3.05) {$R$};
+\draw (4.8,2.8)--(6,2.8)--(6,2.1);
+\draw[decorate,decoration={coil,aspect=0.6,segment length=3mm,amplitude=2mm}] (6,2.1)--(6,0.7);
+\node[right] at (6.3,1.4) {$L$};
+\draw (6,0.7)--(6,0)--(0,0);
+\end{tikzpicture}
+\end{minipage}
+\begin{parts}
+\part Scrivi l'equazione differenziale per $i(t)$ ricavata con la legge delle maglie e verifica che la funzione $i(t)=\dfrac{\varepsilon}{R}\left(1-e^{-t/\tau}\right)$, con $\tau=L/R$, la soddisfa con $i(0)=0$. Calcola $\tau$.
+\part Studia $i(t)$ per $t\ge0$ (limite per $t\to+\infty$, monotonia, concavità) e disegna il grafico, indicando il valore di $i$ all'istante $t=\tau$.
+\part Calcola, fra $t=0$ e $t=2\tau$, l'energia fornita dal generatore e quella dissipata nel resistore; confrontale con l'energia immagazzinata nell'induttore all'istante $t=2\tau$ e commenta il bilancio.
+\part In laboratorio la corrente è misurata a diversi istanti, con $I_\infty=\um{300}{mA}$ a regime:\par\smallskip
+\noindent\begin{tabular}{@{}lccccccc@{}}\toprule
+$t\,(\si{ms})$ & 5 & 10 & 15 & 20 & 30 & 40 & 50\\
+$i\,(\si{mA})$ & 64 & 113 & 152 & 179 & 232 & 258 & 272\\\bottomrule
+\end{tabular}\par\smallskip
+Linearizza la legge $i(t)$ con un logaritmo, rappresenta i dati linearizzati e determina $\tau$ con la retta di regressione; ricava $L$ e confrontala con il valore nominale e la sua tolleranza.
+\end{parts}
+\question Sia $f(x)=\dfrac{1}{\sqrt{1+x^2}}$. La regione di piano compresa fra il grafico di $f$, l'asse $x$ e le rette $x=0$ e $x=2$ ruota attorno all'asse $x$. Disegna la regione, scrivi e calcola il volume del solido ottenuto e confrontalo con il volume del cilindro di raggio $1$ e altezza $2$ che lo contiene.
+\question Una bobina di $N=200$ spire, ciascuna di area $S=\um{50}{cm^2}$, ha l'asse parallelo a un campo magnetico uniforme la cui intensità varia nel tempo come $B(t)=B_0\,\dfrac{t}{T}\,e^{-t/T}$, con $B_0=\um{0.40}{T}$ e $T=\um{0.50}{s}$. Scrivi la f.e.m. indotta $\varepsilon(t)$, determina in quali istanti si annulla e in quale istante $t\ge0$ è massima in modulo; spiega il verso della corrente indotta per $0<t<T$.
+\question Un rivelatore registra correttamente ciascun evento con probabilità $p=0{,}70$, indipendentemente dagli altri. Su $n=10$ eventi, la variabile $X$ conta quelli registrati correttamente. Calcola la probabilità che almeno $7$ eventi siano registrati correttamente, rappresenta con un istogramma la distribuzione di $X$ e commenta il significato di valore atteso e deviazione standard rispetto a questa probabilità.
+\end{questions}

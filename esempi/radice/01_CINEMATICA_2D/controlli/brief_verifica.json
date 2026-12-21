@@ -1,0 +1,21 @@
+{
+  "pendenti": [],
+  "valori": {
+    "livello_classe": "medio",
+    "anno_classe": "3",
+    "programma_svolto": "Vettori, cinematica unidimensionale, moto parabolico e moti circolari",
+    "durata_minuti": 100,
+    "argomenti": "moto_parabolico, moti_circolari, vettori_cinematica_1d",
+    "struttura": "Tre esercizi: un problema in 4 punti, uno in 3 punti, uno in 2 punti",
+    "griglia": "nessuna",
+    "prove_adattate": "no",
+    "granularita": "alta",
+    "risultati_intermedi": "no",
+    "strumenti": "calcolatrice scientifica",
+    "arg": "globale",
+    "com": "con gli esercizi",
+    "livelli_osservabili": "no",
+    "svolgimento_studenti": "no",
+    "calibrazione_soglia": "no"
+  }
+}

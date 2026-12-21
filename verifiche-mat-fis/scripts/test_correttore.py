@@ -29,4 +29,10 @@ rifiuta(sol(e1={"metodi": 2, "alternative": ["Per sostituzione."]}), "verifica_a
 correttore.struttura(sol(e1={"metodi": 2, "alternative": ["Per sostituzione."], "verifica_alternative": "r1"}), righe)
 rifiuta(sol(e1={"dipende_da": [{"evidenza": "E02", "regola": "x"}]}), "dipende_da")
 rifiuta(sol(e2={"dipende_da": [{"evidenza": "E01", "regola": ""}]}), "dipende_da")
+# laboratorio (REGOLA-LAB-01): il correttore ha cinque voci e la legenda dedicata
+lab = [dict(r, Indicatore=i, **{"Sigla argomento": "lab1_pendolo_g", "Descrizione evidenza": "d", "Max": 500, "Note utente": ""})
+       for r, i in zip(righe, ("DOC", "ANL"))]
+passaggi, _ = correttore.struttura(sol(), lab)
+corpo = "\n".join(correttore.corpo_docente(sol(), lab, passaggi, ["DOC", "ANL", "RAP", "ARG", "COM"], False))
+assert r"\legendalab" in corpo and r"\begin{boxdoc}" in corpo and r"\begin{boxanl}" in corpo
 print("ok")

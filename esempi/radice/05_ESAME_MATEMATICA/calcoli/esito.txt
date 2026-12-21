@@ -1,1 +1,0 @@
-matematica: area = 0.2642; soluzioni di f = 1/4: 0.3574 e 2.1533

@@ -1,1 +1,0 @@
-mista: vt = 2.4525 m/s, tau = 0.25 s, s(1 s) = 1.8506 m (caduta libera 4.905 m)

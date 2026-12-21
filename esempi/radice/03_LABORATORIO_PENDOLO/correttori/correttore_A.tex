@@ -1,0 +1,481 @@
+\documentclass[10pt,a4paper]{article}
+
+% ---------- lingua, codifica, font (testo + matematica) ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{mathpazo}                 % Palatino per testo e matematica
+\usepackage{microtype}
+
+% ---------- matematica ----------
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm,cancel,mathrsfs,nicefrac}
+\DeclareMathOperator{\sen}{sen}       % seno all'italiana
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ctg}{cotg}
+\DeclareMathOperator{\arcsen}{arcsen}
+\DeclareMathOperator{\arctg}{arctg}
+\newcommand{\dd}{\mathrm{d}}                       % differenziale
+\newcommand{\vv}[1]{\vec{#1}}                      % vettore con freccia
+\newcommand{\norma}[1]{\left\lvert#1\right\rvert} % modulo di vettore
+\newcommand{\pedice}[1]{_{\text{#1}}}              % pedice testuale: E\pedice{in}
+
+% ---------- unità di misura e numeri (virgola decimale) ----------
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},per-mode=symbol,
+         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false,separate-uncertainty}
+\newcommand{\um}[2]{\SI[output-decimal-marker={,}]{#1}{#2}}
+
+% ---------- grafici e figure ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,decorations.pathmorphing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{graphicx}
+% Grafici collocati nel punto pertinente dello svolgimento.
+\newenvironment{grafico}{\begin{figure}[h!]\centering}{\end{figure}}
+
+% ---------- impaginazione ----------
+\usepackage[a4paper,left=1.8cm,right=1.8cm,top=2.3cm,bottom=2.2cm]{geometry}
+\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\headheight}{14pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=2pt,parsep=0pt}
+
+% ---------- colori degli indicatori ----------
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{anac}{HTML}{C62828}\definecolor{anabg}{HTML}{FDECEA} % rosso
+\definecolor{svic}{HTML}{1A56DB}\definecolor{svibg}{HTML}{E8F0FE} % blu
+\definecolor{argc}{HTML}{A67C00}\definecolor{argbg}{HTML}{FFF6CC} % giallo
+\definecolor{comc}{HTML}{2E7D32}\definecolor{combg}{HTML}{E6F4EA} % verde
+% Solo griglie d'esame (su richiesta): IND arancio, DAT teal
+\definecolor{indc}{HTML}{E65100}\definecolor{indbg}{HTML}{FFF0E0}
+\definecolor{datc}{HTML}{00796B}\definecolor{datbg}{HTML}{E0F2F1}
+% Solo griglia di laboratorio (su richiesta): DOC viola, ANL blu, RAP teal
+\definecolor{docc}{HTML}{6A1B9A}\definecolor{docbg}{HTML}{F3E5F5}
+\definecolor{anlc}{HTML}{1A56DB}\definecolor{anlbg}{HTML}{E8F0FE}
+\definecolor{rapc}{HTML}{00796B}\definecolor{rapbg}{HTML}{E0F2F1}
+
+% Riferimenti agli indicatori: usare queste macro in tutto il documento.
+\newcommand{\coloreANA}{anac}\newcommand{\nomeANA}{Analizzare}
+\newcommand{\coloreSVI}{svic}\newcommand{\nomeSVI}{Sviluppare e calcolare}
+\newcommand{\coloreARG}{argc}\newcommand{\nomeARG}{Argomentare}
+\newcommand{\coloreCOM}{comc}\newcommand{\nomeCOM}{Comunicare}
+\newcommand{\coloreIND}{indc}\newcommand{\nomeIND}{Individuare}
+\newcommand{\coloreDAT}{datc}\newcommand{\nomeDAT}{Interpretare i dati}
+\newcommand{\coloreDOC}{docc}\newcommand{\nomeDOC}{Documentare le fasi preliminari}
+\newcommand{\coloreANL}{anlc}\newcommand{\nomeANL}{Analizzare i dati}
+\newcommand{\coloreRAP}{rapc}\newcommand{\nomeRAP}{Rappresentare i dati e le analisi}
+% Griglie d'esame: matematica \renewcommand{\nomeANA}{Comprendere}, \nomeSVI{Sviluppare il processo risolutivo};
+% fisica/mista: \nomeSVI{Sviluppare il processo risolutivo}, \nomeDAT{Interpretare criticamente i dati} (mista: ...rappresentare, elaborare).
+\newcommand{\sigla}[1]{\textcolor{\csname colore#1\endcsname}{\textbf{#1}}}
+\newcommand{\indicatore}[1]{\textcolor{\csname colore#1\endcsname}{\textbf{#1: \csname nome#1\endcsname}}}
+
+% ---------- box colorati e chip ----------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% Box passaggio chiave: \begin{boxana}[Titolo] ... \end{boxana}  (ana|svi|arg|com)
+\newcommand{\defbox}[4]{%
+  \newtcolorbox{box#1}[1][Passaggio chiave]{enhanced,breakable,frame hidden,
+    borderline west={2.5pt}{0pt}{#2},colback=#3,boxrule=0pt,arc=1.5pt,
+    left=7pt,right=5pt,top=2pt,bottom=2pt,before skip=4pt,after skip=4pt,
+    fontupper=\small,before upper={\textbf{\idevidenza}\enspace\sigla{#4}\enspace\textbf{##1}\par}}}
+\defbox{ana}{anac}{anabg}{ANA}
+\defbox{svi}{svic}{svibg}{SVI}
+\defbox{arg}{argc}{argbg}{ARG}
+\defbox{com}{comc}{combg}{COM}
+\defbox{ind}{indc}{indbg}{IND}
+\defbox{dat}{datc}{datbg}{DAT}
+\defbox{doc}{docc}{docbg}{DOC}
+\defbox{anl}{anlc}{anlbg}{ANL}
+\defbox{rap}{rapc}{rapbg}{RAP}
+
+% Box enunciato
+\newtcolorbox{enun}{colback=black!3,colframe=black!25,boxrule=0.4pt,arc=2pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,fontupper=\small,
+  before skip=5pt,after skip=5pt}
+
+% Chip identificativo e massimo in punti; i dati sono forniti dal registro approvato.
+\newcommand{\chip}[4]{\tcbox[on line,boxsep=0pt,left=3pt,right=3pt,top=1pt,bottom=1pt,
+  arc=4pt,boxrule=0.4pt,colframe=#1,colback=#2,fontupper=\scriptsize\bfseries\color{#1}]{#3\ #4}}
+\newcommand{\ANA}[2]{\chip{anac}{anabg}{\sigla{ANA}}{#1\, / massimo #2\,p}}
+\newcommand{\SVI}[2]{\chip{svic}{svibg}{\sigla{SVI}}{#1\, / massimo #2\,p}}
+\newcommand{\ARG}[2]{\chip{argc}{argbg}{\sigla{ARG}}{#1\, / massimo #2\,p}}
+\newcommand{\COM}[2]{\chip{comc}{combg}{\sigla{COM}}{#1\, / massimo #2\,p}}
+\newcommand{\IND}[2]{\chip{indc}{indbg}{\sigla{IND}}{#1\, / massimo #2\,p}}
+\newcommand{\DAT}[2]{\chip{datc}{datbg}{\sigla{DAT}}{#1\, / massimo #2\,p}}
+\newcommand{\DOC}[2]{\chip{docc}{docbg}{\sigla{DOC}}{#1\, / massimo #2\,p}}
+\newcommand{\ANL}[2]{\chip{anlc}{anlbg}{\sigla{ANL}}{#1\, / massimo #2\,p}}
+\newcommand{\RAP}[2]{\chip{rapc}{rapbg}{\sigla{RAP}}{#1\, / massimo #2\,p}}
+\newcommand{\ess}{\ensuremath{\bigstar}}
+\newcommand{\legenda}{\indicatore{ANA}\quad\indicatore{SVI}\par
+  \indicatore{ARG}\quad\indicatore{COM}}
+% Griglie d'esame: \legendaesame{ANA}{IND}{SVI}{ARG} (matematica) o \legendaesame{ANA}{SVI}{DAT}{ARG} (fisica, mista)
+\newcommand{\legendaesame}[4]{\indicatore{#1}\quad\indicatore{#2}\par\indicatore{#3}\quad\indicatore{#4}}
+% Griglia di laboratorio (su richiesta): cinque voci DOC, ANL, RAP, ARG, COM
+\newcommand{\legendalab}{\indicatore{DOC}\quad\indicatore{ANL}\par\indicatore{RAP}\quad\indicatore{ARG}\quad\indicatore{COM}}
+% Limite categorico sull'intera verifica; il registro non incrementa il conteggio.
+\newcounter{numeroevidenze}
+\newcommand{\controllaevidenze}{\stepcounter{numeroevidenze}%
+  \ifnum\value{numeroevidenze}>50\relax
+    \PackageError{correttore}{Superato il limite categorico di 50 evidenze}{Accorpare le evidenze prima di generare il correttore.}%
+  \fi}
+% Metadati mantenuti nel sorgente; nel corpo il titolo viene emesso solo dal box.
+\newcommand{\idevidenza}{}
+\newcommand{\evidenza}[5]{\controllaevidenze\def\idevidenza{#1}\needspace{8\baselineskip}}
+% Registro raggruppato: esercizio, argomento comune, righe ID/nome/punto/indicatore/massimo.
+\newcommand{\registrogruppo}[3]{\needspace{6\baselineskip}\par\smallskip{\small
+  \textbf{Esercizio #1}\enspace #2\par
+  \begin{tabularx}{\linewidth}{@{}lXllr@{}}\toprule
+  ID & Evidenza & Punto & Ind. & Max\\\midrule
+  #3\bottomrule\end{tabularx}\par}}
+\newcommand{\inizioesercizi}{\clearpage}
+\newcommand{\riepiloghi}[2]{\sez{Riepiloghi}
+  \noindent\begin{minipage}[t]{0.58\linewidth}#1\end{minipage}\hfill
+  \begin{minipage}[t]{0.39\linewidth}#2\end{minipage}\par}
+
+\newcommand{\livelli}[5]{\begin{description}[leftmargin=2.7cm,style=nextline,font=\small\bfseries]
+\item[Non raggiunto] #1
+\if\relax\detokenize{#2}\relax\else\item[Iniziale] #2\fi
+\item[Base] #3
+\if\relax\detokenize{#4}\relax\else\item[Intermedio] #4\fi
+\item[Avanzato] #5
+\end{description}}
+
+% Intestazioni di colonna colorate
+\newcommand{\hANA}{\cellcolor{anabg}\sigla{ANA}}
+\newcommand{\hSVI}{\cellcolor{svibg}\sigla{SVI}}
+\newcommand{\hARG}{\cellcolor{argbg}\sigla{ARG}}
+\newcommand{\hCOM}{\cellcolor{combg}\sigla{COM}}
+\newcommand{\hIND}{\cellcolor{indbg}\sigla{IND}}
+\newcommand{\hDAT}{\cellcolor{datbg}\sigla{DAT}}
+\newcommand{\hDOC}{\cellcolor{docbg}\sigla{DOC}}
+\newcommand{\hANL}{\cellcolor{anlbg}\sigla{ANL}}
+\newcommand{\hRAP}{\cellcolor{rapbg}\sigla{RAP}}
+
+% ---------- macro di struttura ----------
+% Sezione semplice
+\newcommand{\sez}[1]{\needspace{4\baselineskip}\par\vspace{1em}%
+  {\large\bfseries #1}\par\vspace{-0.4em}\rule{\linewidth}{0.6pt}\par\vspace{0.2em}}
+% Esercizio: \esercizio{Titolo}{ANA}{SVI}{ARG}{COM}{TOT}
+\newcommand{\esercizio}[6]{\needspace{8\baselineskip}\par\vspace{1em}%
+  {\large\bfseries #1}\par\vspace{0.25em}}
+% Punto: \punto{a) titolo}
+\newcommand{\punto}[1]{\needspace{6\baselineskip}\par\vspace{0.7em}{\bfseries #1}\par\vspace{0.2em}}
+% Tabella punteggi del punto: \tabpunti{ANA}{SVI}{ARG}{COM}{TOT}  (usare 0 se assente)
+\newcommand{\tabpunti}[5]{\par\noindent\renewcommand{\arraystretch}{1.15}\small
+  \begin{tabular}{*{5}{|>{\centering\arraybackslash}p{1.4cm}}|}\hline
+  \hANA & \hSVI & \hARG & \hCOM & \textbf{Tot}\\\hline
+  #1 & #2 & #3 & #4 & \textbf{#5}\\\hline\end{tabular}\par\smallskip}
+% Griglie d'esame: \tabpuntiesame{ANA}{IND}{SVI}{ARG}{v1}{v2}{v3}{v4}{TOT} (sigle nell'ordine dei valori)
+\newcommand{\tabpuntiesame}[9]{\par\noindent\renewcommand{\arraystretch}{1.15}\small
+  \begin{tabular}{*{5}{|>{\centering\arraybackslash}p{1.4cm}}|}\hline
+  \csname h#1\endcsname & \csname h#2\endcsname & \csname h#3\endcsname & \csname h#4\endcsname & \textbf{Tot}\\\hline
+  #5 & #6 & #7 & #8 & \textbf{#9}\\\hline\end{tabular}\par\smallskip}
+% Nota (alternative, errori trascinati, criteri)
+\newcommand{\nota}[1]{\begin{itemize}[font=\footnotesize]\item {\footnotesize #1}\end{itemize}}
+\newcommand{\criteri}[1]{\par\nopagebreak[3]\smallskip\needspace{3\baselineskip}%
+  {\footnotesize\textbf{Alternative, errori e criteri}\par
+  \begin{itemize}[itemsep=1pt,topsep=1pt]#1\end{itemize}}}
+
+% ---------- intestazione e piè di pagina ----------
+\newcommand{\materia}{}
+\newcommand{\classe}{}
+\newcommand{\argomenti}{}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\lhead{\small\textsc{Correttore\ \materia}}
+\rhead{}
+\cfoot{\small Pag.\ \thepage\ di \pageref{LastPage}}
+
+
+\renewcommand{\materia}{Fisica (laboratorio)}
+\renewcommand{\classe}{Classe prima, pendolo semplice e misura di g, livello medio}
+% RISULTATI-INIZIO (generato da calcoli.py applica: non modificare)
+\makeatletter
+\newcommand{\ris}[1]{\ifcsname ris@#1\endcsname\csname ris@#1\endcsname\else\PackageError{calcoli}{Risultato mancante: #1}{Esegui calcoli.py esegui}\fi}
+\expandafter\gdef\csname ris@L_max\endcsname{\SI{1.00}{m}}
+\expandafter\gdef\csname ris@T10_ris\endcsname{\SI{18.07 +- 0.19}{s}}
+\expandafter\gdef\csname ris@T_08\endcsname{\SI{1.798}{s}}
+\expandafter\gdef\csname ris@T_max\endcsname{\SI{2.024}{s}}
+\expandafter\gdef\csname ris@T_ris\endcsname{\SI{1.807 +- 0.019}{s}}
+\expandafter\gdef\csname ris@a\endcsname{\SI{4.04 +- 0.09}{s^2/m}}
+\expandafter\gdef\csname ris@a_valore\endcsname{\SI{4.04}{s^2/m}}
+\expandafter\gdef\csname ris@b\endcsname{\SI{0.04 +- 0.05}{s^2}}
+\expandafter\gdef\csname ris@b_valore\endcsname{\SI{0.037}{s^2}}
+\expandafter\gdef\csname ris@chi2_rid\endcsname{\num{0.21}}
+\expandafter\gdef\csname ris@delta_L\endcsname{\SI{0.90}{cm}}
+\expandafter\gdef\csname ris@diff_g\endcsname{\SI{0.049}{m/s^2}}
+\expandafter\gdef\csname ris@eps1\endcsname{\SI{11}{\percent}}
+\expandafter\gdef\csname ris@eps10\endcsname{\SI{1.1}{\percent}}
+\expandafter\gdef\csname ris@g\endcsname{\SI{9.8 +- 0.2}{m/s^2}}
+\expandafter\gdef\csname ris@g_noto\endcsname{\SI{9.81}{m/s^2}}
+\expandafter\gdef\csname ris@g_np\endcsname{\SI{9.78}{m/s^2}}
+\expandafter\gdef\csname ris@g_valore\endcsname{\SI{9.76}{m/s^2}}
+\expandafter\gdef\csname ris@grafico\endcsname{\begin{tikzpicture}\begin{axis}[width=0.62\linewidth,height=6cm,grid=both,xlabel={$L\,(\mathrm{m})$},ylabel={$T^2\,(\mathrm{s^2})$},
+scaled ticks=false,/pgf/number format/use comma,/pgf/number format/1000 sep={}]
+\addplot+[only marks,error bars/.cd,y dir=both,y explicit] coordinates {(0.2,0.837225) +- (0,0.0366) (0.4,1.67962) +- (0,0.05184) (0.6,2.47118) +- (0,0.06288) (0.8,3.2328) +- (0,0.07192) (1,4.09658) +- (0,0.08096)};
+\addplot[no marks,thick,domain=0.16:1.04] {4.04455*x+(0.0365438)};
+\end{axis}\end{tikzpicture}}
+\expandafter\gdef\csname ris@max_rip\endcsname{\SI{18.32}{s}}
+\expandafter\gdef\csname ris@media_T10\endcsname{\SI{18.07}{s}}
+\expandafter\gdef\csname ris@min_rip\endcsname{\SI{17.94}{s}}
+\expandafter\gdef\csname ris@n_rip\endcsname{\num{8}}
+\expandafter\gdef\csname ris@quattro_pi2\endcsname{\num{39.48}}
+\expandafter\gdef\csname ris@rapp_semi\endcsname{\num{0.95}}
+\expandafter\gdef\csname ris@sT\endcsname{\SI{0.020}{s}}
+\expandafter\gdef\csname ris@sT10\endcsname{\SI{0.20}{s}}
+\expandafter\gdef\csname ris@sT2_08\endcsname{\SI{0.072}{\second\squared}}
+\expandafter\gdef\csname ris@s_rip\endcsname{\SI{0.13}{s}}
+\expandafter\gdef\csname ris@semi_T10\endcsname{\SI{0.19}{s}}
+\expandafter\gdef\csname ris@sigma_media\endcsname{\SI{0.044}{s}}
+\expandafter\gdef\csname ris@somma_rip\endcsname{\SI{144.59}{s}}
+\expandafter\gdef\csname ris@tabella\endcsname{\begin{tabular}{@{}ccccc@{}}\toprule
+$L\,(\mathrm{m})$ & $T\,(\mathrm{s})$ & $\sigma_T\,(\mathrm{s})$ & $T^2\,(\mathrm{s^2})$ & $\sigma_{T^2}\,(\mathrm{s^2})$\\\midrule
+\num{0.200} & \num{0.915} & \num{0.020} & \num{0.837} & \num{0.037}\\
+\num{0.400} & \num{1.296} & \num{0.020} & \num{1.680} & \num{0.052}\\
+\num{0.600} & \num{1.572} & \num{0.020} & \num{2.471} & \num{0.063}\\
+\num{0.800} & \num{1.798} & \num{0.020} & \num{3.233} & \num{0.072}\\
+\num{1.000} & \num{2.024} & \num{0.020} & \num{4.097} & \num{0.081}\\
+\bottomrule\end{tabular}}
+\expandafter\gdef\csname ris@z\endcsname{\num{0.23}}
+\expandafter\gdef\csname ris@z_b\endcsname{\num{0.79}}
+\expandafter\gdef\csname ris@z_np\endcsname{\num{0.25}}
+\makeatother
+% RISULTATI-FINE
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Correttore\ \materia}\\[3pt]
+\classe
+\end{center}
+\legendalab
+\sez{Registro delle evidenze}
+\registrogruppo{1}{lab1\_pendolo\_g}{
+E01 & Individua scopo dell'esperienza e relazione fra periodo e lunghezza & a & \sigla{DOC} & 50\\
+E02 & Spiega strumentazione e procedura con dieci oscillazioni per misura & a & \sigla{DOC} & 50\\
+E03 & Indica numero di misure, risoluzione e incertezza del cronometro & a & \sigla{DOC} & 40\\
+}
+\registrogruppo{1}{lab1\_misure\_ripetute}{
+E04 & Calcola il valore medio delle otto misure di $T_{10}$ & b & \sigla{ANL} & 40\\
+E05 & Calcola la semidispersione di $T_{10}$ & b & \sigla{ANL} & 36\\
+E06 & Ricava $T=T_{10}/10$ con la sua incertezza & b & \sigla{ANL} & 10\\
+E07 & Scrive la misura con unità e cifre significative corrette & b & \sigla{COM} & 34\\
+E08 & Spiega perché si cronometrano dieci oscillazioni invece di una & c & \sigla{ARG} & 40\\
+E09 & Confronta la semidispersione con l'incertezza di 0,2 s e commenta & c & \sigla{ARG} & 40\\
+}
+\registrogruppo{2}{lab1\_misure\_indirette}{
+E10 & Riporta per ogni lunghezza $T_{10}$ con unità e incertezza dichiarata & a & \sigla{DOC} & 60\\
+E11 & Calcola $T=T_{10}/10$ e la sua incertezza per ogni lunghezza & a & \sigla{ANL} & 50\\
+E12 & Calcola $T^2$ e ne propaga l'incertezza con software o formula & a & \sigla{ANL} & 50\\
+E13 & Riporta in tabella $L$, $T$, $T^2$ con unità e incertezze & a & \sigla{RAP} & 50\\
+}
+\registrogruppo{2}{lab1\_tabelle\_grafici}{
+E14 & Rappresenta $T^2$ in funzione di $L$ con assi, scala, unità e barre di errore & b & \sigla{RAP} & 80\\
+E15 & Traccia la retta di regressione sul grafico & b & \sigla{RAP} & 70\\
+E16 & Determina pendenza e intercetta con un software di regressione & b & \sigla{ANL} & 64\\
+}
+\registrogruppo{2}{lab1\_compatibilita}{
+E17 & Ricava $g=4\pi^2/a$ con la sua incertezza & c & \sigla{ANL} & 50\\
+E18 & Scrive $g$ e le incertezze con unità e cifre significative corrette & c & \sigla{COM} & 66\\
+E19 & Confronta $g$ con il valore noto in unità di incertezza e giudica la compatibilità & c & \sigla{ARG} & 60\\
+E20 & Interpreta l'intercetta e indica due cause di errore sistematico & c & \sigla{ARG} & 30\\
+E21 & Giustifica un miglioramento dell'esperimento & c & \sigla{ARG} & 30\\
+}
+\riepiloghi{\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & \hDOC & \hANL & \hRAP & \hARG & \hCOM & Tot\\\midrule
+Esercizio 1 & 140 & 86 & 0 & 80 & 34 & 340\\
+Esercizio 2 & 60 & 214 & 200 & 120 & 66 & 660\\
+\midrule
+Totale & 200 & 300 & 200 & 200 & 100 & 1000\\\bottomrule
+\end{tabular}}{\begin{tabular}{@{}lr@{}}\toprule
+Argomento & Max\\\midrule
+lab1\_pendolo\_g & 140\\
+lab1\_misure\_ripetute & 200\\
+lab1\_misure\_indirette & 210\\
+lab1\_tabelle\_grafici & 214\\
+lab1\_compatibilita & 236\\
+\midrule
+Totale & 1000\\\bottomrule
+\end{tabular}}
+\inizioesercizi
+\esercizio{Esercizio 1 — Misure ripetute del periodo}{}{}{}{}{}
+\begin{enun}
+Nell'esperienza del pendolo semplice la classe ha misurato il periodo di oscillazione di una sfera metallica appesa a un filo, con un cronometro manuale. La lunghezza $L$ è misurata con un'asta graduata (incertezza trascurabile). Il periodo $T$ si ricava cronometrando $10$ oscillazioni complete: l'incertezza sul tempo $T_{10}$ è $\um{0.2}{s}$. Con $L=\um{0.800}{m}$ un gruppo ha ripetuto otto volte la misura di $T_{10}$ (tabella della prova).
+\begin{enumerate}[label=\alph*),leftmargin=*,nosep]\item Descrivi lo scopo dell'esperienza, la strumentazione e il modo in cui sono state raccolte le misure.\item Calcola il valore medio e la semidispersione di $T_{10}$ e ricava il periodo $T$ con la sua incertezza, scrivendo il risultato con le cifre significative corrette.\item Spiega perché si cronometrano dieci oscillazioni invece di una e commenta la semidispersione rispetto all'incertezza di $\um{0.2}{s}$.\end{enumerate}
+\end{enun}
+\punto{Punto a}
+\evidenza{E01}{1/a}{DOC}{lab1\_pendolo\_g}{50}
+\begin{boxdoc}[{Individua scopo dell'esperienza e relazione fra periodo e lunghezza}]
+\begin{enumerate}
+\item { Scopo: verificare la relazione $T=2\pi\sqrt{L/g}$ fra periodo e lunghezza e ricavare l'accelerazione di gravità $g$. La relazione vale per piccole oscillazioni e non dipende dalla massa. }
+\end{enumerate}
+
+\criteri{\item{Basta indicare che si misura $g$ dal periodo; la formula del periodo è fornita come supporto.}}
+\end{boxdoc}
+\evidenza{E02}{1/a}{DOC}{lab1\_pendolo\_g}{50}
+\begin{boxdoc}[{Spiega strumentazione e procedura con dieci oscillazioni per misura}]
+\begin{enumerate}
+\item { Strumentazione: sfera metallica, filo inestensibile, supporto, asta graduata (la lunghezza va dal punto di sospensione al centro della sfera) e cronometro manuale. Procedura: si sposta il pendolo di un piccolo angolo, lo si lascia oscillare, si cronometrano dieci oscillazioni complete e si divide il tempo per $10$. }
+\end{enumerate}
+
+\end{boxdoc}
+\evidenza{E03}{1/a}{DOC}{lab1\_pendolo\_g}{40}
+\begin{boxdoc}[{Indica numero di misure, risoluzione e incertezza del cronometro}]
+\begin{enumerate}
+\item { Presa dati: otto misure ripetute di $T_{10}$ con $L=\um{0.800}{m}$ e una misura per ciascuna delle cinque lunghezze. Il cronometro ha incertezza dovuta ai riflessi di $\ris{sT10}$ sul tempo di dieci oscillazioni; la lunghezza ha incertezza trascurabile. }
+\end{enumerate}
+
+\end{boxdoc}
+\punto{Punto b}
+\evidenza{E04}{1/b}{ANL}{lab1\_misure\_ripetute}{40}
+\begin{boxanl}[{Calcola il valore medio delle otto misure di $T_{10}$}]
+\begin{enumerate}
+\item { Valore medio: $\overline{T_{10}}=\dfrac{\sum_i T_{10,i}}{n}=\dfrac{\ris{somma_rip}}{\ris{n_rip}}=\ris{media_T10}$. }
+\end{enumerate}
+
+\end{boxanl}
+\evidenza{E05}{1/b}{ANL}{lab1\_misure\_ripetute}{36}
+\begin{boxanl}[{Calcola la semidispersione di $T_{10}$}]
+\begin{enumerate}
+\item { Semidispersione: $\dfrac{T_{\max}-T_{\min}}{2}=\dfrac{\ris{max_rip}-\ris{min_rip}}{2}=\ris{semi_T10}$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E04. Con una media sbagliata la semidispersione resta valutabile: dipende solo da massimo e minimo.}}
+\end{boxanl}
+\evidenza{E06}{1/b}{ANL}{lab1\_misure\_ripetute}{10}
+\begin{boxanl}[{Ricava $T=T_{10}/10$ con la sua incertezza}]
+\begin{enumerate}
+\item { Il periodo si ottiene dividendo per $10$ il valore e l'incertezza: $T_{10}=\ris{T10_ris}$ dà $T=\ris{T_ris}$. }
+\end{enumerate}
+
+\criteri{\item{Metodo alternativo valido. Deviazione standard della media $\sigma=s/\sqrt{n}=\ris{sigma_media}$ (con $s=\ris{s_rip}$): è accettata come incertezza se dichiarata.}
+\item{Errore trascinato da E05. Si valuta la divisione per $10$ anche con un'incertezza diversa ma dichiarata.}}
+\end{boxanl}
+\evidenza{E07}{1/b}{COM}{lab1\_misure\_ripetute}{34}
+\begin{boxcom}[{Scrive la misura con unità e cifre significative corrette}]
+\begin{enumerate}
+\item { L'incertezza ha due cifre significative perché la prima è $1$; il valore ha lo stesso numero di decimali e l'unità è indicata: $T=\ris{T_ris}$. }
+\end{enumerate}
+
+\criteri{\item{Errore tipico. Scrive $T$ con troppe cifre o senza unità.}}
+\end{boxcom}
+\punto{Punto c}
+\evidenza{E08}{1/c}{ARG}{lab1\_misure\_ripetute}{40}
+\begin{boxarg}[{Spiega perché si cronometrano dieci oscillazioni invece di una}]
+\begin{enumerate}
+\item { Con una sola oscillazione l'incertezza di $\ris{sT10}$ peserebbe circa $\ris{eps1}$ sul periodo; su dieci oscillazioni pesa circa $\ris{eps10}$. L'errore di reazione è lo stesso per un'oscillazione o per dieci, quindi si ripartisce su dieci periodi. }
+\end{enumerate}
+
+\end{boxarg}
+\evidenza{E09}{1/c}{ARG}{lab1\_misure\_ripetute}{40}
+\begin{boxarg}[{Confronta la semidispersione con l'incertezza di 0,2 s e commenta}]
+\begin{enumerate}
+\item { La semidispersione $\ris{semi_T10}$ è circa uguale all'incertezza dichiarata $\ris{sT10}$ (rapporto $\ris{rapp_semi}$): la dispersione delle misure è coerente con il tempo di reazione, non c'è una causa di dispersione ulteriore. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E05. Il confronto è valutato sul valore della semidispersione ottenuto dallo studente.}}
+\end{boxarg}
+\inizioesercizi
+\esercizio{Esercizio 2 — Retta $T^2$–$L$ e misura di $g$}{}{}{}{}{}
+\begin{enun}
+Lo stesso gruppo ha misurato $T_{10}$ per cinque lunghezze del filo, con la stessa incertezza di $\um{0.2}{s}$ (tabella della prova).
+\begin{enumerate}[label=\alph*),leftmargin=*,nosep]\item Per ogni lunghezza calcola $T$ e $T^2$ con le rispettive incertezze e riporta i risultati in una tabella.\item Rappresenta $T^2$ in funzione di $L$ con le barre di errore e determina con un software la retta di regressione, indicandone pendenza e intercetta.\item Ricava $g$ con la sua incertezza e confrontala con il valore noto; interpreta l'intercetta, indica due possibili cause di errore sistematico e proponi un miglioramento dell'esperimento.\end{enumerate}
+\end{enun}
+\punto{Punto a}
+\evidenza{E10}{2/a}{DOC}{lab1\_misure\_indirette}{60}
+\begin{boxdoc}[{Riporta per ogni lunghezza $T_{10}$ con unità e incertezza dichiarata}]
+\begin{enumerate}
+\item { Dati misurati: per ogni lunghezza si riporta $T_{10}$ in secondi con incertezza $\ris{sT10}$. }
+\end{enumerate}
+
+\end{boxdoc}
+\evidenza{E11}{2/a}{ANL}{lab1\_misure\_indirette}{50}
+\begin{boxanl}[{Calcola $T=T_{10}/10$ e la sua incertezza per ogni lunghezza}]
+\begin{enumerate}
+\item { Periodo: $T=T_{10}/10$ con incertezza $\sigma_T=\sigma_{T_{10}}/10=\ris{sT}$; per $L=\um{0.800}{m}$, $T=\ris{T_08}$. }
+\end{enumerate}
+
+\end{boxanl}
+\evidenza{E12}{2/a}{ANL}{lab1\_misure\_indirette}{50}
+\begin{boxanl}[{Calcola $T^2$ e ne propaga l'incertezza con software o formula}]
+\begin{enumerate}
+\item { Quadrato del periodo: $T^2$ con incertezza $\sigma_{T^2}=2\,T\,\sigma_T$ (propagazione, anche con un foglio di calcolo); per $L=\um{0.800}{m}$, $\sigma_{T^2}=\ris{sT2_08}$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E11. Con $\sigma_T$ errata ma coerente si accetta la propagazione che ne segue.}}
+\end{boxanl}
+\evidenza{E13}{2/a}{RAP}{lab1\_misure\_indirette}{50}
+\begin{boxrap}[{Riporta in tabella $L$, $T$, $T^2$ con unità e incertezze}]
+\begin{enumerate}
+\item { Tabella dei risultati. \begin{center}\ris{tabella}\end{center} }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E12. La tabella è valutata sui valori calcolati dallo studente.}}
+\end{boxrap}
+\punto{Punto b}
+\evidenza{E14}{2/b}{RAP}{lab1\_tabelle\_grafici}{80}
+\begin{boxrap}[{Rappresenta $T^2$ in funzione di $L$ con assi, scala, unità e barre di errore}]
+\begin{enumerate}
+\item { Grafico $T^2$ in funzione di $L$ con barre di errore verticali, assi con grandezza e unità, scala che usa tutto il foglio. \begin{center}\ris{grafico}\end{center} }
+\end{enumerate}
+
+\criteri{\item{Barre di errore verticali, assi con grandezza e unità, scala adeguata; punti leggibili.}}
+\end{boxrap}
+\evidenza{E15}{2/b}{RAP}{lab1\_tabelle\_grafici}{70}
+\begin{boxrap}[{Traccia la retta di regressione sul grafico}]
+\begin{enumerate}
+\item { La retta di regressione passa entro le barre di errore dei punti e va tracciata sul grafico. }
+\end{enumerate}
+
+\end{boxrap}
+\evidenza{E16}{2/b}{ANL}{lab1\_tabelle\_grafici}{64}
+\begin{boxanl}[{Determina pendenza e intercetta con un software di regressione}]
+\begin{enumerate}
+\item { Regressione lineare pesata con le incertezze $\sigma_{T^2}$ ($T^2=aL+b$): pendenza $a=\ris{a}$ e intercetta $b=\ris{b}$; $\chi^2$ ridotto $\ris{chi2_rid}$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E13. Con tabella errata ma coerente si valuta la regressione sui valori dello studente.}}
+\end{boxanl}
+\punto{Punto c}
+\evidenza{E17}{2/c}{ANL}{lab1\_compatibilita}{50}
+\begin{boxanl}[{Ricava $g=4\pi^2/a$ con la sua incertezza}]
+\begin{enumerate}
+\item { Da $T^2=\dfrac{4\pi^2}{g}\,L$ la pendenza vale $a=\dfrac{4\pi^2}{g}$, quindi $g=\dfrac{4\pi^2}{a}$ con $\sigma_g=g\,\dfrac{\sigma_a}{a}$. Risultato: $g=\ris{g}$. }
+\end{enumerate}
+
+\criteri{\item{Metodo alternativo valido. Regressione senza pesi con un foglio di calcolo: $g=\ris{g_np}$, compatibile con il risultato pesato.}
+\item{Errore trascinato da E16. Con una pendenza errata ma coerente si accetta il valore di $g$ che ne segue.}}
+\end{boxanl}
+\evidenza{E18}{2/c}{COM}{lab1\_compatibilita}{66}
+\begin{boxcom}[{Scrive $g$ e le incertezze con unità e cifre significative corrette}]
+\begin{enumerate}
+\item { Scrittura: $g=\ris{g}$, con unità, incertezza a una cifra significativa e valore con lo stesso numero di decimali. }
+\end{enumerate}
+
+\end{boxcom}
+\evidenza{E19}{2/c}{ARG}{lab1\_compatibilita}{60}
+\begin{boxarg}[{Confronta $g$ con il valore noto in unità di incertezza e giudica la compatibilità}]
+\begin{enumerate}
+\item { Confronto con $g=\ris{g_noto}$: $\dfrac{\lvert g-g_{\text{noto}}\rvert}{\sigma_g}=\ris{z}$, minore di $2$; la differenza è $\ris{diff_g}$. Il valore sperimentale è compatibile con quello noto. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E17. Il confronto è valutato sul valore di $g$ ottenuto dallo studente.}}
+\end{boxarg}
+\evidenza{E20}{2/c}{ARG}{lab1\_compatibilita}{30}
+\begin{boxarg}[{Interpreta l'intercetta e indica due cause di errore sistematico}]
+\begin{enumerate}
+\item { Intercetta: $b=\ris{b}$ è compatibile con zero (lo scarto da zero è $\ris{z_b}$ volte l'incertezza), quindi i dati non mostrano un errore sistematico sulla lunghezza. Un'intercetta significativa corrisponderebbe a una lunghezza misurata in difetto di $\delta=b\,g/(4\pi^2)$, qui $\ris{delta_L}$ non significativo. Possibili cause di errore sistematico: lunghezza misurata dal nodo e non dal centro della sfera; ampiezza non piccola, che allunga il periodo; ritardo costante nell'avviare o fermare il cronometro. }
+\end{enumerate}
+
+\criteri{\item{Sono accettate altre cause di errore sistematico plausibili, purché motivate.}}
+\end{boxarg}
+\evidenza{E21}{2/c}{ARG}{lab1\_compatibilita}{30}
+\begin{boxarg}[{Giustifica un miglioramento dell'esperimento}]
+\begin{enumerate}
+\item { Miglioramenti: usare una fotocellula al posto del cronometro manuale, oppure cronometrare più oscillazioni; ripetere ogni lunghezza più volte per stimare la semidispersione; misurare l'angolo iniziale per tenerlo piccolo. }
+\end{enumerate}
+
+\end{boxarg}
+\end{document}

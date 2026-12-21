@@ -1,7 +1,0 @@
-{
-  "formato": {
-    "prima": null,
-    "proposta": "un problema in 3 punti e 3 quesiti singoli",
-    "risultato": "un problema in 3 punti e 3 quesiti singoli"
-  }
-}

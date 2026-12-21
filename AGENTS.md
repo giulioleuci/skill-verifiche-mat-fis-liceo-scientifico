@@ -54,7 +54,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `schede/`: schede tematiche per materia e classe. Un solo `.md` per scheda (`matematica_classe*.md`, `fisica_classe*.md`), unica fonte: argomenti con sigla come unico identificatore e `unita`, aspettative, criteri, tetti per argomento e Programma (contenuti e abilità, minimi e non minimi, per unità). `scripts/schede.py formatta` li riporta alla forma canonica.
   - `assets/`: template LaTeX canonici:
     - `modello_verifica.tex`: layout della prova per lo studente (senza soluzioni né intestazioni di versione).
-    - `correttore_template.tex`: layout del correttore docente (a colori, con riquadri evidenze).
+    - `correttore_template.tex`: layout del correttore docente (a colori, con riquadri evidenze; indicatori ANA/SVI/ARG/COM, IND e DAT delle griglie d'esame, DOC/ANL/RAP del laboratorio).
     - `svolgimento_studenti_template.tex`: risoluzione per gli studenti (solo su richiesta esplicita).
     - `scheda_alunno_template.tex`: scheda di feedback per l'alunno, una pagina, senza punteggi né voti (✓ verde e ✗ rosso accesi ammessi solo qui).
     - `quiz_template.tex`: foglio quiz anonimo con griglia risposte.
@@ -91,11 +91,11 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `calcoli.py`: `esegui` (script di `calcoli/`, `--versione` per risultati isolati, `risultati_condivisi` esplicito per il file comune), `applica` (`\ris{chiave}` → valori da `risultati.json`), `lint` (numeri senza origine), `ricette`, `costanti`.
     - `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py`: moduli di calcolo (sympy esatto, controlli a due vie) importati dagli script di `calcoli/`; guida in `references/calcoli.md`. `test_calcoli.py`: test di regressione.
   - `requirements.txt`: dipendenze Python (`odfpy`, `openpyxl` solo per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`).
-- `esempi/`: flussi completi di esempio per ogni comando e opzione della skill, con alunni fittizi (non fa parte della skill né del pacchetto plugin).
-  - `README.md`: mappa comando → cartella/file e opzione → esempio; `LIMITI.md`: limiti noti (requisiti dei font, scansioni simulate).
-  - `genera_esempi.py`: rigenera tutto eseguendo gli script reali della skill e compilando i sorgenti; si ferma se un comando di `SKILL.md` manca nel README degli esempi.
-  - `radice/`: una sola radice con le cartelle `NN_NOME` degli esempi, nello schema della skill: `01_VERIFICA_RETTE` (verifica versione di base, Versione B parallela e prova nuova ASS per assenti, prova adattata, registri, revisione, stato/confronta/copertura, correttore, svolgimento, correzione `correggi` con scansioni scritte a mano), `02_RECUPERO_RETTE`, `03_VERIFICA_FISICA_URTI`, `04_LABORATORIO_PENDOLO`, `05_ESAME_MATEMATICA`, `06_ESAME_FISICA`, `07_ESAME_MISTA` (griglie d'esame), `08_QUIZ_MATEMATICA_SCANSIONI`, `09_QUIZ_FISICA_INDICATORI`, `10_QUIZ_A3_FASCICOLO`, `11`-`15` (domande del quiz, importazione di punteggi anonimi, quiz dalla banca), `16_RECUPERO_3A_MAT` (recupero personalizzato di 90 minuti), `17_RETTE_PARAMETRICHE` (verifica parametrica con `rette.py`), più `_storico/`, `_banca/`, `_registro/3A_MAT` (analisi del registro online) e `_sintesi/` (sintesi del flusso).
-  - `generatori/`: script degli esempi (non fanno parte dello schema): `comune.py`, `genera_*.py`, `calcoli_*.py`, `domande_*.py`, `recupero_blocchi.py`, dati `*.csv`, `*.md` e `*.json`, `build_correzione.py`, `elaborati.py` (dati fittizi), `manoscritto.py` (simulazione di scrittura a mano, solo per gli esempi).
+- `esempi/`: tre prove complete generate con gli script reali della skill, con dati fittizi (non fa parte della skill né del pacchetto plugin).
+  - `README.md`: mappa dei tre esempi, contenuto di ogni cartella, come rigenerarli; `LIMITI.md`: limiti noti (tre prove e non tutti i comandi, nessun elaborato, dati sintetici).
+  - `genera_esempi.py`: rigenera `radice/` (o una sola cartella: `genera_esempi.py 02`) eseguendo brief, versione, calcoli, scaletta, approvazioni, prova dal modello, registro, correttore e `cartelle.py verifica`.
+  - `sorgenti/NN_NOME/`: testi scritti a mano di ogni esempio (`scaletta_A.md`, `corpo_prova_A.tex`, `supporti_A.tex` o `preambolo_A.tex`, `evidenze_A.json`, `soluzione_A.json`, `calcoli/verifica_calcoli_A.py`).
+  - `radice/`: cartelle `NN_NOME` generate nello schema della skill (da non modificare a mano): `01_CINEMATICA_2D` (fisica, 3ª: lancio da un terrazzo, moto circolare uniforme, nuotatore nel canale), `02_ESAME_MISTA_MAT` (matematica e fisica, 5ª, 120 minuti, griglia d'esame mista: circuito RL con dati misurati e tre esercizi a domanda singola), `03_LABORATORIO_PENDOLO` (laboratorio, 1ª: pendolo semplice con dati misurati dagli studenti, griglia DOC/ANL/RAP/ARG/COM).
 - `installa-verifiche-mat-fis.sh`: script bash/python per installare o aggiornare la skill nei path utente standard (`~/.claude/skills`, `~/.codex/skills`, `~/.config/opencode/skills`, `~/.agents/skills`) o creare il pacchetto `--plugin`.
 - `crea-distribution.py`: genera `distribution/{claude,chatgpt,gemini}` (in `.gitignore`): zip della skill (senza test) per i caricamenti web delle skill, più `chatgpt/gpt_personalizzato/` (istruzioni e conoscenza unita) per i piani senza skill.
 - `README.md`: documentazione utente e panoramica della skill.
@@ -130,7 +130,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
   python3 verifiche-mat-fis/scripts/test_correttore.py
   python3 verifiche-mat-fis/scripts/test_riferimenti.py
   ```
-- **Rigenerazione degli esempi** (dalla radice, richiede anche `Pillow`, `sympy`, `pdflatex`, `pdftoppm`, `pdfinfo` e, per il PDF adattato, XeLaTeX, fontconfig e OpenDyslexic. `soffice` facoltativo):
+- **Rigenerazione degli esempi** (dalla radice; richiede `sympy`, `pdflatex`, `latexmk`, `pdfinfo` e `pdftotext`):
   ```bash
   python3 esempi/genera_esempi.py
   ```
@@ -155,13 +155,12 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
 
 ## Esempi (da aggiornare a ogni modifica della skill)
 
-`esempi/` deve coprire **tutte** le operazioni possibili della skill, comprese quelle del docente (modifiche del registro, approvazioni, note) e le scansioni degli alunni (scritte a mano simulate, con errori). Ogni modifica a `verifiche-mat-fis/` richiede, nello stesso commit:
+`esempi/` contiene solo tre prove: fisica in 3ª (cinematica bidimensionale), prova d'esame mista in 5ª (120 minuti, un esercizio con quattro punti e tre a domanda singola, senza scelte) e laboratorio di fisica in 1ª (pendolo semplice con dati misurati). Non copre tutti i comandi: i limiti sono in `esempi/LIMITI.md`. Dopo una modifica a `verifiche-mat-fis/`:
 
-1. **Nuovo comando, opzione o formato** (SKILL.md, script, template): aggiungi o estendi un esempio in `esempi/`, con sorgenti, file generati e riga nelle tabelle di `esempi/README.md`. `genera_esempi.py` fallisce se un comando della tabella di `SKILL.md` non compare nel README degli esempi.
-2. **Modifica di template, preambolo LaTeX, schemi (registro, `progetto.json`, `correzioni.json`, chiavi quiz) o regole di valutazione**: aggiorna i sorgenti degli esempi interessati (prove, correttori, evidenze, dati in `esempi/generatori/elaborati.py`) perché seguano i nuovi template e le nuove regole.
-3. Esegui `python3 esempi/genera_esempi.py` (esegue anche `cartelle.py verifica` su ogni cartella degli esempi) e fai commit anche dei file rigenerati; controlla a vista almeno un PDF e una scheda per le parti toccate.
-4. Rimozione o rinomina di un comando: elimina o rinomina il relativo esempio e la riga del README.
-5. Solo dati fittizi: nessun nome reale di alunni negli esempi.
+1. **Template, preambolo LaTeX, schemi (registro, `progetto.json`, `soluzione_<V>.json`) o regole di valutazione**: aggiorna i sorgenti in `esempi/sorgenti/` interessati, perché seguano i nuovi template e le nuove regole.
+2. Esegui `python3 esempi/genera_esempi.py` (esegue anche `cartelle.py verifica` su ogni cartella) e fai commit anche dei file rigenerati; controlla a vista almeno un PDF per esempio.
+3. Un cambio che rende un esempio non più generabile (comando o opzione rimossi o rinominati) si corregge nello stesso commit.
+4. Solo dati fittizi: nessun nome reale di alunni negli esempi.
 
 ## Gestione Git e Privacy
 

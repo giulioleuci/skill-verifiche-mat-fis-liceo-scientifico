@@ -1,0 +1,21 @@
+{
+  "pendenti": [],
+  "valori": {
+    "livello_classe": "alto",
+    "anno_classe": "5",
+    "programma_svolto": "Equazioni differenziali, studio di funzione, volumi dei solidi, induzione elettromagnetica, circuiti RL, distribuzioni di probabilità",
+    "durata_minuti": 120,
+    "argomenti": "eq_diff, studio_funzione, autoinduzione_energia, lab5_analisi_dati, volumi_solidi, induzione_elettromagnetica, distribuzioni_notevoli",
+    "struttura": "Un problema in 4 punti e tre quesiti, senza scelte",
+    "griglia": "nessuna",
+    "prove_adattate": "no",
+    "granularita": "alta",
+    "risultati_intermedi": "no",
+    "strumenti": "calcolatrice scientifica",
+    "arg": "globale",
+    "com": "con gli esercizi",
+    "livelli_osservabili": "no",
+    "svolgimento_studenti": "no",
+    "calibrazione_soglia": "no"
+  }
+}

@@ -1,1 +1,0 @@
-fisica: k = 24.9 ± 0.4 N/m (chi2 ridotto 0.55), T = 0.890 s, w = 7.06 rad/s, vmax = 0.353 m/s, E = 0.0311 J

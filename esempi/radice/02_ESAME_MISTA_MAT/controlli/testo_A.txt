@@ -1,0 +1,51 @@
+     È consentito l’uso di penne nere o blu (non è consentito l’uso del lapis e del bianchetto). È consentito l’uso della calcolatrice scientifica
+     non grafica. Scrivere i passaggi in modo chiaro e leggibile, esplicitando formule, passaggi fondamentali e motivando le scelte principali.
+
+
+
+ 1
+        Problema. Un circuito è formato da un generatore ideale di f.e.m.                          𝑡=0
+                                                                                                                𝑅
+        𝜀 = 12,0 V, da un resistore di resistenza 𝑅 = 40 Ω e da un induttore
+        di induttanza nominale 𝐿 = 0,80 H (tolleranza 10%), collegati in
+        serie come in figura. L’interruttore è chiuso all’istante 𝑡 = 0, con
+                                                                             𝜀                                              𝐿
+        corrente nulla. Si trascura la resistenza dell’induttore.
+
+                                                                                                                                     𝜀
+        a) Scrivi l’equazione differenziale per 𝑖(𝑡) ricavata con la legge delle maglie e verifica che la funzione 𝑖(𝑡) =              1 − 𝑒 −𝑡/𝜏 ,
+                                                                                                                                                 
+                                                                                                                                     𝑅
+            con 𝜏 = 𝐿/𝑅, la soddisfa con 𝑖(0) = 0. Calcola 𝜏.
+        b) Studia 𝑖(𝑡) per 𝑡 ≥ 0 (limite per 𝑡 → +∞, monotonia, concavità) e disegna il grafico, indicando il valore di 𝑖 all’istante
+           𝑡 = 𝜏.
+        c) Calcola, fra 𝑡 = 0 e 𝑡 = 2𝜏, l’energia fornita dal generatore e quella dissipata nel resistore; confrontale con l’energia
+           immagazzinata nell’induttore all’istante 𝑡 = 2𝜏 e commenta il bilancio.
+        d) In laboratorio la corrente è misurata a diversi istanti, con 𝐼∞ = 300 mA a regime:
+
+            𝑡 (ms)     5        10    15    20     30     40     50
+            𝑖 (mA)    64       113   152   179    232    258    272
+            Linearizza la legge 𝑖(𝑡) con un logaritmo, rappresenta i dati linearizzati e determina 𝜏 con la retta di regressione; ricava
+            𝐿 e confrontala con il valore nominale e la sua tolleranza.
+                           1
+ 2      Sia 𝑓 (𝑥) = √        . La regione di piano compresa fra il grafico di 𝑓 , l’asse 𝑥 e le rette 𝑥 = 0 e 𝑥 = 2 ruota attorno all’asse
+                      1 + 𝑥2
+      𝑥. Disegna la regione, scrivi e calcola il volume del solido ottenuto e confrontalo con il volume del cilindro di raggio 1 e
+      altezza 2 che lo contiene.
+
+ 3      Una bobina di 𝑁 = 200 spire, ciascuna di area 𝑆 = 50 cm2 , ha l’asse parallelo a un campo magnetico uniforme la cui
+                                                    𝑡
+      intensità varia nel tempo come 𝐵(𝑡) = 𝐵0 𝑒 −𝑡/𝑇 , con 𝐵0 = 0,40 T e 𝑇 = 0,50 s. Scrivi la f.e.m. indotta 𝜀(𝑡), determina in
+                                                    𝑇
+      quali istanti si annulla e in quale istante 𝑡 ≥ 0 è massima in modulo; spiega il verso della corrente indotta per 0 < 𝑡 < 𝑇.
+
+ 4      Un rivelatore registra correttamente ciascun evento con probabilità 𝑝 = 0,70, indipendentemente dagli altri. Su 𝑛 = 10
+      eventi, la variabile 𝑋 conta quelli registrati correttamente. Calcola la probabilità che almeno 7 eventi siano registrati
+      correttamente, rappresenta con un istogramma la distribuzione di 𝑋 e commenta il significato di valore atteso e deviazione
+      standard rispetto a questa probabilità.
+
+
+
+
+Cognome e Nome:                                                                      Classe:                             Data:
+

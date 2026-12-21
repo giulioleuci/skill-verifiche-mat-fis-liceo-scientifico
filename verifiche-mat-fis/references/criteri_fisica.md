@@ -14,7 +14,7 @@ In COM osserva ordine della derivazione, forma, unità e notazione. Per i calcol
 
 ## Laboratorio di fisica, classi 1–5
 
-Usa la griglia a cinque voci ([REGOLA-LAB-01](regole.md#regola-lab-01--griglia-del-laboratorio), `--griglia laboratorio`), senza convertirla automaticamente nei quattro indicatori dello scritto e senza usare il template a quattro indicatori per simulare una corrispondenza. Prima di predisporre un correttore di laboratorio concorda pesi, livelli e formato. Gli argomenti predefiniti di laboratorio sono nella scheda di fisica della classe.
+Usa la griglia a cinque voci ([REGOLA-LAB-01](regole.md#regola-lab-01--griglia-del-laboratorio), `--griglia laboratorio`), senza convertirla automaticamente nei quattro indicatori dello scritto e e componi il correttore con `correttore.py` (il registro `--griglia laboratorio` e `"griglia": "laboratorio"` nella soluzione danno legenda e riquadri DOC/ANL/RAP/ARG/COM). Concorda con il docente pesi e livelli prima di approvare il registro. Gli argomenti predefiniti di laboratorio sono nella scheda di fisica della classe.
 
 | Voce della griglia | Prestazione osservata |
 |---|---|

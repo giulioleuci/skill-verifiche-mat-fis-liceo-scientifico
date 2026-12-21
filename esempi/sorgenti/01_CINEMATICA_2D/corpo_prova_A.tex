@@ -1,0 +1,49 @@
+\begin{questions}
+\question
+\begin{minipage}[t]{0.60\linewidth}\vspace{0pt}
+Una pallina è lanciata dal bordo di un terrazzo con velocità di modulo $\um{14}{m/s}$, inclinata di $\ang{35}$ sopra l'orizzontale, su un terreno piano (figura). Si trascura la resistenza dell'aria.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\linewidth}\vspace{0pt}
+\begin{tikzpicture}[scale=0.62,>=stealth]
+\fill[gray!25] (-2,0) rectangle (0,2.4);
+\draw (-2,0) rectangle (0,2.4);
+\draw[thick] (-2.6,0)--(6.4,0);
+\draw[<->] (-2.5,0)--(-2.5,2.4) node[midway,left]{\footnotesize $\um{8.0}{m}$};
+\draw[dashed] (0,2.4)--(4.2,2.4);
+\draw[dashed] (0,2.4)--++(35:3.4);
+\draw (1.6,2.4) arc (0:35:1.6);
+\node[right] at (1.7,2.65) {\footnotesize $\ang{35}$};
+\end{tikzpicture}
+\end{minipage}
+\begin{parts}
+\part Disegna la traiettoria, scegli il sistema di riferimento, rappresenta la velocità iniziale e l'accelerazione e scomponi la velocità iniziale.
+\part Scrivi le leggi orarie e le leggi delle velocità lungo i due assi e ricava la quota massima raggiunta rispetto al terreno.
+\part Determina dopo quanto tempo la pallina tocca il terreno e a quale distanza dalla base del terrazzo.
+\part Calcola modulo e direzione della velocità all'impatto e spiega quale componente della velocità non è cambiata rispetto al lancio.
+\end{parts}
+\question Un seggiolino di una giostra descrive in un piano orizzontale una circonferenza di raggio $\um{5.0}{m}$ e compie un giro ogni $\um{6.0}{s}$ con moto uniforme. All'istante $t=0$ si trova nel punto $(R,0)$ rispetto al centro.
+\begin{parts}
+\part Calcola frequenza, velocità angolare e modulo della velocità.
+\part Calcola il modulo dell'accelerazione e rappresenta, nella posizione iniziale, i vettori velocità e accelerazione.
+\part Scrivi le componenti cartesiane della velocità e dell'accelerazione all'istante $t=\um{1.0}{s}$ e verificane i moduli.
+\end{parts}
+\question
+\begin{minipage}[t]{0.60\linewidth}\vspace{0pt}
+Un nuotatore attraversa un canale largo $\um{60}{m}$, dove l'acqua scorre parallela alle rive con velocità di modulo $\um{0.80}{m/s}$ (figura). Rispetto all'acqua può nuotare con velocità di modulo $\um{1.5}{m/s}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\linewidth}\vspace{0pt}
+\begin{tikzpicture}[scale=0.62,>=stealth]
+\draw[thick] (0,0)--(6,0);
+\draw[thick] (0,3.6)--(6,3.6);
+\foreach \y in {1.2,1.8,2.4} \draw[->,gray!70!black] (0.6,\y)--(2.4,\y);
+\node[gray!70!black] at (3.9,1.8) {\footnotesize corrente};
+\fill (2.4,0) circle (2.5pt) node[below]{\footnotesize partenza};
+\draw[dashed] (2.4,0)--(2.4,3.6);
+\draw[<->] (5.4,0)--(5.4,3.6) node[midway,right]{\footnotesize $\um{60}{m}$};
+\end{tikzpicture}
+\end{minipage}
+\begin{parts}
+\part Individua come orientare la direzione di nuoto rispetto alla riva per approdare di fronte al punto di partenza e calcola la durata della traversata.
+\part Determina di quanto sarebbe trascinato dalla corrente nuotando perpendicolarmente alla riva e confronta le durate delle due traversate.
+\end{parts}
+\end{questions}

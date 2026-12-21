@@ -1,6 +1,0 @@
-evidenze=15 (1-50) somma Max=1000 (1000)
-Esercizio: 1=430, 2=130, 3=240, 4=150, Intero elaborato=50
-Indicatore: ANA=380, SVI=490, ARG=80, COM=50
-Sigla argomento: retta_analitica=660, distanza_punto_retta=190, fasci_rette=150
-classe medio: L1=20% (bersaglio 20%), L2=65% (bersaglio 65%), L3=15% (bersaglio 15%)
-accesso: 1A=35% di L1, 2A=37% di L2, 3A=47% di L3

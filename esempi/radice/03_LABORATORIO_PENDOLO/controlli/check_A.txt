@@ -1,0 +1,7 @@
+evidenze=21 (1-50) somma Max=1000 (1000)
+Esercizio: 1=340, 2=660
+Indicatore: DOC=200, ANL=300, COM=100, ARG=200, RAP=200
+Sigla argomento: lab1_pendolo_g=140, lab1_misure_ripetute=200, lab1_misure_indirette=210, lab1_tabelle_grafici=214, lab1_compatibilita=236
+Minimo: sì=0 (REGOLA-MIN-01: almeno 600)
+classe medio: L1=21.6% (bersaglio 20%), L2=64.4% (bersaglio 65%), L3=14% (bersaglio 15%)
+accesso: 1A=42% di L1, 2A=36% di L2, 3A=43% di L3

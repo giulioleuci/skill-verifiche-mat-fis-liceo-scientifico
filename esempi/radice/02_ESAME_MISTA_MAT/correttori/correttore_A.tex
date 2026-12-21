@@ -1,0 +1,611 @@
+\documentclass[10pt,a4paper]{article}
+
+% ---------- lingua, codifica, font (testo + matematica) ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{mathpazo}                 % Palatino per testo e matematica
+\usepackage{microtype}
+
+% ---------- matematica ----------
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm,cancel,mathrsfs,nicefrac}
+\DeclareMathOperator{\sen}{sen}       % seno all'italiana
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ctg}{cotg}
+\DeclareMathOperator{\arcsen}{arcsen}
+\DeclareMathOperator{\arctg}{arctg}
+\newcommand{\dd}{\mathrm{d}}                       % differenziale
+\newcommand{\vv}[1]{\vec{#1}}                      % vettore con freccia
+\newcommand{\norma}[1]{\left\lvert#1\right\rvert} % modulo di vettore
+\newcommand{\pedice}[1]{_{\text{#1}}}              % pedice testuale: E\pedice{in}
+
+% ---------- unità di misura e numeri (virgola decimale) ----------
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},per-mode=symbol,
+         inter-unit-product=\ensuremath{{}\cdot{}},group-digits=false,separate-uncertainty}
+\newcommand{\um}[2]{\SI[output-decimal-marker={,}]{#1}{#2}}
+
+% ---------- grafici e figure ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,decorations.pathmorphing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{graphicx}
+% Grafici collocati nel punto pertinente dello svolgimento.
+\newenvironment{grafico}{\begin{figure}[h!]\centering}{\end{figure}}
+
+% ---------- impaginazione ----------
+\usepackage[a4paper,left=1.8cm,right=1.8cm,top=2.3cm,bottom=2.2cm]{geometry}
+\usepackage{fancyhdr,lastpage,needspace,enumitem,booktabs,array,colortbl,tabularx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\headheight}{14pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=2pt,parsep=0pt}
+
+% ---------- colori degli indicatori ----------
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{anac}{HTML}{C62828}\definecolor{anabg}{HTML}{FDECEA} % rosso
+\definecolor{svic}{HTML}{1A56DB}\definecolor{svibg}{HTML}{E8F0FE} % blu
+\definecolor{argc}{HTML}{A67C00}\definecolor{argbg}{HTML}{FFF6CC} % giallo
+\definecolor{comc}{HTML}{2E7D32}\definecolor{combg}{HTML}{E6F4EA} % verde
+% Solo griglie d'esame (su richiesta): IND arancio, DAT teal
+\definecolor{indc}{HTML}{E65100}\definecolor{indbg}{HTML}{FFF0E0}
+\definecolor{datc}{HTML}{00796B}\definecolor{datbg}{HTML}{E0F2F1}
+% Solo griglia di laboratorio (su richiesta): DOC viola, ANL blu, RAP teal
+\definecolor{docc}{HTML}{6A1B9A}\definecolor{docbg}{HTML}{F3E5F5}
+\definecolor{anlc}{HTML}{1A56DB}\definecolor{anlbg}{HTML}{E8F0FE}
+\definecolor{rapc}{HTML}{00796B}\definecolor{rapbg}{HTML}{E0F2F1}
+
+% Riferimenti agli indicatori: usare queste macro in tutto il documento.
+\newcommand{\coloreANA}{anac}\newcommand{\nomeANA}{Analizzare}
+\newcommand{\coloreSVI}{svic}\newcommand{\nomeSVI}{Sviluppare e calcolare}
+\newcommand{\coloreARG}{argc}\newcommand{\nomeARG}{Argomentare}
+\newcommand{\coloreCOM}{comc}\newcommand{\nomeCOM}{Comunicare}
+\newcommand{\coloreIND}{indc}\newcommand{\nomeIND}{Individuare}
+\newcommand{\coloreDAT}{datc}\newcommand{\nomeDAT}{Interpretare i dati}
+\newcommand{\coloreDOC}{docc}\newcommand{\nomeDOC}{Documentare le fasi preliminari}
+\newcommand{\coloreANL}{anlc}\newcommand{\nomeANL}{Analizzare i dati}
+\newcommand{\coloreRAP}{rapc}\newcommand{\nomeRAP}{Rappresentare i dati e le analisi}
+% Griglie d'esame: matematica \renewcommand{\nomeANA}{Comprendere}, \nomeSVI{Sviluppare il processo risolutivo};
+% fisica/mista: \nomeSVI{Sviluppare il processo risolutivo}, \nomeDAT{Interpretare criticamente i dati} (mista: ...rappresentare, elaborare).
+\newcommand{\sigla}[1]{\textcolor{\csname colore#1\endcsname}{\textbf{#1}}}
+\newcommand{\indicatore}[1]{\textcolor{\csname colore#1\endcsname}{\textbf{#1: \csname nome#1\endcsname}}}
+
+% ---------- box colorati e chip ----------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% Box passaggio chiave: \begin{boxana}[Titolo] ... \end{boxana}  (ana|svi|arg|com)
+\newcommand{\defbox}[4]{%
+  \newtcolorbox{box#1}[1][Passaggio chiave]{enhanced,breakable,frame hidden,
+    borderline west={2.5pt}{0pt}{#2},colback=#3,boxrule=0pt,arc=1.5pt,
+    left=7pt,right=5pt,top=2pt,bottom=2pt,before skip=4pt,after skip=4pt,
+    fontupper=\small,before upper={\textbf{\idevidenza}\enspace\sigla{#4}\enspace\textbf{##1}\par}}}
+\defbox{ana}{anac}{anabg}{ANA}
+\defbox{svi}{svic}{svibg}{SVI}
+\defbox{arg}{argc}{argbg}{ARG}
+\defbox{com}{comc}{combg}{COM}
+\defbox{ind}{indc}{indbg}{IND}
+\defbox{dat}{datc}{datbg}{DAT}
+\defbox{doc}{docc}{docbg}{DOC}
+\defbox{anl}{anlc}{anlbg}{ANL}
+\defbox{rap}{rapc}{rapbg}{RAP}
+
+% Box enunciato
+\newtcolorbox{enun}{colback=black!3,colframe=black!25,boxrule=0.4pt,arc=2pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,fontupper=\small,
+  before skip=5pt,after skip=5pt}
+
+% Chip identificativo e massimo in punti; i dati sono forniti dal registro approvato.
+\newcommand{\chip}[4]{\tcbox[on line,boxsep=0pt,left=3pt,right=3pt,top=1pt,bottom=1pt,
+  arc=4pt,boxrule=0.4pt,colframe=#1,colback=#2,fontupper=\scriptsize\bfseries\color{#1}]{#3\ #4}}
+\newcommand{\ANA}[2]{\chip{anac}{anabg}{\sigla{ANA}}{#1\, / massimo #2\,p}}
+\newcommand{\SVI}[2]{\chip{svic}{svibg}{\sigla{SVI}}{#1\, / massimo #2\,p}}
+\newcommand{\ARG}[2]{\chip{argc}{argbg}{\sigla{ARG}}{#1\, / massimo #2\,p}}
+\newcommand{\COM}[2]{\chip{comc}{combg}{\sigla{COM}}{#1\, / massimo #2\,p}}
+\newcommand{\IND}[2]{\chip{indc}{indbg}{\sigla{IND}}{#1\, / massimo #2\,p}}
+\newcommand{\DAT}[2]{\chip{datc}{datbg}{\sigla{DAT}}{#1\, / massimo #2\,p}}
+\newcommand{\DOC}[2]{\chip{docc}{docbg}{\sigla{DOC}}{#1\, / massimo #2\,p}}
+\newcommand{\ANL}[2]{\chip{anlc}{anlbg}{\sigla{ANL}}{#1\, / massimo #2\,p}}
+\newcommand{\RAP}[2]{\chip{rapc}{rapbg}{\sigla{RAP}}{#1\, / massimo #2\,p}}
+\newcommand{\ess}{\ensuremath{\bigstar}}
+\newcommand{\legenda}{\indicatore{ANA}\quad\indicatore{SVI}\par
+  \indicatore{ARG}\quad\indicatore{COM}}
+% Griglie d'esame: \legendaesame{ANA}{IND}{SVI}{ARG} (matematica) o \legendaesame{ANA}{SVI}{DAT}{ARG} (fisica, mista)
+\newcommand{\legendaesame}[4]{\indicatore{#1}\quad\indicatore{#2}\par\indicatore{#3}\quad\indicatore{#4}}
+% Griglia di laboratorio (su richiesta): cinque voci DOC, ANL, RAP, ARG, COM
+\newcommand{\legendalab}{\indicatore{DOC}\quad\indicatore{ANL}\par\indicatore{RAP}\quad\indicatore{ARG}\quad\indicatore{COM}}
+% Limite categorico sull'intera verifica; il registro non incrementa il conteggio.
+\newcounter{numeroevidenze}
+\newcommand{\controllaevidenze}{\stepcounter{numeroevidenze}%
+  \ifnum\value{numeroevidenze}>50\relax
+    \PackageError{correttore}{Superato il limite categorico di 50 evidenze}{Accorpare le evidenze prima di generare il correttore.}%
+  \fi}
+% Metadati mantenuti nel sorgente; nel corpo il titolo viene emesso solo dal box.
+\newcommand{\idevidenza}{}
+\newcommand{\evidenza}[5]{\controllaevidenze\def\idevidenza{#1}\needspace{8\baselineskip}}
+% Registro raggruppato: esercizio, argomento comune, righe ID/nome/punto/indicatore/massimo.
+\newcommand{\registrogruppo}[3]{\needspace{6\baselineskip}\par\smallskip{\small
+  \textbf{Esercizio #1}\enspace #2\par
+  \begin{tabularx}{\linewidth}{@{}lXllr@{}}\toprule
+  ID & Evidenza & Punto & Ind. & Max\\\midrule
+  #3\bottomrule\end{tabularx}\par}}
+\newcommand{\inizioesercizi}{\clearpage}
+\newcommand{\riepiloghi}[2]{\sez{Riepiloghi}
+  \noindent\begin{minipage}[t]{0.58\linewidth}#1\end{minipage}\hfill
+  \begin{minipage}[t]{0.39\linewidth}#2\end{minipage}\par}
+
+\newcommand{\livelli}[5]{\begin{description}[leftmargin=2.7cm,style=nextline,font=\small\bfseries]
+\item[Non raggiunto] #1
+\if\relax\detokenize{#2}\relax\else\item[Iniziale] #2\fi
+\item[Base] #3
+\if\relax\detokenize{#4}\relax\else\item[Intermedio] #4\fi
+\item[Avanzato] #5
+\end{description}}
+
+% Intestazioni di colonna colorate
+\newcommand{\hANA}{\cellcolor{anabg}\sigla{ANA}}
+\newcommand{\hSVI}{\cellcolor{svibg}\sigla{SVI}}
+\newcommand{\hARG}{\cellcolor{argbg}\sigla{ARG}}
+\newcommand{\hCOM}{\cellcolor{combg}\sigla{COM}}
+\newcommand{\hIND}{\cellcolor{indbg}\sigla{IND}}
+\newcommand{\hDAT}{\cellcolor{datbg}\sigla{DAT}}
+\newcommand{\hDOC}{\cellcolor{docbg}\sigla{DOC}}
+\newcommand{\hANL}{\cellcolor{anlbg}\sigla{ANL}}
+\newcommand{\hRAP}{\cellcolor{rapbg}\sigla{RAP}}
+
+% ---------- macro di struttura ----------
+% Sezione semplice
+\newcommand{\sez}[1]{\needspace{4\baselineskip}\par\vspace{1em}%
+  {\large\bfseries #1}\par\vspace{-0.4em}\rule{\linewidth}{0.6pt}\par\vspace{0.2em}}
+% Esercizio: \esercizio{Titolo}{ANA}{SVI}{ARG}{COM}{TOT}
+\newcommand{\esercizio}[6]{\needspace{8\baselineskip}\par\vspace{1em}%
+  {\large\bfseries #1}\par\vspace{0.25em}}
+% Punto: \punto{a) titolo}
+\newcommand{\punto}[1]{\needspace{6\baselineskip}\par\vspace{0.7em}{\bfseries #1}\par\vspace{0.2em}}
+% Tabella punteggi del punto: \tabpunti{ANA}{SVI}{ARG}{COM}{TOT}  (usare 0 se assente)
+\newcommand{\tabpunti}[5]{\par\noindent\renewcommand{\arraystretch}{1.15}\small
+  \begin{tabular}{*{5}{|>{\centering\arraybackslash}p{1.4cm}}|}\hline
+  \hANA & \hSVI & \hARG & \hCOM & \textbf{Tot}\\\hline
+  #1 & #2 & #3 & #4 & \textbf{#5}\\\hline\end{tabular}\par\smallskip}
+% Griglie d'esame: \tabpuntiesame{ANA}{IND}{SVI}{ARG}{v1}{v2}{v3}{v4}{TOT} (sigle nell'ordine dei valori)
+\newcommand{\tabpuntiesame}[9]{\par\noindent\renewcommand{\arraystretch}{1.15}\small
+  \begin{tabular}{*{5}{|>{\centering\arraybackslash}p{1.4cm}}|}\hline
+  \csname h#1\endcsname & \csname h#2\endcsname & \csname h#3\endcsname & \csname h#4\endcsname & \textbf{Tot}\\\hline
+  #5 & #6 & #7 & #8 & \textbf{#9}\\\hline\end{tabular}\par\smallskip}
+% Nota (alternative, errori trascinati, criteri)
+\newcommand{\nota}[1]{\begin{itemize}[font=\footnotesize]\item {\footnotesize #1}\end{itemize}}
+\newcommand{\criteri}[1]{\par\nopagebreak[3]\smallskip\needspace{3\baselineskip}%
+  {\footnotesize\textbf{Alternative, errori e criteri}\par
+  \begin{itemize}[itemsep=1pt,topsep=1pt]#1\end{itemize}}}
+
+% ---------- intestazione e piè di pagina ----------
+\newcommand{\materia}{}
+\newcommand{\classe}{}
+\newcommand{\argomenti}{}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\lhead{\small\textsc{Correttore\ \materia}}
+\rhead{}
+\cfoot{\small Pag.\ \thepage\ di \pageref{LastPage}}
+
+
+\renewcommand{\materia}{Matematica e fisica}
+\renewcommand{\classe}{Classe quinta, prova mista, livello alto}
+% RISULTATI-INIZIO (generato da calcoli.py applica: non modificare)
+\makeatletter
+\newcommand{\ris}[1]{\ifcsname ris@#1\endcsname\csname ris@#1\endcsname\else\PackageError{calcoli}{Risultato mancante: #1}{Esegui calcoli.py esegui}\fi}
+\expandafter\gdef\csname ris@E_gen\endcsname{\SI{81.7}{mJ}}
+\expandafter\gdef\csname ris@E_ind\endcsname{\SI{26.9}{mJ}}
+\expandafter\gdef\csname ris@E_res\endcsname{\SI{54.8}{mJ}}
+\expandafter\gdef\csname ris@Iinf\endcsname{\SI{300}{mA}}
+\expandafter\gdef\csname ris@L_m\endcsname{\SI{0.826 +- 0.016}{H}}
+\expandafter\gdef\csname ris@L_max\endcsname{\SI{0.88}{H}}
+\expandafter\gdef\csname ris@L_min\endcsname{\SI{0.72}{H}}
+\expandafter\gdef\csname ris@L_scost\endcsname{\SI{3.2}{\percent}}
+\expandafter\gdef\csname ris@N\endcsname{\num{200}}
+\expandafter\gdef\csname ris@V\endcsname{\num{3.48}}
+\expandafter\gdef\csname ris@V_cil\endcsname{\num{6.28}}
+\expandafter\gdef\csname ris@V_exact\endcsname{\ensuremath{\pi \operatorname{atan}{\left(2 \right)}}}
+\expandafter\gdef\csname ris@V_rapp\endcsname{\SI{55.4}{\percent}}
+\expandafter\gdef\csname ris@di0\endcsname{\SI{15.0}{A/s}}
+\expandafter\gdef\csname ris@f2\endcsname{\num{0.447}}
+\expandafter\gdef\csname ris@fem0\endcsname{\SI{0.800}{V}}
+\expandafter\gdef\csname ris@fem_T\endcsname{\SI{0.50}{s}}
+\expandafter\gdef\csname ris@fem_rapp\endcsname{\num{0.135}}
+\expandafter\gdef\csname ris@fem_staz\endcsname{\SI{0.108}{V}}
+\expandafter\gdef\csname ris@grafico_binomiale\endcsname{\begin{tikzpicture}\begin{axis}[ybar,bar width=0.55,width=0.62\linewidth,height=5.4cm,xlabel={$k$},ylabel={$P(X=k)$},xmin=-0.7,xmax=10.7,ymin=0,xtick={0,1,2,3,4,5,6,7,8,9,10},grid=major,/pgf/number format/use comma]
+\addplot[fill=gray!40] coordinates {(0,0.0000) (1,0.0001) (2,0.0014) (3,0.0090) (4,0.0368) (5,0.1029) (6,0.2001) (7,0.2668) (8,0.2335) (9,0.1211) (10,0.0282)};
+\end{axis}\end{tikzpicture}}
+\expandafter\gdef\csname ris@grafico_i\endcsname{\begin{tikzpicture}\begin{axis}[width=0.62\linewidth,height=5.4cm,axis lines=middle,xlabel={$t\,(\mathrm{ms})$},ylabel={$i\,(\mathrm{A})$},ymin=0,ymax=0.33,trig format plots=rad,unbounded coords=jump,samples=300,restrict y to domain=-50:50,/pgf/number format/use comma]
+\addplot[thick,domain=0:100] {0.3 - 0.3*exp(-1/20*x)};
+\node[circle,fill,inner sep=1.5pt,label={above:$i(\tau)$}] at (axis cs:20,0.189636) {};
+\end{axis}\end{tikzpicture}}
+\expandafter\gdef\csname ris@grafico_lin\endcsname{\begin{tikzpicture}\begin{axis}[width=0.62\linewidth,height=5.4cm,grid=both,xlabel={$t\,(\mathrm{ms})$},ylabel={$\ln(1-i/I_\infty)$},
+scaled ticks=false,/pgf/number format/use comma,/pgf/number format/1000 sep={}]
+\addplot+[only marks] coordinates {(5,-0.239951) (10,-0.472674) (15,-0.70657) (20,-0.907992) (30,-1.48427) (40,-1.96611) (50,-2.37158)};
+\addplot[no marks,thick,domain=2.75:52.25] {-0.0484317*x+(0.012034)};
+\end{axis}\end{tikzpicture}}
+\expandafter\gdef\csname ris@grafico_solido\endcsname{\begin{tikzpicture}\begin{axis}[width=0.62\linewidth,height=5.4cm,axis lines=middle,xlabel={$x$},ylabel={$y$},ymin=0,ymax=1.2,trig format plots=rad,unbounded coords=jump,samples=300,restrict y to domain=-50:50,/pgf/number format/use comma]
+\addplot[thick,domain=0:2] {1/sqrt(x^2 + 1)};
+\end{axis}\end{tikzpicture}}
+\expandafter\gdef\csname ris@i_2tau\endcsname{\SI{259}{mA}}
+\expandafter\gdef\csname ris@i_tau\endcsname{\SI{190}{mA}}
+\expandafter\gdef\csname ris@i_tau_perc\endcsname{\SI{63.2}{\percent}}
+\expandafter\gdef\csname ris@intercetta\endcsname{\num{0.012}}
+\expandafter\gdef\csname ris@k_fem\endcsname{\SI{0.800}{V}}
+\expandafter\gdef\csname ris@mu\endcsname{\num{7.0}}
+\expandafter\gdef\csname ris@p7\endcsname{\num{0.650}}
+\expandafter\gdef\csname ris@p7_compl\endcsname{\num{0.650}}
+\expandafter\gdef\csname ris@p7_perc\endcsname{\SI{65.0}{\percent}}
+\expandafter\gdef\csname ris@p_k7\endcsname{\num{0.267}}
+\expandafter\gdef\csname ris@p_max\endcsname{\num{0.267}}
+\expandafter\gdef\csname ris@pendenza\endcsname{\SI{-48.4}{\per\second}}
+\expandafter\gdef\csname ris@phi_max\endcsname{\SI{0.736}{mWb}}
+\expandafter\gdef\csname ris@quota_ind\endcsname{\SI{32.9}{\percent}}
+\expandafter\gdef\csname ris@r2\endcsname{\num{0.9980}}
+\expandafter\gdef\csname ris@rapp_tau\endcsname{\SI{0.020}{s}}
+\expandafter\gdef\csname ris@sigma\endcsname{\num{1.45}}
+\expandafter\gdef\csname ris@t_staz\endcsname{\SI{1.0}{s}}
+\expandafter\gdef\csname ris@tabella_binomiale\endcsname{\begin{tabular}{@{}lccccccccccc@{}}\toprule
+$k$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+$P(X=k)$ & \num{0.0000} & \num{0.0001} & \num{0.0014} & \num{0.0090} & \num{0.0368} & \num{0.1029} & \num{0.2001} & \num{0.2668} & \num{0.2335} & \num{0.1211} & \num{0.0282}\\\bottomrule\end{tabular}}
+\expandafter\gdef\csname ris@tabella_lin\endcsname{\begin{tabular}{@{}cccccccc@{}}\toprule
+$t\,(\mathrm{ms})$ & \num{5} & \num{10} & \num{15} & \num{20} & \num{30} & \num{40} & \num{50}\\
+$y=\ln(1-i/I_\infty)$ & \num{-0.240} & \num{-0.473} & \num{-0.707} & \num{-0.908} & \num{-1.484} & \num{-1.966} & \num{-2.372}\\\bottomrule\end{tabular}}
+\expandafter\gdef\csname ris@tau\endcsname{\SI{20.0}{ms}}
+\expandafter\gdef\csname ris@tau_m\endcsname{\SI{20.6 +- 0.4}{ms}}
+\makeatother
+% RISULTATI-FINE
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Correttore\ \materia}\\[3pt]
+\classe
+\end{center}
+\renewcommand{\nomeDAT}{Interpretare, rappresentare, elaborare i dati}
+\renewcommand{\nomeSVI}{Sviluppare il processo risolutivo}
+\legendaesame{ANA}{SVI}{DAT}{ARG}
+\sez{Registro delle evidenze}
+\registrogruppo{1}{eq\_diff}{
+E01 & Scrive l'equazione differenziale dalla legge delle maglie con la f.e.m. autoindotta & a & \sigla{ANA} & 30\\
+E02 & Deriva $i(t)$ e verifica che soddisfa l'equazione differenziale & a & \sigla{SVI} & 25\\
+E03 & Verifica $i(0)=0$ e calcola $\tau=L/R$ & a & \sigla{SVI} & 10\\
+}
+\registrogruppo{1}{studio\_funzione}{
+E04 & Scrive le condizioni sul segno di $i'$ e $i''$ per monotonia e concavità & b & \sigla{ANA} & 10\\
+E05 & Calcola il limite per $t\to+\infty$ e le derivate prima e seconda & b & \sigla{SVI} & 30\\
+E06 & Rappresenta il grafico con asintoto e valore a $t=\tau$ & b & \sigla{DAT} & 40\\
+E07 & Interpreta il limite come corrente a regime $\varepsilon/R$ & b & \sigla{ARG} & 20\\
+}
+\registrogruppo{1}{autoinduzione\_energia}{
+E08 & Scrive le energie fornita e dissipata come integrali di potenza su $[0,2\tau]$ & c & \sigla{ANA} & 25\\
+E09 & Calcola l'energia fornita dal generatore & c & \sigla{SVI} & 20\\
+E10 & Calcola l'energia dissipata nel resistore & c & \sigla{SVI} & 25\\
+E11 & Confronta in tabella energia fornita, dissipata e immagazzinata & c & \sigla{DAT} & 20\\
+E12 & Commenta il bilancio energetico con l'energia del campo magnetico & c & \sigla{ARG} & 25\\
+}
+\registrogruppo{1}{lab5\_analisi\_dati}{
+E13 & Individua la linearizzazione $\ln(1-i/I_\infty)=-t/\tau$ & d & \sigla{ANA} & 35\\
+E14 & Calcola i valori linearizzati e li riporta in tabella e in grafico & d & \sigla{DAT} & 30\\
+E15 & Esegue la regressione lineare e ricava $\tau$ dalla pendenza & d & \sigla{SVI} & 25\\
+E16 & Confronta $L=\tau R$ con il valore nominale e giudica la compatibilità & d & \sigla{ARG} & 30\\
+}
+\registrogruppo{2}{volumi\_solidi}{
+E17 & Disegna la regione e il solido di rotazione con assi e scala & intero & \sigla{DAT} & 50\\
+E18 & Scrive il volume come $\pi\int_0^2 f(x)^2\,dx$ & intero & \sigla{ANA} & 45\\
+E19 & Semplifica l'integrando e individua la primitiva $\arctan x$ & intero & \sigla{SVI} & 35\\
+E20 & Calcola l'integrale definito e il volume & intero & \sigla{SVI} & 30\\
+E21 & Confronta il volume con quello del cilindro circoscritto e commenta & intero & \sigla{ARG} & 40\\
+}
+\registrogruppo{3}{induzione\_elettromagnetica}{
+E22 & Scrive la legge di Faraday-Neumann-Lenz per $N$ spire & intero & \sigla{ANA} & 40\\
+E23 & Deriva il flusso e scrive la f.e.m. in funzione del tempo & intero & \sigla{SVI} & 40\\
+E24 & Determina l'istante di annullamento e i punti stazionari della f.e.m. & intero & \sigla{SVI} & 30\\
+E25 & Individua i candidati al massimo in modulo: estremo iniziale e punto stazionario & intero & \sigla{ANA} & 30\\
+E26 & Confronta i valori della f.e.m. nei candidati e indica il massimo in modulo & intero & \sigla{DAT} & 40\\
+E27 & Spiega con la legge di Lenz il verso della corrente indotta & intero & \sigla{ARG} & 20\\
+}
+\registrogruppo{4}{distribuzioni\_notevoli}{
+E28 & Individua la distribuzione binomiale e i parametri $n$ e $p$ & intero & \sigla{ANA} & 35\\
+E29 & Calcola la probabilità di almeno 7 registrazioni corrette & intero & \sigla{SVI} & 30\\
+E30 & Calcola in tabella le probabilità per $k=0,\dots,10$ & intero & \sigla{DAT} & 25\\
+E31 & Rappresenta la distribuzione con un istogramma & intero & \sigla{DAT} & 45\\
+E32 & Commenta valore atteso e deviazione standard rispetto all'evento & intero & \sigla{ARG} & 65\\
+}
+\riepiloghi{\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & \hANA & \hSVI & \hDAT & \hARG & Tot\\\midrule
+Esercizio 1 & 100 & 135 & 90 & 75 & 400\\
+Esercizio 2 & 45 & 65 & 50 & 40 & 200\\
+Esercizio 3 & 70 & 70 & 40 & 20 & 200\\
+Esercizio 4 & 35 & 30 & 70 & 65 & 200\\
+\midrule
+Totale & 250 & 300 & 250 & 200 & 1000\\\bottomrule
+\end{tabular}}{\begin{tabular}{@{}lr@{}}\toprule
+Argomento & Max\\\midrule
+eq\_diff & 65\\
+studio\_funzione & 100\\
+autoinduzione\_energia & 115\\
+lab5\_analisi\_dati & 120\\
+volumi\_solidi & 200\\
+induzione\_elettromagnetica & 200\\
+distribuzioni\_notevoli & 200\\
+\midrule
+Totale & 1000\\\bottomrule
+\end{tabular}}
+\inizioesercizi
+\esercizio{Esercizio 1 — Problema: circuito RL}{}{}{}{}{}
+\begin{enun}
+Un circuito è formato da un generatore ideale di f.e.m. $\varepsilon=\um{12.0}{V}$, da un resistore di resistenza $R=\um{40}{\ohm}$ e da un induttore di induttanza nominale $L=\um{0.80}{H}$ (tolleranza $10\%$), collegati in serie come in figura. L'interruttore è chiuso all'istante $t=0$, con corrente nulla. Si trascura la resistenza dell'induttore.
+\begin{enumerate}[label=\alph*),leftmargin=*,nosep]\item Scrivi l'equazione differenziale per $i(t)$ ricavata con la legge delle maglie e verifica che la funzione $i(t)=\dfrac{\varepsilon}{R}\left(1-e^{-t/\tau}\right)$, con $\tau=L/R$, la soddisfa con $i(0)=0$. Calcola $\tau$.\item Studia $i(t)$ per $t\ge0$ (limite per $t\to+\infty$, monotonia, concavità) e disegna il grafico, indicando il valore di $i$ all'istante $t=\tau$.\item Calcola, fra $t=0$ e $t=2\tau$, l'energia fornita dal generatore e quella dissipata nel resistore; confrontale con l'energia immagazzinata nell'induttore all'istante $t=2\tau$ e commenta il bilancio.\item In laboratorio la corrente è misurata a diversi istanti (tabella della prova), con $I_\infty=\um{300}{mA}$ a regime. Linearizza la legge $i(t)$ con un logaritmo, rappresenta i dati linearizzati e determina $\tau$ con la retta di regressione; ricava $L$ e confrontala con il valore nominale e la sua tolleranza.\end{enumerate}
+\end{enun}
+\punto{Punto a}
+\evidenza{E01}{1/a}{ANA}{eq\_diff}{30}
+\begin{boxana}[{Scrive l'equazione differenziale dalla legge delle maglie con la f.e.m. autoindotta}]
+\begin{enumerate}
+\item { Legge delle maglie: $\varepsilon-L\,\dfrac{di}{dt}=R\,i$, cioè l'equazione differenziale $L\,i'(t)+R\,i(t)=\varepsilon$. }
+\end{enumerate}
+
+\criteri{\item{Sono accettate la forma $\varepsilon=L\,i'+R\,i$ e la forma con il segno della f.e.m. autoindotta, purché coerenti.}}
+\end{boxana}
+\evidenza{E02}{1/a}{SVI}{eq\_diff}{25}
+\begin{boxsvi}[{Deriva $i(t)$ e verifica che soddisfa l'equazione differenziale}]
+\begin{enumerate}
+\item { Derivata della funzione data: $i'(t)=\dfrac{\varepsilon}{R\tau}\,e^{-t/\tau}=\dfrac{\varepsilon}{L}\,e^{-t/\tau}$. Sostituzione: $L\,i'+R\,i=\varepsilon\,e^{-t/\tau}+\varepsilon\left(1-e^{-t/\tau}\right)=\varepsilon$, quindi l'equazione è soddisfatta per ogni $t$. }
+\end{enumerate}
+
+\criteri{\item{Errore tipico. Verifica solo per qualche valore di $t$ invece che per ogni $t$.}}
+\end{boxsvi}
+\evidenza{E03}{1/a}{SVI}{eq\_diff}{10}
+\begin{boxsvi}[{Verifica $i(0)=0$ e calcola $\tau=L/R$}]
+\begin{enumerate}
+\item { Condizione iniziale: $i(0)=\dfrac{\varepsilon}{R}\,(1-1)=0$. Costante di tempo: $\tau=\dfrac{L}{R}=\ris{tau}$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E02. Il calcolo di $\tau$ non dipende dalla verifica e ottiene il massimo anche se questa è incompleta.}}
+\end{boxsvi}
+\punto{Punto b}
+\evidenza{E04}{1/b}{ANA}{studio\_funzione}{10}
+\begin{boxana}[{Scrive le condizioni sul segno di $i'$ e $i''$ per monotonia e concavità}]
+\begin{enumerate}
+\item { Si studiano il segno di $i'$ (monotonia) e quello di $i''$ (concavità) per $t\ge0$. }
+\end{enumerate}
+
+\end{boxana}
+\evidenza{E05}{1/b}{SVI}{studio\_funzione}{30}
+\begin{boxsvi}[{Calcola il limite per $t\to+\infty$ e le derivate prima e seconda}]
+\begin{enumerate}
+\item { Limite: $\lim_{t\to+\infty}i(t)=\dfrac{\varepsilon}{R}=\ris{Iinf}$. Derivate: $i'(t)=\dfrac{\varepsilon}{L}\,e^{-t/\tau}>0$ e $i''(t)=-\dfrac{\varepsilon}{L\tau}\,e^{-t/\tau}<0$ per ogni $t$; in particolare $i'(0)=\dfrac{\varepsilon}{L}=\ris{di0}$. }
+\end{enumerate}
+
+\criteri{\item{Errore tipico. Calcola la derivata prima ma non la seconda e non conclude sulla concavità.}}
+\end{boxsvi}
+\evidenza{E06}{1/b}{DAT}{studio\_funzione}{40}
+\begin{boxdat}[{Rappresenta il grafico con asintoto e valore a $t=\tau$}]
+\begin{enumerate}
+\item { Grafico: curva crescente e concava verso il basso, che parte da $0$ con pendenza $\varepsilon/L$ e ha come asintoto la retta $i=\ris{Iinf}$. All'istante $\tau$: $i(\tau)=\dfrac{\varepsilon}{R}\,(1-e^{-1})=\ris{i_tau}$, il $\ris{i_tau_perc}$ del valore di regime. \begin{center}\ris{grafico_i}\end{center} }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E05. Il grafico è valutato coerentemente con monotonia e concavità trovate.}}
+\end{boxdat}
+\evidenza{E07}{1/b}{ARG}{studio\_funzione}{20}
+\begin{boxarg}[{Interpreta il limite come corrente a regime $\varepsilon/R$}]
+\begin{enumerate}
+\item { A regime $i'=0$, quindi $L\,i'=0$ e l'equazione dà $\varepsilon=R\,i$: la corrente di regime è $\varepsilon/R$, come nel limite. }
+\end{enumerate}
+
+\end{boxarg}
+\punto{Punto c}
+\evidenza{E08}{1/c}{ANA}{autoinduzione\_energia}{25}
+\begin{boxana}[{Scrive le energie fornita e dissipata come integrali di potenza su $[0,2\tau]$}]
+\begin{enumerate}
+\item { Le potenze sono $\varepsilon\,i$ (generatore) e $R\,i^2$ (resistore); le energie si ottengono integrando su $[0,2\tau]$: $E_{\text{gen}}=\displaystyle\int_0^{2\tau}\varepsilon\,i\,dt$ e $E_R=\displaystyle\int_0^{2\tau}R\,i^2\,dt$. }
+\end{enumerate}
+
+\end{boxana}
+\evidenza{E09}{1/c}{SVI}{autoinduzione\_energia}{20}
+\begin{boxsvi}[{Calcola l'energia fornita dal generatore}]
+\begin{enumerate}
+\item { Con $I_\infty=\varepsilon/R$: $E_{\text{gen}}=\varepsilon I_\infty\bigl[t+\tau e^{-t/\tau}\bigr]_0^{2\tau}=\varepsilon I_\infty\tau\,(1+e^{-2})=\ris{E_gen}$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E08. Con un integrale impostato in modo diverso ma coerente si accetta il risultato che ne segue.}}
+\end{boxsvi}
+\evidenza{E10}{1/c}{SVI}{autoinduzione\_energia}{25}
+\begin{boxsvi}[{Calcola l'energia dissipata nel resistore}]
+\begin{enumerate}
+\item { $E_R=R I_\infty^2\displaystyle\int_0^{2\tau}\left(1-e^{-t/\tau}\right)^2dt=\varepsilon I_\infty\tau\left(\tfrac12+2e^{-2}-\tfrac12e^{-4}\right)=\ris{E_res}$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E08. Con un integrale impostato in modo diverso ma coerente si accetta il risultato che ne segue.}
+\item{Errore tipico. Sviluppa male il quadrato $\left(1-e^{-t/\tau}\right)^2$.}}
+\end{boxsvi}
+\evidenza{E11}{1/c}{DAT}{autoinduzione\_energia}{20}
+\begin{boxdat}[{Confronta in tabella energia fornita, dissipata e immagazzinata}]
+\begin{enumerate}
+\item { Energia immagazzinata: $i(2\tau)=\dfrac{\varepsilon}{R}\,(1-e^{-2})=\ris{i_2tau}$ e $E_L=\tfrac12\,L\,i(2\tau)^2=\ris{E_ind}$. \begin{center}\begin{tabular}{lll}\toprule $E_{\text{gen}}$ & $E_R$ & $E_L$\\ \midrule \ris{E_gen} & \ris{E_res} & \ris{E_ind}\\ \bottomrule\end{tabular}\end{center} }
+\end{enumerate}
+
+\end{boxdat}
+\evidenza{E12}{1/c}{ARG}{autoinduzione\_energia}{25}
+\begin{boxarg}[{Commenta il bilancio energetico con l'energia del campo magnetico}]
+\begin{enumerate}
+\item { Bilancio: $E_R+E_L=E_{\text{gen}}$, perché l'energia fornita o è dissipata o è immagazzinata. L'induttore trattiene il $\ris{quota_ind}$ dell'energia fornita; a regime non assorbe più energia e tutta la potenza del generatore è dissipata in $R$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E10. Il commento è valutato sui valori ottenuti dallo studente.}}
+\end{boxarg}
+\punto{Punto d}
+\evidenza{E13}{1/d}{ANA}{lab5\_analisi\_dati}{35}
+\begin{boxana}[{Individua la linearizzazione $\ln(1-i/I_\infty)=-t/\tau$}]
+\begin{enumerate}
+\item { Da $i=I_\infty\left(1-e^{-t/\tau}\right)$ si ha $1-\dfrac{i}{I_\infty}=e^{-t/\tau}$ e, con il logaritmo naturale, $y=\ln\!\left(1-\dfrac{i}{I_\infty}\right)=-\dfrac{t}{\tau}$: una retta per l'origine con pendenza $-1/\tau$. }
+\end{enumerate}
+
+\end{boxana}
+\evidenza{E14}{1/d}{DAT}{lab5\_analisi\_dati}{30}
+\begin{boxdat}[{Calcola i valori linearizzati e li riporta in tabella e in grafico}]
+\begin{enumerate}
+\item { Valori linearizzati (con $I_\infty=\um{300}{mA}$) e grafico con la retta di regressione. \begin{center}\ris{tabella_lin}\end{center}\begin{center}\ris{grafico_lin}\end{center} }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E13. Con una trasformazione diversa ma coerente si valutano tabella e grafico che ne seguono.}}
+\end{boxdat}
+\evidenza{E15}{1/d}{SVI}{lab5\_analisi\_dati}{25}
+\begin{boxsvi}[{Esegue la regressione lineare e ricava $\tau$ dalla pendenza}]
+\begin{enumerate}
+\item { Regressione lineare di $y$ in $t$: pendenza $a=\ris{pendenza}$ e intercetta $\ris{intercetta}$, compatibile con $0$ come previsto. Costante di tempo: $\tau=-\dfrac{1}{a}=\ris{tau_m}$. }
+\end{enumerate}
+
+\criteri{\item{Sono accettate la regressione con calcolatrice o la retta tracciata a vista, con pendenza calcolata da due punti lontani.}}
+\end{boxsvi}
+\evidenza{E16}{1/d}{ARG}{lab5\_analisi\_dati}{30}
+\begin{boxarg}[{Confronta $L=\tau R$ con il valore nominale e giudica la compatibilità}]
+\begin{enumerate}
+\item { Induttanza: $L=\tau R=\ris{L_m}$. L'intervallo di tolleranza del valore nominale è da $\ris{L_min}$ a $\ris{L_max}$: il valore misurato vi cade, con uno scostamento di $\ris{L_scost}$ dal nominale, quindi dati e valore nominale sono compatibili. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E15. Il confronto è valutato sul valore di $\tau$ trovato dallo studente.}}
+\end{boxarg}
+\inizioesercizi
+\esercizio{Esercizio 2 — Quesito: volume di rotazione}{}{}{}{}{}
+\begin{enun}
+Sia $f(x)=\dfrac{1}{\sqrt{1+x^2}}$. La regione di piano compresa fra il grafico di $f$, l'asse $x$ e le rette $x=0$ e $x=2$ ruota attorno all'asse $x$. Disegna la regione, scrivi e calcola il volume del solido ottenuto e confrontalo con il volume del cilindro di raggio $1$ e altezza $2$ che lo contiene.
+\end{enun}
+\evidenza{E17}{2/intero}{DAT}{volumi\_solidi}{50}
+\begin{boxdat}[{Disegna la regione e il solido di rotazione con assi e scala}]
+\begin{enumerate}
+\item { Regione: $f$ è positiva e decrescente, da $f(0)=1$ a $f(2)=\ris{f2}$; la regione sta sotto il grafico, sopra l'asse $x$, fra $x=0$ e $x=2$. Il solido è un tronco a sezioni circolari di raggio $f(x)$. \begin{center}\ris{grafico_solido}\end{center} }
+\end{enumerate}
+
+\end{boxdat}
+\evidenza{E18}{2/intero}{ANA}{volumi\_solidi}{45}
+\begin{boxana}[{Scrive il volume come $\pi\int_0^2 f(x)^2\,dx$}]
+\begin{enumerate}
+\item { Volume: $V=\pi\displaystyle\int_0^2 f(x)^2\,dx=\pi\displaystyle\int_0^2\dfrac{dx}{1+x^2}$. }
+\end{enumerate}
+
+\criteri{\item{Errore tipico. Dimentica il quadrato di $f$ nell'integrando.}}
+\end{boxana}
+\evidenza{E19}{2/intero}{SVI}{volumi\_solidi}{35}
+\begin{boxsvi}[{Semplifica l'integrando e individua la primitiva $\arctan x$}]
+\begin{enumerate}
+\item { L'integrando è $\dfrac{1}{1+x^2}$, la cui primitiva è $\arctan x$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E18. Con integrando errato ma coerente si valuta la primitiva trovata.}}
+\end{boxsvi}
+\evidenza{E20}{2/intero}{SVI}{volumi\_solidi}{30}
+\begin{boxsvi}[{Calcola l'integrale definito e il volume}]
+\begin{enumerate}
+\item { $V=\pi\bigl[\arctan x\bigr]_0^2=\pi\arctan 2=\ris{V}$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E19. Si valutano i passaggi con la primitiva dello studente.}}
+\end{boxsvi}
+\evidenza{E21}{2/intero}{ARG}{volumi\_solidi}{40}
+\begin{boxarg}[{Confronta il volume con quello del cilindro circoscritto e commenta}]
+\begin{enumerate}
+\item { Cilindro circoscritto: $V_{\text{cil}}=\pi\cdot1^2\cdot2=\ris{V_cil}$. Rapporto: $V/V_{\text{cil}}=\ris{V_rapp}$; il solido occupa meno del cilindro perché $f$ scende da $1$ a $\ris{f2}$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E20. Il confronto è valutato sul volume ottenuto dallo studente.}}
+\end{boxarg}
+\inizioesercizi
+\esercizio{Esercizio 3 — Quesito: f.e.m. indotta}{}{}{}{}{}
+\begin{enun}
+Una bobina di $N=200$ spire, ciascuna di area $S=\um{50}{cm^2}$, ha l'asse parallelo a un campo magnetico uniforme la cui intensità varia nel tempo come $B(t)=B_0\,\dfrac{t}{T}\,e^{-t/T}$, con $B_0=\um{0.40}{T}$ e $T=\um{0.50}{s}$. Scrivi la f.e.m. indotta $\varepsilon(t)$, determina in quali istanti si annulla e in quale istante $t\ge0$ è massima in modulo; spiega il verso della corrente indotta per $0<t<T$.
+\end{enun}
+\evidenza{E22}{3/intero}{ANA}{induzione\_elettromagnetica}{40}
+\begin{boxana}[{Scrive la legge di Faraday-Neumann-Lenz per $N$ spire}]
+\begin{enumerate}
+\item { Legge di Faraday-Neumann-Lenz per $N$ spire: $\varepsilon=-N\,\dfrac{d\Phi_1}{dt}$, con $\Phi_1(t)=B(t)\,S$ flusso attraverso una spira (asse parallelo al campo). }
+\end{enumerate}
+
+\end{boxana}
+\evidenza{E23}{3/intero}{SVI}{induzione\_elettromagnetica}{40}
+\begin{boxsvi}[{Deriva il flusso e scrive la f.e.m. in funzione del tempo}]
+\begin{enumerate}
+\item { Derivata: $\dfrac{d}{dt}\left(\dfrac{t}{T}e^{-t/T}\right)=\dfrac{1}{T}\left(1-\dfrac{t}{T}\right)e^{-t/T}$, da cui $\varepsilon(t)=\dfrac{N S B_0}{T}\left(\dfrac{t}{T}-1\right)e^{-t/T}$ con $\dfrac{N S B_0}{T}=\ris{k_fem}$. }
+\end{enumerate}
+
+\criteri{\item{Errore tipico. Deriva solo $t/T$ o solo l'esponenziale, senza la regola del prodotto.}}
+\end{boxsvi}
+\evidenza{E24}{3/intero}{SVI}{induzione\_elettromagnetica}{30}
+\begin{boxsvi}[{Determina l'istante di annullamento e i punti stazionari della f.e.m.}]
+\begin{enumerate}
+\item { Zeri: $\varepsilon(t)=0$ solo per $t=T=\ris{fem_T}$. Punti stazionari: $\varepsilon'(t)=\dfrac{N S B_0}{T^2}\left(2-\dfrac{t}{T}\right)e^{-t/T}$, nulla per $t=2T=\ris{t_staz}$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E23. Con una f.e.m. sbagliata ma coerente si valutano zeri e punti stazionari che ne seguono.}}
+\end{boxsvi}
+\evidenza{E25}{3/intero}{ANA}{induzione\_elettromagnetica}{30}
+\begin{boxana}[{Individua i candidati al massimo in modulo: estremo iniziale e punto stazionario}]
+\begin{enumerate}
+\item { $\varepsilon$ è continua per $t\ge0$ e tende a $0$ per $t\to+\infty$: i candidati al massimo di $\lvert\varepsilon\rvert$ sono l'estremo $t=0$ e il punto stazionario $t=2T$. }
+\end{enumerate}
+
+\criteri{\item{Il candidato $t=0$ è spesso dimenticato: vale solo se lo studente discute l'estremo dell'intervallo.}}
+\end{boxana}
+\evidenza{E26}{3/intero}{DAT}{induzione\_elettromagnetica}{40}
+\begin{boxdat}[{Confronta i valori della f.e.m. nei candidati e indica il massimo in modulo}]
+\begin{enumerate}
+\item { Valori: $\lvert\varepsilon(0)\rvert=\ris{fem0}$ e $\varepsilon(2T)=\dfrac{N S B_0}{T}\,e^{-2}=\ris{fem_staz}$, pari a $\ris{fem_rapp}$ volte il primo. Il massimo in modulo si ha a $t=0$. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E25. Il confronto riguarda i candidati individuati dallo studente.}}
+\end{boxdat}
+\evidenza{E27}{3/intero}{ARG}{induzione\_elettromagnetica}{20}
+\begin{boxarg}[{Spiega con la legge di Lenz il verso della corrente indotta}]
+\begin{enumerate}
+\item { Per $0<t<T$ il campo cresce e con esso il flusso: per la legge di Lenz la corrente indotta genera un campo opposto a $\vec B$, cioè è oraria per un osservatore verso cui $\vec B$ è diretto. Concorda con $\varepsilon<0$ rispetto al verso positivo associato a $\vec B$. }
+\end{enumerate}
+
+\criteri{\item{La spiegazione è corretta se lega l'aumento del flusso al campo indotto opposto; il verso orario o antiorario dipende dall'orientamento dichiarato.}}
+\end{boxarg}
+\inizioesercizi
+\esercizio{Esercizio 4 — Quesito: distribuzione binomiale}{}{}{}{}{}
+\begin{enun}
+Un rivelatore registra correttamente ciascun evento con probabilità $p=0{,}70$, indipendentemente dagli altri. Su $n=10$ eventi, la variabile $X$ conta quelli registrati correttamente. Calcola la probabilità che almeno $7$ eventi siano registrati correttamente, rappresenta con un istogramma la distribuzione di $X$ e commenta il significato di valore atteso e deviazione standard rispetto a questa probabilità.
+\end{enun}
+\evidenza{E28}{4/intero}{ANA}{distribuzioni\_notevoli}{35}
+\begin{boxana}[{Individua la distribuzione binomiale e i parametri $n$ e $p$}]
+\begin{enumerate}
+\item { Eventi indipendenti, due esiti, probabilità costante: $X$ è binomiale con $n=10$ e $p=0{,}70$, $P(X=k)=\dbinom{n}{k}\,p^k(1-p)^{n-k}$. }
+\end{enumerate}
+
+\end{boxana}
+\evidenza{E29}{4/intero}{SVI}{distribuzioni\_notevoli}{30}
+\begin{boxsvi}[{Calcola la probabilità di almeno 7 registrazioni corrette}]
+\begin{enumerate}
+\item { $P(X\ge7)=P(7)+P(8)+P(9)+P(10)=\ris{p7}$, cioè $\ris{p7_perc}$. }
+\end{enumerate}
+
+\criteri{\item{Metodo alternativo valido. Evento complementare: $P(X\ge7)=1-P(X\le6)=\ris{p7_compl}$.}
+\item{Errore trascinato da E28. Con parametri errati ma coerenti si accetta il risultato che ne segue.}}
+\end{boxsvi}
+\evidenza{E30}{4/intero}{DAT}{distribuzioni\_notevoli}{25}
+\begin{boxdat}[{Calcola in tabella le probabilità per $k=0,\dots,10$}]
+\begin{enumerate}
+\item { Distribuzione per $k=0,\dots,10$. \begin{center}\ris{tabella_binomiale}\end{center} }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E28. Con parametri errati ma coerenti si valutano le probabilità che ne seguono.}}
+\end{boxdat}
+\evidenza{E31}{4/intero}{DAT}{distribuzioni\_notevoli}{45}
+\begin{boxdat}[{Rappresenta la distribuzione con un istogramma}]
+\begin{enumerate}
+\item { Istogramma con una barra di altezza $P(X=k)$ per ogni $k$; il massimo è in $k=7$, con $P(X=7)=\ris{p_max}$. \begin{center}\ris{grafico_binomiale}\end{center} }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E30. Le barre sono valutate sulle probabilità della tabella dello studente.}}
+\end{boxdat}
+\evidenza{E32}{4/intero}{ARG}{distribuzioni\_notevoli}{65}
+\begin{boxarg}[{Commenta valore atteso e deviazione standard rispetto all'evento}]
+\begin{enumerate}
+\item { Valore atteso $\mu=np=\ris{mu}$ e deviazione standard $\sigma=\sqrt{np(1-p)}=\ris{sigma}$. La soglia $7$ coincide con il valore atteso, ma la probabilità di raggiungerla o superarla ($\ris{p7_perc}$) supera il $50\%$: la distribuzione è asimmetrica e la barra in $k=7$ è la più alta. I risultati si addensano entro uno scarto $\sigma$ dal valore atteso. }
+\end{enumerate}
+
+\criteri{\item{Errore trascinato da E31. Il commento è valutato sui valori e sul grafico dello studente.}}
+\end{boxarg}
+\end{document}

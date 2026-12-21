@@ -125,7 +125,7 @@ verifiche-mat-fis/                sorgente unico della skill
   references/                     guide operative, criteri, griglie, schede per materia e anno
   assets/                         template LaTeX, figure, editor del browser per i quiz
   scripts/                        utility Python e test
-esempi/                           flussi completi con alunni fittizi per ogni comando
+esempi/                           tre prove complete di esempio con dati fittizi
 ```
 
 ## Documentazione di supporto
@@ -139,19 +139,17 @@ esempi/                           flussi completi con alunni fittizi per ogni co
 | [docs/valutazione.md](docs/valutazione.md) | Evidenze, indicatori, livelli 1/2/3 e accessi, griglie, conversione in voto, quiz. |
 | [docs/privacy.md](docs/privacy.md) | Privacy, DM MIM 215/2026, divieto di punteggi dall'assistente. |
 | [docs/sviluppo.md](docs/sviluppo.md) | Ambiente, test, esempi, installazione, documentazione da tenere allineata, convenzioni. |
-| [esempi/README.md](esempi/README.md) | Mappa comando → esempio e opzione → esempio; [limiti noti](esempi/LIMITI.md). |
+| [esempi/README.md](esempi/README.md) | I tre esempi (fisica 3ª, prova mista 5ª, laboratorio 1ª), come rigenerarli; [limiti noti](esempi/LIMITI.md). |
 
 Le guide operative per l'agente sono in [`verifiche-mat-fis/references/`](verifiche-mat-fis/references); le schede degli argomenti in [`references/schede/`](verifiche-mat-fis/references/schede).
 
 ## Esempi
 
-La cartella [`esempi/`](esempi/README.md) contiene un flusso completo per ogni comando e opzione, con file generati dagli script reali e scansioni simulate di alunni fittizi (matematica, fisica, laboratorio, griglie d'esame, quiz con e senza indicatori, importazione, registro online, recuperi). Si rigenera con:
+La cartella [`esempi/`](esempi/README.md) contiene tre prove complete con i relativi correttori, generate dagli script reali con dati fittizi: [fisica in 3ª](esempi/radice/01_CINEMATICA_2D) (cinematica bidimensionale), [prova d'esame mista in 5ª](esempi/radice/02_ESAME_MISTA_MAT) (120 minuti, senza scelte) e [laboratorio in 1ª](esempi/radice/03_LABORATORIO_PENDOLO) (pendolo semplice con dati misurati). Non coprono tutti i comandi ([limiti](esempi/LIMITI.md)). Si rigenerano con:
 
 ```bash
 python3 esempi/genera_esempi.py
 ```
-
-Per rigenerare anche la [prova adattata](esempi/radice/01_VERIFICA_RETTE/prove/prova_A_DSA.pdf) servono XeLaTeX, fontconfig e OpenDyslexic. Su Ubuntu il pacchetto del font si chiama `fonts-opendyslexic`.
 
 ## Verifiche automatiche
 

@@ -1,3 +1,0 @@
-{
-  "formato": "un problema in 3 punti e 3 quesiti singoli"
-}

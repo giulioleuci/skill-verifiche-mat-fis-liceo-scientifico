@@ -1,0 +1,340 @@
+C ORRETTORE F ISICA
+
+
+
+                                              Correttore Fisica
+                                Classe terza, cinematica bidimensionale, livello medio
+
+ANA: Analizzare        SVI: Sviluppare e calcolare
+ARG: Argomentare         COM: Comunicare
+
+Registro delle evidenze
+
+Esercizio 1 moto_parabolico
+ID    Evidenza                                                                                          Punto      Ind.   Max
+E01   Disegna traiettoria e vettori velocità e accelerazione, scrive le componenti con unità            a          COM     50
+E02   Sceglie il sistema di riferimento con origine e assi orientati                                    a          ANA     40
+E03   Scrive le equazioni del moto per ogni asse con le componenti iniziali                             b          ANA     60
+E04   Scrive i segni di velocità e accelerazione secondo il riferimento scelto                          b          SVI     25
+E05   Ricava il tempo di salita e la quota massima rispetto al terreno                                  b          SVI     40
+E06   Imposta la condizione di impatto y = 0 nell’equazione verticale                                   c          ANA     35
+E07   Risolve l’equazione di secondo grado e sceglie la radice positiva                                 c          SVI     35
+E08   Calcola la distanza orizzontale con la componente v0x                                             c          SVI     20
+E09   Scrive le componenti della velocità all’istante di impatto                                        d          ANA     30
+E10   Calcola il modulo della velocità e l’angolo di impatto con la calcolatrice                        d          SVI     30
+E11   Spiega che la componente orizzontale è costante perché manca accelerazione orizzontale            d          ARG     35
+
+Esercizio 2 moti_circolari
+ID    Evidenza                                                                                          Punto      Ind.   Max
+E12   Scrive le relazioni fra periodo, frequenza, velocità angolare e velocità                          a          ANA     30
+E13   Calcola frequenza e velocità angolare con le unità                                                a          SVI     30
+E14   Calcola il modulo della velocità                                                                  a          SVI     15
+E15   Calcola il modulo dell’accelerazione centripeta                                                   b          SVI     20
+E16   Rappresenta in un disegno direzione e verso dei vettori velocità e accelerazione                  b          COM     30
+E17   Sceglie assi con origine nel centro e scrive le componenti per ogni asse                          c          ANA     40
+E18   Ricava l’angolo percorso e le componenti con i segni corretti                                     c          SVI     50
+E19   Verifica i moduli e commenta il significato del segno delle componenti                            c          ARG     35
+
+Esercizio 3 vettori_cinematica_1d
+ID    Evidenza                                                                                          Punto      Ind.   Max
+E20   Disegna i vettori velocità del nuotatore e della corrente e ne scrive le componenti con unità     a          COM     50
+E21   Individua la condizione di approdo di fronte: componente della velocità lungo la riva nulla       a          ANA     55
+E22   Sceglie il sistema di riferimento con un asse lungo la riva                                       a          ANA     30
+E23   Scrive le equazioni per ogni asse con la corrente e la velocità di nuoto                          a          ANA     35
+E24   Ricava il seno dell’angolo di nuoto e la componente trasversale della velocità                    a          SVI     40
+E25   Calcola la durata della traversata con la componente trasversale                                  a          SVI     30
+E26   Giustifica che l’approdo di fronte richiede velocità di nuoto maggiore di quella della corrente   a          ARG     40
+E27   Calcola durata e deriva nuotando perpendicolarmente alla riva                                     b          SVI     35
+E28   Confronta le due durate e spiega quale traversata è più breve                                     b          ARG     35
+
+
+Riepiloghi
+
+              ANA       SVI    ARG       COM       Tot                       Argomento                      Max
+Esercizio 1      165     150        35      50     400                       moto_parabolico                400
+Esercizio 2       70     115        35      30     250                       moti_circolari                 250
+Esercizio 3      120     105        75      50     350                       vettori_cinematica_1d          350
+Totale           355     370     145       130    1000                       Totale                         1000
+
+
+
+
+                                                         Pag. 1 di 7
+C ORRETTORE F ISICA
+
+
+
+Esercizio 1 — Lancio dal terrazzo
+  Una pallina è lanciata dal bordo di un terrazzo alto 8,0 m (si veda la figura della prova) con velocità di modulo 14 m/s,
+  inclinata di 35◦ sopra l’orizzontale, su un terreno piano. Si trascura la resistenza dell’aria.
+   a) Disegna la traiettoria, scegli il sistema di riferimento, rappresenta la velocità iniziale e l’accelerazione e scomponi la
+      velocità iniziale.
+   b) Scrivi le leggi orarie e le leggi delle velocità lungo i due assi e ricava la quota massima raggiunta rispetto al terreno.
+   c) Determina dopo quanto tempo la pallina tocca il terreno e a quale distanza dalla base del terrazzo.
+   d) Calcola modulo e direzione della velocità all’impatto e spiega quale componente della velocità non è cambiata rispetto
+       al lancio.
+
+Punto a
+  E01 COM Disegna traiettoria e vettori velocità e accelerazione, scrive le componenti con unità
+   1. Traiettoria: arco di parabola con la concavità verso il basso, vertice sopra il bordo, arrivo sul terreno a x = 26,8 m.
+
+
+                                          10
+
+
+                                  y (m)
+                                          5
+
+
+
+                                          0
+                                               0         5           10        15            20          25
+                                                                           x (m)
+
+   2. Vettori: ⃗v0 di modulo 14 m/s, inclinata di 35◦ sopra l’asse x; accelerazione ⃗g verticale verso il basso, di modulo g
+      (costante lungo tutto il moto).
+   3. Componenti: v0x = v0 cos α = 11,5 m/s e v0y = v0 sen α = 8,03 m/s; a x = 0 e ay = − g.
+  Alternative, errori e criteri
+  • Traiettoria parabolica con vettori nel punto di lancio e componenti con unità. Sono ammessi altri simboli, purché dichiarati.
+
+  E02 ANA Sceglie il sistema di riferimento con origine e assi orientati
+   1. Riferimento: origine O sul terreno, sotto il bordo del terrazzo; asse x orizzontale nel verso del lancio, asse y verticale
+      verso l’alto. La pallina parte da (0; 8,0 m).
+  Alternative, errori e criteri
+  • Qualunque riferimento con assi orientati è corretto; se y è verso il basso cambiano i segni, non il risultato.
+
+
+Punto b
+  E03 ANA Scrive le equazioni del moto per ogni asse con le componenti iniziali
+   1. Leggi orarie: x (t) = v0x t e y(t) = h + v0y t − 21 g t2 con h = 8,0 m.
+   2. Leggi delle velocità: v x (t) = v0x e vy (t) = v0y − g t.
+  Alternative, errori e criteri
+  • Errore trascinato da E02. Con un riferimento diverso le equazioni sono corrette se i segni sono coerenti con la scelta.
+
+  E04 SVI Scrive i segni di velocità e accelerazione secondo il riferimento scelto
+   1. Segni con y verso l’alto: a x = 0 e ay = − g, perciò compaiono − 12 g t2 nella legge oraria verticale e − g t nella legge
+      della velocità verticale; v0x e v0y sono positive.
+  Alternative, errori e criteri
+  • Errore tipico. Usa + g con l’asse y verso l’alto.
+
+
+
+
+                                                                 Pag. 2 di 7
+C ORRETTORE F ISICA
+
+
+
+  E05 SVI Ricava il tempo di salita e la quota massima rispetto al terreno
+                                                      v0y
+   1. Vertice della traiettoria: vy (ts ) = 0 dà ts =     = 0,819 s.
+                                                       g
+                                                                       v20y
+   2. Quota massima rispetto al terreno: ymax = y(ts ) = h +                  = 11,3 m.
+                                                                       2g
+  Alternative, errori e criteri
+  • Quota massima rispetto al terreno, non rispetto al bordo del terrazzo.
+  • Errore trascinato da E03. Con leggi orarie sbagliate ma coerenti si accetta il risultato che ne segue.
+
+
+Punto c
+  E06 ANA Imposta la condizione di impatto y = 0 nell’equazione verticale
+   1. Impatto sul terreno: y(tv ) = 0, cioè h + v0y tv − 12 g t2v = 0.
+
+  E07 SVI Risolve l’equazione di secondo grado e sceglie la radice positiva
+   1. L’equazione di secondo grado in tv ha una radice negativa e una positiva; la soluzione fisica è quella positiva,
+      tv = 2,34 s.
+  Alternative, errori e criteri
+                                                                                               p
+  • Metodo alternativo valido. Tempo di salita più tempo di caduta libera da ymax : tv = ts + 2ymax /g = 2,34 s.
+  • Errore trascinato da E06. Se l’equazione impostata è coerente con il riferimento, la soluzione positiva ottiene il massimo.
+  • Errore tipico. Tiene anche la radice negativa.
+
+  E08 SVI Calcola la distanza orizzontale con la componente v0x
+   1. Distanza dalla base del terrazzo: x (tv ) = v0x tv = 26,8 m.
+  Alternative, errori e criteri
+  • Errore trascinato da E07. Il prodotto v0x tv ottiene il massimo anche con un tempo errato ma coerente.
+
+
+Punto d
+  E09 ANA Scrive le componenti della velocità all’istante di impatto
+   1. Componenti all’impatto: v x = v0x = 11,5 m/s e vy = v0y − g tv = −14,9 m/s (verso il basso).
+
+  E10 SVI Calcola il modulo della velocità e l’angolo di impatto con la calcolatrice
+                 q
+   1. Modulo: v = v2x + v2y = 18,8 m/s.
+                                                                 |vy |
+   2. Direzione: l’angolo β sotto l’orizzontale ha tg β =              = 1,30, da cui β = 52,4◦ con la calcolatrice.
+                                                                  vx
+  Alternative, errori e criteri
+  • L’angolo si indica come angolo sotto l’orizzontale; accetta anche l’angolo rispetto all’asse x con il segno.
+  • Errore tipico. Scambia v x e vy nella tangente.
+
+  E11 ARG Spiega che la componente orizzontale è costante perché manca accelerazione orizzontale
+   1. Lungo x non agisce alcuna accelerazione: v x resta uguale al valore iniziale. Il modulo supera v0 perché la pallina è
+      scesa di h e la componente verticale è aumentata.
+
+
+
+
+                                                                 Pag. 3 di 7
+C ORRETTORE F ISICA
+
+
+
+Esercizio 2 — Giostra
+  Un seggiolino di una giostra descrive in un piano orizzontale una circonferenza di raggio 5,0 m e compie un giro ogni 6,0 s
+  con moto uniforme. All’istante t = 0 si trova nel punto ( R, 0) rispetto al centro.
+   a) Calcola frequenza, velocità angolare e modulo della velocità.
+   b) Calcola il modulo dell’accelerazione e rappresenta, nella posizione iniziale, i vettori velocità e accelerazione.
+   c) Scrivi le componenti cartesiane della velocità e dell’accelerazione all’istante t = 1,0 s e verificane i moduli.
+
+
+Punto a
+  E12 ANA Scrive le relazioni fra periodo, frequenza, velocità angolare e velocità
+                         1     2π
+   1. Relazioni: f =       ,ω=    e v = ω R.
+                         T      T
+
+  E13 SVI Calcola frequenza e velocità angolare con le unità
+   1. Frequenza e velocità angolare: f = 0,167 Hz e ω = 1,05 rad/s.
+
+  E14 SVI Calcola il modulo della velocità
+   1. Velocità: v = ω R = 5,24 m/s.
+  Alternative, errori e criteri
+  • Errore trascinato da E13. Con ω errata ma coerente il prodotto ωR ottiene il massimo.
+
+
+Punto b
+  E15 SVI Calcola il modulo dell’accelerazione centripeta
+                                                  v2
+   1. Accelerazione centripeta: ac = ω 2 R =         = 5,48 m/s2 .
+                                                  R
+  Alternative, errori e criteri
+  • Errore trascinato da E14. Con v errata ma coerente v2 /R ottiene il massimo.
+
+  E16 COM Rappresenta in un disegno direzione e verso dei vettori velocità e accelerazione
+   1. In ( R, 0) la velocità è tangente alla circonferenza, parallela all’asse y e nel verso del moto; l’accelerazione è diretta verso
+      il centro, lungo − x.
+                                                                       y
+                                                                  ⃗v
+                                                                                 t = 1,0 s
+
+                                                                                       ⃗v
+                                                                       ⃗a
+                                                                                             x
+                                                                            ⃗a         t=0
+
+
+
+
+  Alternative, errori e criteri
+  • Velocità tangente nel verso del moto, accelerazione verso il centro.
+
+
+Punto c
+  E17 ANA Sceglie assi con origine nel centro e scrive le componenti per ogni asse
+   1. Assi con origine nel centro e x per la posizione iniziale; con φ angolo percorso, per ogni asse: v x = −v sen φ,
+      vy = v cos φ, a x = − ac cos φ, ay = − ac sen φ.
+
+
+
+
+                                                                Pag. 4 di 7
+C ORRETTORE F ISICA
+
+
+
+  E18 SVI Ricava l’angolo percorso e le componenti con i segni corretti
+   1. Angolo percorso dopo 1,0 s: φ = ω t = 60◦ .
+   2. Velocità tangente: v x = −v sen φ = −4,53 m/s e vy = v cos φ = 2,62 m/s.
+   3. Accelerazione verso il centro: a x = − ac cos φ = −2,74 m/s2 e ay = − ac sen φ = −4,75 m/s2 .
+  Alternative, errori e criteri
+  • Errore trascinato da E13. L’angolo ωt con ω errata ma coerente è accettato.
+  • Errore tipico. Usa l’angolo in gradi nella formula di ω.
+
+  E19 ARG Verifica i moduli e commenta il significato del segno delle componenti
+                q                         q
+   1. Moduli: v2x + v2y = 5,24 m/s e a2x + a2y = 5,48 m/s2 , uguali a v e ac . Con v x < 0 e vy > 0 la velocità punta in alto a
+      sinistra; con a x < 0 e ay < 0 l’accelerazione punta in basso a sinistra, verso il centro.
+
+
+
+
+                                                               Pag. 5 di 7
+C ORRETTORE F ISICA
+
+
+
+Esercizio 3 — Nuotatore nel canale
+  Un nuotatore attraversa un canale largo 60 m, dove l’acqua scorre parallela alle rive con velocità di modulo 0,80 m/s.
+  Rispetto all’acqua può nuotare con velocità di modulo 1,5 m/s.
+   a) Individua come orientare la direzione di nuoto rispetto alla riva per approdare di fronte al punto di partenza e calcola
+      la durata della traversata.
+  b) Determina di quanto sarebbe trascinato dalla corrente nuotando perpendicolarmente alla riva e confronta le durate
+      delle due traversate.
+
+Punto a
+  E20 COM Disegna i vettori velocità del nuotatore e della corrente e ne scrive le componenti con unità
+   1. Vettori: corrente ⃗u = (u, 0) parallela alla riva; velocità di nuoto ⃗vn di modulo 1,5 m/s inclinata dell’angolo θ rispetto
+      all’asse y, verso monte. Componenti: vn,x = −vn sen θ e vn,y = vn cos θ (in m/s).
+  Alternative, errori e criteri
+  • Il disegno mostra riva, corrente, velocità di nuoto e angolo con la normale alla riva.
+
+  E21 ANA Individua la condizione di approdo di fronte: componente della velocità lungo la riva nulla
+   1. Approdo di fronte: la velocità rispetto alla riva, ⃗v = ⃗u + ⃗vn , non ha componente lungo x.
+  Alternative, errori e criteri
+  • Si accetta anche la formulazione «le componenti lungo la riva si compensano».
+
+  E22 ANA Sceglie il sistema di riferimento con un asse lungo la riva
+   1. Riferimento: asse x lungo la riva nel verso della corrente, asse y perpendicolare alla riva verso l’altra sponda, origine
+      nel punto di partenza.
+
+  E23 ANA Scrive le equazioni per ogni asse con la corrente e la velocità di nuoto
+   1. Equazioni per asse: v x = u − vn sen θ = 0 e vy = vn cos θ.
+
+  E24 SVI Ricava il seno dell’angolo di nuoto e la componente trasversale della velocità
+                           u
+   1. Dall’asse x: sen θ =   = 0,53, quindi θ = 32,2◦ con la funzione inversa del seno della calcolatrice. Componente
+                        p vn
+      trasversale: vy = v2n − u2 = 1,27 m/s.
+  Alternative, errori e criteri
+  • Errore trascinato da E23. Con equazioni sbagliate ma coerenti il calcolo del seno ottiene il massimo se sen θ ≤ 1.
+
+  E25 SVI Calcola la durata della traversata con la componente trasversale
+                  60 m
+   1. Durata: t =      = 47,3 s.
+                   vy
+  Alternative, errori e criteri
+  • Errore trascinato da E24. Il rapporto con una componente errata è accettato se il procedimento è corretto.
+
+  E26 ARG Giustifica che l’approdo di fronte richiede velocità di nuoto maggiore di quella della corrente
+   1. La condizione sen θ ≤ 1 richiede u ≤ vn : qui la corrente è più lenta del nuotatore e l’approdo di fronte è possibile; se
+      fosse u > vn nessun orientamento annullerebbe la deriva.
+
+Punto b
+  E27 SVI Calcola durata e deriva nuotando perpendicolarmente alla riva
+                                          60 m
+   1. Nuoto perpendicolare (θ = 0): t⊥ =       = 40 s.
+                                           vn
+   2. Deriva lungo la riva: ∆x = u t⊥ = 32 m.
+
+
+
+
+                                                                Pag. 6 di 7
+C ORRETTORE F ISICA
+
+
+
+  E28 ARG Confronta le due durate e spiega quale traversata è più breve
+   1. Confronto: la traversata perpendicolare dura 40 s, circa 7,29 s in meno di 47,3 s, perché tutta la velocità di nuoto serve
+      ad attraversare. Per approdare di fronte una parte serve a contrastare la corrente.
+  Alternative, errori e criteri
+  • Errore trascinato da E25. Il confronto è valutato sui valori che lo studente ha ottenuto.
+
+
+
+
+                                                                 Pag. 7 di 7
+

@@ -1,0 +1,182 @@
+{
+ "L_max": {
+  "tex": "\\SI{1.00}{m}",
+  "tipo": "num",
+  "valore": 1.0
+ },
+ "T10_ris": {
+  "tex": "\\SI{18.07 +- 0.19}{s}",
+  "tipo": "num",
+  "valore": 18.07375
+ },
+ "T_08": {
+  "tex": "\\SI{1.798}{s}",
+  "tipo": "num",
+  "valore": 1.798
+ },
+ "T_max": {
+  "tex": "\\SI{2.024}{s}",
+  "tipo": "num",
+  "valore": 2.024
+ },
+ "T_ris": {
+  "tex": "\\SI{1.807 +- 0.019}{s}",
+  "tipo": "num",
+  "valore": 1.807375
+ },
+ "a": {
+  "tex": "\\SI{4.04 +- 0.09}{s^2/m}",
+  "tipo": "num",
+  "valore": 4.044553997988682
+ },
+ "a_valore": {
+  "tex": "\\SI{4.04}{s^2/m}",
+  "tipo": "num",
+  "valore": 4.044553997988682
+ },
+ "b": {
+  "tex": "\\SI{0.04 +- 0.05}{s^2}",
+  "tipo": "num",
+  "valore": 0.036543788717925844
+ },
+ "b_valore": {
+  "tex": "\\SI{0.037}{s^2}",
+  "tipo": "num",
+  "valore": 0.036543788717925844
+ },
+ "chi2_rid": {
+  "tex": "\\num{0.21}",
+  "tipo": "num",
+  "valore": 0.2133463425673531
+ },
+ "delta_L": {
+  "tex": "\\SI{0.90}{cm}",
+  "tipo": "num",
+  "valore": 0.9035307412411533
+ },
+ "diff_g": {
+  "tex": "\\SI{0.049}{m/s^2}",
+  "tipo": "num",
+  "valore": 0.04911718721281311
+ },
+ "eps1": {
+  "tex": "\\SI{11}{\\percent}",
+  "tipo": "num",
+  "valore": 11.065772183415174
+ },
+ "eps10": {
+  "tex": "\\SI{1.1}{\\percent}",
+  "tipo": "num",
+  "valore": 1.1065772183415175
+ },
+ "g": {
+  "tex": "\\SI{9.8 +- 0.2}{m/s^2}",
+  "tipo": "num",
+  "valore": 9.760882812787187
+ },
+ "g_noto": {
+  "tex": "\\SI{9.81}{m/s^2}",
+  "tipo": "num",
+  "valore": 9.81
+ },
+ "g_np": {
+  "tex": "\\SI{9.78}{m/s^2}",
+  "tipo": "num",
+  "valore": 9.781703567406753
+ },
+ "g_valore": {
+  "tex": "\\SI{9.76}{m/s^2}",
+  "tipo": "num",
+  "valore": 9.760882812787187
+ },
+ "grafico": {
+  "tex": "\\begin{tikzpicture}\\begin{axis}[width=0.62\\linewidth,height=6cm,grid=both,xlabel={$L\\,(\\mathrm{m})$},ylabel={$T^2\\,(\\mathrm{s^2})$},\nscaled ticks=false,/pgf/number format/use comma,/pgf/number format/1000 sep={}]\n\\addplot+[only marks,error bars/.cd,y dir=both,y explicit] coordinates {(0.2,0.837225) +- (0,0.0366) (0.4,1.67962) +- (0,0.05184) (0.6,2.47118) +- (0,0.06288) (0.8,3.2328) +- (0,0.07192) (1,4.09658) +- (0,0.08096)};\n\\addplot[no marks,thick,domain=0.16:1.04] {4.04455*x+(0.0365438)};\n\\end{axis}\\end{tikzpicture}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "max_rip": {
+  "tex": "\\SI{18.32}{s}",
+  "tipo": "num",
+  "valore": 18.32
+ },
+ "media_T10": {
+  "tex": "\\SI{18.07}{s}",
+  "tipo": "num",
+  "valore": 18.07375
+ },
+ "min_rip": {
+  "tex": "\\SI{17.94}{s}",
+  "tipo": "num",
+  "valore": 17.94
+ },
+ "n_rip": {
+  "tex": "\\num{8}",
+  "tipo": "num",
+  "valore": 8.0
+ },
+ "quattro_pi2": {
+  "tex": "\\num{39.48}",
+  "tipo": "num",
+  "valore": 39.47841760435743
+ },
+ "rapp_semi": {
+  "tex": "\\num{0.95}",
+  "tipo": "num",
+  "valore": 0.9499999999999975
+ },
+ "sT": {
+  "tex": "\\SI{0.020}{s}",
+  "tipo": "num",
+  "valore": 0.02
+ },
+ "sT10": {
+  "tex": "\\SI{0.20}{s}",
+  "tipo": "num",
+  "valore": 0.2
+ },
+ "sT2_08": {
+  "tex": "\\SI{0.072}{\\second\\squared}",
+  "tipo": "num",
+  "valore": 0.07192
+ },
+ "s_rip": {
+  "tex": "\\SI{0.13}{s}",
+  "tipo": "num",
+  "valore": 0.1258045536309623
+ },
+ "semi_T10": {
+  "tex": "\\SI{0.19}{s}",
+  "tipo": "num",
+  "valore": 0.1899999999999995
+ },
+ "sigma_media": {
+  "tex": "\\SI{0.044}{s}",
+  "tipo": "num",
+  "valore": 0.04447862648830007
+ },
+ "somma_rip": {
+  "tex": "\\SI{144.59}{s}",
+  "tipo": "num",
+  "valore": 144.59
+ },
+ "tabella": {
+  "tex": "\\begin{tabular}{@{}ccccc@{}}\\toprule\n$L\\,(\\mathrm{m})$ & $T\\,(\\mathrm{s})$ & $\\sigma_T\\,(\\mathrm{s})$ & $T^2\\,(\\mathrm{s^2})$ & $\\sigma_{T^2}\\,(\\mathrm{s^2})$\\\\\\midrule\n\\num{0.200} & \\num{0.915} & \\num{0.020} & \\num{0.837} & \\num{0.037}\\\\\n\\num{0.400} & \\num{1.296} & \\num{0.020} & \\num{1.680} & \\num{0.052}\\\\\n\\num{0.600} & \\num{1.572} & \\num{0.020} & \\num{2.471} & \\num{0.063}\\\\\n\\num{0.800} & \\num{1.798} & \\num{0.020} & \\num{3.233} & \\num{0.072}\\\\\n\\num{1.000} & \\num{2.024} & \\num{0.020} & \\num{4.097} & \\num{0.081}\\\\\n\\bottomrule\\end{tabular}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "z": {
+  "tex": "\\num{0.23}",
+  "tipo": "num",
+  "valore": 0.22568976877889688
+ },
+ "z_b": {
+  "tex": "\\num{0.79}",
+  "tipo": "num",
+  "valore": 0.7858025452546554
+ },
+ "z_np": {
+  "tex": "\\num{0.25}",
+  "tipo": "num",
+  "valore": 0.2543394111805175
+ }
+}

@@ -8,7 +8,7 @@ Per chi modifica la skill. Il sorgente unico è `verifiche-mat-fis/`; tutto il r
 python3 -m pip install -r verifiche-mat-fis/requirements.txt    # odfpy, openpyxl (lettura XLSX), opencv-python-headless, numpy, sympy
 ```
 
-Per gli esempi servono anche `Pillow`, `pdflatex`, `pdftoppm`, `pdfinfo`; `soffice` è facoltativo, Inkscape serve per l'illustrazione vettoriale dell'esempio di fisica. Per compilare i correttori e le prove in locale: `latexmk`, `pdftotext`. Pacchetti LaTeX: `exam`, `newpxtext`, `newpxmath`, `siunitx`, `physics`, `tcolorbox`, `tikz`, `pgfplots`, `qrcode`, `pdfpages`. Il codice è scritto e testato solo su Linux.
+Per gli esempi servono `pdflatex`, `latexmk`, `pdfinfo` e `pdftotext`. Per compilare i correttori e le prove in locale: `latexmk`, `pdftotext`. Pacchetti LaTeX: `exam`, `newpxtext`, `newpxmath`, `siunitx`, `physics`, `tcolorbox`, `tikz`, `pgfplots`, `qrcode`, `pdfpages`. Il codice è scritto e testato solo su Linux.
 
 ## 2. Test
 
@@ -47,15 +47,14 @@ A runtime l'editor non ha dipendenze.
 
 ## 4. Esempi
 
-`esempi/` deve coprire tutte le operazioni della skill, comprese quelle del docente (modifiche del registro, approvazioni, note) e le scansioni simulate degli alunni. Ogni modifica a `verifiche-mat-fis/` richiede, **nello stesso commit**:
+`esempi/` contiene solo tre prove: fisica in 3ª (cinematica bidimensionale), prova d'esame mista in 5ª (120 minuti, un esercizio con quattro punti e tre a domanda singola, senza scelte) e laboratorio di fisica in 1ª (pendolo semplice con dati misurati). Non copre tutti i comandi: i limiti sono in `esempi/LIMITI.md`. Dopo una modifica a `verifiche-mat-fis/`:
 
-1. **Nuovo comando, opzione o formato** (SKILL.md, script, template): aggiungi o estendi un esempio, con sorgenti, file generati e riga nelle tabelle di `esempi/README.md`. `genera_esempi.py` fallisce se un comando della tabella di `SKILL.md` non compare nel README degli esempi.
-2. **Modifica di template, preambolo LaTeX, schemi** (registro, `progetto.json`, `correzioni.json`, chiavi quiz) **o regole di valutazione**: aggiorna i sorgenti degli esempi interessati (prove, correttori, evidenze, dati in `esempi/generatori/elaborati.py`).
-3. Esegui `python3 esempi/genera_esempi.py` (esegue anche `cartelle.py verifica` su ogni cartella) e fai commit anche dei file rigenerati; controlla a vista almeno un PDF e una scheda per le parti toccate.
-4. Rimozione o rinomina di un comando: elimina o rinomina l'esempio e la riga del README.
-5. Solo dati fittizi: nessun nome reale di alunni.
+1. **Template, preambolo LaTeX, schemi** (registro, `progetto.json`, `soluzione_<V>.json`) **o regole di valutazione**: aggiorna i sorgenti interessati in `esempi/sorgenti/` (scaletta, corpo della prova, evidenze, soluzione, script dei calcoli).
+2. Esegui `python3 esempi/genera_esempi.py` (anche una cartella sola: `genera_esempi.py 02`; termina con `cartelle.py verifica`) e fai commit anche dei file rigenerati in `esempi/radice/`; controlla a vista almeno un PDF per esempio.
+3. Un cambio che rende un esempio non più generabile (comando o opzione rimossi o rinominati) si corregge nello stesso commit.
+4. Solo dati fittizi: nessun nome reale di alunni.
 
-La struttura di `esempi/` è in [architettura.md §8](architettura.md#8-esempi-esempi). I limiti noti (requisiti per OpenDyslexic, scansioni simulate) sono in `esempi/LIMITI.md`.
+La struttura di `esempi/` è in [architettura.md §8](architettura.md#8-esempi-esempi). I limiti noti sono in `esempi/LIMITI.md`.
 
 ## 5. Installazione e pacchetto plugin
 
@@ -84,7 +83,7 @@ Questi file descrivono la struttura della skill e **vanno aggiornati a ogni modi
 | `docs/privacy.md` | Regole di privacy e divieto di punteggi dall'assistente. |
 | `AGENTS.md` e `CLAUDE.md` | Generalità, obiettivo, struttura e convenzioni per gli agenti; i due file sono identici nel contenuto. |
 | `verifiche-mat-fis/SKILL.md` | Tabella dei comandi e vincoli comuni per l'agente. |
-| `esempi/README.md` | Mappa comando → esempio e opzione → esempio. |
+| `esempi/README.md` | Descrizione dei tre esempi e come rigenerarli. |
 
 Si considera «modifica della struttura»: file o cartelle aggiunti, rinominati o rimossi; nuovi comandi, sottocomandi, opzioni o formati; cambi allo schema delle cartelle `NN_NOME`, a `progetto.json`, al registro o alle chiavi dei quiz; nuove regole di valutazione o di privacy.
 

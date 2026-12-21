@@ -1,0 +1,233 @@
+{
+  "revisione_registro": {
+    "sha256": "252a633a0d7d8a0d104e76cd90dd8ef2548ca8bbd3995b560d61aebdb5f838ff",
+    "contesto": "736e619ecf664d1eac596864d1db9b15e05e0074afffe2e5033ddd53a72d4b41"
+  },
+  "materia": "Fisica (laboratorio)",
+  "classe": "Classe prima, pendolo semplice e misura di g, livello medio",
+  "griglia": "laboratorio",
+  "esercizi": {
+    "1": {
+      "titolo": "Misure ripetute del periodo",
+      "testo": "Nell'esperienza del pendolo semplice la classe ha misurato il periodo di oscillazione di una sfera metallica appesa a un filo, con un cronometro manuale. La lunghezza $L$ è misurata con un'asta graduata (incertezza trascurabile). Il periodo $T$ si ricava cronometrando $10$ oscillazioni complete: l'incertezza sul tempo $T_{10}$ è $\\um{0.2}{s}$. Con $L=\\um{0.800}{m}$ un gruppo ha ripetuto otto volte la misura di $T_{10}$ (tabella della prova).\n\\begin{enumerate}[label=\\alph*),leftmargin=*,nosep]\\item Descrivi lo scopo dell'esperienza, la strumentazione e il modo in cui sono state raccolte le misure.\\item Calcola il valore medio e la semidispersione di $T_{10}$ e ricava il periodo $T$ con la sua incertezza, scrivendo il risultato con le cifre significative corrette.\\item Spiega perché si cronometrano dieci oscillazioni invece di una e commenta la semidispersione rispetto all'incertezza di $\\um{0.2}{s}$.\\end{enumerate}",
+      "punti": {
+        "a": {
+          "1a1": "Scopo: verificare la relazione $T=2\\pi\\sqrt{L/g}$ fra periodo e lunghezza e ricavare l'accelerazione di gravità $g$. La relazione vale per piccole oscillazioni e non dipende dalla massa.",
+          "1a2": "Strumentazione: sfera metallica, filo inestensibile, supporto, asta graduata (la lunghezza va dal punto di sospensione al centro della sfera) e cronometro manuale. Procedura: si sposta il pendolo di un piccolo angolo, lo si lascia oscillare, si cronometrano dieci oscillazioni complete e si divide il tempo per $10$.",
+          "1a3": "Presa dati: otto misure ripetute di $T_{10}$ con $L=\\um{0.800}{m}$ e una misura per ciascuna delle cinque lunghezze. Il cronometro ha incertezza dovuta ai riflessi di $\\ris{sT10}$ sul tempo di dieci oscillazioni; la lunghezza ha incertezza trascurabile."
+        },
+        "b": {
+          "1b1": "Valore medio: $\\overline{T_{10}}=\\dfrac{\\sum_i T_{10,i}}{n}=\\dfrac{\\ris{somma_rip}}{\\ris{n_rip}}=\\ris{media_T10}$.",
+          "1b2": "Semidispersione: $\\dfrac{T_{\\max}-T_{\\min}}{2}=\\dfrac{\\ris{max_rip}-\\ris{min_rip}}{2}=\\ris{semi_T10}$.",
+          "1b3": "Il periodo si ottiene dividendo per $10$ il valore e l'incertezza: $T_{10}=\\ris{T10_ris}$ dà $T=\\ris{T_ris}$.",
+          "1b4": "L'incertezza ha due cifre significative perché la prima è $1$; il valore ha lo stesso numero di decimali e l'unità è indicata: $T=\\ris{T_ris}$."
+        },
+        "c": {
+          "1c1": "Con una sola oscillazione l'incertezza di $\\ris{sT10}$ peserebbe circa $\\ris{eps1}$ sul periodo; su dieci oscillazioni pesa circa $\\ris{eps10}$. L'errore di reazione è lo stesso per un'oscillazione o per dieci, quindi si ripartisce su dieci periodi.",
+          "1c2": "La semidispersione $\\ris{semi_T10}$ è circa uguale all'incertezza dichiarata $\\ris{sT10}$ (rapporto $\\ris{rapp_semi}$): la dispersione delle misure è coerente con il tempo di reazione, non c'è una causa di dispersione ulteriore."
+        }
+      }
+    },
+    "2": {
+      "titolo": "Retta $T^2$–$L$ e misura di $g$",
+      "testo": "Lo stesso gruppo ha misurato $T_{10}$ per cinque lunghezze del filo, con la stessa incertezza di $\\um{0.2}{s}$ (tabella della prova).\n\\begin{enumerate}[label=\\alph*),leftmargin=*,nosep]\\item Per ogni lunghezza calcola $T$ e $T^2$ con le rispettive incertezze e riporta i risultati in una tabella.\\item Rappresenta $T^2$ in funzione di $L$ con le barre di errore e determina con un software la retta di regressione, indicandone pendenza e intercetta.\\item Ricava $g$ con la sua incertezza e confrontala con il valore noto; interpreta l'intercetta, indica due possibili cause di errore sistematico e proponi un miglioramento dell'esperimento.\\end{enumerate}",
+      "punti": {
+        "a": {
+          "2a1": "Dati misurati: per ogni lunghezza si riporta $T_{10}$ in secondi con incertezza $\\ris{sT10}$.",
+          "2a2": "Periodo: $T=T_{10}/10$ con incertezza $\\sigma_T=\\sigma_{T_{10}}/10=\\ris{sT}$; per $L=\\um{0.800}{m}$, $T=\\ris{T_08}$.",
+          "2a3": "Quadrato del periodo: $T^2$ con incertezza $\\sigma_{T^2}=2\\,T\\,\\sigma_T$ (propagazione, anche con un foglio di calcolo); per $L=\\um{0.800}{m}$, $\\sigma_{T^2}=\\ris{sT2_08}$.",
+          "2a4": "Tabella dei risultati. \\begin{center}\\ris{tabella}\\end{center}"
+        },
+        "b": {
+          "2b1": "Grafico $T^2$ in funzione di $L$ con barre di errore verticali, assi con grandezza e unità, scala che usa tutto il foglio. \\begin{center}\\ris{grafico}\\end{center}",
+          "2b2": "La retta di regressione passa entro le barre di errore dei punti e va tracciata sul grafico.",
+          "2b3": "Regressione lineare pesata con le incertezze $\\sigma_{T^2}$ ($T^2=aL+b$): pendenza $a=\\ris{a}$ e intercetta $b=\\ris{b}$; $\\chi^2$ ridotto $\\ris{chi2_rid}$."
+        },
+        "c": {
+          "2c1": "Da $T^2=\\dfrac{4\\pi^2}{g}\\,L$ la pendenza vale $a=\\dfrac{4\\pi^2}{g}$, quindi $g=\\dfrac{4\\pi^2}{a}$ con $\\sigma_g=g\\,\\dfrac{\\sigma_a}{a}$. Risultato: $g=\\ris{g}$.",
+          "2c2": "Scrittura: $g=\\ris{g}$, con unità, incertezza a una cifra significativa e valore con lo stesso numero di decimali.",
+          "2c3": "Confronto con $g=\\ris{g_noto}$: $\\dfrac{\\lvert g-g_{\\text{noto}}\\rvert}{\\sigma_g}=\\ris{z}$, minore di $2$; la differenza è $\\ris{diff_g}$. Il valore sperimentale è compatibile con quello noto.",
+          "2c4": "Intercetta: $b=\\ris{b}$ è compatibile con zero (lo scarto da zero è $\\ris{z_b}$ volte l'incertezza), quindi i dati non mostrano un errore sistematico sulla lunghezza. Un'intercetta significativa corrisponderebbe a una lunghezza misurata in difetto di $\\delta=b\\,g/(4\\pi^2)$, qui $\\ris{delta_L}$ non significativo. Possibili cause di errore sistematico: lunghezza misurata dal nodo e non dal centro della sfera; ampiezza non piccola, che allunga il periodo; ritardo costante nell'avviare o fermare il cronometro.",
+          "2c5": "Miglioramenti: usare una fotocellula al posto del cronometro manuale, oppure cronometrare più oscillazioni; ripetere ogni lunghezza più volte per stimare la semidispersione; misurare l'angolo iniziale per tenerlo piccolo."
+        }
+      }
+    }
+  },
+  "evidenze": {
+    "E01": {
+      "passaggi": [
+        "1a1"
+      ],
+      "criteri": [
+        "Basta indicare che si misura $g$ dal periodo; la formula del periodo è fornita come supporto."
+      ]
+    },
+    "E02": {
+      "passaggi": [
+        "1a2"
+      ]
+    },
+    "E03": {
+      "passaggi": [
+        "1a3"
+      ]
+    },
+    "E04": {
+      "passaggi": [
+        "1b1"
+      ]
+    },
+    "E05": {
+      "passaggi": [
+        "1b2"
+      ],
+      "dipende_da": [
+        {
+          "evidenza": "E04",
+          "regola": "Con una media sbagliata la semidispersione resta valutabile: dipende solo da massimo e minimo."
+        }
+      ]
+    },
+    "E06": {
+      "passaggi": [
+        "1b3"
+      ],
+      "metodi": 2,
+      "alternative": [
+        "Deviazione standard della media $\\sigma=s/\\sqrt{n}=\\ris{sigma_media}$ (con $s=\\ris{s_rip}$): è accettata come incertezza se dichiarata."
+      ],
+      "verifica_alternative": "sigma_media",
+      "dipende_da": [
+        {
+          "evidenza": "E05",
+          "regola": "Si valuta la divisione per $10$ anche con un'incertezza diversa ma dichiarata."
+        }
+      ]
+    },
+    "E07": {
+      "passaggi": [
+        "1b4"
+      ],
+      "errori_tipici": [
+        "Scrive $T$ con troppe cifre o senza unità."
+      ]
+    },
+    "E08": {
+      "passaggi": [
+        "1c1"
+      ]
+    },
+    "E09": {
+      "passaggi": [
+        "1c2"
+      ],
+      "dipende_da": [
+        {
+          "evidenza": "E05",
+          "regola": "Il confronto è valutato sul valore della semidispersione ottenuto dallo studente."
+        }
+      ]
+    },
+    "E10": {
+      "passaggi": [
+        "2a1"
+      ]
+    },
+    "E11": {
+      "passaggi": [
+        "2a2"
+      ]
+    },
+    "E12": {
+      "passaggi": [
+        "2a3"
+      ],
+      "dipende_da": [
+        {
+          "evidenza": "E11",
+          "regola": "Con $\\sigma_T$ errata ma coerente si accetta la propagazione che ne segue."
+        }
+      ]
+    },
+    "E13": {
+      "passaggi": [
+        "2a4"
+      ],
+      "dipende_da": [
+        {
+          "evidenza": "E12",
+          "regola": "La tabella è valutata sui valori calcolati dallo studente."
+        }
+      ]
+    },
+    "E14": {
+      "passaggi": [
+        "2b1"
+      ],
+      "criteri": [
+        "Barre di errore verticali, assi con grandezza e unità, scala adeguata; punti leggibili."
+      ]
+    },
+    "E15": {
+      "passaggi": [
+        "2b2"
+      ]
+    },
+    "E16": {
+      "passaggi": [
+        "2b3"
+      ],
+      "dipende_da": [
+        {
+          "evidenza": "E13",
+          "regola": "Con tabella errata ma coerente si valuta la regressione sui valori dello studente."
+        }
+      ]
+    },
+    "E17": {
+      "passaggi": [
+        "2c1"
+      ],
+      "metodi": 2,
+      "alternative": [
+        "Regressione senza pesi con un foglio di calcolo: $g=\\ris{g_np}$, compatibile con il risultato pesato."
+      ],
+      "verifica_alternative": "g_np",
+      "dipende_da": [
+        {
+          "evidenza": "E16",
+          "regola": "Con una pendenza errata ma coerente si accetta il valore di $g$ che ne segue."
+        }
+      ]
+    },
+    "E18": {
+      "passaggi": [
+        "2c2"
+      ]
+    },
+    "E19": {
+      "passaggi": [
+        "2c3"
+      ],
+      "dipende_da": [
+        {
+          "evidenza": "E17",
+          "regola": "Il confronto è valutato sul valore di $g$ ottenuto dallo studente."
+        }
+      ]
+    },
+    "E20": {
+      "passaggi": [
+        "2c4"
+      ],
+      "criteri": [
+        "Sono accettate altre cause di errore sistematico plausibili, purché motivate."
+      ]
+    },
+    "E21": {
+      "passaggi": [
+        "2c5"
+      ]
+    }
+  }
+}

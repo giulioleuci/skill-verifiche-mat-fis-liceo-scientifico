@@ -52,6 +52,10 @@
 % Solo griglie d'esame (su richiesta): IND arancio, DAT teal
 \definecolor{indc}{HTML}{E65100}\definecolor{indbg}{HTML}{FFF0E0}
 \definecolor{datc}{HTML}{00796B}\definecolor{datbg}{HTML}{E0F2F1}
+% Solo griglia di laboratorio (su richiesta): DOC viola, ANL blu, RAP teal
+\definecolor{docc}{HTML}{6A1B9A}\definecolor{docbg}{HTML}{F3E5F5}
+\definecolor{anlc}{HTML}{1A56DB}\definecolor{anlbg}{HTML}{E8F0FE}
+\definecolor{rapc}{HTML}{00796B}\definecolor{rapbg}{HTML}{E0F2F1}
 
 % Riferimenti agli indicatori: usare queste macro in tutto il documento.
 \newcommand{\coloreANA}{anac}\newcommand{\nomeANA}{Analizzare}
@@ -60,6 +64,9 @@
 \newcommand{\coloreCOM}{comc}\newcommand{\nomeCOM}{Comunicare}
 \newcommand{\coloreIND}{indc}\newcommand{\nomeIND}{Individuare}
 \newcommand{\coloreDAT}{datc}\newcommand{\nomeDAT}{Interpretare i dati}
+\newcommand{\coloreDOC}{docc}\newcommand{\nomeDOC}{Documentare le fasi preliminari}
+\newcommand{\coloreANL}{anlc}\newcommand{\nomeANL}{Analizzare i dati}
+\newcommand{\coloreRAP}{rapc}\newcommand{\nomeRAP}{Rappresentare i dati e le analisi}
 % Griglie d'esame: matematica \renewcommand{\nomeANA}{Comprendere}, \nomeSVI{Sviluppare il processo risolutivo};
 % fisica/mista: \nomeSVI{Sviluppare il processo risolutivo}, \nomeDAT{Interpretare criticamente i dati} (mista: ...rappresentare, elaborare).
 \newcommand{\sigla}[1]{\textcolor{\csname colore#1\endcsname}{\textbf{#1}}}
@@ -81,6 +88,9 @@
 \defbox{com}{comc}{combg}{COM}
 \defbox{ind}{indc}{indbg}{IND}
 \defbox{dat}{datc}{datbg}{DAT}
+\defbox{doc}{docc}{docbg}{DOC}
+\defbox{anl}{anlc}{anlbg}{ANL}
+\defbox{rap}{rapc}{rapbg}{RAP}
 
 % Box enunciato
 \newtcolorbox{enun}{colback=black!3,colframe=black!25,boxrule=0.4pt,arc=2pt,
@@ -96,11 +106,16 @@
 \newcommand{\COM}[2]{\chip{comc}{combg}{\sigla{COM}}{#1\, / massimo #2\,p}}
 \newcommand{\IND}[2]{\chip{indc}{indbg}{\sigla{IND}}{#1\, / massimo #2\,p}}
 \newcommand{\DAT}[2]{\chip{datc}{datbg}{\sigla{DAT}}{#1\, / massimo #2\,p}}
+\newcommand{\DOC}[2]{\chip{docc}{docbg}{\sigla{DOC}}{#1\, / massimo #2\,p}}
+\newcommand{\ANL}[2]{\chip{anlc}{anlbg}{\sigla{ANL}}{#1\, / massimo #2\,p}}
+\newcommand{\RAP}[2]{\chip{rapc}{rapbg}{\sigla{RAP}}{#1\, / massimo #2\,p}}
 \newcommand{\ess}{\ensuremath{\bigstar}}
 \newcommand{\legenda}{\indicatore{ANA}\quad\indicatore{SVI}\par
   \indicatore{ARG}\quad\indicatore{COM}}
 % Griglie d'esame: \legendaesame{ANA}{IND}{SVI}{ARG} (matematica) o \legendaesame{ANA}{SVI}{DAT}{ARG} (fisica, mista)
 \newcommand{\legendaesame}[4]{\indicatore{#1}\quad\indicatore{#2}\par\indicatore{#3}\quad\indicatore{#4}}
+% Griglia di laboratorio (su richiesta): cinque voci DOC, ANL, RAP, ARG, COM
+\newcommand{\legendalab}{\indicatore{DOC}\quad\indicatore{ANL}\par\indicatore{RAP}\quad\indicatore{ARG}\quad\indicatore{COM}}
 % Limite categorico sull'intera verifica; il registro non incrementa il conteggio.
 \newcounter{numeroevidenze}
 \newcommand{\controllaevidenze}{\stepcounter{numeroevidenze}%
@@ -136,6 +151,9 @@
 \newcommand{\hCOM}{\cellcolor{combg}\sigla{COM}}
 \newcommand{\hIND}{\cellcolor{indbg}\sigla{IND}}
 \newcommand{\hDAT}{\cellcolor{datbg}\sigla{DAT}}
+\newcommand{\hDOC}{\cellcolor{docbg}\sigla{DOC}}
+\newcommand{\hANL}{\cellcolor{anlbg}\sigla{ANL}}
+\newcommand{\hRAP}{\cellcolor{rapbg}\sigla{RAP}}
 
 % ---------- macro di struttura ----------
 % Sezione semplice

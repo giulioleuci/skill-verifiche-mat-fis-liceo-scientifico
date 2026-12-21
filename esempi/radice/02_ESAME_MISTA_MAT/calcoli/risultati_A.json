@@ -1,0 +1,227 @@
+{
+ "E_gen": {
+  "tex": "\\SI{81.7}{mJ}",
+  "tipo": "num",
+  "valore": 81.7441403930361
+ },
+ "E_ind": {
+  "tex": "\\SI{26.9}{mJ}",
+  "tipo": "num",
+  "valore": 26.91522260695832
+ },
+ "E_res": {
+  "tex": "\\SI{54.8}{mJ}",
+  "tipo": "num",
+  "valore": 54.82891778607782
+ },
+ "Iinf": {
+  "tex": "\\SI{300}{mA}",
+  "tipo": "num",
+  "valore": 300.0
+ },
+ "L_m": {
+  "tex": "\\SI{0.826 +- 0.016}{H}",
+  "tipo": "num",
+  "valore": 0.82590520216469
+ },
+ "L_max": {
+  "tex": "\\SI{0.88}{H}",
+  "tipo": "num",
+  "valore": 0.8800000000000001
+ },
+ "L_min": {
+  "tex": "\\SI{0.72}{H}",
+  "tipo": "num",
+  "valore": 0.7200000000000001
+ },
+ "L_scost": {
+  "tex": "\\SI{3.2}{\\percent}",
+  "tipo": "num",
+  "valore": 3.238150270586243
+ },
+ "N": {
+  "tex": "\\num{200}",
+  "tipo": "num",
+  "valore": 200.0
+ },
+ "V": {
+  "tex": "\\num{3.48}",
+  "tipo": "num",
+  "valore": 3.478210278253274
+ },
+ "V_cil": {
+  "tex": "\\num{6.28}",
+  "tipo": "num",
+  "valore": 6.283185307179586
+ },
+ "V_exact": {
+  "tex": "\\ensuremath{\\pi \\operatorname{atan}{\\left(2 \\right)}}",
+  "tipo": "expr",
+  "valore": "pi*atan(2)"
+ },
+ "V_rapp": {
+  "tex": "\\SI{55.4}{\\percent}",
+  "tipo": "num",
+  "valore": 55.35743588970452
+ },
+ "di0": {
+  "tex": "\\SI{15.0}{A/s}",
+  "tipo": "num",
+  "valore": 15.0
+ },
+ "f2": {
+  "tex": "\\num{0.447}",
+  "tipo": "num",
+  "valore": 0.4472135954999579
+ },
+ "fem0": {
+  "tex": "\\SI{0.800}{V}",
+  "tipo": "num",
+  "valore": 0.8
+ },
+ "fem_T": {
+  "tex": "\\SI{0.50}{s}",
+  "tipo": "num",
+  "valore": 0.5
+ },
+ "fem_rapp": {
+  "tex": "\\num{0.135}",
+  "tipo": "num",
+  "valore": 0.1353352832366127
+ },
+ "fem_staz": {
+  "tex": "\\SI{0.108}{V}",
+  "tipo": "num",
+  "valore": 0.10826822658929017
+ },
+ "grafico_binomiale": {
+  "tex": "\\begin{tikzpicture}\\begin{axis}[ybar,bar width=0.55,width=0.62\\linewidth,height=5.4cm,xlabel={$k$},ylabel={$P(X=k)$},xmin=-0.7,xmax=10.7,ymin=0,xtick={0,1,2,3,4,5,6,7,8,9,10},grid=major,/pgf/number format/use comma]\n\\addplot[fill=gray!40] coordinates {(0,0.0000) (1,0.0001) (2,0.0014) (3,0.0090) (4,0.0368) (5,0.1029) (6,0.2001) (7,0.2668) (8,0.2335) (9,0.1211) (10,0.0282)};\n\\end{axis}\\end{tikzpicture}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "grafico_i": {
+  "tex": "\\begin{tikzpicture}\\begin{axis}[width=0.62\\linewidth,height=5.4cm,axis lines=middle,xlabel={$t\\,(\\mathrm{ms})$},ylabel={$i\\,(\\mathrm{A})$},ymin=0,ymax=0.33,trig format plots=rad,unbounded coords=jump,samples=300,restrict y to domain=-50:50,/pgf/number format/use comma]\n\\addplot[thick,domain=0:100] {0.3 - 0.3*exp(-1/20*x)};\n\\node[circle,fill,inner sep=1.5pt,label={above:$i(\\tau)$}] at (axis cs:20,0.189636) {};\n\\end{axis}\\end{tikzpicture}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "grafico_lin": {
+  "tex": "\\begin{tikzpicture}\\begin{axis}[width=0.62\\linewidth,height=5.4cm,grid=both,xlabel={$t\\,(\\mathrm{ms})$},ylabel={$\\ln(1-i/I_\\infty)$},\nscaled ticks=false,/pgf/number format/use comma,/pgf/number format/1000 sep={}]\n\\addplot+[only marks] coordinates {(5,-0.239951) (10,-0.472674) (15,-0.70657) (20,-0.907992) (30,-1.48427) (40,-1.96611) (50,-2.37158)};\n\\addplot[no marks,thick,domain=2.75:52.25] {-0.0484317*x+(0.012034)};\n\\end{axis}\\end{tikzpicture}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "grafico_solido": {
+  "tex": "\\begin{tikzpicture}\\begin{axis}[width=0.62\\linewidth,height=5.4cm,axis lines=middle,xlabel={$x$},ylabel={$y$},ymin=0,ymax=1.2,trig format plots=rad,unbounded coords=jump,samples=300,restrict y to domain=-50:50,/pgf/number format/use comma]\n\\addplot[thick,domain=0:2] {1/sqrt(x^2 + 1)};\n\\end{axis}\\end{tikzpicture}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "i_2tau": {
+  "tex": "\\SI{259}{mA}",
+  "tipo": "num",
+  "valore": 259.3994150290162
+ },
+ "i_tau": {
+  "tex": "\\SI{190}{mA}",
+  "tipo": "num",
+  "valore": 189.63616764856727
+ },
+ "i_tau_perc": {
+  "tex": "\\SI{63.2}{\\percent}",
+  "tipo": "num",
+  "valore": 63.212055882855765
+ },
+ "intercetta": {
+  "tex": "\\num{0.012}",
+  "tipo": "num",
+  "valore": 0.012034028186899377
+ },
+ "k_fem": {
+  "tex": "\\SI{0.800}{V}",
+  "tipo": "num",
+  "valore": 0.8
+ },
+ "mu": {
+  "tex": "\\num{7.0}",
+  "tipo": "num",
+  "valore": 7.0
+ },
+ "p7": {
+  "tex": "\\num{0.650}",
+  "tipo": "num",
+  "valore": 0.6496107183999998
+ },
+ "p7_compl": {
+  "tex": "\\num{0.650}",
+  "tipo": "num",
+  "valore": 0.6496107184
+ },
+ "p7_perc": {
+  "tex": "\\SI{65.0}{\\percent}",
+  "tipo": "num",
+  "valore": 64.96107183999999
+ },
+ "p_k7": {
+  "tex": "\\num{0.267}",
+  "tipo": "num",
+  "valore": 0.266827932
+ },
+ "p_max": {
+  "tex": "\\num{0.267}",
+  "tipo": "num",
+  "valore": 0.266827932
+ },
+ "pendenza": {
+  "tex": "\\SI{-48.4}{\\per\\second}",
+  "tipo": "num",
+  "valore": -48.43170850015277
+ },
+ "phi_max": {
+  "tex": "\\SI{0.736}{mWb}",
+  "tipo": "num",
+  "valore": 0.7357588823428847
+ },
+ "quota_ind": {
+  "tex": "\\SI{32.9}{\\percent}",
+  "tipo": "num",
+  "valore": 32.92617975740713
+ },
+ "r2": {
+  "tex": "\\num{0.9980}",
+  "tipo": "num",
+  "valore": 0.9980281401608513
+ },
+ "rapp_tau": {
+  "tex": "\\SI{0.020}{s}",
+  "tipo": "num",
+  "valore": 0.02
+ },
+ "sigma": {
+  "tex": "\\num{1.45}",
+  "tipo": "num",
+  "valore": 1.449137674618944
+ },
+ "t_staz": {
+  "tex": "\\SI{1.0}{s}",
+  "tipo": "num",
+  "valore": 1.0
+ },
+ "tabella_binomiale": {
+  "tex": "\\begin{tabular}{@{}lccccccccccc@{}}\\toprule\n$k$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\\\n$P(X=k)$ & \\num{0.0000} & \\num{0.0001} & \\num{0.0014} & \\num{0.0090} & \\num{0.0368} & \\num{0.1029} & \\num{0.2001} & \\num{0.2668} & \\num{0.2335} & \\num{0.1211} & \\num{0.0282}\\\\\\bottomrule\\end{tabular}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "tabella_lin": {
+  "tex": "\\begin{tabular}{@{}cccccccc@{}}\\toprule\n$t\\,(\\mathrm{ms})$ & \\num{5} & \\num{10} & \\num{15} & \\num{20} & \\num{30} & \\num{40} & \\num{50}\\\\\n$y=\\ln(1-i/I_\\infty)$ & \\num{-0.240} & \\num{-0.473} & \\num{-0.707} & \\num{-0.908} & \\num{-1.484} & \\num{-1.966} & \\num{-2.372}\\\\\\bottomrule\\end{tabular}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "tau": {
+  "tex": "\\SI{20.0}{ms}",
+  "tipo": "num",
+  "valore": 20.0
+ },
+ "tau_m": {
+  "tex": "\\SI{20.6 +- 0.4}{ms}",
+  "tipo": "num",
+  "valore": 20.647630054117247
+ }
+}

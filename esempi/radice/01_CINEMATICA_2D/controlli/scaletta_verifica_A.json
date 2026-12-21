@@ -1,0 +1,16 @@
+{
+  "errori": [],
+  "avvisi": [
+    "1c: dipende dal risultato di 1b senza dato fornito: errore trascinato, scelta da confermare col docente",
+    "1d: dipende dal risultato di 1c senza dato fornito: errore trascinato, scelta da confermare col docente",
+    "2b: dipende dal risultato di 2a senza dato fornito: errore trascinato, scelta da confermare col docente",
+    "2c: dipende dal risultato di 2a senza dato fornito: errore trascinato, scelta da confermare col docente"
+  ],
+  "minuti": 84,
+  "durata": 100,
+  "quote": {
+    "1": 20.2,
+    "2": 60.7,
+    "3": 19.0
+  }
+}

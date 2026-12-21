@@ -1,0 +1,86 @@
+[
+  {
+    "ID evidenza": "E01",
+    "Esercizio": 1,
+    "Punto/gruppo": "a",
+    "Indicatore": "SVI",
+    "Sigla argomento": "eq_diff",
+    "Minimo": "no",
+    "Max": null,
+    "Descrizione evidenza": "Equazione del circuito RL e verifica della soluzione",
+    "Nome completo argomento": "Equazioni differenziali",
+    "Livello": "2"
+  },
+  {
+    "ID evidenza": "E02",
+    "Esercizio": 1,
+    "Punto/gruppo": "b",
+    "Indicatore": "COM",
+    "Sigla argomento": "studio_funzione",
+    "Minimo": "sì",
+    "Max": null,
+    "Descrizione evidenza": "Studio della funzione di carica e grafico",
+    "Nome completo argomento": "Studio di funzione",
+    "Livello": "1"
+  },
+  {
+    "ID evidenza": "E03",
+    "Esercizio": 1,
+    "Punto/gruppo": "c",
+    "Indicatore": "ARG",
+    "Sigla argomento": "autoinduzione_energia",
+    "Minimo": "sì",
+    "Max": null,
+    "Descrizione evidenza": "Bilancio energetico con integrali di potenza",
+    "Nome completo argomento": "Autoinduzione ed energia magnetica",
+    "Livello": "2"
+  },
+  {
+    "ID evidenza": "E04",
+    "Esercizio": 1,
+    "Punto/gruppo": "d",
+    "Indicatore": "ARG",
+    "Sigla argomento": "lab5_analisi_dati",
+    "Minimo": "no",
+    "Max": null,
+    "Descrizione evidenza": "Linearizzazione, regressione e confronto con il valore nominale",
+    "Nome completo argomento": "Analisi dei dati, incertezze e grafici",
+    "Livello": "3"
+  },
+  {
+    "ID evidenza": "E05",
+    "Esercizio": 2,
+    "Punto/gruppo": "intero",
+    "Indicatore": "ARG",
+    "Sigla argomento": "volumi_solidi",
+    "Minimo": "sì",
+    "Max": null,
+    "Descrizione evidenza": "Volume di un solido di rotazione e confronto con il cilindro circoscritto",
+    "Nome completo argomento": "Volumi dei solidi",
+    "Livello": "2"
+  },
+  {
+    "ID evidenza": "E06",
+    "Esercizio": 3,
+    "Punto/gruppo": "intero",
+    "Indicatore": "ARG",
+    "Sigla argomento": "induzione_elettromagnetica",
+    "Minimo": "sì",
+    "Max": null,
+    "Descrizione evidenza": "F.e.m. indotta, zeri ed estremi in modulo, verso della corrente",
+    "Nome completo argomento": "Induzione elettromagnetica",
+    "Livello": "2"
+  },
+  {
+    "ID evidenza": "E07",
+    "Esercizio": 4,
+    "Punto/gruppo": "intero",
+    "Indicatore": "ARG",
+    "Sigla argomento": "distribuzioni_notevoli",
+    "Minimo": "sì",
+    "Max": null,
+    "Descrizione evidenza": "Probabilità binomiale, istogramma e interpretazione di media e deviazione standard",
+    "Nome completo argomento": "Distribuzioni di probabilità notevoli",
+    "Livello": "1"
+  }
+]

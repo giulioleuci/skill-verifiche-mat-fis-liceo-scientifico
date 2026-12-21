@@ -115,7 +115,7 @@ Sinonimo accettato `correttore`.
 
 **Procedura.** Rileggi il registro approvato. Aggiorna note, passaggi e riferimenti nella [soluzione](../verifiche-mat-fis/references/soluzione.md). Usa `compila.py correttore` per i PDF. Il sinonimo `rigenera-correttore` segue gli stessi controlli.
 
-**Opzioni.** `--svolgimento` (solo su richiesta), `--livelli` (solo se richiesti), griglia autonoma per il laboratorio (`--griglia laboratorio` nel registro; il correttore a quattro indicatori non si usa).
+**Opzioni.** `--svolgimento` (solo su richiesta), `--livelli` (solo se richiesti), griglia di laboratorio a cinque voci (`--griglia laboratorio` nel registro e `"griglia": "laboratorio"` in `soluzione_<V>.json`: il correttore usa DOC/ANL/RAP/ARG/COM).
 
 **Output.** `correttori/correttore_<V>.tex/.pdf`, `correttori/svolgimento_<V>.tex/.pdf`, `registri/copertura_<V>.json` (con lo svolgimento).
 

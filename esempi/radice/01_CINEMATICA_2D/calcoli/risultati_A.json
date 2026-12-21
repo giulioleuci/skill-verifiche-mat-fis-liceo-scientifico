@@ -1,0 +1,162 @@
+{
+ "es1.ang_imp": {
+  "tex": "\\SI{52.4}{\\degree}",
+  "tipo": "num",
+  "valore": 52.38001482037925
+ },
+ "es1.dv": {
+  "tex": "\\SI{4.8}{m/s}",
+  "tipo": "num",
+  "valore": 4.787229705307805
+ },
+ "es1.gittata": {
+  "tex": "\\SI{26.8}{m}",
+  "tipo": "num",
+  "valore": 26.78351438707484
+ },
+ "es1.grafico": {
+  "tex": "\\begin{tikzpicture}\\begin{axis}[width=0.8\\linewidth,height=5.2cm,axis equal image,grid=both,grid style={gray!30},xlabel={$x\\,(\\mathrm{m})$},ylabel={$y\\,(\\mathrm{m})$},ymin=0,ymax=12.5,/pgf/number format/use comma]\n\\addplot[black,thick,smooth] coordinates {(0.000,8.000) (0.687,8.463) (1.374,8.891) (2.060,9.284) (2.747,9.642) (3.434,9.965) (4.121,10.252) (4.807,10.504) (5.494,10.721) (6.181,10.903) (6.868,11.050) (7.554,11.161) (8.241,11.238) (8.928,11.279) (9.615,11.285) (10.301,11.255) (10.988,11.191) (11.675,11.091) (12.362,10.957) (13.048,10.787) (13.735,10.582) (14.422,10.341) (15.109,10.066) (15.795,9.755) (16.482,9.409) (17.169,9.028) (17.856,8.612) (18.542,8.161) (19.229,7.674) (19.916,7.152) (20.603,6.595) (21.289,6.003) (21.976,5.376) (22.663,4.714) (23.350,4.016) (24.036,3.283) (24.723,2.515) (25.410,1.712) (26.097,0.874) (26.784,-0.000)};\n\\addplot[gray,dashed] coordinates {(0,11.287) (9.615,11.287)};\n\\end{axis}\\end{tikzpicture}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "es1.hmax": {
+  "tex": "\\SI{11.3}{m}",
+  "tipo": "num",
+  "valore": 11.286545665345793
+ },
+ "es1.t_alt": {
+  "tex": "\\SI{2.34}{s}",
+  "tipo": "num",
+  "valore": 2.3354738401048447
+ },
+ "es1.t_sal": {
+  "tex": "\\SI{0.819}{s}",
+  "tipo": "num",
+  "valore": 0.8185596441299332
+ },
+ "es1.t_volo": {
+  "tex": "\\SI{2.34}{s}",
+  "tipo": "num",
+  "valore": 2.3354738401048447
+ },
+ "es1.tan_imp": {
+  "tex": "\\num{1.30}",
+  "tipo": "num",
+  "valore": 1.2975899342899366
+ },
+ "es1.v0x": {
+  "tex": "\\SI{11.5}{m/s}",
+  "tipo": "num",
+  "valore": 11.468128620045885
+ },
+ "es1.v0y": {
+  "tex": "\\SI{8.03}{m/s}",
+  "tipo": "num",
+  "valore": 8.030070108914645
+ },
+ "es1.v_imp": {
+  "tex": "\\SI{18.8}{m/s}",
+  "tipo": "num",
+  "valore": 18.787229705307805
+ },
+ "es1.vy_imp": {
+  "tex": "\\SI{14.9}{m/s}",
+  "tipo": "num",
+  "valore": 14.880928262513882
+ },
+ "es2.a_ver": {
+  "tex": "\\SI{5.48}{m/s^2}",
+  "tipo": "num",
+  "valore": 5.483113556160753
+ },
+ "es2.ac": {
+  "tex": "\\SI{5.48}{m/s^2}",
+  "tipo": "num",
+  "valore": 5.483113556160753
+ },
+ "es2.ax": {
+  "tex": "\\SI{-2.74}{m/s^2}",
+  "tipo": "num",
+  "valore": -2.741556778080377
+ },
+ "es2.ay": {
+  "tex": "\\SI{-4.75}{m/s^2}",
+  "tipo": "num",
+  "valore": -4.748515631470045
+ },
+ "es2.f": {
+  "tex": "\\SI{0.167}{Hz}",
+  "tipo": "num",
+  "valore": 0.16666666666666666
+ },
+ "es2.fase": {
+  "tex": "\\SI{60}{\\degree}",
+  "tipo": "num",
+  "valore": 59.99999999999999
+ },
+ "es2.omega": {
+  "tex": "\\SI{1.05}{rad/s}",
+  "tipo": "num",
+  "valore": 1.0471975511965976
+ },
+ "es2.schema": {
+  "tex": "\\begin{tikzpicture}[>=stealth]\n\\draw[gray!50] (0,0) circle (1.6);\n\\draw[->,thin] (-2,0)--(2.4,0) node[right]{$x$};\n\\draw[->,thin] (0,-2)--(0,2.2) node[above]{$y$};\n\\fill (1.6,0) circle (1.5pt) node[below right]{$t=0$};\n\\draw[->,thick] (1.6,0)--(1.6,1.0) node[right]{$\\vec v$};\n\\draw[->,thick] (1.6,0)--(0.6,0) node[below]{$\\vec a$};\n\\fill (0.800,1.386) circle (1.5pt) node[above right]{$t=\\um{1.0}{s}$};\n\\draw[->,thick] (0.800,1.386)--(-0.066,1.886) node[left]{$\\vec v$};\n\\draw[->,thick] (0.800,1.386)--(0.300,0.520) node[left]{$\\vec a$};\n\\end{tikzpicture}",
+  "tipo": "tex",
+  "valore": ""
+ },
+ "es2.v": {
+  "tex": "\\SI{5.24}{m/s}",
+  "tipo": "num",
+  "valore": 5.235987755982988
+ },
+ "es2.v_ver": {
+  "tex": "\\SI{5.24}{m/s}",
+  "tipo": "num",
+  "valore": 5.235987755982988
+ },
+ "es2.vx": {
+  "tex": "\\SI{-4.53}{m/s}",
+  "tipo": "num",
+  "valore": -4.5344984105855435
+ },
+ "es2.vy": {
+  "tex": "\\SI{2.62}{m/s}",
+  "tipo": "num",
+  "valore": 2.6179938779914944
+ },
+ "es3.deriva": {
+  "tex": "\\SI{32}{m}",
+  "tipo": "num",
+  "valore": 32.0
+ },
+ "es3.dt": {
+  "tex": "\\SI{7.29}{s}",
+  "tipo": "num",
+  "valore": 7.28662437434604
+ },
+ "es3.sin": {
+  "tex": "\\num{0.53}",
+  "tipo": "num",
+  "valore": 0.5333333333333333
+ },
+ "es3.t_att": {
+  "tex": "\\SI{47.3}{s}",
+  "tipo": "num",
+  "valore": 47.28662437434604
+ },
+ "es3.t_perp": {
+  "tex": "\\SI{40}{s}",
+  "tipo": "num",
+  "valore": 40.0
+ },
+ "es3.theta": {
+  "tex": "\\SI{32.2}{\\degree}",
+  "tipo": "num",
+  "valore": 32.23095263550211
+ },
+ "es3.v_trasv": {
+  "tex": "\\SI{1.27}{m/s}",
+  "tipo": "num",
+  "valore": 1.268857754044952
+ }
+}
