@@ -362,7 +362,7 @@ def versione(path, name, durata, font, riferimento=None, fase='nuova', metadati=
     """Registra una versione (ID valido, durata e font concordati) in progetto.json."""
     path = Path(path)
     cartelle.progetto(path)
-    cartelle.valida_versione(name)
+    cartelle.valida_versione(name, (metadati or {}).get('tipo'))
     data = cartelle.progetto(path)
     data.setdefault('versioni', {})[name] = {**data['versioni'].get(name, {}), **(metadati or {}),
                                              'durata_minuti': durata, 'font': font, 'fase': fase,

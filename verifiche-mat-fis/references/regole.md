@@ -18,6 +18,14 @@ Per ogni esercizio, per ogni livello N presente c'è almeno un'evidenza `NA`; pe
 
 Ogni registro ha da 1 a 50 evidenze positive con massimi interi positivi e somma esattamente 1000.
 
+## REGOLA-PRI-01 · ID neutri per le versioni adattate
+
+Una versione adattata ha ID `<BASE>_ADATTATA`, eventualmente numerato (`A_ADATTATA`, `A_ADATTATA2`). Gli ID, i nomi dei file e i JSON non contengono sigle o parole che rivelano il bisogno (DSA, BES, PDP, PEI, ADHD, diagnosi…): `progetto.py versione` rifiuta gli ID e `cartelle.py verifica` segnala nomi e contenuti. La mappa «ID → tipo di adattamento» resta solo in locale, fuori da ogni cartella condivisa e non versionata.
+
+## REGOLA-PRI-02 · Soglia minima nelle statistiche
+
+Con meno di `n_min_statistiche` alunni la versione non produce statistiche di dettaglio nel report di classe, con avviso esplicito. Le versioni adattate non compaiono nello storico.
+
 ## REGOLA-STO-01 · Dati non riusati nelle prove per assenti
 
 La prova per assenti non ha numeri non banali (esclusi 0, ±1 e 2) in comune con alcuna versione somministrata nell'anno scolastico, compresa quella originale: blocca. Lo storico `_storico/dati_usati.json` non è pluriennale e non contiene le versioni ridotte o adattate.

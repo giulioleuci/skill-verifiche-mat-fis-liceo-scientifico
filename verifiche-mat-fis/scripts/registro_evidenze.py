@@ -390,14 +390,14 @@ def main(argv=None):
                               ("update", "aggiorna esplicitamente e conserva le note per ID")):
         command = commands.add_parser(name, help=description)
         command.add_argument("cartella", help="NN_NOME: legge registri/evidenze_<V>.json, scrive registri/registro_<V>.ods")
-        command.add_argument("versione", help="ID versione (A, B, A_DSA...)")
+        command.add_argument("versione", help="ID versione (A, B, A_ADATTATA...)")
         command.add_argument("--classe", choices=sorted(BERSAGLIO), required=True, help="livello della classe")
         command.add_argument("--layout", choices=("merged", "flat"), default="merged",
                              help="formato del foglio (default: merged; flat solo se richiesto)")
     commands.choices["update"].add_argument("--nota", action="append", default=[], metavar="ID=DEST")
     command = commands.add_parser("check", help="valida schema, campi, evidenze, totale e livelli; stampa i riepiloghi per esercizio, indicatore, argomento e livello")
     command.add_argument("cartella", help="NN_NOME: controlla registri/registro_<V>.ods")
-    command.add_argument("versione", help="ID versione (A, B, A_DSA...)")
+    command.add_argument("versione", help="ID versione (A, B, A_ADATTATA...)")
     command.add_argument("--classe", choices=sorted(BERSAGLIO), required=True, help="livello della classe")
     for command in commands.choices.values():
         command.add_argument("--griglia", choices=sorted(GRIGLIE), help="griglia d'esame o ordinaria (default: rilevata dagli indicatori)")

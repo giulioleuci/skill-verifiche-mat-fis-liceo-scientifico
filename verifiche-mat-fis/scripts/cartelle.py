@@ -8,7 +8,7 @@ Uso: cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice DIR]   cre
      cartelle.py migra DIR --ods [--applica]                                 rigenera in ODS i vecchi XLSX (.xlsx -> _DEPRECATO.xlsx); chiedi conferma al docente
      cartelle.py migra DIR --approvazioni [--applica]                        sposta le approvazioni da progetto.json ad approvazioni.json
      cartelle.py migra DIR --glossario [--applica]                           rinomina i campi del glossario (standard -> base, richieste -> punti)
-Tipo prova (verifiche, varianti, recuperi, laboratorio, griglie d'esame): file con suffisso _<V> (A, B, ASS, REC, A_DSA...).
+Tipo prova (verifiche, varianti, recuperi, laboratorio, griglie d'esame): file con suffisso _<V> (A, B, ASS, REC, A_ADATTATA...).
 Tipo quiz: un solo quiz per cartella. --importata: solo punteggi anonimi del docente (nessun file generato dalla skill).
 Struttura e privacy: references/cartelle.md. La radice (default: cartella corrente) la sceglie il docente; non si rinumera mai.
 """
@@ -55,7 +55,7 @@ def nomi_file(path):
     return argomenti(progetto(c).get("preferenze", {}) if (c / "progetto.json").is_file() else {})
 
 
-V = r"[A-Z0-9]+(?:_[A-Z0-9]+)*"  # ID versione: A, B, ASS, REC, A_DSA, A_TEMPO...
+V = r"[A-Z0-9]+(?:_[A-Z0-9]+)*"  # ID versione: A, B, ASS, REC, A_ADATTATA, A_TEMPO...
 NN = re.compile(r"^(\d{2,})_")
 LIBERA, PER_VERSIONE = "libera", "versione"
 
@@ -102,9 +102,16 @@ def progetto(c):
     return d
 
 
-def valida_versione(versione):
+SENSIBILE = re.compile(r"(?<![A-Za-z])(dsa|bes|pdp|pei|adhd|dislessi\w*|disgrafi\w*|discalculi\w*|diagnosi|certificazion\w*|legge[ _]?104|l104)(?![A-Za-z])", re.I)
+
+
+def valida_versione(versione, tipo=None):
     if not versione or not re.fullmatch(V, versione):
-        sys.exit(f"ID versione {versione!r} non valido: maiuscole, cifre e underscore (A, B, ASS, REC, A_DSA, A_TEMPO)")
+        sys.exit(f"ID versione {versione!r} non valido: maiuscole, cifre e underscore (A, B, ASS, REC, A_ADATTATA, A_TEMPO)")
+    if SENSIBILE.search(versione):
+        sys.exit(f"ID versione {versione!r} rivela un bisogno (REGOLA-PRI-01): usa <BASE>_ADATTATA, per esempio A_ADATTATA o A_ADATTATA2")
+    if tipo == "adattata" and not re.fullmatch(r"[A-Z0-9]+(?:_[A-Z0-9]+)*_ADATTATA\d*", versione):
+        sys.exit(f"Una versione adattata si chiama <BASE>_ADATTATA, eventualmente numerata (REGOLA-PRI-01): {versione!r}")
     return versione
 
 
@@ -189,6 +196,13 @@ def verifica(c):
     schema = {k: v for k, v in SCHEMA[tipo].items() if not (importata and k in NON_IMPORTATA[tipo])}
     versioni = set(d.get("versioni") or {})
     errori = [f"versione {v}: ID non valido" for v in versioni if not re.fullmatch(V, v)]
+    errori += [f"versione {v}: l'ID rivela un bisogno (REGOLA-PRI-01): usa <BASE>_ADATTATA" for v in versioni if SENSIBILE.search(v)]
+    for f in sorted(c.rglob("*")):
+        if f.is_file() and ".git" not in f.parts and "consegne" not in f.relative_to(c).parts[:1]:
+            if SENSIBILE.search(f.name):
+                errori.append(f"{f.relative_to(c)}: il nome rivela un bisogno (REGOLA-PRI-01)")
+            elif f.suffix == ".json" and SENSIBILE.search(f.read_text(encoding="utf-8", errors="replace")):
+                errori.append(f"{f.relative_to(c)}: il contenuto cita un bisogno o una diagnosi (REGOLA-PRI-01)")
     for f in c.iterdir():
         if f.is_file() and f.name not in ("progetto.json", "approvazioni.json", ".gitignore"):
             errori.append(f"{f.name}: file fuori schema nella radice della cartella")

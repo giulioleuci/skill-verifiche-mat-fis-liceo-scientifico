@@ -4,7 +4,7 @@ Comandi `versione`, `stato`, `approva`, `confronta` e `copertura` di `scripts/pr
 
 ## File di progetto
 
-`progetto.json` sta nella radice di `NN_NOME` (lo crea `cartelle.py nuova`). Registra ogni versione con `python scripts/progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--base ID]`; ID: maiuscole, cifre e underscore (`A`, `B`, `ASS`, `REC`, `A_DSA`). Aggiornarlo con le preferenze effettivamente concordate, senza inventare parametri. Schema JSON:
+`progetto.json` sta nella radice di `NN_NOME` (lo crea `cartelle.py nuova`). Registra ogni versione con `python scripts/progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--base ID]`; ID: maiuscole, cifre e underscore (`A`, `B`, `ASS`, `REC`, `A_ADATTATA`). Aggiornarlo con le preferenze effettivamente concordate, senza inventare parametri. Schema JSON:
 
 | Campo | Tipo e significato |
 |---|---|

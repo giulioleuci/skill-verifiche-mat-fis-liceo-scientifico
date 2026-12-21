@@ -15,6 +15,7 @@ from pathlib import Path
 
 import cartelle
 import grafici
+import regole
 import tabelle
 
 N_MIN = 20       # sotto questo numero di alunni discriminazione e affidabilita' sono poco affidabili
@@ -168,7 +169,10 @@ def da_rivedere(risultati):
 
 def chiudi(c):
     righe = []
+    adattate = {v for v, d in (cartelle.progetto(c).get("versioni") or {}).items() if d.get("tipo") == "adattata"}
     for nome, ris in cartelle.unita_statistiche(c):
+        if nome.split("/")[-1] in adattate:
+            continue  # REGOLA-PRI-02: le versioni adattate non entrano nello storico
         classe = {r["Misura"]: r["Valore"] for r in leggi_csv(ris / "statistiche_classe.csv")}
         righe.append([nome, "TOTALE", classe["Studenti"], classe["Media %"]])
         if (ris / "statistiche_indicatori.csv").exists():
@@ -221,6 +225,12 @@ def report_unita(c, nome, ris):
     if "Sufficienti %" in classe or "Sufficienti % (voto ≥ 6)" in classe:
         L.append(f"- Sufficienti: {classe.get('Sufficienti %', classe.get('Sufficienti % (voto ≥ 6)'))}%")
     L += [f"- {k}: {v}" for k, v in classe.items() if k.startswith(("Affidabilità", "Avviso"))]
+    n_min = regole.valori()["n_min_statistiche"]
+    if int(classe["Studenti"]) < n_min:
+        L += [f"\nAvviso (REGOLA-PRI-02): meno di {n_min} alunni, statistiche di dettaglio omesse per non rendere riconoscibili le persone. Accorpa la versione alla sua versione di origine."]
+        (ris / "report_classe.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+        print(f"Scritto {ris.relative_to(c.parent)}/report_classe.md (solo avviso: meno di {n_min} alunni)")
+        return
     for nome, titolo in (("indicatori", "Indicatori"), ("argomenti", "Argomenti"), ("livelli", "Livelli di difficoltà")):
         f = ris / f"statistiche_{nome}.csv"
         if f.exists():

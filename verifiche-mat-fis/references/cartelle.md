@@ -15,7 +15,7 @@ Valgono per ogni comando che scrive file. Questo è l'**unico** documento dei pe
 
 ## 2. Percorso non-quiz (`tipo: prova`)
 
-ID versione `<V>`: maiuscole, cifre e underscore. `A`, `B` (file), `ASS` (assenti), `REC` (recupero), `<base>_<ADT>` per le adattate (`A_DSA`, `A_TEMPO`, `A_BES`). Si registra con `progetto.py versione NN_NOME V --durata MIN --font FONT [--base V0]`.
+ID versione `<V>`: maiuscole, cifre e underscore. `A`, `B` (file), `ASS` (assenti), `REC` (recupero), `A_TEMPO` per la ridotta e `<base>_ADATTATA`, eventualmente numerata (`A_ADATTATA`, `A_ADATTATA2`), per le adattate ([REGOLA-PRI-01](regole.md#regola-pri-01--id-neutri-per-le-versioni-adattate)): niente sigle che rivelano il bisogno. Si registra con `progetto.py versione NN_NOME V --durata MIN --font FONT [--base V0] [--tipo adattata]`.
 
 ```
 NN_NOME/
