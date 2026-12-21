@@ -60,7 +60,7 @@
   "tracce": {
     "A": {
       "scaletta": {
-        "sha256": "9e6b5a89f83041e144573f0c19b5b96d07f624fb52338fa8118fe7b189b038d9",
+        "sha256": "8ffaf8f12d6209642bafe2d7fe0f7d440bd8bcdc84ffe33ae14c62da55be9aff",
         "contesto": "4a9587b702e81944e9a7e9c2c7d2aaee10d913e67bac514076143a3f017254a9"
       },
       "file": {
@@ -69,7 +69,7 @@
     },
     "B": {
       "scaletta": {
-        "sha256": "86b0813c55d0f0fcfffa828862b595005e6f46c8e4343f2b881214e2d21b93f0",
+        "sha256": "ffc5119da87332e5620ee2db5a4b6953acd43b422db29da9accd2f97fb0adc17",
         "contesto": "f75df6fbbfbe377c5d6fa273a53c99399e6fb6bc78ddefaf3939cc5e230d6943"
       },
       "file": {
@@ -78,7 +78,7 @@
     },
     "A_TEMPO": {
       "scaletta": {
-        "sha256": "75f7381e5a4383fef23704d273b9640a54434962db84f478bf5c376b6699e3e0",
+        "sha256": "7eb599485458f29155a123e762a90b147abfa30cba47776bc7a638030c785974",
         "contesto": "a136ad6b68d328e008c13474a8a2dfbbd7aa0fa74fd21bc10680665aef137ade"
       },
       "file": {

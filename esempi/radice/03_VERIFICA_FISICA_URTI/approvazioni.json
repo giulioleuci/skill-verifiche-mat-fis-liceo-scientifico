@@ -2,7 +2,7 @@
   "A": {
     "scaletta": {
       "revisione": {
-        "sha256": "ee10a42f62f8d20e3375974bbb8b5195083c54b0deb82f061d75be96b67fff4a",
+        "sha256": "29b41e28628bd1291711375bedc330a9a0533a8c08557892fdad8a352f80d906",
         "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
       },
       "data": "2026-12-21",
@@ -11,8 +11,8 @@
     },
     "registro": {
       "revisione": {
-        "sha256": "7d7209e666ea6d40b7d3cb44c9f7ec505aaaa270257ab789e061161850815a76",
-        "contesto": "e6399d1e04d6c3f141638ccf6ac04834c13a43b507186115c5561b88b56bd2ef"
+        "sha256": "83bf1ddd30be8238fa336a3fd65486fb3bdc96e75e7d0e71fc8209d611a81e19",
+        "contesto": "412bad1d3e2f4f8e9408448122ec1f40a0e67bd8f1735e9d16901d5b85ecba8a"
       },
       "data": "2026-12-21",
       "esito": "approvato",

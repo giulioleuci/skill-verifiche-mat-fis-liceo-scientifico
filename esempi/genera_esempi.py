@@ -103,7 +103,7 @@ def scalette_rette():
         punti.extend(zip(("1a", "1b", "1c", "2", "3", "4"), (1, 2, 2, 2, 2, 3), consegne[1:], tempi, strict=True))
         if v == "A_DSA":
             note += " Testo e supporti della ridotta, font OpenDyslexic. Tempo pieno."
-        stima = scaletta(E1, v, 85 if v == "A_TEMPO" else 100, punti, note)
+        stima = scaletta(E1, v, 85 if v == "A_TEMPO" else 100, punti, note, sigle={"1": "retta_analitica", "1b": "distanza_punto_retta", "4": "fasci_rette"})
         if v == "A":
             # Riletta l'intera prova, cambia solo 3: seconda dimostrazione con il punto medio.
             nuova = [*tempi[:4], (2, 5, 10, 1, 6, 3), tempi[5]]
@@ -153,7 +153,7 @@ Autonomia invariata, scelta del metodo senza suggerimenti. Nessuna piantina da r
 - A4, fascio. In 3 distinguere direzione esclusa e raggiungibile, ricostruire il centro e imporre il passaggio.
 - A2, parametro. In 4 confutare il caso singolare prima di usare le pendenze.
 Stesse applicazioni, controllo indipendente e discussione dei casi limite. Carico simile, con una lettura in più."""
-    scaletta(E1, "ASS", 100, domande, note)
+    scaletta(E1, "ASS", 100, domande, note, sigle={"1": "retta_analitica", "2": "distanza_punto_retta", "3": "retta_analitica", "4": "fasci_rette"})
     progetto("approva", E1, "ASS", "scaletta", "--delega", "Approva tu la scaletta per assenti, mi fido (esempio di delega)")
     assert "delega" in (E1 / "approvazioni.json").read_text(encoding="utf-8")
     base = (E1 / "prove/prova_A.tex").read_text()
@@ -210,6 +210,8 @@ def es01():
              "struttura=Un problema in 4 punti e 3 punti singoli", "griglia=nessuna", "prove_adattate=si")
     progetto("brief", "verifica", E1, out=k / "brief_verifica.json")
     scalette_rette()
+    progetto("scaletta", "verifica", E1, "A", out=k / "scaletta_verifica_A.json")
+    progetto("scaletta", "scheletro", E1, "A")
     # versione A: prima revisione (A_REV1), poi modifica del docente (nota + massimi) con `update`
     registro("write", E1, "A_REV1", "--classe", "medio")
     shutil.copy(r / "registro_A_REV1.ods", r / "registro_A.ods")
@@ -302,7 +304,8 @@ def es04():
     punti = [("1", 3, intro.splitlines()[1].removeprefix(r"\question "), None)]
     punti.extend(zip(("1a", "1b", "1c"), (1, 2, 3), re.findall(r"^\\part (.*)", parti, re.M),
                      ((4, 3, 0, 2, 8, 2), (3, 5, 14, 11, 6, 4), (2, 5, 8, 0, 12, 4)), strict=True))
-    scaletta(c, "A", 100, punti, "Dati L in m 0,2 / 0,4 / 0,6 / 0,8 / 1. Tempi in s 9,0 / 12,6 / 15,6 / 18,0 / 20,1. Software di regressione.")
+    scaletta(c, "A", 100, punti, "Dati L in m 0,2 / 0,4 / 0,6 / 0,8 / 1. Tempi in s 9,0 / 12,6 / 15,6 / 18,0 / 20,1. Software di regressione.",
+             sigle={"1": "lab1_pendolo_g"})
     progetto("approva", c, "A", "scaletta")
     progetto("traccia", c, "A")
     script("calcoli.py", "applica", c, "A"); script("calcoli.py", "lint", c, "A")
@@ -333,7 +336,8 @@ def es_registro():
         progetto("versione", c, v, "--durata", 90, "--font", "Palatino", "--finalita", "recupero")
         punti = [(i, 1, testo, recupero_blocchi.tempi(testo))
                  for i, testo in enumerate((t for _, es in blocchi for t in es), 1)]
-        scaletta(c, v, 90, punti, "Recupero dei minimi NR/PR/R. Nessun supporto.")
+        sigle = {str(i): recupero_blocchi.SIGLE[a] for i, (a, _) in enumerate(((a, t) for a, es in blocchi for t in es), 1)}
+        scaletta(c, v, 90, punti, "Recupero dei minimi NR/PR/R. Nessun supporto.", sigle=sigle)
         progetto("approva", c, v, "scaletta")
         (c / f"prove/prova_{v}.tex").write_text(f"{testa}\\begin{{questions}}\n{domande}\\end{{questions}}{coda}\\grigliarecupero{{\n{griglia}}}\n\\end{{document}}\n", encoding="utf-8")
         progetto("traccia", c, v)

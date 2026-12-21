@@ -11,16 +11,16 @@ Autonomia invariata, scelta del metodo senza suggerimenti. Nessuna piantina da r
 - A2, parametro. In 4 confutare il caso singolare prima di usare le pendenze.
 Stesse applicazioni, controllo indipendente e discussione dei casi limite. Carico simile, con una lettura in più.
 
-Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
+Minuti per comprensione della consegna, svolgimento fino alla soluzione e controllo del risultato. Lettura comune inclusa nel primo punto. Una riga di esercizio senza minuti introduce i suoi punti.
 
-| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |
-|---|---|---|---|
-| 1 | 2 | Due antenne $P(0,5)$ e $Q(6,-1)$ emettono insieme segnali alla stessa velocità. La stazione in $(1,0)$ li riceve insieme? Descrivi con un'equazione tutte le posizioni adatte. | 2+4+6+1+3+2 = 18 |
-| 2 | 2 | Una striscia di terreno ha un bordo per $A(-1,-2)$ e $B(5,2)$ e l'altro parallelo per $D(9,0)$. Il vertice $C$ sul secondo bordo ha ascissa 3. | — |
-| 2a | 1 | Per tracciare il primo bordo servono la sua equazione e la lunghezza di $AB$. Ricavale. | 2+2+4+1+2+1 = 12 |
-| 2b | 2 | Ricostruisci la posizione di $C$ e determina la larghezza della striscia. | 1+3+6+1+2+2 = 15 |
-| 2c | 2 | Il lotto triangolare $ABC$ supera 13 unità quadrate? Verifica con due metodi. | 1+2+5+1+2+2 = 13 |
-| 3 | 3 | Un dispositivo traccia le rette $k(2x-y-5)+(x+3y+1)=0$. Un tecnico sostiene che possa tracciare sia $2x-y-5=0$ sia una retta orizzontale. Valuta le due affermazioni. Dove si trova il perno comune? Come regoleresti $k$ per mirare a $(0,4)$? | 3+4+9+0+5+2 = 23 |
-| 4 | 2 | La guida $kx+(k-1)y+4=0$ deve formare un angolo retto con $2x+y-1=0$. Un operatore propone la posizione verticale. Trova la regolazione verticale, valuta la proposta e determina il valore corretto di $k$. | 2+3+5+0+3+2 = 15 |
+| ID | Consegna | Obiettivo | Sigla | Livello | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Due antenne $P(0,5)$ e $Q(6,-1)$ emettono insieme segnali alla stessa velocità. La stazione in $(1,0)$ li riceve insieme? Descrivi con un'equazione tutte le posizioni adatte. | Due antenne $P(0,5)$ e $Q(6,-1)$ emettono insieme segnali alla stessa velocità. | retta_analitica | 2 | — | — | — | 6 | 10 | 2 |
+| 2 | Una striscia di terreno ha un bordo per $A(-1,-2)$ e $B(5,2)$ e l'altro parallelo per $D(9,0)$. Il vertice $C$ sul secondo bordo ha ascissa 3. | Situazione comune ai punti | distanza_punto_retta | 2 | — | — | — | — | — | — |
+| 2a | Per tracciare il primo bordo servono la sua equazione e la lunghezza di $AB$. Ricavale. | Per tracciare il primo bordo servono la sua equazione e la lunghezza di $AB$. | distanza_punto_retta | 1 | — | — | — | 4 | 7 | 1 |
+| 2b | Ricostruisci la posizione di $C$ e determina la larghezza della striscia. | Ricostruisci la posizione di $C$ e determina la larghezza della striscia. | distanza_punto_retta | 2 | — | — | — | 4 | 9 | 2 |
+| 2c | Il lotto triangolare $ABC$ supera 13 unità quadrate? Verifica con due metodi. | Il lotto triangolare $ABC$ supera 13 unità quadrate? | distanza_punto_retta | 2 | — | — | — | 3 | 8 | 2 |
+| 3 | Un dispositivo traccia le rette $k(2x-y-5)+(x+3y+1)=0$. Un tecnico sostiene che possa tracciare sia $2x-y-5=0$ sia una retta orizzontale. Valuta le due affermazioni. Dove si trova il perno comune? Come regoleresti $k$ per mirare a $(0,4)$? | Un dispositivo traccia le rette $k(2x-y-5)+(x+3y+1)=0$. | retta_analitica | 3 | — | — | — | 7 | 14 | 2 |
+| 4 | La guida $kx+(k-1)y+4=0$ deve formare un angolo retto con $2x+y-1=0$. Un operatore propone la posizione verticale. Trova la regolazione verticale, valuta la proposta e determina il valore corretto di $k$. | La guida $kx+(k-1)y+4=0$ deve formare un angolo retto con $2x+y-1=0$. | fasci_rette | 2 | — | — | — | 5 | 8 | 2 |
 
 Stima 96 min. Disponibili 100 min. Margine 4 min.

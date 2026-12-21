@@ -16,12 +16,12 @@
   "tracce": {
     "A": {
       "scaletta": {
-        "sha256": "ee10a42f62f8d20e3375974bbb8b5195083c54b0deb82f061d75be96b67fff4a",
+        "sha256": "29b41e28628bd1291711375bedc330a9a0533a8c08557892fdad8a352f80d906",
         "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
       },
       "file": {
         "prove/prova_A.tex": "87d3efacdd3b9a23dd49f7e49dafaa322c29d919849ec1124219f355924eb81a",
-        "calcoli/figure/carrelli_A.pdf": "ee5996d63ad8293ffd57924afc3963e732297047678dc1966cb14dea950fac5e"
+        "calcoli/figure/carrelli_A.pdf": "08f982ca77a61ac156966e1a43cefe26c119f1952cc52229df0299053be62a7a"
       }
     }
   }

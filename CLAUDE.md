@@ -60,6 +60,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `rivedi/`: editor delle letture dei quiz nel browser (`tsconfig.json`, `rivedi.html`, `rivedi.ts` e `rivedi.js` compilato: dopo ogni modifica al `.ts` esegui `npx -p typescript tsc -p verifiche-mat-fis/assets/rivedi` e versiona anche il `.js`; nessuna dipendenza a runtime).
   - `scripts/`: utility Python a supporto:
     - `brief.py`: `nuova`, `imposta`, `verifica` (decisioni pendenti in JSON, exit 3) e `genera` per il brief `controlli/brief.ods` (anche `progetto.py brief …`).
+    - `scaletta.py`: scaletta a tabella fissa (`ID | Consegna | Obiettivo | Sigla | Livello | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`): `verifica` (errori, avvisi) e `scheletro` delle evidenze (anche `progetto.py scaletta …`).
     - `regole.py`: legge `regole.json` (`valori()`) e genera/verifica `regole.md`.
     - `glossario.py`: lint dei sinonimi vietati nei riferimenti, nelle docs e nel README (exit 1).
     - `schede.py`: schema, `genera` (.md dagli YAML), `verifica` e `importa DOCX` (obiettivi minimi: voci con asterisco del programma del dipartimento). Richiede PyYAML.
@@ -78,7 +79,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `test_statistiche.py`: test di regressione di cartelle, statistiche, importazione, banca e domande.
     - `omr.py`: geometria del foglio risposte, TikZ e lettura OpenCV (quadrati di riferimento, QR, riempimento dei cerchi).
     - `tabelle.py`: lettura e scrittura dei fogli di calcolo (`Libro`, `Foglio`): ODS con tema scuro, celle unite e riquadri bloccati; i vecchi XLSX si leggono soltanto (formato riconosciuto dal contenuto; se manca un `.ods` si apre l'`.xlsx` o `_DEPRECATO.xlsx` omonimo). Grafici non supportati.
-    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`, `test_regole.py`, `test_schede.py`, `test_brief.py`: test di regressione delle utility.
+    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`, `test_regole.py`, `test_schede.py`, `test_brief.py`, `test_scaletta.py`: test di regressione delle utility.
     - `calcoli.py`: `esegui` (script di `calcoli/`, `--versione` per risultati isolati, `risultati_condivisi` esplicito per il file comune), `applica` (`\ris{chiave}` → valori da `risultati.json`), `lint` (numeri senza origine), `ricette`, `costanti`.
     - `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py`: moduli di calcolo (sympy esatto, controlli a due vie) importati dagli script di `calcoli/`; guida in `references/calcoli.md`. `test_calcoli.py`: test di regressione.
   - `requirements.txt`: dipendenze Python (`pyyaml`, `odfpy`, `openpyxl` solo per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`).
@@ -111,6 +112,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
   python3 verifiche-mat-fis/scripts/test_regole.py
   python3 verifiche-mat-fis/scripts/test_schede.py
   python3 verifiche-mat-fis/scripts/test_brief.py
+  python3 verifiche-mat-fis/scripts/test_scaletta.py
   ```
 - **Rigenerazione degli esempi** (dalla radice, richiede anche `Pillow`, `sympy`, `pdflatex`, `pdftoppm`, `pdfinfo` e, per il PDF adattato, XeLaTeX, fontconfig e OpenDyslexic. `soffice` facoltativo):
   ```bash

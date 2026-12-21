@@ -1,6 +1,6 @@
 {
   "revisione": {
-    "sha256": "0191f91880f56063b998b28db2d102ab53a9a2ad3abefd3ecac65ce6c3eb2e16",
+    "sha256": "9884389bab1a11476ac6727a059fb2ec1cdbd9535523da5b3b2188d1c7c4de3c",
     "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
   },
   "data": "2026-12-21",

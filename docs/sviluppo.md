@@ -25,6 +25,7 @@ python3 verifiche-mat-fis/scripts/test_glossario.py
 python3 verifiche-mat-fis/scripts/test_regole.py
 python3 verifiche-mat-fis/scripts/test_schede.py
 python3 verifiche-mat-fis/scripts/test_brief.py
+python3 verifiche-mat-fis/scripts/test_scaletta.py
 ```
 Cosa verifica ciascuno: [script.md §Test](script.md#test). I test usano alunni fittizi.
 

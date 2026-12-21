@@ -1,0 +1,68 @@
+[
+  {
+    "ID evidenza": "E01",
+    "Esercizio": 1,
+    "Punto/gruppo": "a",
+    "Indicatore": "SVI",
+    "Sigla argomento": "retta_analitica",
+    "Max": null,
+    "Descrizione evidenza": "Scrivi l'equazione della retta $AB$ e calcola la lunghezza del segmento $AB$.",
+    "Nome completo argomento": "Retta",
+    "Livello": "1"
+  },
+  {
+    "ID evidenza": "E02",
+    "Esercizio": 1,
+    "Punto/gruppo": "b",
+    "Indicatore": "SVI",
+    "Sigla argomento": "distanza_punto_retta",
+    "Max": null,
+    "Descrizione evidenza": "Calcola la distanza di $C$ dalla retta $AB$ e l'area del triangolo $ABC$.",
+    "Nome completo argomento": "Distanza punto-retta e semipiani",
+    "Livello": "2"
+  },
+  {
+    "ID evidenza": "E03",
+    "Esercizio": 1,
+    "Punto/gruppo": "c",
+    "Indicatore": "SVI",
+    "Sigla argomento": "retta_analitica",
+    "Max": null,
+    "Descrizione evidenza": "Scrivi l'equazione della retta per $C$ parallela ad $AB$ e determina in quale punto interseca l'asse $x$.",
+    "Nome completo argomento": "Retta",
+    "Livello": "2"
+  },
+  {
+    "ID evidenza": "E04",
+    "Esercizio": 2,
+    "Punto/gruppo": "intero",
+    "Indicatore": "ARG",
+    "Sigla argomento": "retta_analitica",
+    "Max": null,
+    "Descrizione evidenza": "Date le rette $r:\\ y=3x+2$ e $s:\\ kx+(k+1)y-5=0$, determina il valore di $k$ per cui $s$ è perpendicolare a $r",
+    "Nome completo argomento": "Retta",
+    "Livello": "2"
+  },
+  {
+    "ID evidenza": "E05",
+    "Esercizio": 3,
+    "Punto/gruppo": "intero",
+    "Indicatore": "SVI",
+    "Sigla argomento": "retta_analitica",
+    "Max": null,
+    "Descrizione evidenza": "Scrivi l'equazione dell'asse del segmento di estremi $P(-1,4)$ e $Q(5,0)$ e verifica che un suo punto, a tua s",
+    "Nome completo argomento": "Retta",
+    "Livello": "2"
+  },
+  {
+    "ID evidenza": "E06",
+    "Esercizio": 4,
+    "Punto/gruppo": "intero",
+    "Indicatore": "ARG",
+    "Sigla argomento": "fasci_rette",
+    "Max": null,
+    "Descrizione evidenza": "Dato il fascio di rette $k\\,(2x+y+1)+(-x+2y-3)=0$, determina il centro del fascio, la retta del fascio che pas",
+    "Nome completo argomento": "Fasci di rette",
+    "Livello": "3"
+  }
+]

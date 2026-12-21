@@ -2,7 +2,7 @@
   "A": {
     "scaletta": {
       "revisione": {
-        "sha256": "0191f91880f56063b998b28db2d102ab53a9a2ad3abefd3ecac65ce6c3eb2e16",
+        "sha256": "9884389bab1a11476ac6727a059fb2ec1cdbd9535523da5b3b2188d1c7c4de3c",
         "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
       },
       "data": "2026-12-21",
@@ -11,8 +11,8 @@
     },
     "registro": {
       "revisione": {
-        "sha256": "f4c617514fcaffe1d0e93f353ee6acb4386d8b2189d367d170846f56db9b642d",
-        "contesto": "21891e5c3210ccd8f226d45e38bc675f669bd3bbc155bf3395e8d7e6605b97be"
+        "sha256": "ec4ee648914782b118f71a9b7e3e88059b65fefc2847e904973a2fd33f914bd4",
+        "contesto": "795de9a613c225f1e6ee5c94ab600be89451c0f5bb32b60170ee93e92b1f5e35"
       },
       "data": "2026-12-21",
       "esito": "approvato",
@@ -23,7 +23,7 @@
   "ASS": {
     "scaletta": {
       "revisione": {
-        "sha256": "07bc7bf6c2bee2dba9d6c762107ace79db982dfd3e7e54189991aec74be32ef2",
+        "sha256": "cd9f09a5250c3230df949d8070e784af951f28d928ab5d2e60893c1f29f089db",
         "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
       },
       "data": "2026-12-21",
@@ -34,7 +34,7 @@
   "A_DSA": {
     "scaletta": {
       "revisione": {
-        "sha256": "720e27d16ce9a3b0fa659cf76ad92fbb4869f9f2ec5c5f327b3eeac5a09c613b",
+        "sha256": "9ea3a54ce17dfd6c7c40bac3b41c1986c40b2d84d65362d4424cb9841c72aff2",
         "contesto": "58726a4ca05ccdd3856b2b7cfd7342f05efeec49dc0d1f75c7ebeb9fcbf22269"
       },
       "data": "2026-12-21",
@@ -45,7 +45,7 @@
   "B": {
     "scaletta": {
       "revisione": {
-        "sha256": "2cc39eaa98793aecb0bc937ef00f0a59d6c7913b552653983586d70ea7980741",
+        "sha256": "c9eaad6ae73db275a5114328c0fa480480b405813a50d9cf65593271ee573ba2",
         "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
       },
       "data": "2026-12-21",
@@ -54,8 +54,8 @@
     },
     "registro": {
       "revisione": {
-        "sha256": "d0fdbce9051c2cecbc67870bc65ae7b6a6eb497eeecc16f674f234138e9ac525",
-        "contesto": "5ec0c56ce20aef8ecb01c61f0a482433572a2b217ecbf35cef058519fb6974a3"
+        "sha256": "99b83b8027f284ac1dbc8cc8cabd88fd59141a1325d6f1221f63d4045f92cc78",
+        "contesto": "6cf8dd4bf844dc48f5fd51c8565cecf459b4b9eb429357e3754efb859ceaf6ff"
       },
       "data": "2026-12-21",
       "esito": "approvato",
@@ -66,7 +66,7 @@
   "A_TEMPO": {
     "scaletta": {
       "revisione": {
-        "sha256": "e7d44e0e901bdf65ee7a7a81cdf12288d7f63e805b0da94d63b941b03a384ca7",
+        "sha256": "2bfd20acc744179d2d2aa2c4c328d340c14cb17d9e7f5dd25da221f34fd9de8a",
         "contesto": "98d9493f7636dcf6de4468aa652c3a59ab115043d56efa6aa62402419ca83b76"
       },
       "data": "2026-12-21",
@@ -75,8 +75,8 @@
     },
     "registro": {
       "revisione": {
-        "sha256": "0ffe7590a8cd8c171068bf5dfbf1f77554448ce63ed3daee050377d0e875fb08",
-        "contesto": "321488b3d433d397962ba2c5f601badb78f6562329c5a8282b5b5c25a83e6542"
+        "sha256": "2c05d65015efe0f81205783e3910112e0b8f6fea457a885e6facfac4dc651aac",
+        "contesto": "64e74a93045e1a6f291cc68afadfde7237e8e5e2ea25a060e0be0f2f5d1a6ffc"
       },
       "data": "2026-12-21",
       "esito": "approvato",

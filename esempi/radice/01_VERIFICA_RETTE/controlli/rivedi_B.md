@@ -6,4 +6,4 @@ Dopo. Verifica prima se (1,0) è equidistante da P e Q. Ricava poi il luogo dei 
 
 Nessuna dipendenza o figura. Verifica con distanze al quadrato in verifica_calcoli.py. Rivedere E12–E14, soluzione e copertura. Nessuna derivata di B. Tutti gli altri punti invariati dopo rilettura. Il punto 3 richiede 2+3+5+0+3+2 min. Totale ristimato 94 min (prima 96). Attendere conferma della nuova scaletta.
 
-Revisione della scaletta B esaminata (SHA-256) `2cc39eaa98793aecb0bc937ef00f0a59d6c7913b552653983586d70ea7980741`.
+Revisione della scaletta B esaminata (SHA-256) `c9eaad6ae73db275a5114328c0fa480480b405813a50d9cf65593271ee573ba2`.

@@ -22,6 +22,9 @@ BLOCCHI = {  # nome completo dell'argomento (come nelle schede) -> (voce della g
     ]),
 }
 
+SIGLE = {"Disequazioni e sistemi di disequazioni": "diseq_algebriche", "Retta": "retta_analitica", "Fasci di rette": "fasci_rette",
+         "Retta nel piano in forma parametrica": "retta_param"}
+
 
 def esercizi(argomenti):
     """[(argomento, [esercizi])] per una versione: sei esercizi in tutto, a turno fra gli argomenti (primi argomenti con un esercizio in più)."""

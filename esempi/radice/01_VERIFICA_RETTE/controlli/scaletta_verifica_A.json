@@ -1,0 +1,13 @@
+{
+  "errori": [],
+  "avvisi": [
+    "quote dei livelli sui minuti L1 12.6% L2 63.2% L3 24.2%: attese L1 20–25%, L3 10–20% (REGOLA-LIV-01)"
+  ],
+  "minuti": 95,
+  "durata": 100,
+  "quote": {
+    "1": 12.6,
+    "2": 63.2,
+    "3": 24.2
+  }
+}

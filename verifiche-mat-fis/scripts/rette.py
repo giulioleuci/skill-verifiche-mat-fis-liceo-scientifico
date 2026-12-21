@@ -15,6 +15,7 @@ import cartelle
 import compila
 import progetto
 import registro_evidenze
+import scaletta as scaletta_mod
 
 
 MODELLO = Path(__file__).resolve().parents[1] / "assets" / "modello_verifica.tex"
@@ -101,22 +102,23 @@ def scaletta(config):
     righe = ["# Retta · terza · " + config["classe"],
              "Calcolatrice scientifica. Nessun supporto o risultato intermedio. Griglia " + config["griglia"] + ".",
              "Versione parallela, inadatta agli assenti." if config["contesto"] else "",
-             "", testo, "", "Minuti per lettura, metodo, calcolo, figura, scrittura e controllo.",
+             "", testo, "", "Minuti per comprensione della consegna, svolgimento fino alla soluzione e controllo del risultato.",
              "Un solo schizzo al punto d. La lettura comune è inclusa in a.",
-             "", "| Punto | Livello | Consegna | Minuti | Azioni |", "|---|---|---|---|---|",
-             "| 1 | 3 | Rette e punto medio | — | |"]
+             "", "| " + " | ".join(scaletta_mod.COLONNE) + " |", "|" + "---|" * len(scaletta_mod.COLONNE),
+             "| 1 | Rette e punto medio | Situazione comune ai punti | retta_analitica | 3 | — | — | — | — | — | — |"]
     stima = 0
+    dipende = {"c": "1b", "d": "1c"}  # c usa il sistema di b, d usa I di c
     for punto, (tempi, livello, consegna, azioni) in zip("abcde", punti):
-        descrizioni = " ".join(azione for _, _, azione, _, _ in azioni)
         minuti = list(tempi)
         if punto == "a" and config["contesto"]:
             minuti[0] += 1
         if punto in "bcd" and config["classe"] != "medio":
             minuti[1] += 1 if config["classe"] == "basso" else -1
         stima += sum(minuti)
-        ripartizione = "+".join(map(str, minuti))
-        righe.append(f"| {punto} | {livello} | {consegna} | {ripartizione} = {sum(minuti)} | {descrizioni} |")
-    righe.extend(["", "c usa il sistema di b, d usa I di c. La ridotta omette la seconda sostituzione.",
+        figura = "schizzo" if punto == "d" else "—"
+        righe.append(f"| 1{punto} | {consegna} | {consegna.split('.')[0][:110]} | retta_analitica | {livello} | {dipende.get(punto, '—')} | {figura} | — | "
+                     f"{minuti[0] + minuti[1]} | {minuti[2] + minuti[3] + minuti[4]} | {minuti[5] or '—'} |")
+    righe.extend(["", "La ridotta omette la seconda sostituzione.",
                   f"Stima {stima} min. Disponibili {durata} min. Margine {durata - stima} min.", ""])
     if stima > durata:
         raise ValueError(f"Stima {stima} min su {durata}: concorda una revisione nel flusso generale")

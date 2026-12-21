@@ -3,6 +3,7 @@
 
 Uso: progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--base ID] [--fase FASE]
      progetto.py stato NN_NOME                           (JSON per versione: fase, documento da approvare, decisioni pendenti, comando successivo)
+     progetto.py scaletta verifica|scheletro NN_NOME ID    (vedi scaletta.py)
      progetto.py brief nuova|imposta|verifica NN_NOME [id=valore ...]   (vedi brief.py; verifica esce con 3 se ci sono decisioni pendenti)
      progetto.py approva NN_NOME ID scaletta|registro (--conferma TESTO | --delega TESTO) [--classe LIVELLO]
      progetto.py traccia NN_NOME ID [--tipografia MOTIVO]
@@ -465,6 +466,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('stato').add_argument('cartella')
+    scaletta_parser = commands.add_parser('scaletta')
+    scaletta_parser.add_argument('azione', choices=['verifica', 'scheletro'])
+    scaletta_parser.add_argument('cartella')
+    scaletta_parser.add_argument('versione')
     brief_parser = commands.add_parser('brief')
     brief_parser.add_argument('azione', choices=['nuova', 'imposta', 'verifica'])
     brief_parser.add_argument('cartella')
@@ -508,6 +513,14 @@ def main():
     cover.add_argument('versione')
     args = parser.parse_args()
     try:
+        if args.command == 'scaletta':
+            import scaletta
+            if args.azione == 'scheletro':
+                print(scaletta.scheletro(args.cartella, args.versione))
+                return 0
+            result = scaletta.verifica(args.cartella, args.versione)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return int(bool(result['errori']))
         if args.command == 'brief':
             import brief
             result = (brief.nuova(args.cartella) if args.azione == 'nuova' else

@@ -78,7 +78,7 @@
   "tracce": {
     "A": {
       "scaletta": {
-        "sha256": "0191f91880f56063b998b28db2d102ab53a9a2ad3abefd3ecac65ce6c3eb2e16",
+        "sha256": "9884389bab1a11476ac6727a059fb2ec1cdbd9535523da5b3b2188d1c7c4de3c",
         "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
       },
       "file": {
@@ -88,7 +88,7 @@
     },
     "ASS": {
       "scaletta": {
-        "sha256": "07bc7bf6c2bee2dba9d6c762107ace79db982dfd3e7e54189991aec74be32ef2",
+        "sha256": "cd9f09a5250c3230df949d8070e784af951f28d928ab5d2e60893c1f29f089db",
         "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
       },
       "file": {
@@ -97,7 +97,7 @@
     },
     "A_DSA": {
       "scaletta": {
-        "sha256": "720e27d16ce9a3b0fa659cf76ad92fbb4869f9f2ec5c5f327b3eeac5a09c613b",
+        "sha256": "9ea3a54ce17dfd6c7c40bac3b41c1986c40b2d84d65362d4424cb9841c72aff2",
         "contesto": "58726a4ca05ccdd3856b2b7cfd7342f05efeec49dc0d1f75c7ebeb9fcbf22269"
       },
       "file": {
@@ -107,7 +107,7 @@
     },
     "B": {
       "scaletta": {
-        "sha256": "2cc39eaa98793aecb0bc937ef00f0a59d6c7913b552653983586d70ea7980741",
+        "sha256": "c9eaad6ae73db275a5114328c0fa480480b405813a50d9cf65593271ee573ba2",
         "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
       },
       "file": {
@@ -117,7 +117,7 @@
     },
     "A_TEMPO": {
       "scaletta": {
-        "sha256": "e7d44e0e901bdf65ee7a7a81cdf12288d7f63e805b0da94d63b941b03a384ca7",
+        "sha256": "2bfd20acc744179d2d2aa2c4c328d340c14cb17d9e7f5dd25da221f34fd9de8a",
         "contesto": "98d9493f7636dcf6de4468aa652c3a59ab115043d56efa6aa62402419ca83b76"
       },
       "file": {

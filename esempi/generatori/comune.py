@@ -1,4 +1,6 @@
 """Percorsi e funzioni comuni dei generatori degli esempi: tutti scrivono in esempi/radice/NN_NOME secondo lo schema della skill."""
+import json
+import re
 import shutil
 import subprocess
 import sys
@@ -88,20 +90,34 @@ def approva_domande(c):
         script("domande_foglio.py", azione, c)
 
 
-def scaletta(c, v, durata, punti, note):
-    """Minuti motivati dal testo per ciascuna attività, prima del confronto con l'orario."""
+COLONNE_SCALETTA = ["ID", "Consegna", "Obiettivo", "Sigla", "Livello", "Dipendenze", "Figura", "Supporti", "Comprensione", "Svolgimento", "Controllo"]
+
+
+def scaletta(c, v, durata, punti, note, sigle=None, dip=None, fig=None, sup=None):
+    """Scaletta strutturata (tabella di scaletta.py). `punti`: (ID, livello, consegna, sei tempi o None per l'esercizio);
+    i sei tempi di lettura, scelta, calcolo, figura, scrittura e controllo diventano comprensione, svolgimento e controllo.
+    `sigle`: esercizio o punto -> sigla (default: la prima sigla di registri/evidenze_*.json per esercizio); dip, fig, sup: ID -> testo."""
+    punti = [(str(p), *r) for p, *r in punti]
+    predefinite = {}
+    for f in sorted((c / "registri").glob("evidenze_*.json")):
+        for e in json.loads(f.read_text(encoding="utf-8")):
+            predefinite.setdefault(str(e["Esercizio"]), e["Sigla argomento"])
+    sigle = {**predefinite, **(sigle or {})}
+    dip, fig, sup = dip or {}, fig or {}, sup or {}
     righe = [f"# Versione {v} · classe di livello medio · calcolatrice scientifica", "", note, "",
-             "Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. "
-             "Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.",
-             "", "| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |", "|---|---|---|---|"]
+             "Minuti per comprensione della consegna, svolgimento fino alla soluzione e controllo del risultato. "
+             "Lettura comune inclusa nel primo punto. Una riga di esercizio senza minuti introduce i suoi punti.",
+             "", "| " + " | ".join(COLONNE_SCALETTA) + " |", "|" + "---|" * len(COLONNE_SCALETTA)]
     totale = 0
     for punto, livello, testo, tempi in punti:
-        minuti = "—"
+        sigla = sigle.get(punto) or sigle[re.match(r"\d+", punto)[0]]
+        obiettivo = "Situazione comune ai punti" if tempi is None else re.split(r"(?<=[.?])\s", testo.strip())[0][:110]
+        minuti = ["—", "—", "—"]
         if tempi:
             assert len(tempi) == 6
             totale += sum(tempi)
-            minuti = "+".join(map(str, tempi)) + f" = {sum(tempi)}"
-        righe.append(f"| {punto} | {livello} | {testo} | {minuti} |")
+            minuti = [tempi[0] + tempi[1], tempi[2] + tempi[3] + tempi[4], tempi[5] or "—"]
+        righe.append("| " + " | ".join(map(str, [punto, testo, obiettivo, sigla, livello, dip.get(punto, "—"), fig.get(punto, "—"), sup.get(punto, "—"), *minuti])) + " |")
     if totale > durata:
         raise ValueError(f"{v}: carico eccessivo")
     righe.extend(["", f"Stima {totale} min. Disponibili {durata} min. Margine {durata - totale} min.", ""])
