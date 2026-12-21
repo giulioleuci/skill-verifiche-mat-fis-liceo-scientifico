@@ -330,6 +330,9 @@ def write(src, dst, classe, layout="merged", griglia=None):
     """Crea un nuovo registro; una destinazione esistente è sempre rifiutata."""
     if os.path.lexists(dst):
         raise FileExistsError(f"destinazione già esistente: {dst}; usare update per aggiornarla")
+    c = Path(dst).parent.parent
+    if (c / "progetto.json").is_file() and cartelle.progetto(c).get("versioni", {}).get(Path(dst).stem.removeprefix("registro_"), {}).get("finalita") == "recupero":
+        raise ValueError("il registro del recupero non si genera (REGOLA-REC-04): usa la griglia NR/PR/R")
     rows = _source(src, griglia)
     verifica_regole(dst, rows, classe, didattiche=False)
     _save(rows, dst, layout=layout, griglia=griglia)

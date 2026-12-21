@@ -40,7 +40,7 @@ Obiettivo: prove sugli **obiettivi minimi** di **90 minuti**, con tutti gli argo
 2. `python scripts/registro_online.py fonti CM`: elenca in `fonti_recupero.json` le evidenze dei registri delle prove ordinarie nella radice (`NN_NOME/registri/registro_<V>.ods`, senza adattate né recuperi) per ogni argomento, per sigla o per nome completo. Per gli argomenti senza corrispondenza abbina a mano, con `argomenti_dei_registri`, quello più vicino e **conferma l'abbinamento col docente**. Senza esercizi già assegnati: chiedi al docente il materiale (non inventarlo).
 3. Riprendi dalle fonti confermate i soli obiettivi minimi. Riscrivi con dati nuovi. Mostra i blocchi e la [stima dal testo completo](generatore.md#stima-dei-tempi).
 4. Per ogni gruppo considera 90 minuti disponibili. Somma i tempi con Python. Dichiara il margine. Se sfori, proponi tagli, ristima e chiedi conferma.
-5. Registra ogni versione con `progetto.py versione NN_NOME RECn --durata 90 --font Palatino --finalita recupero`. Applica [recupero](generatore.md#6-recupero), griglia NR/PR/R e registro facoltativo senza quote.
+5. Registra ogni versione con `progetto.py versione NN_NOME RECn --durata 90 --font Palatino --finalita recupero`. Applica [recupero](generatore.md#6-recupero) e la griglia NR/PR/R, senza registro.
 6. Verifica con `verifica-calcoli` ([calcoli](calcoli.md)) ogni risultato numerico o algebrico dei nuovi esercizi. A fine flusso `cartelle.py verifica NN_NOME`.
 
 Per rifare tutto dopo nuove prove: `analizza` con il nuovo CSV, poi di nuovo `gruppi`.

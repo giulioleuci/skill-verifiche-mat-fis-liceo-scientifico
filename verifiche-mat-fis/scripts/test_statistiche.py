@@ -84,7 +84,7 @@ with tempfile.TemporaryDirectory() as d:
     assert abs(statistiche.effetto(70, 10, 20, 60, 10, 20) - 1) < 1e-9 and statistiche.effetto(1, 0, 5, 2, 0, 5) is None
     u = {"c/A": {"Studenti": "20", "Media %": "70", "Deviazione standard %": "10"}, "c/B": {"Studenti": "20", "Media %": "60", "Deviazione standard %": "10"}, "c/C": {"Studenti": "5", "Media %": "60", "Deviazione standard %": "10"}}
     rr = statistiche.confronto_parallele(u)["c/A"]
-    assert "non equivalenti" in rr[0] and "solo dati descrittivi" in rr[1], rr
+    assert "non equivalenti" in rr[0] and "omessi per riservatezza" in rr[1] and "60%" not in rr[1], rr
     assert (t6 / ".gitignore").read_text().split() == ["consegne/", "correzioni/"]  # nomi, schede e letture fuori dal repository; statistiche/ no
     assert cartelle.verifica(t6) == [], cartelle.verifica(t6)
 

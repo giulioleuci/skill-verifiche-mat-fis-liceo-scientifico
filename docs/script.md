@@ -28,7 +28,7 @@ Schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e gestione delle car
 
 ### `progetto.py`
 
-Su `versione` usa `--finalita recupero` per escludere le quote ordinarie. Resta obbligatoria la somma 1000 per il registro facoltativo.
+Su `versione` usa `--finalita recupero`: il registro del recupero non si genera (`registro_evidenze.py write` lo rifiuta, [REGOLA-REC-04](../verifiche-mat-fis/references/regole.md)).
 
 Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche-mat-fis/references/progetto.md)).
 
@@ -196,6 +196,10 @@ Usa `scheda_alunno_template.tex`, compila due volte e richiede una pagina A4 per
 
 ## Registro online
 
+### `recupero.py`
+
+`nuovo NN_NOME sigle`, `gruppi`, `verifica`, `esiti`: abbinamento codici anonimi → argomenti in `controlli/gruppi_recupero.ods`, gruppi `REC<n>` con durata proposta (60, 90 o 120 minuti) ed esercizi per argomento, controlli ([REGOLA-REC-01..04](../verifiche-mat-fis/references/regole.md)) e report anonimo degli esiti NR/PR/R per argomento.
+
 ### `registro_online.py`
 
 | Sottocomando | Effetto |
@@ -217,6 +221,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_quiz.py` | Generazione, compilazione PDF, lettura e correzione dei quiz; controlla i punteggi. |
 | `test_correzione.py` | Conversione totale → voto. |
 | `test_statistiche.py` | Cartelle, statistiche, importazione, banca e domande, migrazione. |
+| `test_recupero.py` | Recupero per gruppi: foglio, gruppi, durata, esercizi comuni, esiti. |
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
 | `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazioni `migra --ods` e `migra --glossario`. |

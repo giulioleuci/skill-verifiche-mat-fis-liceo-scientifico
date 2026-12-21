@@ -61,7 +61,7 @@ Intervalli con parentesi e infiniti, limiti, derivate e integrali sono introdott
 
 ## Livelli cognitivi di esercizi e punti
 
-Per i recuperi registra `--finalita recupero`. Usa la griglia NR/PR/R. Se il docente chiede il registro, mantieni 1–50 evidenze positive per 1000 punti. Ometti le quote ordinarie e gli obblighi di accesso. Il prefisso REC da solo non basta.
+Per i recuperi registra `--finalita recupero`. Usa la griglia NR/PR/R per argomento ([REGOLA-REC-01](regole.md#regola-rec-01--esiti-nrprr-e-superamento-per-argomento)); nessun registro delle evidenze ([REGOLA-REC-04](regole.md#regola-rec-04--nessun-registro-del-recupero)). Il prefisso REC da solo non basta.
 
 Il livello cognitivo è distinto dalla difficoltà del calcolo 0–4 e compare in due fasi diverse.
 

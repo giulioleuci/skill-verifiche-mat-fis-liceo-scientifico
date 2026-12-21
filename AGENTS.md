@@ -78,12 +78,13 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `quiz.py`: creazione varianti con foglio risposte a cerchi (`genera`, con `--annullata`, `--minimo` e colonna `Alternative fisse`; non sovrascrive `quiz_chiavi.json`), lettura delle scansioni con risposte proposte e confidenza (`leggi`, rilanciabile: aggiunge solo i file nuovi), editor nel browser (`rivedi`, server locale con `assets/rivedi/`, anche scelta del codice se il QR non si legge) e reportistica statistica (`correggi` con `--revisione-confermata` per scansioni).
     - `statistiche.py`: statistiche comuni (descrittive, difficoltà, discriminazione, affidabilità, segnalazioni), storico (`chiudi`) e report di classe (`report`).
     - `registro_online.py`: `analizza` (CSV anonimo → `analisi.ods` e `insufficienti.ods` con voto medio ≤ 5,75, testi da `testi.json` scritto dall'LLM), `gruppi` (una versione `REC<n>` per gruppo di argomenti), `fonti` (esercizi già assegnati per argomento).
+    - `recupero.py`: `nuovo`, `gruppi`, `verifica`, `esiti` per il recupero per gruppi (foglio ODS codici → argomenti, `REC<n>` di 60/90/120 minuti, esercizi comuni identici, nessun registro, report anonimo NR/PR/R per argomento).
     - `importa.py`: punteggi anonimi del docente (una colonna per alunno) per prove scritte e quiz.
     - `cartelle.py`: schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e cartelle numerate `NN_NOME` (`nuova`, `elenco`, `verifica`, `migra`; `migra DIR --ods [--applica]` rigenera in ODS i vecchi XLSX e li rinomina `_DEPRECATO`, dopo conferma del docente; `migra DIR --approvazioni [--applica]` sposta le approvazioni in `approvazioni.json`; `migra DIR --glossario [--applica]` rinomina `standard` → `base` e `richieste` → `punti` nei JSON); tutti gli script prendono `NN_NOME` (e l'ID versione) e non accettano percorsi liberi. `banca.py`: banca delle domande. `domande_foglio.py` controlla `domande.ods` e lega `anteprima` e `approva` alle impronte del foglio e del PDF prima della stampa.
     - `test_statistiche.py`: test di regressione di cartelle, statistiche, importazione, banca e domande.
     - `omr.py`: geometria del foglio risposte, TikZ e lettura OpenCV (quadrati di riferimento, QR, riempimento dei cerchi).
     - `tabelle.py`: lettura e scrittura dei fogli di calcolo (`Libro`, `Foglio`): ODS con tema scuro, celle unite e riquadri bloccati; i vecchi XLSX si leggono soltanto (formato riconosciuto dal contenuto; se manca un `.ods` si apre l'`.xlsx` o `_DEPRECATO.xlsx` omonimo). Grafici non supportati.
-    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`, `test_regole.py`, `test_schede.py`, `test_brief.py`, `test_scaletta.py`, `test_regole_didattiche.py`, `test_prova_lint.py`, `test_tempi.py`, `test_storico_dati.py`, `test_privacy.py`: test di regressione delle utility.
+    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`, `test_regole.py`, `test_schede.py`, `test_brief.py`, `test_scaletta.py`, `test_regole_didattiche.py`, `test_prova_lint.py`, `test_tempi.py`, `test_storico_dati.py`, `test_privacy.py`, `test_recupero.py`: test di regressione delle utility.
     - `calcoli.py`: `esegui` (script di `calcoli/`, `--versione` per risultati isolati, `risultati_condivisi` esplicito per il file comune), `applica` (`\ris{chiave}` → valori da `risultati.json`), `lint` (numeri senza origine), `ricette`, `costanti`.
     - `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py`: moduli di calcolo (sympy esatto, controlli a due vie) importati dagli script di `calcoli/`; guida in `references/calcoli.md`. `test_calcoli.py`: test di regressione.
   - `requirements.txt`: dipendenze Python (`pyyaml`, `odfpy`, `openpyxl` solo per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`).
@@ -122,6 +123,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
   python3 verifiche-mat-fis/scripts/test_tempi.py
   python3 verifiche-mat-fis/scripts/test_storico_dati.py
   python3 verifiche-mat-fis/scripts/test_privacy.py
+  python3 verifiche-mat-fis/scripts/test_recupero.py
   ```
 - **Rigenerazione degli esempi** (dalla radice, richiede anche `Pillow`, `sympy`, `pdflatex`, `pdftoppm`, `pdfinfo` e, per il PDF adattato, XeLaTeX, fontconfig e OpenDyslexic. `soffice` facoltativo):
   ```bash

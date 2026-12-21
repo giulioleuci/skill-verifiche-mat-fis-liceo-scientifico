@@ -128,8 +128,8 @@ with tempfile.TemporaryDirectory() as tmp:
     with error(ValueError, "L3 deve"):
         registro_evidenze.write(src, dst, "medio")
     progetto.versione(c, "REC1", 90, "Palatino", metadati={"finalita": "recupero"})
-    registro_evidenze.write(src, dst, "medio")
-    progetto.approva(c, "REC1", "registro", "medio", conferma="ok")
+    with error(ValueError, "REGOLA-REC-04"):
+        registro_evidenze.write(src, dst, "medio")  # il registro del recupero non si genera
 
     for ruolo in ("correttore", "svolgimento"):
         tex = cartelle.percorso(c, ruolo, "A")

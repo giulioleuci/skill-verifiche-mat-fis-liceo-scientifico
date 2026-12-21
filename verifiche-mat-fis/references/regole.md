@@ -24,7 +24,23 @@ Un livello, un indicatore o un argomento è sotto l'atteso se la media supera in
 
 ## REGOLA-STA-02 · Confronto fra versioni parallele
 
-Le versioni parallele si confrontano con la dimensione dell'effetto standardizzata (d di Cohen) sulla differenza delle medie: nota da `effetto_nota`, avviso di non equivalenza da `effetto_avviso`. Se una versione ha meno di `n_min_fila` alunni restano solo i dati descrittivi. Con classi di circa 20 alunni il test è debole: la tolleranza è indicativa.
+Le versioni parallele si confrontano con la dimensione dell'effetto standardizzata (d di Cohen) sulla differenza delle medie: nota da `effetto_nota`, avviso di non equivalenza da `effetto_avviso`. Se una versione ha meno di `n_min_statistiche` alunni il confronto non riporta alcun dato (REGOLA-PRI-02). Con classi di circa 20 alunni il test è debole: la tolleranza è indicativa.
+
+## REGOLA-REC-01 · Esiti NR/PR/R e superamento per argomento
+
+**NR** non recuperato; **PR** parzialmente recuperato (voto 5); **R** recuperato (voto 6). Il recupero è superato per argomento, senza soglia complessiva. Il voto lo decide il docente. Per ogni obiettivo minimo da 1 a 3 evidenze minime con descrittori NR/PR/R, ricavate dagli obiettivi minimi delle schede.
+
+## REGOLA-REC-02 · Prove di gruppo
+
+Gli studenti con lo stesso insieme di argomenti formano un gruppo con una prova (`REC1`, `REC2`…) di 60, 90 o 120 minuti, proposta da `recupero.py gruppi` e confermata dal docente, con il margine minimo per classe (REGOLA-TEM-01). Ogni argomento del gruppo ha almeno un esercizio, preferibilmente più di uno; la prova non contiene altri argomenti. Gli esercizi sono simili ma non identici a quelli già assegnati: dati e contesto diversi (REGOLA-STO-03).
+
+## REGOLA-REC-03 · Esercizi comuni fra gruppi
+
+Quando più gruppi condividono un argomento, gli esercizi su quell'argomento sono gli stessi (testo, dati e tempi) in tutte le loro prove; si personalizzano solo gli esercizi sugli argomenti specifici del gruppo.
+
+## REGOLA-REC-04 · Nessun registro del recupero
+
+Per le prove di recupero non si generano registro delle evidenze né correttore a evidenze: la valutazione usa la griglia NR/PR/R per argomento. Il report post-recupero (`recupero.py esiti`) è anonimo e per argomento.
 
 ## REGOLA-PRI-01 · ID neutri per le versioni adattate
 

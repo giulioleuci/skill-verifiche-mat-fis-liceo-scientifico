@@ -241,10 +241,11 @@ def confronto_parallele(unita):
             A, B = unita[a], unita[b]
             n1, n2 = int(A["Studenti"]), int(B["Studenti"])
             m1, m2 = float(A["Media %"]), float(B["Media %"])
-            testa = f"{a.split('/')[-1]} contro {b.split('/')[-1]}: medie {m1:g}% e {m2:g}%"
-            if min(n1, n2) < v["n_min_fila"]:
-                riga = f"{testa}; meno di {v['n_min_fila']} alunni in una versione: solo dati descrittivi."
+            testa = f"{a.split('/')[-1]} contro {b.split('/')[-1]}"
+            if min(n1, n2) < v["n_min_statistiche"]:  # REGOLA-PRI-02: nessuna media di una versione sotto soglia
+                riga = f"{testa}: una versione ha meno di {v['n_min_statistiche']} alunni, dati omessi per riservatezza."
             else:
+                testa += f": medie {m1:g}% e {m2:g}%"
                 d = effetto(m1, float(A["Deviazione standard %"]), n1, m2, float(B["Deviazione standard %"]), n2)
                 if d is None:
                     riga = f"{testa}; deviazione standard nulla: solo dati descrittivi."
