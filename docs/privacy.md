@@ -1,6 +1,6 @@
 # Privacy e uso dell'IA a scuola
 
-La skill tiene conto del **DM MIM n. 215 del 6 novembre 2026** e del relativo Allegato tecnico (parere favorevole del Garante n. 787 del 22 ottobre 2026). Questo documento riassume le regole operative; la fonte vincolante per l'assistente è [cartelle.md §5](../verifiche-mat-fis/references/cartelle.md#5-privacy) e [feedback_elaborati.md §0](../verifiche-mat-fis/references/feedback_elaborati.md#0-divieto-nessun-punteggio-nessun-voto).
+La skill tiene conto del **DM MIM n. 215 del 6 novembre 2026** e del relativo Allegato tecnico (parere favorevole del Garante n. 787 del 22 ottobre 2026). Questo documento riassume le regole operative; la fonte vincolante per l'assistente è [cartelle.md §5](../verifiche-mat-fis/references/cartelle.md#5-privacy) e [feedback_elaborati.md §0](../verifiche-mat-fis/references/feedback_elaborati.md#1-divieto-nessun-punteggio-nessun-voto).
 
 **Principio.** Tutto ciò che l'assistente legge, scrive o riceve in chat è un prompt a un sistema di IA. Nel prompt non entrano dati personali degli studenti.
 

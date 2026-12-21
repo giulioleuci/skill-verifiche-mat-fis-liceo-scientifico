@@ -56,7 +56,7 @@ Per rinominare usa `progetto.py argomento NN_NOME retta_analitica "Retta nel pia
 
 `python scripts/progetto.py confronta NN_NOME ID_PRIMA ID_DOPO` (registri `registro_<ID>.ods`; salva l'esito in `controlli/confronta_<ID_PRIMA>_<ID_DOPO>.txt`) valida entrambi i registri e confronta le evidenze tramite `ID evidenza`, indipendentemente dall'ordine. Se gli ID sono stati rinumerati, il confronto per ID non identifica da solo le azioni corrispondenti: usa la mappa delle revisioni e verifica manualmente i risultati. Restituisce evidenze mantenute, modificate (campi prima/dopo), eliminate e aggiunte; copertura degli argomenti con sigla e nome; pesi per indicatore e argomento nelle due versioni. Le differenze di `Punto/gruppo` sono visibili nelle evidenze modificate.
 
-Legge entrambi i layout del registro (`merged` e `flat`), descritti nel [correttore](registro_evidenze.md#6-registro-ods-prima-del-latex).
+Legge entrambi i layout del registro (`merged` e `flat`), descritti nel [correttore](registro_ods.md#1-registro-ods-prima-del-latex).
 
 Per accorpamenti o separazioni, scrivere `registri/derivazioni_<ID_DOPO>.json` (il confronto lo legge da solo): oggetto con ID del registro successivo come chiavi e liste di ID del registro precedente come valori. Ogni riferimento viene controllato. Conservare questa mappa e la motivazione nelle revisioni di progetto. Rinumera gli ID in ordine di riga dopo inserimenti, eliminazioni o riordini. Registra una mappa completa tra gli ID delle revisioni e le derivazioni, conserva le note sulle azioni corrispondenti e riallinea i riferimenti; un ID può riferirsi ad azioni diverse in revisioni diverse.
 
@@ -80,4 +80,4 @@ Per evidenze comuni a più punti, usare nella colonna `Punto/gruppo` i riferimen
 
 `python scripts/progetto.py copertura NN_NOME ID` (usa `registri/registro_<ID>.ods`) segnala punti privi di valutazione, evidenze senza punto, passaggi mancanti e riferimenti inesistenti. Esce con codice 1 se rileva problemi, 0 se la matrice è coerente. La matrice è uno strumento interno: non inserire ID valutativi nello svolgimento studenti. Controllare a mano che l'elenco dei punti sia completo e che i passaggi indicati spieghino davvero gli aspetti valutati: i collegamenti corretti non verificano il contenuto matematico.
 
-La calibrazione Base facoltativa è descritta nel [correttore](registro_evidenze.md#10-calibrazione-base-facoltativa).
+La calibrazione Base facoltativa è descritta nel [correttore](registro_evidenze.md#7-calibrazione-base-facoltativa).

@@ -1,6 +1,6 @@
 # Generatore di verifiche
 
-Usa §1–2 per progettare, §3 dopo l’approvazione, §4 per revisioni e §5–7 per derivati e recuperi.
+Usa §1–2 per progettare, §3 dopo l’approvazione, §4 per revisioni e §5–6 per versioni e recuperi, [adattate](adattate.md) per le prove adattate.
 
 ## 1. Contesto e parametri
 
@@ -20,7 +20,7 @@ Usa gli argomenti confermati o personalizzati e associa a ciascuno un ID stabile
 
 - **Figure**: indica nella scaletta quelle che fanno parte della consegna e quali informazioni mostrano. Per un problema di realtà valuta se affiancare uno schema o un'illustrazione che renda riconoscibile la situazione. Usa la [guida alle figure](figure.md) per generarle e verificarle.
 
-Salva `scalette/scaletta_<V>.md` con una tabella a struttura fissa, una riga per esercizio e per punto: `ID | Consegna | Obiettivo | Sigla | Livello | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`. La riga di un esercizio con punti non ha tempi. `Livello` ha un solo valore 1, 2 o 3. `Dipendenze` elenca gli ID da cui il punto dipende, con «(dato)» se il risultato è fornito: senza dato il `verifica` avvisa che l'errore si trascina. I tre tempi sono minuti: comprensione e svolgimento obbligatori, controllo facoltativo. Chiudi con «Stima N min. Disponibili D min. Margine M min.». Lancia `progetto.py scaletta verifica NN_NOME V`: errori (exit 1) su tabella, livelli, sigle, dipendenze, somma dei tempi e argomenti confermati nel brief; avvisi su quote dei livelli (REGOLA-LIV-01) e punti senza evidenze. Dopo l'approvazione `progetto.py scaletta scheletro NN_NOME V` scrive `controlli/scheletro_<V>.json`: un'evidenza candidata per punto (id punto ↔ `Esercizio` e `Punto/gruppo` dell'evidenza) da completare con `Max`. Riserva 1A, 2A, 3A al [registro](registro_evidenze.md#2bis-livelli-delle-evidenze). Uno stesso punto può comprendere evidenze di livelli diversi. Usa in scaletta le [diciture concordate](progetto.md#preferenze).
+Salva `scalette/scaletta_<V>.md` con una tabella a struttura fissa, una riga per esercizio e per punto: `ID | Consegna | Obiettivo | Sigla | Livello | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`. La riga di un esercizio con punti non ha tempi. `Livello` ha un solo valore 1, 2 o 3. `Dipendenze` elenca gli ID da cui il punto dipende, con «(dato)» se il risultato è fornito: senza dato il `verifica` avvisa che l'errore si trascina. I tre tempi sono minuti: comprensione e svolgimento obbligatori, controllo facoltativo. Chiudi con «Stima N min. Disponibili D min. Margine M min.». Lancia `progetto.py scaletta verifica NN_NOME V`: errori (exit 1) su tabella, livelli, sigle, dipendenze, somma dei tempi e argomenti confermati nel brief; avvisi su quote dei livelli (REGOLA-LIV-01) e punti senza evidenze. Dopo l'approvazione `progetto.py scaletta scheletro NN_NOME V` scrive `controlli/scheletro_<V>.json`: un'evidenza candidata per punto (id punto ↔ `Esercizio` e `Punto/gruppo` dell'evidenza) da completare con `Max`. Riserva 1A, 2A, 3A al [registro](registro_evidenze.md#3-livelli-delle-evidenze). Uno stesso punto può comprendere evidenze di livelli diversi. Usa in scaletta le [diciture concordate](progetto.md#preferenze).
 
 ### Stima dei tempi
 
@@ -34,7 +34,7 @@ Mostra il file. In chat riporta la revisione, le modifiche e le scelte aperte. S
 
 Deriva il sorgente dal [modello canonico](../assets/modello_verifica.tex), conservando struttura, macro e box delle consegne. Applica [LaTeX](latex.md#regole-comuni), [calcoli a due vie](calcoli.md#1-flusso) e revisione linguistica. Ristima dal testo finale. Registra [traccia e figure](progetto.md#traccia). [Compila](latex.md#compilazione), controlla PDF e testo estratto e consegna entrambi i formati. Registra nel progetto i supporti e i risultati intermedi concordati, anche per il passaggio al correttore.
 
-Per una verifica breve di terza sulla retta puoi usare il [flusso parametrico locale](#verifica-parametrica-sulle-rette) per scaletta, prova, versioni, evidenze e correttore.
+Per una verifica breve di terza sulla retta puoi usare il [flusso parametrico locale](rette_parametriche.md) per scaletta, prova, versioni, evidenze e correttore.
 
 ### Vincoli del documento
 
@@ -50,7 +50,7 @@ Con `rivedi-prova` leggi `stato`, identifica versione e revisione. Riprendi le s
 
 ## 5. Versioni parallele
 
-Chiarisci solo la finalità mancante. Per versioni parallele usa anche dati o contesti isomorfi. Per riduzioni applica §7.
+Chiarisci solo la finalità mancante. Per versioni parallele usa anche dati o contesti isomorfi. Per riduzioni applica [adattate](adattate.md).
 
 **Assenti, anche con adattamenti.** Presumi noti traccia e svolgimento. Estrai per obiettivo conoscenze, abilità, competenze, autonomia, difficoltà e profondità. Parti dalla sintesi senza seguire la sequenza originale. Cambia situazione, informazioni disponibili, incognite e legami fra punti. Scegli contesti familiari. Per esempio, parti dalla ricezione simultanea presso una stazione e ricava il luogo delle posizioni ammissibili.
 
@@ -64,43 +64,6 @@ Rigenera le figure che dipendono da dati o contesto modificati. Confronta le inf
 
 Registra `--finalita recupero`. Esiti NR/PR/R e superamento per argomento: [REGOLA-REC-01](regole.md#regola-rec-01--esiti-nrprr-e-superamento-per-argomento). **Il registro del recupero non si genera mai** ([REGOLA-REC-04](regole.md#regola-rec-04--nessun-registro-del-recupero)): la valutazione usa la griglia NR/PR/R per argomento.
 Seleziona con il docente i nuclei da recuperare e isola i passaggi che rendono osservabili le lacune. Usa la macro canonica `\grigliarecupero` con una `\linearecupero` per argomento; esiti NR/PR/R secondo la griglia del modello. Nessuna griglia di contenuto precompilata nel template. Per gruppi di studenti con argomenti diversi usa `recupero.py`: `nuovo NN_NOME sigle` crea il foglio `controlli/gruppi_recupero.ods` (codici anonimi, una colonna per argomento, «x» = da recuperare); `gruppi` forma `REC1…` e propone durata (60, 90 o 120 minuti) ed esercizi per argomento, che il docente conferma; `verifica` controlla durata, argomenti, esercizi comuni identici e assenza del registro ([REGOLA-REC-02](regole.md#regola-rec-02--prove-di-gruppo), [REC-03](regole.md#regola-rec-03--esercizi-comuni-fra-gruppi)); `esiti` produce il report anonimo per argomento da `controlli/esiti_recupero.ods` (codice, argomento, NR/PR/R, decisi dal docente). Per i recuperi personalizzati da `insufficienti.ods` (una versione per gruppo di argomenti, 90 minuti) vedi [analisi_registro §4](analisi_registro.md#4-recupero-personalizzato).
-
-## 7. Prove adattate
-
-Chiama **prove adattate** le personalizzazioni per BES, inclusi DSA, e per esigenze di tempo. Prima completa revisione e approvazione delle versioni di base; solo dopo approfondisci i bisogni mancanti e proponi le prove adattate dalla rispettiva versione approvata, ereditandone metodi, preferenze, stile, criteri e scelte pertinenti. La loro scaletta richiede una conferma distinta; la versione di base può già essere generato.
-
-- **Meno tempo**: acquisisci la durata effettiva. Ristima l’intera prova secondo §2.
-- **BES, inclusi DSA**: concorda durata, carico, bisogni operativi di lettura, scrittura e calcolo, strumenti e adattamenti indicati dal docente. Non applicare automaticamente la riduzione temporale.
-- **Formulario e mappa**: chiedi esplicitamente se servono un formulario specifico, una mappa concettuale specifica, entrambi o nessuno; concorda contenuto e formato secondo i [supporti](supporti_prova.md#prove-adattate) e attendi la conferma esplicita.
-- **Dislessia dichiarata**: chiedi esplicitamente se usare OpenDyslexic per il testo e attendi la scelta; applicalo solo al testo delle versioni concordate, con font e motore verificati, senza sostituzioni silenziose. Non dedurre diagnosi dal testo né richiedere documentazione personale.
-- **Esigenze combinate**: chiarisci le versioni effettivamente necessarie e la versione di base da cui derivarle, senza sommare automaticamente gli adattamenti.
-
-Conserva sempre argomenti verificati, difficoltà, livelli dei punti e profondità della versione di base; dopo la ricalibrazione a 1000 gli intervalli per livello restano obbligatori: se non si rispettano, segnala il conflitto e concorda la soluzione con il docente, senza ricalibrare in automatico. Preferisci eliminare pochi sottopunti ripetitivi o ridurre lettura, scrittura e calcoli accessori, mantenendo testi e struttura dove possibile. Non rimuovere l’unico punto di un obiettivo. Controlla che i punti rimasti non dipendano da punti eliminati e aggiorna numerazione e rimandi. Se tempo e obiettivi sono incompatibili, segnala il conflitto e concorda una soluzione prima di generare.
-
-La scaletta della prova adattata specifica versione di origine, durata, punti mantenuti/modificati/eliminati, stima e margine, copertura, font e supporti confermati. Conserva la corrispondenza dei punti e degli ID evidenza fra versione di base e derivate nel progetto. Usa `confronta` per verificare punti e pesi e motiva l’equivalenza didattica con il docente: il confronto automatico non la certifica. Quando cambia la versione di base segnala i derivati da riallineare e sottoponi di nuovo soltanto le revisioni sostanziali interessate. Non scrivere diagnosi o motivazioni personali nei file per gli studenti.
-
-## Verifica parametrica sulle rette
-
-`scripts/rette.py` propone una prova di 45 minuti sulla retta nel piano cartesiano. Comprende verifica di appartenenza, intersezione, punto medio ed equazione di una retta. Il docente conferma che questi contenuti sono stati svolti, indica il livello della classe e sceglie la griglia. Il modello prevede la calcolatrice scientifica e richiede la scelta esplicita di omettere supporti aggiuntivi e risultati intermedi. Per altre scelte si applica il flusso ordinario.
-
-Nella radice delle prove, usa la cartella creata da `cartelle.py nuova RETTE --tipo prova`. Nei comandi seguenti sostituisci `scripts/` con il percorso alla skill e `01_RETTE` con il nome effettivo.
-
-```sh
-python3 scripts/rette.py proponi 01_RETTE A --classe medio --griglia nessuna --senza-supporti
-# Dopo aver mostrato e confermato la scaletta, comprensiva delle consegne
-python3 scripts/progetto.py approva 01_RETTE A scaletta --conferma "<parole del docente>"
-python3 scripts/rette.py genera 01_RETTE A
-# Dopo aver mostrato e confermato il registro ODS
-python3 scripts/progetto.py approva 01_RETTE A registro --conferma "<parole del docente>"
-python3 scripts/rette.py correttore 01_RETTE A
-```
-
-- Solo per versioni parallele usa `--base A --seme 12`. Verifica il carico e ristima dalla proposta. I 45 minuti indicano la disponibilità.
-- Per la prova ridotta, proponi `A_TEMPO` con `--base A --ridotta`. La versione prevede 35 minuti disponibili e omette l’ultima verifica di appartenenza, che ripete la prima. Conserva gli ID delle evidenze comuni e ricalibra le quote sui 1000 punti con aritmetica intera. Il docente conferma la durata e l’equivalenza didattica.
-- Per ogni derivata usa il livello e la griglia della versione di base, poi ripeti le approvazioni della singola versione. Approva gli adattamenti dopo versione di base e versioni parallele.
-- `correttore` usa il registro approvato. Aggiungi `--svolgimento` solo su richiesta. Dopo modifiche ai massimi o note da riportare nel documento, ripeti l’approvazione del registro e rilancia lo stesso comando. Se la nota cambia il metodo risolutivo o sono cambiate le azioni valutate, aggiorna la soluzione con il [flusso ordinario](correttore.md).
-
-I risultati esatti da `rette.py` sono in `calcoli/risultati_<V>.json`, separati per versione. I dati scelti sono nel progetto.
 
 ## Sintesi stampabile
 

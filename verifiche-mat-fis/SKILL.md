@@ -13,10 +13,10 @@ Apri soltanto le sezioni della fase corrente. Per gli argomenti leggi la tabella
 
 | Comando | Prima lettura e passaggi successivi |
 |---|---|
-| `nuova-verifica` | [Scaletta e contesto](references/generatore.md#1-contesto-e-parametri), [livelli 1/2/3 di esercizi e punti](references/criteri_disciplinari.md#livelli-cognitivi-di-esercizi-e-punti), scheda e [supporti](references/supporti_prova.md). Dopo la conferma, [generazione](references/generatore.md#3-generazione) e [compilazione](references/latex.md#compilazione). |
-| `versioni` | [Versioni parallele e assenti](references/generatore.md#5-versioni-parallele) o [adattate](references/generatore.md#7-prove-adattate). Riprendi la versione di origine. |
-| `recupero` | [Obiettivi e griglia NR/PR/R](references/generatore.md#6-recupero), poi scaletta e generazione pertinenti. |
-| `prepara-registro` | [Evidenze, pesi e validazione ODS](references/registro_evidenze.md). Sinonimo `correttore`. |
+| `nuova-verifica` | [Scaletta e contesto](references/generatore.md#1-contesto-e-parametri), [livelli 1/2/3 di esercizi e punti](references/criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti), scheda e [supporti](references/supporti_prova.md). Dopo la conferma, [generazione](references/generatore.md#3-generazione) e [compilazione](references/latex.md#compilazione). |
+| `versioni` | [Versioni parallele e assenti](references/generatore.md#5-versioni-parallele) o [adattate](references/adattate.md#prove-adattate). Riprendi la versione di origine. |
+| `recupero` | [Obiettivi, gruppi e griglia NR/PR/R](references/generatore.md#6-recupero) (`recupero.py`), poi scaletta e generazione pertinenti. |
+| `prepara-registro` | [Evidenze e pesi](references/registro_evidenze.md), poi [registro ODS e validazione](references/registro_ods.md). Sinonimo `correttore`. |
 | `genera-correttore` | [Composizione e consegna](references/correttore.md), [soluzione](references/soluzione.md) solo se serve. Sinonimo `rigenera-correttore`. Svolgimento su richiesta. |
 | `rivedi-prova` | [Modifica circoscritta](references/generatore.md#4-revisioni). Prima mostra la proposta. |
 | `preferenze` | [Mostra, riprendi da una prova, ripristina](references/progetto.md#preferenze). |
@@ -52,9 +52,9 @@ Apri soltanto le sezioni della fase corrente. Per gli argomenti leggi la tabella
   ```
   Il quiz ha `domande/ varianti/ stampa/ controlli/ consegne/ correzioni/ statistiche/`.
 - **Approvazioni.** Mostra il file completo da approvare. In chat indica revisione, scelte aperte e modifiche. Genera il TeX della prova dopo l'approvazione esplicita della scaletta e il TeX del correttore dopo quella del registro. Registra la revisione con [progetto.py approva](references/progetto.md#file-di-progetto). Versione di base e versioni parallele precedono le adattate, che richiedono approvazione distinta. Le griglie d'esame si usano su richiesta esplicita.
-- **Evidenze.** Ogni registro ha **1–50 evidenze**, massimi interi positivi e totale 1000. Accorpa se superi 50. Per il recupero usa NR/PR/R e prepara il registro solo su richiesta.
+- **Evidenze.** Ogni registro ha **1–50 evidenze**, massimi interi positivi e totale 1000. Accorpa se superi 50. Per il recupero usa NR/PR/R, senza registro ([REGOLA-REC-04](references/regole.md#regola-rec-04--nessun-registro-del-recupero)).
 - **Calcoli e argomenti.** Verifica i passaggi quantitativi con Python. Nel correttore e nello svolgimento usa [risultati e lint](references/calcoli.md). Usa coppie canoniche o locali confermate. Presenta i supporti [numerati](references/supporti_prova.md) e inserisci quelli confermati.
 - **Figure.** Nei problemi di realtà prevedi una figura quando aiuta a leggere il contesto, interpretare i dati o svolgere la consegna. Per prove, versioni e correttori applica la [guida alle figure](references/figure.md).
 - **Privacy.** Nel contesto usa dati anonimi e codici. Se compare un dato identificativo o personale, fermati e chiedi un input anonimizzato. Il docente oscura i nomi prima della lettura a vista. Gli script locali possono trattare file nominativi secondo le [regole di privacy](references/cartelle.md#5-privacy), senza aprirli o riportarne i contenuti nel contesto.
-- **Valutazione degli elaborati.** L'agente produce solo feedback descrittivo. Punteggi, percentuali, livelli, voti e giudizi sintetici sugli elaborati sono esclusi. I punteggi decisi dal docente e i quiz a risposta univoca passano da software deterministico. I file dei punteggi sono compilati dal docente. Vedi [correzione](references/feedback_elaborati.md#0-divieto-nessun-punteggio-nessun-voto).
+- **Valutazione degli elaborati.** L'agente produce solo feedback descrittivo. Punteggi, percentuali, livelli, voti e giudizi sintetici sugli elaborati sono esclusi. I punteggi decisi dal docente e i quiz a risposta univoca passano da software deterministico. I file dei punteggi sono compilati dal docente. Vedi [correzione](references/feedback_elaborati.md#1-divieto-nessun-punteggio-nessun-voto).
 - **Consegna.** Rivedi la prosa una volta con `humanizer:humanizer` se disponibile, altrimenti manualmente. Usa frasi dirette e conserva dati, unità, formule e criteri. Verifica PDF e testo estratto. In chat indica file, esiti dei controlli, limiti e decisioni aperte.

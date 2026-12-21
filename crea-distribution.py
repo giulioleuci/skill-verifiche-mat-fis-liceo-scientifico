@@ -11,8 +11,8 @@ dist = radice / "distribution"
 
 # gruppi di riferimenti uniti in un solo file di conoscenza (limite di file di GPT e Gem)
 GRUPPI = {
-    "1_generazione_prove.md": ["generatore", "criteri_disciplinari", "supporti_prova", "latex", "figure"],
-    "2_correttore_valutazione.md": ["registro_evidenze", "soluzione", "correttore", "griglia_valutazione", "progetto", "calcoli"],
+    "1_generazione_prove.md": ["generatore", "adattate", "rette_parametriche", "criteri_disciplinari", "criteri_livelli", "criteri_fisica", "supporti_prova", "latex", "figure", "regole", "glossario"],
+    "2_correttore_valutazione.md": ["registro_evidenze", "registro_ods", "soluzione", "correttore", "griglia_valutazione", "progetto", "calcoli"],
     "3_quiz_statistiche_cartelle.md": ["quiz", "quiz_scansioni", "quiz_esiti", "quiz_domande", "statistiche", "cartelle"],
     "4_correzione_registro.md": ["feedback_elaborati", "analisi_registro"],
     "5_schede_matematica.md": [f"schede/matematica_classe{n}" for n in range(1, 6)],

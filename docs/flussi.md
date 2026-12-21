@@ -126,4 +126,4 @@ python3 scripts/rette.py correttore 01_RETTE A            # --svolgimento solo s
 
 - **Versione parallela**. Usa `--base A --seme 12`. Per assenti usa il flusso B, anche in caso di tempo ridotto.
 - **Ridotta**: `rette.py proponi 01_RETTE A_TEMPO --base A --ridotta …` (35 minuti, omette l'ultima verifica di appartenenza, quote ricalibrate a 1000).
-- Dopo modifiche ai massimi o alle note del registro, ripeti l'approvazione del registro e rilancia `rette.py correttore`. Se la nota cambia il metodo risolutivo, aggiorna la soluzione con il [flusso ordinario](../verifiche-mat-fis/references/correttore.md#8-generazione-e-consegna).
+- Dopo modifiche ai massimi o alle note del registro, ripeti l'approvazione del registro e rilancia `rette.py correttore`. Se la nota cambia il metodo risolutivo, aggiorna la soluzione con il [flusso ordinario](../verifiche-mat-fis/references/correttore.md#1-generazione-e-consegna).

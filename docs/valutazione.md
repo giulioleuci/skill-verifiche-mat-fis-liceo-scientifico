@@ -50,7 +50,7 @@ Due fasi distinte:
 | 2 | Problemi complessi in situazioni note (riuscita attesa 80%). |
 | 3 | Problemi complessi in situazioni nuove (riuscita attesa 20%). |
 
-Le percentuali tarano le statistiche e non assegnano il livello. Tabella del livello di default per tipo di azione e regole sull'evidenza: [criteri](../verifiche-mat-fis/references/criteri_disciplinari.md#livelli-cognitivi-di-esercizi-e-punti).
+Le percentuali tarano le statistiche e non assegnano il livello. Tabella del livello di default per tipo di azione e regole sull'evidenza: [criteri](../verifiche-mat-fis/references/criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti).
 
 **Pesi per livello della classe** (bersagli sulla scaletta; sommando `N` e `NA` valgono anche per il registro):
 
@@ -108,4 +108,4 @@ Dettagli in [quiz.md](../verifiche-mat-fis/references/quiz.md).
 
 ## 8. Difficoltà del calcolo
 
-Scala 0–4 per argomento e anno (0 = non utilizzabile perché non noto; 1 banale; 2 facile; 3 richiede attenzione; 4 difficile), tabella in [criteri_disciplinari.md](../verifiche-mat-fis/references/criteri_disciplinari.md#difficoltà-del-calcolo-risolutivo). A difficoltà 1–2 il calcolo pesa poco e ANA può pesare quanto SVI o più; a 3 SVI pesa più della sola traduzione; a 4 riceve il peso maggiore. È distinta dal livello 1/2/3 della richiesta.
+Scala 0–4 per argomento e anno (0 = non utilizzabile perché non noto; 1 banale; 2 facile; 3 richiede attenzione; 4 difficile), tabella in [criteri_disciplinari.md](../verifiche-mat-fis/references/criteri_livelli.md#difficoltà-del-calcolo-risolutivo). A difficoltà 1–2 il calcolo pesa poco e ANA può pesare quanto SVI o più; a 3 SVI pesa più della sola traduzione; a 4 riceve il peso maggiore. È distinta dal livello 1/2/3 della richiesta.

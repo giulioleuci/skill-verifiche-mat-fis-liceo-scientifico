@@ -2,7 +2,7 @@
 
 Applica la [tabella privacy](cartelle.md#5-privacy) prima di aprire file.
 
-## 4. Lettura dei fogli risposte scansionati (facoltativa)
+## 1. Lettura dei fogli risposte scansionati (facoltativa)
 
 Se il docente fornisce le scansioni o le foto dei fogli risposte (anche i PDF fronte-retro interi: i fogli sono riconosciuti dai quadrati agli angoli), le risposte si leggono con software libero (OpenCV, poppler) e non a occhio. Altrimenti `risposte_studenti.ods` lo compila il docente (§5).
 

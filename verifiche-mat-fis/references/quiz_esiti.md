@@ -4,7 +4,7 @@ Applica la [tabella privacy](cartelle.md#5-privacy) prima di aprire file.
 
 Con ODS compilato procedi direttamente. Con scansioni attendi prima la [revisione locale del docente](quiz_scansioni.md).
 
-## 5. Correzione e statistiche
+## 1. Correzione e statistiche
 
 Il docente compila `correzioni/risposte_studenti.ods`. Per le scansioni usa `--risposte NN_NOME/correzioni/risposte_scansioni.ods --revisione-confermata` dopo la revisione. Entrambi i file contengono `ID` (anonimo, deciso dal docente), `Nome` (facoltativa), `Codice` (quello sul foglio) e una colonna per domanda (1, 2, ...) con la lettera segnata. Cella vuota = non data; `*` = annullata (non data, punti `--annullata`); più lettere valide (`AB`, due cerchi anneriti) valgono `*`. Poi:
 
@@ -23,6 +23,6 @@ Lo script si ferma se un ID è duplicato o un codice è sconosciuto, e avvisa se
 
 Quiz già corretti con altri strumenti: `importa-punteggi` ([statistiche](statistiche.md#2-importa-punteggi)). Le domande si scrivono con `quiz-domande` ([quiz_domande](quiz_domande.md)).
 
-## 6. Verifica
+## 2. Verifica
 
 `python scripts/test_quiz.py` esegue generazione, compilazione PDF e correzione su dati di prova e controlla i punteggi.

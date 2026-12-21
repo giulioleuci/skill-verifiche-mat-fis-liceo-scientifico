@@ -33,11 +33,11 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
 - `verifiche-mat-fis/`: sorgente unica e modificabile della skill.
   - `SKILL.md`: punto di ingresso della skill, vincoli operativi, flussi e tabella comandi per l'agente.
   - `references/`: guide operative e criteri disciplinari:
-    - `criteri_disciplinari.md`: macro-aree, pesi per anno, livelli cognitivi (1/2/3) e relative soglie.
+    - `criteri_disciplinari.md`: criteri comuni, confini degli indicatori, progressione e notazioni; `criteri_livelli.md`: livelli cognitivi (1/2/3), pesi per anno e difficoltà del calcolo 0–4; `criteri_fisica.md`: riferimenti di fisica e laboratorio.
     - `griglia_valutazione.md`: indicatori ANA/SVI/ARG/COM con fasce di livello e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista (ANA/IND/SVI/ARG, ANA/SVI/DAT/ARG) su 1000.
-    - `generatore.md`: flusso di generazione prove, scaletta, versioni e recuperi.
+    - `generatore.md`: flusso di generazione prove, scaletta, versioni e recuperi; `adattate.md`: prove adattate; `rette_parametriche.md`: verifica parametrica sulle rette.
     - `cartelle.md`: schema unico dei percorsi (non-quiz e quiz) di ogni cartella numerata `NN_NOME`, tabelle comando → cartella e privacy; `statistiche.md`: statistiche, importazione, storico, report; `quiz_domande.md`: intervista per `domande.ods` e banca.
-    - `registro_evidenze.md` per evidenze e controlli ODS, `soluzione.md` per i passaggi strutturati, `correttore.md` per composizione e consegna.
+    - `registro_evidenze.md` per evidenze, pesi e livelli, `registro_ods.md` per il registro ODS e i controlli, `soluzione.md` per i passaggi strutturati, `correttore.md` per composizione e consegna.
     - `analisi_registro.md`: analisi per alunno del CSV di un registro online (`_registro/<CM>/`, forza, debolezza, consigli, argomenti da recuperare, insufficienti) e recuperi personalizzati di 90 minuti.
     - `progetto.md`: ciclo di vita del progetto, tracciamento versioni e matrici di copertura.
     - `calcoli.md`: flusso `calcoli/` → `risultati.json` → `\ris{chiave}`, moduli e regole.
@@ -45,6 +45,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `feedback_elaborati.md`: feedback sugli elaborati scansionati, schede qualitative per alunno e fascicolo; nessun punteggio né voto assegnato dall'agente.
     - `quiz.md` per preparazione e stampa, `quiz_scansioni.md` per letture e revisione locale, `quiz_esiti.md` per correzione e distrattori.
     - `verbi_comando.json`: glossario aperto dei verbi di comando (verbo, output atteso, indicatore tipico), controllato da `prova_lint.py` come avviso.
+    - `indice.md`: indice generato comando → sezioni da leggere → token (`scripts/riferimenti.py indice`); ogni file di riferimento resta sotto 4.000 token (`regole.md`, generato, escluso).
     - `glossario.md`: termini canonici (esercizio, punto, domanda, livello cognitivo, versione + aggettivo) e sinonimi vietati; `scripts/glossario.py` li controlla.
     - `brief.json`: parametri del brief (tipo, valori, default, stato obbligatorio/da_chiedere/non_chiedere) e approvazioni; `decisioni.md` è la tabella generata da `scripts/brief.py genera`.
     - `regole.json`: fonte unica dei valori e delle regole (ID `REGOLA-<AREA>-NN`); `regole.md` è generato da `scripts/regole.py genera`. Gli altri riferimenti richiamano le regole per ID.
@@ -64,6 +65,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `regole_didattiche.py`: regole didattiche di `registro_evidenze.py check` (errori e avvisi in JSON); i tetti per argomento stanno in `vincoli_argomento` degli YAML delle schede.
     - `prova_lint.py`: lint del TeX di prova, correttore e svolgimento (notazioni per anno, virgola decimale, prova anonima), eseguito da `compila.py`.
     - `storico_dati.py`: storico dei dati usati per anno scolastico (`_storico/dati_usati.json`), controllo delle prove per assenti, tabella obiettivo → punto originale → punto derivato.
+    - `riferimenti.py`: verifica link e ancore dei `.md`, limite di 4.000 token per file di riferimento e generazione di `references/indice.md`.
     - `tempi.py` e `references/tempi_standard.json`: stima dei minuti per profilo di classe, margine minimo, fattore di tempo delle versioni ridotte o adattate (anche `progetto.py tempi …`).
     - `scaletta.py`: scaletta a tabella fissa (`ID | Consegna | Obiettivo | Sigla | Livello | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`): `verifica` (errori, avvisi) e `scheletro` delle evidenze (anche `progetto.py scaletta …`).
     - `regole.py`: legge `regole.json` (`valori()`) e genera/verifica `regole.md`.
@@ -85,7 +87,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `test_statistiche.py`: test di regressione di cartelle, statistiche, importazione, banca e domande.
     - `omr.py`: geometria del foglio risposte, TikZ e lettura OpenCV (quadrati di riferimento, QR, riempimento dei cerchi).
     - `tabelle.py`: lettura e scrittura dei fogli di calcolo (`Libro`, `Foglio`): ODS con tema scuro, celle unite e riquadri bloccati; i vecchi XLSX si leggono soltanto (formato riconosciuto dal contenuto; se manca un `.ods` si apre l'`.xlsx` o `_DEPRECATO.xlsx` omonimo). Grafici non supportati.
-    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`, `test_regole.py`, `test_schede.py`, `test_brief.py`, `test_scaletta.py`, `test_regole_didattiche.py`, `test_prova_lint.py`, `test_tempi.py`, `test_storico_dati.py`, `test_privacy.py`, `test_recupero.py`, `test_correttore.py`: test di regressione delle utility.
+    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`, `test_regole.py`, `test_schede.py`, `test_brief.py`, `test_scaletta.py`, `test_regole_didattiche.py`, `test_prova_lint.py`, `test_tempi.py`, `test_storico_dati.py`, `test_privacy.py`, `test_recupero.py`, `test_correttore.py`, `test_riferimenti.py`: test di regressione delle utility.
     - `calcoli.py`: `esegui` (script di `calcoli/`, `--versione` per risultati isolati, `risultati_condivisi` esplicito per il file comune), `applica` (`\ris{chiave}` → valori da `risultati.json`), `lint` (numeri senza origine), `ricette`, `costanti`.
     - `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py`: moduli di calcolo (sympy esatto, controlli a due vie) importati dagli script di `calcoli/`; guida in `references/calcoli.md`. `test_calcoli.py`: test di regressione.
   - `requirements.txt`: dipendenze Python (`pyyaml`, `odfpy`, `openpyxl` solo per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`).
@@ -126,6 +128,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
   python3 verifiche-mat-fis/scripts/test_privacy.py
   python3 verifiche-mat-fis/scripts/test_recupero.py
   python3 verifiche-mat-fis/scripts/test_correttore.py
+  python3 verifiche-mat-fis/scripts/test_riferimenti.py
   ```
 - **Rigenerazione degli esempi** (dalla radice, richiede anche `Pillow`, `sympy`, `pdflatex`, `pdftoppm`, `pdfinfo` e, per il PDF adattato, XeLaTeX, fontconfig e OpenDyslexic. `soffice` facoltativo):
   ```bash

@@ -85,7 +85,7 @@ Generazione, formattazione scura (`#1C1C1C`), validazione e aggiornamento del re
 | `check NN_NOME V --classe …` | Valida schema, campi, totale 1000, 1–50 evidenze, livelli, quote e regole didattiche (errori e avvisi in JSON, exit 1 con errori); stampa i riepiloghi per esercizio, indicatore, sigla e livello. |
 | `update NN_NOME V --classe … [--nota E05=E07]` | Se cambia una riga annotata, mostra le azioni e chiede la destinazione. Mantiene il file finché il docente decide. |
 
-Trova i [campi ODS](../verifiche-mat-fis/references/registro_evidenze.md#6-registro-ods-prima-del-latex) per intestazione, in entrambi i layout. Usa sigle canoniche o locali confermate.
+Trova i [campi ODS](../verifiche-mat-fis/references/registro_ods.md#1-registro-ods-prima-del-latex) per intestazione, in entrambi i layout. Usa sigle canoniche o locali confermate.
 
 ### `correttore.py`
 
@@ -196,6 +196,10 @@ Usa `scheda_alunno_template.tex`, compila due volte e richiede una pagina A4 per
 
 ## Registro online
 
+### `riferimenti.py`
+
+`verifica` controlla link e ancore dei `.md` (skill, docs, README) e il limite di 4.000 token per file di riferimento (`regole.md`, generato, escluso); `indice` scrive `references/indice.md` (comando → sezioni da leggere → token). Dopo ogni modifica ai riferimenti o alla tabella dei comandi di `SKILL.md` rigenera l'indice.
+
 ### `recupero.py`
 
 `nuovo NN_NOME sigle`, `gruppi`, `verifica`, `esiti`: abbinamento codici anonimi → argomenti in `controlli/gruppi_recupero.ods`, gruppi `REC<n>` con durata proposta (60, 90 o 120 minuti) ed esercizi per argomento, controlli ([REGOLA-REC-01..04](../verifiche-mat-fis/references/regole.md)) e report anonimo degli esiti NR/PR/R per argomento.
@@ -222,6 +226,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_correzione.py` | Conversione totale → voto. |
 | `test_statistiche.py` | Cartelle, statistiche, importazione, banca e domande, migrazione. |
 | `test_correttore.py` | Soluzione del correttore: alternative verificate, dipendenze, errori tipici. |
+| `test_riferimenti.py` | Link e ancore dei `.md`, limite di token, indice dei riferimenti aggiornato. |
 | `test_recupero.py` | Recupero per gruppi: foglio, gruppi, durata, esercizi comuni, esiti. |
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |

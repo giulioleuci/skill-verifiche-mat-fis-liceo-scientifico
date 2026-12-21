@@ -10,7 +10,7 @@ Un termine, un significato. Nei riferimenti, nelle guide, nei documenti generati
 | **punto** | Sotto-parte di un esercizio (a, b, c). | richiesta, quesito, item, sottopunto |
 | **domanda** | Unità di un quiz a scelta multipla. | item, quesito |
 | **punti** (punteggio) | Peso in punti di un esercizio, di un punto o di una evidenza. | — |
-| **livello cognitivo** | 1, 2, 3 di esercizi, punti ed evidenze (con A di accesso): vedi [criteri](criteri_disciplinari.md#livelli-cognitivi-di-esercizi-e-punti). | difficoltà, livello di difficoltà |
+| **livello cognitivo** | 1, 2, 3 di esercizi, punti ed evidenze (con A di accesso): vedi [criteri](criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti). | difficoltà, livello di difficoltà |
 | **difficoltà di calcolo** | 0–4 del calcolo risolutivo ([criteri](criteri_disciplinari.md)). | livello |
 | **difficoltà misurata** | Nei quiz e nelle statistiche: 1 − quota di risposte corrette. | difficoltà attesa |
 | **versione** | Ogni testo della prova, con un ID (`A`, `B`, `ASS`, `REC`…). Si qualifica con un aggettivo. | fila, variante (nelle prove) |

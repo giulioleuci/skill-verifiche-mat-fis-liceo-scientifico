@@ -119,7 +119,7 @@ Sinonimo accettato `correttore`.
 
 **Output.** `correttori/correttore_<V>.tex/.pdf`, `correttori/svolgimento_<V>.tex/.pdf`, `registri/copertura_<V>.json` (con lo svolgimento).
 
-**Guida.** [correttore.md §8](../verifiche-mat-fis/references/correttore.md#8-generazione-e-consegna).
+**Guida.** [correttore.md §8](../verifiche-mat-fis/references/correttore.md#1-generazione-e-consegna).
 
 ---
 
