@@ -1,0 +1,77 @@
+{
+  "pendenti": [
+    {
+      "id": "livello_classe",
+      "domanda": "Livello della classe?",
+      "tipo": "scelta",
+      "stato": "obbligatorio",
+      "valori": [
+        "basso",
+        "medio",
+        "alto"
+      ]
+    },
+    {
+      "id": "programma_svolto",
+      "domanda": "Quale programma dell'anno è già stato svolto?",
+      "tipo": "testo",
+      "stato": "obbligatorio"
+    },
+    {
+      "id": "durata_minuti",
+      "domanda": "Durata effettiva della prova, in minuti?",
+      "tipo": "intero",
+      "stato": "obbligatorio"
+    },
+    {
+      "id": "argomenti",
+      "domanda": "Quali argomenti confermi, aggiungi o togli rispetto alla scheda?",
+      "tipo": "testo",
+      "stato": "da_chiedere"
+    },
+    {
+      "id": "struttura",
+      "domanda": "Struttura e tipo di punti?",
+      "tipo": "testo",
+      "stato": "da_chiedere"
+    },
+    {
+      "id": "griglia",
+      "domanda": "Griglia in calce?",
+      "tipo": "scelta",
+      "stato": "da_chiedere",
+      "valori": [
+        "competenze",
+        "recupero",
+        "nessuna"
+      ]
+    },
+    {
+      "id": "prove_adattate",
+      "domanda": "Serviranno prove adattate (tempo ridotto, BES, DSA)?",
+      "tipo": "scelta",
+      "stato": "da_chiedere",
+      "valori": [
+        "si",
+        "no"
+      ]
+    }
+  ],
+  "valori": {
+    "livello_classe": null,
+    "programma_svolto": null,
+    "durata_minuti": null,
+    "argomenti": null,
+    "struttura": null,
+    "griglia": null,
+    "prove_adattate": null,
+    "granularita": "alta",
+    "risultati_intermedi": "no",
+    "strumenti": "calcolatrice scientifica",
+    "arg": "globale",
+    "com": "con gli esercizi",
+    "livelli_osservabili": "no",
+    "svolgimento_studenti": "no",
+    "calibrazione_soglia": "no"
+  }
+}

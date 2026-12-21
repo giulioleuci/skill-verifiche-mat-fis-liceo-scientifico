@@ -20,7 +20,7 @@ Usa gli argomenti confermati o personalizzati e associa a ciascuno un ID stabile
 
 - **Figure**: indica nella scaletta quelle che fanno parte della consegna e quali informazioni mostrano. Per un problema di realtà valuta se affiancare uno schema o un'illustrazione che renda riconoscibile la situazione. Usa la [guida alle figure](figure.md) per generarle e verificarle.
 
-Salva `scalette/scaletta_<V>.md`. Per ogni esercizio e punto indica consegna in linguaggio naturale, obiettivo, sigla, livello cognitivo e una sola colonna `Livello` con un solo valore 1, 2 o 3. Riporta dipendenze, figure, supporti, tempi e quote per livello. Riserva 1A, 2A, 3A al [registro](registro_evidenze.md#2bis-livelli-delle-evidenze). Uno stesso punto può comprendere evidenze di livelli diversi. Usa in scaletta le [diciture concordate](progetto.md#preferenze).
+Salva `scalette/scaletta_<V>.md`. Per ogni esercizio e punto indica consegna in linguaggio naturale, obiettivo, sigla e una sola colonna `Livello` con un solo valore 1, 2 o 3. Riporta dipendenze, figure, supporti, tempi e quote per livello. Riserva 1A, 2A, 3A al [registro](registro_evidenze.md#2bis-livelli-delle-evidenze). Uno stesso punto può comprendere evidenze di livelli diversi. Usa in scaletta le [diciture concordate](progetto.md#preferenze).
 
 ### Stima dei tempi
 
@@ -88,10 +88,10 @@ Nella radice delle prove, usa la cartella creata da `cartelle.py nuova RETTE --t
 ```sh
 python3 scripts/rette.py proponi 01_RETTE A --classe medio --griglia nessuna --senza-supporti
 # Dopo aver mostrato e confermato la scaletta, comprensiva delle consegne
-python3 scripts/progetto.py approva 01_RETTE A scaletta
+python3 scripts/progetto.py approva 01_RETTE A scaletta --conferma "<parole del docente>"
 python3 scripts/rette.py genera 01_RETTE A
 # Dopo aver mostrato e confermato il registro ODS
-python3 scripts/progetto.py approva 01_RETTE A registro
+python3 scripts/progetto.py approva 01_RETTE A registro --conferma "<parole del docente>"
 python3 scripts/rette.py correttore 01_RETTE A
 ```
 

@@ -1,0 +1,23 @@
+{
+  "REC": {
+    "scaletta": {
+      "revisione": {
+        "sha256": "b01d56d799197fbc40c5d1d5e94afbee8f832e276660042b990aab115ebe2469",
+        "contesto": "1a533db94da372387874f313601acdc45ccc9ee1d62bc6a557251c642ec88606"
+      },
+      "data": "2026-12-21",
+      "esito": "approvato",
+      "conferma": "Approvata dal docente (esempio)"
+    },
+    "registro": {
+      "revisione": {
+        "sha256": "3221ccd9c03f583b81ac51802084acea06a80e338ec6ed6b127dba2371ad75f3",
+        "contesto": "ec52f126a1f4e665ae025fb7e9ecfd86a4d45c0e6228dc227e4b47de949d0a75"
+      },
+      "data": "2026-12-21",
+      "esito": "approvato",
+      "conferma": "Approvata dal docente (esempio)",
+      "classe": "medio"
+    }
+  }
+}

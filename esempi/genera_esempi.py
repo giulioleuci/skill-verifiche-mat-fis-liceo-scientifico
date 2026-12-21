@@ -49,6 +49,8 @@ def registro(*args, out=None):
 
 
 def progetto(*args, out=None, ok=(0,)):
+    if args[0] == "approva" and "--delega" not in args:  # il docente (simulato) conferma a parole la revisione
+        args += ("--conferma", "Approvata dal docente (esempio)")
     return script("progetto.py", *args, out=out, ok=ok)
 
 
@@ -72,7 +74,7 @@ def nota(ods):
 def soluzione(c, sorgente, *opzioni):
     dati = json.loads((c / "progetto.json").read_text(encoding="utf-8"))
     contenuto = json.loads((QUI / "generatori" / sorgente).read_text(encoding="utf-8"))
-    revisione = dati["versioni"]["A"]["approvazioni"]["registro"]["revisione"]
+    revisione = json.loads((c / "approvazioni.json").read_text(encoding="utf-8"))["A"]["registro"]["revisione"]
     (c / "correttori/soluzione_A.json").write_text(
         json.dumps({"revisione_registro": revisione, **contenuto}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     script("compila.py", "correttore", c, "A", "--classe", "medio", *opzioni)
@@ -152,7 +154,8 @@ Autonomia invariata, scelta del metodo senza suggerimenti. Nessuna piantina da r
 - A2, parametro. In 4 confutare il caso singolare prima di usare le pendenze.
 Stesse applicazioni, controllo indipendente e discussione dei casi limite. Carico simile, con una lettura in più."""
     scaletta(E1, "ASS", 100, domande, note)
-    progetto("approva", E1, "ASS", "scaletta")
+    progetto("approva", E1, "ASS", "scaletta", "--delega", "Approva tu la scaletta per assenti, mi fido (esempio di delega)")
+    assert "delega" in (E1 / "approvazioni.json").read_text(encoding="utf-8")
     base = (E1 / "prove/prova_A.tex").read_text()
     corpo = [r"\question " + domande[0][2], r"\question " + domande[1][2], r"\begin{parts}",
              *(r"\part " + p[2] for p in domande[2:5]), r"\end{parts}", *(r"\question " + p[2] for p in domande[5:])]
@@ -200,6 +203,12 @@ def es01():
         f.unlink()
     shutil.copy(r / "evidenze_A.json", r / "evidenze_A_FLAT.json")  # lo stesso contenuto in layout flat
     script("calcoli.py", "esegui", E1)  # calcoli/esito.txt e calcoli/risultati.json
+    # brief: decisioni pendenti (exit 3), risposte del docente, nessuna decisione pendente
+    progetto("brief", "nuova", E1)
+    progetto("brief", "verifica", E1, out=k / "brief_pendenti.json", ok=(3,))
+    progetto("brief", "imposta", E1, "livello_classe=medio", "programma_svolto=Retta nel piano e fasci", "durata_minuti=100", "argomenti=retta_analitica, distanza_punto_retta, fasci_rette",
+             "struttura=Un problema in 4 punti e 3 punti singoli", "griglia=nessuna", "prove_adattate=si")
+    progetto("brief", "verifica", E1, out=k / "brief_verifica.json")
     scalette_rette()
     # versione A: prima revisione (A_REV1), poi modifica del docente (nota + massimi) con `update`
     registro("write", E1, "A_REV1", "--classe", "medio")
@@ -404,6 +413,22 @@ def migrazione_ods():
         (RADICE / "_sintesi/migrazione_ods.txt").write_text(elenco.replace(f"{t}/", "") + "(applicato con --applica dopo la conferma del docente: registro_A.ods riletto identico)\n", encoding="utf-8")
 
 
+def migrazione_approvazioni():
+    """`cartelle.py migra --approvazioni` su una copia di 01 con le approvazioni nel vecchio posto (progetto.json)."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        c = Path(t) / "01_VERIFICA_RETTE"
+        c.mkdir()
+        dati = json.loads((E1 / "progetto.json").read_text(encoding="utf-8"))
+        for v, voci in json.loads((E1 / "approvazioni.json").read_text(encoding="utf-8")).items():
+            dati["versioni"][v]["approvazioni"] = voci
+        (c / "progetto.json").write_text(json.dumps(dati), encoding="utf-8")
+        elenco = run(PY, SCRIPTS / "cartelle.py", "migra", c, "--approvazioni").stdout
+        run(PY, SCRIPTS / "cartelle.py", "migra", c, "--approvazioni", "--applica")
+        assert json.loads((c / "approvazioni.json").read_text(encoding="utf-8")).keys() == json.loads((E1 / "approvazioni.json").read_text(encoding="utf-8")).keys()
+        (RADICE / "_sintesi/migrazione_approvazioni.txt").write_text(elenco + "(applicato con --applica: approvazioni.json riletto con le stesse versioni)\n", encoding="utf-8")
+
+
 def altri():
     run(PY, QUI / "generatori/genera_esami.py")
     run(PY, QUI / "generatori/genera_quiz.py")
@@ -416,6 +441,7 @@ def altri():
     for path in RADICE.glob("*/scalette/scaletta_*.md"):
         controlla_livello(path)
     migrazione_ods()
+    migrazione_approvazioni()
     print("schema delle cartelle: ok")
 
 
@@ -441,8 +467,9 @@ if __name__ == "__main__":
             dati = json.loads(progetto_json.read_text())
             if dati["tipo"] == "prova" and dati["origine"] == "generata":
                 dati.pop("tracce", None)
+                (c / "approvazioni.json").unlink(missing_ok=True)
                 for v in dati["versioni"].values():
-                    v.pop("approvazioni", None)
+                    v.pop("approvazioni", None)  # progetti committati prima di approvazioni.json
                 progetto_json.write_text(json.dumps(dati, ensure_ascii=False, indent=2) + "\n")
     for f in (es01, es02, es03, es04, es_registro, es_rette_parametriche, altri, copertura_comandi):
         f(); print(f.__name__, "ok")

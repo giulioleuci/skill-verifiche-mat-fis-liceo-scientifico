@@ -1,0 +1,20 @@
+{
+  "pendenti": [],
+  "valori": {
+    "livello_classe": "medio",
+    "programma_svolto": "Retta nel piano e fasci",
+    "durata_minuti": 100,
+    "argomenti": "retta_analitica, distanza_punto_retta, fasci_rette",
+    "struttura": "Un problema in 4 punti e 3 punti singoli",
+    "griglia": "nessuna",
+    "prove_adattate": "si",
+    "granularita": "alta",
+    "risultati_intermedi": "no",
+    "strumenti": "calcolatrice scientifica",
+    "arg": "globale",
+    "com": "con gli esercizi",
+    "livelli_osservabili": "no",
+    "svolgimento_studenti": "no",
+    "calibrazione_soglia": "no"
+  }
+}

@@ -99,7 +99,7 @@ Dalla radice della skill (richiede `odfpy`):
 
 Se cambiano esercizio, punto, indicatore, argomento o descrizione di una riga annotata, mostra prima e dopo. Proponi la destinazione da `derivazioni_<V>.json`. Lascia intatto ODS. Dopo decisione esplicita ripeti `update` con `--nota E05=E07` per ogni spostamento. Controlla la corrispondenza.
 
-Mostra il file validato. Dopo consenso esplicito esegui `progetto.py approva NN_NOME V registro --classe medio` con il livello dichiarato. Gli avvisi sul bersaglio consentono di proseguire. Errori di schema, massimi, totale o quote obbligatorie bloccano. Correggi e chiedi conferma della revisione. Per la sola composizione passa a [genera-correttore](correttore.md).
+Mostra il file validato. Dopo consenso esplicito esegui `progetto.py approva NN_NOME V registro --classe medio --conferma "<parole del docente>"` con il livello dichiarato. Gli avvisi sul bersaglio consentono di proseguire. Errori di schema, massimi, totale o quote obbligatorie bloccano. Correggi e chiedi conferma della revisione. Per la sola composizione passa a [genera-correttore](correttore.md).
 
 Chiedi nello stesso turno se mostrare i livelli osservabili nel correttore. Registralo per versione. Includili solo su richiesta. Mantieni i criteri interni.
 

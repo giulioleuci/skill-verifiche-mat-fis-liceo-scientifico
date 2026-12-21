@@ -19,14 +19,14 @@ ID versione `<V>`: maiuscole, cifre e underscore. `A`, `B` (file), `ASS` (assent
 
 ```
 NN_NOME/
-  progetto.json  .gitignore
+  progetto.json  approvazioni.json  .gitignore
   scalette/    scaletta_<V>.md
   prove/       prova_<V>.tex|pdf
   registri/    registro_<V>.ods  evidenze_<V>.json  derivazioni_<V>.json  copertura_<V>.json
   correttori/  soluzione_<V>.json  correttore_<V>.tex|pdf  svolgimento_<V>.tex|pdf
   calcoli/     verifica_calcoli_<V>.py  esito*.txt  risultati_<V>.json (risultati.json se condivisi)  (laboratorio: dati e analisi)
                figure/  sorgenti e file da includere nei documenti, se presenti
-  controlli/   check_<V>.txt  lint_<V>.txt  ricette_<V>.txt  confronta_<V1>_<V2>.txt  stato.txt  testo_<V>.txt  chiusura.txt
+  controlli/   brief.ods  check_<V>.txt  lint_<V>.txt  ricette_<V>.txt  confronta_<V1>_<V2>.txt  stato.txt  testo_<V>.txt  chiusura.txt
   consegne/<V>/        S01.pdf o cartella S01/                          (codici, nomi oscurati)
   correzioni/<V>/      correzioni.json (argomento, classe, data)  feedback.json  schede/S01.pdf  fascicolo/  note_feedback_elaborati.md
                        (feedback senza punteggi né voti, solo codici)
@@ -35,7 +35,7 @@ NN_NOME/
 
 - Le prove importate hanno solo `registri/`, `controlli/`, `consegne/`, `correzioni/`, `statistiche/`.
 - Il suffisso `_<V>` identifica la versione in ogni file; il prefisso è il ruolo. Niente `registro.ods` o `correttore.tex` senza suffisso.
-- `progetto.json` registra versioni, preferenze, approvazioni e [impronte dei sorgenti](progetto.md#traccia).
+- `progetto.json` registra versioni, preferenze e [impronte dei sorgenti](progetto.md#traccia); `approvazioni.json` le approvazioni; `controlli/brief.ods` il brief della prova.
 - Compila in una cartella temporanea: in `prove/` e `correttori/` restano solo `.tex` e `.pdf` (niente `.aux`, `.log`, `.out`). Il testo estratto del PDF va in `controlli/testo_<V>.txt`.
 - `fascicolo/` contiene `Schede_complete.pdf` e `Schede_complete_fronteretro.pdf`.
 - `consegne/<V>/punteggi.ods` (facoltativo) è il file dei punteggi che il docente compila da sé: registro più una colonna per alunno ([statistiche §2](statistiche.md#2-importa-punteggi)).

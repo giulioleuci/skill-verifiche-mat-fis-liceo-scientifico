@@ -9,22 +9,7 @@
     "A": {
       "durata_minuti": 120,
       "font": "Palatino",
-      "fase": "correttore generato",
-      "approvazioni": {
-        "scaletta": {
-          "revisione": {
-            "sha256": "01d170f5299e9e3417d6d6324b5f15c678abcbaabc766d6b849c56eebb8374dc",
-            "contesto": "6c1776baf3cd02ea2ea19401eb43eab0d460faefdae3e80149be95a094af5dcd"
-          }
-        },
-        "registro": {
-          "revisione": {
-            "sha256": "214bb35f2290eb747101ed5e57f269bf320ac1cd807fc0bb7c7b3b9a48456e3f",
-            "contesto": "eb14d2c94b233a6b0dfa9ce1d1344648cd97eafb53be21f1f0c0650ba37b5cab"
-          },
-          "classe": "medio"
-        }
-      }
+      "fase": "correttore generato"
     }
   },
   "risultati_condivisi": true,

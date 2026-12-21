@@ -173,10 +173,10 @@ def main():
             for i, t in enumerate(parti):
                 punti.append((n + "abcde"[i], 1 if not i else 2, t, next(stime)))
         scaletta(c, "A", 120, punti, f"Griglia di esame {nome}. Nessun formulario.")
-        script("progetto.py", "approva", c, "A", "scaletta")
+        script("progetto.py", "approva", c, "A", "scaletta", "--conferma", "Approvata dal docente (esempio)")
         prova(c, nome, d)
         script("progetto.py", "traccia", c, "A")
-        script("progetto.py", "approva", c, "A", "registro", "--classe", "medio")
+        script("progetto.py", "approva", c, "A", "registro", "--classe", "medio", "--conferma", "Approvato dal docente (esempio)")
         correttore(c, nome, d, rows)
         verifica(c)
         print(nome, "ok")

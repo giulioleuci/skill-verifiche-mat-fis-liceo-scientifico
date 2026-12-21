@@ -20,6 +20,7 @@ Schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e gestione delle car
 | `elenco [--radice DIR]` | Tipo, fase e file di statistiche di ogni cartella. |
 | `verifica NN_NOME` | Elenca le difformità dallo schema (exit 1). |
 | `migra NN_NOME [--versione V] [--applica]` | Porta il vecchio layout a quello attuale; senza `--applica` elenca soltanto. |
+| `migra DIR --approvazioni [--applica]` | Sposta le approvazioni da `progetto.json` ad `approvazioni.json` (conferma «migrata», data ignota). |
 | `migra DIR --glossario [--applica]` | Rinomina i campi dei JSON secondo il [glossario](../verifiche-mat-fis/references/glossario.md): `standard` → `base` in `progetto.json`, `richieste` → `punti` in `registri/copertura_<V>.json`. Senza `--applica` elenca i file. |
 | `migra DIR --ods [--applica]` | Rigenera in ODS i vecchi XLSX di `DIR` (registri con note comprese) e li rinomina `nome_DEPRECATO.xlsx`. Senza `--applica` elenca soltanto: chiedi conferma al docente prima. I grafici non si migrano; dopo la migrazione dei quiz rifai anteprima e approvazione delle domande. |
 
@@ -35,7 +36,8 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 |---|---|
 | `versione NN_NOME ID --durata MIN --font FONT [--base ID] [--fase FASE]` | Registra una versione in `progetto.json`. |
 | `stato NN_NOME` | Stato di scaletta e registro per versione. |
-| `approva NN_NOME ID scaletta\|registro [--classe medio]` | Valida prima di salvare il consenso. Chiedi il livello mancante. |
+| `approva NN_NOME ID scaletta\|registro (--conferma TESTO \| --delega TESTO) [--classe medio]` | Valida prima di salvare in `approvazioni.json`, con data ed esito. Serve la conferma del docente o la sua delega per quell'approvazione. Chiedi il livello mancante. |
+| `brief nuova\|imposta\|verifica NN_NOME [id=valore …]` | Brief della prova in `controlli/brief.ods` ([brief.py](#briefpy)). `verifica` stampa le decisioni pendenti in JSON ed esce con 3 se ce ne sono. |
 | `traccia NN_NOME V [--tipografia MOTIVO]` | Registra la traccia e le figure dalla scaletta approvata. Documenta solo refusi a parità di revisione. |
 | `preferenze NN_NOME mostra`, `riprendi CAMPI --da NN_ORIGINE`, `ripristina CAMPI` | Confronta le sole scelte selezionate. Scrivi solo con `--applica`. |
 | `argomento NN_NOME SIGLA NOME [--locale]` | Dicitura didattica per una sigla canonica o nuova coppia locale confermata. |
@@ -51,6 +53,17 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 | `genera` | Riscrive i `.md` di `references/schede/` dagli YAML. |
 | `verifica` | Exit 1 se un `.md` non corrisponde al suo YAML o lo schema è violato (chiavi sconosciute, sigle duplicate, più di 5 obiettivi minimi). |
 | `importa DOCX` | Riscrive `obiettivi_minimi` di ogni argomento dalle voci con asterisco del programma del dipartimento, secondo i codici `unita` dello YAML. Bozza da rivedere con il docente. |
+
+### `brief.py`
+
+| Sottocomando | Effetto |
+|---|---|
+| `nuova NN_NOME` | Crea `controlli/brief.ods`: una riga per parametro di `references/brief.json` (tipo, valori ammessi, default, stato) con `Valore` vuoto. |
+| `imposta NN_NOME id=valore …` | Scrive i valori scelti dal docente, validati per tipo e valori ammessi. |
+| `verifica NN_NOME` | JSON con `pendenti` (parametri obbligatori o da chiedere senza valore, con le domande) e `valori` (scelti o di default). Exit 3 se ci sono decisioni pendenti. |
+| `genera` | Riscrive `references/decisioni.md`: tabella decisione, default, quando chiedere, da `brief.json`. |
+
+Gli script non fanno mai domande interattive: le domande le pone l'agente, tutte insieme, dall'uscita di `verifica`.
 
 ### `registro_evidenze.py`
 
@@ -197,6 +210,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
 | `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazioni `migra --ods` e `migra --glossario`. |
+| `test_brief.py` | Brief: definizione, foglio, validazione dei valori, decisioni pendenti, `decisioni.md` aggiornato. |
 | `test_schede.py` | Schede YAML: schema, `.md` aggiornati, sigle uniche, importazione degli obiettivi minimi. |
 | `test_regole.py` | `regole.md` aggiornato, ID delle regole esistenti, nessuna frase lunga duplicata fra riferimenti, docs e README, `AGENTS.md` = `CLAUDE.md`. |
 | `test_glossario.py` | Lint dei sinonimi vietati su riferimenti, docs e README (`glossario.py`). |

@@ -9,22 +9,7 @@
     "A": {
       "durata_minuti": 100,
       "font": "Palatino",
-      "fase": "nuova",
-      "approvazioni": {
-        "scaletta": {
-          "revisione": {
-            "sha256": "ee10a42f62f8d20e3375974bbb8b5195083c54b0deb82f061d75be96b67fff4a",
-            "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
-          }
-        },
-        "registro": {
-          "revisione": {
-            "sha256": "c10ce54566189f35d7edb13818cd6f8d701df88d827f36d7f7d49a76572c57b1",
-            "contesto": "e6399d1e04d6c3f141638ccf6ac04834c13a43b507186115c5561b88b56bd2ef"
-          },
-          "classe": "medio"
-        }
-      }
+      "fase": "nuova"
     }
   },
   "risultati_condivisi": true,
@@ -36,7 +21,7 @@
       },
       "file": {
         "prove/prova_A.tex": "87d3efacdd3b9a23dd49f7e49dafaa322c29d919849ec1124219f355924eb81a",
-        "calcoli/figure/carrelli_A.pdf": "eb74ddacd5d157faa53d50b3b414dbf48342dcbd375e573bb38f203c1112bc5f"
+        "calcoli/figure/carrelli_A.pdf": "ee5996d63ad8293ffd57924afc3963e732297047678dc1966cb14dea950fac5e"
       }
     }
   }

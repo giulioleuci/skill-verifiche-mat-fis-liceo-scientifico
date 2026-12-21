@@ -33,36 +33,13 @@
           "motivo": "E07 da 40 a 30 e E18 da 50 a 60 su richiesta del docente; nota su E05",
           "id_precedenti": "invariati"
         }
-      ],
-      "approvazioni": {
-        "scaletta": {
-          "revisione": {
-            "sha256": "0191f91880f56063b998b28db2d102ab53a9a2ad3abefd3ecac65ce6c3eb2e16",
-            "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
-          }
-        },
-        "registro": {
-          "revisione": {
-            "sha256": "7da004ee01a6bdc52ea1d9781059d4a9a833186c74ea2f30408c5a2678550968",
-            "contesto": "21891e5c3210ccd8f226d45e38bc675f669bd3bbc155bf3395e8d7e6605b97be"
-          },
-          "classe": "medio"
-        }
-      }
+      ]
     },
     "A_DSA": {
       "standard": "A",
       "durata_minuti": 100,
       "font": "OpenDyslexic",
-      "fase": "chiusa",
-      "approvazioni": {
-        "scaletta": {
-          "revisione": {
-            "sha256": "720e27d16ce9a3b0fa659cf76ad92fbb4869f9f2ec5c5f327b3eeac5a09c613b",
-            "contesto": "58726a4ca05ccdd3856b2b7cfd7342f05efeec49dc0d1f75c7ebeb9fcbf22269"
-          }
-        }
-      }
+      "fase": "chiusa"
     },
     "A_FLAT": {
       "standard": "A",
@@ -82,57 +59,19 @@
       "fase": "chiusa",
       "supporti": {
         "formulario": "distanza fra due punti, punto medio, distanza punto-retta, parallelismo e perpendicolarità, fascio di rette"
-      },
-      "approvazioni": {
-        "scaletta": {
-          "revisione": {
-            "sha256": "e7d44e0e901bdf65ee7a7a81cdf12288d7f63e805b0da94d63b941b03a384ca7",
-            "contesto": "98d9493f7636dcf6de4468aa652c3a59ab115043d56efa6aa62402419ca83b76"
-          }
-        },
-        "registro": {
-          "revisione": {
-            "sha256": "24abafa5397e8d4eeea95c3985bb592c58893b7f8e1eab9eff271785d997e5d7",
-            "contesto": "321488b3d433d397962ba2c5f601badb78f6562329c5a8282b5b5c25a83e6542"
-          },
-          "classe": "medio"
-        }
       }
     },
     "B": {
       "standard": "A",
       "durata_minuti": 100,
       "font": "Palatino",
-      "fase": "chiusa",
-      "approvazioni": {
-        "scaletta": {
-          "revisione": {
-            "sha256": "2cc39eaa98793aecb0bc937ef00f0a59d6c7913b552653983586d70ea7980741",
-            "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
-          }
-        },
-        "registro": {
-          "revisione": {
-            "sha256": "6e52590ec288734dbab6e3378000af436c8e74ee1f667a345f2b4a17b5997d96",
-            "contesto": "5ec0c56ce20aef8ecb01c61f0a482433572a2b217ecbf35cef058519fb6974a3"
-          },
-          "classe": "medio"
-        }
-      }
+      "fase": "chiusa"
     },
     "ASS": {
       "durata_minuti": 100,
       "font": "Palatino",
       "fase": "chiusa",
-      "standard": "A",
-      "approvazioni": {
-        "scaletta": {
-          "revisione": {
-            "sha256": "07bc7bf6c2bee2dba9d6c762107ace79db982dfd3e7e54189991aec74be32ef2",
-            "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
-          }
-        }
-      }
+      "standard": "A"
     }
   },
   "risultati_condivisi": true,

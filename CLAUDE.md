@@ -45,6 +45,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `feedback_elaborati.md`: feedback sugli elaborati scansionati, schede qualitative per alunno e fascicolo; nessun punteggio né voto assegnato dall'agente.
     - `quiz.md` per preparazione e stampa, `quiz_scansioni.md` per letture e revisione locale, `quiz_esiti.md` per correzione e distrattori.
     - `glossario.md`: termini canonici (esercizio, punto, domanda, livello cognitivo, versione + aggettivo) e sinonimi vietati; `scripts/glossario.py` li controlla.
+    - `brief.json`: parametri del brief (tipo, valori, default, stato obbligatorio/da_chiedere/non_chiedere) e approvazioni; `decisioni.md` è la tabella generata da `scripts/brief.py genera`.
     - `regole.json`: fonte unica dei valori e delle regole (ID `REGOLA-<AREA>-NN`); `regole.md` è generato da `scripts/regole.py genera`. Gli altri riferimenti richiamano le regole per ID.
     - `latex.md`: preambolo canonico, convenzioni tipografiche e regole di compilazione.
     - `supporti_prova.md`: formule, costanti e formulari ammessi.
@@ -58,6 +59,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `figure/piano_carrucola.tex`: frammento TikZ riutilizzabile (piano inclinato scabro con molla, carrucola e massetta).
     - `rivedi/`: editor delle letture dei quiz nel browser (`tsconfig.json`, `rivedi.html`, `rivedi.ts` e `rivedi.js` compilato: dopo ogni modifica al `.ts` esegui `npx -p typescript tsc -p verifiche-mat-fis/assets/rivedi` e versiona anche il `.js`; nessuna dipendenza a runtime).
   - `scripts/`: utility Python a supporto:
+    - `brief.py`: `nuova`, `imposta`, `verifica` (decisioni pendenti in JSON, exit 3) e `genera` per il brief `controlli/brief.ods` (anche `progetto.py brief …`).
     - `regole.py`: legge `regole.json` (`valori()`) e genera/verifica `regole.md`.
     - `glossario.py`: lint dei sinonimi vietati nei riferimenti, nelle docs e nel README (exit 1).
     - `schede.py`: schema, `genera` (.md dagli YAML), `verifica` e `importa DOCX` (obiettivi minimi: voci con asterisco del programma del dipartimento). Richiede PyYAML.
@@ -65,18 +67,18 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `correttore.py`: compone il correttore (e, su richiesta, lo svolgimento studenti) da registro approvato e `soluzione_<V>.json`.
     - `compila.py`: `prova` e `correttore`: compilazione locale con `latexmk`, controllo delle pagine e testo estratto in `controlli/`.
     - `rette.py`: `proponi`, `genera`, `correttore` per la verifica parametrica di 45 minuti sulle rette (3ª), con versioni parallele (`--base --seme`) e ridotta (`--ridotta`).
-    - `progetto.py`: versioni, `stato`, `approva` con `--classe` per il registro, `traccia` con impronte di TeX e figure (`--tipografia` per refusi motivati), `preferenze`, `argomento` (`--locale` per nuove coppie), confronto e copertura.
+    - `progetto.py`: versioni, `stato` (JSON con documento da approvare, decisioni pendenti, comando successivo), `approva` con `--conferma` o `--delega` (registra in `approvazioni.json`) e `--classe` per il registro, `brief`, `traccia` con impronte di TeX e figure (`--tipografia` per refusi motivati), `preferenze`, `argomento` (`--locale` per nuove coppie), confronto e copertura.
     - `correzione.py` mantiene gli import storici. `conversione_voto.py` contiene la sola conversione deterministica del totale su 1000 in voto in decimi (passo 0,25, minimo 2), usata da `quiz.py`, `importa.py` e `statistiche.py`.
     - `fascicolo.py`: schede di feedback unite in `Schede_complete*.pdf` (anche fronte-retro) con pdflatex e pdfpages.
     - `quiz.py`: creazione varianti con foglio risposte a cerchi (`genera`, con `--annullata`, `--minimo` e colonna `Alternative fisse`; non sovrascrive `quiz_chiavi.json`), lettura delle scansioni con risposte proposte e confidenza (`leggi`, rilanciabile: aggiunge solo i file nuovi), editor nel browser (`rivedi`, server locale con `assets/rivedi/`, anche scelta del codice se il QR non si legge) e reportistica statistica (`correggi` con `--revisione-confermata` per scansioni).
     - `statistiche.py`: statistiche comuni (descrittive, difficoltà, discriminazione, affidabilità, segnalazioni), storico (`chiudi`) e report di classe (`report`).
     - `registro_online.py`: `analizza` (CSV anonimo → `analisi.ods` e `insufficienti.ods` con voto medio ≤ 5,75, testi da `testi.json` scritto dall'LLM), `gruppi` (una versione `REC<n>` per gruppo di argomenti), `fonti` (esercizi già assegnati per argomento).
     - `importa.py`: punteggi anonimi del docente (una colonna per alunno) per prove scritte e quiz.
-    - `cartelle.py`: schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e cartelle numerate `NN_NOME` (`nuova`, `elenco`, `verifica`, `migra`; `migra DIR --ods [--applica]` rigenera in ODS i vecchi XLSX e li rinomina `_DEPRECATO`, dopo conferma del docente; `migra DIR --glossario [--applica]` rinomina `standard` → `base` e `richieste` → `punti` nei JSON); tutti gli script prendono `NN_NOME` (e l'ID versione) e non accettano percorsi liberi. `banca.py`: banca delle domande. `domande_foglio.py` controlla `domande.ods` e lega `anteprima` e `approva` alle impronte del foglio e del PDF prima della stampa.
+    - `cartelle.py`: schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e cartelle numerate `NN_NOME` (`nuova`, `elenco`, `verifica`, `migra`; `migra DIR --ods [--applica]` rigenera in ODS i vecchi XLSX e li rinomina `_DEPRECATO`, dopo conferma del docente; `migra DIR --approvazioni [--applica]` sposta le approvazioni in `approvazioni.json`; `migra DIR --glossario [--applica]` rinomina `standard` → `base` e `richieste` → `punti` nei JSON); tutti gli script prendono `NN_NOME` (e l'ID versione) e non accettano percorsi liberi. `banca.py`: banca delle domande. `domande_foglio.py` controlla `domande.ods` e lega `anteprima` e `approva` alle impronte del foglio e del PDF prima della stampa.
     - `test_statistiche.py`: test di regressione di cartelle, statistiche, importazione, banca e domande.
     - `omr.py`: geometria del foglio risposte, TikZ e lettura OpenCV (quadrati di riferimento, QR, riempimento dei cerchi).
     - `tabelle.py`: lettura e scrittura dei fogli di calcolo (`Libro`, `Foglio`): ODS con tema scuro, celle unite e riquadri bloccati; i vecchi XLSX si leggono soltanto (formato riconosciuto dal contenuto; se manca un `.ods` si apre l'`.xlsx` o `_DEPRECATO.xlsx` omonimo). Grafici non supportati.
-    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`, `test_regole.py`, `test_schede.py`: test di regressione delle utility.
+    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`, `test_regole.py`, `test_schede.py`, `test_brief.py`: test di regressione delle utility.
     - `calcoli.py`: `esegui` (script di `calcoli/`, `--versione` per risultati isolati, `risultati_condivisi` esplicito per il file comune), `applica` (`\ris{chiave}` → valori da `risultati.json`), `lint` (numeri senza origine), `ricette`, `costanti`.
     - `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py`: moduli di calcolo (sympy esatto, controlli a due vie) importati dagli script di `calcoli/`; guida in `references/calcoli.md`. `test_calcoli.py`: test di regressione.
   - `requirements.txt`: dipendenze Python (`pyyaml`, `odfpy`, `openpyxl` solo per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`).
@@ -108,6 +110,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
   python3 verifiche-mat-fis/scripts/test_glossario.py
   python3 verifiche-mat-fis/scripts/test_regole.py
   python3 verifiche-mat-fis/scripts/test_schede.py
+  python3 verifiche-mat-fis/scripts/test_brief.py
   ```
 - **Rigenerazione degli esempi** (dalla radice, richiede anche `Pillow`, `sympy`, `pdflatex`, `pdftoppm`, `pdfinfo` e, per il PDF adattato, XeLaTeX, fontconfig e OpenDyslexic. `soffice` facoltativo):
   ```bash

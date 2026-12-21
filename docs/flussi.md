@@ -22,14 +22,14 @@ Legenda: **▶ Tu** = decisione o conferma del docente; **⚙ Skill** = lavoro d
 Esempio: `esempi/radice/01_VERIFICA_RETTE` (matematica), `03_VERIFICA_FISICA_URTI` (fisica), `04_LABORATORIO_PENDOLO` (laboratorio), `05`–`07` (griglie d'esame).
 
 1. **▶ Tu** Chiedi: «nuova-verifica di matematica per la 3ª, disequazioni e sistemi, 100 minuti».
-2. **⚙ Skill** Crea la cartella (`cartelle.py nuova VERIFICA_RETTE --tipo prova`), registra la versione (`progetto.py versione NN_NOME A --durata 100 --font Palatino`).
-3. **▶ Tu** Rispondi alle domande raccolte in un turno: argomenti svolti, livello della classe, struttura, strumenti, griglia in calce, supporti numerati (costanti, formule), risultati intermedi forniti o no.
-4. **Skill** Scrive le consegne complete, una livello cognitivo 1/2/3 per esercizio e punto, tempi stimati per attività e margine rispetto alla disponibilità.
-5. **▶ Tu** Approvi la scaletta. **⚙ Skill** `progetto.py approva NN_NOME A scaletta`.
+2. **⚙ Skill** Crea la cartella (`cartelle.py nuova VERIFICA_RETTE --tipo prova`), registra la versione (`progetto.py versione NN_NOME A --durata 100 --font Palatino`), crea il brief (`progetto.py brief nuova NN_NOME`).
+3. **▶ Tu** Rispondi alle domande pendenti di `progetto.py brief verifica NN_NOME`, raccolte in un turno (`brief imposta` le registra): argomenti svolti, livello della classe, struttura, strumenti, griglia in calce, supporti numerati (costanti, formule), risultati intermedi forniti o no.
+4. **Skill** Scrive le consegne complete, un livello cognitivo 1/2/3 per esercizio e punto, tempi stimati per attività e margine rispetto alla disponibilità.
+5. **▶ Tu** Approvi la scaletta. **⚙ Skill** `progetto.py approva NN_NOME A scaletta --conferma "<parole del docente>"`.
 6. **⚙ Skill** Verifica i calcoli (`calcoli/verifica_calcoli.py`, `calcoli.py esegui`), scrive `prove/prova_A.tex`, registra `progetto.py traccia NN_NOME A`, compila (`compila.py prova NN_NOME A`), controlla il PDF e il testo estratto. Consegna il PDF.
 7. **▶ Tu** Chiedi `prepara-registro`. Scegli la granularità (alta di default), l'eventuale COM complessiva e se vuoi i livelli osservabili.
 8. **⚙ Skill** Scrive `registri/evidenze_A.json`, crea `registri/registro_A.ods` (`registro_evidenze.py write … --classe medio`), valida con `check` e mostra i riepiloghi per esercizio, indicatore, sigla e livello.
-9. **▶ Tu** Apri il registro, modifichi campi e `Note utente` se vuoi, approvi. **⚙ Skill** rilegge il file, rilancia `check`, `progetto.py approva NN_NOME A registro --classe medio`.
+9. **▶ Tu** Apri il registro, modifichi campi e `Note utente` se vuoi, approvi. **⚙ Skill** rilegge il file, rilancia `check`, `progetto.py approva NN_NOME A registro --classe medio --conferma "<parole del docente>"`.
 10. **▶ Tu** Chiedi `genera-correttore` (con `--svolgimento` solo se ti serve).
 11. **Skill** Prepara la soluzione e usa `compila.py correttore NN_NOME A --classe medio`. Specifica il livello dichiarato. Con `--svolgimento` produce anche la matrice di copertura.
 12. **⚙ Skill** `cartelle.py verifica NN_NOME`. In chat: file prodotti, esiti dei controlli, punti aperti.
@@ -117,10 +117,10 @@ Esempio: `esempi/radice/17_RETTE_PARAMETRICHE`. Genera in locale una prova di 45
 python3 scripts/cartelle.py nuova RETTE --tipo prova
 python3 scripts/rette.py proponi 01_RETTE A --classe medio --griglia nessuna --senza-supporti
 # ▶ conferma della scaletta con le consegne
-python3 scripts/progetto.py approva 01_RETTE A scaletta
+python3 scripts/progetto.py approva 01_RETTE A scaletta --conferma "<parole del docente>"
 python3 scripts/rette.py genera 01_RETTE A
 # ▶ conferma del registro ODS
-python3 scripts/progetto.py approva 01_RETTE A registro
+python3 scripts/progetto.py approva 01_RETTE A registro --conferma "<parole del docente>"
 python3 scripts/rette.py correttore 01_RETTE A            # --svolgimento solo su richiesta
 ```
 

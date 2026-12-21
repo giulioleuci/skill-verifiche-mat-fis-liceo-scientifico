@@ -2,8 +2,9 @@
 """Stato, approvazioni esplicite, confronto registri e matrice di copertura.
 
 Uso: progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--base ID] [--fase FASE]
-     progetto.py stato NN_NOME
-     progetto.py approva NN_NOME ID scaletta|registro [--classe LIVELLO]
+     progetto.py stato NN_NOME                           (JSON per versione: fase, documento da approvare, decisioni pendenti, comando successivo)
+     progetto.py brief nuova|imposta|verifica NN_NOME [id=valore ...]   (vedi brief.py; verifica esce con 3 se ci sono decisioni pendenti)
+     progetto.py approva NN_NOME ID scaletta|registro (--conferma TESTO | --delega TESTO) [--classe LIVELLO]
      progetto.py traccia NN_NOME ID [--tipografia MOTIVO]
      progetto.py confronta NN_NOME ID_PRIMA ID_DOPO      (registri/derivazioni_<ID_DOPO>.json se esiste)
      progetto.py copertura NN_NOME ID                    (registri/copertura_<ID>.json)
@@ -11,6 +12,7 @@ I file stanno nelle cartelle fissate da cartelle.py. Gli schemi sono descritti i
 """
 import argparse
 from contextlib import redirect_stdout
+import datetime
 import difflib
 from collections import defaultdict
 import hashlib
@@ -66,9 +68,8 @@ def valida(data):
         for field in ('font', 'fase'):
             if not isinstance(version.get(field), str) or not version[field].strip():
                 raise ValueError(f'versione {name}: {field} obbligatorio')
-        if not isinstance(version.get('approvazioni', {}), dict) or any(
-                not isinstance(value, dict) for value in version.get('approvazioni', {}).values()):
-            raise ValueError(f'versione {name}: approvazioni non valide')
+        if 'approvazioni' in version:
+            raise ValueError(f'versione {name}: le approvazioni stanno in approvazioni.json: usa cartelle.py migra --approvazioni')
         if version.get("finalita", "ordinaria") not in ("ordinaria", "recupero"):
             raise ValueError(f"{name}: finalità non valida")
         riferimento = version.get('base')
@@ -83,6 +84,16 @@ def valida(data):
             seen.add(current)
             current = data['versioni'][current].get('base')
     return data
+
+
+def approvazioni(path):
+    """{ID versione: {scaletta|registro: voce}} da approvazioni.json (vuoto se il file non c'è)."""
+    f = Path(path) / "approvazioni.json"
+    return leggi_json(f) if f.is_file() else {}
+
+
+def approvazione(path, name, kind):
+    return approvazioni(path).get(name, {}).get(kind)
 
 
 def digest(content):
@@ -188,7 +199,7 @@ def controlla_traccia(path, data, name):
         # Un registro può riguardare un testo esterno fornito dal docente.
         if (not cartelle.percorso(path, "prova", name).exists()
                 and not cartelle.percorso(path, "scaletta", name).exists()
-                and "scaletta" not in data["versioni"][name].get("approvazioni", {})):
+                and approvazione(path, name, "scaletta") is None):
             return
         raise ValueError(f"prova_{name}.tex: verifica la scaletta e registra con progetto.py traccia")
     if (stato_versione(path, data, name, "scaletta") != "approvato"
@@ -211,7 +222,7 @@ def revisione(path, data, name, kind):
     if not artifact.is_file():
         return None
     context = {'preferenze': data.get('preferenze', {}),
-               'versione': {k: v for k, v in version.items() if k not in ('approvazioni', 'fase')}}
+               'versione': {k: v for k, v in version.items() if k != 'fase'}}
     if kind == 'registro':
         context["traccia"] = data.get("tracce", {}).get(name, {}).get("scaletta")
         outline = cartelle.percorso(path, 'scaletta', name)
@@ -225,7 +236,7 @@ def stato_versione(path, data, name, kind):
     current = revisione(path, data, name, kind)
     if current is None:
         return 'mancante'
-    approval = version.get('approvazioni', {}).get(kind)
+    approval = approvazione(path, name, kind)
     if kind == "registro" and approval and approval.get("classe") not in BERSAGLIO:
         return "da revisionare"
     if kind == "registro" and approval:
@@ -243,6 +254,12 @@ def stato_versione(path, data, name, kind):
     return 'approvato'
 
 
+def _pendenti(path):
+    """ID delle decisioni del brief ancora senza valore; None se il brief non è stato creato."""
+    import brief
+    return [p["id"] for p in brief.verifica(path)["pendenti"]] if cartelle.percorso(path, "brief").is_file() else None
+
+
 def stato(path):
     grezzo = cartelle.progetto(path)
     if grezzo['tipo'] != 'prova' or grezzo.get('origine') == 'importata' or not grezzo.get('versioni'):  # quiz, prove importate, cartella appena creata
@@ -252,7 +269,7 @@ def stato(path):
     result = {}
     for name, v in data["versioni"].items():
         riferimento = v.get("base")
-        info = result[name] = {"base": riferimento, "durata_minuti": v["durata_minuti"],
+        info = result[name] = {"decisioni_pendenti": _pendenti(path), "base": riferimento, "durata_minuti": v["durata_minuti"],
                                "font": v["font"], "fase": v["fase"], "finalita": v.get("finalita", "ordinaria")}
         for kind in ("scaletta", "registro"):
             info[kind] = stato_versione(path, data, name, kind)
@@ -273,13 +290,33 @@ def stato(path):
                     azione = f"registro_{name}.ods: rileggi le note e usa genera-correttore"
             except (OSError, ValueError) as error:
                 azione = str(error)
+                info["traccia_da_riallineare"] = True
         info["prossima_azione"] = azione
+        info.update(_prossimo(path, name, riferimento, info))
     return result
 
 
-def approva(path, name, kind, classe=None):
-    """Registrare soltanto dopo il consenso esplicito del docente alla revisione."""
+def _prossimo(path, name, riferimento, info):
+    """Documento da approvare e comando successivo, in forma leggibile da script."""
+    approva_cmd = lambda t, kind: f'progetto.py approva {Path(path).name} {t} {kind} --conferma "<parole del docente>"'
+    if info.pop("traccia_da_riallineare", False):
+        return {"documento_da_approvare": None, "comando_successivo": "rivedi-prova: riallinea la traccia della prova alla scaletta approvata"}
+    for kind in ("scaletta", "registro"):
+        if info[kind] in ("da revisionare", "da riallineare"):
+            t = riferimento if info[kind] == "da riallineare" else name
+            return {"documento_da_approvare": str(cartelle.percorso(path, kind, t).relative_to(path)), "comando_successivo": approva_cmd(t, kind)}
+        if info[kind] == "mancante" and kind == "scaletta":
+            return {"documento_da_approvare": None, "comando_successivo": f"scrivi scalette/scaletta_{name}.md e chiedi conferma"}
+    if info["registro"] == "mancante":
+        return {"documento_da_approvare": None, "comando_successivo": "prepara-registro, se richiesto"}
+    return {"documento_da_approvare": None, "comando_successivo": f"genera-correttore {name}"}
+
+
+def approva(path, name, kind, classe=None, conferma=None, delega=None):
+    """Registra l'approvazione: serve la conferma esplicita del docente (testo) oppure una sua delega esplicita per quest'unica approvazione."""
     path = Path(path)
+    if bool(conferma) == bool(delega):
+        raise ValueError('indica la conferma del docente (--conferma) oppure, solo se l\'ha delegata, --delega: una delle due')
     data = carica(path)
     if name not in data['versioni'] or kind not in ('scaletta', 'registro'):
         raise ValueError('versione o tipo di approvazione non valido')
@@ -288,14 +325,17 @@ def approva(path, name, kind, classe=None):
         raise ValueError(f'{name}: {kind} mancante')
     version = data['versioni'][name]
     if kind == 'registro':
-        dichiarata = version.get("rette", {}).get("classe") or data.get("preferenze", {}).get("livello_classe")
+        import brief
+        dal_brief = brief.valori(path).get("livello_classe") if cartelle.percorso(path, "brief").is_file() else None
+        dichiarata = version.get("rette", {}).get("classe") or dal_brief or data.get("preferenze", {}).get("livello_classe")
         if classe and dichiarata and classe != dichiarata:
             raise ValueError("Livello classe diverso dal progetto: riallinea prima le preferenze")
         classe = classe or dichiarata
         with redirect_stdout(sys.stderr):
             check(cartelle.percorso(path, kind, name), classe)
         controlla_traccia(path, data, name)
-    approval = {'revisione': current}
+    approval = {'revisione': current, 'data': datetime.date.today().isoformat(), 'esito': 'approvato',
+                **({'conferma': conferma} if conferma else {'delega': delega})}
     if kind == 'registro':
         approval['classe'] = classe
     riferimento = version.get('base')
@@ -305,8 +345,9 @@ def approva(path, name, kind, classe=None):
         approval['base'] = revisione(path, data, riferimento, kind)
     if revisione(path, data, name, kind) != current:
         raise ValueError("Revisione cambiata durante i controlli")
-    version.setdefault('approvazioni', {})[kind] = approval
-    scrivi(path / 'progetto.json', data)
+    tutte = approvazioni(path)
+    tutte.setdefault(name, {})[kind] = approval
+    scrivi(path / 'approvazioni.json', tutte)
     return approval
 
 
@@ -424,6 +465,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('stato').add_argument('cartella')
+    brief_parser = commands.add_parser('brief')
+    brief_parser.add_argument('azione', choices=['nuova', 'imposta', 'verifica'])
+    brief_parser.add_argument('cartella')
+    brief_parser.add_argument('valori', nargs='*')
     add = commands.add_parser('versione')
     add.add_argument('cartella')
     add.add_argument('id')
@@ -436,6 +481,8 @@ def main():
     approve.add_argument('versione')
     approve.add_argument('tipo', choices=['scaletta', 'registro'])
     approve.add_argument("--classe", choices=BERSAGLIO)
+    approve.add_argument("--conferma", help="parole con cui il docente ha approvato")
+    approve.add_argument("--delega", help="parole con cui il docente ha delegato questa approvazione")
     add.add_argument("--finalita", choices=["ordinaria", "recupero"])
     trace = commands.add_parser("traccia")
     trace.add_argument("cartella")
@@ -461,6 +508,12 @@ def main():
     cover.add_argument('versione')
     args = parser.parse_args()
     try:
+        if args.command == 'brief':
+            import brief
+            result = (brief.nuova(args.cartella) if args.azione == 'nuova' else
+                      brief.imposta(args.cartella, dict(v.split('=', 1) for v in args.valori)) if args.azione == 'imposta' else brief.verifica(args.cartella))
+            print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+            return brief.PENDENTE if args.azione == 'verifica' and result['pendenti'] else 0
         if args.command == 'stato':
             result = stato(args.cartella)
         elif args.command == 'versione':
@@ -473,7 +526,7 @@ def main():
         elif args.command == "argomento":
             result = argomento(args.cartella, args.sigla, args.nome, args.locale)
         elif args.command == 'approva':
-            result = approva(args.cartella, args.versione, args.tipo, args.classe)
+            result = approva(args.cartella, args.versione, args.tipo, args.classe, args.conferma, args.delega)
         elif args.command == 'confronta':
             derivazioni = cartelle.percorso(args.cartella, 'derivazioni', args.dopo)
             result = confronta(args.cartella, args.prima, args.dopo, leggi_json(derivazioni) if derivazioni.is_file() else None)

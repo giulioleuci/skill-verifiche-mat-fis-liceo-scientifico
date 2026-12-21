@@ -49,6 +49,7 @@ esempi/                                     flussi di esempio (sezione 7)
 | `cartelle.md` | Schema unico dei percorsi `NN_NOME`, radice, tabelle comando → cartella, privacy e uso dell'IA a scuola. |
 | `calcoli.md` | Flusso `calcoli/` → `risultati.json` → `\ris{chiave}`, moduli di calcolo e regole. |
 | `figure.md` | Grafici e figure per prove e correttori: TikZ, PGFPlots, Inkscape, Matplotlib, schemi di meccanica. |
+| `brief.json` · `decisioni.md` | Parametri e default del brief; `decisioni.md` è generato da `brief.py genera`. |
 | `regole.json` · `regole.md` | Fonte unica di valori e regole con ID `REGOLA-<AREA>-NN`; `regole.md` è generato da `regole.py genera`. |
 | `glossario.md` | Termini canonici e sinonimi vietati; `glossario.py` li controlla. |
 | `latex.md` | Regole comuni e compilazione. |
@@ -135,11 +136,11 @@ Il `.gitignore` di ogni cartella `NN_NOME` esclude `consegne/` e `correzioni/`. 
 
 ## 7. Progetto, versioni e approvazioni
 
-`progetto.json` è nella radice di ogni cartella `NN_NOME` e contiene metadati, preferenze e approvazioni. Le impronte delle tracce usano percorsi relativi allo schema.
+`progetto.json` è nella radice di ogni cartella `NN_NOME` e contiene metadati e preferenze; accanto, `approvazioni.json` registra le approvazioni (revisione, data, esito, conferma o delega) e `controlli/brief.ods` le decisioni del brief ([brief.json](../verifiche-mat-fis/references/brief.json)). Le impronte delle tracce usano percorsi relativi allo schema.
 
 - **Versioni**: ID in maiuscole, cifre e underscore. `A`, `B` (parallela), `ASS` (assenti), `REC` o `REC1…` (recupero), `<base>_<ADT>` per le adattate (`A_DSA`, `A_TEMPO`, `A_BES`). Si registrano con `progetto.py versione NN_NOME V --durata MIN --font FONT [--base V0]`. Le derivate indicano la versione di base da cui provengono.
 - `finalita` distingue i recuperi. `tracce` conserva le impronte di TeX e figure per versione. Per i quiz `anteprima` conserva impronte del foglio e del PDF e consenso. In `preferenze`, `diciture` e `locali` separano rinomine e nuove coppie. Vedi [progetto](../verifiche-mat-fis/references/progetto.md).
-- **Approvazioni**: `progetto.py approva NN_NOME V scaletta|registro [--classe medio]` salva l'impronta SHA-256 del file approvato, con contesto e versione di base. L'agente lo esegue solo dopo la conferma esplicita del docente sulla revisione precisa mostrata.
+- **Approvazioni**: `progetto.py approva NN_NOME V scaletta|registro --conferma TESTO [--classe medio]` salva in `approvazioni.json` l'impronta SHA-256 del file approvato, con contesto, versione di base, data ed esito. L'agente lo esegue solo dopo la conferma esplicita del docente sulla revisione precisa mostrata; con `--delega TESTO` solo se il docente ha delegato quella singola approvazione. `progetto.py stato` restituisce per versione fase, documento da approvare, decisioni pendenti del brief e comando successivo.
 - **Stato** (`progetto.py stato`), distinto per scaletta e registro: `mancante`, `da revisionare` (nessuna approvazione, oppure file o contesto cambiati), `approvato`, `da riallineare` (derivata approvata rispetto a una versione di base cambiato dopo).
 - **Ordine delle approvazioni**: scaletta → TeX della prova → registro → TeX del correttore. Versione di base e versioni parallele prima delle adattate, che richiedono un'approvazione distinta.
 - **Confronto e copertura**: `confronta` mette a confronto due registri per ID evidenza; `copertura` controlla la matrice punti → evidenze → passaggi dello svolgimento. Non certificano l'equivalenza didattica. Vedi [progetto.md](../verifiche-mat-fis/references/progetto.md).

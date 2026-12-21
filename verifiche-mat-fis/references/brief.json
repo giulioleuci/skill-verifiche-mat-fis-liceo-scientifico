@@ -1,0 +1,28 @@
+{
+  "stati": {
+    "obbligatorio": "Si chiede sempre, mai presunto.",
+    "da_chiedere": "Si chiede se non già chiarito dal docente o da una cartella precedente.",
+    "non_chiedere": "Si applica il default; si chiede solo se il docente lo solleva."
+  },
+  "parametri": [
+    {"id": "livello_classe", "domanda": "Livello della classe?", "tipo": "scelta", "valori": ["basso", "medio", "alto"], "default": null, "stato": "obbligatorio"},
+    {"id": "programma_svolto", "domanda": "Quale programma dell'anno è già stato svolto?", "tipo": "testo", "default": null, "stato": "obbligatorio"},
+    {"id": "durata_minuti", "domanda": "Durata effettiva della prova, in minuti?", "tipo": "intero", "default": null, "stato": "obbligatorio"},
+    {"id": "argomenti", "domanda": "Quali argomenti confermi, aggiungi o togli rispetto alla scheda?", "tipo": "testo", "default": null, "stato": "da_chiedere"},
+    {"id": "struttura", "domanda": "Struttura e tipo di punti?", "tipo": "testo", "default": null, "stato": "da_chiedere"},
+    {"id": "griglia", "domanda": "Griglia in calce?", "tipo": "scelta", "valori": ["competenze", "recupero", "nessuna"], "default": null, "stato": "da_chiedere"},
+    {"id": "prove_adattate", "domanda": "Serviranno prove adattate (tempo ridotto, BES, DSA)?", "tipo": "scelta", "valori": ["si", "no"], "default": null, "stato": "da_chiedere"},
+    {"id": "granularita", "domanda": "Granularità delle evidenze?", "tipo": "scelta", "valori": ["alta", "media", "bassa"], "default": "alta", "stato": "non_chiedere"},
+    {"id": "risultati_intermedi", "domanda": "Si forniscono risultati intermedi per proseguire?", "tipo": "scelta", "valori": ["si", "no"], "default": "no", "stato": "non_chiedere"},
+    {"id": "strumenti", "domanda": "Strumenti ammessi?", "tipo": "testo", "default": "calcolatrice scientifica", "stato": "non_chiedere"},
+    {"id": "arg", "domanda": "Come si valuta ARG?", "tipo": "scelta", "valori": ["globale", "per esercizio"], "default": "globale", "stato": "non_chiedere"},
+    {"id": "com", "domanda": "Come si valuta COM?", "tipo": "scelta", "valori": ["con gli esercizi", "globale separata"], "default": "con gli esercizi", "stato": "non_chiedere"},
+    {"id": "livelli_osservabili", "domanda": "Il correttore include i livelli osservabili?", "tipo": "scelta", "valori": ["si", "no"], "default": "no", "stato": "non_chiedere"},
+    {"id": "svolgimento_studenti", "domanda": "Serve lo svolgimento per gli studenti?", "tipo": "scelta", "valori": ["si", "no"], "default": "no", "stato": "non_chiedere"},
+    {"id": "calibrazione_soglia", "domanda": "Si calibra la prova sullo studente soglia?", "tipo": "scelta", "valori": ["si", "no"], "default": "no", "stato": "non_chiedere"}
+  ],
+  "approvazioni": [
+    {"id": "scaletta", "quando": "Prima di scrivere il TeX della prova: sempre, con la conferma del docente (`approva --conferma`) o una sua delega esplicita per quell'approvazione (`--delega`)."},
+    {"id": "registro", "quando": "Prima di generare il correttore: sempre, con la conferma del docente o una sua delega esplicita per quell'approvazione."}
+  ]
+}

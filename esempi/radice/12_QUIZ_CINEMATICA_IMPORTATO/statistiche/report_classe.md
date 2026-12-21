@@ -2,16 +2,16 @@
 
 Dati aggregati e anonimi.
 
-- Alunni: 24 · media 64.93% · mediana 68.75% · deviazione standard 23.66%
-- Sufficienti: 62.5%
-- Affidabilità (alpha di Cronbach / KR-20): 0.39
+- Alunni: 24 · media 62.85% · mediana 66.67% · deviazione standard 21.61%
+- Sufficienti: 54.17%
+- Affidabilità (alpha di Cronbach / KR-20): 0.24
 
 ## Indicatori (dal più debole)
 
-- ANA: 62.5%
-- SVI: 64.6%
-- ARG: 67.7%
-- COM: 67.7%
+- COM: 54.2% · **debole** (candidato al recupero)
+- SVI: 54.7% · **debole** (candidato al recupero)
+- ANA: 66.7%
+- ARG: 80.2%
 
 ## Da rivedere in una prossima prova
 
@@ -21,4 +21,4 @@ Dati aggregati e anonimi.
 
 - 01_VERIFICA_RETTE/A: 62.9%
 - 01_VERIFICA_RETTE/B: 81.2%
-- 12_QUIZ_CINEMATICA_IMPORTATO: 64.93%
+- 12_QUIZ_CINEMATICA_IMPORTATO: 62.85%

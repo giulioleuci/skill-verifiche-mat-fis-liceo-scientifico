@@ -171,12 +171,13 @@ def genera(cartella, versione, svolgimento, livelli, classe=None):
     progetto.controlla_traccia(cartella, dati, versione)
     if versione not in dati["versioni"] or progetto.stato_versione(cartella, dati, versione, "registro") != "approvato":
         raise ValueError(f"{versione}: serve un registro approvato e allineato alla versione corrente.")
-    approvazione = dati["versioni"][versione]["approvazioni"]["registro"]["revisione"]
+    voce = progetto.approvazione(cartella, versione, "registro")
+    approvazione = voce["revisione"]
     soluzione = progetto.leggi_json(cartelle.percorso(cartella, "soluzione", versione))
     if soluzione["revisione_registro"] != approvazione:
         raise ValueError("La soluzione fa riferimento a un'altra revisione. Aggiorna i collegamenti alle evidenze.")
     griglia = soluzione.get("griglia")
-    livello = dati["versioni"][versione]["approvazioni"]["registro"].get("classe")
+    livello = voce.get("classe")
     if classe and classe != livello:
         raise ValueError("Livello classe diverso da quello approvato")
     righe = check(cartelle.percorso(cartella, "registro", versione), livello, griglia)

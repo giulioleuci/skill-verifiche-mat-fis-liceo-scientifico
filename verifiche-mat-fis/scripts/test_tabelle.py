@@ -78,4 +78,13 @@ with tempfile.TemporaryDirectory() as t:
     cartelle.migra_glossario(c, applica=True)
     assert '"standard"' not in (c / "progetto.json").read_text() and json.loads((c / "registri/copertura_B.json").read_text()) == {"punti": [], "passaggi": []}
     assert not cartelle.migra_glossario(c)
+# migrazione delle approvazioni da progetto.json ad approvazioni.json
+with tempfile.TemporaryDirectory() as t:
+    c = cartelle.nuova(Path(t), "appr", "prova")
+    (c / "progetto.json").write_text(json.dumps({"schema": 2, "tipo": "prova", "origine": "generata", "versioni": {"A": {"approvazioni": {"scaletta": {"revisione": {"sha256": "x"}}}}}}))
+    assert cartelle.migra_approvazioni(c) == [("A", "scaletta")] and not (c / "approvazioni.json").exists()
+    cartelle.migra_approvazioni(c, applica=True)
+    voce = json.loads((c / "approvazioni.json").read_text())["A"]["scaletta"]
+    assert voce["revisione"] == {"sha256": "x"} and voce["esito"] == "approvato" and "approvazioni" not in (c / "progetto.json").read_text()
+    assert not cartelle.migra_approvazioni(c)
 print("ok")

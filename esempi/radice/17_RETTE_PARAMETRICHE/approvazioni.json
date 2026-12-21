@@ -1,0 +1,81 @@
+{
+  "A": {
+    "scaletta": {
+      "revisione": {
+        "sha256": "9e6b5a89f83041e144573f0c19b5b96d07f624fb52338fa8118fe7b189b038d9",
+        "contesto": "4a9587b702e81944e9a7e9c2c7d2aaee10d913e67bac514076143a3f017254a9"
+      },
+      "data": "2026-12-21",
+      "esito": "approvato",
+      "conferma": "Approvata dal docente (esempio)"
+    },
+    "registro": {
+      "revisione": {
+        "sha256": "a9e3a7a0bf83018e086453f1e9b53fa5e6cb6527b3d89204c08bd3d24eae00ed",
+        "contesto": "4ecf4cdaca17e0dc76a7e6ce4b63ae5a94755f2af752113d349bce0b068dbc34"
+      },
+      "data": "2026-12-21",
+      "esito": "approvato",
+      "conferma": "Approvata dal docente (esempio)",
+      "classe": "medio"
+    }
+  },
+  "B": {
+    "scaletta": {
+      "revisione": {
+        "sha256": "86b0813c55d0f0fcfffa828862b595005e6f46c8e4343f2b881214e2d21b93f0",
+        "contesto": "f75df6fbbfbe377c5d6fa273a53c99399e6fb6bc78ddefaf3939cc5e230d6943"
+      },
+      "data": "2026-12-21",
+      "esito": "approvato",
+      "conferma": "Approvata dal docente (esempio)",
+      "base": {
+        "sha256": "9e6b5a89f83041e144573f0c19b5b96d07f624fb52338fa8118fe7b189b038d9",
+        "contesto": "4a9587b702e81944e9a7e9c2c7d2aaee10d913e67bac514076143a3f017254a9"
+      }
+    },
+    "registro": {
+      "revisione": {
+        "sha256": "d3db0124b0e7a465b3e30614ddef95a5d688935be1821d98b25ea48d7367d28c",
+        "contesto": "b4ae97f6e8c7e3d39cf8016736d805d225075f32ffc3f7719a8c509af148b222"
+      },
+      "data": "2026-12-21",
+      "esito": "approvato",
+      "conferma": "Approvata dal docente (esempio)",
+      "classe": "medio",
+      "base": {
+        "sha256": "a9e3a7a0bf83018e086453f1e9b53fa5e6cb6527b3d89204c08bd3d24eae00ed",
+        "contesto": "4ecf4cdaca17e0dc76a7e6ce4b63ae5a94755f2af752113d349bce0b068dbc34"
+      }
+    }
+  },
+  "A_TEMPO": {
+    "scaletta": {
+      "revisione": {
+        "sha256": "75f7381e5a4383fef23704d273b9640a54434962db84f478bf5c376b6699e3e0",
+        "contesto": "a136ad6b68d328e008c13474a8a2dfbbd7aa0fa74fd21bc10680665aef137ade"
+      },
+      "data": "2026-12-21",
+      "esito": "approvato",
+      "conferma": "Approvata dal docente (esempio)",
+      "base": {
+        "sha256": "9e6b5a89f83041e144573f0c19b5b96d07f624fb52338fa8118fe7b189b038d9",
+        "contesto": "4a9587b702e81944e9a7e9c2c7d2aaee10d913e67bac514076143a3f017254a9"
+      }
+    },
+    "registro": {
+      "revisione": {
+        "sha256": "3e913c9bde03078d272e484869ce083694b75bd6b32f3756b9e59cd82fc82844",
+        "contesto": "b5117f9a85dce3873318307cee35ad9bec47ca3e6d39299a619cd6a662960f10"
+      },
+      "data": "2026-12-21",
+      "esito": "approvato",
+      "conferma": "Approvata dal docente (esempio)",
+      "classe": "medio",
+      "base": {
+        "sha256": "a9e3a7a0bf83018e086453f1e9b53fa5e6cb6527b3d89204c08bd3d24eae00ed",
+        "contesto": "4ecf4cdaca17e0dc76a7e6ce4b63ae5a94755f2af752113d349bce0b068dbc34"
+      }
+    }
+  }
+}

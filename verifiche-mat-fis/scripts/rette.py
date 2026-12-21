@@ -258,7 +258,7 @@ def genera(cartella, versione):
 
 def correttore(cartella, versione, svolgimento):
     _, config = versione_approvata(cartella, versione, "scaletta")
-    corrente, _ = versione_approvata(cartella, versione, "registro")
+    versione_approvata(cartella, versione, "registro")
     prova = cartelle.percorso(cartella, "prova", versione)
     if blocco_prova(config) not in prova.read_text(encoding="utf-8"):
         raise ValueError("Le consegne sono cambiate: aggiorna la soluzione prima di generare il correttore.")
@@ -267,7 +267,7 @@ def correttore(cartella, versione, svolgimento):
     campi = set(registro_evidenze.COLS) - {"Max", "Note utente"}
     if [{k: r[k] for k in campi} for r in lette] != [{k: r[k] for k in campi} for r in righe]:
         raise ValueError("Sono cambiate le azioni del registro: aggiorna la soluzione prima di generare il correttore.")
-    soluzione["revisione_registro"] = corrente["approvazioni"]["registro"]["revisione"]
+    soluzione["revisione_registro"] = progetto.approvazione(cartella, versione, "registro")["revisione"]
     path = cartelle.percorso(cartella, "soluzione", versione)
     if path.exists():
         precedente = progetto.leggi_json(path)

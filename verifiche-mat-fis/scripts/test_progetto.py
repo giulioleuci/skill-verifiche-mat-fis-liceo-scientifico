@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for v in ("A", "B"):
         progetto.versione(c, v, 45, "Palatino", "A" if v == "B" else None)
         cartelle.percorso(c, "scaletta", v).write_text("Quesito sul segno")
-        progetto.approva(c, v, "scaletta")
+        progetto.approva(c, v, "scaletta", conferma="ok")
         prova = cartelle.percorso(c, "prova", v)
         figura = c / f"calcoli/grafico_{v}.tex"
         figura.write_text("x")
@@ -45,14 +45,28 @@ with tempfile.TemporaryDirectory() as tmp:
         src.write_text(json.dumps(righe))
         registro_evidenze.write(src, dst, "medio")
         with error(ValueError, "--classe"):
-            progetto.approva(c, v, "registro")
-        progetto.approva(c, v, "registro", "medio")
+            progetto.approva(c, v, "registro", conferma="ok")
+        progetto.approva(c, v, "registro", "medio", conferma="ok")
+
+    # approvazioni.json: serve conferma o delega (una sola), con data ed esito; la delega vale per quell'approvazione
+    with error(ValueError, "conferma"):
+        progetto.approva(c, "A", "scaletta")
+    with error(ValueError, "conferma"):
+        progetto.approva(c, "A", "scaletta", conferma="ok", delega="d")
+    voce = progetto.approvazione(c, "A", "registro")
+    assert voce["esito"] == "approvato" and voce["conferma"] == "ok" and voce["data"] and "delega" not in voce
+    assert "approvazioni" not in (c / "progetto.json").read_text()
+    progetto.approva(c, "A", "scaletta", delega="Approva tu per me")
+    assert progetto.approvazione(c, "A", "scaletta")["delega"] == "Approva tu per me" and "conferma" not in progetto.approvazione(c, "A", "scaletta")
+    assert progetto.approvazione(c, "B", "scaletta")["conferma"] == "ok"
 
     prima = (c / "progetto.json").read_bytes()
     prova.write_text(testo.replace("+", "-"))
     stato = progetto.stato(c)
     assert stato["A"]["registro"] == "approvato" and stato["B"]["registro"] == "da riallineare"
     assert "x-1" in stato["B"]["prossima_azione"]
+    assert stato["B"]["comando_successivo"].startswith("rivedi-prova") and stato["B"]["documento_da_approvare"] is None
+    assert stato["A"]["comando_successivo"] == "genera-correttore A" and stato["A"]["decisioni_pendenti"] is None
     with error(ValueError, "prova_B"):
         compila.compila(c, "B", ("prova",))
     with error(ValueError, "prova_B"):
@@ -77,7 +91,7 @@ with tempfile.TemporaryDirectory() as tmp:
     wb.salva(dst)
     prima = (c / "progetto.json").read_bytes()
     with error(ValueError, "L3 deve"):
-        progetto.approva(c, "B", "registro", "medio")
+        progetto.approva(c, "B", "registro", "medio", conferma="ok")
     assert (c / "progetto.json").read_bytes() == prima
     for i, r in enumerate(righe, 2):
         ws.imposta(i, col["Livello"], r["Livello"])
@@ -115,7 +129,7 @@ with tempfile.TemporaryDirectory() as tmp:
         registro_evidenze.write(src, dst, "medio")
     progetto.versione(c, "REC1", 90, "Palatino", metadati={"finalita": "recupero"})
     registro_evidenze.write(src, dst, "medio")
-    progetto.approva(c, "REC1", "registro", "medio")
+    progetto.approva(c, "REC1", "registro", "medio", conferma="ok")
 
     for ruolo in ("correttore", "svolgimento"):
         tex = cartelle.percorso(c, ruolo, "A")

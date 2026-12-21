@@ -48,7 +48,7 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 **Che cosa fa.**
 1. Propone una scaletta con ID stabili per argomento, livelli `1/2/3` di esercizi e punti (distribuzione per classe in [valutazione.md §3](valutazione.md#3-livelli-cognitivi)), tempi e supporti.
-2. Attende l'approvazione esplicita della scaletta (`progetto.py approva NN_NOME V scaletta`).
+2. Attende l'approvazione esplicita della scaletta (`progetto.py approva NN_NOME V scaletta --conferma "<parole del docente>"`).
 3. Verifica i calcoli con Python. Deriva il TeX dal modello, registra con `progetto.py traccia NN_NOME V`, compila e controlla il testo estratto.
 
 **Output.** `scalette/scaletta_<V>.md`, `prove/prova_<V>.tex` e `.pdf`, `controlli/testo_<V>.txt`, `calcoli/`.
