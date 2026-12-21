@@ -167,7 +167,7 @@ with tempfile.TemporaryDirectory() as tmp:
     src.write_text(json.dumps(righe))
     registro_evidenze.write(src, dst, "medio")
     xlsx = cartelle.percorso(q, "domande")
-    domande = [dict(argomento=s, versioni=[dict(testo=s, corretta="1", errate=["2", "3"])])
+    domande = [dict(argomento=s, indicatore="ANA", versioni=[dict(testo=s, corretta="1", errate=["2", "3"])])
                for s in ("locale", "retta_param")]
     assert not domande_foglio.scrivi(domande, xlsx)[0]
     banca.aggiungi(q)

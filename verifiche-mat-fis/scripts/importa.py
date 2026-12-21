@@ -116,7 +116,7 @@ def quiz_import(punteggi, dest, stat, chiavi, base):
     if chiavi is None:  # chiavi sintetiche: 1 = alternativa A (corretta), 0 = B; i distrattori non sono disponibili
         if any(not isfinite(p) for p in base) or base[0] <= 0:
             sys.exit("Servono punteggi finiti e un punteggio positivo per la risposta corretta")
-        chiavi = {"base": base, "soglia": 0.58, "pesi": None, "senza_distrattori": True, "varianti": [{"codice": "IMPR", "domande": [
+        chiavi = {"base": base, "pesi": None, "senza_distrattori": True, "varianti": [{"codice": "IMPR", "domande": [
             {"n": n, "foglio": f"D{n:02d}", "riga": 2, "alternative": ["corretta", "errata"],
              "corretta": "A", "punti": base, "ind": None} for n in dom]}]}
     wb = tabelle.Libro()
@@ -139,7 +139,7 @@ def quiz_import(punteggi, dest, stat, chiavi, base):
     with tempfile.TemporaryDirectory(dir=dest) as tmp:
         risposte = Path(tmp) / "risposte_studenti.ods"
         wb.salva(risposte)
-        quiz.correggi(chiavi, risposte, None, dest, stat)
+        quiz.correggi(chiavi, risposte, dest, stat)
         risposte.replace(dest / risposte.name)
 
 

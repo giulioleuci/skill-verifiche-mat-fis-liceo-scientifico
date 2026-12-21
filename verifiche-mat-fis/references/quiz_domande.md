@@ -12,7 +12,7 @@ Acquisisci la [radice di lavoro](cartelle.md#1-regola). Raccogli insieme i dati 
 5. **Versioni**: quante versioni equivalenti per domanda, perché le varianti ne estraggano una diversa (default 2 per le domande centrali, 1 per le altre).
 6. **Supporti**: formulario o costanti ammessi (numerati: attendi conferma), calcolatrice. Il quiz non riporta formule non concordate.
 7. **Punteggi e soglia**: usa le impostazioni del docente e il [riepilogo dei valori predefiniti](quiz.md#2-parametri-da-chiedere).
-7 bis. **Alternative da non mescolare**: «nessuna delle precedenti», «tutte le precedenti» o alternative numeriche in ordine crescente: colonna `Alternative fisse` (vedi [quiz §1](quiz.md)); la corretta compare anche fra le colonne `Alternativa`.
+7 bis. **Alternative da non mescolare**: «nessuna delle precedenti», «tutte le precedenti» (ammesse, [REGOLA-QUI-01](regole.md#regola-qui-01--nessuna-delle-precedenti-e-tutte-le-precedenti)) o alternative numeriche in ordine crescente: colonna `Alternative fisse` (vedi [quiz §1](quiz.md)); la corretta compare anche fra le colonne `Alternativa`.
 8. Se esiste una banca (`_banca/banca.ods`), chiedi se riusare domande: `banca-domande` (§5).
 
 ## 2. Scaletta e approvazione
@@ -22,7 +22,7 @@ Salva `controlli/scaletta_domande.md` con una tabella: numero, argomento, indica
 ## 3. Scrittura
 
 - Una sola risposta corretta, formulata in modo non ambiguo. Il testo non suggerisce la risposta e non riporta formule non concordate.
-- **Distrattori plausibili**: ognuno corrisponde a un errore tipico (segno, unità, confusione fra grandezze, formula applicata male, risultato intermedio). Non usare «nessuna delle precedenti» né «tutte le precedenti»; alternative di lunghezza simile, senza ripetizioni.
+- **Distrattori plausibili**: ognuno corrisponde a un errore tipico (segno, unità, confusione fra grandezze, formula applicata male, risultato intermedio). «Nessuna delle precedenti» e «tutte le precedenti» solo come alternativa fissa ([REGOLA-QUI-01](regole.md#regola-qui-01--nessuna-delle-precedenti-e-tutte-le-precedenti)). Indicatore su ogni domanda ([QUI-02](regole.md#regola-qui-02--indicatore-su-ogni-domanda)), numero di alternative 4 di default ([QUI-03](regole.md#regola-qui-03--numero-di-alternative)) e checklist di qualità ([QUI-04](regole.md#regola-qui-04--qualità-delle-alternative)) con casi limite sulle domande qualitative.
 - Le versioni della stessa domanda valutano la stessa abilità con dati diversi.
 - Convalida ogni calcolo con uno script Python autonomo (`verifica-calcoli`) prima di inserirlo, e costruisci i distrattori numerici con `calc_varianti.domanda` (errori tipici applicati alla formula; `controlli/distrattori.txt` spiega ogni alternativa, vedi [calcoli](calcoli.md#3-moduli)).
 - LaTeX in matematica con `$...$`, `\SI` per le grandezze fisiche (preambolo in [latex](latex.md)).

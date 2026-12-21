@@ -147,7 +147,7 @@ Adattato da [multiple-choice-randomizer-latex](https://github.com/giulioleuci/mu
 
 | Sottocomando | Effetto |
 |---|---|
-| `genera NN_NOME [--varianti 2] [--corretta 4] [--non-data 1] [--errata 0] [--annullata P] [--minimo P] [--soglia 0.58] [--pesi ANA=250,…] [--no-pdf]` | `domande/domande.ods` → `varianti/`, `stampa/quiz_stampa.pdf`, `correzioni/risposte_studenti.ods`. Non sovrascrive `quiz_chiavi.json`. |
+| `genera NN_NOME [--varianti 2] [--corretta 4] [--non-data 1] [--errata 0] [--annullata P] [--minimo P] [--pesi ANA=250,…] [--no-pdf]` | `domande/domande.ods` → `varianti/`, `stampa/quiz_stampa.pdf`, `correzioni/risposte_studenti.ods`. Non sovrascrive `quiz_chiavi.json`. |
 | `leggi NN_NOME` | Legge `consegne/` con OpenCV e scrive `correzioni/risposte_scansioni.ods` e `letture/`. Rilanciabile: aggiunge solo i file nuovi. |
 | `rivedi NN_NOME [--no-browser]` | Server locale (`127.0.0.1`, porta casuale, token) con l'editor di `assets/rivedi/`. Tasti: `A`–`J` imposta, `0` svuota, `*` annulla, `Invio` conferma, frecce e `[` `]` navigano. Salvataggio automatico. |
 | `correggi NN_NOME [--risposte FILE] [--revisione-confermata] [--soglia S]` | `quiz_risultati.ods` (Studenti, Domande, Distrattori, Classe) e `statistiche/`. Per le scansioni esige la conferma del docente. Si ferma per ID duplicati o codici sconosciuti. |

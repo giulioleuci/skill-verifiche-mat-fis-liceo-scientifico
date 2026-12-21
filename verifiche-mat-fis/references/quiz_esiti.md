@@ -9,7 +9,7 @@ Con ODS compilato procedi direttamente. Con scansioni attendi prima la [revision
 Il docente compila `correzioni/risposte_studenti.ods`. Per le scansioni usa `--risposte NN_NOME/correzioni/risposte_scansioni.ods --revisione-confermata` dopo la revisione. Entrambi i file contengono `ID` (anonimo, deciso dal docente), `Nome` (facoltativa), `Codice` (quello sul foglio) e una colonna per domanda (1, 2, ...) con la lettera segnata. Cella vuota = non data; `*` = annullata (non data, punti `--annullata`); più lettere valide (`AB`, due cerchi anneriti) valgono `*`. Poi:
 
 ```
-python scripts/quiz.py correggi NN_NOME [--risposte file.ods] [--revisione-confermata] [--soglia 0.58]
+python scripts/quiz.py correggi NN_NOME [--risposte file.ods] [--revisione-confermata]
 ```
 
 Produce in `correzioni/` `quiz_risultati.ods` (con i nomi) e in `statistiche/` `statistiche.md` e `statistiche_{classe,domande,distrattori,indicatori,distribuzione}.csv` ([statistiche](statistiche.md): affidabilità KR-20, errore standard di misura, segnalazioni «rivedere»). In `quiz_risultati.ods`:

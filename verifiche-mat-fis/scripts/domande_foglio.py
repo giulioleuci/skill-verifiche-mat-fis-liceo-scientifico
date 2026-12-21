@@ -12,6 +12,7 @@ Una domanda = un foglio (D01, D02...); ogni versione e' una riga, quiz.py ne sce
 Per un ordine fisso, "ordine" elenca tutte le alternative e "fisse" indica quante restano in coda.
 """
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -54,6 +55,10 @@ def scrivi(domande, dst):
     return esito
 
 
+ASSOLUTI = re.compile(r"\b(sempre|mai|tutti|tutte|nessuno|nessuna|soltanto|esclusivamente|ovunque)\b", re.I)
+NESSUNA = re.compile(r"\b(nessuna|nessuno|tutte|tutti)\b.*\bprecedent", re.I)
+
+
 def controlla(path, origine=None):
     """Ritorna (errori, avvisi, riepilogo)."""
     try:
@@ -70,8 +75,22 @@ def controlla(path, origine=None):
                 avv.append(f"{f} riga {q['riga']}: la risposta corretta compare anche fra le alternative")
             if q["arg"] and q["arg"] not in nomi:
                 err.append(f"{f} riga {q['riga']}: argomento {q['arg']!r} non è una sigla delle schede (references/schede)")
-            if len(q["errate"]) < 3:
-                avv.append(f"{f} riga {q['riga']}: solo {len(q['errate']) + 1} alternative (consigliate almeno 4)")
+            dove, alt = f"{f} riga {q['riga']}", [q["corretta"], *q["errate"]]
+            if not q["ind"]:
+                err.append(f"{dove}: indicatore mancante (REGOLA-QUI-02): ANA, SVI, ARG o COM")
+            if len(alt) not in range(2, 6):
+                err.append(f"{dove}: {len(alt)} alternative: da 2 a 5 (REGOLA-QUI-03)")
+            elif len(alt) != 4:
+                avv.append(f"{dove}: {len(alt)} alternative: 4 di default, 3 per domande complesse, 5 per semplici, 2 per vero/falso; conferma col docente (REGOLA-QUI-03)")
+            if len(alt) == 2 and {str(a).strip().lower() for a in alt} != {"vero", "falso"}:
+                avv.append(f"{dove}: due alternative che non sono vero/falso (REGOLA-QUI-03)")
+            if any(NESSUNA.search(str(a)) for a in alt) and q["fisse"] is None:
+                avv.append(f"{dove}: «nessuna/tutte le precedenti» senza `Alternative fisse`: l'ordine mescolato la rende priva di senso (REGOLA-QUI-01)")
+            if any(ASSOLUTI.search(str(a)) for a in q["errate"]):
+                avv.append(f"{dove}: assoluto (sempre, mai, tutti, nessuno…) in un distrattore: lo rende riconoscibile (REGOLA-QUI-04)")
+            lung = [len(str(a)) for a in alt]
+            if len(alt) > 1 and max(lung) > 2 * min(lung) + 10:
+                avv.append(f"{dove}: lunghezze molto diverse ({min(lung)}–{max(lung)} caratteri) (REGOLA-QUI-04)")
     n_v = sum(len(q) for q in fogli.values())
     ind = {}
     for q in (q for qs in fogli.values() for q in qs):

@@ -96,7 +96,7 @@ Nelle griglie d'esame non c'è COM. IND (arancio) e DAT (teal) sono propri di qu
 
 Esempio: 537,5 → 550 → «5½» (5,50). Un totale di 120 → 200 → voto 2.
 
-Nelle statistiche delle prove la sufficienza è voto ≥ 6; nei quiz vale la soglia (default 0,58, solo per il flag «sufficiente»).
+Nelle statistiche delle prove la sufficienza è voto ≥ 6; anche nei quiz (conversione in decimi, 6 o 6−: [REGOLA-QUI-05](../verifiche-mat-fis/references/regole.md)).
 
 ## 7. Quiz a scelta multipla
 

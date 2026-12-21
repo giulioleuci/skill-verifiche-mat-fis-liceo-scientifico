@@ -34,8 +34,8 @@ with tempfile.TemporaryDirectory() as d:
     wb = tabelle.Libro()
     for i in range(3):
         ws = wb.crea(f"q{i}")
-        ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1", "Alternativa 2", "Alternativa 3", "Punteggio corretta"])
-        ws.append([f"Quanto fa $1+{i}$?", str(1 + i), "7", "8", "9", 6 if i == 2 else None])
+        ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1", "Alternativa 2", "Alternativa 3", "Punteggio corretta", "Indicatore"])
+        ws.append([f"Quanto fa $1+{i}$?", str(1 + i), "7", "8", "9", 6 if i == 2 else None, "ANA"])
     wb.salva(d / "d.ods")
     q = nuovo(d, "q", d / "d.ods")
     approva(q)
@@ -65,7 +65,7 @@ with tempfile.TemporaryDirectory() as d:
     assert sum(r[4] for r in dis if r[3] == "sì") == 3, "solo lo studente 'a' ha scelto le corrette"
     assert all(r[2] != "Z" for r in dis), "lettere non valide non sono alternative"
     assert rows["a"][8] == "sì" and rows["a"][9] is not None  # voto sempre presente anche senza indicatori
-    assert rows["a"][12:14] == (1000, "10"), rows["a"]
+    assert rows["a"][13:15] == (1000, "10"), rows["a"]
     # da scansioni: colonna Nome facoltativa, colonne lette per intestazione
     wb = tabelle.apri(q / "correzioni/risposte_studenti.ods"); ws = wb.attivo
     del ws.righe[1:]
@@ -188,7 +188,7 @@ with tempfile.TemporaryDirectory() as d:
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)
     wb = tabelle.Libro(); ws = wb.crea("D01")
-    ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1"]); ws.append(["Rossi & Verdi?", "1", "2"]); wb.salva(d / "d.ods")
+    ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1", "Indicatore"]); ws.append(["Rossi & Verdi?", "1", "2", "ANA"]); wb.salva(d / "d.ods")
     q = nuovo(d, "q", d / "d.ods")
     r = subprocess.run([sys.executable, str(Q.with_name("domande_foglio.py")), "anteprima", str(q)],
                        capture_output=True, text=True)
@@ -196,7 +196,7 @@ with tempfile.TemporaryDirectory() as d:
     ws.imposta(2, 1, r"Rossi \& Verdi?")
     wb.salva(q / "domande/domande.ods")
     approva(q)
-    for arg, val in (("--varianti", "0"), ("--soglia", "nan"), ("--pesi", "ANA=1000")):
+    for arg, val in (("--varianti", "0"), ("--pesi", "SVI=1000")):
         r = subprocess.run([sys.executable, str(Q), "genera", str(q), arg, val, "--no-pdf"], capture_output=True, text=True)
         assert r.returncode and arg in r.stderr and not list((q / "varianti").iterdir()), r
     run("genera", str(q), "--varianti", "1")

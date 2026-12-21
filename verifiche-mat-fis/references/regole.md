@@ -38,6 +38,26 @@ Tre tipologie: relazione su dati forniti, relazione su dati misurati, relazione 
 
 Le sigle `lab*` delle schede si collegano alle voci così: `lab*_strumenti_*`, `lab*_misure_*`, `lab*_calibro_*` e le esperienze alimentano DOC (apparato, presa dati); `lab*_propagazione_*`, `lab*_analisi_*`, `lab*_errori_*` e `lab*_compatibilita*` ANL; `lab*_tabelle_grafici`, `lab*_grafici_*` RAP; `lab*_relazione` ARG e COM. Il docente può cambiare il collegamento nel brief.
 
+## REGOLA-QUI-01 · «Nessuna delle precedenti» e «tutte le precedenti»
+
+Ammesse in base alla domanda, solo come ultima alternativa fissa (colonna `Alternative fisse`): con l'ordine mescolato perdono senso, e `domande_foglio.py check` lo segnala.
+
+## REGOLA-QUI-02 · Indicatore su ogni domanda
+
+Ogni domanda ha un indicatore ANA, SVI, ARG o COM (colonna `Indicatore`) e la mappa domanda → indicatore compare nella scaletta delle domande. La domanda senza indicatore è un errore. Il livello cognitivo atteso è sulla scala 1/2/3, non facile/media/difficile.
+
+## REGOLA-QUI-03 · Numero di alternative
+
+Di default 4 alternative; 3 per le domande particolarmente complesse, 5 per quelle particolarmente semplici, 2 per vero/falso. Ogni domanda può averne un numero diverso, da 2 a 5; fuori da 4 il docente conferma. L'agente propone e chiede in caso di dubbio.
+
+## REGOLA-QUI-04 · Qualità delle alternative
+
+Checklist: una sola risposta corretta; alternative di lunghezza simile; nessun assoluto (sempre, mai, tutti, nessuno) nei distrattori; omogeneità dimensionale (`calc_fis.verifica_dimensioni`); distrattori distinti, ognuno da un errore tipico delle schede e non da una trasformazione meccanica, escluse operazioni dimensionalmente incoerenti. Nelle domande qualitative controlla i casi limite (v = 0, k = 0, caso degenere) per escludere due risposte difendibili.
+
+## REGOLA-QUI-05 · Voto del quiz
+
+Il totale su 1000 si converte in decimi con passo 0,25 (7,25 è 7+); la sufficienza è 6, accettato anche 6−. La conversione sta solo in `conversione_voto.py`; non esiste una soglia percentuale separata.
+
 ## REGOLA-REC-01 · Esiti NR/PR/R e superamento per argomento
 
 **NR** non recuperato; **PR** parzialmente recuperato (voto 5); **R** recuperato (voto 6). Il recupero è superato per argomento, senza soglia complessiva. Il voto lo decide il docente. Per ogni obiettivo minimo da 1 a 3 evidenze minime con descrittori NR/PR/R, ricavate dagli obiettivi minimi delle schede.

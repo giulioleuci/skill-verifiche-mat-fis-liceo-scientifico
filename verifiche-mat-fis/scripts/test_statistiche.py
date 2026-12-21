@@ -98,8 +98,8 @@ with tempfile.TemporaryDirectory() as d:
     assert py(S / "domande_foglio.py", "write", q, d / "d.json", ok=False).returncode == 1  # alternativa ripetuta
     assert (q / "domande/domande.ods").read_bytes() == domande_foglio_prima
     wb = tabelle.Libro(); ws = wb.crea("D01")  # colonne in un altro ordine; con 'Alternative fisse' la corretta sta fra le alternative
-    ws.append(["Argomento", "Risposta corretta", "Testo della domanda", "Alternativa 1", "Alternativa 2", "Alternative fisse"])
-    ws.append(["retta_analitica", "2", "Quanto fa $1+1$?", "2", "Nessuna delle precedenti", 1]); wb.salva(d / "fisse.ods")
+    ws.append(["Argomento", "Risposta corretta", "Testo della domanda", "Alternativa 1", "Alternativa 2", "Alternative fisse", "Indicatore"])
+    ws.append(["retta_analitica", "2", "Quanto fa $1+1$?", "2", "Nessuna delle precedenti", 1, "ANA"]); wb.salva(d / "fisse.ods")
     assert domande_foglio.controlla(d / "fisse.ods")[0] == []
     domande_foglio.conferma(q, mostra=True)
     domande_foglio.conferma(q)
@@ -148,9 +148,9 @@ with tempfile.TemporaryDirectory() as d:
     fissa = cartelle.nuova(d, "storia", "quiz")
     wb = tabelle.apri(d / "fisse.ods")
     wb.attivo.imposta(2, 3, "Una domanda distinta")
-    wb.attivo.append(["retta_analitica", "1", "Altra domanda", "1", "Un'alternativa\nsu due righe", "tutte"])
-    wb.attivo.imposta(1, 7, "Punteggio corretta")
-    wb.attivo.imposta(3, 7, 6)
+    wb.attivo.append(["retta_analitica", "1", "Altra domanda", "1", "Un'alternativa\nsu due righe", "tutte", "ANA"])
+    wb.attivo.imposta(1, 8, "Punteggio corretta")
+    wb.attivo.imposta(3, 8, 6)
     wb.salva(fissa / "domande/domande.ods")
     py(S / "banca.py", "aggiungi", fissa)
     py(S / "banca.py", "componi", q2, "--n", 5, "--argomento", "retta_analitica")

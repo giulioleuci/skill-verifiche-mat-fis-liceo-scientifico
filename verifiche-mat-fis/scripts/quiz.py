@@ -30,6 +30,7 @@ import progetto
 import omr
 import statistiche
 from conversione_voto import voto  # voto in decimi dalla scala 1000, come le altre verifiche
+SUFFICIENZA = 5.75  # 6− in decimi: unica soglia, al posto del 58% ereditato
 from fascicolo import pagine
 import grafici
 import tabelle
@@ -266,8 +267,6 @@ def cmd_genera(a):
         sys.exit("--varianti: serve un numero positivo entro il numero di codici disponibili")
     if any(not isfinite(p) for p in (*base, a.annullata, a.minimo) if p is not None) or base[0] <= 0:
         sys.exit("Servono punteggi finiti e un punteggio positivo per la risposta corretta")
-    if not 0 <= a.soglia <= 1:
-        sys.exit("--soglia: serve una frazione da 0 a 1")
     nota = (f" $\\cdot$ risposta annullata: {fmt(a.annullata)}" if a.annullata is not None else "") \
         + (f" $\\cdot$ punteggio minimo: {fmt(a.minimo)}" if a.minimo is not None else "")
     c = a.cartella
@@ -301,7 +300,7 @@ def cmd_genera(a):
     else:
         pesi = None
     with tempfile.TemporaryDirectory(prefix=".quiz-", dir=c) as tmp:
-        chiavi = {"base": base, "annullata": a.annullata, "minimo": a.minimo, "soglia": a.soglia, "pesi": pesi, "varianti": varianti}
+        chiavi = {"base": base, "annullata": a.annullata, "minimo": a.minimo, "pesi": pesi, "varianti": varianti}
         pubblica_quiz(a, Path(tmp), out, chiavi, nota)
     print(f"Codici variante: {', '.join(v['codice'] for v in varianti)}\nOutput in {out}/")
 
@@ -428,7 +427,7 @@ def correggi_studenti(chiavi, path, revisione_confermata=False):
     return studenti
 
 
-def calcola_statistiche(studenti, soglia):
+def calcola_statistiche(studenti):
     perc = sorted(x["perc"] for x in studenti)
     media, dev = st.fmean(perc), st.pstdev(perc)
     bounds = [statistiche.percentile(perc, p) for p in (4, 11, 23, 40, 60, 77, 89, 96)]
@@ -436,7 +435,7 @@ def calcola_statistiche(studenti, soglia):
         x["z"] = round((x["perc"] - media) / dev, 2) if dev else 0.0
         x["percentile"] = round((sum(p < x["perc"] for p in perc) + sum(p <= x["perc"] for p in perc)) / 2 / len(perc) * 100, 2)
         x["stanine"] = bisect_right(bounds, x["perc"]) + 1
-        x["sufficiente"] = x["perc"] >= soglia * 100
+        x["sufficiente"] = voto(x["perc"] * 10)[1] >= SUFFICIENZA  # 6 e anche 6- (REGOLA-QUI-01)
     perc_ordine = [x["perc"] for x in studenti]
     esiti = [dict(x["esiti"]) for x in studenti]
     domande = {}
@@ -448,7 +447,7 @@ def calcola_statistiche(studenti, soglia):
         tot = d["c"] + d["e"] + d["n"]
         d.update({"tot": tot, "difficolta": round(1 - d["c"] / tot, 2),
                   "discriminazione": statistiche.discriminazione(corretta, perc_ordine)})
-    classe = statistiche.descrittive(perc) + [("Soglia sufficienza %", soglia * 100),
+    classe = statistiche.descrittive(perc) + [("Sufficienza", "voto ≥ 6−"),
                                               ("Sufficienti %", round(100 * sum(x["sufficiente"] for x in studenti) / len(studenti), 2))]
     classe += statistiche.affidabilita_righe(M, len(studenti), "domande corrette")
     return domande, classe, perc
@@ -476,18 +475,15 @@ def distrattori(chiavi, studenti):
 def cmd_correggi(a):
     chiavi = json.loads(cartelle.percorso(a.cartella, "chiavi").read_text(encoding="utf-8"))
     dest = cartelle.percorso(a.cartella, "correzioni", crea=True)
-    correggi(chiavi, a.risposte or dest / "risposte_studenti.ods", a.soglia, dest,
+    correggi(chiavi, a.risposte or dest / "risposte_studenti.ods", dest,
              cartelle.percorso(a.cartella, "statistiche", crea=True), a.revisione_confermata)
 
 
-def correggi(chiavi, risposte, soglia, dest, stat=None, revisione_confermata=False):
+def correggi(chiavi, risposte, dest, stat=None, revisione_confermata=False):
     """Scrive quiz_risultati.ods in dest, statistiche_*.csv e statistiche.md in stat (default: dest)."""
     dest.mkdir(parents=True, exist_ok=True)
-    soglia = soglia if soglia is not None else chiavi["soglia"]
-    if not 0 <= soglia <= 1:
-        sys.exit("--soglia: serve una frazione da 0 a 1")
     studenti = correggi_studenti(chiavi, risposte, revisione_confermata)
-    domande, classe, perc = calcola_statistiche(studenti, soglia)
+    domande, classe, perc = calcola_statistiche(studenti)
     wb = tabelle.Libro()
     ws = wb.crea("Studenti", stile="intestazione")
     pesi = chiavi.get("pesi") or {}
@@ -734,7 +730,6 @@ def main():
     g.add_argument("--errata", type=float, default=0, help="punti risposta errata (default 0)")
     g.add_argument("--annullata", type=float, help="punti risposta annullata (due cerchi; default: come non data)")
     g.add_argument("--minimo", type=float, help="punteggio minimo del quiz (default: nessuno; con --errata negativa evita totali negativi)")
-    g.add_argument("--soglia", type=float, default=0.58, help="soglia di sufficienza, frazione (default 0.58)")
     g.add_argument("--pesi", help="con colonna 'Indicatore': pesi su 1000, es. ANA=250,SVI=400,ARG=200,COM=150 (default: il profilo piu' frequente)")
     g.add_argument("--no-pdf", action="store_true", help="scrive solo i .tex")
     g.set_defaults(f=cmd_genera)
@@ -749,7 +744,6 @@ def main():
     c.add_argument("cartella")
     c.add_argument("--revisione-confermata", action="store_true", help="il docente ha rivisto le scansioni")
     c.add_argument("--risposte", help="default: correzioni/risposte_studenti.ods")
-    c.add_argument("--soglia", type=float, help="sovrascrive la soglia salvata da genera")
     c.set_defaults(f=cmd_correggi)
     a = p.parse_args()
     a.f(a)

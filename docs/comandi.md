@@ -203,10 +203,10 @@ Difficoltà = 1 − quota di risposte corrette; con più quiz è la media pesata
 
 Per qualunque provenienza verifica `domande.ods` con `check` e `anteprima`. Dopo conferma del PDF esegui `domande_foglio.py approva NN_NOME`. Se cambia il file ripeti i controlli.
 ```sh
-python3 scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 --errata 0 --annullata 0 --minimo 0 --soglia 0.58 --pesi ANA=250,SVI=400,ARG=200,COM=150 --no-pdf]
+python3 scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 --errata 0 --annullata 0 --minimo 0 --pesi ANA=250,SVI=400,ARG=200,COM=150 --no-pdf]
 ```
 
-**Parametri chiesti.** Numero di versioni (default 2), pesi per indicatore, punti per risposta corretta/non data/errata (default 4, 1, 0), punti per risposta annullata (due cerchi), punteggio minimo, soglia di sufficienza (default 0,58).
+**Parametri chiesti.** Numero di versioni (default 2), pesi per indicatore, punti per risposta corretta/non data/errata (default 4, 1, 0), punti per risposta annullata (due cerchi), punteggio minimo. Voto: conversione in decimi del totale su 1000, sufficienza 6 o 6−.
 
 **Il foglio.** Anonimo: nessun titolo, materia o versione; codice di 4 caratteri della variante (per esempio `K7Q2`) in intestazione e nel QR; foglio risposte con cerchi A…J, quattro quadrati neri di riferimento e casella per cognome e nome. Lo studente annerisce un cerchio; per annullare ne annerisce due o più; nessuna correzione. Numero pari di pagine per la stampa fronte-retro; fascicolo A3 con 3 o più pagine.
 
@@ -225,7 +225,7 @@ python3 scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 -
 ```sh
 python3 scripts/quiz.py leggi NN_NOME
 python3 scripts/quiz.py rivedi NN_NOME [--no-browser]
-python3 scripts/quiz.py correggi NN_NOME [--risposte file.ods] [--revisione-confermata] [--soglia 0.58]
+python3 scripts/quiz.py correggi NN_NOME [--risposte file.ods] [--revisione-confermata]
 ```
 
 **Lettura.** Ogni risposta riceve uno stato: `ok` (riempimento ≥ 50% e secondo segno < 15%), `proposta` (probabile, da confermare), `annullata` (due cerchi, scritto `*`), `vuota`. Ogni domanda ha una confidenza 0–1; l'editor mostra prima i dubbi maggiori. Rilanciare `leggi` aggiunge solo i file nuovi.
