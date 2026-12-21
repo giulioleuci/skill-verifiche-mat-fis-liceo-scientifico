@@ -39,6 +39,7 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 | `approva NN_NOME ID scaletta\|registro (--conferma TESTO \| --delega TESTO) [--classe medio]` | Valida prima di salvare in `approvazioni.json`, con data ed esito. Serve la conferma del docente o la sua delega per quell'approvazione. Chiedi il livello mancante. |
 | `brief nuova\|imposta\|verifica NN_NOME [id=valore …]` | Brief della prova in `controlli/brief.ods` ([brief.py](#briefpy)). `verifica` stampa le decisioni pendenti in JSON ed esce con 3 se ce ne sono. |
 | `scaletta verifica\|scheletro NN_NOME V` | `verifica`: errori e avvisi della scaletta (exit 1 se ci sono errori). `scheletro`: evidenze candidate in `controlli/scheletro_<V>.json` (anche `scaletta.py`). |
+| `tempi NN_NOME V` | Stima e margine dalla scaletta, margine minimo per classe, fattore di tempo delle versioni ridotte o adattate, coerenza peso/tempo (JSON, exit 1 con errori). `versione` accetta `--fattore-tempo` e `--tempo-osservato`. |
 | `traccia NN_NOME V [--tipografia MOTIVO]` | Registra la traccia e le figure dalla scaletta approvata. Documenta solo refusi a parità di revisione. |
 | `preferenze NN_NOME mostra`, `riprendi CAMPI --da NN_ORIGINE`, `ripristina CAMPI` | Confronta le sole scelte selezionate. Scrivi solo con `--applica`. |
 | `argomento NN_NOME SIGLA NOME [--locale]` | Dicitura didattica per una sigla canonica o nuova coppia locale confermata. |
@@ -215,6 +216,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
 | `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazioni `migra --ods` e `migra --glossario`. |
+| `test_tempi.py` | Tempi: stima per punto, margine minimo, fattore delle versioni ridotte o adattate. |
 | `test_prova_lint.py` | Lint TeX: notazioni per anno, virgola decimale, unità, prova anonima, soluzioni nei commenti. |
 | `test_regole_didattiche.py` | Regole didattiche del registro: ID, verbi, similarità, tetti, soglia, vincoli per argomento. |
 | `test_scaletta.py` | Scaletta: tabella, livelli, sigle, dipendenze, tempi, argomenti del brief, scheletro. |

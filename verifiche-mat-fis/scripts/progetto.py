@@ -3,6 +3,7 @@
 
 Uso: progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--base ID] [--fase FASE]
      progetto.py stato NN_NOME                           (JSON per versione: fase, documento da approvare, decisioni pendenti, comando successivo)
+     progetto.py tempi NN_NOME ID    (stima, margine e fattore di tempo: vedi tempi.py)
      progetto.py scaletta verifica|scheletro NN_NOME ID    (vedi scaletta.py)
      progetto.py brief nuova|imposta|verifica NN_NOME [id=valore ...]   (vedi brief.py; verifica esce con 3 se ci sono decisioni pendenti)
      progetto.py approva NN_NOME ID scaletta|registro (--conferma TESTO | --delega TESTO) [--classe LIVELLO]
@@ -73,6 +74,9 @@ def valida(data):
             raise ValueError(f'versione {name}: le approvazioni stanno in approvazioni.json: usa cartelle.py migra --approvazioni')
         if version.get("finalita", "ordinaria") not in ("ordinaria", "recupero"):
             raise ValueError(f"{name}: finalità non valida")
+        for campo in ('fattore_tempo', 'tempo_osservato_minuti'):
+            if campo in version and (isinstance(version[campo], bool) or not isinstance(version[campo], (int, float)) or version[campo] <= 0):
+                raise ValueError(f'versione {name}: {campo} deve essere un numero positivo')
         riferimento = version.get('base')
         if riferimento is not None and (not isinstance(riferimento, str) or riferimento not in data['versioni'] or riferimento == name):
             raise ValueError(f'versione {name}: versione di base non valida')
@@ -489,6 +493,11 @@ def main():
     approve.add_argument("--conferma", help="parole con cui il docente ha approvato")
     approve.add_argument("--delega", help="parole con cui il docente ha delegato questa approvazione")
     add.add_argument("--finalita", choices=["ordinaria", "recupero"])
+    add.add_argument("--fattore-tempo", type=float, help="moltiplicatore dei minuti per le versioni ridotte o adattate (chiesto al docente)")
+    add.add_argument("--tempo-osservato", type=int, help="minuti realmente impiegati dallo studente medio")
+    tempi_parser = commands.add_parser("tempi")
+    tempi_parser.add_argument("cartella")
+    tempi_parser.add_argument("versione")
     trace = commands.add_parser("traccia")
     trace.add_argument("cartella")
     trace.add_argument("versione")
@@ -521,6 +530,11 @@ def main():
             result = scaletta.verifica(args.cartella, args.versione)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return int(bool(result['errori']))
+        if args.command == 'tempi':
+            import tempi
+            result = tempi.verifica(args.cartella, args.versione)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return int(any(x['severita'] == 'errore' for x in result['problemi']))
         if args.command == 'brief':
             import brief
             result = (brief.nuova(args.cartella) if args.azione == 'nuova' else
@@ -531,7 +545,7 @@ def main():
             result = stato(args.cartella)
         elif args.command == 'versione':
             result = versione(args.cartella, args.id, args.durata, args.font, args.base, args.fase,
-                              {"finalita": args.finalita} if args.finalita else None)
+                              {k: x for k, x in (("finalita", args.finalita), ("fattore_tempo", args.fattore_tempo), ("tempo_osservato_minuti", args.tempo_osservato)) if x})
         elif args.command == "traccia":
             result = traccia(args.cartella, args.versione, args.tipografia)
         elif args.command == "preferenze":

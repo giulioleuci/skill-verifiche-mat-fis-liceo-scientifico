@@ -18,6 +18,18 @@ Per ogni esercizio, per ogni livello N presente c'è almeno un'evidenza `NA`; pe
 
 Ogni registro ha da 1 a 50 evidenze positive con massimi interi positivi e somma esattamente 1000.
 
+## REGOLA-TEM-01 · Margine minimo
+
+La stima del tempo di uno studente medio, sommata con Python, lascia un margine sulla durata: almeno 20% per la classe di livello basso, 15% per la media e 10% per la alta (`margine_minimo_pct`). Sotto soglia blocca. I minuti per tipo di azione partono da `tempi_standard.json`.
+
+## REGOLA-TEM-02 · Fattore di tempo delle prove adattate
+
+Una versione ridotta o adattata da un'altra (ridotta o adattata) non ha un fattore di tempo predefinito: va chiesto al docente per ogni prova e registrato in `progetto.json` (`--fattore-tempo`). Il fattore moltiplica i minuti di tutte le attività.
+
+## REGOLA-TEM-03 · Coerenza fra peso e tempo
+
+Per esercizio, la quota dei punti e la quota dei minuti non si scostano oltre `scarto_peso_tempo_pp` punti percentuali. Il controllo avvisa.
+
 ## REGOLA-TEX-01 · Notazioni per anno di corso
 
 Nei TeX di prova, correttore e svolgimento: in prima, seconda e terza niente funzioni con `arc` (`\tg^{-1}`, `\sen^{-1}`); mai versori; il modulo di un vettore è `\norma{F}`, senza frecce; prima della quinta niente intervalli con infiniti, limiti, derivate e integrali. Il controllo usa `anno_classe` del brief e viene saltato se manca.

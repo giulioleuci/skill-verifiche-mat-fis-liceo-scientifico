@@ -1,0 +1,47 @@
+{
+ "nota": "Valori iniziali ricavati dalle scalette degli esempi: da tarare sui tempi reali osservati (progetto.py versione --tempo-osservato).",
+ "profili": {
+  "basso": {
+   "comprensione_base": 2,
+   "lettura_per_100_parole": 4.0,
+   "scrittura_per_passaggio": 1.5,
+   "calcolo_per_passaggio": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0
+   ],
+   "figura": 4,
+   "controllo_pct": 15
+  },
+  "medio": {
+   "comprensione_base": 2,
+   "lettura_per_100_parole": 3.0,
+   "scrittura_per_passaggio": 1.0,
+   "calcolo_per_passaggio": [
+    0.5,
+    1.5,
+    2.5,
+    3.5,
+    4.5
+   ],
+   "figura": 3,
+   "controllo_pct": 15
+  },
+  "alto": {
+   "comprensione_base": 1,
+   "lettura_per_100_parole": 2.0,
+   "scrittura_per_passaggio": 0.8,
+   "calcolo_per_passaggio": [
+    0.5,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "figura": 2,
+   "controllo_pct": 10
+  }
+ }
+}

@@ -1,6 +1,8 @@
 {
   "valori": {
     "bersaglio": {"basso": [25, 65, 10], "medio": [20, 65, 15], "alto": [20, 60, 20]},
+    "margine_minimo_pct": {"basso": 20, "medio": 15, "alto": 10},
+    "scarto_peso_tempo_pp": 15,
     "soglia_sufficienza": 600,
     "tetto_esercizio": 400,
     "tetto_com_pct": 10,
@@ -15,6 +17,9 @@
     {"id": "REGOLA-LIV-02", "titolo": "Peso dell'accesso", "testo": "`1A`, `2A` e `3A` valgono ciascuno almeno il 30% del totale del proprio livello (L1 = `1` + `1A`, e analogamente per L2 e L3), anche in evidenze «tutto o niente»."},
     {"id": "REGOLA-LIV-03", "titolo": "Livelli per esercizio", "testo": "Per ogni esercizio, per ogni livello N presente c'è almeno un'evidenza `NA`; per N = 2 e 3 c'è anche almeno un'evidenza di livello N non A. Per il livello 1 le evidenze non A sono facoltative. Le evidenze `Intero elaborato` ne sono escluse."},
     {"id": "REGOLA-EVI-01", "titolo": "Numero e somma delle evidenze", "testo": "Ogni registro ha da 1 a 50 evidenze positive con massimi interi positivi e somma esattamente 1000."},
+    {"id": "REGOLA-TEM-01", "titolo": "Margine minimo", "testo": "La stima del tempo di uno studente medio, sommata con Python, lascia un margine sulla durata: almeno 20% per la classe di livello basso, 15% per la media e 10% per la alta (`margine_minimo_pct`). Sotto soglia blocca. I minuti per tipo di azione partono da `tempi_standard.json`."},
+    {"id": "REGOLA-TEM-02", "titolo": "Fattore di tempo delle prove adattate", "testo": "Una versione ridotta o adattata da un'altra (ridotta o adattata) non ha un fattore di tempo predefinito: va chiesto al docente per ogni prova e registrato in `progetto.json` (`--fattore-tempo`). Il fattore moltiplica i minuti di tutte le attività."},
+    {"id": "REGOLA-TEM-03", "titolo": "Coerenza fra peso e tempo", "testo": "Per esercizio, la quota dei punti e la quota dei minuti non si scostano oltre `scarto_peso_tempo_pp` punti percentuali. Il controllo avvisa."},
     {"id": "REGOLA-TEX-01", "titolo": "Notazioni per anno di corso", "testo": "Nei TeX di prova, correttore e svolgimento: in prima, seconda e terza niente funzioni con `arc` (`\\tg^{-1}`, `\\sen^{-1}`); mai versori; il modulo di un vettore è `\\norma{F}`, senza frecce; prima della quinta niente intervalli con infiniti, limiti, derivate e integrali. Il controllo usa `anno_classe` del brief e viene saltato se manca."},
     {"id": "REGOLA-TEX-02", "titolo": "Numeri e unità", "testo": "Il separatore decimale è la virgola (`\\num`, `\\SI`, `\\um`, oppure `2{,}5`): un numero con il punto fuori da questi comandi blocca. Le unità si scrivono una volta al termine dell'espressione: due `\\SI` moltiplicati sono un avviso."},
     {"id": "REGOLA-TEX-03", "titolo": "Prova anonima e senza soluzioni", "testo": "Nel TeX della prova non compaiono titolo, materia o indicazioni di versione nelle intestazioni, né soluzioni o risultati nei commenti."},
