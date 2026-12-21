@@ -13,14 +13,14 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "9de393bc4707e02f9d71b169553ecdf94366bbc4302d9f128aea24c47d06884d",
+            "sha256": "01d170f5299e9e3417d6d6324b5f15c678abcbaabc766d6b849c56eebb8374dc",
             "contesto": "6c1776baf3cd02ea2ea19401eb43eab0d460faefdae3e80149be95a094af5dcd"
           }
         },
         "registro": {
           "revisione": {
-            "sha256": "3a2cdf7705ffdd833ddf43af75cd3f1bad923ad6479a6a70728a596c76554e26",
-            "contesto": "537fdb70de617e9d62625219f56b66b436532040f9a24cd0a1da39182f0fa585"
+            "sha256": "fac83eed2c32e3ce1eb15d4e02c60ee7d5ed89d6715c8edb0d89d99ace9a3bc7",
+            "contesto": "eb14d2c94b233a6b0dfa9ce1d1344648cd97eafb53be21f1f0c0650ba37b5cab"
           },
           "classe": "medio"
         }
@@ -31,11 +31,11 @@
   "tracce": {
     "A": {
       "scaletta": {
-        "sha256": "9de393bc4707e02f9d71b169553ecdf94366bbc4302d9f128aea24c47d06884d",
+        "sha256": "01d170f5299e9e3417d6d6324b5f15c678abcbaabc766d6b849c56eebb8374dc",
         "contesto": "6c1776baf3cd02ea2ea19401eb43eab0d460faefdae3e80149be95a094af5dcd"
       },
       "file": {
-        "prove/prova_A.tex": "5601760839423ea2782f61e225fa475ee5353705c3b862e19b6668496eca32ea"
+        "prove/prova_A.tex": "a224d658e7170398c6d3132fdc9407c3f9d2295e6e026ab4e708885fc1092a8e"
       }
     }
   }

@@ -4,7 +4,7 @@ Griglia di esame mista. Nessun formulario.
 
 Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
 
-| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |
+| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |
 |---|---|---|---|
 | 1 | 2 | Una sfera di massa $\SI{0.50}{kg}$ cade in un fluido con resistenza $-bv$, $b=\SI{2.0}{kg/s}$. Sono misurate le velocità $v=0{,}81;\,1{,}35;\,1{,}95;\,2{,}23;\,2{,}35\ \si{m/s}$ agli istanti $t=0{,}1;\,0{,}2;\,0{,}4;\,0{,}6;\,0{,}8\ \si{s}$. | — |
 | 1a | 1 | Determina la velocità limite. | 4+2+3+0+2+1 = 12 |

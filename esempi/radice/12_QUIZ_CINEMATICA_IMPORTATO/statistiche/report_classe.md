@@ -2,16 +2,16 @@
 
 Dati aggregati e anonimi.
 
-- Alunni: 24 · media 67.01% · mediana 66.67% · deviazione standard 21.0%
-- Sufficienti: 62.5%
-- Affidabilità (alpha di Cronbach / KR-20): 0.2
+- Alunni: 24 · media 67.01% · mediana 66.67% · deviazione standard 22.08%
+- Sufficienti: 66.67%
+- Affidabilità (alpha di Cronbach / KR-20): 0.34
 
 ## Indicatori (dal più debole)
 
-- ARG: 63.5%
-- SVI: 64.6%
-- ANA: 68.8%
-- COM: 71.9%
+- COM: 54.2% · **debole** (candidato al recupero)
+- SVI: 56.8% · **debole** (candidato al recupero)
+- ANA: 77.6%
+- ARG: 79.2%
 
 ## Da rivedere in una prossima prova
 

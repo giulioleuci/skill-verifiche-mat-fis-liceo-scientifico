@@ -13,14 +13,14 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "160aedce30314cdbddc0dad3fd8c06ad56cc248a0aea99de7ce0cae5b2c2bb19",
+            "sha256": "ee10a42f62f8d20e3375974bbb8b5195083c54b0deb82f061d75be96b67fff4a",
             "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
           }
         },
         "registro": {
           "revisione": {
-            "sha256": "92e1fd96ef910192ae100af8e9fa77b021d3b2e45b8a2b5c365cd4b37af35a2d",
-            "contesto": "ad4c227d7f5a23355c27878892cca0ec9a6d3ec1f7184448ce4b90a563e52d2d"
+            "sha256": "6d9ae5d50daa339ae0833c3961a650518d1f725517dba1931b8f1f91638cd591",
+            "contesto": "e6399d1e04d6c3f141638ccf6ac04834c13a43b507186115c5561b88b56bd2ef"
           },
           "classe": "medio"
         }
@@ -31,12 +31,12 @@
   "tracce": {
     "A": {
       "scaletta": {
-        "sha256": "160aedce30314cdbddc0dad3fd8c06ad56cc248a0aea99de7ce0cae5b2c2bb19",
+        "sha256": "ee10a42f62f8d20e3375974bbb8b5195083c54b0deb82f061d75be96b67fff4a",
         "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
       },
       "file": {
         "prove/prova_A.tex": "88bc81c737a3fed4aa7ba1e9838b74187c9b421cb6aa0db0b8d02ccef1e8b1e6",
-        "calcoli/figure/carrelli_A.pdf": "30d3388f500149e3ec64bdff1133a562a2edf42e2ef8cd29d0ecbe31d6abe17a"
+        "calcoli/figure/carrelli_A.pdf": "9c1b9545a67ed132d9acd30a008f5c7b32f099a98850b85f1988496cb5efb1a7"
       }
     }
   }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stato, approvazioni esplicite, confronto registri e matrice di copertura.
 
-Uso: progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--standard ID] [--fase FASE]
+Uso: progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--base ID] [--fase FASE]
      progetto.py stato NN_NOME
      progetto.py approva NN_NOME ID scaletta|registro [--classe LIVELLO]
      progetto.py traccia NN_NOME ID [--tipografia MOTIVO]
@@ -71,17 +71,17 @@ def valida(data):
             raise ValueError(f'versione {name}: approvazioni non valide')
         if version.get("finalita", "ordinaria") not in ("ordinaria", "recupero"):
             raise ValueError(f"{name}: finalità non valida")
-        standard = version.get('standard')
-        if standard is not None and (not isinstance(standard, str) or standard not in data['versioni'] or standard == name):
-            raise ValueError(f'versione {name}: standard di riferimento non valido')
+        riferimento = version.get('base')
+        if riferimento is not None and (not isinstance(riferimento, str) or riferimento not in data['versioni'] or riferimento == name):
+            raise ValueError(f'versione {name}: versione di base non valida')
     for name in data['versioni']:
         seen = set()
         current = name
         while current is not None:
             if current in seen:
-                raise ValueError(f'versione {name}: ciclo nei riferimenti standard')
+                raise ValueError(f'versione {name}: ciclo nei riferimenti alla versione di base')
             seen.add(current)
-            current = data['versioni'][current].get('standard')
+            current = data['versioni'][current].get('base')
     return data
 
 
@@ -180,9 +180,9 @@ def traccia(path, name, tipografia=None):
 
 
 def controlla_traccia(path, data, name):
-    standard = data["versioni"][name].get("standard")
-    if standard:
-        controlla_traccia(path, data, standard)
+    riferimento = data["versioni"][name].get("base")
+    if riferimento:
+        controlla_traccia(path, data, riferimento)
     old = data.get("tracce", {}).get(name)
     if not old:
         # Un registro può riguardare un testo esterno fornito dal docente.
@@ -233,10 +233,10 @@ def stato_versione(path, data, name, kind):
             controlla_traccia(path, data, name)
         except (OSError, ValueError):
             return "da riallineare"
-    standard = version.get('standard')
-    if standard and approval:
-        if (stato_versione(path, data, standard, kind) != 'approvato'
-                or approval.get('standard') != revisione(path, data, standard, kind)):
+    riferimento = version.get('base')
+    if riferimento and approval:
+        if (stato_versione(path, data, riferimento, kind) != 'approvato'
+                or approval.get('base') != revisione(path, data, riferimento, kind)):
             return 'da riallineare'
     if not isinstance(approval, dict) or approval.get('revisione') != current:
         return 'da revisionare'
@@ -251,15 +251,15 @@ def stato(path):
     data = carica(path)
     result = {}
     for name, v in data["versioni"].items():
-        standard = v.get("standard")
-        info = result[name] = {"standard": standard, "durata_minuti": v["durata_minuti"],
+        riferimento = v.get("base")
+        info = result[name] = {"base": riferimento, "durata_minuti": v["durata_minuti"],
                                "font": v["font"], "fase": v["fase"], "finalita": v.get("finalita", "ordinaria")}
         for kind in ("scaletta", "registro"):
             info[kind] = stato_versione(path, data, name, kind)
         esterna = (info["scaletta"] == "mancante" and info["registro"] != "mancante"
                    and name not in data.get("tracce", {}) and not cartelle.percorso(path, "prova", name).exists())
         if not esterna and info["scaletta"] != "approvato":
-            target = standard if info["scaletta"] == "da riallineare" else name
+            target = riferimento if info["scaletta"] == "da riallineare" else name
             azione = f"scaletta_{target}.md {info['scaletta']}: prepara o rivedi la scaletta e chiedi conferma"
         else:
             try:
@@ -267,7 +267,7 @@ def stato(path):
                 if info["registro"] == "mancante":
                     azione = f"prova_{name}.tex: registro assente, usa prepara-registro se richiesto"
                 elif info["registro"] != "approvato":
-                    target = standard if info["registro"] == "da riallineare" else name
+                    target = riferimento if info["registro"] == "da riallineare" else name
                     azione = f"registro_{target}.ods {info['registro']}: confronta, valida e chiedi conferma"
                 else:
                     azione = f"registro_{name}.ods: rileggi le note e usa genera-correttore"
@@ -298,11 +298,11 @@ def approva(path, name, kind, classe=None):
     approval = {'revisione': current}
     if kind == 'registro':
         approval['classe'] = classe
-    standard = version.get('standard')
-    if standard:
-        if stato_versione(path, data, standard, kind) != 'approvato':
-            raise ValueError(f'{name}: approvare prima {kind} dello standard {standard}')
-        approval['standard'] = revisione(path, data, standard, kind)
+    riferimento = version.get('base')
+    if riferimento:
+        if stato_versione(path, data, riferimento, kind) != 'approvato':
+            raise ValueError(f'{name}: approvare prima {kind} della versione di base {riferimento}')
+        approval['base'] = revisione(path, data, riferimento, kind)
     if revisione(path, data, name, kind) != current:
         raise ValueError("Revisione cambiata durante i controlli")
     version.setdefault('approvazioni', {})[kind] = approval
@@ -310,7 +310,7 @@ def approva(path, name, kind, classe=None):
     return approval
 
 
-def versione(path, name, durata, font, standard=None, fase='nuova', metadati=None):
+def versione(path, name, durata, font, riferimento=None, fase='nuova', metadati=None):
     """Registra una versione (ID valido, durata e font concordati) in progetto.json."""
     path = Path(path)
     cartelle.progetto(path)
@@ -318,7 +318,7 @@ def versione(path, name, durata, font, standard=None, fase='nuova', metadati=Non
     data = cartelle.progetto(path)
     data.setdefault('versioni', {})[name] = {**data['versioni'].get(name, {}), **(metadati or {}),
                                              'durata_minuti': durata, 'font': font, 'fase': fase,
-                                             **({'standard': standard} if standard else {})}
+                                             **({'base': riferimento} if riferimento else {})}
     valida(data)
     scrivi(path / 'progetto.json', data)
     return data['versioni'][name]
@@ -366,11 +366,11 @@ def copertura(path, name, data=None, righe=None):
         data = leggi_json(cartelle.percorso(path, 'copertura', name))
     if not isinstance(data, dict):
         raise ValueError('matrice: oggetto atteso')
-    requests = data.get('richieste')
+    punti_matrice = data.get('punti')
     steps = data.get('passaggi')
     coverage = data.get('copertura_evidenze')
-    if not isinstance(requests, list) or not requests or not isinstance(steps, list) or not isinstance(coverage, dict):
-        raise ValueError('matrice: richieste, passaggi e copertura_evidenze obbligatori')
+    if not isinstance(punti_matrice, list) or not punti_matrice or not isinstance(steps, list) or not isinstance(coverage, dict):
+        raise ValueError('matrice: punti, passaggi e copertura_evidenze obbligatori')
     if any(not isinstance(step, str) or not step.strip() for step in steps) or len(set(steps)) != len(steps):
         raise ValueError('matrice: ID passaggio vuoto o duplicato')
     if righe is None:
@@ -379,35 +379,35 @@ def copertura(path, name, data=None, righe=None):
     issues = []
     linked = set()
     request_ids = set()
-    for request in requests:
+    for request in punti_matrice:
         if (not isinstance(request, dict) or not isinstance(request.get('id'), str) or not request['id'].strip()
                 or request['id'] in request_ids or not isinstance(request.get('evidenze'), list)
                 or not isinstance(request.get('esercizio'), (str, int)) or not str(request['esercizio']).strip()
                 or not isinstance(request.get('punto'), str) or not request['punto'].strip()):
-            raise ValueError('matrice: richiesta non valida o ID duplicato')
+            raise ValueError('matrice: punto non valido o ID duplicato')
         request_ids.add(request['id'])
         if not request['evidenze']:
-            issues.append(f"richiesta {request['id']}: priva di valutazione")
+            issues.append(f"punto {request['id']}: priva di valutazione")
         for evidence in request['evidenze']:
             if not isinstance(evidence, str) or evidence not in rows:
-                issues.append(f"richiesta {request['id']}: evidenza sconosciuta {evidence}")
+                issues.append(f"punto {request['id']}: evidenza sconosciuta {evidence}")
                 continue
             if str(rows[evidence]['Esercizio']) == EVIDENZA_GLOBALE:
-                issues.append(f"richiesta {request['id']}: evidenza complessiva non associabile a una richiesta specifica {evidence}")
+                issues.append(f"punto {request['id']}: evidenza complessiva non associabile a un punto specifica {evidence}")
                 continue
             linked.add(evidence)
             if str(rows[evidence]['Esercizio']) != str(request['esercizio']):
-                issues.append(f"richiesta {request['id']}: esercizio diverso per {evidence}")
+                issues.append(f"punto {request['id']}: esercizio diverso per {evidence}")
             points = [point.strip() for point in rows[evidence]['Punto/gruppo'].split(',')]
             if request['punto'] not in points:
-                issues.append(f"richiesta {request['id']}: punto diverso per {evidence}")
+                issues.append(f"punto {request['id']}: punto diverso per {evidence}")
     for evidence in rows:
         row = rows[evidence]
         is_global = str(row['Esercizio']) == EVIDENZA_GLOBALE
         if is_global and row['Punto/gruppo'] != EVIDENZA_GLOBALE:
             issues.append(f'evidenza {evidence}: punto/gruppo deve essere {EVIDENZA_GLOBALE}')
         if not is_global and evidence not in linked:
-            issues.append(f'evidenza {evidence}: priva di richiesta corrispondente')
+            issues.append(f'evidenza {evidence}: priva di punto corrispondente')
         links = coverage.get(evidence, [])
         if not isinstance(links, list) or not links:
             issues.append(f'evidenza {evidence}: priva di passaggi nello svolgimento')
@@ -429,7 +429,7 @@ def main():
     add.add_argument('id')
     add.add_argument('--durata', type=int, required=True)
     add.add_argument('--font', required=True)
-    add.add_argument('--standard')
+    add.add_argument('--base')
     add.add_argument('--fase', default='nuova')
     approve = commands.add_parser('approva')
     approve.add_argument('cartella')
@@ -464,7 +464,7 @@ def main():
         if args.command == 'stato':
             result = stato(args.cartella)
         elif args.command == 'versione':
-            result = versione(args.cartella, args.id, args.durata, args.font, args.standard, args.fase,
+            result = versione(args.cartella, args.id, args.durata, args.font, args.base, args.fase,
                               {"finalita": args.finalita} if args.finalita else None)
         elif args.command == "traccia":
             result = traccia(args.cartella, args.versione, args.tipografia)

@@ -1,6 +1,6 @@
 # Domande del quiz: intervista e banca
 
-Procedura per `quiz-domande`: produce `domande.ods` per `quiz.py genera` ([quiz](quiz.md)), con la stessa disciplina della prova scritta standard: scaletta, approvazione, contenuti, verifica. Per il comando `banca-domande` vedi §5.
+Procedura per `quiz-domande`: produce `domande.ods` per `quiz.py genera` ([quiz](quiz.md)), con la stessa disciplina della prova scritta di base: scaletta, approvazione, contenuti, verifica. Per il comando `banca-domande` vedi §5.
 
 ## 1. Intervista
 
@@ -17,7 +17,7 @@ Acquisisci la [radice di lavoro](cartelle.md#1-regola). Raccogli insieme i dati 
 
 ## 2. Scaletta e approvazione
 
-Salva `controlli/scaletta_domande.md` con una tabella: numero, argomento, indicatore (se usato), cosa chiede la domanda, difficoltà attesa (facile/media/difficile), versioni. Controlla copertura e difficoltà. Collega il file al docente e indica in chat le scelte aperte e le modifiche della revisione. **Non scrivere le domande prima dell'approvazione esplicita** della scaletta; senza testo completo sospendi la stima. [Ristima](generatore.md#stima-dei-tempi) dopo la scrittura.
+Salva `controlli/scaletta_domande.md` con una tabella: numero, argomento, indicatore (se usato), cosa chiede la domanda, livello cognitivo atteso (1/2/3), versioni. Controlla copertura e difficoltà. Collega il file al docente e indica in chat le scelte aperte e le modifiche della revisione. **Non scrivere le domande prima dell'approvazione esplicita** della scaletta; senza testo completo sospendi la stima. [Ristima](generatore.md#stima-dei-tempi) dopo la scrittura.
 
 ## 3. Scrittura
 

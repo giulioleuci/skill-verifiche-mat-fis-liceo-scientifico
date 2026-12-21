@@ -10,7 +10,7 @@ Può invece: dire che cosa l'alunno ha fatto bene e che cosa ha sbagliato, indic
 
 ## 1. Cartelle e privacy
 
-Il docente sceglie la cartella `NN_NOME` della prova ([cartelle](cartelle.md#2-percorso-non-quiz-tipo-prova)). Per ogni versione `<V>` (la fila è la versione):
+Il docente sceglie la cartella `NN_NOME` della prova ([cartelle](cartelle.md#2-percorso-non-quiz-tipo-prova)). Per ogni versione `<V>` (una per versione):
 
 ```
 registri/registro_<V>.ods   approvato, invariato (riferimento delle azioni attese)

@@ -7,7 +7,7 @@ Valgono per ogni comando che scrive file. Questo è l'**unico** documento dei pe
 - Una cartella per prova o quiz, chiamata `NN_NOME` (`01_VERIFICA_RETTE`, `02_QUIZ_CINEMATICA`). La numerazione è unica e progressiva per tutti i tipi. Il numero successivo è il massimo esistente più uno: non riusa i buchi e non rinumera.
 - **Prima di scrivere acquisisci la radice dal docente** (default: la cartella corrente). Riusa quella già indicata. Per una nuova prova o quiz crea la cartella con `python scripts/cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice DIR]`. Non scrivere mai nella cartella della skill né fuori dallo schema.
 - Due tipi, due percorsi:
-  - `prova`: verifica, varianti, assenti, adattate, recupero, laboratorio, griglie d'esame (varia solo il contenuto);
+  - `prova`: verifica, versioni, assenti, adattate, recupero, laboratorio, griglie d'esame (varia solo il contenuto);
   - `quiz`: un solo quiz per cartella.
 - `--importata`: punteggi anonimi forniti dal docente, nessun file generato dalla skill. Crea solo le cartelle che servono (§2 e §3).
 - Ogni script prende la cartella (`NN_NOME`) e, per le prove, l'ID della versione. Non esistono `--out` o `--risultati`.
@@ -15,7 +15,7 @@ Valgono per ogni comando che scrive file. Questo è l'**unico** documento dei pe
 
 ## 2. Percorso non-quiz (`tipo: prova`)
 
-ID versione `<V>`: maiuscole, cifre e underscore. `A`, `B` (file), `ASS` (assenti), `REC` (recupero), `<base>_<ADT>` per le adattate (`A_DSA`, `A_TEMPO`, `A_BES`). Si registra con `progetto.py versione NN_NOME V --durata MIN --font FONT [--standard V0]`.
+ID versione `<V>`: maiuscole, cifre e underscore. `A`, `B` (file), `ASS` (assenti), `REC` (recupero), `<base>_<ADT>` per le adattate (`A_DSA`, `A_TEMPO`, `A_BES`). Si registra con `progetto.py versione NN_NOME V --durata MIN --font FONT [--base V0]`.
 
 ```
 NN_NOME/
@@ -42,7 +42,7 @@ NN_NOME/
 
 | Comando | Scrive in |
 |---|---|
-| `nuova-verifica`, `varianti`, `recupero` | `scalette/`, `prove/`, `progetto.json` |
+| `nuova-verifica`, `versioni`, `recupero` | `scalette/`, `prove/`, `progetto.json` |
 | `prepara-registro` (alias `correttore`) | `registri/`, `controlli/check_<V>.txt` |
 | `genera-correttore` (alias `rigenera-correttore`) | `correttori/`, `registri/copertura_<V>.json` se richiesto lo svolgimento |
 | `stato`, `confronta`, `copertura` | Sola lettura. Eventuali resoconti in `controlli/`. |

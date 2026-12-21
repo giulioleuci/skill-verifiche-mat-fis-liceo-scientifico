@@ -100,10 +100,10 @@ def scaletta(config):
     durata = 35 if config["ridotta"] else 45
     righe = ["# Retta · terza · " + config["classe"],
              "Calcolatrice scientifica. Nessun supporto o risultato intermedio. Griglia " + config["griglia"] + ".",
-             "Fila parallela, inadatta agli assenti." if config["contesto"] else "",
+             "Versione parallela, inadatta agli assenti." if config["contesto"] else "",
              "", testo, "", "Minuti per lettura, metodo, calcolo, figura, scrittura e controllo.",
              "Un solo schizzo al punto d. La lettura comune è inclusa in a.",
-             "", "| Punto | Difficoltà | Consegna | Minuti | Azioni |", "|---|---|---|---|---|",
+             "", "| Punto | Livello | Consegna | Minuti | Azioni |", "|---|---|---|---|---|",
              "| 1 | 3 | Rette e punto medio | — | |"]
     stima = 0
     for punto, (tempi, livello, consegna, azioni) in zip("abcde", punti):
@@ -174,26 +174,26 @@ def proponi(a):
     dati_progetto = cartelle.progetto(a.cartella)
     if dati_progetto["tipo"] != "prova" or dati_progetto.get("origine") == "importata":
         raise ValueError("Serve una cartella per una prova generata.")
-    if a.ridotta and not a.standard:
-        raise ValueError("Per una versione ridotta indica lo standard.")
-    if a.standard == a.versione:
-        raise ValueError("Gli ID dello standard e della derivata devono essere distinti.")
-    config = {"classe": a.classe, "griglia": a.griglia, "contesto": bool(a.standard) and not a.ridotta,
+    if a.ridotta and not a.base:
+        raise ValueError("Per una versione ridotta indica la versione di base.")
+    if a.base == a.versione:
+        raise ValueError("Gli ID della versione di base e di quella nuova devono essere distinti.")
+    config = {"classe": a.classe, "griglia": a.griglia, "contesto": bool(a.base) and not a.ridotta,
               "ridotta": a.ridotta}
 
     def genera(rng):
         h = rng.randint(2, 6)
         return h, rng.randint(9, 14), h + rng.choice((-1, 1))
 
-    if a.standard:
-        standard = dati_progetto["versioni"][a.standard]
-        originale = standard.get("rette")
-        if not originale or standard.get("standard"):
-            raise ValueError("Indica uno standard generato da rette.py.")
-        if progetto.stato_versione(a.cartella, dati_progetto, a.standard, "scaletta") != "approvato":
-            raise ValueError("Serve prima l’approvazione della scaletta dello standard.")
+    if a.base:
+        riferimento = dati_progetto["versioni"][a.base]
+        originale = riferimento.get("rette")
+        if not originale or riferimento.get("base"):
+            raise ValueError("Indica una versione di base generata da rette.py.")
+        if progetto.stato_versione(a.cartella, dati_progetto, a.base, "scaletta") != "approvato":
+            raise ValueError("Serve prima l’approvazione della scaletta della versione di base.")
         if (a.classe, a.griglia) != (originale["classe"], originale["griglia"]):
-            raise ValueError("Usa il livello classe e la griglia scelti per lo standard.")
+            raise ValueError("Usa il livello classe e la griglia scelti per la versione di base.")
         dati = tuple(originale["dati"])
         if not a.ridotta:
             carico = esercizio(dati, False, False)[-1]
@@ -204,12 +204,12 @@ def proponi(a):
     config["dati"] = list(dati)
     testo, durata = scaletta(config)
     corrente = dati_progetto["versioni"].get(a.versione)
-    if corrente is not None and (corrente.get("rette"), corrente.get("standard")) != (config, a.standard):
+    if corrente is not None and (corrente.get("rette"), corrente.get("base")) != (config, a.base):
         raise ValueError(f"La versione {a.versione} esiste già con altre impostazioni.")
     path = cartelle.percorso(a.cartella, "scaletta", a.versione)
     salva_testo(path, testo)
     if corrente is None:
-        progetto.versione(a.cartella, a.versione, durata, "Palatino", a.standard, metadati={"rette": config})
+        progetto.versione(a.cartella, a.versione, durata, "Palatino", a.base, metadati={"rette": config})
     print(path)
 
 
@@ -298,7 +298,7 @@ def main():
     proposta.add_argument("--senza-supporti", action="store_true", required=True,
                           help="Conferma la scelta di omettere supporti e risultati intermedi")
     proposta.add_argument("--seme", type=int, default=0)
-    proposta.add_argument("--standard", type=cartelle.valida_versione)
+    proposta.add_argument("--base", type=cartelle.valida_versione)
     proposta.add_argument("--ridotta", action="store_true")
     comandi.choices["correttore"].add_argument("--svolgimento", action="store_true")
     a = parser.parse_args()

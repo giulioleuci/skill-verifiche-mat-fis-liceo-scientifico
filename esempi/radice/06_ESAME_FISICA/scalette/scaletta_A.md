@@ -4,7 +4,7 @@ Griglia di esame fisica. Nessun formulario.
 
 Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
 
-| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |
+| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |
 |---|---|---|---|
 | 1 | 2 | Una molla è allungata da forze $F=0{,}5;\,1{,}0;\,1{,}5;\,2{,}0;\,2{,}5\ \si{N}$ (errore $\SI{0.01}{N}$) e si misurano gli allungamenti $x=21;\,40;\,62;\,81;\,101\ \si{mm}$ (errore $\SI{1}{mm}$). | — |
 | 1a | 1 | Rappresenta i dati $F$--$x$ con le barre di errore. | 5+3+5+11+3+3 = 30 |

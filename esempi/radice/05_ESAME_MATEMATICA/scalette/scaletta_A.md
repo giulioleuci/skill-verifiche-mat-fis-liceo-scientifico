@@ -4,7 +4,7 @@ Griglia di esame matematica. Nessun formulario.
 
 Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
 
-| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |
+| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |
 |---|---|---|---|
 | 1 | 2 | Sia $f(x)=x\,e^{-x}$. | — |
 | 1a | 1 | Determina dominio, limiti agli estremi e asintoti. | 3+2+6+0+3+1 = 15 |

@@ -93,7 +93,7 @@
       ],
       "criteri": [
         "Ammesse la retta per due punti in forma di determinante o il sistema con $y=mx+q$.",
-        "Errore su $m$ penalizzato qui; le richieste successive che lo usano coerentemente conservano il punteggio."
+        "Errore su $m$ penalizzato qui; i punti successivi che lo usano coerentemente conservano il punteggio."
       ]
     },
     "E03": {

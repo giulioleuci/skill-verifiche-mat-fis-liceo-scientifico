@@ -4,7 +4,7 @@ Retta nel piano e fasci già svolti. La piantina mostra solo i dati. b e c posso
 
 Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
 
-| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |
+| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |
 |---|---|---|---|
 | 1 | 2 | Nella piantina di un parco sono segnati tre punti di riferimento $A(-2,1)$, $B(4,3)$ e $C(2,-3)$. | — |
 | 1a | 1 | Scrivi l'equazione della retta $AB$ e calcola la lunghezza del segmento $AB$. | 2+1+4+1+2+1 = 11 |

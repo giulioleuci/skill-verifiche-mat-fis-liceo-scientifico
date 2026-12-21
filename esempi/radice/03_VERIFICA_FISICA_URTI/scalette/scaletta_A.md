@@ -4,7 +4,7 @@ Urti. Schema dei due carrelli prima dell’impatto. 1. Solo g = 9,81 m/s² per i
 
 Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
 
-| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |
+| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |
 |---|---|---|---|
 | 1 | 1 | Un carrello di massa $\um{0.50}{kg}$ si muove a $\um{4.0}{m/s}$ lungo una rotaia orizzontale senza attrito e urta un secondo carrello di massa $\um{1.5}{kg}$, fermo. Dopo l'urto i due carrelli restano agganciati. Determina la velocità finale e l'energia cinetica dissipata nell'urto. | 3+4+9+1+5+2 = 24 |
 | 2 | 2 | Un blocco di massa $\um{2.0}{kg}$ con velocità $\um{4.0}{m/s}$ urta in modo elastico un blocco fermo di massa $\um{3.0}{kg}$ su un piano orizzontale liscio. Determina le velocità dei due blocchi dopo l'urto, commenta il segno della velocità del primo e verifica la conservazione dell'energia cinetica. | 3+5+12+1+6+4 = 31 |

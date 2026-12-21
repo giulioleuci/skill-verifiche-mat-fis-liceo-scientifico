@@ -4,7 +4,7 @@ Recupero dei minimi NR/PR/R. Nessun supporto.
 
 Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
 
-| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |
+| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |
 |---|---|---|---|
 | 1 | 1 | Risolvi la disequazione $2x-5>3x+1$ e rappresenta l'insieme delle soluzioni sulla retta reale. | 2+2+3+2+2+1 = 12 |
 | 2 | 1 | Risolvi la disequazione $(x-1)(x+4)\le 0$ studiando il segno dei due fattori. | 2+2+4+2+2+2 = 14 |

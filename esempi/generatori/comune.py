@@ -93,7 +93,7 @@ def scaletta(c, v, durata, punti, note):
     righe = [f"# Versione {v} · classe di livello medio · calcolatrice scientifica", "", note, "",
              "Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. "
              "Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.",
-             "", "| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |", "|---|---|---|---|"]
+             "", "| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |", "|---|---|---|---|"]
     totale = 0
     for punto, livello, testo, tempi in punti:
         minuti = "—"

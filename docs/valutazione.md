@@ -37,7 +37,7 @@ Per percentuali decimali le fasce sono contigue: [0,40), [40,59), [59,69), [69,8
 
 **Errore trascinato e alternative.** L'errore si penalizza nell'evidenza in cui nasce; i passaggi successivi coerenti col dato errato possono ottenere il massimo se plausibili e di difficoltà equivalente. Con più strategie valide i criteri sono distribuiti perché percorsi corretti diversi ottengano punteggi analoghi.
 
-## 3. Livelli di difficoltà
+## 3. Livelli cognitivi
 
 Due fasi distinte:
 
@@ -46,9 +46,9 @@ Due fasi distinte:
 
 | Livello | Significato |
 |---|---|
-| 1 | Richieste semplici che ogni studente che ha studiato sa svolgere (applicazione di formule). |
-| 2 | Richieste non sempre immediate; uno studente mediamente bravo le svolge per intero. |
-| 3 | Richieste complesse, alla portata di circa il 30% di chi ha studiato. |
+| 1 | Punti semplici che ogni studente che ha studiato sa svolgere (applicazione di formule). |
+| 2 | Punti non sempre immediati; uno studente mediamente bravo le svolge per intero. |
+| 3 | Punti complessi, alla portata di circa il 30% di chi ha studiato. |
 
 **Pesi per livello della classe** (bersagli sulla scaletta; sommando `N` e `NA` valgono anche per il registro):
 

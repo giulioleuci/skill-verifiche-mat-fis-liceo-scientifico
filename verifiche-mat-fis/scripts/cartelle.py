@@ -6,6 +6,7 @@ Uso: cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice DIR]   cre
      cartelle.py verifica NN_NOME                                            controlla lo schema (exit 1 se ci sono difformita')
      cartelle.py migra NN_NOME [--versione V] [--applica]                    porta il vecchio layout a quello attuale (senza --applica: elenca soltanto)
      cartelle.py migra DIR --ods [--applica]                                 rigenera in ODS i vecchi XLSX (.xlsx -> _DEPRECATO.xlsx); chiedi conferma al docente
+     cartelle.py migra DIR --glossario [--applica]                           rinomina i campi del glossario (standard -> base, richieste -> punti)
 Tipo prova (verifiche, varianti, recuperi, laboratorio, griglie d'esame): file con suffisso _<V> (A, B, ASS, REC, A_DSA...).
 Tipo quiz: un solo quiz per cartella. --importata: solo punteggi anonimi del docente (nessun file generato dalla skill).
 Struttura e privacy: references/cartelle.md. La radice (default: cartella corrente) la sceglie il docente; non si rinumera mai.
@@ -289,6 +290,28 @@ def migra_ods(c, applica=False):
     return mosse
 
 
+def _rinomina(o, vecchio, nuovo):
+    if isinstance(o, dict):
+        return {(nuovo if k == vecchio else k): _rinomina(v, vecchio, nuovo) for k, v in o.items()}
+    return [_rinomina(x, vecchio, nuovo) for x in o] if isinstance(o, list) else o
+
+
+def migra_glossario(c, applica=False):
+    """Glossario: `standard` -> `base` in progetto.json (versioni e approvazioni), `richieste` -> `punti` nelle matrici copertura_*.json. Restituisce [file]."""
+    c = Path(c)
+    mosse = []
+    for f, vecchio, nuovo in [(c / "progetto.json", "standard", "base"), *((m, "richieste", "punti") for m in sorted(c.glob("registri/copertura_*.json")))]:
+        if not f.is_file():
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        n = {**d, "versioni": _rinomina(d["versioni"], vecchio, nuovo)} if f.name == "progetto.json" and "versioni" in d else _rinomina(d, vecchio, nuovo)
+        if n != d:
+            mosse.append(f)
+            if applica:
+                f.write_text(json.dumps(n, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return mosse
+
+
 def migra(c, versione=None, applica=False):
     """Sposta i file del vecchio layout (risultati/, scansioni/, quiz_out/...) in quello nuovo. Restituisce [(da, a)]."""
     c = Path(c)
@@ -352,6 +375,7 @@ if __name__ == "__main__":
     m = s.add_parser("migra")
     m.add_argument("cartella"); m.add_argument("--versione"); m.add_argument("--applica", action="store_true")
     m.add_argument("--ods", action="store_true", help="rigenera in ODS i vecchi XLSX e li rinomina _DEPRECATO (chiedi conferma al docente prima di --applica)")
+    m.add_argument("--glossario", action="store_true", help="rinomina i campi dei JSON secondo il glossario (standard -> base, richieste -> punti)")
     x = a.parse_args()
     if x.cmd == "nuova":
         print(nuova(x.radice, x.nome, x.tipo, x.importata))
@@ -364,5 +388,6 @@ if __name__ == "__main__":
         print("\n".join(e) if e else "Struttura in regola")
         sys.exit(1 if e else 0)
     else:
-        mosse = migra_ods(x.cartella, x.applica) if x.ods else migra(x.cartella, x.versione, x.applica)
+        mosse = (migra_ods(x.cartella, x.applica) if x.ods else migra_glossario(x.cartella, x.applica) if x.glossario
+                 else migra(x.cartella, x.versione, x.applica))
         print("\n".join(f"{da} -> {a}" for da, a in mosse) or "Nulla da spostare", *(["(solo elenco: usa --applica per spostare)"] if mosse and not x.applica else []), sep="\n")

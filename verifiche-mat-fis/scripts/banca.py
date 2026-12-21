@@ -97,7 +97,7 @@ def componi(quiz_dir, argomento, indicatore, difficolta, n):
     if n < 1:
         sys.exit("--n: serve un numero positivo di domande")
     if len(ok) < n:
-        sys.exit(f"Nella banca ci sono solo {len(ok)} domande con questi filtri (richieste {n})")
+        sys.exit(f"Nella banca ci sono solo {len(ok)} domande con questi filtri (domande chieste {n})")
     verifica_argomenti(ok, cartelle.nomi_file(out))
     scelte = random.SystemRandom().sample(ok, n)
     con_indicatori = all(r[4] for r in scelte)

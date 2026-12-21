@@ -13,7 +13,7 @@ Stesse applicazioni, controllo indipendente e discussione dei casi limite. Caric
 
 Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
 
-| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |
+| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |
 |---|---|---|---|
 | 1 | 2 | Due antenne $P(0,5)$ e $Q(6,-1)$ emettono insieme segnali alla stessa velocità. La stazione in $(1,0)$ li riceve insieme? Descrivi con un'equazione tutte le posizioni adatte. | 2+4+6+1+3+2 = 18 |
 | 2 | 2 | Una striscia di terreno ha un bordo per $A(-1,-2)$ e $B(5,2)$ e l'altro parallelo per $D(9,0)$. Il vertice $C$ sul secondo bordo ha ascissa 3. | — |

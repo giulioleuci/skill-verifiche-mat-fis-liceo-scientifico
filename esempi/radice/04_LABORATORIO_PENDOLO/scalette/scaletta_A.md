@@ -4,7 +4,7 @@ Dati L in m 0,2 / 0,4 / 0,6 / 0,8 / 1. Tempi in s 9,0 / 12,6 / 15,6 / 18,0 / 20,
 
 Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
 
-| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |
+| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |
 |---|---|---|---|
 | 1 | 3 | Relazione di laboratorio: misura dell'accelerazione di gravità con il pendolo semplice. Sono dati i tempi di 10 oscillazioni complete per cinque lunghezze del filo, misurati con un cronometro con errore di lettura $\um{0.2}{s}$ sul tempo di 10 oscillazioni; la lunghezza è misurata con errore trascurabile. | — |
 | 1a | 1 | Descrivi il contesto teorico, l'obiettivo, la strumentazione e il modo di raccogliere i dati. | 4+3+0+2+8+2 = 19 |

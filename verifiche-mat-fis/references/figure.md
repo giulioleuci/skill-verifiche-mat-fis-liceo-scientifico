@@ -28,8 +28,8 @@ Il [frammento TikZ del piano scabro](../assets/figure/piano_carrucola.tex) combi
 
 Tieni gli allegati in `calcoli/figure/`, con nomi che identificano esercizio e versione quando il contenuto dipende dalla versione. Da un sorgente in `prove/` o `correttori/` includi il PDF con `\includegraphics[width=.55\linewidth]{../calcoli/figure/carrelli_A.pdf}`. Puoi includere un frammento TikZ con `\input{../calcoli/figure/planimetria_A.tex}`. Usa `\linewidth` per dimensionare nel riquadro effettivo e colloca la figura vicino alla consegna con `\begin{center}…\end{center}`. Consegna insieme al TeX le dipendenze che esso include, mantenendo i percorsi relativi. La compilazione usa il PDF già esportato. Se il programma locale scelto manca, usa un disegno TikZ quando la figura si può riprodurre fedelmente.
 
-## Varianti e correttori
+## Versioni e correttori
 
 1. Prepara la figura dopo la scaletta approvata. Se contiene punti, misure o curve, genera le coordinate dagli stessi dati che lo script usa per verificare la versione. Controlla la corrispondenza tra traccia, figura e dati.
-2. Nella variante riusa solo le figure compatibili con i nuovi dati. Rigenera quelle che cambiano e controlla che scale, etichette e dettagli visivi richiedano un lavoro di lettura comparabile.
+2. Nella versione riusa solo le figure compatibili con i nuovi dati. Rigenera quelle che cambiano e controlla che scale, etichette e dettagli visivi richiedano un lavoro di lettura comparabile.
 3. Riusa nel testo del correttore la figura assegnata. Se lo svolgimento ha bisogno di mostrare costruzioni, curve o quote calcolate, genera da `calcoli/` un frammento LaTeX o un PDF distinto. Registra il frammento o la chiamata a `\includegraphics` con `ris.tex` e inseriscilo con `\ris{chiave}`. Applica i [controlli dei calcoli](calcoli.md#1-flusso) e controlla il PDF anche nei riquadri più stretti.

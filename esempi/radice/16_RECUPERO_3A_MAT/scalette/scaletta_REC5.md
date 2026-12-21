@@ -4,7 +4,7 @@ Recupero dei minimi NR/PR/R. Nessun supporto.
 
 Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
 
-| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |
+| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |
 |---|---|---|---|
 | 1 | 1 | Dato il fascio di rette $k\,(x+y-1)+(x-y+3)=0$, determina il centro del fascio. | 2+3+4+0+3+2 = 14 |
 | 2 | 1 | Nel fascio $k\,(x+y-1)+(x-y+3)=0$ determina la retta che passa per il punto $(2,0)$. | 2+3+4+0+3+2 = 14 |

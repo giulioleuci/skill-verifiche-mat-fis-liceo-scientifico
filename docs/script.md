@@ -20,6 +20,7 @@ Schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e gestione delle car
 | `elenco [--radice DIR]` | Tipo, fase e file di statistiche di ogni cartella. |
 | `verifica NN_NOME` | Elenca le difformità dallo schema (exit 1). |
 | `migra NN_NOME [--versione V] [--applica]` | Porta il vecchio layout a quello attuale; senza `--applica` elenca soltanto. |
+| `migra DIR --glossario [--applica]` | Rinomina i campi dei JSON secondo il [glossario](../verifiche-mat-fis/references/glossario.md): `standard` → `base` in `progetto.json`, `richieste` → `punti` in `registri/copertura_<V>.json`. Senza `--applica` elenca i file. |
 | `migra DIR --ods [--applica]` | Rigenera in ODS i vecchi XLSX di `DIR` (registri con note comprese) e li rinomina `nome_DEPRECATO.xlsx`. Senza `--applica` elenca soltanto: chiedi conferma al docente prima. I grafici non si migrano; dopo la migrazione dei quiz rifai anteprima e approvazione delle domande. |
 
 `controlla-consegne NN_NOME V` verifica i nomi codificati delle scansioni scritte senza mostrarli.
@@ -32,7 +33,7 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 
 | Sottocomando | Effetto |
 |---|---|
-| `versione NN_NOME ID --durata MIN --font FONT [--standard ID] [--fase FASE]` | Registra una versione in `progetto.json`. |
+| `versione NN_NOME ID --durata MIN --font FONT [--base ID] [--fase FASE]` | Registra una versione in `progetto.json`. |
 | `stato NN_NOME` | Stato di scaletta e registro per versione. |
 | `approva NN_NOME ID scaletta\|registro [--classe medio]` | Valida prima di salvare il consenso. Chiedi il livello mancante. |
 | `traccia NN_NOME V [--tipografia MOTIVO]` | Registra la traccia e le figure dalla scaletta approvata. Documenta solo refusi a parità di revisione. |
@@ -77,11 +78,11 @@ Compila con `latexmk`, controlla le pagine con `pdfinfo`, estrae il testo con `p
 Verifica breve di 3ª sulla retta nel piano cartesiano (45 minuti): appartenenza, intersezione, punto medio, equazione di una retta.
 
 ```sh
-python3 scripts/rette.py proponi NN_NOME V --classe medio --griglia competenze|nessuna --senza-supporti [--seme N] [--standard A] [--ridotta]
+python3 scripts/rette.py proponi NN_NOME V --classe medio --griglia competenze|nessuna --senza-supporti [--seme N] [--base A] [--ridotta]
 python3 scripts/rette.py genera NN_NOME V
 python3 scripts/rette.py correttore NN_NOME V [--svolgimento]
 ```
-`proponi` scrive la scaletta e i dati; `genera` produce la prova dopo l'approvazione; `correttore` compone il correttore dal registro approvato. Per le sole file parallele: `--standard A --seme 12` (dati e contesto diversi, stesso carico, 45 minuti). Per la prova ridotta: `A_TEMPO` con `--standard A --ridotta` (35 minuti, omette l'ultima verifica di appartenenza, quote ricalibrate a 1000 con aritmetica intera). I risultati esatti sono in `calcoli/risultati_<V>.json`.
+`proponi` scrive la scaletta e i dati; `genera` produce la prova dopo l'approvazione; `correttore` compone il correttore dal registro approvato. Per le sole versioni parallele: `--base A --seme 12` (dati e contesto diversi, stesso carico, 45 minuti). Per la prova ridotta: `A_TEMPO` con `--base A --ridotta` (35 minuti, omette l'ultima verifica di appartenenza, quote ricalibrate a 1000 con aritmetica intera). I risultati esatti sono in `calcoli/risultati_<V>.json`.
 
 ## Calcoli
 
@@ -105,7 +106,7 @@ python3 scripts/rette.py correttore NN_NOME V [--svolgimento]
 | `calc_lab.py` | `misura`, `propaga` (formula e Monte Carlo con seme fisso), `compatibilita`, `regressione` pesata, `linearizza`, esperimenti modellati (`pendolo`, `boyle`, `zero_assoluto`, `calore_lavoro`, `balmer`, `e_su_m`, `carica_elementare`, `conservazione_qdm`), `tikz_dati`, `tikz_istogramma`. |
 | `calc_varianti.py` | `cerca_dati`, `onere`, `confronta_onere`, `errori_tipici`, `domanda` (risposta e distrattori da formula e dati). |
 
-Regole: ogni risultato si verifica per due vie diverse; nessun numero del correttore copiato a mano; i dati delle varianti restano da approvare dal docente.
+Regole: ogni risultato si verifica per due vie diverse; nessun numero del correttore copiato a mano; i dati delle versioni restano da approvare dal docente.
 
 ## Quiz
 
@@ -187,7 +188,8 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_statistiche.py` | Cartelle, statistiche, importazione, banca e domande, migrazione. |
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
-| `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazione `migra --ods`. |
+| `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazioni `migra --ods` e `migra --glossario`. |
+| `test_glossario.py` | Lint dei sinonimi vietati su riferimenti, docs e README (`glossario.py`). |
 
 ```sh
 for t in progetto livelli quiz correzione statistiche registro_online calcoli; do python3 verifiche-mat-fis/scripts/test_$t.py; done

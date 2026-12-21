@@ -39,9 +39,9 @@ esempi/                                     flussi di esempio (sezione 7)
 
 | File | Contenuto |
 |---|---|
-| `generatore.md` | Contesto e parametri, scaletta, generazione, revisioni, varianti ordinarie e per assenti, recupero, prove adattate, flusso parametrico sulle rette, sintesi stampabile. |
+| `generatore.md` | Contesto e parametri, scaletta, generazione, revisioni, versioni parallele e per assenti, recupero, prove adattate, flusso parametrico sulle rette, sintesi stampabile. |
 | `registro_evidenze.md`, `soluzione.md`, `correttore.md` | Evidenze e ODS, passaggi strutturati, composizione e consegna. |
-| `criteri_disciplinari.md` | Confini degli indicatori, criteri comuni per classi 1–5, livelli di difficoltà 1/2/3 e accesso A, pesi orientativi, difficoltà del calcolo per anno, fisica, laboratorio. |
+| `criteri_disciplinari.md` | Confini degli indicatori, criteri comuni per classi 1–5, livelli cognitivi 1/2/3 e accesso A, pesi orientativi, difficoltà del calcolo per anno, fisica, laboratorio. |
 | `griglia_valutazione.md` | Griglia ordinaria ANA/SVI/ARG/COM con cinque livelli e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista. |
 | `schede/` | Argomenti predefiniti per materia e anno, con ID e sigla stabile. L'elenco è una proposta, non attesta il programma svolto. |
 | `supporti_prova.md` | Costanti, formule, formulari e mappe ammessi nelle prove; proposta numerata e conferma esplicita. |
@@ -49,6 +49,7 @@ esempi/                                     flussi di esempio (sezione 7)
 | `cartelle.md` | Schema unico dei percorsi `NN_NOME`, radice, tabelle comando → cartella, privacy e uso dell'IA a scuola. |
 | `calcoli.md` | Flusso `calcoli/` → `risultati.json` → `\ris{chiave}`, moduli di calcolo e regole. |
 | `figure.md` | Grafici e figure per prove e correttori: TikZ, PGFPlots, Inkscape, Matplotlib, schemi di meccanica. |
+| `glossario.md` | Termini canonici e sinonimi vietati; `glossario.py` li controlla. |
 | `latex.md` | Regole comuni e compilazione. |
 | `quiz.md`, `quiz_scansioni.md`, `quiz_esiti.md` | Preparazione e stampa, revisione locale, correzione e statistiche. |
 | `quiz_domande.md` | Intervista, scaletta, scrittura di `domande.ods`, banca delle domande. |
@@ -74,7 +75,7 @@ Gli script prendono sempre la cartella `NN_NOME` (e l'ID versione) e ricavano i 
 
 | File | Uso |
 |---|---|
-| `modello_verifica.tex` | Prova per lo studente: monocromatica, senza soluzioni, fila o titolo. Macro `\supportiprova`, `\grigliacompetenze`, `\grigliarecupero` e `\linearecupero`, `\um`. |
+| `modello_verifica.tex` | Prova per lo studente: monocromatica, senza soluzioni, versione o titolo. Macro `\supportiprova`, `\grigliacompetenze`, `\grigliarecupero` e `\linearecupero`, `\um`. |
 | `correttore_template.tex` | Correttore del docente: a colori per indicatore, riquadri delle evidenze, riepiloghi per esercizio, indicatore e argomento, macro `\evidenza`, `\livelli`, `\tabpunti`, `\tabpuntiesame`. |
 | `svolgimento_studenti_template.tex` | Risoluzione per gli studenti, solo su richiesta esplicita, senza note docente né metadati valutativi. |
 | `scheda_alunno_template.tex` | Scheda di feedback di una pagina A4, senza punteggi né voti (✓ verde e ✗ rosso ammessi solo qui). |
@@ -99,7 +100,7 @@ Nella radice ci sono solo cartelle `NN_NOME` e cartelle che iniziano con `_`. `c
 
 ### Percorso delle prove (`tipo: prova`)
 
-Copre verifiche, varianti, assenti, adattate, recuperi, laboratorio e griglie d'esame. Ogni file porta il suffisso `_<V>` dell'ID versione.
+Copre verifiche, versioni, assenti, adattate, recuperi, laboratorio e griglie d'esame. Ogni file porta il suffisso `_<V>` dell'ID versione.
 
 | Cartella | Contenuto | Privacy |
 |---|---|---|
@@ -135,12 +136,12 @@ Il `.gitignore` di ogni cartella `NN_NOME` esclude `consegne/` e `correzioni/`. 
 
 `progetto.json` è nella radice di ogni cartella `NN_NOME` e contiene metadati, preferenze e approvazioni. Le impronte delle tracce usano percorsi relativi allo schema.
 
-- **Versioni**: ID in maiuscole, cifre e underscore. `A`, `B` (fila), `ASS` (assenti), `REC` o `REC1…` (recupero), `<base>_<ADT>` per le adattate (`A_DSA`, `A_TEMPO`, `A_BES`). Si registrano con `progetto.py versione NN_NOME V --durata MIN --font FONT [--standard V0]`. Le derivate indicano lo standard da cui provengono.
+- **Versioni**: ID in maiuscole, cifre e underscore. `A`, `B` (parallela), `ASS` (assenti), `REC` o `REC1…` (recupero), `<base>_<ADT>` per le adattate (`A_DSA`, `A_TEMPO`, `A_BES`). Si registrano con `progetto.py versione NN_NOME V --durata MIN --font FONT [--base V0]`. Le derivate indicano la versione di base da cui provengono.
 - `finalita` distingue i recuperi. `tracce` conserva le impronte di TeX e figure per versione. Per i quiz `anteprima` conserva impronte del foglio e del PDF e consenso. In `preferenze`, `diciture` e `locali` separano rinomine e nuove coppie. Vedi [progetto](../verifiche-mat-fis/references/progetto.md).
-- **Approvazioni**: `progetto.py approva NN_NOME V scaletta|registro [--classe medio]` salva l'impronta SHA-256 del file approvato, con contesto e standard di riferimento. L'agente lo esegue solo dopo la conferma esplicita del docente sulla revisione precisa mostrata.
-- **Stato** (`progetto.py stato`), distinto per scaletta e registro: `mancante`, `da revisionare` (nessuna approvazione, oppure file o contesto cambiati), `approvato`, `da riallineare` (derivata approvata rispetto a uno standard cambiato dopo).
-- **Ordine delle approvazioni**: scaletta → TeX della prova → registro → TeX del correttore. Standard e varianti ordinarie prima delle adattate, che richiedono un'approvazione distinta.
-- **Confronto e copertura**: `confronta` mette a confronto due registri per ID evidenza; `copertura` controlla la matrice richieste → evidenze → passaggi dello svolgimento. Non certificano l'equivalenza didattica. Vedi [progetto.md](../verifiche-mat-fis/references/progetto.md).
+- **Approvazioni**: `progetto.py approva NN_NOME V scaletta|registro [--classe medio]` salva l'impronta SHA-256 del file approvato, con contesto e versione di base. L'agente lo esegue solo dopo la conferma esplicita del docente sulla revisione precisa mostrata.
+- **Stato** (`progetto.py stato`), distinto per scaletta e registro: `mancante`, `da revisionare` (nessuna approvazione, oppure file o contesto cambiati), `approvato`, `da riallineare` (derivata approvata rispetto a una versione di base cambiato dopo).
+- **Ordine delle approvazioni**: scaletta → TeX della prova → registro → TeX del correttore. Versione di base e versioni parallele prima delle adattate, che richiedono un'approvazione distinta.
+- **Confronto e copertura**: `confronta` mette a confronto due registri per ID evidenza; `copertura` controlla la matrice punti → evidenze → passaggi dello svolgimento. Non certificano l'equivalenza didattica. Vedi [progetto.md](../verifiche-mat-fis/references/progetto.md).
 
 ## 8. Esempi (`esempi/`)
 

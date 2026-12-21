@@ -52,10 +52,10 @@ def progetto(*args, out=None, ok=(0,)):
     return script("progetto.py", *args, out=out, ok=ok)
 
 
-def versione(c, v, durata=100, font="Palatino", standard=None, fase="nuova"):
+def versione(c, v, durata=100, font="Palatino", riferimento=None, fase="nuova"):
     """Registra la versione in progetto.json (una volta: se c'e' gia' non tocca fase e approvazioni)."""
     if v not in json.loads((c / "progetto.json").read_text(encoding="utf-8")).get("versioni", {}):
-        progetto("versione", c, v, "--durata", durata, "--font", font, "--fase", fase, *(["--standard", standard] if standard else []))
+        progetto("versione", c, v, "--durata", durata, "--font", font, "--fase", fase, *(["--base", riferimento] if riferimento else []))
 
 
 def nota(ods):
@@ -96,7 +96,7 @@ def scalette_rette():
                  "Restano applicazioni e discussione. Omessi secondo metodo in 1b e giustificazione finale in 4. "
                  "Vedi registri/derivazioni_A_TEMPO.json." if ridotta else "Nessun supporto aggiuntivo.")
         if v == "B":
-            note += " Fila parallela. Sequenza riconoscibile, esclusa per assenti."
+            note += " Versione parallela. Sequenza riconoscibile, esclusa per assenti."
         punti = [("1", 2, consegne[0], None)]
         punti.extend(zip(("1a", "1b", "1c", "2", "3", "4"), (1, 2, 2, 2, 2, 3), consegne[1:], tempi, strict=True))
         if v == "A_DSA":
@@ -126,7 +126,7 @@ def scalette_rette():
 
     progetto("stato", E1, out=E1 / "controlli/stato_prima.txt")
     progetto("approva", E1, "A", "scaletta")
-    versione(E1, "ASS", standard="A")
+    versione(E1, "ASS", riferimento="A")
     domande = [
         ("1", 2, "Due antenne $P(0,5)$ e $Q(6,-1)$ emettono insieme segnali alla stessa velocità. "
          "La stazione in $(1,0)$ li riceve insieme? Descrivi con un'equazione tutte le posizioni adatte.", (2, 4, 6, 1, 3, 2)),
@@ -170,7 +170,7 @@ Stesse applicazioni, controllo indipendente e discussione dei casi limite. Caric
         print("PDF A_DSA non rigenerato. Servono XeLaTeX, fontconfig e OpenDyslexic.")
 
 
-def controlla_difficolta(path):
+def controlla_livello(path):
     colonna = None
     punti = 0
     for riga in path.read_text().splitlines():
@@ -179,17 +179,17 @@ def controlla_difficolta(path):
             continue
         celle = [c.strip() for c in riga.strip("|").split("|")]
         if colonna is None:
-            if "Difficoltà" not in celle or sum("difficolt" in c.lower() for c in celle) != 1:
-                raise ValueError(f"{path}: manca la colonna Difficoltà univoca")
-            colonna = celle.index("Difficoltà")
+            if "Livello" not in celle or sum("livello" in c.lower() for c in celle) != 1:
+                raise ValueError(f"{path}: manca la colonna Livello univoca")
+            colonna = celle.index("Livello")
         elif colonna >= len(celle):
             raise ValueError(f"{path}: riga incompleta in {riga}")
         elif not re.fullmatch(r":?-+:?", celle[colonna]):
             if celle[colonna] not in ("1", "2", "3"):
-                raise ValueError(f"{path}: difficoltà non valida in {riga}")
+                raise ValueError(f"{path}: livello non valido in {riga}")
             punti += 1
     if not punti:
-        raise ValueError(f"{path}: tabella delle difficoltà assente o vuota")
+        raise ValueError(f"{path}: tabella dei livelli assente o vuota")
 
 
 def es01():
@@ -212,7 +212,7 @@ def es01():
     nota(r / "registro_A_FLAT.ods")
     for v in ("A", "B", "A_TEMPO", "A_FLAT"):
         registro("check", E1, v, "--classe", "medio", out=k / f"check_{v}.txt")
-    # stato prima dell'approvazione, approvazioni nell'ordine standard -> derivate, stato finale
+    # stato prima dell'approvazione, approvazioni nell'ordine versione di base -> parallele, stato finale
     for v in ("A", "B", "A_TEMPO"):
         for d in ("scaletta", "registro"):
             if d == "registro":
@@ -241,8 +241,8 @@ def es02():
     progetto("preferenze", c, "riprendi", "formato", "--da", E1, "--applica")
     progetto("preferenze", c, "mostra", out=c / "controlli/scelte.txt")
     progetto("preferenze", c, "ripristina", "formato", "--applica")
-    richieste = re.findall(r"^\\(?:question|part) (.*)", (c / "prove/prova_REC.tex").read_text(), re.M)
-    scaletta(c, "REC", 50, zip(("1", "1a", "1b", "2", "3"), (1, 1, 1, 1, 1), richieste,
+    punti_prova = re.findall(r"^\\(?:question|part) (.*)", (c / "prove/prova_REC.tex").read_text(), re.M)
+    scaletta(c, "REC", 50, zip(("1", "1a", "1b", "2", "3"), (1, 1, 1, 1, 1), punti_prova,
              (None, (2, 2, 4, 0, 2, 1), (1, 1, 3, 0, 1, 1), (2, 3, 5, 0, 3, 2), (1, 2, 4, 0, 2, 1))),
              "Obiettivi minimi, senza supporti. Griglia NR/PR/R.")
     progetto("approva", c, "REC", "scaletta")
@@ -343,8 +343,8 @@ def es_rette_parametriche():
     dati["versioni"] = {}
     metadati.write_text(json.dumps(dati, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     opzioni = ("--classe", "medio", "--griglia", "nessuna", "--senza-supporti")
-    for v, variante in (("A", ()), ("B", ("--standard", "A", "--seme", "12")),
-                        ("A_TEMPO", ("--standard", "A", "--ridotta"))):
+    for v, variante in (("A", ()), ("B", ("--base", "A", "--seme", "12")),
+                        ("A_TEMPO", ("--base", "A", "--ridotta"))):
         script("rette.py", "proponi", c, v, *opzioni, *variante)
         script("rette.py", "genera", c, v, ok=(1,))  # manca l'approvazione della scaletta
         progetto("approva", c, v, "scaletta")
@@ -414,7 +414,7 @@ def altri():
     for c in sorted(RADICE.glob("[0-9][0-9]_*")):
         verifica(c)
     for path in RADICE.glob("*/scalette/scaletta_*.md"):
-        controlla_difficolta(path)
+        controlla_livello(path)
     migrazione_ods()
     print("schema delle cartelle: ok")
 

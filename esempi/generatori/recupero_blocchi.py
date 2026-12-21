@@ -1,4 +1,4 @@
-"""Sei richieste sui minimi, da verificare nei 90 minuti disponibili."""
+"""Sei punti sui minimi, da verificare nei 90 minuti disponibili."""
 BLOCCHI = {  # nome completo dell'argomento (come nelle schede) -> (voce della griglia, [esercizi])
     "Disequazioni e sistemi di disequazioni": ("Disequazioni e sistemi: studio del segno e insieme delle soluzioni", [
         r"Risolvi la disequazione $2x-5>3x+1$ e rappresenta l'insieme delle soluzioni sulla retta reale.",

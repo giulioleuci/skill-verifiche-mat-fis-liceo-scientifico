@@ -41,7 +41,7 @@ def onere(passi):
 
 
 def confronta_onere(a, b, tolleranza=0.25):
-    """Fila A e B: i passi devono coincidere e operazioni e cifre non scostarsi piu' della tolleranza relativa. Ritorna (ok, rapporti)."""
+    """Versioni parallele A e B: i passi devono coincidere e operazioni e cifre non scostarsi piu' della tolleranza relativa. Ritorna (ok, rapporti)."""
     r = {k: max(a[k], b[k]) / max(1, min(a[k], b[k])) - 1 for k in ("operazioni", "cifre")}
     return a["passi"] == b["passi"] and all(v <= tolleranza for v in r.values()), r
 

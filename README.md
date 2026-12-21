@@ -19,7 +19,7 @@ Ridurre il tempo di preparazione e correzione senza perdere controllo didattico:
 | Prodotto | Formato |
 |---|---|
 | Verifiche scritte di matematica, fisica, laboratorio e prove miste | PDF e sorgente LaTeX, monocromatico, anonimo, pronto da fotocopiare |
-| Varianti ordinarie equivalenti (Fila A/B), prove per assenti | PDF e LaTeX |
+| Versioni parallele (A/B), prove per assenti | PDF e LaTeX |
 | Prove adattate (BES/DSA, tempi ridotti) con formulario o mappa | PDF e LaTeX, anche OpenDyslexic |
 | Prove di recupero con griglia NR/PR/R e recuperi personalizzati da 90 minuti | PDF e LaTeX |
 | Registro delle evidenze (1–50 evidenze, totale 1000, indicatori ANA/SVI/ARG/COM, livelli 1/2/3 e accessi) | ODS (`.ods`) |
@@ -37,10 +37,10 @@ Ridurre il tempo di preparazione e correzione senza perdere controllo didattico:
 4. Per il **correttore** costruisce il registro delle evidenze in ODS; tu lo rivedi e lo approvi; poi viene composto il correttore.
 5. Tutti i file stanno in una **cartella numerata** `NN_NOME` nella radice che scegli tu, mai dentro la skill.
 
-Esempi di richieste:
+Esempi di comandi:
 
 > *«Fammi una verifica di matematica per la 3ª sulle disequazioni, 100 minuti, livello medio.»*
-> *«varianti: nuova prova per assenti sugli obiettivi della verifica 01.»*
+> *«versioni: nuova prova per assenti sugli obiettivi della verifica 01.»*
 > *«prepara-registro per la versione A.»*
 > *«quiz-domande sulla cinematica per la 1ª, 20 domande, 4 alternative.»*
 > *«analisi-registro del file 3A_MAT.»*
@@ -52,7 +52,7 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 | Comando | Scopo | Guida |
 |---|---|---|
 | `nuova-verifica` | Scaletta da approvare e prova | [generatore.md](verifiche-mat-fis/references/generatore.md) |
-| `varianti` | Varianti ordinarie, per assenti, ridotte e adattate | [generatore.md](verifiche-mat-fis/references/generatore.md) |
+| `versioni` | Versioni parallele, per assenti, ridotte e adattate | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `recupero` | Prova mirata con griglia NR/PR/R | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `rivedi-prova` | Proposta circoscritta, tempi e dipendenze prima di modificare la traccia | [Revisioni](verifiche-mat-fis/references/generatore.md#4-revisioni) |
 | `preferenze` | Mostra, riprendi da una prova o ripristina le scelte selezionate | [Preferenze](verifiche-mat-fis/references/progetto.md#preferenze) |
@@ -77,14 +77,14 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 ## Regole di progetto
 
 - `stato` indica cosa aprire e dove riprendere. Verifica le impronte del TeX e delle figure prima della consegna. Per migrare un progetto esistente controlla la [traccia](verifiche-mat-fis/references/progetto.md#traccia) e riapprova il registro col livello della classe.
-- Stima i tempi dal testo completo. Per assenti cambia problemi e decisioni conservando gli obiettivi. Riserva `rette.py --standard` alle file parallele e alle riduzioni.
+- Stima i tempi dal testo completo. Per assenti cambia problemi e decisioni conservando gli obiettivi. Riserva `rette.py --base` alle versioni parallele e alle riduzioni.
 - Per i quiz approva l’anteprima del file ODS definitivo. Una modifica richiede nuova anteprima. I risultati di calcolo comuni richiedono `risultati_condivisi` esplicito.
 
-- **Approvazione prima del TeX.** La scaletta approvata precede la prova; il registro approvato precede il correttore. Le prove adattate hanno un'approvazione distinta, dopo lo standard e le varianti ordinarie. Le approvazioni sono legate all'impronta del file: se il file cambia, serve una nuova conferma.
+- **Approvazione prima del TeX.** La scaletta approvata precede la prova; il registro approvato precede il correttore. Le prove adattate hanno un'approvazione distinta, dopo la versione di base e le versioni parallele. Le approvazioni sono legate all'impronta del file: se il file cambia, serve una nuova conferma.
 - **Evidenze e punteggi.** Da 1 a 50 evidenze per versione, massimi interi positivi, somma esattamente 1000. Ogni evidenza ha un indicatore (ANA, SVI, ARG, COM), una sigla di argomento delle schede e un livello (`1`, `1A`, `2`, `2A`, `3`, `3A`). Regole in [docs/valutazione.md](docs/valutazione.md).
-- **Livello della classe.** Basso, medio o alto: sempre chiesto, mai presunto. Fissa le quote dei livelli di difficoltà.
+- **Livello della classe.** Basso, medio o alto: sempre chiesto, mai presunto. Fissa le quote dei livelli cognitivi.
 - **Calcoli verificati.** Ogni numero di una traccia, di un correttore o di un quiz viene da uno script Python con controllo a due vie.
-- **Prove anonime.** Le prove degli studenti sono monocromatiche, senza soluzioni, fila o titolo. Colori e barre dei punteggi stanno solo nel correttore del docente.
+- **Prove anonime.** Le prove degli studenti sono monocromatiche, senza soluzioni, versione o titolo. Colori e barre dei punteggi stanno solo nel correttore del docente.
 - **Nessun punteggio dall'assistente.** L'assistente non assegna né stima punteggi, percentuali, livelli o voti agli elaborati. I voti vengono da software deterministico (`quiz.py`, `importa.py`) a partire da risposte univoche o da punteggi decisi dal docente.
 
 ## Privacy e uso dell'IA a scuola

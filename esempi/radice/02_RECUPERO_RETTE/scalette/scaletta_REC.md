@@ -4,7 +4,7 @@ Obiettivi minimi, senza supporti. Griglia NR/PR/R.
 
 Minuti per lettura, scelta del metodo, calcolo, figura, scrittura e controllo. Lettura comune inclusa nel primo punto. Il trattino indica un riepilogo senza tempo aggiuntivo.
 
-| Esercizio e punto | Difficoltà | Consegna e lavoro previsto | Minuti |
+| Esercizio e punto | Livello | Consegna e lavoro previsto | Minuti |
 |---|---|---|---|
 | 1 | 1 | Sono dati i punti $A(1,2)$ e $B(5,4)$. | — |
 | 1a | 1 | Scrivi l'equazione della retta per $A$ e $B$. | 2+2+4+0+2+1 = 11 |

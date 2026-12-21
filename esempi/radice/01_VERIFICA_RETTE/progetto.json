@@ -37,14 +37,14 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
+            "sha256": "0191f91880f56063b998b28db2d102ab53a9a2ad3abefd3ecac65ce6c3eb2e16",
             "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
           }
         },
         "registro": {
           "revisione": {
-            "sha256": "98f6b9231728347daee8375a7407d75f18e60a036aebeef326e2cb57a782b83e",
-            "contesto": "e2bc7cf9543591b0938c2031c1022456df6b09ddd5f1bfed18c5932614fc6d43"
+            "sha256": "35d8cf08575d240dbb681ee565d6f4b57c85ebd18f8fdf160e43320b85aac287",
+            "contesto": "21891e5c3210ccd8f226d45e38bc675f669bd3bbc155bf3395e8d7e6605b97be"
           },
           "classe": "medio"
         }
@@ -58,12 +58,8 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "d8b151343762c975232e6113552d725d49a27ce76636abe8a09e31a506a88d14",
+            "sha256": "720e27d16ce9a3b0fa659cf76ad92fbb4869f9f2ec5c5f327b3eeac5a09c613b",
             "contesto": "58726a4ca05ccdd3856b2b7cfd7342f05efeec49dc0d1f75c7ebeb9fcbf22269"
-          },
-          "standard": {
-            "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
-            "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
           }
         }
       }
@@ -90,24 +86,16 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "a1454af1f90fb6282ce3d812349d3663562072a6c4faf12312e528571e07def1",
+            "sha256": "e7d44e0e901bdf65ee7a7a81cdf12288d7f63e805b0da94d63b941b03a384ca7",
             "contesto": "98d9493f7636dcf6de4468aa652c3a59ab115043d56efa6aa62402419ca83b76"
-          },
-          "standard": {
-            "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
-            "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
           }
         },
         "registro": {
           "revisione": {
-            "sha256": "f408dbc65f6ed1c922185a00cfd63b70d3f7a8d4c632049e3306af2977df51e9",
-            "contesto": "2ace20ba8571fd29a2f567c3991037e3d8838e39e086e82b7bbe798dd16624ad"
+            "sha256": "ac24507417ec62ed7089c7bee7ee10b89e8748bac80cb734feb88442abff125d",
+            "contesto": "321488b3d433d397962ba2c5f601badb78f6562329c5a8282b5b5c25a83e6542"
           },
-          "classe": "medio",
-          "standard": {
-            "sha256": "98f6b9231728347daee8375a7407d75f18e60a036aebeef326e2cb57a782b83e",
-            "contesto": "e2bc7cf9543591b0938c2031c1022456df6b09ddd5f1bfed18c5932614fc6d43"
-          }
+          "classe": "medio"
         }
       }
     },
@@ -119,24 +107,16 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "cc57d9399885ad0aeee03b6d61b5dcd0ef22781f309502722b9d2f2413efcb32",
+            "sha256": "2cc39eaa98793aecb0bc937ef00f0a59d6c7913b552653983586d70ea7980741",
             "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
-          },
-          "standard": {
-            "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
-            "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
           }
         },
         "registro": {
           "revisione": {
-            "sha256": "6661d2801af3ea93cb1c3f95c88c4842e5ed0d20004e1149143d35148dccb1c6",
-            "contesto": "a184ce45a505bf7a759a8b1d52797be6dbb296dd507c9960eb07ea08fc355461"
+            "sha256": "cbdde513d5d1d429ac68104f6d4b5aa32fff1c2822194c15d55171b23edf6b64",
+            "contesto": "5ec0c56ce20aef8ecb01c61f0a482433572a2b217ecbf35cef058519fb6974a3"
           },
-          "classe": "medio",
-          "standard": {
-            "sha256": "98f6b9231728347daee8375a7407d75f18e60a036aebeef326e2cb57a782b83e",
-            "contesto": "e2bc7cf9543591b0938c2031c1022456df6b09ddd5f1bfed18c5932614fc6d43"
-          }
+          "classe": "medio"
         }
       }
     },
@@ -148,12 +128,8 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "d63ffc3a52a274196f96702cbfddf3216f6b50fa657529f0f936011d630a48a6",
+            "sha256": "07bc7bf6c2bee2dba9d6c762107ace79db982dfd3e7e54189991aec74be32ef2",
             "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
-          },
-          "standard": {
-            "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
-            "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
           }
         }
       }
@@ -163,7 +139,7 @@
   "tracce": {
     "A": {
       "scaletta": {
-        "sha256": "a96ca066d8da6b3218c2916329d8c289a3a04a8a8c369b219355fc7404f9e1d3",
+        "sha256": "0191f91880f56063b998b28db2d102ab53a9a2ad3abefd3ecac65ce6c3eb2e16",
         "contesto": "9d33b3a76d1064eb19c486fa0cc94da5192fd24c7d41affe8e72cd65bc0057a3"
       },
       "file": {
@@ -173,7 +149,7 @@
     },
     "ASS": {
       "scaletta": {
-        "sha256": "d63ffc3a52a274196f96702cbfddf3216f6b50fa657529f0f936011d630a48a6",
+        "sha256": "07bc7bf6c2bee2dba9d6c762107ace79db982dfd3e7e54189991aec74be32ef2",
         "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
       },
       "file": {
@@ -182,7 +158,7 @@
     },
     "A_DSA": {
       "scaletta": {
-        "sha256": "d8b151343762c975232e6113552d725d49a27ce76636abe8a09e31a506a88d14",
+        "sha256": "720e27d16ce9a3b0fa659cf76ad92fbb4869f9f2ec5c5f327b3eeac5a09c613b",
         "contesto": "58726a4ca05ccdd3856b2b7cfd7342f05efeec49dc0d1f75c7ebeb9fcbf22269"
       },
       "file": {
@@ -192,7 +168,7 @@
     },
     "B": {
       "scaletta": {
-        "sha256": "cc57d9399885ad0aeee03b6d61b5dcd0ef22781f309502722b9d2f2413efcb32",
+        "sha256": "2cc39eaa98793aecb0bc937ef00f0a59d6c7913b552653983586d70ea7980741",
         "contesto": "9c1e33737f69404da220ff4b2db78f3cf6ec3d3445df5c27d450c0a1145d4045"
       },
       "file": {
@@ -202,7 +178,7 @@
     },
     "A_TEMPO": {
       "scaletta": {
-        "sha256": "a1454af1f90fb6282ce3d812349d3663562072a6c4faf12312e528571e07def1",
+        "sha256": "e7d44e0e901bdf65ee7a7a81cdf12288d7f63e805b0da94d63b941b03a384ca7",
         "contesto": "98d9493f7636dcf6de4468aa652c3a59ab115043d56efa6aa62402419ca83b76"
       },
       "file": {

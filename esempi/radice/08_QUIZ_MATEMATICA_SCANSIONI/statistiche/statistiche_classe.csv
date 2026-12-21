@@ -1,14 +1,14 @@
 Misura,Valore
-Studenti,9
-Media %,63.49
-Mediana %,52.38
-Deviazione standard %,27.36
-Minimo %,30.95
+Studenti,8
+Media %,67.56
+Mediana %,55.95
+Deviazione standard %,25.78
+Minimo %,40.48
 Massimo %,100.0
-Q1 %,40.48
+Q1 %,45.83
 Q3 %,100.0
 Soglia sufficienza %,57.99999999999999
-Sufficienti %,44.44
-Affidabilità (alpha di Cronbach / KR-20),0.76
-Errore standard di misura (domande corrette),1.21
+Sufficienti %,50.0
+Affidabilità (alpha di Cronbach / KR-20),0.7
+Errore standard di misura (domande corrette),1.22
 Avviso,meno di 20 alunni: discriminazione e affidabilità poco attendibili

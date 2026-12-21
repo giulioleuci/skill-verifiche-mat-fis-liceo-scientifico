@@ -78,7 +78,7 @@ def struttura(soluzione, righe):
     esercizi, evidenze = soluzione["esercizi"], soluzione["evidenze"]
     if not esercizi or GLOBALE in esercizi or set(evidenze) != {r["ID evidenza"] for r in righe}:
         raise ValueError("La soluzione deve identificare gli esercizi e tutte le evidenze del registro.")
-    passaggi, richieste = {}, []
+    passaggi, elenco = {}, []
     for numero, esercizio in esercizi.items():
         if not esercizio["testo"].strip() or not esercizio["punti"]:
             raise ValueError(f"Esercizio {numero}: testo e punti obbligatori.")
@@ -86,7 +86,7 @@ def struttura(soluzione, righe):
             if not sviluppi or any(not t.strip() for t in sviluppi.values()) or passaggi.keys() & sviluppi.keys():
                 raise ValueError(f"Esercizio {numero}, punto {punto}: passaggi mancanti, vuoti o con ID duplicato.")
             passaggi.update(sviluppi)
-            richieste.append({"id": f"{numero}/{punto}", "esercizio": numero, "punto": punto,
+            elenco.append({"id": f"{numero}/{punto}", "esercizio": numero, "punto": punto,
                               "evidenze": [r["ID evidenza"] for r in righe if str(r["Esercizio"]) == numero
                                            and punto in [p.strip() for p in r["Punto/gruppo"].split(",")]]})
     for r in righe:
@@ -96,7 +96,7 @@ def struttura(soluzione, righe):
         punti = {p.strip() for p in r["Punto/gruppo"].split(",")}
         if numero not in esercizi or punti - esercizi[numero]["punti"].keys():
             raise ValueError(f"{r['ID evidenza']}: esercizio o punto del registro assente dalla soluzione.")
-    return passaggi, {"richieste": richieste, "passaggi": list(passaggi),
+    return passaggi, {"punti": elenco, "passaggi": list(passaggi),
                        "copertura_evidenze": {id_: e["passaggi"] for id_, e in evidenze.items()}}
 
 

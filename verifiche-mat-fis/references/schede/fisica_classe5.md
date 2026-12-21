@@ -46,7 +46,7 @@ Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinom
 | Ambito | Indicatore | Cosa osserva e come valuta |
 |---|---|---|
 | Pesi orientativi | ANA / SVI / ARG / COM | Usa come riferimento su 1000: ANA 350, SVI 400, ARG 100, COM 150. Tara i pesi sul numero di calcoli; in una verifica di solo calcolo ARG può essere quasi nullo o nullo. |
-| Rigore | ARG | Non aggiunge un requisito generale di rigore oltre alle richieste pertinenti al problema e ai criteri specifici del contenuto. |
+| Rigore | ARG | Non aggiunge un requisito generale di rigore oltre ai punti pertinenti al problema e ai criteri specifici del contenuto. |
 | Notazione degli insiemi soluzione | COM | Ammette sempre scritture equivalenti con disuguaglianze. Se è attesa la notazione a intervalli con parentesi e infiniti, la scrittura equivalente conserva la correttezza del contenuto ma non ottiene il punteggio pieno COM. |
 | Strumenti di analisi in fisica | ANA / SVI | Non usa limiti, derivate o integrali in fisica, neppure in quinta, salvo richiesta esplicita del docente. |
 

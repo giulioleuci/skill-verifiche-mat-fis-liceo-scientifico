@@ -8,7 +8,7 @@ Leggi questo file solo quando generi o compili i documenti; i vincoli specifici 
 - Notazioni per classe (funzioni inverse, versori, modulo con `\norma{F}`, sistemi per componente) secondo i [criteri disciplinari](criteri_disciplinari.md#progressione-e-notazioni).
 - Argomenti degli operatori sempre scritti; pedici testuali con `\pedice` o `\text`; simboli matematici in modalità matematica. Proteggi i caratteri speciali; un `\item` non inizia con una parentesi quadra non protetta. Formule lunghe in un ambiente su riga propria.
 - Figure fisiche o geometriche con TikZ, grafici cartesiani con PGFPlots e illustrazioni complesse come PDF vettoriali inclusi con `graphicx`. Usa le [regole per le figure](figure.md) per dati, scale, esportazione e sorgenti.
-- Codice completo di preambolo e `\end{document}`, compilabile con `pdflatex` senza dipendenze esterne non standard, salvo la scelta esplicita di OpenDyslexic (§Compilazione).
+- Codice completo di preambolo e `\end{document}`, compilabile con `pdflatex` senza dipendenze esterne non versione di base, salvo la scelta esplicita di OpenDyslexic (§Compilazione).
 
 ## Compilazione
 

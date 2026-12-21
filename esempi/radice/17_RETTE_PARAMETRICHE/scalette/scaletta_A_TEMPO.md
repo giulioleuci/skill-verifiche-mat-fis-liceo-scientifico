@@ -7,7 +7,7 @@ Nel piano cartesiano considera le rette $r$ di equazione $y = 2 x + 12$ e $s$ di
 Minuti per lettura, metodo, calcolo, figura, scrittura e controllo.
 Un solo schizzo al punto d. La lettura comune è inclusa in a.
 
-| Punto | Difficoltà | Consegna | Minuti | Azioni |
+| Punto | Livello | Consegna | Minuti | Azioni |
 |---|---|---|---|---|
 | 1 | 3 | Rette e punto medio | — | |
 | a | 1 | Verifica se il punto $P$ di coordinate $\left( 1, \  14\right)$ appartiene a $r$. | 1+1+1+0+1+1 = 5 | Verifica per sostituzione l’appartenenza di P a r. |

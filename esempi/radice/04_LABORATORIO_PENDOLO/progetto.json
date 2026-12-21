@@ -13,7 +13,7 @@
       "approvazioni": {
         "scaletta": {
           "revisione": {
-            "sha256": "72b0ae8b6eaf24e1dc4b84cbb1be800158670de8fe538d5b5ab1da694cdbcb75",
+            "sha256": "ac3765922c4aafe143d9347e2ce1e948e2415549404836060e9b36a86b9867bc",
             "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
           }
         }
@@ -24,7 +24,7 @@
   "tracce": {
     "A": {
       "scaletta": {
-        "sha256": "72b0ae8b6eaf24e1dc4b84cbb1be800158670de8fe538d5b5ab1da694cdbcb75",
+        "sha256": "ac3765922c4aafe143d9347e2ce1e948e2415549404836060e9b36a86b9867bc",
         "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
       },
       "file": {

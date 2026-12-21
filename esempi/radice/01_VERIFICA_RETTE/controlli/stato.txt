@@ -1,6 +1,6 @@
 {
   "A": {
-    "standard": null,
+    "base": null,
     "durata_minuti": 100,
     "font": "Palatino",
     "fase": "chiusa",
@@ -10,7 +10,7 @@
     "prossima_azione": "registro_A.ods: rileggi le note e usa genera-correttore"
   },
   "A_DSA": {
-    "standard": "A",
+    "base": null,
     "durata_minuti": 100,
     "font": "OpenDyslexic",
     "fase": "chiusa",
@@ -20,7 +20,7 @@
     "prossima_azione": "prova_A_DSA.tex: registro assente, usa prepara-registro se richiesto"
   },
   "A_FLAT": {
-    "standard": "A",
+    "base": null,
     "durata_minuti": 100,
     "font": "Palatino",
     "fase": "chiusa",
@@ -30,7 +30,7 @@
     "prossima_azione": "registro_A_FLAT.ods da revisionare: confronta, valida e chiedi conferma"
   },
   "A_REV1": {
-    "standard": null,
+    "base": null,
     "durata_minuti": 100,
     "font": "Palatino",
     "fase": "chiusa",
@@ -40,7 +40,7 @@
     "prossima_azione": "registro_A_REV1.ods da revisionare: confronta, valida e chiedi conferma"
   },
   "A_TEMPO": {
-    "standard": "A",
+    "base": null,
     "durata_minuti": 85,
     "font": "Palatino",
     "fase": "chiusa",
@@ -50,7 +50,7 @@
     "prossima_azione": "registro_A_TEMPO.ods: rileggi le note e usa genera-correttore"
   },
   "B": {
-    "standard": "A",
+    "base": null,
     "durata_minuti": 100,
     "font": "Palatino",
     "fase": "chiusa",
@@ -60,7 +60,7 @@
     "prossima_azione": "registro_B.ods: rileggi le note e usa genera-correttore"
   },
   "ASS": {
-    "standard": "A",
+    "base": null,
     "durata_minuti": 100,
     "font": "Palatino",
     "fase": "chiusa",

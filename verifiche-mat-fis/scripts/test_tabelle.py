@@ -68,4 +68,14 @@ with tempfile.TemporaryDirectory() as t:
     assert [r["Note utente"] for r in nuovo] == ["", "", "nota", "", ""] and sum(r["Max"] for r in nuovo) == 1000
     assert not [e for e in cartelle.verifica(c) if "DEPRECATO" in e or ".ods" in e], cartelle.verifica(c)
     assert cartelle.migra_ods(c) == []  # niente da fare una seconda volta
+
+# migrazione dei campi del glossario: standard -> base, richieste -> punti
+with tempfile.TemporaryDirectory() as t:
+    c = cartelle.nuova(Path(t), "glossario", "prova")
+    (c / "progetto.json").write_text(json.dumps({"versioni": {"A": {}, "B": {"standard": "A", "approvazioni": {"scaletta": {"standard": "x"}}}}}))
+    (c / "registri/copertura_B.json").write_text(json.dumps({"richieste": [], "passaggi": []}))
+    assert len(cartelle.migra_glossario(c)) == 2 and '"standard"' in (c / "progetto.json").read_text()
+    cartelle.migra_glossario(c, applica=True)
+    assert '"standard"' not in (c / "progetto.json").read_text() and json.loads((c / "registri/copertura_B.json").read_text()) == {"punti": [], "passaggi": []}
+    assert not cartelle.migra_glossario(c)
 print("ok")

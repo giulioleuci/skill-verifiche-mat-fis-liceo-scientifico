@@ -4,31 +4,31 @@ Comandi `versione`, `stato`, `approva`, `confronta` e `copertura` di `scripts/pr
 
 ## File di progetto
 
-`progetto.json` sta nella radice di `NN_NOME` (lo crea `cartelle.py nuova`). Registra ogni versione con `python scripts/progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--standard ID]`; ID: maiuscole, cifre e underscore (`A`, `B`, `ASS`, `REC`, `A_DSA`). Aggiornarlo con le preferenze effettivamente concordate, senza inventare parametri. Schema JSON:
+`progetto.json` sta nella radice di `NN_NOME` (lo crea `cartelle.py nuova`). Registra ogni versione con `python scripts/progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--base ID]`; ID: maiuscole, cifre e underscore (`A`, `B`, `ASS`, `REC`, `A_DSA`). Aggiornarlo con le preferenze effettivamente concordate, senza inventare parametri. Schema JSON:
 
 | Campo | Tipo e significato |
 |---|---|
 | `schema`, `tipo`, `origine`, `nome`, `fase` | Scritti da `cartelle.py nuova`: `schema` è 2, `tipo` è `prova` o `quiz`, `origine` è `generata` o `importata`. `fase` indica lo stato della cartella (`chiusa` dopo `chiudi-prova`). |
 | `preferenze` | Oggetto con materia, classe, argomenti, impostazioni concordate, eventuali risultati intermedi, adattamenti e supporti comuni esplicitamente confermati. Non inserire dati personali. |
 | `versioni` | Oggetto indicizzato dagli identificativi delle versioni. |
-| `versioni.<ID>.standard` | ID della versione da cui deriva; assente o null per uno standard indipendente. Niente cicli. |
+| `versioni.<ID>.standard` | ID della versione da cui deriva; assente o null per una versione di base indipendente. Niente cicli. |
 | `versioni.<ID>.durata_minuti` | Intero positivo: durata effettiva concordata. |
 | `versioni.<ID>.font` | Stringa non vuota: font concordato. |
 | `versioni.<ID>.fase` | Stringa non vuota: fase di lavoro raggiunta. |
 | `versioni.<ID>.approvazioni` | Oggetto scritto dal comando `approva`: revisione SHA-256 del file, contesto e riferimento standard al momento dell'approvazione. Non compilarlo a mano. |
 
-Lascia allo script i percorsi relativi delle impronte. Per i documenti usa lo schema fisso. Scaletta e registro di `<ID>` sono `scalette/scaletta_<ID>.md` e `registri/registro_<ID>.ods`. Registrare nelle preferenze anche standard di riferimento, criteri particolari e scelta del font quando coinvolgono più versioni. Le proprietà aggiuntive della singola versione vengono conservate: usare `revisioni` per annotare motivo, accorpamenti e separazioni di evidenze, con ID precedenti e successivi. Se cambiano le preferenze o i metadati della versione, l'approvazione precedente non copre il nuovo contesto. Conservare in `versioni.<ID>.supporti` i contenuti e le conferme specifici di formulario, mappa, costanti o formule della singola prova adattata, senza dati personali. Le scelte condivise stanno nelle preferenze comuni. La sola fase di lavoro può avanzare senza invalidarla; aggiungere il percorso del registro non invalida la scaletta già approvata. L’approvazione del registro dipende anche dal contenuto della scaletta, quando presente.
+Lascia allo script i percorsi relativi delle impronte. Per i documenti usa lo schema fisso. Scaletta e registro di `<ID>` sono `scalette/scaletta_<ID>.md` e `registri/registro_<ID>.ods`. Registrare nelle preferenze anche versione di base, criteri particolari e scelta del font quando coinvolgono più versioni. Le proprietà aggiuntive della singola versione vengono conservate: usare `revisioni` per annotare motivo, accorpamenti e separazioni di evidenze, con ID precedenti e successivi. Se cambiano le preferenze o i metadati della versione, l'approvazione precedente non copre il nuovo contesto. Conservare in `versioni.<ID>.supporti` i contenuti e le conferme specifici di formulario, mappa, costanti o formule della singola prova adattata, senza dati personali. Le scelte condivise stanno nelle preferenze comuni. La sola fase di lavoro può avanzare senza invalidarla; aggiungere il percorso del registro non invalida la scaletta già approvata. L’approvazione del registro dipende anche dal contenuto della scaletta, quando presente.
 
-`python scripts/progetto.py stato NN_NOME` mostra per ogni versione standard, durata, font, fase e stato distinto di scaletta e registro:
+`python scripts/progetto.py stato NN_NOME` mostra per ogni versione versione di base, durata, font, fase e stato distinto di scaletta e registro:
 
 - `mancante`: documento non indicato o non trovato;
 - `da revisionare`: nessuna approvazione oppure file o contesto cambiati;
 - `approvato`: revisione corrente uguale a quella confermata;
-- `da riallineare`: derivata approvata rispetto a uno standard successivamente cambiato o non più approvato.
+- `da riallineare`: derivata approvata rispetto a uno versione di base successivamente cambiato o non più approvato.
 
-Dopo la conferma esplicita del docente, registrarla con `python scripts/progetto.py approva NN_NOME ID scaletta` oppure `... ID registro --classe medio` (usa il livello dichiarato). Il comando non chiede il consenso e non può ricavarlo dal contenuto del file: l'agente lo esegue soltanto dopo averlo ricevuto per la revisione precisa mostrata. Per il registro esegue anche la validazione completa. Per una derivata richiede prima l'approvazione del documento corrispondente dello standard. Salvare in modo atomico il piccolo file di progetto; non sovrascrivere manualmente le impronte delle approvazioni.
+Dopo la conferma esplicita del docente, registrarla con `python scripts/progetto.py approva NN_NOME ID scaletta` oppure `... ID registro --classe medio` (usa il livello dichiarato). Il comando non chiede il consenso e non può ricavarlo dal contenuto del file: l'agente lo esegue soltanto dopo averlo ricevuto per la revisione precisa mostrata. Per il registro esegue anche la validazione completa. Per una derivata richiede prima l'approvazione del documento corrispondente della versione di base. Salvare in modo atomico il piccolo file di progetto; non sovrascrivere manualmente le impronte delle approvazioni.
 
-Prima di generare o rigenerare, usare `stato`, rileggere il documento confermato e controllare che sia ancora approvato. Dopo un aggiornamento sostanziale ripetere revisione e consenso; non approvare automaticamente le derivate. Riepilogare l'impatto su calcoli, registro, livelli, correttore, svolgimento e versioni derivate. Conservare gli script quantitativi accanto alla prova e rieseguire quelli interessati.
+Prima di generare o rigenerare, usare `stato`, rileggere il documento confermato e controllare che sia ancora approvato. Dopo un aggiornamento sostanziale ripetere revisione e consenso; non approvare automaticamente le derivate. Riepilogare l'impatto su calcoli, registro, livelli, correttore, svolgimento e versioni parallele. Conservare gli script quantitativi accanto alla prova e rieseguire quelli interessati.
 
 ## Traccia
 
@@ -58,7 +58,7 @@ Legge entrambi i layout del registro (`merged` e `flat`), descritti nel [corrett
 
 Per accorpamenti o separazioni, scrivere `registri/derivazioni_<ID_DOPO>.json` (il confronto lo legge da solo): oggetto con ID del registro successivo come chiavi e liste di ID del registro precedente come valori. Ogni riferimento viene controllato. Conservare questa mappa e la motivazione nelle revisioni di progetto. Rinumera gli ID in ordine di riga dopo inserimenti, eliminazioni o riordini. Registra una mappa completa tra gli ID delle revisioni e le derivazioni, conserva le note sulle azioni corrispondenti e riallinea i riferimenti; un ID può riferirsi ad azioni diverse in revisioni diverse.
 
-Integrare il confronto con un giudizio motivato su richieste, difficoltà, tempi, profondità e obiettivi concordati. Un argomento presente e un totale di 1000 non dimostrano da soli l'equivalenza didattica. Il programma non la certifica.
+Integrare il confronto con un giudizio motivato su punti, livelli, tempi, profondità e obiettivi concordati. Un argomento presente e un totale di 1000 non dimostrano da soli l'equivalenza didattica. Il programma non la certifica.
 
 ## Matrice di copertura
 
@@ -66,16 +66,16 @@ Preparare `registri/copertura_<ID>.json` per ogni versione di cui si genera lo s
 
 | Campo | Tipo e significato |
 |---|---|
-| `richieste` | Lista completa dei sottopunti e dei quesiti singoli della prova. |
-| `richieste[].id` | Identificativo univoco del punto della prova. |
-| `richieste[].esercizio` | Riferimento all'esercizio nel registro. |
-| `richieste[].punto` | Riferimento al sottopunto; `intero` per un quesito singolo. |
-| `richieste[].evidenze` | Lista degli ID delle evidenze che valutano la richiesta. |
+| `punti` | Lista completa dei sottopunti e dei punti singoli della prova. |
+| `punti[].id` | Identificativo univoco del punto della prova. |
+| `punti[].esercizio` | Riferimento all'esercizio nel registro. |
+| `punti[].punto` | Riferimento al sottopunto; `intero` per un punto singolo. |
+| `punti[].evidenze` | Lista degli ID delle evidenze che valutano il punto. |
 | `passaggi` | Lista degli ID univoci dei passaggi effettivamente presenti nello svolgimento studenti. |
 | `copertura_evidenze` | Oggetto: ogni ID evidenza è associato alla lista dei passaggi che ne spiegano gli elementi valutati. |
 
-Per evidenze comuni a più punti, usare nella colonna `Punto/gruppo` i riferimenti separati da virgole. La corrispondenza deve essere esplicita e limitata allo stesso esercizio. Le evidenze complessive usano `Intero elaborato` nelle colonne `Esercizio` e `Punto/gruppo`, la sigla argomento riservata `TRASVERSALE` e il nome `Competenze trasversali`; si collocano in fondo al registro e non si associano alle singole richieste. Nella matrice non inserirle in `richieste[].evidenze`, ma includerle in `copertura_evidenze` con i passaggi dello svolgimento che permettono di valutarle. Il controllo di copertura non richiede loro una richiesta specifica, ma verifica che i passaggi esistano. I passaggi possono essere condivisi da più evidenze, senza ripeterne il contenuto nello svolgimento.
+Per evidenze comuni a più punti, usare nella colonna `Punto/gruppo` i riferimenti separati da virgole. La corrispondenza deve essere esplicita e limitata allo stesso esercizio. Le evidenze complessive usano `Intero elaborato` nelle colonne `Esercizio` e `Punto/gruppo`, la sigla argomento riservata `TRASVERSALE` e il nome `Competenze trasversali`; si collocano in fondo al registro e non si associano alle singoli punti. Nella matrice non inserirle in `punti[].evidenze`, ma includerle in `copertura_evidenze` con i passaggi dello svolgimento che permettono di valutarle. Il controllo di copertura non richiede loro un punto specifico, ma verifica che i passaggi esistano. I passaggi possono essere condivisi da più evidenze, senza ripeterne il contenuto nello svolgimento.
 
-`python scripts/progetto.py copertura NN_NOME ID` (usa `registri/registro_<ID>.ods`) segnala richieste prive di valutazione, evidenze senza richiesta, passaggi mancanti e riferimenti inesistenti. Esce con codice 1 se rileva problemi, 0 se la matrice è coerente. La matrice è uno strumento interno: non inserire ID valutativi nello svolgimento studenti. Controllare a mano che l'elenco delle richieste sia completo e che i passaggi indicati spieghino davvero gli aspetti valutati: i collegamenti corretti non verificano il contenuto matematico.
+`python scripts/progetto.py copertura NN_NOME ID` (usa `registri/registro_<ID>.ods`) segnala punti privi di valutazione, evidenze senza punto, passaggi mancanti e riferimenti inesistenti. Esce con codice 1 se rileva problemi, 0 se la matrice è coerente. La matrice è uno strumento interno: non inserire ID valutativi nello svolgimento studenti. Controllare a mano che l'elenco dei punti sia completo e che i passaggi indicati spieghino davvero gli aspetti valutati: i collegamenti corretti non verificano il contenuto matematico.
 
 La calibrazione Base facoltativa è descritta nel [correttore](registro_evidenze.md#10-calibrazione-base-facoltativa).

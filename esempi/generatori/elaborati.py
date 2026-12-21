@@ -14,7 +14,7 @@ def pct(*v):
 
 ELAB = {"A": {}, "B": {}}
 
-# ---------------------------------------------------------------- Fila A
+# ---------------------------------------------------------------- Versione A
 ELAB["A"]["S01"] = dict(
     formato="pdf", effetto="scanner",
     pagine=[
@@ -125,7 +125,7 @@ ELAB["A"]["S05"] = dict(
     migliora=[('Punto medio', 'scrivi ogni semisomma separatamente e controlla con una figura'), ('Due metodi che non coincidono', 'rifai entrambi i calcoli prima di consegnare'), ('Passaggi visibili', 'mostra tutti i calcoli di una verifica')],
 )
 
-# ---------------------------------------------------------------- Fila B
+# ---------------------------------------------------------------- Versione B
 ELAB["B"]["S06"] = dict(
     formato="pdf", effetto="scanner",
     pagine=[
@@ -144,7 +144,7 @@ ELAB["B"]["S06"] = dict(
     },
     forza=['svolgimento ordinato e completo', 'area verificata con un secondo metodo', "verifica dell'equidistanza con un punto"],
     deboli=['manca la motivazione sulla prima generatrice del fascio'],
-    migliora=[('Motivazioni', 'aggiungi sempre la frase richiesta, anche breve, sul perché una retta non si ottiene dal fascio')],
+    migliora=[('Motivazioni', 'aggiungi sempre la frase prevista, anche breve, sul perché una retta non si ottiene dal fascio')],
 )
 
 ELAB["B"]["S07"] = dict(

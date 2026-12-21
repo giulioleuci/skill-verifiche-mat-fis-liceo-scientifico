@@ -7,9 +7,9 @@ Usa `prepara-registro` (sinonimo `correttore`). Per modifiche ai soli massimi pa
 Usa i [criteri disciplinari](criteri_disciplinari.md), la sola scheda pertinente e la [griglia](griglia_valutazione.md). Recupera le preferenze già confermate.
 
 1. Identifica materia, anno, indirizzo e tipo di prova: scritto o laboratorio.
-2. Acquisisci il testo completo della verifica (testo, PDF o foto) e gli argomenti con nomi sintetici forniti o confermati dal docente, partendo dall’elenco predefinito della scheda come proposta. Chiarisci subito parti illeggibili, dati incoerenti o richieste ambigue.
+2. Acquisisci il testo completo della verifica (testo, PDF o foto) e gli argomenti con nomi sintetici forniti o confermati dal docente, partendo dall’elenco predefinito della scheda come proposta. Chiarisci subito parti illeggibili, dati incoerenti o punti ambigui.
 3. Conferma sempre quali contenuti dell’anno in corso sono stati svolti; per gli anni precedenti usali senza nuova conferma, salvo dubbi specifici. L’elenco predefinito non attesta il programma svolto: non inventare argomenti né attribuire al docente contenuti non confermati.
-4. Acquisisci standard di riferimento, eventuali pesi imposti, soluzione del docente, metodi richiesti o esclusi, adattamenti concordati pertinenti e preferenze mancanti. Riusa metodi e soluzioni del docente.
+4. Acquisisci versione di base, eventuali pesi imposti, soluzione del docente, metodi richiesti o esclusi, adattamenti concordati pertinenti e preferenze mancanti. Riusa metodi e soluzioni del docente.
 5. Chiedi soltanto se necessari durata, livello della classe (basso, medio o alto, sempre da chiedere se non noto), strumenti ulteriori rispetto alla calcolatrice sempre disponibile e vincoli della singola prova.
 
 Non fissare durata, livello, programma svolto o percentuali come valori automatici. Riassumi il contesto e prosegui soltanto sulle parti che non dipendono da informazioni ancora da chiarire.
@@ -20,7 +20,7 @@ Risolvi con i metodi consentiti. Verifica i [calcoli](calcoli.md) in Python. Esc
 
 Applica la griglia ordinaria alla soluzione concreta (le [griglie d'esame](griglia_valutazione.md#griglie-dellesame-di-stato-solo-su-richiesta-esplicita) solo se il docente le chiede: matematica, fisica o mista, con i loro indicatori ANA/IND/SVI/ARG o ANA/SVI/DAT/ARG e massimi fissi per indicatore, senza COM), con i confini degli indicatori dei criteri disciplinari. Non imporre i quattro indicatori in ogni punto. Prevedi ANA per scelte autonome osservabili; non assegnarla a formule o risultati intermedi già forniti, né a procedure abituali prive di scelta distinta: il loro uso successivo può essere valutato secondo ciò che lo studente deve effettivamente fare. Motiva l’assenza di ANA quando altrimenti attesa.
 
-Risolvi integralmente ogni richiesta con il programma confermato e i metodi del docente. Ricava passaggi osservabili specifici per ogni punto/gruppo, senza aggiungere richieste.
+Risolvi integralmente ogni punto con il programma confermato e i metodi del docente. Ricava passaggi osservabili specifici per ogni punto/gruppo, senza aggiungere punti.
 
 **Granularità.** Chiedi alta (predefinita), media o bassa. Accetta scelte per esercizio. Accorpa solo azioni dello stesso esercizio, indicatore e argomento con completamento osservabile. Elenca i punti del gruppo. Nel dubbio separa. Se la scelta è impraticabile proponi la più vicina e motiva.
 
@@ -42,7 +42,7 @@ Usa ID consecutivi da E01. Dopo riordini rinumera e conserva le [derivazioni](pr
 
 ## 2bis. Livelli delle evidenze
 
-Fase distinta dalla scaletta: la scaletta fissa solo i livelli `1/2/3` di esercizi e punti. Qui classifichi **ogni evidenza** con `1`, `1A`, `2`, `2A`, `3` o `3A` secondo i [criteri](criteri_disciplinari.md#livelli-di-difficoltà-della-richiesta), con il motivo (cosa fa di una evidenza un accesso, cosa rende avanzata una `3`). Il livello dell’evidenza può differire da quello del punto della scaletta.
+Fase distinta dalla scaletta: la scaletta fissa solo i livelli `1/2/3` di esercizi e punti. Qui classifichi **ogni evidenza** con `1`, `1A`, `2`, `2A`, `3` o `3A` secondo i [criteri](criteri_disciplinari.md#livelli-cognitivi-di-esercizi-e-punti), con il motivo (cosa fa di una evidenza un accesso, cosa rende avanzata una `3`). Il livello dell’evidenza può differire da quello del punto della scaletta.
 Per recuperi espliciti conserva livelli descrittivi e totale, salta i vincoli seguenti.
 - Per ogni esercizio e per ogni livello N presente: almeno una `NA`; per N = 2 e 3 anche almeno una evidenza non A.
 - Evidenze di livello 1 non A: facoltative.
@@ -105,14 +105,14 @@ Mostra il file validato. Dopo consenso esplicito esegui `progetto.py approva NN_
 
 Chiedi nello stesso turno se mostrare i livelli osservabili nel correttore. Registralo per versione. Includili solo su richiesta. Mantieni i criteri interni.
 
-## 7. Standard, varianti e prove adattate
+## 7. Versione di base, versioni parallele e adattate
 
-Fai approvare prima i registri standard e delle file ordinarie. Poi riprendi metodi, criteri e preferenze per gli adattamenti. Richiedi una conferma distinta. Accetta conferme comuni solo per registri identificati della stessa fase. Puoi generare lo standard appena approvato.
+Fai approvare prima i registri standard e delle file ordinarie. Poi riprendi metodi, criteri e preferenze per gli adattamenti. Richiedi una conferma distinta. Accetta conferme comuni solo per registri identificati della stessa fase. Puoi generare la versione di base appena approvato.
 
-Applica i criteri comuni per [varianti e prove adattate](generatore.md#5-varianti-ordinarie). Segui il testo ricevuto senza riscriverlo: se non mantiene gli stessi argomenti verificati, difficoltà e profondità dello standard, segnala il conflitto e chiedi come riallinearlo prima di procedere. Confronta punti mantenuti, modificati e assenti, escludi le evidenze delle richieste eliminate e ricalibra a 1000 ogni versione. Non penalizzare misure dispensative o attività non richieste; segnala l’effetto degli strumenti compensativi sulle azioni osservabili. Il confronto automatico non certifica l’equivalenza didattica.
+Applica i criteri comuni per [versioni e prove adattate](generatore.md#5-versioni-parallele). Segui il testo ricevuto senza riscriverlo: se non mantiene gli stessi argomenti verificati, difficoltà e profondità della versione di base, segnala il conflitto e chiedi come riallinearlo prima di procedere. Confronta punti mantenuti, modificati e assenti, escludi le evidenze delle punti eliminati e ricalibra a 1000 ogni versione. Non penalizzare misure dispensative o attività non necessarie; segnala l’effetto degli strumenti compensativi sulle azioni osservabili. Il confronto automatico non certifica l’equivalenza didattica.
 
 Ogni versione ha i propri file con suffisso `_<V>` ([cartelle](cartelle.md#2-percorso-non-quiz-tipo-prova)): registro in `registri/`, correttore ed eventuale svolgimento in `correttori/`, senza sovrascrivere altre versioni; gli aggiornamenti sono espliciti e non sovrascrivono silenziosamente dati precedenti. Mantieni gli ID delle evidenze corrispondenti, registra accorpamenti e separazioni e conserva l’associazione fra punti. Per BES, inclusi DSA, usa la denominazione prove adattate, acquisisci insieme al testo formulario o mappa concettuale concordati e chiedi se ne servono di specifici, senza modificare difficoltà, argomenti e profondità. Per dislessia dichiarata chiedi, se non già deciso, se usare OpenDyslexic per il solo testo dello svolgimento studenti; attendi la risposta e verifica motore e font. Il correttore docente conserva il motore ordinario.
 
 ## 10. Calibrazione Base facoltativa
 
-Solo su richiesta, mai come passaggio obbligatorio che blocca il flusso. Simula una prestazione Base concreta e plausibile: quali parti completa, quali errori commette, quali passaggi omette, con percentuali per evidenza coerenti con i descrittori. Uno studente Base completa L1 e circa metà di L2; chi ha solo le basi ottiene L1 più gli accessi di L2. Calcola la somma ponderata e confrontala con circa 600/1000; annota ipotesi e conseguenze sui pesi e sui livelli. Il 60% uniforme su ogni evidenza produce 600 per costruzione e non dimostra la taratura. La marcatura delle richieste essenziali non impone che i loro massimi sommino al 60%.
+Solo su richiesta, mai come passaggio obbligatorio che blocca il flusso. Simula una prestazione Base concreta e plausibile: quali parti completa, quali errori commette, quali passaggi omette, con percentuali per evidenza coerenti con i descrittori. Uno studente soglia completa L1 e circa metà di L2; chi ha solo le basi ottiene L1 più gli accessi di L2. Calcola la somma ponderata e confrontala con circa 600/1000; annota ipotesi e conseguenze sui pesi e sui livelli. Il 60% uniforme su ogni evidenza produce 600 per costruzione e non dimostra la taratura. La marcatura delle punti essenziali non impone che i loro massimi sommino al 60%.

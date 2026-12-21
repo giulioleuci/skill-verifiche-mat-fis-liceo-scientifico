@@ -7,7 +7,7 @@ Legenda: **▶ Tu** = decisione o conferma del docente; **⚙ Skill** = lavoro d
 | Flusso | Quando |
 |---|---|
 | [A. Verifica scritta con correttore](#a-verifica-scritta-con-correttore) | Nuova prova di matematica, fisica o laboratorio |
-| [B. Varianti, assenti e prove adattate](#b-varianti-assenti-e-prove-adattate) | Fila B, recupero assenti, tempo ridotto, BES/DSA |
+| [B. Versioni, assenti e prove adattate](#b-versioni-assenti-e-prove-adattate) | Versione B, recupero assenti, tempo ridotto, BES/DSA |
 | [C. Recupero di classe](#c-recupero-di-classe) | Prova mirata con griglia NR/PR/R |
 | [D. Quiz a scelta multipla](#d-quiz-a-scelta-multipla) | Domande, varianti, correzione, statistiche |
 | [E. Feedback sugli elaborati e punteggi](#e-feedback-sugli-elaborati-e-punteggi) | Dopo la prova |
@@ -24,7 +24,7 @@ Esempio: `esempi/radice/01_VERIFICA_RETTE` (matematica), `03_VERIFICA_FISICA_URT
 1. **▶ Tu** Chiedi: «nuova-verifica di matematica per la 3ª, disequazioni e sistemi, 100 minuti».
 2. **⚙ Skill** Crea la cartella (`cartelle.py nuova VERIFICA_RETTE --tipo prova`), registra la versione (`progetto.py versione NN_NOME A --durata 100 --font Palatino`).
 3. **▶ Tu** Rispondi alle domande raccolte in un turno: argomenti svolti, livello della classe, struttura, strumenti, griglia in calce, supporti numerati (costanti, formule), risultati intermedi forniti o no.
-4. **Skill** Scrive le consegne complete, una difficoltà 1/2/3 per esercizio e punto, tempi stimati per attività e margine rispetto alla disponibilità.
+4. **Skill** Scrive le consegne complete, una livello cognitivo 1/2/3 per esercizio e punto, tempi stimati per attività e margine rispetto alla disponibilità.
 5. **▶ Tu** Approvi la scaletta. **⚙ Skill** `progetto.py approva NN_NOME A scaletta`.
 6. **⚙ Skill** Verifica i calcoli (`calcoli/verifica_calcoli.py`, `calcoli.py esegui`), scrive `prove/prova_A.tex`, registra `progetto.py traccia NN_NOME A`, compila (`compila.py prova NN_NOME A`), controlla il PDF e il testo estratto. Consegna il PDF.
 7. **▶ Tu** Chiedi `prepara-registro`. Scegli la granularità (alta di default), l'eventuale COM complessiva e se vuoi i livelli osservabili.
@@ -36,16 +36,16 @@ Esempio: `esempi/radice/01_VERIFICA_RETTE` (matematica), `03_VERIFICA_FISICA_URT
 
 Se modifichi il registro dopo la consegna: `genera-correttore`. Per il laboratorio e per le griglie d'esame valgono le regole specifiche di [valutazione.md §5](valutazione.md#5-griglie-desame-e-laboratorio).
 
-## B. Varianti, assenti e prove adattate
+## B. Versioni, assenti e prove adattate
 
 Esempio: `01_VERIFICA_RETTE/prove/prova_B.*` (parallela), `prova_ASS.*` (assenti), `prova_A_TEMPO.*` (tempo ridotto), [`prova_A_DSA.pdf`](../esempi/radice/01_VERIFICA_RETTE/prove/prova_A_DSA.pdf) e `prova_A_DSA.tex`.
 
-1. Completa e approva **prima** lo standard (scaletta e registro del flusso A).
-2. **▶ Tu** Chiedi `varianti` e indica la finalità: assenti, tempo ridotto, entrambe o altro.
-3. **Skill** Per gli assenti riprogetta dagli obiettivi. Confronta soluzioni, decisioni e durata per versione. Riserva la variazione numerica alle file parallele. Registra `--standard A`.
-4. **▶ Tu** Approvi la scaletta della variante (approvazioni distinte per versione).
-5. **⚙ Skill** Registro e correttore della variante come nel flusso A; `progetto.py confronta NN_NOME A B` verifica richieste e pesi (con `registri/derivazioni_B.json` per accorpamenti). L'equivalenza didattica la motivi tu: il confronto non la certifica.
-6. **Adattate** (solo dopo lo standard): **▶ Tu** indichi in modo generico i bisogni (meno tempo, lettura, scrittura, calcolo), se servono formulario o mappa, se usare OpenDyslexic. **⚙ Skill** deriva dallo standard, conserva argomenti, livelli e profondità, ricalibra a 1000 e segnala conflitti con gli intervalli dei livelli. L'ID versione è neutro.
+1. Completa e approva **prima** la versione di base (scaletta e registro del flusso A).
+2. **▶ Tu** Chiedi `versioni` e indica la finalità: assenti, tempo ridotto, entrambe o altro.
+3. **Skill** Per gli assenti riprogetta dagli obiettivi. Confronta soluzioni, decisioni e durata per versione. Riserva la variazione numerica alle versioni parallele. Registra `--base A`.
+4. **▶ Tu** Approvi la scaletta della versione (approvazioni distinte per versione).
+5. **⚙ Skill** Registro e correttore della versione come nel flusso A; `progetto.py confronta NN_NOME A B` verifica punti e pesi (con `registri/derivazioni_B.json` per accorpamenti). L'equivalenza didattica la motivi tu: il confronto non la certifica.
+6. **Adattate** (solo dopo la versione di base): **▶ Tu** indichi in modo generico i bisogni (meno tempo, lettura, scrittura, calcolo), se servono formulario o mappa, se usare OpenDyslexic. **⚙ Skill** deriva dalla versione di base, conserva argomenti, livelli e profondità, ricalibra a 1000 e segnala conflitti con gli intervalli dei livelli. L'ID versione è neutro.
 
 OpenDyslexic richiede `xelatex` o `lualatex` e il font installato (`compila.py prova NN_NOME V --motore xelatex`).
 
@@ -124,6 +124,6 @@ python3 scripts/progetto.py approva 01_RETTE A registro
 python3 scripts/rette.py correttore 01_RETTE A            # --svolgimento solo su richiesta
 ```
 
-- **Fila parallela**. Usa `--standard A --seme 12`. Per assenti usa il flusso B, anche in caso di tempo ridotto.
-- **Ridotta**: `rette.py proponi 01_RETTE A_TEMPO --standard A --ridotta …` (35 minuti, omette l'ultima verifica di appartenenza, quote ricalibrate a 1000).
+- **Versione parallela**. Usa `--base A --seme 12`. Per assenti usa il flusso B, anche in caso di tempo ridotto.
+- **Ridotta**: `rette.py proponi 01_RETTE A_TEMPO --base A --ridotta …` (35 minuti, omette l'ultima verifica di appartenenza, quote ricalibrate a 1000).
 - Dopo modifiche ai massimi o alle note del registro, ripeti l'approvazione del registro e rilancia `rette.py correttore`. Se la nota cambia il metodo risolutivo, aggiorna la soluzione con il [flusso ordinario](../verifiche-mat-fis/references/correttore.md#8-generazione-e-consegna).

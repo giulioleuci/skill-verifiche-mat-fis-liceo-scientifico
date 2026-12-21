@@ -23,7 +23,7 @@ Ogni aspetto va a un solo indicatore, senza doppio conteggio; ogni evidenza ha u
 | Strumenti | ANA / SVI | La calcolatrice è sempre disponibile. Se una formula o un risultato intermedio è fornito, valuta il suo uso e non lo premia come scelta autonoma. |
 | Strategia | ANA | Richiede una dichiarazione della strategia solo quando la formula non la rende già chiara. |
 | Dati e incognite | ANA | In prima e seconda, nei problemi, richiede una raccolta esplicita di dati, incognite, ipotesi e tesi pertinenti. Dalla terza possono emergere da formule e rappresentazioni, salvo gli obblighi della geometria euclidea dimostrativa. |
-| Lettura del testo | ANA | Livello 1. Evidenza esplicita solo in prima e seconda e solo nei problemi (non nei quesiti singoli); dalla terza non è un’evidenza a sé. Pesa l’individuazione dei dati in base alla complessità; dà più peso ai dati impliciti che alla semplice trascrizione. |
+| Lettura del testo | ANA | Livello 1. Evidenza esplicita solo in prima e seconda e solo nei problemi (non nei punti singoli); dalla terza non è un’evidenza a sé. Pesa l’individuazione dei dati in base alla complessità; dà più peso ai dati impliciti che alla semplice trascrizione. |
 | Routine e metodo imposto | ANA / SVI | Nei calcoli di routine dà più peso a SVI. Se il metodo è imposto, valuta in ANA la traduzione autonoma in formule o procedure, se effettivamente presente. Le procedure abituali prive di scelta autonoma non ricevono punti ANA. |
 | Condizioni e dominio | ANA / SVI / COM | Assegna ad ANA la scelta e l’impostazione di tutte le condizioni (comprese quelle ridondanti), a SVI la loro risoluzione e le intersezioni algebriche, a COM la rappresentazione sul piano cartesiano e (solo in quinta) la scrittura come unione di intervalli. |
 | Studio di funzione (tutte le classi) | ANA / SVI / COM | Quando si effettuano tutti o alcuni dei passi dello studio di funzione (es. dominio, segno e intersezioni con gli assi in terza e quarta; studio completo con derivate in quinta), valuta con priorità la coerenza interna tra risultati e grafici. Ripartizione: dominio (impostare TUTTE le condizioni, anche ridondanti, è ANA; calcoli SVI; rappresentazione sul piano cartesiano COM; unione di intervalli COM solo in quinta); segno e intersezioni assi (impostare equazioni, disequazioni e sistemi è ANA con peso ridotto/vale poco; calcoli SVI; rappresentazione cartesiana COM); punti stazionari (sapere di usare le derivate e porle $=0$ è ANA; calcoli SVI); monotonia (sapere di usare le derivate e studiarne il segno è ANA; calcoli SVI; rappresentazione grafica nello stesso grafico con $+/- /0$ dei segni della derivata prima, frecce e scritte $\max/\min/\text{flesso}$ è ANA); concavità e flessi analoghi a stazionari e monotonia (usare derivate seconde e porle $=0$ per candidati flessi è ANA, calcoli SVI; studio segno derivata seconda è ANA, calcoli SVI; grafico con $+/- /0$ per la derivata seconda, concavità e scritte flesso è ANA). |
@@ -59,20 +59,20 @@ Intervalli con parentesi e infiniti, limiti, derivate e integrali sono introdott
 - Si parte dalle formule dirette, si ricava in lettere la grandezza richiesta e si sostituiscono i dati alla fine della derivazione pertinente; COM valuta sequenza, forma letterale e unità.
 - Unità nei risultati intermedi e finali, al termine dell’espressione, senza ripeterle su ogni fattore. Convenzione angolare dichiarata e gradi/radianti coerenti.
 
-## Livelli di difficoltà della richiesta
+## Livelli cognitivi di esercizi e punti
 
 Per i recuperi registra `--finalita recupero`. Usa la griglia NR/PR/R. Se il docente chiede il registro, mantieni 1–50 evidenze positive per 1000 punti. Ometti le quote ordinarie e gli obblighi di accesso. Il prefisso REC da solo non basta.
 
 Il livello è distinto dalla difficoltà del calcolo 0–4 e compare in due fasi diverse.
 
-1. **Scaletta (nuova verifica o variante).** Ogni esercizio e ogni suo punto ha un livello generale `1`, `2` o `3`, **senza la A**, secondo la distribuzione per classe della tabella sotto.
+1. **Scaletta (nuova verifica o versione).** Ogni esercizio e ogni suo punto ha un livello generale `1`, `2` o `3`, **senza la A**, secondo la distribuzione per classe della tabella sotto.
 2. **Evidenze e correttore.** Ogni singola evidenza è classificata `1`, `1A`, `2`, `2A`, `3` o `3A` (colonna `Livello` del registro). Il livello dell'evidenza può essere diverso da quello del punto: dentro un esercizio convivono evidenze di difficoltà differenti. La `A` si aggiunge quando l'evidenza è di accesso.
 
 Livelli:
 
-- **1, base:** richieste semplici che ogni studente che ha studiato sa svolgere, per esempio pura applicazione di formule. Discrimina chi ha studiato da chi no.
-- **2, intermedio:** richieste non sempre immediate, per esempio in fisica ricavare formule inverse in esercizi standard. Uno studente mediamente bravo le svolge per intero; almeno l’80% di chi ha studiato.
-- **3, avanzato:** richieste complesse, alla portata di circa il 30% di chi ha studiato. Discrimina i molto bravi dalla media.
+- **1, base:** punti semplici che ogni studente che ha studiato sa svolgere, per esempio pura applicazione di formule. Discrimina chi ha studiato da chi no.
+- **2, intermedio:** punti non sempre immediati, per esempio in fisica ricavare formule inverse in esercizi standard. Uno studente mediamente bravo le svolge per intero; almeno l’80% di chi ha studiato.
+- **3, avanzato:** punti complessi, alla portata di circa il 30% di chi ha studiato. Discrimina i molto bravi dalla media.
 
 **Accesso (`A`).** Vale per tutti e tre i livelli: `1A`, `2A`, `3A` sono l’azione di ingresso nella richiesta di quel livello, svolgibile anche da chi non riesce a completarla (scelta e scrittura della formula, impostazione della strategia, schema o equazione). Le evidenze non A dello stesso livello sono le azioni successive: sviluppo, calcolo, interpretazione, giustificazione. Un’evidenza è `A` quando:
 1. descrive **una sola azione** di accesso, con una traccia scritta autonoma;
@@ -102,7 +102,7 @@ Sono bersagli. Gli intervalli sono vincolanti: L1 tra 20% e 25%, L3 tra 10% e 20
 
 Riferimento su 1000 per tutte le classi, salvo indicazioni diverse della scheda: **ANA 350, SVI 400, ARG 100, COM 150**. È un suggerimento generico, mai vincolante: i massimi derivano dalle evidenze effettive, sommano a 1000 e rispettano le priorità del singolo contenuto indicate nelle schede. Usa da 1 a 50 evidenze nell’intera verifica; il docente assegna a ciascuna una percentuale indipendente 0–100. Conserva le fasce della [griglia](griglia_valutazione.md); le indicazioni di livello distinguono le prestazioni ma non fissano percentuali uniche.
 
-Ritara sempre sulla verifica: se grafici (e, in fisica, tabelle) sono pochi o assenti riduci molto COM; quando sono presenti attribuisci ai grafici in COM un peso nettamente maggiore di notazione, unità e altri aspetti. Se le argomentazioni richieste sono poche o assenti riduci ARG, anche fino a zero. Le regole di dettaglio sono nella [guida ai pesi](registro_evidenze.md#3-pesi).
+Ritara sempre sulla verifica: se grafici (e, in fisica, tabelle) sono pochi o assenti riduci molto COM; quando sono presenti attribuisci ai grafici in COM un peso nettamente maggiore di notazione, unità e altri aspetti. Se le argomentazioni da fornire sono poche o assenti riduci ARG, anche fino a zero. Le regole di dettaglio sono nella [guida ai pesi](registro_evidenze.md#3-pesi).
 
 ## Difficoltà del calcolo risolutivo
 

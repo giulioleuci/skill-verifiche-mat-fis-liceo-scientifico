@@ -1,6 +1,6 @@
-"""verifica-calcoli: ogni passaggio quantitativo delle Fila A e B con le ricette della skill (sympy esatto, controlli a due vie).
+"""verifica-calcoli: ogni passaggio quantitativo delle Versioni A e B con le ricette della skill (sympy esatto, controlli a due vie).
 Esecuzione: python3 scripts/calcoli.py esegui 01_VERIFICA_RETTE  (dalla radice della skill; fallisce se un controllo non torna)
-I risultati della Fila A vanno in risultati.json: il correttore e lo svolgimento li usano con \\ris{chiave}."""
+I risultati della Versione A vanno in risultati.json: il correttore e lo svolgimento li usano con \\ris{chiave}."""
 from pathlib import Path
 
 import sympy as sp
@@ -14,8 +14,8 @@ ris = Risultati(Path(__file__).resolve().parent.parent)
 R = sp.Rational
 
 
-def fila(A, B, C, r_m, s_coef, P, Q, F1, F2, K_pt, X=None):
-    """Tutti i punti di una fila; restituisce i risultati in un dizionario."""
+def versione(A, B, C, r_m, s_coef, P, Q, F1, F2, K_pt, X=None):
+    """Tutti i punti di una versione; restituisce i risultati in un dizionario."""
     AB = mat.retta_per_punti(A, B)
     a, b, c = AB
     AB2 = (B[0] - A[0]) ** 2 + (B[1] - A[1]) ** 2
@@ -48,12 +48,12 @@ def fila(A, B, C, r_m, s_coef, P, Q, F1, F2, K_pt, X=None):
 
 punti_a = ((-2, 1), (4, 3), (2, -3))
 punti_b = ((-1, -2), (5, 2), (3, -4))
-a = fila(*punti_a, 3, ((1, 0), (1, 1)), (-1, 4), (5, 0), 2 * x + y + 1, -x + 2 * y - 3, (3, 0), X=(0, -1))
+a = versione(*punti_a, 3, ((1, 0), (1, 1)), (-1, 4), (5, 0), 2 * x + y + 1, -x + 2 * y - 3, (3, 0), X=(0, -1))
 assert a["AB"] == (1, -3, 5) and a["m"] == R(1, 3) and a["AB2"] == 40 and a["h"] == 8 * sp.sqrt(10) / 5 and a["area"] == 16
 assert sp.simplify(a["par"] - (x - 3 * y - 11)) == 0 and a["x_int"] == 11 and a["k_perp"] == sp.FiniteSet(R(1, 2))
 assert sp.simplify(a["asse"] - (3 * x - 2 * y - 2)) == 0 and a["M"] == (2, 2) and a["m_asse"] == R(3, 2) and a["XP2"] == 26
 assert a["centro"] == (-1, 1) and a["k_pt"] == R(6, 7) and sp.simplify(a["retta_pt"] - (x + 4 * y - 3)) == 0 and a["k_par"] == R(1, 2)
-b = fila(*punti_b, -2, ((1, 0), (1, -1)), (0, 5), (6, -1), 2 * x - y - 5, x + 3 * y + 1, (0, 4))
+b = versione(*punti_b, -2, ((1, 0), (1, -1)), (0, 5), (6, -1), 2 * x - y - 5, x + 3 * y + 1, (0, 4))
 assert b["AB"] == (2, -3, -4) and b["AB2"] == 52 and b["area"] == 14 and b["x_int"] == 9 and b["k_perp"] == sp.FiniteSet(R(1, 3))
 # ASS inverte dati e incognite. Stazione, bordo passante per D, soglia e posizioni della guida.
 assert sp.Point(1, 0).distance(sp.Point(0, 5))**2 == sp.Point(1, 0).distance(sp.Point(6, -1))**2 == 26
@@ -81,14 +81,14 @@ ris.expr("a.k_pt", a["k_pt"])
 ris.expr("a.retta_pt", eq(a["retta_pt"]))
 ris.expr("a.k_par", a["k_par"])
 
-# Fila B equipollente alla A: stessi passi, onere di calcolo confrontabile (operazioni e cifre dei numeri razionali)
+# Versione B equipollente alla A: stessi passi, onere di calcolo confrontabile (operazioni e cifre dei numeri razionali)
 passi = lambda f: [f["AB2"], f["h"], f["area"], f["k_perp"].args[0], f["k_pt"], f["x_int"]]
 oA, oB = var.onere(passi(a)), var.onere(passi(b))
 equipollenti, scarti = var.confronta_onere(oA, oB, tolleranza=0.5)
 assert equipollenti, (oA, oB, scarti)
 
 
-# Proposta di dati per una terza fila parallela: ricerca deterministica di punti a coordinate intere con area intera (almeno 4)
+# Proposta di dati per una terza versione parallela: ricerca deterministica di punti a coordinate intere con area intera (almeno 4)
 # e intersezione con l'asse x della parallela per C intera; mai gli stessi punti della A e della B
 def punti(rng):
     return tuple(rng.randint(-6, 6) for _ in range(6))
@@ -104,8 +104,8 @@ def valido(d):
 
 
 nuovi = var.cerca_dati(punti, valido, quanti=2, seed=2026, esclusi=[(-2, 1, 4, 3, 2, -3), (-1, -2, 5, 2, 3, -4)])
-print("ok: Fila A e B verificate; onere A", oA, "onere B", oB, "scarti", {k: round(v, 2) for k, v in scarti.items()})
-print("dati proposti per la fila C (xA, yA, xB, yB, xC, yC):", nuovi)
+print("ok: Versioni A e B verificate; onere A", oA, "onere B", oB, "scarti", {k: round(v, 2) for k, v in scarti.items()})
+print("dati proposti per la versione C (xA, yA, xB, yB, xC, yC):", nuovi)
 
 figure = Path(__file__).parent / "figure"
 figure.mkdir(exist_ok=True)

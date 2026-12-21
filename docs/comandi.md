@@ -8,7 +8,7 @@ Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architet
 
 | Famiglia | Comandi |
 |---|---|
-| Progettare la prova | [`nuova-verifica`](#nuova-verifica) · [`varianti`](#varianti) · [`recupero`](#recupero) · [`rivedi-prova`](#rivedi-prova) · [`preferenze`](#preferenze) |
+| Progettare la prova | [`nuova-verifica`](#nuova-verifica) · [`versioni`](#versioni) · [`recupero`](#recupero) · [`rivedi-prova`](#rivedi-prova) · [`preferenze`](#preferenze) |
 | Correttore e registro | [`prepara-registro`](#prepara-registro) · [`genera-correttore`](#genera-correttore) |
 | Controllo del progetto | [`stato`, `confronta`, `copertura`](#stato-confronta-copertura) · [`verifica-calcoli`, `risultati-correttore`](#verifica-calcoli-risultati-correttore) · [`compila`](#compila) · [`cartelle`](#cartelle) |
 | Quiz | [`quiz-domande`](#quiz-domande) · [`banca-domande`](#banca-domande) · [`quiz`](#quiz) · [`correggi-quiz`](#correggi-quiz) |
@@ -44,32 +44,32 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 **Scopo.** Prepara una verifica scritta di matematica, fisica, laboratorio o una prova mista (classi 1ª–5ª) e genera il PDF dopo la tua conferma.
 
-**Che cosa chiede.** Materia, anno, argomenti da verificare o escludere, programma svolto, durata effettiva, livello della classe, struttura e tipo di richieste, strumenti, griglia in calce (competenze, recupero o nessuna), supporti (costanti e formule, uno per uno, in elenco numerato), eventuali risultati intermedi forniti per i punti dipendenti, bisogno di prove adattate o varianti. Non chiede dati identificativi degli studenti.
+**Che cosa chiede.** Materia, anno, argomenti da verificare o escludere, programma svolto, durata effettiva, livello della classe, struttura e tipo di punti, strumenti, griglia in calce (competenze, recupero o nessuna), supporti (costanti e formule, uno per uno, in elenco numerato), eventuali risultati intermedi forniti per i punti dipendenti, bisogno di prove adattate o versioni. Non chiede dati identificativi degli studenti.
 
 **Che cosa fa.**
-1. Propone una scaletta con ID stabili per argomento, livelli `1/2/3` di esercizi e punti (distribuzione per classe in [valutazione.md §3](valutazione.md#3-livelli-di-difficoltà)), tempi e supporti.
+1. Propone una scaletta con ID stabili per argomento, livelli `1/2/3` di esercizi e punti (distribuzione per classe in [valutazione.md §3](valutazione.md#3-livelli-cognitivi)), tempi e supporti.
 2. Attende l'approvazione esplicita della scaletta (`progetto.py approva NN_NOME V scaletta`).
 3. Verifica i calcoli con Python. Deriva il TeX dal modello, registra con `progetto.py traccia NN_NOME V`, compila e controlla il testo estratto.
 
 **Output.** `scalette/scaletta_<V>.md`, `prove/prova_<V>.tex` e `.pdf`, `controlli/testo_<V>.txt`, `calcoli/`.
 
-**Formato di matematica in 3ª–5ª** (almeno 100 minuti): un problema in 3 o 4 punti e 3 o 4 quesiti singoli, salvo esigenze diverse.
+**Formato di matematica in 3ª–5ª** (almeno 100 minuti): un problema in 3 o 4 punti e 3 o 4 punti singoli, salvo esigenze diverse.
 
-**Caratteristiche della prova.** Monocromatica, senza soluzioni, risultati, fila o titolo; testata vuota e identificativi su riga aperta; esercizi di seguito, senza righe di risposta; supporti e identificativi insieme in fondo dopo l'unico `\vfill`. Per i problemi di realtà si prevede una figura quando aiuta ([figure.md](../verifiche-mat-fis/references/figure.md)).
+**Caratteristiche della prova.** Monocromatica, senza soluzioni, risultati, versione o titolo; testata vuota e identificativi su riga aperta; esercizi di seguito, senza righe di risposta; supporti e identificativi insieme in fondo dopo l'unico `\vfill`. Per i problemi di realtà si prevede una figura quando aiuta ([figure.md](../verifiche-mat-fis/references/figure.md)).
 
-**Variante locale.** Per una verifica breve di 3ª sulla retta (45 minuti) esiste il flusso parametrico `rette.py` ([flussi.md §H](flussi.md#h-verifica-parametrica-sulle-rette)).
+**Versione locale.** Per una verifica breve di 3ª sulla retta (45 minuti) esiste il flusso parametrico `rette.py` ([flussi.md §H](flussi.md#h-verifica-parametrica-sulle-rette)).
 
 **Guida.** [generatore.md §1–4](../verifiche-mat-fis/references/generatore.md), [criteri_disciplinari.md](../verifiche-mat-fis/references/criteri_disciplinari.md), [supporti_prova.md](../verifiche-mat-fis/references/supporti_prova.md), scheda di materia e anno.
 
-### `varianti`
+### `versioni`
 
 **Scopo.** Crea versioni equivalenti della prova approvata.
 
 **Tipi.**
 - **Assenti**. Presumi già nota la soluzione. Cambia decisioni, dati, incognite, figura e dipendenze. Confronta le due soluzioni per obiettivo e [ristima i tempi](../verifiche-mat-fis/references/generatore.md#stima-dei-tempi). Anche per adattamenti.
-- **Ridotta** (meno tempo) e **adattate** (BES inclusi DSA, esigenze combinate): derivano dallo standard approvato; si eliminano pochi sottopunti ripetitivi o si riduce il carico accessorio, mantenendo copertura, livelli e profondità. Formulario e mappa, OpenDyslexic e durata sono chiesti esplicitamente. La scaletta adattata richiede un'**approvazione distinta**, dopo quella degli standard.
+- **Ridotta** (meno tempo) e **adattate** (BES inclusi DSA, esigenze combinate): derivano dalla versione di base approvato; si eliminano pochi sottopunti ripetitivi o si riduce il carico accessorio, mantenendo copertura, livelli e profondità. Formulario e mappa, OpenDyslexic e durata sono chiesti esplicitamente. La scaletta adattata richiede un'**approvazione distinta**, dopo quella delle versioni di base.
 
-**Output.** File con suffisso `_<V>` in `scalette/` e `prove/`; ID versione neutri (nessun riferimento a diagnosi o alunno); corrispondenza dei punti con lo standard conservata nel progetto.
+**Output.** File con suffisso `_<V>` in `scalette/` e `prove/`; ID versione neutri (nessun riferimento a diagnosi o alunno); corrispondenza dei punti con la versione di base conservata nel progetto.
 
 **Guida.** [generatore.md §5 e §7](../verifiche-mat-fis/references/generatore.md).
 
@@ -77,7 +77,7 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 **Scopo.** Genera una prova mirata sui nuclei da recuperare con griglia NR/PR/R.
 
-**Che cosa fa.** Seleziona con te i nuclei e isola i passaggi che rendono osservabili le lacune. Usa la macro `\grigliarecupero` con una `\linearecupero` per argomento. I livelli di difficoltà 1/2/3 non valgono per il recupero. Per i recuperi personalizzati per alunno vedi [`recupero-personalizzato`](#recupero-personalizzato).
+**Che cosa fa.** Seleziona con te i nuclei e isola i passaggi che rendono osservabili le lacune. Usa la macro `\grigliarecupero` con una `\linearecupero` per argomento. I livelli cognitivi 1/2/3 non valgono per il recupero. Per i recuperi personalizzati per alunno vedi [`recupero-personalizzato`](#recupero-personalizzato).
 
 **Output.** `scalette/`, `prove/prova_REC.*`.
 
@@ -93,15 +93,15 @@ Sinonimo accettato `correttore`.
 
 **Scopo.** Costruisce le **evidenze** e il **registro ODS** della prova: l'elenco delle azioni osservabili, ciascuna con indicatore, argomento, livello e massimo, per un totale di 1000 punti.
 
-**Che cosa chiede.** Testo completo della prova, argomenti confermati, standard di riferimento, pesi imposti, soluzione e metodi del docente, adattamenti, granularità (alta di default, media o bassa, anche per esercizio), se vuoi una COM complessiva, se vuoi nel correttore la descrizione dei livelli osservabili.
+**Che cosa chiede.** Testo completo della prova, argomenti confermati, versione di base, pesi imposti, soluzione e metodi del docente, adattamenti, granularità (alta di default, media o bassa, anche per esercizio), se vuoi una COM complessiva, se vuoi nel correttore la descrizione dei livelli osservabili.
 
 **Regole principali.**
 - 1–50 evidenze per versione, massimi interi positivi, somma 1000; ID consecutivi `E01…`.
 - Una sola sigla di indicatore (ANA, SVI, ARG, COM) e una sigla di argomento (canonica o locale confermata) per evidenza.
-- Livello `1`, `1A`, `2`, `2A`, `3`, `3A` con quote e obblighi per esercizio ([valutazione.md §3](valutazione.md#3-livelli-di-difficoltà)).
+- Livello `1`, `1A`, `2`, `2A`, `3`, `3A` con quote e obblighi per esercizio ([valutazione.md §3](valutazione.md#3-livelli-cognitivi)).
 - In fisica le sostituzioni numeriche sono separate dai calcoli letterali.
 
-**Che cosa fa.** Risolve ogni richiesta, scrive `registri/evidenze_<V>.json`, lo converte in ODS con `registro_evidenze.py write`, valida con `check`, mostra i riepiloghi per esercizio, indicatore, sigla e livello. Attende la conferma del docente, che può modificare campi e `Note utente`; poi rilegge il file e registra l'approvazione.
+**Che cosa fa.** Risolve ogni punto, scrive `registri/evidenze_<V>.json`, lo converte in ODS con `registro_evidenze.py write`, valida con `check`, mostra i riepiloghi per esercizio, indicatore, sigla e livello. Attende la conferma del docente, che può modificare campi e `Note utente`; poi rilegge il file e registra l'approvazione.
 
 **Opzioni.** `--griglia matematica|fisica|mista` per le griglie d'esame (solo su richiesta); `--layout flat` per un foglio senza celle unite (solo su richiesta); calibrazione Base facoltativa.
 
@@ -127,9 +127,9 @@ Sinonimo accettato `correttore`.
 
 ### `stato`, `confronta`, `copertura`
 
-- **`stato`**: per ogni versione, standard, durata, font, fase e stato di scaletta e registro (`mancante`, `da revisionare`, `approvato`, `da riallineare`). Scrive `controlli/stato.txt`.
+- **`stato`**: per ogni versione, versione di base, durata, font, fase e stato di scaletta e registro (`mancante`, `da revisionare`, `approvato`, `da riallineare`). Scrive `controlli/stato.txt`.
 - **`confronta V1 V2`**: valida e confronta due registri per ID evidenza (mantenute, modificate, eliminate, aggiunte), copertura degli argomenti e pesi per indicatore e argomento. Legge `registri/derivazioni_<V2>.json` per accorpamenti e separazioni. Scrive `controlli/confronta_<V1>_<V2>.txt`. Non certifica l'equivalenza didattica.
-- **`copertura V`**: controlla la matrice `registri/copertura_<V>.json` (richieste senza valutazione, evidenze senza richiesta, passaggi mancanti). Exit 1 se rileva problemi.
+- **`copertura V`**: controlla la matrice `registri/copertura_<V>.json` (punti senza valutazione, evidenze senza punto, passaggi mancanti). Exit 1 se rileva problemi.
 
 **Guida.** [progetto.md](../verifiche-mat-fis/references/progetto.md).
 
@@ -163,8 +163,9 @@ python3 scripts/cartelle.py elenco [--radice DIR]
 python3 scripts/cartelle.py verifica NN_NOME
 python3 scripts/cartelle.py migra NN_NOME [--versione V] [--applica]
 python3 scripts/cartelle.py migra DIR --ods [--applica]
+python3 scripts/cartelle.py migra DIR --glossario [--applica]
 ```
-`migra` senza `--applica` elenca soltanto gli spostamenti dal vecchio layout (`risultati/`, `scansioni/`, `quiz_out/`…). `migra DIR --ods` rigenera in ODS i vecchi XLSX e li rinomina `_DEPRECATO`, solo dopo la conferma del docente (`--applica`); gli script continuano a leggere i vecchi XLSX senza riscriverli.
+`migra` senza `--applica` elenca soltanto gli spostamenti dal vecchio layout (`risultati/`, `scansioni/`, `quiz_out/`…). `migra DIR --ods` rigenera in ODS i vecchi XLSX e li rinomina `_DEPRECATO`, solo dopo la conferma del docente (`--applica`); gli script continuano a leggere i vecchi XLSX senza riscriverli. `migra DIR --glossario` rinomina i campi dei JSON secondo il glossario (`standard` → `base`, `richieste` → `punti`).
 
 **Guida.** [cartelle.md](../verifiche-mat-fis/references/cartelle.md).
 
@@ -178,7 +179,7 @@ python3 scripts/cartelle.py migra DIR --ods [--applica]
 
 **Che cosa fa.**
 1. **Intervista**: materia, anno, livello classe, durata, argomenti (da scheda), numero di domande e alternative (default 4), indicatori ANA/SVI/ARG/COM con pesi su 1000, versioni equivalenti per domanda, supporti, punteggi, alternative da non mescolare.
-2. **Scaletta** in `controlli/scaletta_domande.md` (numero, argomento, indicatore, richiesta, difficoltà attesa, versioni). Le domande non si scrivono prima dell'approvazione.
+2. **Scaletta** in `controlli/scaletta_domande.md` (numero, argomento, indicatore, punto, livello cognitivo atteso, versioni). Le domande non si scrivono prima dell'approvazione.
 3. **Scrittura**: una sola risposta corretta; distrattori plausibili che corrispondono a errori tipici (generati con `calc_varianti.domanda` per le domande numeriche); versioni che valutano la stessa abilità con dati diversi.
 4. **File**: `domande/domande_<tema>.json` → `domande_foglio.py write` → `domande/domande.ods` (un foglio per domanda); `domande_foglio.py anteprima` produce `controlli/anteprima_domande.pdf` da approvare prima di generare le varianti.
 
@@ -205,9 +206,9 @@ Per qualunque provenienza verifica `domande.ods` con `check` e `anteprima`. Dopo
 python3 scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 --errata 0 --annullata 0 --minimo 0 --soglia 0.58 --pesi ANA=250,SVI=400,ARG=200,COM=150 --no-pdf]
 ```
 
-**Parametri chiesti.** Numero di varianti (default 2), pesi per indicatore, punti per risposta corretta/non data/errata (default 4, 1, 0), punti per risposta annullata (due cerchi), punteggio minimo, soglia di sufficienza (default 0,58).
+**Parametri chiesti.** Numero di versioni (default 2), pesi per indicatore, punti per risposta corretta/non data/errata (default 4, 1, 0), punti per risposta annullata (due cerchi), punteggio minimo, soglia di sufficienza (default 0,58).
 
-**Il foglio.** Anonimo: nessun titolo, materia o fila; codice di 4 caratteri della variante (per esempio `K7Q2`) in intestazione e nel QR; foglio risposte con cerchi A…J, quattro quadrati neri di riferimento e casella per cognome e nome. Lo studente annerisce un cerchio; per annullare ne annerisce due o più; nessuna correzione. Numero pari di pagine per la stampa fronte-retro; fascicolo A3 con 3 o più pagine.
+**Il foglio.** Anonimo: nessun titolo, materia o versione; codice di 4 caratteri della variante (per esempio `K7Q2`) in intestazione e nel QR; foglio risposte con cerchi A…J, quattro quadrati neri di riferimento e casella per cognome e nome. Lo studente annerisce un cerchio; per annullare ne annerisce due o più; nessuna correzione. Numero pari di pagine per la stampa fronte-retro; fascicolo A3 con 3 o più pagine.
 
 **Output.** `varianti/quiz_<COD>.tex/.pdf`, `varianti/quiz_<COD>_A3.pdf`, `varianti/quiz_chiavi.json/.ods`, `stampa/quiz_stampa.pdf`, `correzioni/risposte_studenti.ods` (modello vuoto).
 
@@ -277,7 +278,7 @@ Gli alunni diventano A01, A02… e i nomi non sono mai scritti nei risultati. L'
 
 **Scopo.** Lettura delle statistiche anonime di una prova o di un quiz.
 
-**Tabelle** (`statistiche/<tabella>.csv` e `statistiche.md`): `classe` (media, mediana, deviazione, quartili, % sufficienti, affidabilità alpha di Cronbach o KR-20, errore standard di misura), `evidenze` (prove: difficoltà, discriminazione), `domande` e `distrattori` (quiz), `indicatori`, `livelli`, `argomenti`, `distribuzione`. Segnalazioni «rivedere»: discriminazione negativa; item raggiunto da meno del 10% o da oltre il 95%. Sotto 20 alunni i dati sono poco attendibili: l'assistente lo dice.
+**Tabelle** (`statistiche/<tabella>.csv` e `statistiche.md`): `classe` (media, mediana, deviazione, quartili, % sufficienti, affidabilità alpha di Cronbach o KR-20, errore standard di misura), `evidenze` (prove: difficoltà, discriminazione), `domande` e `distrattori` (quiz), `indicatori`, `livelli`, `argomenti`, `distribuzione`. Segnalazioni «rivedere»: discriminazione negativa; domanda raggiunta da meno del 10% o da oltre il 95%. Sotto 20 alunni i dati sono poco attendibili: l'assistente lo dice.
 
 **Guida.** [statistiche.md §1](../verifiche-mat-fis/references/statistiche.md#1-cosa-producono).
 
@@ -328,4 +329,4 @@ Le versioni sono ID neutri: l'assistente non dice quale alunno ha quale versione
 
 ### `aiuto`
 
-Mostra i comandi pertinenti al contesto. Su richiesta compila una **sintesi stampabile** di una pagina (`article`, A4, 11 pt) del flusso: contesto, standard, supporti, approvazioni, generazione, prove adattate, calcoli, revisioni. File in `_sintesi/`. Guida: [generatore.md](../verifiche-mat-fis/references/generatore.md#sintesi-stampabile).
+Mostra i comandi pertinenti al contesto. Su richiesta compila una **sintesi stampabile** di una pagina (`article`, A4, 11 pt) del flusso: contesto, versione di base, supporti, approvazioni, generazione, prove adattate, calcoli, revisioni. File in `_sintesi/`. Guida: [generatore.md](../verifiche-mat-fis/references/generatore.md#sintesi-stampabile).
