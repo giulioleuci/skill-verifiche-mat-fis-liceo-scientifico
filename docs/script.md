@@ -66,6 +66,10 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 
 Gli script non fanno mai domande interattive: le domande le pone l'agente, tutte insieme, dall'uscita di `verifica`.
 
+### `prova_lint.py`
+
+`prova_lint.py NN_NOME V [prova|correttore|svolgimento]` stampa in JSON i problemi del TeX (regola, severità, riga, correzione) ed esce con 1 se ci sono errori. `compila.py` lo esegue prima di compilare.
+
 ### `registro_evidenze.py`
 
 Generazione, formattazione scura (`#1C1C1C`), validazione e aggiornamento del registro delle evidenze.
@@ -211,6 +215,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
 | `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazioni `migra --ods` e `migra --glossario`. |
+| `test_prova_lint.py` | Lint TeX: notazioni per anno, virgola decimale, unità, prova anonima, soluzioni nei commenti. |
 | `test_regole_didattiche.py` | Regole didattiche del registro: ID, verbi, similarità, tetti, soglia, vincoli per argomento. |
 | `test_scaletta.py` | Scaletta: tabella, livelli, sigle, dipendenze, tempi, argomenti del brief, scheletro. |
 | `test_brief.py` | Brief: definizione, foglio, validazione dei valori, decisioni pendenti, `decisioni.md` aggiornato. |

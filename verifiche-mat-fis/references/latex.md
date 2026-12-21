@@ -14,7 +14,7 @@ Leggi questo file solo quando generi o compili i documenti; i vincoli specifici 
 
 Dopo il [controllo della traccia](progetto.md#traccia), per compilare una prova già preparata usa `python3 scripts/compila.py prova NN_NOME V`. Per generare e compilare un correttore da registro approvato e soluzione strutturata usa `python3 scripts/compila.py correttore NN_NOME V --classe medio`, con il livello della classe effettivo. Aggiungi `--svolgimento` e `--livelli` solo se richiesti. Il comando usa `latexmk`, `pdfinfo` e `pdftotext` in locale, riporta il numero di pagine e salva il testo estratto in `controlli/`. Pubblica i PDF soltanto quando i documenti richiesti nella stessa esecuzione sono stati compilati ed estratti.
 
-Non ripetere composizione o lint. Senza LaTeX segui il percorso [soli sorgenti](correttore.md).
+`compila.py` esegue prima `prova_lint.py` ([REGOLA-TEX-01](regole.md#regola-tex-01--notazioni-per-anno-di-corso), [TEX-02](regole.md#regola-tex-02--numeri-e-unità), [TEX-03](regole.md#regola-tex-03--prova-anonima-e-senza-soluzioni)): gli errori bloccano la compilazione, gli avvisi si stampano. Per l'anno di corso legge `anno_classe` del brief. Non ripetere composizione o lint. Senza LaTeX segui il percorso [soli sorgenti](correttore.md).
 
 Per le prove con font concordato, verifica il font e scegli `--motore xelatex` o `--motore lualatex` quando applicabile. Per i correttori con sorgente preesistente o griglia autonoma si possono usare direttamente i comandi dei rispettivi motori.
 

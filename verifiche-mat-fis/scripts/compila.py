@@ -4,12 +4,14 @@ import argparse
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 import calcoli
 import cartelle
 import correttore
 import progetto
+import prova_lint
 import registro_evidenze
 
 
@@ -27,6 +29,12 @@ def esegui(*comando, cwd=None):
 def compila(cartella, versione, ruoli, motore="pdflatex"):
     if "prova" in ruoli:
         progetto.controlla_traccia(cartella, progetto.carica(cartella), versione)
+    for ruolo in ruoli:
+        problemi, errori = prova_lint.lint(cartella, versione, ruolo)
+        for x in problemi:
+            print(f"{x['severita']} {x['regola']} {ruolo} {x['posizione']}: {x['messaggio']}. {x['correzione']}", file=sys.stderr)
+        if errori:
+            raise ValueError(f"{ruolo}: {len(errori)} errori di lint TeX (prova_lint.py)")
     controlli = cartelle.percorso(cartella, "controlli", crea=True)
     modo, opzione = MOTORI[motore]
     with tempfile.TemporaryDirectory(dir=controlli) as directory:

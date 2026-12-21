@@ -6,6 +6,7 @@
   },
   "parametri": [
     {"id": "livello_classe", "domanda": "Livello della classe?", "tipo": "scelta", "valori": ["basso", "medio", "alto"], "default": null, "stato": "obbligatorio"},
+    {"id": "anno_classe", "domanda": "Anno di corso della classe?", "tipo": "scelta", "valori": ["1", "2", "3", "4", "5"], "default": null, "stato": "obbligatorio"},
     {"id": "programma_svolto", "domanda": "Quale programma dell'anno è già stato svolto?", "tipo": "testo", "default": null, "stato": "obbligatorio"},
     {"id": "durata_minuti", "domanda": "Durata effettiva della prova, in minuti?", "tipo": "intero", "default": null, "stato": "obbligatorio"},
     {"id": "argomenti", "domanda": "Quali argomenti confermi, aggiungi o togli rispetto alla scheda?", "tipo": "testo", "default": null, "stato": "da_chiedere"},

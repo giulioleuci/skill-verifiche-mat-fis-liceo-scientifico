@@ -5,6 +5,7 @@ Generato da `brief.json` con `python3 scripts/brief.py genera`: non modificarlo 
 | Decisione | Default | Quando chiedere |
 |---|---|---|
 | Livello della classe? (`livello_classe`) | — | Si chiede sempre, mai presunto. |
+| Anno di corso della classe? (`anno_classe`) | — | Si chiede sempre, mai presunto. |
 | Quale programma dell'anno è già stato svolto? (`programma_svolto`) | — | Si chiede sempre, mai presunto. |
 | Durata effettiva della prova, in minuti? (`durata_minuti`) | — | Si chiede sempre, mai presunto. |
 | Quali argomenti confermi, aggiungi o togli rispetto alla scheda? (`argomenti`) | — | Si chiede se non già chiarito dal docente o da una cartella precedente. |

@@ -18,6 +18,18 @@ Per ogni esercizio, per ogni livello N presente c'è almeno un'evidenza `NA`; pe
 
 Ogni registro ha da 1 a 50 evidenze positive con massimi interi positivi e somma esattamente 1000.
 
+## REGOLA-TEX-01 · Notazioni per anno di corso
+
+Nei TeX di prova, correttore e svolgimento: in prima, seconda e terza niente funzioni con `arc` (`\tg^{-1}`, `\sen^{-1}`); mai versori; il modulo di un vettore è `\norma{F}`, senza frecce; prima della quinta niente intervalli con infiniti, limiti, derivate e integrali. Il controllo usa `anno_classe` del brief e viene saltato se manca.
+
+## REGOLA-TEX-02 · Numeri e unità
+
+Il separatore decimale è la virgola (`\num`, `\SI`, `\um`, oppure `2{,}5`): un numero con il punto fuori da questi comandi blocca. Le unità si scrivono una volta al termine dell'espressione: due `\SI` moltiplicati sono un avviso.
+
+## REGOLA-TEX-03 · Prova anonima e senza soluzioni
+
+Nel TeX della prova non compaiono titolo, materia o indicazioni di versione nelle intestazioni, né soluzioni o risultati nei commenti.
+
 ## REGOLA-EVI-02 · ID consecutivi
 
 Gli ID delle evidenze sono `E01`, `E02`… consecutivi, nell'ordine delle righe del registro, senza salti. Eliminare o aggiungere un'evidenza rinumera quelle successive solo con `update`.

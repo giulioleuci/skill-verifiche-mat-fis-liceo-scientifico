@@ -14,7 +14,7 @@ ids = [x["id"] for x in d["parametri"]]
 assert len(set(ids)) == len(ids) and all(x["stato"] in d["stati"] for x in d["parametri"])
 assert all((x["default"] is None) == (x["stato"] != "non_chiedere") for x in d["parametri"]), "default solo per i non_chiedere"
 assert all(x["default"] in x["valori"] for x in d["parametri"] if x["tipo"] == "scelta" and x["default"])
-assert {"livello_classe", "programma_svolto", "durata_minuti"} <= {x["id"] for x in d["parametri"] if x["stato"] == "obbligatorio"}
+assert {"livello_classe", "anno_classe", "programma_svolto", "durata_minuti"} <= {x["id"] for x in d["parametri"] if x["stato"] == "obbligatorio"}
 
 with tempfile.TemporaryDirectory() as t:
     c = cartelle.nuova(t, "prova", "prova")
@@ -33,8 +33,8 @@ with tempfile.TemporaryDirectory() as t:
             raise AssertionError(k)
         except ValueError:
             pass
-    brief.imposta(c, {"livello_classe": "medio", "durata_minuti": "100", "programma_svolto": "Rette", "granularita": "media"})
-    assert brief.valori(c) == {"livello_classe": "medio", "durata_minuti": 100, "programma_svolto": "Rette", "granularita": "media"}
+    brief.imposta(c, {"livello_classe": "medio", "anno_classe": "3", "durata_minuti": "100", "programma_svolto": "Rette", "granularita": "media"})
+    assert brief.valori(c) == {"livello_classe": "medio", "anno_classe": "3", "durata_minuti": 100, "programma_svolto": "Rette", "granularita": "media"}
     r = brief.verifica(c)
     assert "livello_classe" not in {p["id"] for p in r["pendenti"]} and r["valori"]["granularita"] == "media"
     cli = lambda *a: subprocess.run([sys.executable, str(Path(__file__).parent / "progetto.py"), *a], capture_output=True, text=True)
