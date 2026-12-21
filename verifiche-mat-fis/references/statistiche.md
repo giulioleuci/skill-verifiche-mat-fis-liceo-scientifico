@@ -13,7 +13,7 @@ Le statistiche sono oggettive (calcolate, non commentate a occhio) e uguali per 
 | `classe` | alunni, media, mediana, deviazione versione di base, minimo, massimo, quartili, % sufficienti (prove: voto ≥ 6; quiz: soglia), media dei voti, **affidabilità** (alpha di Cronbach, KR-20 nei quiz), **errore standard di misura**, avviso con meno di 20 alunni |
 | `evidenze` (prove) | media % del massimo, % alunni con almeno metà del massimo, difficoltà (1 − media), discriminazione (gruppo alto e basso al 27%), nota |
 | `domande`, `distrattori` (quiz) | esiti, difficoltà, discriminazione, scelte per alternativa, distrattori mai scelti o più scelti della corretta |
-| `indicatori`, `livelli`, `argomenti` | media punti e media % di ogni gruppo di evidenze (nei quiz solo gli indicatori, se presenti); «debole» sotto il 60% |
+| `indicatori`, `livelli`, `argomenti` | media punti e media % di ogni gruppo di evidenze (nei quiz solo gli indicatori, se presenti); scostamento dall'atteso (90% L1, 80% L2, 20% L3, [REGOLA-STA-01](regole.md#regola-sta-01--scostamento-dallatteso-per-livello)): «sotto l'atteso» oltre 10 punti percentuali |
 | `distribuzione` | alunni per fascia di punteggio (10 fasce) |
 
 **Segnalazioni «rivedere»** nella colonna `Nota`: discriminazione negativa; domanda raggiunta da meno del 10% degli alunni; domanda raggiunta da oltre il 95% («poco informativa»). Nelle prove «raggiunta» significa almeno metà del massimo; nei quiz risposta corretta. Sotto 20 alunni discriminazione, affidabilità e «mai scelto» sono poco attendibili: dillo al docente.

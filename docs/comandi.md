@@ -288,7 +288,7 @@ Gli alunni diventano A01, A02… e i nomi non sono mai scritti nei risultati. L'
 python3 scripts/statistiche.py chiudi NN_NOME    # _storico/storico.csv e storico.ods, fase = chiusa
 python3 scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle statistiche
 ```
-`chiudi` è idempotente: richiamarlo aggiorna le righe della stessa prova. `report` elenca indicatori e argomenti dal più debole (candidati al recupero), le segnalazioni e, con almeno due prove, l'andamento. Nessun nome. Dopo `chiudi` l'assistente propone revisioni di evidenze e domande segnalate.
+`chiudi` è idempotente: richiamarlo aggiorna le righe della stessa prova. `report` elenca livelli, indicatori e argomenti dallo scostamento dall'atteso minore (candidati al recupero, [REGOLA-STA-01](../verifiche-mat-fis/references/regole.md)), le segnalazioni, il confronto fra versioni parallele con la dimensione dell'effetto ([REGOLA-STA-02](../verifiche-mat-fis/references/regole.md)) e, con almeno due prove, l'andamento. Sotto 15 alunni scrive solo un avviso e `chiudi` non registra la versione nello storico. `chiudi` scrive anche `controlli/proposta_revisione.md` per le evidenze segnalate. Nessun nome. Dopo `chiudi` l'assistente propone revisioni di evidenze e domande segnalate.
 
 **Guida.** [statistiche.md §3](../verifiche-mat-fis/references/statistiche.md#3-chiudi-prova-e-report-classe).
 

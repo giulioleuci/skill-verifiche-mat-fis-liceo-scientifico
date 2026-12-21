@@ -102,7 +102,21 @@ def progetto(c):
     return d
 
 
-SENSIBILE = re.compile(r"(?<![A-Za-z])(dsa|bes|pdp|pei|adhd|dislessi\w*|disgrafi\w*|discalculi\w*|diagnosi|certificazion\w*|legge[ _]?104|l104)(?![A-Za-z])", re.I)
+SENSIBILE = re.compile(r"(?<![A-Za-z])(dsa|bes|pdp|pei|adhd|iep|sld|dislessi\w*|disgrafi\w*|discalculi\w*|dyslexi\w*|dysgraph\w*|dyscalcul\w*|diagnosi|diagnos\w*|certificazion\w*|legge[ _]?104|l104)(?![A-Za-z])", re.I)
+
+
+def _sensibile_json(f):
+    """Chiavi e valori di un JSON con parole sensibili; il campo `font` di progetto.json e' escluso (serve alla compilazione)."""
+    def scorri(x, chiave=""):
+        if isinstance(x, dict):
+            return any(SENSIBILE.search(k) or scorri(v, k) for k, v in x.items())
+        if isinstance(x, list):
+            return any(scorri(v, chiave) for v in x)
+        return chiave != "font" and isinstance(x, str) and bool(SENSIBILE.search(x))
+    try:
+        return scorri(json.loads(f.read_text(encoding="utf-8")))
+    except ValueError:
+        return bool(SENSIBILE.search(f.read_text(encoding="utf-8", errors="replace")))
 
 
 def valida_versione(versione, tipo=None):
@@ -201,7 +215,7 @@ def verifica(c):
         if f.is_file() and ".git" not in f.parts and "consegne" not in f.relative_to(c).parts[:1]:
             if SENSIBILE.search(f.name):
                 errori.append(f"{f.relative_to(c)}: il nome rivela un bisogno (REGOLA-PRI-01)")
-            elif f.suffix == ".json" and SENSIBILE.search(f.read_text(encoding="utf-8", errors="replace")):
+            elif f.suffix == ".json" and _sensibile_json(f):
                 errori.append(f"{f.relative_to(c)}: il contenuto cita un bisogno o una diagnosi (REGOLA-PRI-01)")
     for f in c.iterdir():
         if f.is_file() and f.name not in ("progetto.json", "approvazioni.json", ".gitignore"):

@@ -18,6 +18,14 @@ Per ogni esercizio, per ogni livello N presente c'è almeno un'evidenza `NA`; pe
 
 Ogni registro ha da 1 a 50 evidenze positive con massimi interi positivi e somma esattamente 1000.
 
+## REGOLA-STA-01 · Scostamento dall'atteso per livello
+
+Un livello, un indicatore o un argomento è sotto l'atteso se la media supera in difetto di più di `tolleranza_attesa_pp` punti percentuali la riuscita attesa dei livelli delle sue evidenze (`riuscita_attesa`: 90% per L1, 80% per L2, 20% per L3, pesata sui massimi). Sostituisce la soglia fissa al 60%.
+
+## REGOLA-STA-02 · Confronto fra versioni parallele
+
+Le versioni parallele si confrontano con la dimensione dell'effetto standardizzata (d di Cohen) sulla differenza delle medie: nota da `effetto_nota`, avviso di non equivalenza da `effetto_avviso`. Se una versione ha meno di `n_min_fila` alunni restano solo i dati descrittivi. Con classi di circa 20 alunni il test è debole: la tolleranza è indicativa.
+
 ## REGOLA-PRI-01 · ID neutri per le versioni adattate
 
 Una versione adattata ha ID `<BASE>_ADATTATA`, eventualmente numerato (`A_ADATTATA`, `A_ADATTATA2`). Gli ID, i nomi dei file e i JSON non contengono sigle o parole che rivelano il bisogno (DSA, BES, PDP, PEI, ADHD, diagnosi…): `progetto.py versione` rifiuta gli ID e `cartelle.py verifica` segnala nomi e contenuti. La mappa «ID → tipo di adattamento» resta solo in locale, fuori da ogni cartella condivisa e non versionata.

@@ -30,7 +30,7 @@ buono = [ev(1, 1, 120, "1A"), ev(2, 2, 100, "1A"), ev(3, 1, 130, "2A"), ev(4, 2,
 assert not [x for x in rd.controlla(buono) if x["severita"] == "errore"], rd.controlla(buono)
 
 assert ("REGOLA-EVI-02", "errore") in regole([*buono[:2], {**buono[2], "ID evidenza": "E04"}, *buono[3:]]), "ID con salto"
-assert ("REGOLA-EVI-03", "errore") in regole([{**buono[0], "Descrizione evidenza": "Riconosce la legge adatta"}, *buono[1:]]), "verbo vietato"
+assert ("REGOLA-EVI-03", "errore") in regole([{**buono[0], "Descrizione evidenza": "Comprende la legge adatta"}, *buono[1:]]), "verbo vietato"
 assert ("REGOLA-EVI-03", "avviso") in regole([{**buono[0], "Descrizione evidenza": "Ammira la legge adatta"}, *buono[1:]]), "verbo fuori catalogo"
 simili = [dict(r) for r in buono]
 simili[2]["Descrizione evidenza"] = simili[0]["Descrizione evidenza"] + "."  # E01 ed E03 sono nell'esercizio 1
@@ -84,7 +84,7 @@ with tempfile.TemporaryDirectory() as t:
     c = cartelle.nuova(t, "regole", "prova")
     R = Path(__file__).with_name("registro_evidenze.py")
     cli = lambda *a: subprocess.run([sys.executable, str(R), a[0], str(c), *a[1:]], capture_output=True, text=True)
-    (c / "registri/evidenze_A.json").write_text(json.dumps([{**buono[0], "Descrizione evidenza": "Riconosce la legge adatta"}, *buono[1:]]))
+    (c / "registri/evidenze_A.json").write_text(json.dumps([{**buono[0], "Descrizione evidenza": "Comprende la legge adatta"}, *buono[1:]]))
     assert cli("write", "A", "--classe", "medio").returncode == 0, "write controlla solo le quote"
     r = cli("check", "A", "--classe", "medio")
     assert r.returncode == 1 and "REGOLA-EVI-03" in r.stderr and '"correzione"' in r.stdout, r

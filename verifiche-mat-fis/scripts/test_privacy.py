@@ -41,4 +41,12 @@ with tempfile.TemporaryDirectory() as t:
     (ris / "statistiche_classe.csv").write_text("Misura,Valore\nStudenti,20\nMedia %,61\nMediana %,60\nDeviazione standard %,10\n", encoding="utf-8")
     statistiche.report_unita(c, f"{c.name}/A", ris)
     assert "REGOLA-PRI-02" not in (ris / "report_classe.md").read_text(encoding="utf-8")
+    (c / "calcoli/en.json").write_text(json.dumps({"student": "dyslexia profile"}), encoding="utf-8")
+    (c / "calcoli/chiave.json").write_text(json.dumps({"dsa": 1}), encoding="utf-8")
+    errori = " ".join(cartelle.verifica(c))
+    assert "en.json: il contenuto" in errori and "chiave.json: il contenuto" in errori, errori
+    # sotto soglia: nessun aggregato nel report
+    (ris / "statistiche_classe.csv").write_text("Misura,Valore\nStudenti,8\nMedia %,61\nMediana %,60\nDeviazione standard %,10\n", encoding="utf-8")
+    statistiche.report_unita(c, f"{c.name}/A", ris)
+    assert "61" not in (ris / "report_classe.md").read_text(encoding="utf-8")
 print("ok")

@@ -8,6 +8,7 @@ Le tabelle (statistiche_*.csv, statistiche.md) le scrivono quiz.py e importa.py 
 import csv
 import io
 import json
+import re
 import statistics as st
 import sys
 import tempfile
@@ -97,6 +98,8 @@ def prova(rows, punti):
     classe = descrittive(perc) + [("Media voto (decimi)", round(st.fmean(voti), 2)),
                                   ("Sufficienti % (voto ≥ 6)", round(100 * sum(v >= 6 for v in voti) / len(voti), 2))]
     classe += affidabilita_righe(M, len(alunni), "punti su 1000" if mx == 1000 else "punti")
+    attesa = regole.valori()["riuscita_attesa"]
+    tol = regole.valori()["tolleranza_attesa_pp"]
     evid, gruppi = [], {k: {} for k in ("Indicatore", "Livello", "Sigla argomento")}
     for r, v in zip(rows, M):
         fr = [x / r["Max"] for x in v]
@@ -105,11 +108,12 @@ def prova(rows, punti):
         evid.append([r["ID evidenza"], r["Esercizio"], r["Indicatore"], r["Livello"], r["Sigla argomento"], r["Max"],
                      round(100 * st.fmean(fr), 1), round(100 * att, 1), round(1 - st.fmean(fr), 2), disc, segnale(att, disc)])
         for k, g in gruppi.items():
-            e = g.setdefault(r[k], [0, 0, 0])
-            e[0] += 1; e[1] += r["Max"]; e[2] += st.fmean(v)
+            e = g.setdefault(r[k], [0, 0, 0, 0])
+            e[0] += 1; e[1] += r["Max"]; e[2] += st.fmean(v); e[3] += r["Max"] * attesa[str(r["Livello"])[0]] / 100
     def tab(nome, g):
-        return ([nome, "Evidenze", "Max", "Media punti", "Media %", "Nota"],
-                [[k, e[0], e[1], round(e[2], 1), round(100 * e[2] / e[1], 1), "debole" if 100 * e[2] / e[1] < DEBOLE else ""] for k, e in sorted(g.items())])
+        return ([nome, "Evidenze", "Max", "Media punti", "Media %", "Atteso %", "Scostamento pp", "Nota"],
+                [[k, e[0], e[1], round(e[2], 1), round(100 * e[2] / e[1], 1), round(100 * e[3] / e[1], 1), round(100 * (e[2] - e[3]) / e[1], 1),
+                  "sotto l'atteso" if 100 * (e[2] - e[3]) / e[1] < -tol else ""] for k, e in sorted(g.items())])
     return {"classe": (["Misura", "Valore"], classe),
             "evidenze": (["ID", "Esercizio", "Indicatore", "Livello", "Argomento", "Max", "Media %", "% alunni ≥50% del max",
                            "Difficoltà (1-media)", "Discriminazione", "Nota"], evid),
@@ -171,9 +175,13 @@ def chiudi(c):
     righe = []
     adattate = {v for v, d in (cartelle.progetto(c).get("versioni") or {}).items() if d.get("tipo") == "adattata"}
     for nome, ris in cartelle.unita_statistiche(c):
-        if nome.split("/")[-1] in adattate:
+        v = nome.split("/")[-1]
+        if v in adattate or re.search(r"_ADATTATA\d*$", v):
             continue  # REGOLA-PRI-02: le versioni adattate non entrano nello storico
         classe = {r["Misura"]: r["Valore"] for r in leggi_csv(ris / "statistiche_classe.csv")}
+        if int(classe["Studenti"]) < regole.valori()["n_min_statistiche"]:
+            print(f"{nome}: meno di {regole.valori()['n_min_statistiche']} alunni, non scritta nello storico (REGOLA-PRI-02)")
+            continue
         righe.append([nome, "TOTALE", classe["Studenti"], classe["Media %"]])
         if (ris / "statistiche_indicatori.csv").exists():
             righe += [[nome, r["Indicatore"], classe["Studenti"], r["Media %"]] for r in leggi_csv(ris / "statistiche_indicatori.csv")]
@@ -208,34 +216,79 @@ def chiudi(c):
             v["fase"] = "chiusa"
         scrivi_atomico(p, json.dumps(d, ensure_ascii=False, indent=2) + "\n")
     print(f"Storico aggiornato: {f.name} ({len(prove)} prove). Prova segnata come chiusa.")
-    for _, ris in cartelle.unita_statistiche(c):
+    proposte = []
+    for nome, ris in cartelle.unita_statistiche(c):
         for item, nota in da_rivedere(ris):
             print(f"Da rivedere: {item}: {nota}")
+            proposte.append(f"- {nome} · {item}: {nota}. Valuta `rivedi-prova` (testo o peso) o `genera-correttore` (criteri); non cambiare i punteggi già assegnati.")
+    if proposte and cartelle.progetto(c)["tipo"] == "prova":
+        (cartelle.percorso(c, "controlli", crea=True) / "proposta_revisione.md").write_text("# Proposta di revisione delle evidenze segnalate\n\n" + "\n".join(proposte) + "\n", encoding="utf-8")
+
+
+def effetto(m1, s1, n1, m2, s2, n2):
+    """d di Cohen (differenza delle medie / deviazione standard combinata); None se manca la variabilità."""
+    sp = (((n1 - 1) * s1 ** 2 + (n2 - 1) * s2 ** 2) / (n1 + n2 - 2)) ** 0.5 if n1 + n2 > 2 else 0
+    return (m1 - m2) / sp if sp else None
+
+
+def confronto_parallele(unita):
+    """Righe di report sul confronto fra versioni parallele: {nome: classe} -> {nome: [righe]} (REGOLA-STA-02)."""
+    v = regole.valori()
+    out = {n: [] for n in unita}
+    nomi = sorted(unita)
+    for i, a in enumerate(nomi):
+        for b in nomi[i + 1:]:
+            A, B = unita[a], unita[b]
+            n1, n2 = int(A["Studenti"]), int(B["Studenti"])
+            m1, m2 = float(A["Media %"]), float(B["Media %"])
+            testa = f"{a.split('/')[-1]} contro {b.split('/')[-1]}: medie {m1:g}% e {m2:g}%"
+            if min(n1, n2) < v["n_min_fila"]:
+                riga = f"{testa}; meno di {v['n_min_fila']} alunni in una versione: solo dati descrittivi."
+            else:
+                d = effetto(m1, float(A["Deviazione standard %"]), n1, m2, float(B["Deviazione standard %"]), n2)
+                if d is None:
+                    riga = f"{testa}; deviazione standard nulla: solo dati descrittivi."
+                else:
+                    esito = ("**avviso: versioni non equivalenti**" if abs(d) >= v["effetto_avviso"] else "nota: differenza moderata" if abs(d) >= v["effetto_nota"] else "equivalenti")
+                    riga = f"{testa}; effetto standardizzato d = {d:.2f}: {esito} (test debole con poche decine di alunni, tolleranza indicativa)."
+            out[a].append(riga)
+            out[b].append(riga)
+    return out
 
 
 def report(c):
-    for nome, ris in cartelle.unita_statistiche(c):
+    unita = cartelle.unita_statistiche(c)
+    for nome, ris in unita:
         report_unita(c, nome, ris)
+    versioni = (cartelle.progetto(c).get("versioni") or {}) if cartelle.progetto(c)["tipo"] == "prova" else {}
+    par = {n: {r["Misura"]: r["Valore"] for r in leggi_csv(ris / "statistiche_classe.csv")} for n, ris in unita
+           if versioni.get(n.split("/")[-1], {}).get("tipo", "parallela") == "parallela" and (n.split("/")[-1] in versioni)}
+    if len(par) > 1:
+        righe = confronto_parallele(par)
+        for n, ris in unita:
+            if n in righe and (ris / "report_classe.md").exists():
+                t = (ris / "report_classe.md").read_text(encoding="utf-8")
+                if "Avviso (REGOLA-PRI-02)" not in t:
+                    (ris / "report_classe.md").write_text(t + "\n## Confronto fra versioni parallele\n\n" + "\n".join(f"- {r}" for r in righe[n]) + "\n", encoding="utf-8")
 
 
 def report_unita(c, nome, ris):
     classe = {r["Misura"]: r["Valore"] for r in leggi_csv(ris / "statistiche_classe.csv")}
+    n_min = regole.valori()["n_min_statistiche"]
+    if int(classe["Studenti"]) < n_min:  # REGOLA-PRI-02: nessun aggregato sotto soglia
+        (ris / "report_classe.md").write_text(f"# Report di classe: {nome}\n\nAvviso (REGOLA-PRI-02): meno di {n_min} alunni, statistiche omesse per non rendere riconoscibili le persone. Accorpa la versione alla sua versione di origine.\n", encoding="utf-8")
+        print(f"Scritto {ris.relative_to(c.parent)}/report_classe.md (solo avviso: meno di {n_min} alunni)")
+        return
     L = [f"# Report di classe: {nome}\n", "Dati aggregati e anonimi.\n",
          f"- Alunni: {classe['Studenti']} · media {classe['Media %']}% · mediana {classe['Mediana %']}% · deviazione standard {classe['Deviazione standard %']}%"]
     if "Sufficienti %" in classe or "Sufficienti % (voto ≥ 6)" in classe:
         L.append(f"- Sufficienti: {classe.get('Sufficienti %', classe.get('Sufficienti % (voto ≥ 6)'))}%")
     L += [f"- {k}: {v}" for k, v in classe.items() if k.startswith(("Affidabilità", "Avviso"))]
-    n_min = regole.valori()["n_min_statistiche"]
-    if int(classe["Studenti"]) < n_min:
-        L += [f"\nAvviso (REGOLA-PRI-02): meno di {n_min} alunni, statistiche di dettaglio omesse per non rendere riconoscibili le persone. Accorpa la versione alla sua versione di origine."]
-        (ris / "report_classe.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-        print(f"Scritto {ris.relative_to(c.parent)}/report_classe.md (solo avviso: meno di {n_min} alunni)")
-        return
-    for nome, titolo in (("indicatori", "Indicatori"), ("argomenti", "Argomenti"), ("livelli", "Livelli di difficoltà")):
+    for nome, titolo in (("indicatori", "Indicatori"), ("argomenti", "Argomenti"), ("livelli", "Livelli")):
         f = ris / f"statistiche_{nome}.csv"
         if f.exists():
-            r = sorted(leggi_csv(f), key=lambda x: float(x["Media %"]))
-            L += [f"\n## {titolo} (dal più debole)\n"] + [f"- {x[list(x)[0]]}: {x['Media %']}%" + (" · **debole** (candidato al recupero)" if float(x["Media %"]) < DEBOLE else "") for x in r]
+            r = sorted(leggi_csv(f), key=lambda x: float(x["Scostamento pp"]))
+            L += [f"\n## {titolo} (dallo scostamento minore)\n"] + [f"- {x[list(x)[0]]}: {x['Media %']}% (atteso {x['Atteso %']}%, scostamento {x['Scostamento pp']} pp)" + (" · **sotto l'atteso** (candidato al recupero)" if x["Nota"] else "") for x in r]
     rv = da_rivedere(ris)
     L += ["\n## Da rivedere in una prossima prova\n"] + ([f"- {i}: {n}" for i, n in rv] or ["- nessuna segnalazione"])
     s = c.parent / "_storico" / "storico.csv"

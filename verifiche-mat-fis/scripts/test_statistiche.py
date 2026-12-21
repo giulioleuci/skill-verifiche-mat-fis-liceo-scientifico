@@ -70,12 +70,21 @@ with tempfile.TemporaryDirectory() as d:
     # chiudi, report, storico
     p = json.loads((t6 / "progetto.json").read_text()); p["versioni"] = {"A": {"fase": "correttore approvato"}}
     (t6 / "progetto.json").write_text(json.dumps(p))
+    py(S / "statistiche.py", "chiudi", t6)
+    assert not (d / "_storico/storico.csv").exists() or "06_TERZA/A" not in (d / "_storico/storico.csv").read_text(), "sotto n_min niente storico (REGOLA-PRI-02)"
+    csv_classe = ris / "statistiche_classe.csv"
+    piccola = csv_classe.read_text(encoding="utf-8")
+    csv_classe.write_text(piccola.replace("Studenti,3", "Studenti,20"), encoding="utf-8")  # classe di 20: sopra la soglia
     py(S / "statistiche.py", "chiudi", t6); py(S / "statistiche.py", "report", t6)
     assert (d / "_storico/storico.csv").exists() and (d / "_storico/storico.ods").exists() and (d / "_storico/storico.png").stat().st_size > 1000 and (ris / "report_classe.md").exists()
     assert {r["prova"] for r in statistiche.leggi_csv(d / "_storico/storico.csv")} == {"06_TERZA/A"}
     p = json.loads((t6 / "progetto.json").read_text())
     assert p["fase"] == "chiusa" and p["versioni"]["A"]["fase"] == "chiusa"  # anche con versioni: elenco e stato la mostrano
     assert next(x["fase"] for x in cartelle.elenco(d) if x["cartella"] == "06_TERZA") == "chiusa"
+    assert abs(statistiche.effetto(70, 10, 20, 60, 10, 20) - 1) < 1e-9 and statistiche.effetto(1, 0, 5, 2, 0, 5) is None
+    u = {"c/A": {"Studenti": "20", "Media %": "70", "Deviazione standard %": "10"}, "c/B": {"Studenti": "20", "Media %": "60", "Deviazione standard %": "10"}, "c/C": {"Studenti": "5", "Media %": "60", "Deviazione standard %": "10"}}
+    rr = statistiche.confronto_parallele(u)["c/A"]
+    assert "non equivalenti" in rr[0] and "solo dati descrittivi" in rr[1], rr
     assert (t6 / ".gitignore").read_text().split() == ["consegne/", "correzioni/"]  # nomi, schede e letture fuori dal repository; statistiche/ no
     assert cartelle.verifica(t6) == [], cartelle.verifica(t6)
 
