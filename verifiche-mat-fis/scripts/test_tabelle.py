@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory() as t:
     # migrazione di una cartella con registro e altri fogli in XLSX
     c = cartelle.nuova(t, "migra", "prova")
     ev = lambda i, mx, liv: {"ID evidenza": f"E{i:02d}", "Esercizio": 1, "Punto/gruppo": "x", "Indicatore": "SVI", "Sigla argomento": "retta_analitica",
-                             "Max": mx, "Descrizione evidenza": "d", "Nome completo argomento": "Retta", "Livello": liv}
+                             "Max": mx, "Descrizione evidenza": "d", "Nome completo argomento": "Retta", "Livello": liv, "Minimo": "sì"}
     rows = [ev(1, 200, "1A"), ev(2, 250, "2A"), ev(3, 400, "2"), ev(4, 50, "3A"), ev(5, 100, "3")]
     rows[2]["Note utente"] = "nota"
     (c / "registri/evidenze_A.json").write_text(json.dumps(rows))

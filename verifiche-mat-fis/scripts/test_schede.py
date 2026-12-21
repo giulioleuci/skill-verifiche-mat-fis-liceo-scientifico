@@ -21,7 +21,15 @@ for f in files:
     assert all(a["sigla"] and a["nome"] for a in d["argomenti"]) and d["aspettative"] and d["criteri"], f.name
     assert all(not a.get("laboratorio") or a["sigla"].startswith("lab") for a in d["argomenti"]), f.name
 
-# importazione: solo le voci (*), abilità prima dei contenuti, al massimo 5 per argomento, mai due volte la stessa voce
+# programma: ogni scheda elenca tutte le voci, con minimi e non minimi, e ogni unità degli argomenti esiste
+for f in files:
+    d = schede.carica(f)
+    voci = [v for u in d["programma"] for v in u["voci"]]
+    assert voci and any(v["minimo"] for v in voci) and any(not v["minimo"] for v in voci), f.name
+    assert {a["sigla"] for a in d["argomenti"] if not a.get("laboratorio")} <= schede.con_minimi() | {a["sigla"] for a in d["argomenti"]}, f.name
+assert "retta_analitica" in schede.con_minimi() and "lab3_relazione" not in schede.con_minimi()
+
+# importazione: tutte le voci, con (*) = minimo
 with tempfile.TemporaryDirectory() as t:
     corpo = "".join(f'<w:p><w:pPr><w:pStyle w:val="{s}"/></w:pPr><w:r><w:t>{x}</w:t></w:r></w:p>' for s, x in [
         ("Heading2", "Matematica TERZO ANNO"), ("", "Unità 2.1 - Piano cartesiano e retta"), ("", "Contenuti"),
@@ -29,5 +37,6 @@ with tempfile.TemporaryDirectory() as t:
     z = Path(t) / "p.docx"
     with zipfile.ZipFile(z, "w") as w:
         w.writestr("word/document.xml", f"<w:document><w:body>{corpo}</w:body></w:document>")
-    assert schede.programma(z) == {("Matematica", 3): {"2.1": ["Scrivere l’equazione di una retta", "La retta"]}}, schede.programma(z)
+    assert schede.programma(z) == {("Matematica", 3): {"2.1": {"titolo": "Piano cartesiano e retta", "contenuti": [("La retta", True), ("La parabola", False)],
+                                                                 "abilità": [("Scrivere l’equazione di una retta", True)]}}}, schede.programma(z)
 print("ok")

@@ -54,85 +54,181 @@ Controllati da `registro_evidenze.py check` ([REGOLA-ARG-01](../regole.md#regola
 - `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`, `retta_param`: al massimo 200 punti su 1000 in totale, solo con altri argomenti
 - `retta_param`: al massimo 100 punti su 1000, solo con altri argomenti, solo se è presente almeno una fra `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`
 
-## Obiettivi minimi
+## Programma
 
-Dal programma del dipartimento (voci contrassegnate con asterisco); da rivedere con il docente.
+Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
 
-- **Disequazioni algebriche** (`diseq_algebriche`)
-  - Risolvere disequazioni di primo e secondo grado
-  - Risolvere disequazioni di grado superiore al secondo e disequazioni fratte
-  - Risolvere sistemi di disequazioni
-  - Le disequazioni e le loro proprietà
-  - Le disequazioni di primo grado
-- **Valore assoluto e irrazionali** (`val_ass_irrazionali`)
-  - Risolvere equazioni e disequazioni con valore assoluto e irrazionali
-  - Le equazioni e le disequazioni con valore assoluto
-  - Le equazioni e le disequazioni irrazionali
-- **Proprietà delle funzioni** (`funzioni_proprieta`)
-  - Individuare dominio, iniettività, suriettività, biettività, simmetrie, monotonia, funzione inversa di una funzione
-  - Comporre due o più funzioni
-  - Le funzioni e le loro caratteristiche
-  - Le proprietà delle funzioni e le funzioni composte
-- **Piano cartesiano** (`piano_cart_segmento`)
-  - Determinare punto medio di un segmento, baricentro di un triangolo, asse di un segmento, bisettrice di un angolo
-  - Le coordinate di un punto su piano
-  - La lunghezza ed il punto medio di un segmento. Il baricentro di un triangolo
-- **Retta** (`retta_analitica`)
-  - Passare dal grafico di una retta alla sua equazione e viceversa
-  - Calcolare la distanza fra due punti e la distanza punto-retta
-  - La distanza di un punto da una retta
-  - I luoghi geometrici e la retta
-- **Fasci di rette** (`fasci_rette`)
-  - Determinare se due rette sono incidenti, parallele o perpendicolari
-  - Operare con i fasci di rette
-  - Le rette parallele e perpendicolari
-  - La posizione reciproca di due rette
-  - I fasci di rette
-- **Retta nel piano in forma parametrica** (`retta_param`)
-  - Determinare l’equazione di una retta dati alcuni elementi
-  - L’equazione di una retta
-  - La forma esplicita ed il coefficiente angolare
-- **Parabola** (`parabola_analitica`)
-  - Tracciare il grafico di una parabola di data equazione
-  - Stabilire la posizione reciproca di rette e parabole
-  - La parabola e la sua equazione
-  - Le rette tangenti ad una parabola
-- **Fasci di parabole** (`fasci_parabole`)
-  - Determinare l’equazione di una parabola dati alcuni elementi
-  - Trovare le rette tangenti a una parabola
-  - La posizione di una retta rispetto ad una parabola
-  - Come determinare l’equazione di una parabola
-- **Circonferenza** (`circonferenza_analitica`)
-  - Tracciare il grafico di una circonferenza di data equazione
-  - Stabilire la posizione reciproca di rette e circonferenze
-  - La circonferenza e la sua equazione
-  - Le rette tangenti
-  - La posizione di due circonferenze
-- **Fasci di circonferenze** (`fasci_circonferenze`)
-  - Determinare l’equazione di una circonferenza dati alcuni elementi
-  - Operare con i fasci di circonferenze
-  - Retta e circonferenza
-  - Determinare l’equazione di una circonferenza
-- **Ellisse e iperbole** (`ellisse_iperbole`)
-  - Tracciare il grafico di un’ellisse e di un’iperbole di data equazione
-  - Determinare l’equazione di una ellisse e di un’iperbole dati alcuni elementi
-  - Stabilire la posizione reciproca di retta ed ellisse, retta ed iperbole
-  - Trovare le rette tangenti a un’ellisse e ad un’iperbole
-  - L’ellisse e l'iperbole e la loro equazione
-- **Esponenziali** (`esponenziali`)
-  - Applicare le proprietà delle potenze a esponente reale e le proprietà dei logaritmi
-  - Risolvere equazioni e disequazioni esponenziali
-  - Le potenze con esponente reale
-  - La funzione esponenziale
-  - Le equazioni esponenziali
-- **Logaritmi** (`logaritmi`)
-  - Rappresentare il grafico di funzioni esponenziali e logaritmiche
-  - Risolvere equazioni e disequazioni logaritmiche
-  - La definizione di logaritmo
-  - Le proprietà dei logaritmi
-  - La funzione logaritmica
-- **Indici di posizione e variabilità** (`stat_indici_variabilita`)
-  - Calcolare gli indici di posizione centrale di una serie di dati
-  - Calcolare gli indici di variabilità di una distribuzione
-  - Gli indici di posizione centrale
-  - Gli indici di variabilità
+### Unità 1.1 · Equazioni e disequazioni
+
+**Contenuti**
+
+- minimo · Le disequazioni e le loro proprietà
+- minimo · Le disequazioni di primo grado
+- minimo · Le disequazioni di secondo grado
+- minimo · Le disequazioni di grado superiore al secondo e le disequazioni fratte
+- minimo · I sistemi di disequazioni
+- minimo · Le equazioni e le disequazioni con valore assoluto
+- minimo · Le equazioni e le disequazioni irrazionali
+
+**Abilità**
+
+- minimo · Risolvere disequazioni di primo e secondo grado
+- minimo · Risolvere disequazioni di grado superiore al secondo e disequazioni fratte
+- minimo · Risolvere sistemi di disequazioni
+- minimo · Risolvere equazioni e disequazioni con valore assoluto e irrazionali
+
+### Unità 1.2 · Funzioni, successioni, progressioni
+
+**Contenuti**
+
+- minimo · Le funzioni e le loro caratteristiche
+- minimo · Le proprietà delle funzioni e le funzioni composte
+- non minimo · Le successioni numeriche
+- non minimo · Le progressioni aritmetiche e geometriche
+
+**Abilità**
+
+- minimo · Individuare dominio, iniettività, suriettività, biettività, simmetrie, monotonia, funzione inversa di una funzione
+- minimo · Comporre due o più funzioni
+- non minimo · Applicare il principio di induzione
+- non minimo · Determinare i termini di una progressione noti alcuni elementi
+- non minimo · Determinare la somma dei primi n termini di una progressione
+
+### Unità 2.1 · Piano cartesiano e retta
+
+**Contenuti**
+
+- minimo · Le coordinate di un punto su piano
+- minimo · La lunghezza ed il punto medio di un segmento. Il baricentro di un triangolo
+- minimo · L’equazione di una retta
+- minimo · La forma esplicita ed il coefficiente angolare
+- minimo · Le rette parallele e perpendicolari
+- minimo · La posizione reciproca di due rette
+- minimo · La distanza di un punto da una retta
+- minimo · I luoghi geometrici e la retta
+- minimo · I fasci di rette
+
+**Abilità**
+
+- minimo · Passare dal grafico di una retta alla sua equazione e viceversa
+- minimo · Determinare l’equazione di una retta dati alcuni elementi
+- minimo · Determinare se due rette sono incidenti, parallele o perpendicolari
+- minimo · Calcolare la distanza fra due punti e la distanza punto-retta
+- minimo · Determinare punto medio di un segmento, baricentro di un triangolo, asse di un segmento, bisettrice di un angolo
+- minimo · Operare con i fasci di rette
+
+### Unità 2.2 · Parabola
+
+**Contenuti**
+
+- minimo · La parabola e la sua equazione
+- minimo · La posizione di una retta rispetto ad una parabola
+- minimo · Le rette tangenti ad una parabola
+- minimo · Come determinare l’equazione di una parabola
+- non minimo · I fasci di parabole
+
+**Abilità**
+
+- minimo · Tracciare il grafico di una parabola di data equazione
+- minimo · Determinare l’equazione di una parabola dati alcuni elementi
+- minimo · Stabilire la posizione reciproca di rette e parabole
+- minimo · Trovare le rette tangenti a una parabola
+- non minimo · Operare con i fasci di parabole
+- non minimo · Risolvere particolari equazioni e disequazioni mediante la rappresentazione grafica di archi di parabole
+
+### Unità 2.3 · Circonferenza
+
+**Contenuti**
+
+- minimo · La circonferenza e la sua equazione
+- minimo · Retta e circonferenza
+- minimo · Le rette tangenti
+- minimo · Determinare l’equazione di una circonferenza
+- minimo · La posizione di due circonferenze
+- non minimo · I fasci di circonferenze
+
+**Abilità**
+
+- minimo · Tracciare il grafico di una circonferenza di data equazione
+- minimo · Determinare l’equazione di una circonferenza dati alcuni elementi
+- minimo · Stabilire la posizione reciproca di rette e circonferenze
+- minimo · Operare con i fasci di circonferenze
+- non minimo · Risolvere particolari equazioni e disequazioni mediante la rappresentazione grafica di archi di circonferenze
+
+### Unità 2.4 · Ellisse e iperbole
+
+**Contenuti**
+
+- minimo · L’ellisse e l'iperbole e la loro equazione
+- minimo · Le posizioni di una retta rispetto all’ellisse ed all'iperbole
+- minimo · Come determinare l’equazione di un’ellisse o di un'iperbole
+- non minimo · L’ellisse e le trasformazioni geometriche
+- minimo · L’iperbole traslata ed equilatera
+
+**Abilità**
+
+- minimo · Tracciare il grafico di un’ellisse e di un’iperbole di data equazione
+- minimo · Determinare l’equazione di una ellisse e di un’iperbole dati alcuni elementi
+- minimo · Stabilire la posizione reciproca di retta ed ellisse, retta ed iperbole
+- minimo · Trovare le rette tangenti a un’ellisse e ad un’iperbole
+- non minimo · Determinare le equazioni di ellissi traslate ed iperboli equilatere e traslate
+- non minimo · Risolvere particolari equazioni e disequazioni mediante la rappresentazione grafica di archi di ellissi e di iperboli
+
+### Unità 2.5 · Coniche
+
+**Contenuti**
+
+- non minimo · Le sezioni coniche
+- non minimo · L’equazione generale di una conica
+- non minimo · La definizione di una conica mediante l’eccentricità
+- non minimo · Le disequazioni di secondo grado in due incognite
+- non minimo · Le coniche ed i problemi geometrici
+
+**Abilità**
+
+- non minimo · Studiare le coniche di equazione generica
+- non minimo · Determinare le equazioni di luoghi geometrici
+- non minimo · Determinare le soluzioni di sistemi parametrici con metodo grafico
+- non minimo · Risolvere particolari equazioni e disequazioni mediante la rappresentazione grafica di archi di coniche
+- non minimo · Risolvere problemi geometrici con l’utilizzo delle coniche
+
+### Unità 3.1 · Esponenziali e logaritmi
+
+**Contenuti**
+
+- minimo · Le potenze con esponente reale
+- minimo · La funzione esponenziale
+- minimo · Le equazioni esponenziali
+- minimo · Le disequazioni esponenziali
+- minimo · La definizione di logaritmo
+- minimo · Le proprietà dei logaritmi
+- minimo · La funzione logaritmica
+- minimo · Le equazioni logaritmiche
+- minimo · Le disequazioni logaritmiche
+- minimo · I logaritmi e le equazioni e disequazioni esponenziali
+
+**Abilità**
+
+- minimo · Applicare le proprietà delle potenze a esponente reale e le proprietà dei logaritmi
+- minimo · Rappresentare il grafico di funzioni esponenziali e logaritmiche
+- non minimo · Trasformare geometricamente il grafico di una funzione
+- minimo · Risolvere equazioni e disequazioni esponenziali
+- minimo · Risolvere equazioni e disequazioni logaritmiche
+
+### Unità 4.1 · Statistica
+
+**Contenuti**
+
+- non minimo · I dati statistici
+- non minimo · La rappresentazione grafica dei dati
+- minimo · Gli indici di posizione centrale
+- minimo · Gli indici di variabilità
+- non minimo · I rapporti statistici
+
+**Abilità**
+
+- non minimo · Analizzare, classificare e interpretare distribuzioni singole e doppie di frequenze
+- non minimo · Rappresentare graficamente dati statistici
+- minimo · Calcolare gli indici di posizione centrale di una serie di dati
+- minimo · Calcolare gli indici di variabilità di una distribuzione
+- non minimo · Calcolare i rapporti statistici fra due serie di dati

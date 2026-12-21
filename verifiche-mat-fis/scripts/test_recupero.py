@@ -12,8 +12,8 @@ import tabelle
 
 assert [recupero.proposta(n, 15) for n in (1, 2, 3, 5, 8)] == [(60, 2), (90, 2), (120, 2), (90, 1), (120, 1)]
 
-TESTA = "| " + " | ".join(["ID", "Consegna", "Obiettivo", "Sigla", "Livello", "Dipendenze", "Figura", "Supporti", "Comprensione", "Svolgimento", "Controllo"]) + " |\n|" + "---|" * 11 + "\n"
-riga = lambda i, testo, sigla: f"| {i} | {testo} | Obiettivo | {sigla} | 1 | — | — | — | 1 | 5 | — |"
+TESTA = "| " + " | ".join(["ID", "Consegna", "Obiettivo", "Sigla", "Livello", "Minimo", "Dipendenze", "Figura", "Supporti", "Comprensione", "Svolgimento", "Controllo"]) + " |\n|" + "---|" * 12 + "\n"
+riga = lambda i, testo, sigla: f"| {i} | {testo} | Obiettivo | {sigla} | 1 | no | — | — | — | 1 | 5 | — |"
 
 
 def scaletta_rec(c, v, durata, righe):

@@ -15,7 +15,7 @@ DESCR = ["Calcola la velocità finale con l'unità", "Scrive la legge di conserv
 
 def ev(i, es, mx, liv):
     return {"ID evidenza": f"E{i:02d}", "Esercizio": es, "Punto/gruppo": "intero", "Indicatore": "SVI",
-            "Sigla argomento": "retta_analitica", "Max": mx, "Descrizione evidenza": DESCR[i % len(DESCR)], "Nome completo argomento": "Retta", "Livello": liv}
+            "Sigla argomento": "retta_analitica", "Max": mx, "Descrizione evidenza": DESCR[i % len(DESCR)], "Nome completo argomento": "Retta", "Livello": liv, "Minimo": "sì"}
 
 # classe medio: L1 200 (solo 1A, ammesso), L2 650 (2A 250 = 38%), L3 150 (3A 60 = 40%)
 base = [ev(1, 1, 120, "1A"), ev(2, 1, 250, "2A"), ev(3, 1, 400, "2"), ev(4, 2, 80, "1A"), ev(5, 2, 60, "3A"), ev(6, 2, 90, "3")]

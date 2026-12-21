@@ -16,7 +16,7 @@ s = tempi.stima_punto(30, 3, 2, True, "medio")
 assert s == {"comprensione": 3, "svolgimento": 14, "controllo": 3}, s
 assert tempi.stima_punto(30, 3, 2, True, "basso")["svolgimento"] > s["svolgimento"] > tempi.stima_punto(30, 3, 2, True, "alto")["svolgimento"]
 
-TESTA = "| " + " | ".join(["ID", "Consegna", "Obiettivo", "Sigla", "Livello", "Dipendenze", "Figura", "Supporti", "Comprensione", "Svolgimento", "Controllo"]) + " |\n|" + "---|" * 11 + "\n"
+TESTA = "| " + " | ".join(["ID", "Consegna", "Obiettivo", "Sigla", "Livello", "Minimo", "Dipendenze", "Figura", "Supporti", "Comprensione", "Svolgimento", "Controllo"]) + " |\n|" + "---|" * 12 + "\n"
 
 
 def prova(minuti, durata, classe="medio", **meta):
@@ -27,7 +27,7 @@ def prova(minuti, durata, classe="medio", **meta):
             progetto.versione(c, "B", durata, "Palatino", riferimento="A", metadati=meta)
         brief.nuova(c)
         brief.imposta(c, {"livello_classe": classe})
-        riga = lambda i, m: f"| {i} | Scrivi la retta. | Retta | retta_analitica | 1 | — | — | — | {m[0]} | {m[1]} | {m[2]} |"
+        riga = lambda i, m: f"| {i} | Scrivi la retta. | Retta | retta_analitica | 1 | sì | — | — | — | {m[0]} | {m[1]} | {m[2]} |"
         testo = "# A\n\n" + TESTA + "\n".join(riga(i, m) for i, m in enumerate(minuti, 1)) + f"\n\nStima {sum(map(sum, minuti))} min. Disponibili {durata} min. Margine {durata - sum(map(sum, minuti))} min.\n"
         for v in ("A", "B") if meta else ("A",):
             cartelle.percorso(c, "scaletta", v).write_text(testo, encoding="utf-8")

@@ -105,7 +105,7 @@ def scaletta(config):
              "", testo, "", "Minuti per comprensione della consegna, svolgimento fino alla soluzione e controllo del risultato.",
              "Un solo schizzo al punto d. La lettura comune è inclusa in a.",
              "", "| " + " | ".join(scaletta_mod.COLONNE) + " |", "|" + "---|" * len(scaletta_mod.COLONNE),
-             "| 1 | Rette e punto medio | Situazione comune ai punti | retta_analitica | 3 | — | — | — | — | — | — |"]
+             "| 1 | Rette e punto medio | Situazione comune ai punti | retta_analitica | 3 | sì | — | — | — | — | — | — |"]
     stima = 0
     dipende = {"c": "1b", "d": "1c"}  # c usa il sistema di b, d usa I di c
     for punto, (tempi, livello, consegna, azioni) in zip("abcde", punti):
@@ -116,7 +116,7 @@ def scaletta(config):
             minuti[1] += 1 if config["classe"] == "basso" else -1
         stima += sum(minuti)
         figura = "schizzo" if punto == "d" else "—"
-        righe.append(f"| 1{punto} | {consegna} | {consegna.split('.')[0][:110]} | retta_analitica | {livello} | {dipende.get(punto, '—')} | {figura} | — | "
+        righe.append(f"| 1{punto} | {consegna} | {consegna.split('.')[0][:110]} | retta_analitica | {livello} | sì | {dipende.get(punto, '—')} | {figura} | — | "
                      f"{minuti[0] + minuti[1]} | {minuti[2] + minuti[3] + minuti[4]} | {minuti[5] or '—'} |")
     righe.extend(["", "La ridotta omette la seconda sostituzione.",
                   f"Stima {stima} min. Disponibili {durata} min. Margine {durata - stima} min.", ""])
@@ -146,7 +146,7 @@ def contenuti(config):
             prima = quote[livello] * progressivi[livello] // totali[livello]
             progressivi[livello] += peso
             massimo = quote[livello] * progressivi[livello] // totali[livello] - prima
-            valori = (eid, 1, punto, indicatore, SIGLA, massimo, descrizione, "Retta", livello, "")
+            valori = (eid, 1, punto, indicatore, SIGLA, massimo, descrizione, "Retta", livello, "", "sì")  # la verifica sulle rette è tutta su voci minime della 3ª
             registro.append(dict(zip(registro_evidenze.COLS, valori)))
             passaggio = f"{punto}.{indicatore}"
             svolgimenti[punto][passaggio] = svolgimento

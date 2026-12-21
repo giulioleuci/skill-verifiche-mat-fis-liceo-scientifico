@@ -53,8 +53,8 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 | Sottocomando | Effetto |
 |---|---|
 | `formatta` | Riscrive ogni scheda di `references/schede/` nella forma canonica. |
-| `verifica` | Exit 1 se una scheda viola lo schema (sigle duplicate o sconosciute, tetti non validi, più di 5 obiettivi minimi). |
-| `importa DOCX` | Riscrive `obiettivi_minimi` di ogni argomento dalle voci con asterisco del programma del dipartimento, secondo i codici `unita` della scheda. Bozza da rivedere con il docente. |
+| `verifica` | Exit 1 se una scheda viola lo schema (sigle duplicate, tetti non validi, voci del programma malformate, unità degli argomenti assenti dal programma). |
+| `importa DOCX` | Riscrive la sezione «Programma» di ogni scheda: tutti i contenuti e le abilità per unità, «minimo» le voci con asterisco; il laboratorio di fisica sta nell'unità `LAB`. Bozza da rivedere con il docente. |
 
 ### `brief.py`
 
@@ -238,7 +238,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_regole_didattiche.py` | Regole didattiche del registro: ID, verbi, similarità, tetti, soglia, vincoli per argomento. |
 | `test_scaletta.py` | Scaletta: tabella, livelli, sigle, dipendenze, tempi, argomenti del brief, scheletro. |
 | `test_brief.py` | Brief: definizione, foglio, validazione dei valori, decisioni pendenti, tabella delle decisioni. |
-| `test_schede.py` | Schede markdown: schema, forma canonica, sigle uniche, importazione degli obiettivi minimi. |
+| `test_schede.py` | Schede markdown: schema, forma canonica, sigle uniche, importazione del programma con minimi e non minimi. |
 | `test_regole.py` | `regole.md` valido, ID delle regole esistenti, nessuna frase lunga duplicata fra riferimenti, docs e README, `AGENTS.md` = `CLAUDE.md`. |
 | `test_glossario.py` | Lint dei sinonimi vietati su riferimenti, docs e README (`glossario.py`). |
 

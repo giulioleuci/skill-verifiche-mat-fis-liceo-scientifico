@@ -9,7 +9,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | `nuova-verifica` | generatore.md#1-contesto-e-parametri, criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti, supporti_prova.md, generatore.md#3-generazione, latex.md#compilazione | 5131 |
 | `versioni` | generatore.md#5-versioni-parallele, adattate.md#prove-adattate | 1366 |
 | `recupero` | generatore.md#6-recupero | 408 |
-| `prepara-registro` | registro_evidenze.md, registro_ods.md | 4705 |
+| `prepara-registro` | registro_evidenze.md, registro_ods.md | 4807 |
 | `genera-correttore` | correttore.md, soluzione.md | 1896 |
 | `rivedi-prova` | generatore.md#4-revisioni | 152 |
 | `preferenze` | progetto.md#preferenze | 311 |
@@ -25,7 +25,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | `chiudi-prova`, `report-classe` | statistiche.md#3-chiudi-prova-e-report-classe | 273 |
 | `banca-domande` | quiz_domande.md#5-banca-delle-domande | 394 |
 | `analisi-registro` | analisi_registro.md#1-privacy | 68 |
-| `recupero-personalizzato` | analisi_registro.md#4-recupero-personalizzato | 528 |
+| `recupero-personalizzato` | analisi_registro.md#4-recupero-personalizzato | 546 |
 | `compila` | latex.md#compilazione | 809 |
 | `aiuto` | generatore.md#sintesi-stampabile | 112 |
 
@@ -34,7 +34,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | File | Token |
 |---|---|
 | adattate.md | 794 |
-| analisi_registro.md | 1639 |
+| analisi_registro.md | 1657 |
 | calcoli.md | 1563 |
 | cartelle.md | 3395 |
 | correttore.md | 1225 |
@@ -43,7 +43,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | criteri_livelli.md | 2146 |
 | feedback_elaborati.md | 2068 |
 | figure.md | 1698 |
-| generatore.md | 3453 |
+| generatore.md | 3568 |
 | glossario.md | 623 |
 | griglia_valutazione.md | 3381 |
 | latex.md | 1278 |
@@ -52,9 +52,9 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | quiz_domande.md | 1850 |
 | quiz_esiti.md | 864 |
 | quiz_scansioni.md | 1099 |
-| registro_evidenze.md | 3366 |
-| registro_ods.md | 1339 |
-| regole.md | 5049 |
+| registro_evidenze.md | 3425 |
+| registro_ods.md | 1382 |
+| regole.md | 5270 |
 | rette_parametriche.md | 689 |
 | soluzione.md | 671 |
 | statistiche.md | 1424 |

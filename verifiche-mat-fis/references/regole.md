@@ -21,6 +21,7 @@ Fonte unica di valori e regole, letta dagli script con `regole.valori()` e `rego
  "effetto_nota": 0.5,
  "effetto_avviso": 0.8,
  "soglia_sufficienza": 600,
+ "minimi_min": 600,
  "tetto_esercizio": 400,
  "tetto_com_pct": 10,
  "similarita_max": 0.85,
@@ -202,6 +203,10 @@ Le evidenze di livello 1 e 2 (comprese `1A` e `2A`) sommano almeno `soglia_suffi
 ## REGOLA-ARG-01 · Tetti per argomento
 
 I tetti per argomento stanno nella sezione «Tetti per argomento» della scheda (`vincoli_argomento`: sigle, massimo, `per` ciascuna o insieme, `solo_con_altri`, `se_presenti`). Si applicano alle evidenze secondo la sigla, anche se distribuite in più esercizi, e solo se la prova comprende anche altri argomenti.
+
+## REGOLA-MIN-01 · Obiettivi minimi: almeno 600 su 1000
+
+Nel registro di una prova scritta le evidenze su obiettivi minimi (colonna Minimo = «sì») valgono almeno `minimi_min` punti su 1000, la soglia di sufficienza: chi svolge solo i minimi raggiunge il 6. «sì» vale solo per un'evidenza che verifica una voce «minimo» della sezione «Programma» della scheda, in un'unità dell'argomento; le altre hanno «no». Errore bloccante di `registro_evidenze.py check`. Non vale per recupero, griglie d'esame e laboratorio: il programma non indica minimi di laboratorio. Se la somma non basta, riassegna punti o aggiungi evidenze su voci minime; se l'argomento non ha voci minime, cambia argomento o rivedi la scheda con il docente. Nella scaletta la colonna Minimo prepara il controllo.
 
 ## REGOLA-COM-03 · Un aspetto COM una sola volta
 

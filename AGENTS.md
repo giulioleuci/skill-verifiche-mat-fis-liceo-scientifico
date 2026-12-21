@@ -51,7 +51,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `regole.md`: fonte unica dei valori (blocco JSON) e delle regole (sezioni con ID `REGOLA-<AREA>-NN`), modificata a mano. Gli altri riferimenti richiamano le regole per ID.
     - `latex.md`: preambolo canonico, convenzioni tipografiche e regole di compilazione.
     - `supporti_prova.md`: formule, costanti e formulari ammessi.
-    - `schede/`: schede tematiche per materia e classe. Un solo `.md` per scheda (`matematica_classe*.md`, `fisica_classe*.md`), unica fonte: argomenti con sigla come unico identificatore e `unita`, aspettative, criteri, tetti per argomento e `obiettivi_minimi` dal programma. `scripts/schede.py formatta` li riporta alla forma canonica.
+    - `schede/`: schede tematiche per materia e classe. Un solo `.md` per scheda (`matematica_classe*.md`, `fisica_classe*.md`), unica fonte: argomenti con sigla come unico identificatore e `unita`, aspettative, criteri, tetti per argomento e Programma (contenuti e abilità, minimi e non minimi, per unità). `scripts/schede.py formatta` li riporta alla forma canonica.
   - `assets/`: template LaTeX canonici:
     - `modello_verifica.tex`: layout della prova per lo studente (senza soluzioni né intestazioni di versione).
     - `correttore_template.tex`: layout del correttore docente (a colori, con riquadri evidenze).
@@ -67,10 +67,10 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `storico_dati.py`: storico dei dati usati per anno scolastico (`_storico/dati_usati.json`), controllo delle prove per assenti, tabella obiettivo → punto originale → punto derivato.
     - `riferimenti.py`: verifica link e ancore dei `.md`, limite di 4.000 token per file di riferimento e generazione di `references/indice.md`.
     - `tempi.py` e `references/tempi_standard.json`: stima dei minuti per profilo di classe, margine minimo, fattore di tempo delle versioni ridotte o adattate (anche `progetto.py tempi …`).
-    - `scaletta.py`: scaletta a tabella fissa (`ID | Consegna | Obiettivo | Sigla | Livello | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`): `verifica` (errori, avvisi) e `scheletro` delle evidenze (anche `progetto.py scaletta …`).
+    - `scaletta.py`: scaletta a tabella fissa (`ID | Consegna | Obiettivo | Sigla | Livello | Minimo | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`): `verifica` (errori, avvisi) e `scheletro` delle evidenze (anche `progetto.py scaletta …`).
     - `regole.py`: legge `regole.md` (`valori()`, `carica()`) e ne verifica ID e blocco dei valori.
     - `glossario.py`: lint dei sinonimi vietati nei riferimenti, nelle docs e nel README (exit 1).
-    - `schede.py`: lettura e schema delle schede `.md`, `verifica`, `formatta` e `importa DOCX` (obiettivi minimi: voci con asterisco del programma del dipartimento).
+    - `schede.py`: lettura e schema delle schede `.md`, `verifica`, `formatta` e `importa DOCX` (sezione Programma: tutti i contenuti e le abilità del programma del dipartimento, «minimo» se con asterisco; `con_minimi()` elenca gli argomenti con voci minime).
     - `registro_evidenze.py`: generazione, formattazione dark `#1C1C1C`, validazione (`check`) e aggiornamento (`update` con `--nota` per trasferimenti espliciti) del registro evidenze.
     - `correttore.py`: compone il correttore (e, su richiesta, lo svolgimento studenti) da registro approvato e `soluzione_<V>.json`.
     - `compila.py`: `prova` e `correttore`: compilazione locale con `latexmk`, controllo delle pagine e testo estratto in `controlli/`.

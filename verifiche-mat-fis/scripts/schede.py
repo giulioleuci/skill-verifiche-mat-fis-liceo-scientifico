@@ -3,10 +3,12 @@
 
 Uso: schede.py verifica             exit 1 se una scheda viola lo schema
      schede.py formatta             riscrive ogni scheda nella forma canonica (dopo modifiche a mano)
-     schede.py importa DOCX         riscrive `obiettivi_minimi` degli argomenti dal programma del dipartimento (voci con (*))
+     schede.py importa DOCX         riscrive la sezione «Programma» dal programma del dipartimento: tutti i contenuti e le abilità, con gli obiettivi minimi (*)
 Una scheda ha: titolo «Materia: classe N», paragrafo «Età indicativa: …», eventuali premesse, tabelle «Argomenti predefiniti» (e «Laboratorio»)
-con sigla, nome e unità del programma (codici come «2.1») da cui l'argomento prende gli obiettivi minimi, «Aspettative della classe»,
-«Criteri per contenuto», «Tetti per argomento» e «Obiettivi minimi». La sigla è l'unico identificatore di un argomento.
+con sigla, nome e unità del programma (codici come «2.1»; «LAB» per il laboratorio), «Aspettative della classe», «Criteri per contenuto»,
+«Tetti per argomento» e «Programma». La sigla è l'unico identificatore di un argomento.
+Programma: per unità `### Unità 2.1 · Titolo`, sotto **Contenuti** e **Abilità** voci `- minimo · testo` o `- non minimo · testo`.
+Il registro delle evidenze segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi (REGOLA-MIN-01).
 """
 import re
 import sys
@@ -14,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 SCHEDE = Path(__file__).resolve().parent.parent / "references" / "schede"
-CHIAVI_ARGOMENTO = {"sigla", "nome", "laboratorio", "unita", "obiettivi_minimi"}
+VOCE = re.compile(r"^- (minimo|non minimo) · (.+)$")
 INTRO = ("Età indicativa: {eta}. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), "
          "validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.")
 LAB = " Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri."
@@ -22,7 +24,9 @@ PROPOSTA = ("Proposta precompilata: il docente conferma, seleziona, rimuove, agg
             "le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.")
 TETTI = ("Controllati da `registro_evidenze.py check` ([REGOLA-ARG-01](../regole.md#regola-arg-01--tetti-per-argomento)); "
          "valgono se la prova comprende anche altri argomenti.")
-OBIETTIVI = "Dal programma del dipartimento (voci contrassegnate con asterisco); da rivedere con il docente."
+PROGRAMMA = ("Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = "
+             "obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi "
+             "([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).")
 VINCOLO = re.compile(r"^- (`[^`]+`(?:, `[^`]+`)*): al massimo (\d+) punti su 1000( ciascuna| in totale)?(, solo con altri argomenti)?"
                      r"(?:, solo se è presente almeno una fra (`[^`]+`(?:, `[^`]+`)*))?$")
 
@@ -64,7 +68,7 @@ def carica(path):
     if par[1:]:
         d["premessa"] = par[1:]
     arg_corpo, _, lab_corpo = sez.get("Argomenti predefiniti", "").partition("### Laboratorio")
-    d["argomenti"] = [{"sigla": r[0], "nome": r[1], **({"laboratorio": True} if lab else {}), "unita": [] if r[2] == "—" else _elenco(r[2]), "obiettivi_minimi": []}
+    d["argomenti"] = [{"sigla": r[0], "nome": r[1], **({"laboratorio": True} if lab else {}), "unita": [] if r[2] == "—" else _elenco(r[2])}
                       for lab, corpo in ((False, arg_corpo), (True, lab_corpo)) for r in _tabella(corpo)]
     for chiave in ("Aspettative della classe", "Criteri per contenuto"):
         c = chiave.split()[0].lower()
@@ -83,20 +87,12 @@ def carica(path):
                             **({"solo_con_altri": True} if v[4] else {}), **({"se_presenti": _elenco(v[5])} if v[5] else {})})
     if vincoli:
         d["vincoli_argomento"] = vincoli
-    per_sigla = {a["sigla"]: a for a in d["argomenti"]}
-    corrente = None
-    for riga in sez.get("Obiettivi minimi", "").splitlines():
-        if (a := re.match(r"- \*\*.+\*\* \(`([^`]+)`\)$", riga)):
-            corrente = per_sigla.get(a[1])
-            if corrente is None:
-                errori.append(f"{nome}: obiettivi minimi di una sigla sconosciuta {a[1]}")
-        elif riga.startswith("  - ") and corrente is not None:
-            corrente["obiettivi_minimi"].append(riga[4:])
     sigle = [a["sigla"] for a in d["argomenti"]]
     errori += [f"{nome}: sigla duplicata {s}" for s in {s for s in sigle if sigle.count(s) > 1}]
-    for a in d["argomenti"]:
-        if not 0 <= len(a["obiettivi_minimi"]) <= 5:
-            errori.append(f"{nome}: {a['sigla']}: obiettivi_minimi da 2 a 5 voci (0 se ancora da importare)")
+    d["programma"] = _programma(sez.get("Programma", ""), nome, errori)
+    codici = {u["unita"] for u in d["programma"]}
+    if codici:  # una scheda senza programma si legge ancora: `importa` lo riscrive
+        errori += [f"{nome}: {a['sigla']}: unità {u} assente dal programma" for a in d["argomenti"] for u in a["unita"] if u not in codici]
     for v in vincoli:
         errori += [f"{nome}: vincolo su sigla sconosciuta {s}" for s in [*v["sigle"], *v.get("se_presenti", [])] if s not in set(sigle)]
     if not d["aspettative"] or not d["criteri"]:
@@ -104,6 +100,34 @@ def carica(path):
     if errori:
         raise ValueError("\n".join(errori))
     return d
+
+
+def _programma(corpo, nome, errori):
+    """[{unita, titolo, voci: [{tipo, minimo, testo}]}] dalla sezione «Programma»."""
+    unita, tipo = [], None
+    for riga in corpo.splitlines():
+        if (u := re.match(r"### Unità (\S+) · (.+)$", riga)):
+            unita.append({"unita": u[1], "titolo": u[2], "voci": []})
+            tipo = None
+        elif riga in ("**Contenuti**", "**Abilità**"):
+            tipo = riga.strip("*").lower().replace("contenuti", "contenuto")
+        elif riga.startswith("- "):
+            v = VOCE.match(riga)
+            if not (v and unita and tipo):
+                errori.append(f"{nome}: voce del programma non valida: {riga[:70]}")
+            else:
+                unita[-1]["voci"].append({"tipo": tipo, "minimo": v[1] == "minimo", "testo": v[2]})
+    return unita
+
+
+def con_minimi():
+    """Sigle degli argomenti le cui unità hanno almeno una voce minima: gli unici su cui un'evidenza può dirsi «minimo»."""
+    r = set()
+    for f in sorted(SCHEDE.glob("*.md")):
+        d = carica(f)
+        con = {u["unita"] for u in d["programma"] if any(v["minimo"] for v in u["voci"])}
+        r |= {a["sigla"] for a in d["argomenti"] if con & set(a["unita"])}
+    return r
 
 
 def vincoli():
@@ -142,12 +166,14 @@ def markdown(d):
                   + (", solo con altri argomenti" if v.get("solo_con_altri") else "")
                   + (f", solo se è presente almeno una fra {', '.join(f'`{x}`' for x in v['se_presenti'])}" if v.get("se_presenti") else "")]
         o += [""]
-    minimi = [a for a in d["argomenti"] if a.get("obiettivi_minimi")]
-    if minimi:
-        o += ["## Obiettivi minimi", "", OBIETTIVI, ""]
-        for a in minimi:
-            o += [f"- **{a['nome']}** (`{a['sigla']}`)"] + [f"  - {v}" for v in a["obiettivi_minimi"]]
-        o += [""]
+    if d.get("programma"):
+        o += ["## Programma", "", PROGRAMMA, ""]
+        for u in d["programma"]:
+            o += [f"### Unità {u['unita']} · {u['titolo']}", ""]
+            for tipo, titolo in (("contenuto", "Contenuti"), ("abilità", "Abilità")):
+                voci_tipo = [v for v in u["voci"] if v["tipo"] == tipo]
+                if voci_tipo:
+                    o += [f"**{titolo}**", ""] + [f"- {'minimo' if v['minimo'] else 'non minimo'} · {v['testo']}" for v in voci_tipo] + [""]
     return "\n".join(o)
 
 
@@ -170,7 +196,10 @@ def verifica():
     sys.exit("\n".join(errori) if errori else 0)
 
 
-# ---------- importazione degli obiettivi minimi dal programma (.docx) ----------
+# ---------- importazione del programma del dipartimento (.docx) ----------
+
+ANNI = ["PRIMO", "SECONDO", "TERZO", "QUARTO", "QUINTO"]
+
 
 def _paragrafi(docx):
     x = zipfile.ZipFile(docx).read("word/document.xml").decode("utf-8")
@@ -181,48 +210,69 @@ def _paragrafi(docx):
             yield (st[1] if st else ""), re.sub(r"\s+", " ", t.replace("&amp;", "&").replace("&#8217;", "’")).strip()
 
 
+def _voce(t):
+    m = re.search(r"\s*\.?\s*\(\*\)$", t)
+    return (t[:m.start()].strip(), True) if m else (t.strip(), False)
+
+
 def programma(docx):
-    """{(materia, classe): {codice unità: [voci (*) con le abilità per prime]}}."""
-    r, chiave, unita, sezione = {}, None, None, "contenuti"
+    """{(materia, classe): {codice unità: {titolo, contenuti, abilità}}}, voci come (testo, minimo).
+    Il laboratorio di fisica (esperienze per anno ed esiti comuni) sta nell'unità LAB di ogni classe; nel programma non ha voci minime."""
+    r, chiave, unita, sezione, lab, anno = {}, None, None, "contenuti", False, None
+    esperienze, esiti = {}, []
     for stile, t in _paragrafi(docx):
         m = re.match(r"(Matematica|Fisica) (PRIMO|SECONDO|TERZO|QUARTO|QUINTO) ANNO", t) if stile.startswith("Heading") else None
-        u = re.match(r"Unità (\d+(?:\.[0-9A-Z]+)?)", t)
+        u = re.match(r"Unità (\d+(?:\.[0-9A-Z]+)?)\.?\s*[-–—.:]?\s*(.+)", t)
         if m:
-            chiave = (m[1], ["PRIMO", "SECONDO", "TERZO", "QUARTO", "QUINTO"].index(m[2]) + 1)
-            r[chiave], unita = {}, None
-        elif stile == "Heading1" and chiave:
-            chiave = unita = None
+            chiave, lab, unita = (m[1], ANNI.index(m[2]) + 1), False, None
+            r[chiave] = {}
+        elif stile.startswith("Heading") and t == "Fisica LABORATORIO":
+            chiave, unita, lab, sezione, anno = None, None, True, "attesa", None
+        elif stile == "Heading1" or (stile == "Heading2" and chiave):
+            chiave, unita, lab = None, None, False
+        elif lab:
+            if t == "Contenuti":
+                sezione = "contenuti"
+            elif t.startswith("Esiti formativi"):
+                sezione = "abilità"
+            elif sezione == "contenuti" and re.fullmatch(r"(Primo|Secondo|Terzo|Quarto|Quinto) anno", t):
+                anno = ANNI.index(t.split()[0].upper()) + 1
+                esperienze[anno] = []
+            elif sezione == "contenuti" and anno:
+                esperienze[anno].append(t)
+            elif sezione == "abilità":
+                esiti.append(t)
         elif chiave and u:
             unita, sezione = u[1], "contenuti"
-            r[chiave].setdefault(unita, {"contenuti": [], "abilità": []})
+            titolo = u[2].strip().capitalize() if u[2].isupper() else u[2].strip()
+            if unita in r[chiave]:  # codice ripetuto nel programma (fisica 5, 7.1): una sola unità con i due titoli
+                r[chiave][unita]["titolo"] += f" / {titolo}"
+            else:
+                r[chiave][unita] = {"titolo": titolo, "contenuti": [], "abilità": []}
         elif chiave and t.startswith("Esiti formativi"):
             sezione = "abilità"
         elif chiave and t == "Contenuti":
             sezione = "contenuti"
-        elif chiave and unita and t.endswith("(*)"):
-            r[chiave][unita][sezione].append(t[:-3].strip())
-    return {k: {u: v["abilità"] + v["contenuti"] for u, v in us.items()} for k, us in r.items()}
-
-
-def _radici(t):
-    return {w[:5] for w in re.findall(r"[a-zà-ù]{4,}", t.lower())}
+        elif chiave and unita:
+            r[chiave][unita][sezione].append(_voce(t))
+    for n, voci_anno in esperienze.items():
+        r[("Fisica", n)]["LAB"] = {"titolo": "Laboratorio", "contenuti": [(x, False) for x in voci_anno], "abilità": [(x, False) for x in esiti]}
+    return r
 
 
 def importa(docx):
-    """Ogni voce (*) di un'unità va all'argomento che la condivide con più parole del nome (a parità, a quello con meno voci)."""
+    """Riscrive «Programma» di ogni scheda con tutte le voci del programma; assegna LAB agli argomenti di laboratorio senza unità."""
     prog = programma(docx)
     for f in sorted(SCHEDE.glob("*.md")):
         d = carica(f)
         unita = prog.get((d["materia"], d["classe"]), {})
+        d["programma"] = [{"unita": u, "titolo": p["titolo"], "voci": [
+            {"tipo": tipo, "minimo": minimo, "testo": testo}
+            for tipo in ("contenuto", "abilità") for testo, minimo in p["contenuti" if tipo == "contenuto" else "abilità"]]}
+            for u, p in unita.items()]
         for a in d["argomenti"]:
-            a["obiettivi_minimi"] = []
-        for u, voci in unita.items():
-            args = [a for a in d["argomenti"] if u in a.get("unita", [])]
-            for v in voci if args else []:
-                best = max(args, key=lambda a: (len(_radici(v) & _radici(a["nome"] + " " + a["sigla"].replace("_", " "))), -len(a["obiettivi_minimi"])))
-                best["obiettivi_minimi"].append(v)
-        for a in d["argomenti"]:
-            a["obiettivi_minimi"] = a["obiettivi_minimi"][:5]
+            if a.get("laboratorio") and not a["unita"] and "LAB" in unita:
+                a["unita"] = ["LAB"]
         scrivi(d, f)
 
 

@@ -3,7 +3,7 @@
 
 Uso: scaletta.py verifica NN_NOME V     errori (exit 1) e avvisi: tabella, livelli, sigle, dipendenze, tempi, argomenti del brief
      scaletta.py scheletro NN_NOME V    scrive controlli/scheletro_<V>.json: un'evidenza candidata per punto, da completare (anche `progetto.py scaletta …`)
-Tabella: | ID | Consegna | Obiettivo | Sigla | Livello | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo |
+Tabella: | ID | Consegna | Obiettivo | Sigla | Livello | Minimo | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo |
 Una riga di esercizio senza tempi («—») introduce i suoi punti (1a, 1b…); ogni altra riga è un punto con tempi in minuti
 (Controllo facoltativo). Dipendenze: ID separati da virgola, «(dato)» se il risultato è fornito. Ultima riga: «Stima N min. Disponibili D min. Margine M min.»
 """
@@ -17,8 +17,9 @@ import cartelle
 import progetto
 import regole
 import registro_evidenze
+import schede
 
-COLONNE = ["ID", "Consegna", "Obiettivo", "Sigla", "Livello", "Dipendenze", "Figura", "Supporti", "Comprensione", "Svolgimento", "Controllo"]
+COLONNE = ["ID", "Consegna", "Obiettivo", "Sigla", "Livello", "Minimo", "Dipendenze", "Figura", "Supporti", "Comprensione", "Svolgimento", "Controllo"]
 VUOTO = "—"
 STIMA = re.compile(r"Stima (\d+) min\. Disponibili (\d+) min\. Margine (-?\d+) min\.")
 INDICATORE = [("ARG", r"spiega|giustifica|motiva|dimostra|discuti|argomenta|interpreta|confronta"),
@@ -73,6 +74,10 @@ def analizza(c, v):
             errori.append(f"{i_d}: livello {r['Livello']!r} non valido (1, 2 o 3, senza A)")
         if r["Sigla"] not in nomi:
             errori.append(f"{i_d}: sigla {r['Sigla']!r} non è una sigla delle schede né locale")
+        if r["Minimo"] not in registro_evidenze.SI_NO:
+            errori.append(f"{i_d}: Minimo è sì (il punto verifica un obiettivo minimo della scheda) o no")
+        elif r["Minimo"] == "sì" and r["Sigla"] in nomi and r["Sigla"] not in schede.con_minimi():
+            errori.append(f"{i_d}: l'argomento {r['Sigla']} non ha obiettivi minimi nella scheda: Minimo = no")
         if not r["Consegna"] or not r["Obiettivo"]:
             errori.append(f"{i_d}: consegna e obiettivo obbligatori")
         figli = any(x.startswith(i_d) and x != i_d for x in ids) and i_d.isdigit()
@@ -105,6 +110,10 @@ def analizza(c, v):
     quote = {n: round(100 * sum(p["minuti"] for p in punti if p["Livello"] == n) / totale, 1) if totale else 0 for n in "123"}
     if totale and not (20 <= quote["1"] <= 25 and 10 <= quote["3"] <= 20):
         avvisi.append(f"quote dei livelli sui minuti L1 {quote['1']}% L2 {quote['2']}% L3 {quote['3']}%: attese L1 20–25%, L3 10–20% (REGOLA-LIV-01)")
+    if totale:
+        minimi = round(100 * sum(p["minuti"] for p in punti if p["Minimo"] == "sì") / totale)
+        if minimi < 60:
+            avvisi.append(f"punti su obiettivi minimi: {minimi}% dei minuti; nel registro valgono almeno 600 punti su 1000 (REGOLA-MIN-01)")
     if cartelle.percorso(c, "brief").is_file():
         confermati = {s for s in re.findall(r"[a-z0-9_]+", str(brief.valori(c).get("argomenti", ""))) if s in nomi}
         errori += [f"argomento confermato {s} assente dalla scaletta" for s in sorted(confermati - {r["Sigla"] for r in righe})]
@@ -144,7 +153,7 @@ def scheletro(c, v):
         esercizio, punto = re.match(r"(\d+)(.*)", p["ID"]).groups()
         ind = next((i for i, rx in INDICATORE if re.search(rx, p["Consegna"] + " " + p["Obiettivo"], re.I)), "SVI")
         out.append({"ID evidenza": f"E{n:02d}", "Esercizio": int(esercizio), "Punto/gruppo": punto or "intero", "Indicatore": ind,
-                    "Sigla argomento": p["Sigla"], "Max": None, "Descrizione evidenza": p["Obiettivo"],
+                    "Sigla argomento": p["Sigla"], "Minimo": p["Minimo"], "Max": None, "Descrizione evidenza": p["Obiettivo"],
                     "Nome completo argomento": nomi[p["Sigla"]], "Livello": p["Livello"]})
     dst = cartelle.percorso(c, "controlli", crea=True) / f"scheletro_{v}.json"
     dst.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

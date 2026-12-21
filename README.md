@@ -81,7 +81,7 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 - Per i quiz approva l’anteprima del file ODS definitivo. Una modifica richiede nuova anteprima. I risultati di calcolo comuni richiedono `risultati_condivisi` esplicito.
 
 - **Approvazione prima del TeX.** La scaletta approvata precede la prova; il registro approvato precede il correttore. Le prove adattate hanno un'approvazione distinta, dopo la versione di base e le versioni parallele. Le approvazioni sono legate all'impronta del file: se il file cambia, serve una nuova conferma.
-- **Evidenze e punteggi.** Da 1 a 50 evidenze per versione, massimi interi positivi, somma esattamente 1000. Ogni evidenza ha un indicatore (ANA, SVI, ARG, COM), una sigla di argomento delle schede e un livello (`1`, `1A`, `2`, `2A`, `3`, `3A`). Regole in [docs/valutazione.md](docs/valutazione.md).
+- **Evidenze e punteggi.** Da 1 a 50 evidenze per versione, massimi interi positivi, somma esattamente 1000. Ogni evidenza ha un indicatore (ANA, SVI, ARG, COM), una sigla di argomento delle schede e un livello (`1`, `1A`, `2`, `2A`, `3`, `3A`); le evidenze su obiettivi minimi del programma (colonna `Minimo`) valgono almeno 600 punti. Regole in [docs/valutazione.md](docs/valutazione.md).
 - **Livello della classe.** Basso, medio o alto: sempre chiesto, mai presunto. Fissa le quote dei livelli cognitivi.
 - **Calcoli verificati.** Ogni numero di una traccia, di un correttore o di un quiz viene da uno script Python con controllo a due vie.
 - **Prove anonime.** Le prove degli studenti sono monocromatiche, senza soluzioni, versione o titolo. Colori e barre dei punteggi stanno solo nel correttore del docente.

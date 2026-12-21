@@ -70,108 +70,299 @@ Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinom
 | Congruenza dei triangoli | ANA / SVI / ARG / COM | Dà lo stesso peso ad ANA e SVI e meno peso ad ARG. Richiede i segni sul disegno in COM. |
 | Perpendicolari e parallele | SVI / ARG | La figura da sola non basta mai a dimostrare, come in tutta la geometria euclidea dimostrativa. |
 
-## Obiettivi minimi
+## Programma
 
-Dal programma del dipartimento (voci contrassegnate con asterisco); da rivedere con il docente.
+Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
 
-- **Monomi** (`monomi`)
-  - Sommare algebricamente i monomi
-  - Calcolare prodotti, potenze e quozienti di monomi
-  - Semplificare espressioni con operazioni e potenze di monomi
-  - Calcolare il M.C.D. e il m.c.m. fra monomi
-  - I monomi
-- **Polinomi** (`polinomi`)
-  - Sommare algebricamente i polinomi
-  - Eseguire addizione, sottrazione e moltiplicazione di polinomi
-  - Semplificare espressioni con operazioni e potenze di polinomi
-  - I polinomi
-  - Le operazioni e le espressioni con i polinomi
-- **Prodotti notevoli** (`prodotti_notevoli`)
-  - Applicare i prodotti notevoli
-  - Utilizzare il calcolo letterale per rappresentare e risolvere problemi
-  - I prodotti notevoli
-- **Funzioni numeriche** (`funzioni`)
-  - Disegnare il grafico di una funzione lineare, quadratica, di proporzionalità diretta e inversa
-  - Le funzioni numeriche (lineari, quadratiche, di proporzionalità diretta e inversa)
-- **Composizione e proprietà delle funzioni** (`funzioni_composizione`)
-  - Le funzioni
-- **Equazioni lineari** (`eq_lineari`)
-  - Stabilire se un valore è soluzione di un’equazione
-  - Applicare i princìpi di equivalenza delle equazioni
-  - Risolvere equazioni intere
-  - Utilizzare le equazioni per rappresentare e risolvere problemi
-  - Le equazioni
-- **Disequazioni lineari** (`diseq_lineari`)
-  - Applicare i princìpi di equivalenza delle disequazioni
-  - Risolvere disequazioni lineari e rappresentarne le soluzioni su una retta
-  - Risolvere sistemi di disequazioni
-  - Utilizzare le disequazioni per rappresentare e risolvere problemi
-  - Le disequazioni
-- **Divisione tra polinomi** (`div_polinomi`)
-  - Eseguire la divisione tra due polinomi
-  - Applicare la regola di Ruffini
-  - Applicare il teorema del resto
-  - Divisione tra due polinomi
-  - Teorema del resto
-- **Scomposizione dei polinomi** (`scomposizione`)
-  - Raccogliere a fattore comune
-  - Fattorizzare un polinomio
-  - Calcolare il M.C.D. e il m.c.m. fra polinomi
-  - La scomposizione in fattori dei polinomi
-  - M.C.D. ed m.c.m. tra polinomi
-- **Frazioni algebriche** (`frazioni_algebriche`)
-  - Determinare le condizioni di esistenza di una frazione algebrica
-  - Semplificare frazioni algebriche
-  - Eseguire operazioni e potenze con le frazioni algebriche
-  - Semplificare espressioni con le frazioni algebriche
-  - Le frazioni algebriche
-- **Equazioni fratte e letterali** (`eq_fratte_letterali`)
-  - Risolvere equazioni fratte
-  - Le equazioni lineari letterali e fratte
-- **Disequazioni fratte e sistemi** (`diseq_fratte`)
-  - Risolvere disequazioni fratte
-  - Risolvere sistemi di disequazioni
-  - Disequazioni prodotto e disequazioni risolubili con procedimento analogo
-- **Disequazioni letterali** (`diseq_letterali`)
-  - Utilizzare le disequazioni per rappresentare e risolvere problemi
-  - Disequazioni frazionarie
-- **Statistica descrittiva** (`stat_descrittiva`)
-  - Raccogliere, organizzare e rappresentare i dati
-  - I dati statistici, la loro organizzazione e la loro rappresentazione
-  - La frequenza e la frequenza relativa
-  - Gli indici di posizione centrale: media aritmetica, media ponderata, mediana e moda
-  - Gli indici di variabilità: campo di variazione, scarto semplice medio, deviazione standard
-- **Fondamenti di geometria euclidea** (`geom_fondamenti`)
-  - Eseguire operazioni tra segmenti e angoli
-  - Definizioni, postulati, teoremi, dimostrazioni
-  - I punti, le rette, i piani, lo spazio
-  - Le parti della retta e le poligonali
-  - Semipiani ed angoli
-- **Congruenza e misura** (`congruenza_misura`)
-  - Confrontare segmenti e angoli
-  - La congruenza ed i segmenti
-  - La congruenza e gli angoli
-  - Misure di segmenti ed angoli
-  - La congruenza delle figure
-- **Triangoli e congruenza** (`triangoli`)
-  - Riconoscere gli elementi di un triangolo e le relazioni tra di essi
-  - Applicare i criteri di congruenza dei triangoli
-  - I triangoli
-  - Criteri di congruenza per i triangoli
-- **Disuguaglianze nei triangoli e costruzioni** (`triangoli_complementi`)
-  - Utilizzare le proprietà dei triangoli isosceli ed equilateri
-  - Dimostrare teoremi sui triangoli
-- **Rette perpendicolari e parallele** (`perpendicolari_parallele`)
-  - Applicare i criteri di congruenza dei triangoli rettangoli
-  - Dimostrare teoremi sugli angoli dei poligoni
-  - Le rette perpendicolari
-  - Le rette parallele
-  - Criteri di parallelismo
-- **Quadrilateri** (`quadrilateri`)
-  - Applicare il teorema delle rette parallele e il suo inverso
-  - Dimostrare teoremi sui parallelogrammi e le loro proprietà
-  - Il parallelogramma
-  - Il rettangolo
-  - Il quadrato
-- **Fascio di rette parallele** (`talete_fascio`)
-  - Dimostrare teoremi su segmenti e angoli
+### Unità 1.1 · I numeri naturali e i numeri interi
+
+**Contenuti**
+
+- non minimo · Le leggi di monotonia nelle uguaglianze e nelle disuguaglianze
+
+**Abilità**
+
+- non minimo · Applicare le leggi di monotonia per ricavare una variabile numerica in una formula
+
+### Unità 1.2 · I numeri razionali e i numeri reali
+
+**Contenuti**
+
+- non minimo · Approssimazioni ed errori
+
+**Abilità**
+
+- non minimo · Calcolare e confrontare errori assoluti e percentuali
+
+### Unità 1.3 · Gli insiemi e la logica
+
+**Contenuti**
+
+- non minimo · Analogie e differenze nelle operazioni tra insiemi e tra proposizioni logiche
+
+**Abilità**
+
+- non minimo · Trasformare enunciati aperti in proposizioni mediante i quantificatori
+
+### Unità 1.4 · Le relazioni
+
+### Unità 2.1 · I monomi
+
+**Contenuti**
+
+- minimo · I monomi
+- minimo · Le operazioni e le espressioni con i monomi
+- minimo · M.C.D. e m.c.m. fra monomi
+
+**Abilità**
+
+- minimo · Sommare algebricamente i monomi
+- minimo · Calcolare prodotti, potenze e quozienti di monomi
+- minimo · Semplificare espressioni con operazioni e potenze di monomi
+- minimo · Calcolare il M.C.D. e il m.c.m. fra monomi
+
+### Unità 2.2 · I polinomi
+
+**Contenuti**
+
+- minimo · I polinomi
+- minimo · Le operazioni e le espressioni con i polinomi
+- minimo · I prodotti notevoli
+
+**Abilità**
+
+- minimo · Sommare algebricamente i polinomi
+- minimo · Eseguire addizione, sottrazione e moltiplicazione di polinomi
+- minimo · Semplificare espressioni con operazioni e potenze di polinomi
+- minimo · Applicare i prodotti notevoli
+- minimo · Utilizzare il calcolo letterale per rappresentare e risolvere problemi
+
+### Unità 3.1 · Le funzioni
+
+**Contenuti**
+
+- minimo · Le funzioni
+- non minimo · La composizione di funzioni
+- minimo · Le funzioni numeriche (lineari, quadratiche, di proporzionalità diretta e inversa)
+
+**Abilità**
+
+- non minimo · Rappresentare una funzione e stabilire se è iniettiva, suriettiva o biunivoca
+- minimo · Disegnare il grafico di una funzione lineare, quadratica, di proporzionalità diretta e inversa
+
+### Unità 3.2 · Equazioni di primo grado numeriche intere
+
+**Contenuti**
+
+- non minimo · Le identità
+- minimo · Le equazioni
+- minimo · Le equazioni equivalenti e i princìpi di equivalenza
+- minimo · Equazioni determinate, indeterminate, impossibili
+
+**Abilità**
+
+- non minimo · Stabilire se un’uguaglianza è un’identità
+- minimo · Stabilire se un valore è soluzione di un’equazione
+- minimo · Applicare i princìpi di equivalenza delle equazioni
+- minimo · Risolvere equazioni intere
+- minimo · Utilizzare le equazioni per rappresentare e risolvere problemi
+
+### Unità 3.3 · Le disequazioni di primo grado numeriche intere
+
+**Contenuti**
+
+- non minimo · Le disuguaglianze numeriche
+- minimo · Le disequazioni
+- minimo · Le disequazioni equivalenti e i princìpi di equivalenza
+- minimo · Disequazioni sempre verificate e disequazioni impossibili
+- minimo · I sistemi di disequazioni
+
+**Abilità**
+
+- minimo · Applicare i princìpi di equivalenza delle disequazioni
+- minimo · Risolvere disequazioni lineari e rappresentarne le soluzioni su una retta
+- minimo · Risolvere sistemi di disequazioni
+- minimo · Utilizzare le disequazioni per rappresentare e risolvere problemi
+
+### Unità 4.1 · Divisibilità tra polinomi
+
+**Contenuti**
+
+- minimo · Divisione tra due polinomi
+- minimo · Teorema del resto
+- minimo · Il teorema di Ruffini
+
+**Abilità**
+
+- minimo · Eseguire la divisione tra due polinomi
+- minimo · Applicare la regola di Ruffini
+- minimo · Applicare il teorema del resto
+
+### Unità 4.2 · La scomposizione dei polinomi
+
+**Contenuti**
+
+- minimo · La scomposizione in fattori dei polinomi
+- minimo · M.C.D. ed m.c.m. tra polinomi
+- minimo · Scomposizioni ed equazioni
+
+**Abilità**
+
+- minimo · Raccogliere a fattore comune
+- minimo · Fattorizzare un polinomio
+- minimo · Calcolare il M.C.D. e il m.c.m. fra polinomi
+
+### Unità 4.3 · Le frazioni algebriche
+
+**Contenuti**
+
+- minimo · Le frazioni algebriche
+- minimo · Le operazioni con le frazioni algebriche
+- minimo · Le condizioni di esistenza di una frazione algebrica
+
+**Abilità**
+
+- minimo · Determinare le condizioni di esistenza di una frazione algebrica
+- minimo · Semplificare frazioni algebriche
+- minimo · Eseguire operazioni e potenze con le frazioni algebriche
+- minimo · Semplificare espressioni con le frazioni algebriche
+
+### Unità 4.4 · Equazioni frazionarie e letterali
+
+**Contenuti**
+
+- minimo · Le equazioni lineari letterali e fratte
+- non minimo · Problemi che hanno come modello equazioni frazionarie e letterali
+
+**Abilità**
+
+- minimo · Risolvere equazioni fratte
+- non minimo · Risolvere equazioni letterali
+- non minimo · Utilizzare le equazioni per rappresentare e risolvere problemi
+
+### Unità 4.5 · Disequazioni frazionarie e letterali
+
+**Contenuti**
+
+- minimo · Disequazioni frazionarie
+- minimo · Disequazioni prodotto e disequazioni risolubili con procedimento analogo
+- non minimo · Sistemi di disequazioni contenenti disequazioni frazionarie o di grado superiore al primo
+- non minimo · Disequazioni letterali
+
+**Abilità**
+
+- minimo · Risolvere disequazioni fratte
+- minimo · Risolvere sistemi di disequazioni
+- minimo · Utilizzare le disequazioni per rappresentare e risolvere problemi
+
+### Unità 5.1 · Statistica
+
+**Contenuti**
+
+- minimo · I dati statistici, la loro organizzazione e la loro rappresentazione
+- minimo · La frequenza e la frequenza relativa
+- minimo · Gli indici di posizione centrale: media aritmetica, media ponderata, mediana e moda
+- minimo · Gli indici di variabilità: campo di variazione, scarto semplice medio, deviazione standard
+
+**Abilità**
+
+- minimo · Raccogliere, organizzare e rappresentare i dati
+- non minimo · Determinare frequenze assolute e relative
+- non minimo · Trasformare una frequenza relativa in percentuale
+- non minimo · Rappresentare graficamente una tabella di frequenze
+- non minimo · Calcolare gli indici di posizione centrale di una serie di dati
+- non minimo · Calcolare gli indici di variabilità di una serie di dati
+
+### Unità 6.1 · Piano euclideo
+
+**Contenuti**
+
+- minimo · Definizioni, postulati, teoremi, dimostrazioni
+- minimo · I punti, le rette, i piani, lo spazio
+- minimo · Le parti della retta e le poligonali
+- minimo · Semipiani ed angoli
+- minimo · Poligoni
+
+**Abilità**
+
+- minimo · Eseguire operazioni tra segmenti e angoli
+- non minimo · Eseguire costruzioni
+
+### Unità 6.2 · Dalla congruenza alla misura
+
+**Contenuti**
+
+- minimo · La congruenza ed i segmenti
+- minimo · La congruenza e gli angoli
+- minimo · Misure di segmenti ed angoli
+- minimo · La congruenza delle figure
+
+**Abilità**
+
+- minimo · Confrontare segmenti e angoli
+- non minimo · Eseguire costruzioni
+- minimo · Dimostrare teoremi su segmenti e angoli
+
+### Unità 6.3 · Congruenza dei triangoli
+
+**Contenuti**
+
+- minimo · I triangoli
+- minimo · Criteri di congruenza per i triangoli
+- non minimo · Disuguaglianze nei triangoli
+- non minimo · Costruzioni con riga e compasso
+
+**Abilità**
+
+- minimo · Riconoscere gli elementi di un triangolo e le relazioni tra di essi
+- minimo · Applicare i criteri di congruenza dei triangoli
+- minimo · Utilizzare le proprietà dei triangoli isosceli ed equilateri
+- minimo · Dimostrare teoremi sui triangoli
+
+### Unità 6.4 · Perpendicolari e parallele
+
+**Contenuti**
+
+- minimo · Le rette perpendicolari
+- minimo · Le rette parallele
+- minimo · Criteri di parallelismo
+- non minimo · Proprietà degli angoli nei poligoni
+- non minimo · Congruenza e triangoli rettangoli
+
+**Abilità**
+
+- minimo · Applicare i criteri di congruenza dei triangoli rettangoli
+- minimo · Dimostrare teoremi sugli angoli dei poligoni
+
+### Unità 6.5 · Quadrilateri
+
+**Contenuti**
+
+- minimo · Il parallelogramma
+- minimo · Il rettangolo
+- minimo · Il quadrato
+- minimo · Il rombo
+- minimo · Il trapezio
+- non minimo · Piccolo teorema di Talete
+
+**Abilità**
+
+- minimo · Applicare il teorema delle rette parallele e il suo inverso
+- minimo · Dimostrare teoremi sui parallelogrammi e le loro proprietà
+- non minimo · Dimostrare teoremi sui trapezi e utilizzare le proprietà del trapezio isoscele
+- non minimo · Dimostrare e applicare (*) il teorema del fascio di rette parallele
+
+### Unità 6.6 · Isometrie
+
+**Contenuti**
+
+- non minimo · Le isometrie nel piano cartesiano
+- non minimo · Traslazione
+- non minimo · Simmetrie
+- non minimo · Rotazioni
+- non minimo · La composizione di trasformazioni nel piano cartesiano
+
+**Abilità**
+
+- non minimo · Applicare le trasformazioni geometriche studiate a punti, rette e coniche, determinando coordinate ed equazioni degli elementi trasformati
+- non minimo · Determinare le equazioni di trasformazioni composte

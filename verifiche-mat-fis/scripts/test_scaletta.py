@@ -12,10 +12,10 @@ import scaletta
 
 TESTA = "| " + " | ".join(scaletta.COLONNE) + " |\n|" + "---|" * len(scaletta.COLONNE) + "\n"
 BUONA = [
-    "| 1 | Date $A$ e $B$. | Situazione comune | retta_analitica | 2 | — | — | — | — | — | — |",
-    "| 1a | Scrivi la retta $AB$. | Equazione della retta | retta_analitica | 1 | — | — | — | 2 | 6 | 1 |",
-    "| 1b | Calcola la distanza di $C$ da $AB$. | Distanza | distanza_punto_retta | 2 | 1a(dato) | — | formulario | 3 | 10 | — |",
-    "| 2 | Spiega perché il fascio non contiene $r$. | Spiegazione | fasci_rette | 3 | 1b(dato) | schizzo | — | 4 | 8 | 2 |",
+    "| 1 | Date $A$ e $B$. | Situazione comune | retta_analitica | 2 | sì | — | — | — | — | — | — |",
+    "| 1a | Scrivi la retta $AB$. | Equazione della retta | retta_analitica | 1 | sì | — | — | — | 2 | 6 | 1 |",
+    "| 1b | Calcola la distanza di $C$ da $AB$. | Distanza | distanza_punto_retta | 2 | sì | 1a(dato) | — | formulario | 3 | 10 | — |",
+    "| 2 | Spiega perché il fascio non contiene $r$. | Spiegazione | fasci_rette | 3 | no | 1b(dato) | schizzo | — | 4 | 8 | 2 |",
 ]
 STIMA = "\nStima {} min. Disponibili {} min. Margine {} min.\n"
 
@@ -37,15 +37,18 @@ assert not any("dipende" in a for a in r["avvisi"]), "il dato fornito toglie l'a
 assert any("1b" in a for a in prova([*BUONA[:2], BUONA[2].replace("1a(dato)", "1a"), BUONA[3]])["avvisi"]), "dipendenza senza dato"
 
 cattive = {
-    "livello": [BUONA[0], BUONA[1].replace("| 1 | — |", "| 4 | — |"), *BUONA[2:]],
+    "livello": [BUONA[0], BUONA[1].replace("| 1 | sì |", "| 4 | sì |"), *BUONA[2:]],
     "sigla": [*BUONA[:3], BUONA[3].replace("fasci_rette", "inventata")],
     "dipendenza": [BUONA[0], BUONA[1].replace("| — | — | — | 2 | 6 |", "| 2 | — | — | 2 | 6 |"), *BUONA[2:]],
     "tempo": [*BUONA[:1], BUONA[1].replace("| 2 | 6 |", "| 0 | 6 |"), *BUONA[2:]],
     "ID": [*BUONA[:3], BUONA[2]],
+    "minimo": [BUONA[0].replace("| 2 | sì |", "| 2 | forse |"), *BUONA[1:]],
+    "minimo senza voci minime": [BUONA[0].replace("retta_analitica | 2 | sì", "lab1_relazione | 2 | sì"), *BUONA[1:]],
 }
 for nome, righe in cattive.items():
     assert prova(righe)["errori"], nome
 assert any("stima" in e for e in prova(BUONA, (30, 40, 10))["errori"]), "stima diversa dalla somma"
+assert any("obiettivi minimi" in a for a in prova([r.replace("| sì |", "| no |") for r in BUONA])["avvisi"]), "pochi minuti su obiettivi minimi"
 assert any("sforamento" in e for e in prova(BUONA, (36, 30, -6), durata=30)["errori"]), "sforamento"
 assert any("argomento confermato fasci_circonferenze" in e for e in prova(BUONA, brief_argomenti="retta_analitica, fasci_circonferenze")["errori"])
 

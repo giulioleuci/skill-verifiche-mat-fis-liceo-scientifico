@@ -9,7 +9,7 @@ Rispondi in italiano. Ricava comando, contesto e fase dal punto e dal progetto. 
 
 ## Comandi
 
-Apri soltanto le sezioni della fase corrente. Per gli argomenti leggi la tabella della sola scheda di materia e anno in **references/schede/**. Usa la scheda di fisica per il laboratorio e le sole materie coinvolte per le prove miste. Leggi i criteri dei punti selezionati quando progetti o costruisci evidenze. Presenta gli argomenti come proposta modificabile, verifica quelli svolti nell'anno in corso e conserva le personalizzazioni nella singola prova. Per gli anni precedenti usa i contenuti disponibili salvo dubbi specifici.
+Apri soltanto le sezioni della fase corrente. Per gli argomenti leggi la tabella della sola scheda di materia e anno in **references/schede/**; la sezione Programma elenca tutti i contenuti e le abilità, con «minimo» e «non minimo»: nel registro le evidenze su obiettivi minimi (colonna Minimo) valgono almeno 600 su 1000. Usa la scheda di fisica per il laboratorio e le sole materie coinvolte per le prove miste. Leggi i criteri dei punti selezionati quando progetti o costruisci evidenze. Presenta gli argomenti come proposta modificabile, verifica quelli svolti nell'anno in corso e conserva le personalizzazioni nella singola prova. Per gli anni precedenti usa i contenuti disponibili salvo dubbi specifici.
 
 | Comando | Prima lettura e passaggi successivi |
 |---|---|

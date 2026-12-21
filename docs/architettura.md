@@ -43,7 +43,7 @@ esempi/                                     flussi di esempio (sezione 7)
 | `registro_evidenze.md`, `soluzione.md`, `correttore.md` | Evidenze e ODS, passaggi strutturati, composizione e consegna. |
 | `criteri_disciplinari.md` | Confini degli indicatori, criteri comuni per classi 1–5, livelli cognitivi 1/2/3 e accesso A, pesi orientativi, difficoltà del calcolo per anno, fisica, laboratorio. |
 | `griglia_valutazione.md` | Griglia ordinaria ANA/SVI/ARG/COM con cinque livelli e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista. |
-| `schede/` | Argomenti predefiniti per materia e anno, con ID e sigla stabile. L'elenco è una proposta, non attesta il programma svolto. |
+| `schede/` | Argomenti predefiniti per materia e anno, con sigla stabile, e programma completo (contenuti e abilità, minimi e non minimi). L'elenco è una proposta, non attesta il programma svolto. |
 | `supporti_prova.md` | Costanti, formule, formulari e mappe ammessi nelle prove; proposta numerata e conferma esplicita. |
 | `progetto.md` | `progetto.json`, versioni, approvazioni a impronta, stato, confronto fra registri, matrice di copertura. |
 | `cartelle.md` | Schema unico dei percorsi `NN_NOME`, radice, tabelle comando → cartella, privacy e uso dell'IA a scuola. |

@@ -45,13 +45,15 @@ GLOBALE, TRASVERSALE = "Intero elaborato", ("TRASVERSALE", "Competenze trasversa
 
 
 COLS = ["ID evidenza", "Esercizio", "Punto/gruppo", "Indicatore", "Sigla argomento", "Max",
-        "Descrizione evidenza", "Nome completo argomento", "Livello", "Note utente"]
+        "Descrizione evidenza", "Nome completo argomento", "Livello", "Note utente", "Minimo"]
 COLS_OLD = [c for c in COLS if c != "Livello"]  # registri precedenti ai livelli: leggibili, da aggiornare
+OPZIONALI = ("Livello", "Minimo")  # colonne assenti nei registri precedenti: leggibili, «Minimo» vale «no»
+SI_NO = ("sì", "no")
 # Ordine delle colonne nel foglio: ID, Descrizione, Esercizio, Indicatore, Sigla argomento e Max adiacenti in quest'ordine;
 # le percentuali seguono Max, poi Punto/gruppo e il resto.
 # COLS resta l'ordine dei campi del JSON; i fogli con l'ordine di COLS si leggono ancora.
 FOGLIO = ["ID evidenza", "Descrizione evidenza", "Esercizio", "Indicatore", "Sigla argomento", "Max",
-          "Punto/gruppo", "Nome completo argomento", "Livello", "Note utente"]
+          "Punto/gruppo", "Nome completo argomento", "Livello", "Minimo", "Note utente"]
 
 # Livello 1/2/3 di difficoltà dell'evidenza; "A" = di accesso (svolgibile anche da chi non completa la richiesta).
 LIVELLI = ("1", "1A", "2", "2A", "3", "3A")
@@ -99,19 +101,19 @@ def _intestazione(cols, has_pct, span):
 
 
 _HEADERS = [(pct, span, cols, _intestazione(cols, pct, span))
-            for base in (FOGLIO, COLS) for cols in (base, [c for c in base if c != "Livello"])
+            for base in (FOGLIO, COLS) for omessi in ((), ("Livello",), ("Minimo",), OPZIONALI) for cols in ([c for c in base if c not in omessi],)
             for pct in (True, False) for span in (4, 1)]
 
 
 def _foglio(header, righe, layout):
     """Foglio ODS del registro: tema scuro, descrizione unita su 4 celle (layout merged), percentuali dopo Max."""
     if layout == "merged":
-        larghezze = [12, 15, 15, 15, 15, 12, 12, 16, 8, 8, 8, 20, 20, 8, 18]
+        larghezze = [12, 15, 15, 15, 15, 12, 12, 16, 8, 8, 8, 20, 20, 8, 8, 18]
     else:
-        larghezze = [12, 20, 12, 12, 16, 8, 8, 8, 20, 20, 8, 18]
+        larghezze = [12, 20, 12, 12, 16, 8, 8, 8, 20, 20, 8, 8, 18]
     max_col, desc_col = header.index("Max") + 1, header.index("Descrizione evidenza") + 1
     span = 4 if layout == "merged" else 1
-    centrate = {"ID evidenza", "Esercizio", "Indicatore", "Max", "Livello", *PCT_COLS}
+    centrate = {"ID evidenza", "Esercizio", "Indicatore", "Max", "Livello", "Minimo", *PCT_COLS}
     f = tabelle.Foglio("Registro", [header, *righe], stile="scuro", blocca=(1, 0),
                        larghezze=dict(enumerate(larghezze, 1)),
                        centrate={i for i, h in enumerate(header, 1) if h in centrate},
@@ -147,6 +149,10 @@ def validate(rows, row_numbers=None, livelli=True, griglia=None, nomi=None):
             _error(number, column, "colonna sconosciuta")
         for column in COLS:
             if column == "Livello" and not livelli:
+                continue
+            if column == "Minimo":
+                if row.get(column, "no") not in SI_NO:
+                    _error(number, column, "ammessi sì o no (sì = verifica un obiettivo minimo della scheda)")
                 continue
             value = row.get(column, "" if column == "Note utente" else None)
             if column == "Livello":
@@ -184,7 +190,7 @@ def validate(rows, row_numbers=None, livelli=True, griglia=None, nomi=None):
             _error(number, "Sigla argomento", f"nome argomento già associato a {names[name]}")
         ids.add(eid)
         topics[tid], names[name] = name, tid
-        result.append({**row, "Note utente": row.get("Note utente", ""), "Livello": row.get("Livello")})
+        result.append({**row, "Note utente": row.get("Note utente", ""), "Livello": row.get("Livello"), "Minimo": row.get("Minimo", "no")})
     if sum(row["Max"] for row in result) != 1000:
         _error(1, "Max", "la somma deve essere 1000")
     for ind, massimo in ammessi.items():
@@ -384,6 +390,7 @@ def check(path, classe, griglia=None):
         for row in rows:
             totals[str(row[field])] += row["Max"]
         print(f"{field}: " + ", ".join(f"{key}={value}" for key, value in totals.items()))
+    print(f"Minimo: sì={sum(r['Max'] for r in rows if r['Minimo'] == 'sì')} (REGOLA-MIN-01: almeno {regole.valori()['minimi_min']})")
     verifica_regole(path, rows, classe)
     return rows
 

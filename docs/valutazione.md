@@ -10,6 +10,7 @@ Questo documento riassume le regole con cui la skill costruisce il **correttore*
 - Ogni evidenza ha **un solo indicatore** e **una sola sigla di argomento** (canonica o locale confermata). Un aspetto va a un solo indicatore, senza doppio conteggio.
 - ID consecutivi `E01`, `E02`… nell'ordine delle righe; dopo inserimenti, eliminazioni o riordini si rinumera e si conserva la mappa fra revisioni (`registri/derivazioni_<V>.json`).
 - Punti ottenuti = massimo × percentuale / 100. Percentuale aggregata = 100 × somma ottenuti / somma massimi, senza arrotondare prima di determinare il livello. I riepiloghi per esercizio, indicatore e argomento sono viste dello stesso totale e non si sommano.
+- **Obiettivi minimi.** Ogni evidenza ha `Minimo` = «sì» se verifica una voce «minimo» della sezione Programma della scheda, altrimenti «no». Le evidenze «sì» valgono almeno **600 punti su 1000** (soglia di sufficienza): [REGOLA-MIN-01](../verifiche-mat-fis/references/regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000). Non vale per recupero, griglie d'esame e laboratorio.
 - Evidenze complessive (`Intero elaborato`, sigla `TRASVERSALE`, nome «Competenze trasversali») in fondo al registro; COM complessiva solo dopo aver chiesto al docente.
 
 | Indicatore | Colore | Che cosa osserva |

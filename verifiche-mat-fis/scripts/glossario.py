@@ -27,7 +27,7 @@ QUIZ = re.compile(r"quiz|codice|QR|fascicolo|A3|foglio risposte|domand|`--varian
 def controlla(path):
     errori = []
     for n, riga in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
-        if "migra" in riga:  # descrive il vecchio nome dei campi migrati
+        if "migra" in riga or riga.startswith(("- minimo · ", "- non minimo · ")):  # vecchi nomi dei campi migrati; voci del programma del dipartimento
             continue
         for pat, canonico in VIETATI:
             if re.search(pat, riga, re.I) and not (canonico.startswith("versione (nei quiz") and (QUIZ.search(riga) or Path(path).name.startswith("quiz"))):

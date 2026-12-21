@@ -17,7 +17,7 @@ D = ["Calcola la velocità finale con l'unità", "Scrive la legge di conservazio
 
 def ev(i, es, mx, liv, ind="SVI", d=None, sigla="retta_analitica", nome="Retta"):
     return {"ID evidenza": f"E{i:02d}", "Esercizio": es, "Punto/gruppo": "intero", "Indicatore": ind, "Sigla argomento": sigla,
-            "Max": mx, "Descrizione evidenza": d or D[i - 1], "Nome completo argomento": nome, "Livello": liv}
+            "Max": mx, "Descrizione evidenza": d or D[i - 1], "Nome completo argomento": nome, "Livello": liv, "Minimo": "sì"}
 
 
 def regole(rows, contesto=None):
@@ -32,6 +32,12 @@ assert not [x for x in rd.controlla(buono) if x["severita"] == "errore"], rd.con
 assert ("REGOLA-EVI-02", "errore") in regole([*buono[:2], {**buono[2], "ID evidenza": "E04"}, *buono[3:]]), "ID con salto"
 assert ("REGOLA-EVI-03", "errore") in regole([{**buono[0], "Descrizione evidenza": "Comprende la legge adatta"}, *buono[1:]]), "verbo vietato"
 assert ("REGOLA-EVI-03", "avviso") in regole([{**buono[0], "Descrizione evidenza": "Ammira la legge adatta"}, *buono[1:]]), "verbo fuori catalogo"
+# REGOLA-MIN-01: almeno 600 punti su obiettivi minimi; «sì» solo su argomenti con voci minime; esenti le griglie d'esame
+poco = [{**r, "Minimo": "no"} if i < 5 else dict(r) for i, r in enumerate(buono)]  # restano 410 punti con «sì»
+assert ("REGOLA-MIN-01", "errore") in regole(poco), "minimi sotto 600"
+assert ("REGOLA-MIN-01", "errore") in regole([{**buono[0], "Sigla argomento": "lab1_relazione"}, *buono[1:]]), "sì su argomento senza minimi"
+assert not any(x["regola"] == "REGOLA-MIN-01" for x in rd.controlla([{**r, "Minimo": "no", "Indicatore": "IND"} for r in buono])), "griglia d'esame esente"
+
 simili = [dict(r) for r in buono]
 simili[2]["Descrizione evidenza"] = simili[0]["Descrizione evidenza"] + "."  # E01 ed E03 sono nell'esercizio 1
 assert ("REGOLA-EVI-04", "errore") in regole(simili), "evidenze quasi uguali"

@@ -2,7 +2,7 @@
 """Regole didattiche sul registro delle evidenze: ogni problema è {regola, severita, posizione, messaggio, correzione}.
 
 Errori (bloccano): ID consecutivi, verbi vietati, evidenze quasi uguali, tetto COM, tetto di un esercizio, soglia di sufficienza,
-tetti per argomento. Avvisi: verbo fuori catalogo, lunghezza, più di due azioni. Valori in references/regole.md (`valori()`).
+tetti per argomento, obiettivi minimi almeno 600. Avvisi: verbo fuori catalogo, lunghezza, più di due azioni. Valori in references/regole.md (`valori()`).
 `controlla(righe)` non conosce le quote dei livelli: stanno in registro_evidenze.livelli_problemi.
 """
 import difflib
@@ -145,6 +145,21 @@ def _argomenti(righe):
     return out
 
 
+def _minimi(righe, v):
+    """REGOLA-MIN-01: evidenze «Minimo = sì» su argomenti con voci minime e somma almeno `minimi_min`; esclusi laboratorio e griglie d'esame."""
+    if {r["Indicatore"] for r in righe} & {"IND", "DAT", "DOC", "ANL", "RAP"}:
+        return []
+    ammessi = schede.con_minimi()
+    minimi = [r for r in righe if r.get("Minimo") == "sì"]
+    out = [_p("REGOLA-MIN-01", "errore", r["ID evidenza"], f"Minimo = sì, ma l'argomento {r['Sigla argomento']} non ha obiettivi minimi nella scheda",
+              "Metti no, oppure usa un argomento con voci «minimo» nel Programma.") for r in minimi if r["Sigla argomento"] not in ammessi]
+    totale = sum(r["Max"] for r in minimi)
+    if totale < v["minimi_min"]:
+        out.append(_p("REGOLA-MIN-01", "errore", "registro", f"le evidenze su obiettivi minimi valgono {totale} punti (almeno {v['minimi_min']})",
+                      "Segna Minimo = sì le evidenze che verificano voci minime, riassegna punti o aggiungi evidenze su obiettivi minimi."))
+    return out
+
+
 def controlla(righe, recupero=False, contesto=None):
     """Problemi delle regole didattiche; per il recupero (NR/PR/R) solo quelle di stile.
     `contesto`: valori del brief (`com`, `calibrazione_soglia`); senza brief niente controlli che ne dipendono."""
@@ -152,5 +167,5 @@ def controlla(righe, recupero=False, contesto=None):
     righe = [dict(r) for r in righe]
     if recupero:
         return _stile(righe, v)
-    return (_stile(righe, v) + _pesi(righe, v) + _argomenti(righe) + _com(righe, contesto) + _sequenza(righe)
+    return (_stile(righe, v) + _pesi(righe, v) + _argomenti(righe) + _minimi(righe, v) + _com(righe, contesto) + _sequenza(righe)
             + (_soglia(righe) if contesto and contesto.get("calibrazione_soglia") == "si" else []))

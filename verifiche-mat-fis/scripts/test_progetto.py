@@ -163,7 +163,7 @@ with tempfile.TemporaryDirectory() as tmp:
     dst = cartelle.percorso(dest, "registro", "A")
     for r in righe:
         sigla = "locale" if r["ID evidenza"] == "E01" else "retta_param"
-        r.update({"Sigla argomento": sigla, "Nome completo argomento": nomi[sigla]})
+        r.update({"Sigla argomento": sigla, "Nome completo argomento": nomi[sigla], "Minimo": "no" if sigla == "locale" else "sì"})
     src.write_text(json.dumps(righe))
     registro_evidenze.write(src, dst, "medio")
     xlsx = cartelle.percorso(q, "domande")
