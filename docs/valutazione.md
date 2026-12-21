@@ -46,9 +46,11 @@ Due fasi distinte:
 
 | Livello | Significato |
 |---|---|
-| 1 | Punti semplici che ogni studente che ha studiato sa svolgere (applicazione di formule). |
-| 2 | Punti non sempre immediati; uno studente mediamente bravo le svolge per intero. |
-| 3 | Punti complessi, alla portata di circa il 30% di chi ha studiato. |
+| 1 | Problemi semplici in situazioni note (riuscita attesa 90%). |
+| 2 | Problemi complessi in situazioni note (riuscita attesa 80%). |
+| 3 | Problemi complessi in situazioni nuove (riuscita attesa 20%). |
+
+Le percentuali tarano le statistiche e non assegnano il livello. Tabella del livello di default per tipo di azione e regole sull'evidenza: [criteri](../verifiche-mat-fis/references/criteri_disciplinari.md#livelli-cognitivi-di-esercizi-e-punti).
 
 **Pesi per livello della classe** (bersagli sulla scaletta; sommando `N` e `NA` valgono anche per il registro):
 

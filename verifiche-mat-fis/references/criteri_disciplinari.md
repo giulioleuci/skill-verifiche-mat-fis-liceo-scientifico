@@ -63,16 +63,32 @@ Intervalli con parentesi e infiniti, limiti, derivate e integrali sono introdott
 
 Per i recuperi registra `--finalita recupero`. Usa la griglia NR/PR/R. Se il docente chiede il registro, mantieni 1–50 evidenze positive per 1000 punti. Ometti le quote ordinarie e gli obblighi di accesso. Il prefisso REC da solo non basta.
 
-Il livello è distinto dalla difficoltà del calcolo 0–4 e compare in due fasi diverse.
+Il livello cognitivo è distinto dalla difficoltà del calcolo 0–4 e compare in due fasi diverse.
 
 1. **Scaletta (nuova verifica o versione).** Ogni esercizio e ogni suo punto ha un livello generale `1`, `2` o `3`, **senza la A**, secondo la distribuzione per classe della tabella sotto.
-2. **Evidenze e correttore.** Ogni singola evidenza è classificata `1`, `1A`, `2`, `2A`, `3` o `3A` (colonna `Livello` del registro). Il livello dell'evidenza può essere diverso da quello del punto: dentro un esercizio convivono evidenze di difficoltà differenti. La `A` si aggiunge quando l'evidenza è di accesso.
+2. **Evidenze e correttore.** Ogni singola evidenza è classificata `1`, `1A`, `2`, `2A`, `3` o `3A` (colonna `Livello` del registro). Il livello dell'evidenza può essere diverso da quello del punto: dentro un esercizio convivono evidenze di livelli differenti. La `A` si aggiunge quando l'evidenza è di accesso.
 
-Livelli:
+Livelli, definiti qui e solo qui:
 
-- **1, base:** punti semplici che ogni studente che ha studiato sa svolgere, per esempio pura applicazione di formule. Discrimina chi ha studiato da chi no.
-- **2, intermedio:** punti non sempre immediati, per esempio in fisica ricavare formule inverse in esercizi standard. Uno studente mediamente bravo le svolge per intero; almeno l’80% di chi ha studiato.
-- **3, avanzato:** punti complessi, alla portata di circa il 30% di chi ha studiato. Discrimina i molto bravi dalla media.
+- **1:** risolvere problemi semplici in situazioni note. Riuscita attesa in media: 90%.
+- **2:** risolvere problemi complessi in situazioni note. Riuscita attesa in media: 80%.
+- **3:** risolvere problemi complessi in situazioni nuove. Riuscita attesa in media: 20%.
+
+Le percentuali sono un riferimento per la taratura (si confrontano con le [statistiche](statistiche.md)), non un criterio di assegnazione: il livello si assegna dal tipo di problema e di situazione.
+
+**Livello di default per tipo di azione** (punto di partenza da proporre; ogni eccezione si motiva al docente):
+
+| Tipo di azione | Livello | Eccezione |
+|---|---|---|
+| Applicazione diretta di una formula o di una procedura già vista | 1 | — |
+| Lettura di un dato da testo, grafico o tabella; conversione di unità | 1 | 2 se i dati vanno ricavati o combinati |
+| Sviluppo con più passaggi di un metodo noto (sistemi, formule inverse, composizione di più formule) | 2 | 1 se i passaggi sono pochi e guidati |
+| Impostazione del modello o scelta del metodo in un problema già visto | 2 | — |
+| Interpretazione o giustificazione di un risultato in una situazione nota | 2 | 3 se richiede collegare più concetti |
+| Scelta non guidata della strategia in una situazione non vista | 3 | — |
+| Collegamento fra più concetti, caso limite o atipico, dimostrazione | 3 | — |
+
+**Livello dell'evidenza.** Può essere qualsiasi: non è vincolato a ±1 rispetto al livello del punto della scaletta. Un'evidenza di accesso (`A`) può valere più dell'azione completa dello stesso punto. Il registro non ha una colonna «Motivo livello»: il motivo si mostra al docente in chat con la classificazione.
 
 **Accesso (`A`).** Vale per tutti e tre i livelli: `1A`, `2A`, `3A` sono l’azione di ingresso nella richiesta di quel livello, svolgibile anche da chi non riesce a completarla (scelta e scrittura della formula, impostazione della strategia, schema o equazione). Le evidenze non A dello stesso livello sono le azioni successive: sviluppo, calcolo, interpretazione, giustificazione. Un’evidenza è `A` quando:
 1. descrive **una sola azione** di accesso, con una traccia scritta autonoma;
