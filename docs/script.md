@@ -67,6 +67,10 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 
 Gli script non fanno mai domande interattive: le domande le pone l'agente, tutte insieme, dall'uscita di `verifica`.
 
+### `storico_dati.py`
+
+`registra`, `controlla` e `tabella` per il non riuso dei dati ([REGOLA-STO-01..03](../verifiche-mat-fis/references/regole.md)): `_storico/dati_usati.json` per anno scolastico (settembre–agosto), prova per assenti (`progetto.py versione --tipo assenti`) diversa per numeri e testo da ogni versione dell'anno, tabella obiettivo, punto originale e derivato in `controlli/derivazione_<V>.md`. Le versioni ridotte e adattate non entrano nello storico. `statistiche.py chiudi` registra le versioni; `calc_varianti.cerca_dati` accetta `escludi_numeri=storico_dati.dati_esclusi(c)`.
+
 ### `prova_lint.py`
 
 `prova_lint.py NN_NOME V [prova|correttore|svolgimento]` stampa in JSON i problemi del TeX (regola, severità, riga, correzione) ed esce con 1 se ci sono errori. `compila.py` lo esegue prima di compilare.
@@ -216,6 +220,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
 | `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazioni `migra --ods` e `migra --glossario`. |
+| `test_storico_dati.py` | Storico dei dati: anno scolastico, prove per assenti, versioni ridotte o adattate escluse. |
 | `test_tempi.py` | Tempi: stima per punto, margine minimo, fattore delle versioni ridotte o adattate. |
 | `test_prova_lint.py` | Lint TeX: notazioni per anno, virgola decimale, unità, prova anonima, soluzioni nei commenti. |
 | `test_regole_didattiche.py` | Regole didattiche del registro: ID, verbi, similarità, tetti, soglia, vincoli per argomento. |

@@ -16,13 +16,17 @@ def pulito(valore, den_max=10, decimali=2):
     return f.denominator <= den_max or abs(float(valore) - round(float(valore), decimali)) < 1e-9
 
 
-def cerca_dati(genera, vincolo, quanti=1, seed=0, tentativi=20000, esclusi=()):
-    """Primi `quanti` insiemi di dati distinti prodotti da genera(rng) che soddisfano vincolo(dati); `esclusi`: dati della versione originale.
+def _usa(d, numeri):
+    return bool(numeri) and any(isinstance(x, (int, float, Fraction)) and abs(x) not in (0, 1, 2) and float(x) in numeri for x in d.values())
+
+
+def cerca_dati(genera, vincolo, quanti=1, seed=0, tentativi=20000, esclusi=(), escludi_numeri=()):
+    """Primi `quanti` insiemi di dati distinti prodotti da genera(rng) che soddisfano vincolo(dati); `esclusi`: dati della versione originale; `escludi_numeri`: numeri già usati nell'anno (storico_dati.dati_esclusi), banali 0, ±1, 2 ammessi.
     Deterministico: stesso seed, stessi dati. Solleva ErroreCalcolo se la ricerca fallisce."""
     rng, trovati = random.Random(seed), []
     for _ in range(tentativi):
         d = genera(rng)
-        if d not in trovati and d not in esclusi and vincolo(d):
+        if d not in trovati and d not in esclusi and not _usa(d, escludi_numeri) and vincolo(d):
             trovati.append(d)
             if len(trovati) == quanti:
                 return trovati

@@ -74,6 +74,8 @@ def valida(data):
             raise ValueError(f'versione {name}: le approvazioni stanno in approvazioni.json: usa cartelle.py migra --approvazioni')
         if version.get("finalita", "ordinaria") not in ("ordinaria", "recupero"):
             raise ValueError(f"{name}: finalità non valida")
+        if version.get('tipo', 'parallela') not in ('parallela', 'assenti', 'ridotta', 'adattata'):
+            raise ValueError(f'versione {name}: tipo non valido')
         for campo in ('fattore_tempo', 'tempo_osservato_minuti'):
             if campo in version and (isinstance(version[campo], bool) or not isinstance(version[campo], (int, float)) or version[campo] <= 0):
                 raise ValueError(f'versione {name}: {campo} deve essere un numero positivo')
@@ -493,6 +495,7 @@ def main():
     approve.add_argument("--conferma", help="parole con cui il docente ha approvato")
     approve.add_argument("--delega", help="parole con cui il docente ha delegato questa approvazione")
     add.add_argument("--finalita", choices=["ordinaria", "recupero"])
+    add.add_argument("--tipo", choices=["parallela", "assenti", "ridotta", "adattata"], help="versione + aggettivo")
     add.add_argument("--fattore-tempo", type=float, help="moltiplicatore dei minuti per le versioni ridotte o adattate (chiesto al docente)")
     add.add_argument("--tempo-osservato", type=int, help="minuti realmente impiegati dallo studente medio")
     tempi_parser = commands.add_parser("tempi")
@@ -545,7 +548,7 @@ def main():
             result = stato(args.cartella)
         elif args.command == 'versione':
             result = versione(args.cartella, args.id, args.durata, args.font, args.base, args.fase,
-                              {k: x for k, x in (("finalita", args.finalita), ("fattore_tempo", args.fattore_tempo), ("tempo_osservato_minuti", args.tempo_osservato)) if x})
+                              {k: x for k, x in (("finalita", args.finalita), ("tipo", args.tipo), ("fattore_tempo", args.fattore_tempo), ("tempo_osservato_minuti", args.tempo_osservato)) if x})
         elif args.command == "traccia":
             result = traccia(args.cartella, args.versione, args.tipografia)
         elif args.command == "preferenze":

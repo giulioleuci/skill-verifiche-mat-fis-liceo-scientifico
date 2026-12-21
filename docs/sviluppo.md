@@ -29,6 +29,7 @@ python3 verifiche-mat-fis/scripts/test_scaletta.py
 python3 verifiche-mat-fis/scripts/test_regole_didattiche.py
 python3 verifiche-mat-fis/scripts/test_prova_lint.py
 python3 verifiche-mat-fis/scripts/test_tempi.py
+python3 verifiche-mat-fis/scripts/test_storico_dati.py
 ```
 Cosa verifica ciascuno: [script.md §Test](script.md#test). I test usano alunni fittizi.
 

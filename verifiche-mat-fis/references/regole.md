@@ -18,6 +18,18 @@ Per ogni esercizio, per ogni livello N presente c'è almeno un'evidenza `NA`; pe
 
 Ogni registro ha da 1 a 50 evidenze positive con massimi interi positivi e somma esattamente 1000.
 
+## REGOLA-STO-01 · Dati non riusati nelle prove per assenti
+
+La prova per assenti non ha numeri non banali (esclusi 0, ±1 e 2) in comune con alcuna versione somministrata nell'anno scolastico, compresa quella originale: blocca. Lo storico `_storico/dati_usati.json` non è pluriennale e non contiene le versioni ridotte o adattate.
+
+## REGOLA-STO-02 · Testo diverso nelle prove per assenti
+
+Il testo della prova per assenti ha similarità fra trigrammi di parole sotto `similarita_testo_assenti` rispetto a ogni versione dell'anno, così che non si riconoscano la stessa sequenza di punti o lo stesso contesto: blocca.
+
+## REGOLA-STO-03 · Riuso di dati in altre prove
+
+Per le altre prove, numeri o testo molto simili a una prova di un'altra cartella dello stesso anno (`similarita_testo`) sono un avviso.
+
 ## REGOLA-TEM-01 · Margine minimo
 
 La stima del tempo di uno studente medio, sommata con Python, lascia un margine sulla durata: almeno 20% per la classe di livello basso, 15% per la media e 10% per la alta (`margine_minimo_pct`). Sotto soglia blocca. I minuti per tipo di azione partono da `tempi_standard.json`.

@@ -194,6 +194,10 @@ def chiudi(c):
         print("matplotlib mancante: grafico non prodotto (pip install matplotlib)", file=sys.stderr)
     p = c / "progetto.json"
     if p.exists():
+        import storico_dati
+        for v in json.loads(p.read_text(encoding="utf-8")).get("versioni", {}):
+            if cartelle.percorso(c, "prova", v).is_file():
+                storico_dati.registra(c, v)  # dati usati nell'anno: per non riusarli nelle prove per assenti
         d = json.loads(p.read_text(encoding="utf-8"))
         d["fase"] = "chiusa"
         for v in (d.get("versioni") or {}).values():  # elenco e stato mostrano la fase delle versioni (fase non entra nelle approvazioni)
