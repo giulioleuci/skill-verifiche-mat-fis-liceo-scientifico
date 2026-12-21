@@ -96,6 +96,15 @@ def struttura(soluzione, righe):
         punti = {p.strip() for p in r["Punto/gruppo"].split(",")}
         if numero not in esercizi or punti - esercizi[numero]["punti"].keys():
             raise ValueError(f"{r['ID evidenza']}: esercizio o punto del registro assente dalla soluzione.")
+    ordine = [r["ID evidenza"] for r in righe]
+    for id_, c in evidenze.items():
+        if c.get("metodi", 1) > 1 and not c.get("alternative"):
+            raise ValueError(f"{id_}: più metodi validi, `alternative` obbligatorie (REGOLA-COR-01).")
+        if c.get("alternative") and not c.get("verifica_alternative"):
+            raise ValueError(f"{id_}: indica in `verifica_alternative` la chiave di risultati.json del controllo a due vie (REGOLA-COR-01).")
+        for d in c.get("dipende_da", []):
+            if d.get("evidenza") not in ordine[:ordine.index(id_)] or not str(d.get("regola", "")).strip():
+                raise ValueError(f"{id_}: `dipende_da` indica un'evidenza precedente e la regola di errore trascinato (REGOLA-COR-02).")
     return passaggi, {"punti": elenco, "passaggi": list(passaggi),
                        "copertura_evidenze": {id_: e["passaggi"] for id_, e in evidenze.items()}}
 
@@ -152,6 +161,9 @@ def corpo_docente(soluzione, righe, passaggi, indicatori, livelli):
                     raise ValueError(f"{id_}: descrittori obbligatori per non raggiunto, base e avanzato.")
                 yield macro("livelli", *descrittori)
             criteri = list(contenuto.get("criteri", []))
+            criteri += ["Metodo alternativo valido. " + a for a in contenuto.get("alternative", [])]
+            criteri += [f"Errore trascinato da {d['evidenza']}. {d['regola']}" for d in contenuto.get("dipende_da", [])]
+            criteri += ["Errore tipico. " + e for e in contenuto.get("errori_tipici", [])]
             if r["Note utente"]:
                 criteri.append("Nota del docente. " + testo_registro(r["Note utente"]))
             if criteri:
@@ -193,6 +205,9 @@ def genera(cartella, versione, svolgimento, livelli, classe=None):
         sorgenti["svolgimento"] = documento("svolgimento_studenti_template.tex", soluzione,
                                             corpo_studenti(soluzione["esercizi"]))
     risultati = calc_risultati.Risultati.leggi_versione(cartella, versione)
+    for id_, c in soluzione["evidenze"].items():
+        if c.get("verifica_alternative") and c["verifica_alternative"] not in risultati.d:
+            raise ValueError(f"{id_}: la chiave {c['verifica_alternative']!r} di `verifica_alternative` manca da risultati.json: esegui il controllo a due vie.")
     destinazioni = {}
     for ruolo, sorgente in sorgenti.items():
         testo, mancanti, _ = calc_risultati.applica(sorgente, risultati)

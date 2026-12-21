@@ -221,6 +221,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_quiz.py` | Generazione, compilazione PDF, lettura e correzione dei quiz; controlla i punteggi. |
 | `test_correzione.py` | Conversione totale → voto. |
 | `test_statistiche.py` | Cartelle, statistiche, importazione, banca e domande, migrazione. |
+| `test_correttore.py` | Soluzione del correttore: alternative verificate, dipendenze, errori tipici. |
 | `test_recupero.py` | Recupero per gruppi: foglio, gruppi, durata, esercizi comuni, esiti. |
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |

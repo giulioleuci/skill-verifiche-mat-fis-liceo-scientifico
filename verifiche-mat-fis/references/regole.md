@@ -38,6 +38,22 @@ Tre tipologie: relazione su dati forniti, relazione su dati misurati, relazione 
 
 Le sigle `lab*` delle schede si collegano alle voci così: `lab*_strumenti_*`, `lab*_misure_*`, `lab*_calibro_*` e le esperienze alimentano DOC (apparato, presa dati); `lab*_propagazione_*`, `lab*_analisi_*`, `lab*_errori_*` e `lab*_compatibilita*` ANL; `lab*_tabelle_grafici`, `lab*_grafici_*` RAP; `lab*_relazione` ARG e COM. Il docente può cambiare il collegamento nel brief.
 
+## REGOLA-COR-01 · Metodi alternativi verificati
+
+Per ogni evidenza con più metodi validi (`metodi` > 1) la soluzione ha `alternative` non vuote e `verifica_alternative`, la chiave di `risultati.json` con il controllo a due vie del risultato; `correttore.py` rifiuta la composizione senza.
+
+## REGOLA-COR-02 · Dipendenze ed errore trascinato
+
+`dipende_da` elenca le evidenze precedenti da cui l'evidenza eredita l'errore, ciascuna con la regola di errore trascinato (cosa si accetta se il dato di partenza è sbagliato ma il procedimento coerente).
+
+## REGOLA-COR-03 · Livelli osservabili e errori tipici facoltativi
+
+I livelli osservabili sono esclusi di default e si includono solo su richiesta del docente (`--livelli`). Gli `errori_tipici` sono facoltativi: nessuna evidenza ne richiede almeno uno.
+
+## REGOLA-COR-04 · Nessuna pagina di istruzioni
+
+Il correttore non contiene pagine di istruzioni per colleghi: solo legenda, registro, evidenze e criteri.
+
 ## REGOLA-QUI-01 · «Nessuna delle precedenti» e «tutte le precedenti»
 
 Ammesse in base alla domanda, solo come ultima alternativa fissa (colonna `Alternative fisse`): con l'ordine mescolato perdono senso, e `domande_foglio.py check` lo segnala.

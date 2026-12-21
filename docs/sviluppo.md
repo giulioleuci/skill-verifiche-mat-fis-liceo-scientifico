@@ -32,6 +32,7 @@ python3 verifiche-mat-fis/scripts/test_tempi.py
 python3 verifiche-mat-fis/scripts/test_storico_dati.py
 python3 verifiche-mat-fis/scripts/test_privacy.py
 python3 verifiche-mat-fis/scripts/test_recupero.py
+python3 verifiche-mat-fis/scripts/test_correttore.py
 ```
 Cosa verifica ciascuno: [script.md §Test](script.md#test). I test usano alunni fittizi.
 

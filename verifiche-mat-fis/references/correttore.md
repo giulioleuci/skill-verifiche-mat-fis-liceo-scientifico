@@ -26,7 +26,7 @@ Controlla PDF e testi estratti. Collega i file, indica totali per indicatore e s
 - Testo, contesto e argomenti del docente acquisiti; tutti i punti risolti e calcoli ripetibili conservati.
 - Da 1 a 50 evidenze per versione, campi validi, ID consecutivi e mappa delle revisioni, un indicatore e una sigla argomento per evidenza, massimi interi positivi e totale 1000.
 - Nessuna duplicazione; riepiloghi per esercizio, indicatore e argomento coerenti; punti forniti o eliminati escluse dalle scelte autonome valutate.
-- Livelli specifici, azioni in terza persona, errore trascinato e alternative pertinenti applicati.
+- Livelli specifici (solo se richiesti, [REGOLA-COR-03](regole.md#regola-cor-03--livelli-osservabili-e-errori-tipici-facoltativi)), azioni in terza persona, errore trascinato ([COR-02](regole.md#regola-cor-02--dipendenze-ed-errore-trascinato)) e alternative verificate a due vie ([COR-01](regole.md#regola-cor-01--metodi-alternativi-verificati)) applicati. Nessuna pagina di istruzioni ([COR-04](regole.md#regola-cor-04--nessuna-pagina-di-istruzioni)).
 - Se c’è lo svolgimento: matrice di copertura allineata a richieste, evidenze e passaggi; nessuna valutazione o spiegazione mancante.
 - Registro della revisione approvata riletto e controllato, note conservate, derivati riallineati e approvazioni distinte rispettate.
 - Documenti conformi ai vincoli LaTeX del §8 e di [latex](latex.md), prosa rivista secondo SKILL.md, compilazione e PDF controllati oppure limite dichiarato.
