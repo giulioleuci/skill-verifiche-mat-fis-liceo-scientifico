@@ -18,9 +18,37 @@ Per ogni esercizio, per ogni livello N presente c'è almeno un'evidenza `NA`; pe
 
 Ogni registro ha da 1 a 50 evidenze positive con massimi interi positivi e somma esattamente 1000.
 
+## REGOLA-EVI-02 · ID consecutivi
+
+Gli ID delle evidenze sono `E01`, `E02`… consecutivi, nell'ordine delle righe del registro, senza salti. Eliminare o aggiungere un'evidenza rinumera quelle successive solo con `update`.
+
+## REGOLA-EVI-03 · Verbi non osservabili
+
+Una descrizione comincia con un verbo alla terza persona singolare che dice ciò che lo studente scrive, calcola, rappresenta o giustifica. I verbi che indicano uno stato interno (vedi `verbi_vietati` in `regole.json`, per esempio «Riconosce» e «Individua») bloccano. Un verbo fuori dal catalogo `verbi_osservabili` è un avviso.
+
+## REGOLA-EVI-04 · Evidenze quasi uguali
+
+Due evidenze dello stesso esercizio con descrizioni simili oltre `similarita_max` (rapporto fra testi) contano due volte la stessa azione: blocca. Unisci le evidenze o distingui l'azione.
+
+## REGOLA-EVI-05 · Lunghezza e azioni
+
+Una descrizione non supera `lunghezza_max` caratteri e contiene al massimo `azioni_max` azioni (verbi del catalogo). Il controllo avvisa, non blocca.
+
+## REGOLA-PES-01 · Tetto di un esercizio
+
+Con almeno tre esercizi, un esercizio vale al massimo il 40% dei punti (`tetto_esercizio` su 1000), escluse le evidenze `Intero elaborato`.
+
+## REGOLA-PES-02 · Soglia di sufficienza
+
+Le evidenze di livello 1 e 2 (comprese `1A` e `2A`) sommano almeno `soglia_sufficienza` punti su 1000. Il controllo protegge da quote modificate.
+
+## REGOLA-ARG-01 · Tetti per argomento
+
+I tetti per argomento stanno nello YAML della scheda (`vincoli_argomento`: sigle, massimo, `per` ciascuna o insieme, `solo_con_altri`, `se_presenti`). Si applicano alle evidenze secondo la sigla, anche se distribuite in più esercizi, e solo se la prova comprende anche altri argomenti.
+
 ## REGOLA-COM-01 · Tetto COM per esercizio
 
-Per ogni esercizio o argomento senza grafici e tabelle, COM non supera il 10% del relativo totale, salvo brainstorming e accordo esplicito con il docente.
+Per ogni esercizio, COM non supera il 10% del totale dell'esercizio (`tetto_com_pct`). «Senza grafici e tabelle» vale solo per i grafici e le tabelle costruiti dallo studente: se una COM dell'esercizio li descrive (grafico, tabella, schizzo, disegno, figura) il tetto non si applica; figure e tabelle date dal testo non contano. Deroghe solo per accordo esplicito con il docente.
 
 ## REGOLA-COM-02 · COM con grafici
 

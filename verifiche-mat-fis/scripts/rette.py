@@ -73,7 +73,7 @@ def esercizio(dati, contesto, ridotta):
     ]
     if not ridotta:
         punti.append(((1, 1, 1, 0, 1, 1), "1", f"Verifica se il punto $U$ di coordinate {tex(u)} appartiene a $s$.",
-                      [("SVI", 1, "Verifica per sostituzione l’appartenenza di U a s.", r"Con l’ascissa di $U$ si ottiene \ris{e.verifica}; è la sua ordinata, quindi $U$ appartiene a $s$.", "1A")]))
+                      [("SVI", 1, "Sostituisce l’ascissa di U in s e confronta il risultato con l’ordinata.", r"Con l’ascissa di $U$ si ottiene \ris{e.verifica}; è la sua ordinata, quindi $U$ appartiene a $s$.", "1A")]))
     risultati = {
         "a.verifica": sostituzione("P", r, p),
         "b.sistema": r"\ensuremath{\begin{cases}" + sp.latex(eq(r)) + r"\\" + sp.latex(eq(s)) + r"\end{cases}}",

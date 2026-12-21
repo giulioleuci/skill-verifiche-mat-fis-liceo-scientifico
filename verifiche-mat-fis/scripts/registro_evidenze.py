@@ -36,6 +36,7 @@ import tempfile
 
 import cartelle
 import regole
+import regole_didattiche
 import tabelle
 
 # Evidenze complessive: riga "Intero elaborato" (come progetto.EVIDENZA_GLOBALE, non importabile: import circolare).
@@ -269,47 +270,58 @@ def _save(rows, dst, previous=None, layout="merged", griglia=None):
         Path(temporary).unlink(missing_ok=True)
 
 
-def livelli(rows, classe):
-    """Stampa la distribuzione per livello; solleva ValueError se viola gli intervalli duri."""
+def livelli_problemi(rows, classe):
+    """Quote, accesso e livelli per esercizio (REGOLA-LIV-01..03): (riepilogo, problemi come in regole_didattiche)."""
     if any(row["Livello"] is None for row in rows):
         raise ValueError("registro senza colonna Livello: aggiungerla con update")
     punti = lambda *ls: sum(row["Max"] for row in rows if row["Livello"] in ls)
     tot = {n: punti(n, n + "A") for n in "123"}
     acc = {n: punti(n + "A") for n in "123"}
-    print(f"classe {classe}: " + ", ".join(
+    riepilogo = [f"classe {classe}: " + ", ".join(
         f"L{n}={tot[n] / 10:g}% (bersaglio {t}%)" + (" AVVISO scostamento > 2,5 punti" if abs(tot[n] / 10 - t) > 2.5 else "")
-        for n, t in zip("123", BERSAGLIO[classe])))
-    print("accesso: " + ", ".join(f"{n}A={acc[n] / tot[n] * 100 if tot[n] else 0:.0f}% di L{n}" for n in "123"))
+        for n, t in zip("123", BERSAGLIO[classe])),
+        "accesso: " + ", ".join(f"{n}A={acc[n] / tot[n] * 100 if tot[n] else 0:.0f}% di L{n}" for n in "123")]
+    p = regole_didattiche._p
     errori = []
     if not 200 <= tot["1"] <= 250:
-        errori.append(f"L1 deve valere 20-25% del totale (ora {tot['1'] / 10:g}%): non cambiare il livello di evidenze già scritte, aggiungi o riscrivi l'evidenza di L1")
+        errori.append(p("REGOLA-LIV-01", "errore", "registro", f"L1 deve valere 20-25% del totale (ora {tot['1'] / 10:g}%)", "Non cambiare il livello di evidenze già scritte: aggiungi o riscrivi l'evidenza di L1."))
     if not 100 <= tot["3"] <= 200:
-        errori.append(f"L3 deve valere 10-20% del totale (ora {tot['3'] / 10:g}%): non cambiare il livello di evidenze già scritte, aggiungi o riscrivi l'evidenza di L3")
+        errori.append(p("REGOLA-LIV-01", "errore", "registro", f"L3 deve valere 10-20% del totale (ora {tot['3'] / 10:g}%)", "Non cambiare il livello di evidenze già scritte: aggiungi o riscrivi l'evidenza di L3."))
     for n in "123":
         if tot[n] and acc[n] * 10 < tot[n] * 3:
-            errori.append(f"le evidenze di accesso {n}A devono valere almeno il 30% di L{n} (ora {acc[n] / tot[n] * 100:.0f}%): non promuovere evidenze già scritte, aggiungi o riscrivi l'evidenza di accesso")
+            errori.append(p("REGOLA-LIV-02", "errore", f"livello {n}", f"le evidenze di accesso {n}A devono valere almeno il 30% di L{n} (ora {acc[n] / tot[n] * 100:.0f}%)", "Non promuovere evidenze già scritte: aggiungi o riscrivi l'evidenza di accesso."))
     for es in sorted({str(row["Esercizio"]) for row in rows} - {GLOBALE}):
         liv = {row["Livello"] for row in rows if str(row["Esercizio"]) == es}
         for n in "123":
             if liv & {n, n + "A"} and n + "A" not in liv:
-                errori.append(f"esercizio {es}: livello {n} senza evidenza {n}A di accesso")
+                errori.append(p("REGOLA-LIV-03", "errore", f"esercizio {es}", f"livello {n} senza evidenza {n}A di accesso", f"Aggiungi un'evidenza {n}A."))
             if n in "23" and n + "A" in liv and n not in liv:
-                errori.append(f"esercizio {es}: livello {n} senza evidenza {n} non di accesso")
-    if errori:
-        raise ValueError("; ".join(errori))
+                errori.append(p("REGOLA-LIV-03", "errore", f"esercizio {es}", f"livello {n} senza evidenza {n} non di accesso", f"Aggiungi un'evidenza {n}."))
+    return riepilogo, errori
 
 
-def verifica_livelli(path, rows, classe):
+def verifica_regole(path, rows, classe, didattiche=True):
+    """Quote dei livelli e regole didattiche: stampa il riepilogo e i problemi in JSON; ValueError se ci sono errori."""
     if classe not in BERSAGLIO:
         raise ValueError("Chiedi il livello della classe e indica --classe basso|medio|alto")
     c = Path(path).parent.parent
+    recupero = False
     if (c / "progetto.json").is_file():
         versione = Path(path).stem.removeprefix("registro_")
-        dati = cartelle.progetto(c).get("versioni", {}).get(versione, {})
-        if dati.get("finalita") == "recupero":
-            print("Recupero NR/PR/R: quote ordinarie escluse")
-            return
-    livelli(rows, classe)
+        recupero = cartelle.progetto(c).get("versioni", {}).get(versione, {}).get("finalita") == "recupero"
+    problemi = regole_didattiche.controlla(rows, recupero) if didattiche else []
+    if recupero:
+        print("Recupero NR/PR/R: quote ordinarie escluse")
+    else:
+        riepilogo, quote = livelli_problemi(rows, classe)
+        print(*riepilogo, sep="\n")
+        problemi = quote + problemi
+    if problemi:
+        print("regole didattiche: " + json.dumps(problemi, ensure_ascii=False, indent=1))
+    errori = [x for x in problemi if x["severita"] == "errore"]
+    if errori:
+        raise ValueError("; ".join(f"{x['regola']} {x['posizione']}: {x['messaggio']}" for x in errori))
+    return problemi
 
 
 def write(src, dst, classe, layout="merged", griglia=None):
@@ -317,7 +329,7 @@ def write(src, dst, classe, layout="merged", griglia=None):
     if os.path.lexists(dst):
         raise FileExistsError(f"destinazione già esistente: {dst}; usare update per aggiornarla")
     rows = _source(src, griglia)
-    verifica_livelli(dst, rows, classe)
+    verifica_regole(dst, rows, classe, didattiche=False)
     _save(rows, dst, layout=layout, griglia=griglia)
 
 
@@ -329,7 +341,7 @@ def update(src, dst, classe, layout="merged", griglia=None, note=None):
     previous = dst.read_bytes()
     old_rows, numbers = _read(BytesIO(previous), origine=dst)
     rows = _source(src, griglia)
-    verifica_livelli(dst, rows, classe)
+    verifica_regole(dst, rows, classe, didattiche=False)
     by_id = {row["ID evidenza"]: row for row in rows}
     mappa_note = note or {}
     annotati = {r["ID evidenza"] for r in old_rows if r["Note utente"]}
@@ -365,7 +377,7 @@ def check(path, classe, griglia=None):
         for row in rows:
             totals[str(row[field])] += row["Max"]
         print(f"{field}: " + ", ".join(f"{key}={value}" for key, value in totals.items()))
-    verifica_livelli(path, rows, classe)
+    verifica_regole(path, rows, classe)
     return rows
 
 

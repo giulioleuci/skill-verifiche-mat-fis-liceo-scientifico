@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 
 SCHEDE = Path(__file__).resolve().parent.parent / "references" / "schede"
-CHIAVI = {"materia", "classe", "eta", "premessa", "argomenti", "aspettative", "nota_aspettative", "nota_criteri", "criteri"}
+CHIAVI = {"materia", "classe", "eta", "premessa", "argomenti", "aspettative", "nota_aspettative", "nota_criteri", "criteri", "vincoli_argomento"}
 CHIAVI_ARGOMENTO = {"sigla", "nome", "laboratorio", "unita", "obiettivi_minimi"}
 INTRO = ("Età indicativa: {eta}. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), "
          "validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.")
@@ -32,9 +32,22 @@ def carica(path):
         errori += [f"{Path(path).name}: {a.get('sigla')}: campo sconosciuto {k}" for k in set(a) - CHIAVI_ARGOMENTO]
         if not 0 <= len(a.get("obiettivi_minimi") or []) <= 5:
             errori.append(f"{Path(path).name}: {a['sigla']}: obiettivi_minimi da 2 a 5 voci (0 se ancora da importare)")
+    sigle_ok = set(sigle)
+    for v in d.get("vincoli_argomento", []):
+        if not set(v) <= {"sigle", "max", "per", "solo_con_altri", "se_presenti"} or v.get("per") not in ("ciascuna", "insieme") or not isinstance(v.get("max"), int):
+            errori.append(f"{Path(path).name}: vincolo_argomento non valido: {v}")
+        errori += [f"{Path(path).name}: vincolo su sigla sconosciuta {s}" for s in [*v.get("sigle", []), *v.get("se_presenti", [])] if s not in sigle_ok]
     if errori:
         raise ValueError("\n".join(errori))
     return d
+
+
+def vincoli():
+    """Tetti per argomento di tutte le schede (REGOLA-ARG-01), senza doppioni."""
+    r = []
+    for f in sorted(SCHEDE.glob("*.yaml")):
+        r += [v for v in carica(f).get("vincoli_argomento", []) if v not in r]
+    return r
 
 
 def _tabella(righe, intestazione):
@@ -58,6 +71,11 @@ def markdown(d):
     o += ["## Criteri per contenuto", ""] + _tabella([(a["ambito"], a["indicatore"], a["testo"]) for a in d["criteri"]], ("Ambito", "Indicatore", "Cosa osserva e come valuta")) + [""]
     if d.get("nota_criteri"):
         o += [d["nota_criteri"], ""]
+    if d.get("vincoli_argomento"):
+        o += ["## Tetti per argomento", "", "Controllati da `registro_evidenze.py check` ([REGOLA-ARG-01](../regole.md#regola-arg-01--tetti-per-argomento)); valgono se la prova comprende anche altri argomenti.", ""]
+        for v in d["vincoli_argomento"]:
+            o += [f"- {', '.join(f'`{x}`' for x in v['sigle'])}: al massimo {v['max']} punti su 1000" + (" ciascuna" if v["per"] == "ciascuna" and len(v["sigle"]) > 1 else " in totale" if v["per"] == "insieme" else "") + (f", solo se è presente almeno una fra {', '.join(f'`{x}`' for x in v['se_presenti'])}" if v.get("se_presenti") else "")]
+        o += [""]
     minimi = [a for a in d["argomenti"] if a.get("obiettivi_minimi")]
     if minimi:
         o += ["## Obiettivi minimi", "", "Dal programma del dipartimento (voci contrassegnate con asterisco); da rivedere con il docente.", ""]

@@ -53,6 +53,7 @@ Costruisci le evidenze già con il livello giusto, non promuoverle dopo. Mostra 
 
 Pesa importanza, difficoltà e tempo delle azioni. Rispetta le soglie applicabili del [§2bis](#2bis-livelli-delle-evidenze) e i limiti per argomento della scheda. Se manca una quota, rivedi le azioni e i pesi. Mantieni il livello coerente con la richiesta. Evita evidenze artificiali.
 
+- Regole controllate da `check` (JSON con regola, severità, posizione, correzione suggerita; exit 1 se ci sono errori): [REGOLA-EVI-02](regole.md#regola-evi-02--id-consecutivi), [EVI-03](regole.md#regola-evi-03--verbi-non-osservabili), [EVI-04](regole.md#regola-evi-04--evidenze-quasi-uguali), [EVI-05](regole.md#regola-evi-05--lunghezza-e-azioni) (avviso), [PES-01](regole.md#regola-pes-01--tetto-di-un-esercizio), [PES-02](regole.md#regola-pes-02--soglia-di-sufficienza), [ARG-01](regole.md#regola-arg-01--tetti-per-argomento) e le quote dei livelli. `write` e `update` bloccano solo le quote.
 - Tetto COM: [REGOLA-COM-01](regole.md#regola-com-01--tetto-com-per-esercizio).
 - Con grafici: [REGOLA-COM-02](regole.md#regola-com-02--com-con-grafici). Ogni grafico riceve un peso motivato dal suo punto; non imporre confronti fra i COM di esercizi diversi.
 - Riduci o rimuovi ARG quando le argomentazioni sono poche, assenti o estremamente banali.
@@ -93,7 +94,7 @@ Dalla radice della skill (richiede `odfpy`):
 | Comando | Effetto |
 |---|---|
 | `python scripts/registro_evidenze.py write NN_NOME V --classe medio` | Crea `registri/registro_<V>.ods` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti. |
-| `python scripts/registro_evidenze.py check NN_NOME V --classe medio` | Valida schema, campi, totale e livelli e stampa i riepiloghi per esercizio, indicatore, sigla argomento e livello. |
+| `python scripts/registro_evidenze.py check NN_NOME V --classe medio` | Valida schema, campi, totale, livelli e regole didattiche e stampa i riepiloghi per esercizio, indicatore, sigla argomento e livello. |
 | `python scripts/registro_evidenze.py write NN_NOME V --classe medio --griglia fisica` | Solo per le griglie d'esame su richiesta (`matematica`, `fisica`, `mista`): impone i massimi per indicatore: matematica ANA 250, IND 300, SVI 250, ARG 200; fisica e mista ANA 250, SVI 300, DAT 250, ARG 200. `check` e `update` accettano la stessa opzione; senza, IND o DAT rilevano la griglia. |
 | `python scripts/registro_evidenze.py update NN_NOME V --classe medio` | Conserva la nota se cambia solo il massimo. Blocca conflitti, eliminazioni e cambi di azione. |
 

@@ -73,7 +73,7 @@ Generazione, formattazione scura (`#1C1C1C`), validazione e aggiornamento del re
 | Sottocomando | Effetto |
 |---|---|
 | `write NN_NOME V --classe basso\|medio\|alto [--layout merged\|flat] [--griglia matematica\|fisica\|mista]` | Crea `registri/registro_<V>.ods` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti.  |
-| `check NN_NOME V --classe …` | Valida schema, campi, totale 1000, 1–50 evidenze, livelli e quote; stampa i riepiloghi per esercizio, indicatore, sigla e livello. |
+| `check NN_NOME V --classe …` | Valida schema, campi, totale 1000, 1–50 evidenze, livelli, quote e regole didattiche (errori e avvisi in JSON, exit 1 con errori); stampa i riepiloghi per esercizio, indicatore, sigla e livello. |
 | `update NN_NOME V --classe … [--nota E05=E07]` | Se cambia una riga annotata, mostra le azioni e chiede la destinazione. Mantiene il file finché il docente decide. |
 
 Trova i [campi ODS](../verifiche-mat-fis/references/registro_evidenze.md#6-registro-ods-prima-del-latex) per intestazione, in entrambi i layout. Usa sigle canoniche o locali confermate.
@@ -211,6 +211,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
 | `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazioni `migra --ods` e `migra --glossario`. |
+| `test_regole_didattiche.py` | Regole didattiche del registro: ID, verbi, similarità, tetti, soglia, vincoli per argomento. |
 | `test_scaletta.py` | Scaletta: tabella, livelli, sigle, dipendenze, tempi, argomenti del brief, scheletro. |
 | `test_brief.py` | Brief: definizione, foglio, validazione dei valori, decisioni pendenti, `decisioni.md` aggiornato. |
 | `test_schede.py` | Schede YAML: schema, `.md` aggiornati, sigle uniche, importazione degli obiettivi minimi. |
