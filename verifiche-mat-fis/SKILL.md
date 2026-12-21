@@ -1,6 +1,6 @@
 ---
 name: verifiche-mat-fis
-description: Verifiche, varianti, recuperi, correttori, quiz e feedback di matematica e fisica per le superiori (1ª–5ª). Prove LaTeX, registri Excel, statistiche, analisi del registro online.
+description: Verifiche, varianti, recuperi, correttori, quiz e feedback di matematica e fisica per le superiori (1ª–5ª). Prove LaTeX, registri ODS, statistiche, analisi del registro online.
 ---
 
 # verifiche-mat-fis
@@ -16,7 +16,7 @@ Apri soltanto le sezioni della fase corrente. Per gli argomenti leggi la tabella
 | `nuova-verifica` | [Scaletta e contesto](references/generatore.md#1-contesto-e-parametri), [livelli 1/2/3 di esercizi e punti](references/criteri_disciplinari.md#livelli-di-difficoltà-della-richiesta), scheda e [supporti](references/supporti_prova.md). Dopo la conferma, [generazione](references/generatore.md#3-generazione) e [compilazione](references/latex.md#compilazione). |
 | `varianti` | [Varianti e assenti](references/generatore.md#5-varianti-ordinarie) o [adattate](references/generatore.md#7-prove-adattate). Riprendi la versione di origine. |
 | `recupero` | [Obiettivi e griglia NR/PR/R](references/generatore.md#6-recupero), poi scaletta e generazione pertinenti. |
-| `prepara-registro` | [Evidenze, pesi e validazione Excel](references/registro_evidenze.md). Sinonimo `correttore`. |
+| `prepara-registro` | [Evidenze, pesi e validazione ODS](references/registro_evidenze.md). Sinonimo `correttore`. |
 | `genera-correttore` | [Composizione e consegna](references/correttore.md), [soluzione](references/soluzione.md) solo se serve. Sinonimo `rigenera-correttore`. Svolgimento su richiesta. |
 | `rivedi-prova` | [Modifica circoscritta](references/generatore.md#4-revisioni). Prima mostra la proposta. |
 | `preferenze` | [Mostra, riprendi da una prova, ripristina](references/progetto.md#preferenze). |
@@ -24,8 +24,8 @@ Apri soltanto le sezioni della fase corrente. Per gli argomenti leggi la tabella
 | `verifica-calcoli`, `risultati-correttore` | [Script, risultati e lint](references/calcoli.md). Carica le sole ricette pertinenti. |
 | `cartelle` | [Creazione, verifica, elenco e migrazione](references/cartelle.md#1-regola), schema del tipo interessato. |
 | `quiz-domande` | [Intervista e scaletta (§1–2)](references/quiz_domande.md#1-intervista) e scheda. Dopo l'approvazione, scrittura e anteprima (§3–4). |
-| `quiz` | [Da Excel a varianti e PDF (§1–3)](references/quiz.md#1-domande). |
-| `correggi-quiz` | [Excel compilato ed esiti](references/quiz_esiti.md). Se arrivano [scansioni](references/quiz_scansioni.md), attendi prima la revisione del docente. |
+| `quiz` | [Da ODS a varianti e PDF (§1–3)](references/quiz.md#1-domande). |
+| `correggi-quiz` | [ODS compilato ed esiti](references/quiz_esiti.md). Se arrivano [scansioni](references/quiz_scansioni.md), attendi prima la revisione del docente. |
 | `correggi` | [Feedback su elaborati e fascicolo](references/feedback_elaborati.md). |
 | `statistiche` | [Lettura di statistiche anonime](references/statistiche.md#1-cosa-producono). |
 | `importa-punteggi` | [Punteggi forniti dal docente](references/statistiche.md#2-importa-punteggi). |
@@ -38,7 +38,14 @@ Apri soltanto le sezioni della fase corrente. Per gli argomenti leggi la tabella
 
 ## Vincoli comuni
 
-- **Cartelle.** Prima di scrivere, acquisisci la radice dal docente (default cartella corrente). Per una nuova prova o quiz crea `NN_NOME` con `cartelle.py nuova`. Scrivi nei percorsi dello [schema](references/cartelle.md), fuori dalla skill. Alla fine esegui `cartelle.py verifica NN_NOME`.
+- **Cartelle.** La skill **prevede** una cartella per prova o quiz, `NN_NOME`: non proporre strutture alternative. Prima di scrivere, acquisisci la radice dal docente (default cartella corrente) e apri [references/cartelle.md](references/cartelle.md) §2–3. Crea la cartella con `python <percorso skill>/scripts/cartelle.py nuova NOME --tipo prova|quiz` (percorso assoluto dello script installato). Scrivi solo nei percorsi dello schema, fuori dalla skill. Alla fine esegui `cartelle.py verifica NN_NOME`. Schema `prova` (il `_<V>` è l'ID versione, es. `A`, `B`, `ASS`, `REC`):
+  ```
+  NN_NOME/  progetto.json
+    scalette/scaletta_<V>.md   prove/prova_<V>.tex|pdf   registri/registro_<V>.ods
+    correttori/soluzione_<V>.json, correttore_<V>.tex|pdf   calcoli/   controlli/
+    consegne/<V>/  correzioni/<V>/  statistiche/<V>/
+  ```
+  Il quiz ha `domande/ varianti/ stampa/ controlli/ consegne/ correzioni/ statistiche/`.
 - **Approvazioni.** Mostra il file completo da approvare. In chat indica revisione, scelte aperte e modifiche. Genera il TeX della prova dopo l'approvazione esplicita della scaletta e il TeX del correttore dopo quella del registro. Registra la revisione con [progetto.py approva](references/progetto.md#file-di-progetto). Standard e varianti ordinarie precedono le adattate, che richiedono approvazione distinta. Le griglie d'esame si usano su richiesta esplicita.
 - **Evidenze.** Ogni registro ha **1–50 evidenze**, massimi interi positivi e totale 1000. Accorpa se superi 50. Per il recupero usa NR/PR/R e prepara il registro solo su richiesta.
 - **Calcoli e argomenti.** Verifica i passaggi quantitativi con Python. Nel correttore e nello svolgimento usa [risultati e lint](references/calcoli.md). Usa coppie canoniche o locali confermate. Presenta i supporti [numerati](references/supporti_prova.md) e inserisci quelli confermati.

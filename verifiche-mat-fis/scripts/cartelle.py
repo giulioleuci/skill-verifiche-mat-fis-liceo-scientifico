@@ -5,6 +5,7 @@ Uso: cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice DIR]   cre
      cartelle.py elenco [--radice DIR]                                       tipo, fase e file di statistiche di ogni cartella
      cartelle.py verifica NN_NOME                                            controlla lo schema (exit 1 se ci sono difformita')
      cartelle.py migra NN_NOME [--versione V] [--applica]                    porta il vecchio layout a quello attuale (senza --applica: elenca soltanto)
+     cartelle.py migra DIR --ods [--applica]                                 rigenera in ODS i vecchi XLSX (.xlsx -> _DEPRECATO.xlsx); chiedi conferma al docente
 Tipo prova (verifiche, varianti, recuperi, laboratorio, griglie d'esame): file con suffisso _<V> (A, B, ASS, REC, A_DSA...).
 Tipo quiz: un solo quiz per cartella. --importata: solo punteggi anonimi del docente (nessun file generato dalla skill).
 Struttura e privacy: references/cartelle.md. La radice (default: cartella corrente) la sceglie il docente; non si rinumera mai.
@@ -61,12 +62,12 @@ LIBERA, PER_VERSIONE = "libera", "versione"
 SCHEMA = {
     "prova": {"scalette": ["scaletta_{V}.md"],
               "prove": ["prova_{V}.tex", "prova_{V}.pdf"],
-              "registri": ["registro_{V}.xlsx", "evidenze_{V}.json", "derivazioni_{V}.json", "copertura_{V}.json"],
+              "registri": ["registro_{V}.ods", "registro_{V}_DEPRECATO.xlsx", "evidenze_{V}.json", "derivazioni_{V}.json", "copertura_{V}.json"],
               "correttori": ["soluzione_{V}.json", "correttore_{V}.tex", "correttore_{V}.pdf", "svolgimento_{V}.tex", "svolgimento_{V}.pdf"],
               "calcoli": LIBERA, "controlli": LIBERA,
               "consegne": PER_VERSIONE, "correzioni": PER_VERSIONE, "statistiche": PER_VERSIONE},
-    "quiz": {"domande": [r"domande\.xlsx", r"domande_[a-z0-9_]+\.json"],
-             "varianti": [r"quiz_[A-Z0-9]{4}\.(?:tex|pdf)", r"quiz_[A-Z0-9]{4}_A3\.(?:tex|pdf)", r"quiz_chiavi\.(?:json|xlsx)"],
+    "quiz": {"domande": [r"domande\.ods", r"domande_DEPRECATO\.xlsx", r"domande_[a-z0-9_]+\.json"],
+             "varianti": [r"quiz_[A-Z0-9]{4}\.(?:tex|pdf)", r"quiz_[A-Z0-9]{4}_A3\.(?:tex|pdf)", r"quiz_chiavi\.(?:json|ods)", r"quiz_chiavi_DEPRECATO\.xlsx"],
              "stampa": [r"quiz_stampa\.pdf"],
              "controlli": LIBERA, "consegne": LIBERA, "correzioni": LIBERA, "statistiche": LIBERA},
 }
@@ -76,12 +77,12 @@ NON_IMPORTATA = {"prova": {"scalette", "prove", "correttori", "calcoli"}, "quiz"
 # ruolo -> percorso relativo alla cartella ({V} = ID versione; nei quiz non c'e')
 RUOLI = {
     "prova": {"scaletta": "scalette/scaletta_{V}.md", "prova": "prove/prova_{V}.tex", "prova_pdf": "prove/prova_{V}.pdf",
-              "registro": "registri/registro_{V}.xlsx", "evidenze": "registri/evidenze_{V}.json",
+              "registro": "registri/registro_{V}.ods", "evidenze": "registri/evidenze_{V}.json",
               "derivazioni": "registri/derivazioni_{V}.json", "copertura": "registri/copertura_{V}.json",
               "soluzione": "correttori/soluzione_{V}.json", "correttore": "correttori/correttore_{V}.tex", "svolgimento": "correttori/svolgimento_{V}.tex",
               "calcoli": "calcoli", "controlli": "controlli",
               "consegne": "consegne/{V}", "correzioni": "correzioni/{V}", "statistiche": "statistiche/{V}"},
-    "quiz": {"domande": "domande/domande.xlsx", "varianti": "varianti", "chiavi": "varianti/quiz_chiavi.json",
+    "quiz": {"domande": "domande/domande.ods", "varianti": "varianti", "chiavi": "varianti/quiz_chiavi.json",
              "stampa": "stampa/quiz_stampa.pdf", "controlli": "controlli", "consegne": "consegne",
              "correzioni": "correzioni", "statistiche": "statistiche"},
 }
@@ -134,7 +135,7 @@ def controlla_consegne(c, versione):
             if p.is_symlink():
                 raise ValueError
             nome = p.relative_to(base).as_posix()
-            if nome == "punteggi.xlsx" and p.is_file():
+            if re.fullmatch(r"punteggi\.(?:ods|xlsx)", nome) and p.is_file():
                 continue
             formato = codice if p.is_dir() else codice + r"(?:_[0-9]+|/[0-9]+)?" + pagina
             if not re.fullmatch(formato, nome, re.I):
@@ -224,7 +225,7 @@ def destinazione(rel, tipo, v):
                 return Path("statistiche") / n
             if any(re.fullmatch(pat, n) for pat in SCHEMA["quiz"]["varianti"]):
                 return Path("varianti") / n
-            return Path("domande" if n == "domande.xlsx" or re.fullmatch(r"domande_.*\.json", n) else "stampa" if n == "quiz_stampa.pdf"
+            return Path("domande" if n in ("domande.xlsx", "domande.ods") or re.fullmatch(r"domande_.*\.json", n) else "stampa" if n == "quiz_stampa.pdf"
                         else "controlli" if n.endswith(".txt") and not n.startswith(("anomalie", "leggi_", "risposte_", "quiz_risultati", "valutazioni")) else "correzioni") / n
         if top in ("varianti", "quiz_out"):
             sub = rel.relative_to(top)
@@ -259,6 +260,33 @@ def destinazione(rel, tipo, v):
     if len(p) == 1:
         return Path("controlli") / n if n.endswith(".txt") else Path("correzioni") / v / n
     return None
+
+
+DEPRECATO = "_DEPRECATO"
+
+
+def leggibile(p):
+    import tabelle
+    return tabelle._leggibile(p)
+
+
+def migra_ods(c, applica=False):
+    """Rigenera in ODS i vecchi XLSX della cartella e li rinomina con il suffisso _DEPRECATO (solo con applica). Restituisce [(xlsx, ods)]."""
+    import registro_evidenze
+    import tabelle
+    c = Path(c)
+    mosse = [(f, f.with_suffix(".ods")) for f in sorted(c.rglob("*.xlsx")) if not f.stem.endswith(DEPRECATO) and not f.is_symlink()]
+    for da, a in mosse:
+        if a.exists():
+            sys.exit(f"{a}: esiste già, non sovrascrivo")
+    if applica:
+        for da, a in mosse:
+            if da.name.startswith("registro_") and da.parent.name == "registri":
+                registro_evidenze._save(registro_evidenze._read(da)[0], a)
+            else:
+                tabelle.apri(da).salva(a)
+            da.rename(da.with_name(da.stem + DEPRECATO + da.suffix))
+    return mosse
 
 
 def migra(c, versione=None, applica=False):
@@ -323,6 +351,7 @@ if __name__ == "__main__":
     privacy.add_argument("versione")
     m = s.add_parser("migra")
     m.add_argument("cartella"); m.add_argument("--versione"); m.add_argument("--applica", action="store_true")
+    m.add_argument("--ods", action="store_true", help="rigenera in ODS i vecchi XLSX e li rinomina _DEPRECATO (chiedi conferma al docente prima di --applica)")
     x = a.parse_args()
     if x.cmd == "nuova":
         print(nuova(x.radice, x.nome, x.tipo, x.importata))
@@ -335,5 +364,5 @@ if __name__ == "__main__":
         print("\n".join(e) if e else "Struttura in regola")
         sys.exit(1 if e else 0)
     else:
-        mosse = migra(x.cartella, x.versione, x.applica)
+        mosse = migra_ods(x.cartella, x.applica) if x.ods else migra(x.cartella, x.versione, x.applica)
         print("\n".join(f"{da} -> {a}" for da, a in mosse) or "Nulla da spostare", *(["(solo elenco: usa --applica per spostare)"] if mosse and not x.applica else []), sep="\n")

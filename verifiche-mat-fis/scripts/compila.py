@@ -10,7 +10,7 @@ import calcoli
 import cartelle
 import correttore
 import progetto
-import registro_xlsx
+import registro_evidenze
 
 
 MOTORI = {"pdflatex": ("-pdf", "pdflatex"), "xelatex": ("-pdfxe", "pdfxelatex"),
@@ -72,7 +72,7 @@ def main():
         comando.add_argument("versione")
     comandi.choices["prova"].add_argument("--motore", choices=MOTORI, default="pdflatex")
     docente = comandi.choices["correttore"]
-    docente.add_argument("--classe", choices=registro_xlsx.BERSAGLIO, required=True)
+    docente.add_argument("--classe", choices=registro_evidenze.BERSAGLIO, required=True)
     docente.add_argument("--svolgimento", action="store_true")
     docente.add_argument("--livelli", action="store_true")
     a = parser.parse_args()

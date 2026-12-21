@@ -1,6 +1,6 @@
 # Analisi del registro online e recuperi personalizzati
 
-Due comandi in sequenza: `analisi-registro` (CSV del registro → Excel per alunno e Excel dei soli insufficienti) e `recupero-personalizzato` (Excel degli insufficienti → prove di recupero da 90 minuti, un gruppo di esercizi per alunno). Lo script è `scripts/registro_online.py`; i file stanno in `_registro/<CM>/` nella radice ([cartelle §4](cartelle.md#4-radice)), con `CM` = classe_materia in maiuscolo (`3A_MAT`, `4B_FIS`). Un CSV per coppia classe-materia.
+Due comandi in sequenza: `analisi-registro` (CSV del registro → ODS per alunno e ODS dei soli insufficienti) e `recupero-personalizzato` (ODS degli insufficienti → prove di recupero da 90 minuti, un gruppo di esercizi per alunno). Lo script è `scripts/registro_online.py`; i file stanno in `_registro/<CM>/` nella radice ([cartelle §4](cartelle.md#4-radice)), con `CM` = classe_materia in maiuscolo (`3A_MAT`, `4B_FIS`). Un CSV per coppia classe-materia.
 
 ## 1. Privacy
 
@@ -20,7 +20,7 @@ Regole di calcolo (software, nessun giudizio dell'agente; i dati sono i punteggi
 ## 3. `analisi-registro`
 
 1. Chiedi radice e `CM` ([cartelle §1](cartelle.md#1-regola)); per la scuola e la classe non servono altri dati.
-2. `python scripts/registro_online.py analizza CM FILE.csv [--nome sigla="Nome"] [--radice DIR]`: scrive `registro.csv`, `digest.json`, `analisi.xlsx`, `insufficienti.xlsx`.
+2. `python scripts/registro_online.py analizza CM FILE.csv [--nome sigla="Nome"] [--radice DIR]`: scrive `registro.csv`, `digest.json`, `analisi.ods`, `insufficienti.ods`.
 3. **Fase LLM.** Leggi `digest.json` e scrivi `_registro/<CM>/testi.json`: `{"S01": {"forza": "...", "debolezza": "...", "consigli": "..."}, ...}` per ogni codice (anche solo alcuni: gli altri restano con l'elenco automatico). Per ogni alunno:
    - `forza`: argomenti e indicatori forti, il tratto positivo dell'andamento o dell'orale rispetto allo scritto;
    - `debolezza`: argomenti e indicatori deboli, cosa lascia pensare la combinazione (per esempio SVI debole con ANA forte: imposta ma sbaglia i calcoli); solo ipotesi sul metodo, non su carattere, impegno o situazione personale;
@@ -28,7 +28,7 @@ Regole di calcolo (software, nessun giudizio dell'agente; i dati sono i punteggi
 
 4. Rilancia `analizza CM` senza CSV. Il docente controlla i fogli in locale e può condividere i soli aggregati anonimi.
 Usa solo feedback descrittivo. Escludi voti, punteggi, percentuali, livelli e giudizi sintetici.
-5. Il docente può modificare `analisi.xlsx` e `insufficienti.xlsx` (voto, testi, elenco degli argomenti). Rilanciare `analizza` riscrive entrambi: dopo le modifiche a mano usa solo `gruppi`.
+5. Il docente può modificare `analisi.ods` e `insufficienti.ods` (voto, testi, elenco degli argomenti). Rilanciare `analizza` riscrive entrambi: dopo le modifiche a mano usa solo `gruppi`.
 
 Colonne di «Alunni»: Codice, Voto medio, Punti di forza, Punti di debolezza, Consigli per migliorare, Conoscenze e competenze da recuperare (`CONOSCENZE E COMPETENZE DA RECUPERARE: ` seguito dai nomi completi separati da `, `), medie di scritti e orali, scritti svolti, mancati e insufficienti, interrogazioni, andamento, differenza dalla media di classe, posizione, ANA/SVI/ARG/COM in % dei punti. Il foglio «Classe» ha media, mediana, deviazione, quota di insufficienti e la tabella degli argomenti.
 
@@ -36,8 +36,8 @@ Colonne di «Alunni»: Codice, Voto medio, Punti di forza, Punti di debolezza, C
 
 Obiettivo: prove sugli **obiettivi minimi** di **90 minuti**, con tutti gli argomenti insufficienti della classe, ma ogni alunno svolge solo gli esercizi dei suoi argomenti, il più possibile simili a quelli già assegnati.
 
-1. `python scripts/registro_online.py gruppi CM`: legge `insufficienti.xlsx` com'è (anche modificato), raggruppa gli alunni con gli stessi argomenti, assegna la colonna «Versione recupero» (`REC1`, `REC2`...) e scrive `gruppi_recupero.json` senza codici. Le versioni sono ID neutri: non dire quale alunno ha quale versione né perché. Un alunno senza argomenti riceve un avviso: decidi con il docente.
-2. `python scripts/registro_online.py fonti CM`: elenca in `fonti_recupero.json` le evidenze dei registri delle prove ordinarie nella radice (`NN_NOME/registri/registro_<V>.xlsx`, senza adattate né recuperi) per ogni argomento, per sigla o per nome completo. Per gli argomenti senza corrispondenza abbina a mano, con `argomenti_dei_registri`, quello più vicino e **conferma l'abbinamento col docente**. Senza esercizi già assegnati: chiedi al docente il materiale (non inventarlo).
+1. `python scripts/registro_online.py gruppi CM`: legge `insufficienti.ods` com'è (anche modificato), raggruppa gli alunni con gli stessi argomenti, assegna la colonna «Versione recupero» (`REC1`, `REC2`...) e scrive `gruppi_recupero.json` senza codici. Le versioni sono ID neutri: non dire quale alunno ha quale versione né perché. Un alunno senza argomenti riceve un avviso: decidi con il docente.
+2. `python scripts/registro_online.py fonti CM`: elenca in `fonti_recupero.json` le evidenze dei registri delle prove ordinarie nella radice (`NN_NOME/registri/registro_<V>.ods`, senza adattate né recuperi) per ogni argomento, per sigla o per nome completo. Per gli argomenti senza corrispondenza abbina a mano, con `argomenti_dei_registri`, quello più vicino e **conferma l'abbinamento col docente**. Senza esercizi già assegnati: chiedi al docente il materiale (non inventarlo).
 3. Riprendi dalle fonti confermate i soli obiettivi minimi. Riscrivi con dati nuovi. Mostra i blocchi e la [stima dal testo completo](generatore.md#stima-dei-tempi).
 4. Per ogni gruppo considera 90 minuti disponibili. Somma i tempi con Python. Dichiara il margine. Se sfori, proponi tagli, ristima e chiedi conferma.
 5. Registra ogni versione con `progetto.py versione NN_NOME RECn --durata 90 --font Palatino --finalita recupero`. Applica [recupero](generatore.md#6-recupero), griglia NR/PR/R e registro facoltativo senza quote.

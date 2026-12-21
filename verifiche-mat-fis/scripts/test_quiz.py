@@ -1,36 +1,43 @@
 """Check end-to-end di quiz.py: python scripts/test_quiz.py (richiede pdflatex per la parte PDF)."""
 import json, re, subprocess, sys, tempfile, urllib.error, urllib.request
 from pathlib import Path
-from openpyxl import Workbook, load_workbook
 
 sys.path.insert(0, str(Path(__file__).parent))
 import cartelle
-import domande_xlsx
+import domande_foglio
+import tabelle
+
+
+def righe_di(path, foglio=None):
+    """Righe dopo l'intestazione, come tuple di pari lunghezza."""
+    lb = tabelle.apri(path)
+    f = lb[foglio] if foglio else lb.attivo
+    return [tuple((r + [None] * f.max_column)[:f.max_column]) for r in f.righe[1:]]
 
 
 def approva(q):
-    domande_xlsx.conferma(q, mostra=True)
-    domande_xlsx.conferma(q)
+    domande_foglio.conferma(q, mostra=True)
+    domande_foglio.conferma(q)
     return q
 
 
 Q = Path(__file__).with_name("quiz.py")
 def nuovo(d, nome, xlsx):
-    """Cartella quiz con domande/domande.xlsx copiata da xlsx."""
+    """Cartella quiz con domande/domande.ods copiata da xlsx."""
     q = cartelle.nuova(d, nome, "quiz")
-    (q / "domande/domande.xlsx").write_bytes(Path(xlsx).read_bytes())
+    (q / "domande/domande.ods").write_bytes(Path(xlsx).read_bytes())
     return q
 run = lambda *a: subprocess.run([sys.executable, str(Q), *a], check=True, capture_output=True, text=True)
 
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)
-    wb = Workbook(); wb.remove(wb.active)
+    wb = tabelle.Libro()
     for i in range(3):
-        ws = wb.create_sheet(f"q{i}")
+        ws = wb.crea(f"q{i}")
         ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1", "Alternativa 2", "Alternativa 3", "Punteggio corretta"])
         ws.append([f"Quanto fa $1+{i}$?", str(1 + i), "7", "8", "9", 6 if i == 2 else None])
-    wb.save(d / "d.xlsx")
-    q = nuovo(d, "q", d / "d.xlsx")
+    wb.salva(d / "d.ods")
+    q = nuovo(d, "q", d / "d.ods")
     approva(q)
     run("genera", str(q), "--varianti", "3")
     pdf = [f for f in (q / "varianti").glob("quiz_*.pdf") if f.stem != "quiz_stampa" and not f.stem.endswith("_A3")]
@@ -42,31 +49,33 @@ with tempfile.TemporaryDirectory() as d:
     r = subprocess.run([sys.executable, str(Q), "genera", str(q)], capture_output=True, text=True)
     assert r.returncode and "esiste già" in r.stderr, r  # codici nuovi renderebbero incorreggibili i quiz stampati
     k = json.loads((q / "varianti/quiz_chiavi.json").read_text())["varianti"]
-    wb = load_workbook(q / "correzioni/risposte_studenti.xlsx"); ws = wb.active
+    wb = tabelle.apri(q / "correzioni/risposte_studenti.ods"); ws = wb.attivo
     ws.append(["a", k[0]["codice"], *(q["corretta"] for q in k[0]["domande"])])  # tutte giuste: 4+4+6=14
     ws.append(["b", k[1]["codice"]])                                              # tutte non date: 3
     ws.append(["c", k[2]["codice"], *("Z" for _ in k[2]["domande"])])             # tutte errate: 0
     ws.append(["d", k[0]["codice"], *("AB" for _ in k[0]["domande"])])            # due lettere = due cerchi = annullata: non data, 3
-    wb.save(q / "correzioni/risposte_studenti.xlsx")
+    wb.salva(q / "correzioni/risposte_studenti.ods")
     run("correggi", str(q))
-    rows = {r[0]: r for r in load_workbook(q / "correzioni/quiz_risultati.xlsx")["Studenti"].iter_rows(min_row=2, values_only=True)}
+    rows = {r[0]: r for r in righe_di(q / "correzioni/quiz_risultati.ods", "Studenti")}
     assert rows["a"][5] == 14 and rows["b"][5] == 3 and rows["c"][5] == 0, rows
     assert rows["d"][3] == 3 and rows["d"][5] == 3, rows["d"]
     assert rows["a"][6] == 14 and rows["a"][7] == 100, rows["a"]
-    dis = list(load_workbook(q / "correzioni/quiz_risultati.xlsx")["Distrattori"].iter_rows(min_row=2, values_only=True))
+    dis = list(righe_di(q / "correzioni/quiz_risultati.ods", "Distrattori"))
     assert sum(r[4] for r in dis) == 12, "ogni risposta (anche non data) conta una volta"
     assert sum(r[4] for r in dis if r[3] == "sì") == 3, "solo lo studente 'a' ha scelto le corrette"
     assert all(r[2] != "Z" for r in dis), "lettere non valide non sono alternative"
     assert rows["a"][8] == "sì" and rows["a"][9] is not None  # voto sempre presente anche senza indicatori
     assert rows["a"][12:14] == (1000, "10"), rows["a"]
     # da scansioni: colonna Nome facoltativa, colonne lette per intestazione
-    wb = load_workbook(q / "correzioni/risposte_studenti.xlsx"); ws = wb.active
-    ws.delete_rows(2, ws.max_row)
-    ws.insert_cols(2); ws["B1"] = "Nome"
+    wb = tabelle.apri(q / "correzioni/risposte_studenti.ods"); ws = wb.attivo
+    del ws.righe[1:]
+    for r in ws.righe:
+        r.insert(1, None)
+    ws.imposta(1, 2, "Nome")
     ws.append(["a", "Rossi Mario", k[0]["codice"], *(q["corretta"] for q in k[0]["domande"])])
-    wb.save(q / "correzioni/scan.xlsx")
-    run("correggi", str(q), "--risposte", str(q / "correzioni/scan.xlsx"))
-    r = list(load_workbook(q / "correzioni/quiz_risultati.xlsx")["Studenti"].iter_rows(min_row=2, values_only=True))[0]
+    wb.salva(q / "correzioni/scan.ods")
+    run("correggi", str(q), "--risposte", str(q / "correzioni/scan.ods"))
+    r = list(righe_di(q / "correzioni/quiz_risultati.ods", "Studenti"))[0]
     assert r[:3] == ("a", "Rossi Mario", k[0]["codice"]) and r[6] == 14, r
     # foglio risposte: PDF reale con segni sintetici, scansione storta; pagine pari per il fronte-retro
     import cv2, omr
@@ -83,12 +92,12 @@ with tempfile.TemporaryDirectory() as d:
     g = cv2.warpAffine(g, cv2.getRotationMatrix2D((g.shape[1] / 2, g.shape[0] / 2), 1.5, .97), g.shape[::-1], borderValue=255)
     cv2.imwrite(str(q / "consegne/Verdi_Anna.png"), cv2.rotate(g, cv2.ROTATE_180))
     run("leggi", str(q))
-    scansioni = str(q / "correzioni/risposte_scansioni.xlsx")
+    scansioni = str(q / "correzioni/risposte_scansioni.ods")
     r = subprocess.run([sys.executable, str(Q), "correggi", str(q), "--risposte", scansioni],
                        capture_output=True, text=True)
     assert r.returncode and "--revisione-confermata" in r.stderr
-    xl = lambda: list(load_workbook(q / "correzioni/risposte_scansioni.xlsx").active.iter_rows(min_row=2, values_only=True))[0]
-    anomalie = lambda: {x[2]: x[3] for x in load_workbook(q / "correzioni/risposte_scansioni.xlsx")["Anomalie"].iter_rows(min_row=2, values_only=True)}
+    xl = lambda: list(righe_di(q / "correzioni/risposte_scansioni.ods"))[0]
+    anomalie = lambda: {x[2]: x[3] for x in righe_di(q / "correzioni/risposte_scansioni.ods", "Anomalie")}
     r = xl()
     assert r[:3] == ("S01", "Verdi Anna", k2["codice"]) and r[3:6] == ("B", "*", "C"), r  # B ok; due cerchi = annullata; C con traccia = proposta
     assert anomalie() == {2: "annullata", 3: "proposta"}, anomalie()
@@ -114,7 +123,7 @@ with tempfile.TemporaryDirectory() as d:
     g2 = pg[i].copy()  # ha gia' i segni: cv2.circle lavora sul posto
     cv2.rectangle(g2, (int(ox + 148 * mm), int(oy + 16 * mm)), (int(ox + 188 * mm), int(oy + 56 * mm)), 255, -1)
     cv2.imwrite(str(q / "consegne/Neri_Luca.png"), g2)
-    wb = load_workbook(q / "correzioni/risposte_scansioni.xlsx"); wb.active.append(["M01", "Bianchi Fittizio", k2["codice"], "A"]); wb.save(q / "correzioni/risposte_scansioni.xlsx")
+    wb = tabelle.apri(q / "correzioni/risposte_scansioni.ods"); wb.attivo.append(["M01", "Bianchi Fittizio", k2["codice"], "A"]); wb.salva(q / "correzioni/risposte_scansioni.ods")
     assert "1 file già letti" in run("leggi", str(q)).stdout
     L = json.loads((q / "correzioni/letture/letture.json").read_text())
     assert L["fogli"][0]["domande"][2]["risposta"] == "A" and L["fogli"][0]["domande"][2]["rivista"], "revisione persa"
@@ -131,7 +140,7 @@ with tempfile.TemporaryDirectory() as d:
     assert [x["risposta"] for x in L["fogli"][1]["domande"]] == ["B", "*", "C"] and not L["errori"], L["fogli"][1]
     quiz.scrivi_letture(q / "correzioni", L)
     assert cartelle.verifica(q) == [], cartelle.verifica(q)  # genera, leggi e rivedi scrivono solo dove lo schema prevede
-    assert [r[0] for r in load_workbook(q / "correzioni/risposte_scansioni.xlsx").active.iter_rows(min_row=2, values_only=True)] == ["S01", "S02", "M01"]
+    assert [r[0] for r in righe_di(q / "correzioni/risposte_scansioni.ods")] == ["S01", "S02", "M01"]
     (q / "consegne/seconda").mkdir()
     scansione = q / "consegne/Verdi_Anna.png"
     (scansione.parent / "seconda" / scansione.name).write_bytes(scansione.read_bytes())
@@ -147,45 +156,45 @@ with tempfile.TemporaryDirectory() as d:
 # '*', --annullata, --minimo (anche con gli indicatori) e alternative fisse
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)
-    wb = Workbook(); wb.remove(wb.active)
+    wb = tabelle.Libro()
     for i in range(3):
-        ws = wb.create_sheet(f"q{i}")
+        ws = wb.crea(f"q{i}")
         ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1", "Alternativa 2", "Alternativa 3", "Alternative fisse", "Indicatore"])
         ws.append([f"Q{i}", "1", "1", "2", "Nessuna delle precedenti", 1 if i == 0 else None, "ANA" if i else "SVI"])
-    wb.save(d / "d.xlsx")
-    q = nuovo(d, "q", d / "d.xlsx")
+    wb.salva(d / "d.ods")
+    q = nuovo(d, "q", d / "d.ods")
     approva(q)
     run("genera", str(q), "--varianti", "6", "--errata", "-1", "--annullata", "0", "--minimo", "0", "--no-pdf")
     k = json.loads((q / "varianti/quiz_chiavi.json").read_text())["varianti"]
     assert all(v["domande"][[q["foglio"] for q in v["domande"]].index("q0")]["alternative"][-1] == "Nessuna delle precedenti" for v in k), "alternativa fissa spostata"
     assert len({tuple(q["alternative"]) for v in k for q in v["domande"] if q["foglio"] == "q1"}) > 1, "le altre non si mescolano"
-    wb = load_workbook(q / "correzioni/risposte_studenti.xlsx"); ws = wb.active
+    wb = tabelle.apri(q / "correzioni/risposte_studenti.ods"); ws = wb.attivo
     ws.append(["z", k[0]["codice"], *("Z" for _ in k[0]["domande"])])   # tutte errate: -3, minimo 0
     ws.append(["s", k[0]["codice"], *("*" for _ in k[0]["domande"])])   # tutte annullate: 0 punti
     ws.append(["b", k[0]["codice"]])                                     # tutte non date: 3
-    wb.save(q / "correzioni/risposte_studenti.xlsx")
+    wb.salva(q / "correzioni/risposte_studenti.ods")
     run("correggi", str(q))
-    rows = {r[0]: r for r in load_workbook(q / "correzioni/quiz_risultati.xlsx")["Studenti"].iter_rows(min_row=2, values_only=True)}
+    rows = {r[0]: r for r in righe_di(q / "correzioni/quiz_risultati.ods", "Studenti")}
     assert rows["z"][5] == 0 and rows["s"][5] == 0 and rows["b"][5] == 3 and rows["s"][3] == 3, rows  # '*' conta non data, ma punti 0
     assert rows["z"][14] == 0 and rows["z"][15] == "2", rows["z"]                                   # indicatori scalati: totale 0
-    wb = load_workbook(d / "d.xlsx"); wb["q0"]["B2"] = "9"; wb.save(d / "x.xlsx")
-    r = subprocess.run([sys.executable, str(Q), "genera", str(nuovo(d, "x", d / "x.xlsx")), "--no-pdf"], capture_output=True, text=True)
+    wb = tabelle.apri(d / "d.ods"); wb["q0"].imposta(2, 2, "9"); wb.salva(d / "x.ods")
+    r = subprocess.run([sys.executable, str(Q), "genera", str(nuovo(d, "x", d / "x.ods")), "--no-pdf"], capture_output=True, text=True)
     assert r.returncode and "Alternative fisse" in r.stderr, r  # corretta fuori dalle colonne con ordine fisso
-    wb = load_workbook(d / "d.xlsx"); wb["q1"]["A2"] = "Il 20% di 5?"; wb.save(d / "p.xlsx")
-    r = subprocess.run([sys.executable, str(Q), "genera", str(nuovo(d, "p", d / "p.xlsx")), "--no-pdf"], capture_output=True, text=True)
+    wb = tabelle.apri(d / "d.ods"); wb["q1"].imposta(2, 1, "Il 20% di 5?"); wb.salva(d / "p.ods")
+    r = subprocess.run([sys.executable, str(Q), "genera", str(nuovo(d, "p", d / "p.ods")), "--no-pdf"], capture_output=True, text=True)
     assert r.returncode and "\\%" in r.stderr, r  # '%' non protetto: LaTeX taglierebbe la domanda senza errori
 
 # errore LaTeX ('&' fuori da una tabella): niente «PDF ok», niente chiavi, si puo' rigenerare nella stessa cartella
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)
-    wb = Workbook(); ws = wb.active
-    ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1"]); ws.append(["Rossi & Verdi?", "1", "2"]); wb.save(d / "d.xlsx")
-    q = nuovo(d, "q", d / "d.xlsx")
-    r = subprocess.run([sys.executable, str(Q.with_name("domande_xlsx.py")), "anteprima", str(q)],
+    wb = tabelle.Libro(); ws = wb.crea("D01")
+    ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1"]); ws.append(["Rossi & Verdi?", "1", "2"]); wb.salva(d / "d.ods")
+    q = nuovo(d, "q", d / "d.ods")
+    r = subprocess.run([sys.executable, str(Q.with_name("domande_foglio.py")), "anteprima", str(q)],
                        capture_output=True, text=True)
     assert r.returncode and "anteprima" not in cartelle.progetto(q) and not list((q / "varianti").iterdir())
-    ws["A2"] = r"Rossi \& Verdi?"
-    wb.save(q / "domande/domande.xlsx")
+    ws.imposta(2, 1, r"Rossi \& Verdi?")
+    wb.salva(q / "domande/domande.ods")
     approva(q)
     for arg, val in (("--varianti", "0"), ("--soglia", "nan"), ("--pesi", "ANA=1000")):
         r = subprocess.run([sys.executable, str(Q), "genera", str(q), arg, val, "--no-pdf"], capture_output=True, text=True)
@@ -196,34 +205,34 @@ with tempfile.TemporaryDirectory() as d:
 # indicatori per riga: quote uguali in ogni variante, voto da indicatori = voto da punti
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)
-    wb = Workbook(); wb.remove(wb.active)
+    wb = tabelle.Libro()
     for i, inds in enumerate([("ANA", "SVI"), ("SVI", "ANA"), ("ANA", "ANA"), ("SVI", "SVI")]):
-        ws = wb.create_sheet(f"q{i}")
+        ws = wb.crea(f"q{i}")
         ws.append(["Testo della domanda", "Risposta corretta", "Alternativa 1", "Alternativa 2", "Indicatore"])
         for k, ind in enumerate(inds):
             ws.append([f"Q{i}.{k}", "1", "2", "3", ind])
-    wb.save(d / "d.xlsx")
-    q = nuovo(d, "q", d / "d.xlsx")
+    wb.salva(d / "d.ods")
+    q = nuovo(d, "q", d / "d.ods")
     approva(q)
     run("genera", str(q), "--varianti", "4", "--pesi", "ANA=500,SVI=500", "--no-pdf")
     ch = json.loads((q / "varianti/quiz_chiavi.json").read_text())
     assert ch["pesi"] == {"ANA": 500, "SVI": 500}, ch["pesi"]
     k = ch["varianti"]
-    wb = load_workbook(q / "correzioni/risposte_studenti.xlsx"); ws = wb.active
+    wb = tabelle.apri(q / "correzioni/risposte_studenti.ods"); ws = wb.attivo
     ws.append(["a", k[0]["codice"], *(q["corretta"] for q in k[0]["domande"])])
     for n, v in enumerate(k[1:], 1):  # parziali diverse: il voto deve coincidere comunque
         ws.append([f"p{n}", v["codice"], *(q["corretta"] if (q["n"] + n) % 2 else "Z" for q in v["domande"])])
     ws.append(["b", k[0]["codice"]])
-    wb.save(q / "correzioni/risposte_studenti.xlsx")
+    wb.salva(q / "correzioni/risposte_studenti.ods")
     run("correggi", str(q))
-    rows = {r[0]: r for r in load_workbook(q / "correzioni/quiz_risultati.xlsx")["Studenti"].iter_rows(min_row=2, values_only=True)}
+    rows = {r[0]: r for r in righe_di(q / "correzioni/quiz_risultati.ods", "Studenti")}
     assert rows["a"][12:15] == (500, 500, 1000) and rows["a"][15] == "10", rows["a"]
     assert rows["b"][12:15] == (125, 125, 250) and rows["b"][15] == "2½", rows["b"]
     for r in rows.values():  # voto dagli indicatori = voto dai punti (percentuale), sempre
         assert abs(r[14] - r[7] * 10) < 0.01, r
-    wb = load_workbook(d / "d.xlsx"); wb["q1"]["E3"] = None; wb.save(d / "m.xlsx")
-    r = subprocess.run([sys.executable, str(Q), "genera", str(nuovo(d, "m", d / "m.xlsx")), "--no-pdf"], capture_output=True, text=True)
+    wb = tabelle.apri(d / "d.ods"); wb["q1"].imposta(3, 5, None); wb.salva(d / "m.ods")
+    r = subprocess.run([sys.executable, str(Q), "genera", str(nuovo(d, "m", d / "m.ods")), "--no-pdf"], capture_output=True, text=True)
     assert r.returncode and "Indicatore" in r.stderr, r
-    r = subprocess.run([sys.executable, str(Q), "genera", str(approva(nuovo(d, "x", d / "d.xlsx"))), "--pesi", "ANA=600,SVI=400", "--no-pdf"], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(Q), "genera", str(approva(nuovo(d, "x", d / "d.ods"))), "--pesi", "ANA=600,SVI=400", "--no-pdf"], capture_output=True, text=True)
     assert r.returncode and "identiche" in r.stderr, r  # 4 quesiti non possono dare 60/40
 print("ok")

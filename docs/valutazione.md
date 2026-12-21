@@ -58,7 +58,7 @@ Due fasi distinte:
 | medio | 20% | 65% | 15% |
 | alto | 20% | 60% | 20% |
 
-**Vincoli verificati da `registro_xlsx.py check`:**
+**Vincoli verificati da `registro_evidenze.py check`:**
 - L1 tra 20% e 25% del totale, L3 tra 10% e 20%, L2 il resto; scostamento dal bersaglio oltre 2,5 punti segnalato come avviso.
 - `1A`, `2A`, `3A` ciascuno almeno il 30% del totale del proprio livello.
 - Per ogni esercizio e per ogni livello N presente: almeno una evidenza `NA`; per N = 2 e 3 anche almeno una non A. Le evidenze `Intero elaborato` ne sono escluse.

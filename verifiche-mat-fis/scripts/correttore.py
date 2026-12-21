@@ -11,7 +11,7 @@ import calc_risultati
 import cartelle
 import progetto
 from fascicolo import elenco, tex
-from registro_xlsx import GRIGLIE, _griglia, check
+from registro_evidenze import GRIGLIE, _griglia, check
 
 ASSET = Path(__file__).resolve().parents[1] / "assets"
 GLOBALE = progetto.EVIDENZA_GLOBALE

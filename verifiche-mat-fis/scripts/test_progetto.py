@@ -7,15 +7,15 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from openpyxl import load_workbook
+import tabelle
 
 import banca
 import cartelle
 import compila
-import domande_xlsx
+import domande_foglio
 import progetto
 import registro_online
-import registro_xlsx
+import registro_evidenze
 import rette
 
 error = TestCase().assertRaisesRegex
@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory() as tmp:
         src = cartelle.percorso(c, "evidenze", v)
         dst = cartelle.percorso(c, "registro", v)
         src.write_text(json.dumps(righe))
-        registro_xlsx.write(src, dst, "medio")
+        registro_evidenze.write(src, dst, "medio")
         with error(ValueError, "--classe"):
             progetto.approva(c, v, "registro")
         progetto.approva(c, v, "registro", "medio")
@@ -68,35 +68,35 @@ with tempfile.TemporaryDirectory() as tmp:
     progetto.traccia(c, "B", "A capo finale verificato")
     assert progetto.stato(c)["B"]["registro"] == "approvato"
 
-    wb = load_workbook(dst)
-    ws = wb.active
-    col = {cell.value: cell.column for cell in ws[1]}
+    wb = tabelle.apri(dst)
+    ws = wb.attivo
+    col = {v: i for i, v in enumerate(ws.righe[0], 1)}
     for i, r in enumerate(righe, 2):
         if r["Livello"].startswith("3"):
-            ws.cell(i, col["Livello"]).value = "2"
-    wb.save(dst)
+            ws.imposta(i, col["Livello"], "2")
+    wb.salva(dst)
     prima = (c / "progetto.json").read_bytes()
     with error(ValueError, "L3 deve"):
         progetto.approva(c, "B", "registro", "medio")
     assert (c / "progetto.json").read_bytes() == prima
     for i, r in enumerate(righe, 2):
-        ws.cell(i, col["Livello"]).value = r["Livello"]
-    ws.cell(6, col["Note utente"]).value = "Nota didattica"
-    wb.save(dst)
+        ws.imposta(i, col["Livello"], r["Livello"])
+    ws.imposta(6, col["Note utente"], "Nota didattica")
+    wb.salva(dst)
     righe[4]["Max"] += 1
     righe[5]["Max"] -= 1
     src.write_text(json.dumps(righe))
-    registro_xlsx.update(src, dst, "medio")
-    assert registro_xlsx.read(dst)[4]["Note utente"] == "Nota didattica"
+    registro_evidenze.update(src, dst, "medio")
+    assert registro_evidenze.read(dst)[4]["Note utente"] == "Nota didattica"
     righe[4]["ID evidenza"], righe[5]["ID evidenza"] = "E06", "E05"
     src.write_text(json.dumps(righe))
     cartelle.percorso(c, "derivazioni", "B").write_text('{"E06":["E05"]}')
     prima = dst.read_bytes()
     with error(ValueError, "Prima: .*Dopo: .*Proposte: .*E06"):
-        registro_xlsx.update(src, dst, "medio")
+        registro_evidenze.update(src, dst, "medio")
     assert dst.read_bytes() == prima
-    registro_xlsx.update(src, dst, "medio", note={"E05": "E06"})
-    assert [r["ID evidenza"] for r in registro_xlsx.read(dst) if r["Note utente"]] == ["E06"]
+    registro_evidenze.update(src, dst, "medio", note={"E05": "E06"})
+    assert [r["ID evidenza"] for r in registro_evidenze.read(dst) if r["Note utente"]] == ["E06"]
 
     cartelle.percorso(c, "scaletta", "A").write_text("Seconda dimostrazione")
     assert "scaletta_A.md" in progetto.stato(c)["B"]["prossima_azione"]
@@ -112,9 +112,9 @@ with tempfile.TemporaryDirectory() as tmp:
     dst = cartelle.percorso(c, "registro", "REC1")
     src.write_text(json.dumps([{**righe[0], "Max": 1000, "Livello": "1"}]))
     with error(ValueError, "L3 deve"):
-        registro_xlsx.write(src, dst, "medio")
+        registro_evidenze.write(src, dst, "medio")
     progetto.versione(c, "REC1", 90, "Palatino", metadati={"finalita": "recupero"})
-    registro_xlsx.write(src, dst, "medio")
+    registro_evidenze.write(src, dst, "medio")
     progetto.approva(c, "REC1", "registro", "medio")
 
     for ruolo in ("correttore", "svolgimento"):
@@ -151,28 +151,28 @@ with tempfile.TemporaryDirectory() as tmp:
         sigla = "locale" if r["ID evidenza"] == "E01" else "retta_param"
         r.update({"Sigla argomento": sigla, "Nome completo argomento": nomi[sigla]})
     src.write_text(json.dumps(righe))
-    registro_xlsx.write(src, dst, "medio")
+    registro_evidenze.write(src, dst, "medio")
     xlsx = cartelle.percorso(q, "domande")
     domande = [dict(argomento=s, versioni=[dict(testo=s, corretta="1", errate=["2", "3"])])
                for s in ("locale", "retta_param")]
-    assert not domande_xlsx.scrivi(domande, xlsx)[0]
+    assert not domande_foglio.scrivi(domande, xlsx)[0]
     banca.aggiungi(q)
     q2 = cartelle.nuova(tmp, "banca", "quiz")
     progetto.argomento(q2, "locale", "Altro", True)
     with error(SystemExit, "ambiguo"):
         banca.componi(q2, "locale", None, None, 1)
-    with patch.object(domande_xlsx, "anteprima", lambda _, pdf: pdf.write_bytes(b"PDF")):
-        domande_xlsx.conferma(q, mostra=True)
+    with patch.object(domande_foglio, "anteprima", lambda _, pdf: pdf.write_bytes(b"PDF")):
+        domande_foglio.conferma(q, mostra=True)
     assert esegui("quiz.py", "genera", q, "--no-pdf").returncode
-    domande_xlsx.conferma(q)
-    wb = load_workbook(xlsx)
-    wb.active["B2"] = "5"
-    wb.save(xlsx)
+    domande_foglio.conferma(q)
+    wb = tabelle.apri(xlsx)
+    wb.attivo.imposta(2, 2, "5")
+    wb.salva(xlsx)
     assert "anteprima" in esegui("quiz.py", "genera", q, "--no-pdf").stderr
     assert not cartelle.percorso(q, "chiavi").exists()
-    wb.active["D2"] = "2"
-    wb.save(xlsx)
-    for file, cmd in [("domande_xlsx.py", "check"), ("domande_xlsx.py", "anteprima"), ("quiz.py", "genera")]:
+    wb.attivo.imposta(2, 4, "2")
+    wb.salva(xlsx)
+    for file, cmd in [("domande_foglio.py", "check"), ("domande_foglio.py", "anteprima"), ("quiz.py", "genera")]:
         r = esegui(file, cmd, q)
         assert r.returncode and "Foglio 'D01' riga 2: alternative ripetute" in r.stdout + r.stderr
 

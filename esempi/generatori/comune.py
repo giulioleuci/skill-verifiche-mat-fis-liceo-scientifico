@@ -57,7 +57,7 @@ def approva_domande(c):
     import quiz
 
     # Stime dei testi fittizi, in secondi. Nessun grafico da costruire.
-    fogli = quiz.leggi_domande(c / "domande/domande.xlsx")
+    fogli = quiz.leggi_domande(c / "domande/domande.ods")
     righe = ["# Quiz · livello medio, calcolatrice, nessun formulario",
              "Secondi per lettura, metodo, calcolo, figura, marcatura e controllo. "
              "Contare una sola volta 60 secondi per le istruzioni. Per foglio usare la versione più lunga."]
@@ -85,7 +85,7 @@ def approva_domande(c):
     righe.append(f"Disponibili {disponibili} min. Stima massima {totale} s. Margine {disponibili * 60 - totale} s.")
     (c / "controlli/tempi.md").write_text("\n".join(righe) + "\n")
     for azione in ("check", "anteprima", "approva"):
-        script("domande_xlsx.py", azione, c)
+        script("domande_foglio.py", azione, c)
 
 
 def scaletta(c, v, durata, punti, note):

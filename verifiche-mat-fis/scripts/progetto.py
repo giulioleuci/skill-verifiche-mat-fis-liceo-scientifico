@@ -22,10 +22,9 @@ import sys
 import tempfile
 from zipfile import BadZipFile
 
-from openpyxl.utils.exceptions import InvalidFileException
 
 import cartelle
-from registro_xlsx import BERSAGLIO, check, read
+from registro_evidenze import BERSAGLIO, check, read
 
 
 EVIDENZA_GLOBALE = "Intero elaborato"
@@ -269,9 +268,9 @@ def stato(path):
                     azione = f"prova_{name}.tex: registro assente, usa prepara-registro se richiesto"
                 elif info["registro"] != "approvato":
                     target = standard if info["registro"] == "da riallineare" else name
-                    azione = f"registro_{target}.xlsx {info['registro']}: confronta, valida e chiedi conferma"
+                    azione = f"registro_{target}.ods {info['registro']}: confronta, valida e chiedi conferma"
                 else:
-                    azione = f"registro_{name}.xlsx: rileggi le note e usa genera-correttore"
+                    azione = f"registro_{name}.ods: rileggi le note e usa genera-correttore"
             except (OSError, ValueError) as error:
                 azione = str(error)
         info["prossima_azione"] = azione
@@ -484,7 +483,7 @@ def main():
             return int(bool(result))
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
-    except (ValueError, OSError, BadZipFile, InvalidFileException, KeyError, TypeError) as error:
+    except (ValueError, OSError, BadZipFile, KeyError, TypeError) as error:
         print(f'Errore: {error}', file=sys.stderr)
         return 1
 

@@ -5,7 +5,7 @@ Per chi modifica la skill. Il sorgente unico è `verifiche-mat-fis/`; tutto il r
 ## 1. Ambiente
 
 ```sh
-python3 -m pip install -r verifiche-mat-fis/requirements.txt    # openpyxl, opencv-python-headless, numpy, sympy
+python3 -m pip install -r verifiche-mat-fis/requirements.txt    # odfpy, openpyxl (lettura XLSX), opencv-python-headless, numpy, sympy
 ```
 
 Per gli esempi servono anche `Pillow`, `pdflatex`, `pdftoppm`, `pdfinfo`; `soffice` è facoltativo, Inkscape serve per l'illustrazione vettoriale dell'esempio di fisica. Per compilare i correttori e le prove in locale: `latexmk`, `pdftotext`. Pacchetti LaTeX: `exam`, `newpxtext`, `newpxmath`, `siunitx`, `physics`, `tcolorbox`, `tikz`, `pgfplots`, `qrcode`, `pdfpages`. Il codice è scritto e testato solo su Linux.
@@ -78,7 +78,7 @@ Si considera «modifica della struttura»: file o cartelle aggiunti, rinominati 
 
 - **Lingua**: documentazione, messaggi di commit, guide e interazioni con i docenti in italiano, chiari, diretti, senza riempitivi.
 - **Commit**: forma imperativa breve in italiano (`Aggiungi supporto a …`, `Correggi validazione …`).
-- **Python**: PEP 8, 4 spazi, `snake_case`, commenti essenziali, dipendenze minime (standard library e `openpyxl`).
+- **Python**: PEP 8, 4 spazi, `snake_case`, commenti essenziali, dipendenze minime (standard library e `odfpy`).
 - **LaTeX**: segui i template in `assets/`; prove studenti anonime e monocromatiche; colori e barre dei punteggi solo nel correttore del docente; ✓ verde e ✗ rosso solo nella scheda dell'alunno.
 - **Calcoli**: ogni passaggio numerico o algebrico è convalidato con uno script Python prima di entrare in tracce o correttori.
 - **Valutazione**: nessun punteggio né voto dall'agente; i totali vengono da software deterministico.

@@ -63,7 +63,7 @@ Rigenera le figure che dipendono da dati o contesto modificati. Confronta le inf
 ## 6. Recupero
 
 Registra `--finalita recupero`. Mantieni NR/PR/R. Solo su richiesta prepara registro e correttore con 1–50 evidenze positive per 1000, senza quote ordinarie.
-Seleziona con il docente i nuclei da recuperare e isola i passaggi che rendono osservabili le lacune. Usa la macro canonica `\grigliarecupero` con una `\linearecupero` per argomento; esiti NR/PR/R secondo la griglia del modello. Nessuna griglia di contenuto precompilata nel template. Per i recuperi personalizzati da `insufficienti.xlsx` (una versione per gruppo di argomenti, 90 minuti) vedi [analisi_registro §4](analisi_registro.md#4-recupero-personalizzato).
+Seleziona con il docente i nuclei da recuperare e isola i passaggi che rendono osservabili le lacune. Usa la macro canonica `\grigliarecupero` con una `\linearecupero` per argomento; esiti NR/PR/R secondo la griglia del modello. Nessuna griglia di contenuto precompilata nel template. Per i recuperi personalizzati da `insufficienti.ods` (una versione per gruppo di argomenti, 90 minuti) vedi [analisi_registro §4](analisi_registro.md#4-recupero-personalizzato).
 
 ## 7. Prove adattate
 
@@ -90,7 +90,7 @@ python3 scripts/rette.py proponi 01_RETTE A --classe medio --griglia nessuna --s
 # Dopo aver mostrato e confermato la scaletta, comprensiva delle consegne
 python3 scripts/progetto.py approva 01_RETTE A scaletta
 python3 scripts/rette.py genera 01_RETTE A
-# Dopo aver mostrato e confermato il registro Excel
+# Dopo aver mostrato e confermato il registro ODS
 python3 scripts/progetto.py approva 01_RETTE A registro
 python3 scripts/rette.py correttore 01_RETTE A
 ```

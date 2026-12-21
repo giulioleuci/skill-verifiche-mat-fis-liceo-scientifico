@@ -8,7 +8,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 - Prove di recupero mirate con griglia di recupero (NR/PR/R);
 - Prove adattate per studenti con BES/DSA e tempi ridotti (stessa difficoltà concettuale, supporti concordati);
 - Correttori per docenti con evidenze, punteggi su scala 1000 e indicatori ANA/SVI/ARG/COM;
-- Quiz a scelta multipla randomizzati con fogli di risposta e correttore statistico con openpyxl.
+- Quiz a scelta multipla randomizzati con fogli di risposta e correttore statistico (fogli ODS).
 
 ## Generalità e Obiettivo
 
@@ -36,8 +36,8 @@ Distingui file parallele e nuove prove per assenti. Stima ogni versione sul test
     - `criteri_disciplinari.md`: macro-aree, pesi per anno, livelli di difficoltà (1/2/3) e relative soglie.
     - `griglia_valutazione.md`: indicatori ANA/SVI/ARG/COM con fasce di livello e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista (ANA/IND/SVI/ARG, ANA/SVI/DAT/ARG) su 1000.
     - `generatore.md`: flusso di generazione prove, scaletta, varianti e recuperi.
-    - `cartelle.md`: schema unico dei percorsi (non-quiz e quiz) di ogni cartella numerata `NN_NOME`, tabelle comando → cartella e privacy; `statistiche.md`: statistiche, importazione, storico, report; `quiz_domande.md`: intervista per `domande.xlsx` e banca.
-    - `registro_evidenze.md` per evidenze e controlli Excel, `soluzione.md` per i passaggi strutturati, `correttore.md` per composizione e consegna.
+    - `cartelle.md`: schema unico dei percorsi (non-quiz e quiz) di ogni cartella numerata `NN_NOME`, tabelle comando → cartella e privacy; `statistiche.md`: statistiche, importazione, storico, report; `quiz_domande.md`: intervista per `domande.ods` e banca.
+    - `registro_evidenze.md` per evidenze e controlli ODS, `soluzione.md` per i passaggi strutturati, `correttore.md` per composizione e consegna.
     - `analisi_registro.md`: analisi per alunno del CSV di un registro online (`_registro/<CM>/`, forza, debolezza, consigli, argomenti da recuperare, insufficienti) e recuperi personalizzati di 90 minuti.
     - `progetto.md`: ciclo di vita del progetto, tracciamento versioni e matrici di copertura.
     - `calcoli.md`: flusso `calcoli/` → `risultati.json` → `\ris{chiave}`, moduli e regole.
@@ -56,7 +56,7 @@ Distingui file parallele e nuove prove per assenti. Stima ogni versione sul test
     - `figure/piano_carrucola.tex`: frammento TikZ riutilizzabile (piano inclinato scabro con molla, carrucola e massetta).
     - `rivedi/`: editor delle letture dei quiz nel browser (`tsconfig.json`, `rivedi.html`, `rivedi.ts` e `rivedi.js` compilato: dopo ogni modifica al `.ts` esegui `npx -p typescript tsc -p verifiche-mat-fis/assets/rivedi` e versiona anche il `.js`; nessuna dipendenza a runtime).
   - `scripts/`: utility Python a supporto:
-    - `registro_xlsx.py`: generazione, formattazione dark `#1C1C1C`, validazione (`check`) e aggiornamento (`update` con `--nota` per trasferimenti espliciti) del registro evidenze.
+    - `registro_evidenze.py`: generazione, formattazione dark `#1C1C1C`, validazione (`check`) e aggiornamento (`update` con `--nota` per trasferimenti espliciti) del registro evidenze.
     - `correttore.py`: compone il correttore (e, su richiesta, lo svolgimento studenti) da registro approvato e `soluzione_<V>.json`.
     - `compila.py`: `prova` e `correttore`: compilazione locale con `latexmk`, controllo delle pagine e testo estratto in `controlli/`.
     - `rette.py`: `proponi`, `genera`, `correttore` per la verifica parametrica di 45 minuti sulle rette (3ª), con file parallele (`--standard --seme`) e ridotta (`--ridotta`).
@@ -65,15 +65,16 @@ Distingui file parallele e nuove prove per assenti. Stima ogni versione sul test
     - `fascicolo.py`: schede di feedback unite in `Schede_complete*.pdf` (anche fronte-retro) con pdflatex e pdfpages.
     - `quiz.py`: creazione varianti con foglio risposte a cerchi (`genera`, con `--annullata`, `--minimo` e colonna `Alternative fisse`; non sovrascrive `quiz_chiavi.json`), lettura delle scansioni con risposte proposte e confidenza (`leggi`, rilanciabile: aggiunge solo i file nuovi), editor nel browser (`rivedi`, server locale con `assets/rivedi/`, anche scelta del codice se il QR non si legge) e reportistica statistica (`correggi` con `--revisione-confermata` per scansioni).
     - `statistiche.py`: statistiche comuni (descrittive, difficoltà, discriminazione, affidabilità, segnalazioni), storico (`chiudi`) e report di classe (`report`).
-    - `registro_online.py`: `analizza` (CSV anonimo → `analisi.xlsx` e `insufficienti.xlsx` con voto medio ≤ 5,75, testi da `testi.json` scritto dall'LLM), `gruppi` (una versione `REC<n>` per gruppo di argomenti), `fonti` (esercizi già assegnati per argomento).
+    - `registro_online.py`: `analizza` (CSV anonimo → `analisi.ods` e `insufficienti.ods` con voto medio ≤ 5,75, testi da `testi.json` scritto dall'LLM), `gruppi` (una versione `REC<n>` per gruppo di argomenti), `fonti` (esercizi già assegnati per argomento).
     - `importa.py`: punteggi anonimi del docente (una colonna per alunno) per prove scritte e quiz.
-    - `cartelle.py`: schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e cartelle numerate `NN_NOME` (`nuova`, `elenco`, `verifica`, `migra`); tutti gli script prendono `NN_NOME` (e l'ID versione) e non accettano percorsi liberi. `banca.py`: banca delle domande. `domande_xlsx.py` controlla `domande.xlsx` e lega `anteprima` e `approva` alle impronte di Excel e PDF prima della stampa.
+    - `cartelle.py`: schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e cartelle numerate `NN_NOME` (`nuova`, `elenco`, `verifica`, `migra`; `migra DIR --ods [--applica]` rigenera in ODS i vecchi XLSX e li rinomina `_DEPRECATO`, dopo conferma del docente); tutti gli script prendono `NN_NOME` (e l'ID versione) e non accettano percorsi liberi. `banca.py`: banca delle domande. `domande_foglio.py` controlla `domande.ods` e lega `anteprima` e `approva` alle impronte del foglio e del PDF prima della stampa.
     - `test_statistiche.py`: test di regressione di cartelle, statistiche, importazione, banca e domande.
     - `omr.py`: geometria del foglio risposte, TikZ e lettura OpenCV (quadrati di riferimento, QR, riempimento dei cerchi).
-    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`: test di regressione delle utility.
+    - `tabelle.py`: lettura e scrittura dei fogli di calcolo (`Libro`, `Foglio`): ODS con tema scuro, celle unite e riquadri bloccati; i vecchi XLSX si leggono soltanto (formato riconosciuto dal contenuto; se manca un `.ods` si apre l'`.xlsx` o `_DEPRECATO.xlsx` omonimo). Grafici non supportati.
+    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`: test di regressione delle utility.
     - `calcoli.py`: `esegui` (script di `calcoli/`, `--versione` per risultati isolati, `risultati_condivisi` esplicito per il file comune), `applica` (`\ris{chiave}` → valori da `risultati.json`), `lint` (numeri senza origine), `ricette`, `costanti`.
     - `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py`: moduli di calcolo (sympy esatto, controlli a due vie) importati dagli script di `calcoli/`; guida in `references/calcoli.md`. `test_calcoli.py`: test di regressione.
-  - `requirements.txt`: dipendenze Python (`openpyxl`, `opencv-python-headless`, `numpy`, `sympy`).
+  - `requirements.txt`: dipendenze Python (`odfpy`, `openpyxl` solo per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`).
 - `esempi/`: flussi completi di esempio per ogni comando e opzione della skill, con alunni fittizi (non fa parte della skill né del pacchetto plugin).
   - `README.md`: mappa comando → cartella/file e opzione → esempio; `LIMITI.md`: limiti noti (requisiti dei font, scansioni simulate).
   - `genera_esempi.py`: rigenera tutto eseguendo gli script reali della skill e compilando i sorgenti; si ferma se un comando di `SKILL.md` manca nel README degli esempi.
@@ -98,14 +99,15 @@ Distingui file parallele e nuove prove per assenti. Stima ogni versione sul test
   python3 verifiche-mat-fis/scripts/test_statistiche.py
   python3 verifiche-mat-fis/scripts/test_registro_online.py
   python3 verifiche-mat-fis/scripts/test_calcoli.py
+  python3 verifiche-mat-fis/scripts/test_tabelle.py
   ```
 - **Rigenerazione degli esempi** (dalla radice, richiede anche `Pillow`, `sympy`, `pdflatex`, `pdftoppm`, `pdfinfo` e, per il PDF adattato, XeLaTeX, fontconfig e OpenDyslexic. `soffice` facoltativo):
   ```bash
   python3 esempi/genera_esempi.py
   ```
-- **Validazione registri Excel**:
+- **Validazione registri ODS**:
   ```bash
-  python3 verifiche-mat-fis/scripts/registro_xlsx.py check NN_NOME A --classe medio
+  python3 verifiche-mat-fis/scripts/registro_evidenze.py check NN_NOME A --classe medio
   ```
 - **Compilazione LaTeX**:
   - Motore predefinito: `pdflatex` (due passate per riferimenti e paginazione).
@@ -115,7 +117,7 @@ Distingui file parallele e nuove prove per assenti. Stima ogni versione sul test
 ## Convenzioni di Codice e Contenuto
 
 - **Lingua**: la documentazione, i messaggi di commit, le guide e le interazioni con i docenti sono rigorosamente in lingua italiana, chiari, diretti e privi di riempitivi.
-- **Python**: conformità a PEP 8, rientri a 4 spazi, nomi in `snake_case`, commenti essenziali. Dipendenze minime: privilegiare la libreria standard e `openpyxl`.
+- **Python**: conformità a PEP 8, rientri a 4 spazi, nomi in `snake_case`, commenti essenziali. Dipendenze minime: privilegiare la libreria standard e `odfpy` (ODS).
 - **LaTeX**: seguire il layout definito nei template in `assets/`. Prove studenti rigorosamente anonime (nessuna indicazione di fila o soluzioni), monocromatiche; evidenze colorate e barre punteggio riservate esclusivamente al correttore docente.
 - **Evidenze e punteggi**:
   - Tra 1 e 50 evidenze positive con somma totale esattamente uguale a 1000.

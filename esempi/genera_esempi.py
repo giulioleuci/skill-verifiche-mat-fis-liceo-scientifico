@@ -5,9 +5,9 @@ quiz) e compilando i sorgenti LaTeX. Da lanciare dalla radice del repository dop
     python3 esempi/genera_esempi.py
 
 I sorgenti scritti a mano (testi delle prove, evidenze, correttori, dati degli alunni fittizi) restano nelle
-cartelle; i file generati (registri, PDF, Excel, scansioni simulate, esiti dei controlli) si riscrivono.
+cartelle; i file generati (registri, PDF, fogli ODS, scansioni simulate, esiti dei controlli) si riscrivono.
 Se cambiano template, comandi o formati della skill, aggiorna prima i sorgenti dell'esempio interessato e README.md.
-Richiede: openpyxl, opencv-python-headless, numpy, Pillow, sympy, pdflatex, latexmk, pdftoppm, pdfinfo, pdftotext, Inkscape.
+Richiede: odfpy, openpyxl, opencv-python-headless, numpy, Pillow, sympy, pdflatex, latexmk, pdftoppm, pdfinfo, pdftotext, Inkscape.
 Per il PDF adattato servono anche XeLaTeX e OpenDyslexic."""
 import json
 import re
@@ -45,7 +45,7 @@ def compila(tex):
 
 
 def registro(*args, out=None):
-    return script("registro_xlsx.py", *args, out=out)
+    return script("registro_evidenze.py", *args, out=out)
 
 
 def progetto(*args, out=None, ok=(0,)):
@@ -58,15 +58,15 @@ def versione(c, v, durata=100, font="Palatino", standard=None, fase="nuova"):
         progetto("versione", c, v, "--durata", durata, "--font", font, "--fase", fase, *(["--standard", standard] if standard else []))
 
 
-def nota(xlsx):
-    """Modifica del docente: nota utente su E05 (in un file xlsx, come farebbe il docente in Excel)."""
-    from openpyxl import load_workbook
-    wb = load_workbook(xlsx); ws = wb.active
-    col = {c.value: c.column for c in ws[1]}
+def nota(ods):
+    """Modifica del docente: nota utente su E05 (in un file ODS, come farebbe il docente in LibreOffice)."""
+    import tabelle
+    wb = tabelle.apri(ods); ws = wb.attivo
+    col = {v: i for i, v in enumerate(ws.righe[0], 1)}
     for riga in range(2, ws.max_row + 1):
-        if ws.cell(riga, 1).value == "E05":
-            ws.cell(riga, col["Note utente"]).value = "Ammesso anche il risultato approssimato 5,06 se compare la forma esatta."
-    wb.save(xlsx)
+        if ws.valore(riga, 1) == "E05":
+            ws.imposta(riga, col["Note utente"], "Ammesso anche il risultato approssimato 5,06 se compare la forma esatta.")
+    wb.salva(ods)
 
 
 def soluzione(c, sorgente, *opzioni):
@@ -194,7 +194,7 @@ def controlla_difficolta(path):
 
 def es01():
     r, k = E1 / "registri", E1 / "controlli"
-    for f in r.glob("*.xlsx"):
+    for f in (*r.glob("*.xlsx"), *r.glob("*.ods")):
         f.unlink()
     for f in k.glob("*"):
         f.unlink()
@@ -203,13 +203,13 @@ def es01():
     scalette_rette()
     # versione A: prima revisione (A_REV1), poi modifica del docente (nota + massimi) con `update`
     registro("write", E1, "A_REV1", "--classe", "medio")
-    shutil.copy(r / "registro_A_REV1.xlsx", r / "registro_A.xlsx")
-    nota(r / "registro_A.xlsx")
+    shutil.copy(r / "registro_A_REV1.ods", r / "registro_A.ods")
+    nota(r / "registro_A.ods")
     registro("update", E1, "A", "--classe", "medio", out=k / "update_A.txt")
     registro("write", E1, "B", "--classe", "medio")
     registro("write", E1, "A_TEMPO", "--classe", "medio")
     registro("write", E1, "A_FLAT", "--classe", "medio", "--layout", "flat")  # solo su richiesta del docente
-    nota(r / "registro_A_FLAT.xlsx")
+    nota(r / "registro_A_FLAT.ods")
     for v in ("A", "B", "A_TEMPO", "A_FLAT"):
         registro("check", E1, v, "--classe", "medio", out=k / f"check_{v}.txt")
     # stato prima dell'approvazione, approvazioni nell'ordine standard -> derivate, stato finale
@@ -254,7 +254,7 @@ def es02():
         righe.append({**base[j], "ID evidenza": f"E{i:02}", "Esercizio": es, "Punto/gruppo": punto,
                       "Descrizione evidenza": azione, "Max": 250, "Livello": "1"})
     (c / "registri/evidenze_REC.json").write_text(json.dumps(righe, ensure_ascii=False, indent=2))
-    (c / "registri/registro_REC.xlsx").unlink(missing_ok=True)
+    (c / "registri/registro_REC.ods").unlink(missing_ok=True)
     registro("write", c, "REC", "--classe", "medio")
     progetto("approva", c, "REC", "registro", "--classe", "medio")
     compila(c / "prove/prova_REC.tex")
@@ -267,7 +267,7 @@ def es03():
     run("inkscape", "carrelli_A.svg", "--export-area-drawing", "--export-filename=carrelli_A.pdf",
         cwd=c / "calcoli/figure")
     script("calcoli.py", "esegui", c)
-    (c / "registri/registro_A.xlsx").unlink(missing_ok=True)
+    (c / "registri/registro_A.ods").unlink(missing_ok=True)
     registro("write", c, "A", "--classe", "medio")
     registro("check", c, "A", "--classe", "medio", out=c / "controlli/check_A.txt")
     testi = re.findall(r"^\\question (.*)", (c / "prove/prova_A.tex").read_text(), re.M)
@@ -334,7 +334,7 @@ def es_registro():
 
 
 def es_rette_parametriche():
-    from openpyxl import load_workbook
+    import tabelle
 
     c = prepara("17_RETTE_PARAMETRICHE", "prova", pulisci=("scalette", "prove", "registri",
                                                         "correttori", "calcoli", "controlli"))
@@ -359,13 +359,12 @@ def es_rette_parametriche():
         raise ValueError("I risultati A e B devono essere distinti e indipendenti.")
 
     # Modifica fittizia del docente, poi nuova approvazione e rigenerazione.
-    registro_a = c / "registri/registro_A.xlsx"
-    wb = load_workbook(registro_a)
-    ws = wb.active
-    colonne = {cella.value: cella.column for cella in ws[1]}
-    ws.cell(2, colonne["Note utente"]).value = "Accettare anche la verifica in forma implicita."
-    wb.save(registro_a)
-    wb.close()
+    registro_a = c / "registri/registro_A.ods"
+    wb = tabelle.apri(registro_a)
+    ws = wb.attivo
+    colonne = {v: i for i, v in enumerate(ws.righe[0], 1)}
+    ws.imposta(2, colonne["Note utente"], "Accettare anche la verifica in forma implicita.")
+    wb.salva(registro_a)
     script("rette.py", "correttore", c, "A", ok=(1,))
     progetto("approva", c, "A", "registro")
     script("rette.py", "correttore", c, "A", "--svolgimento")
@@ -380,6 +379,31 @@ def es_rette_parametriche():
     verifica(c)
 
 
+def migrazione_ods():
+    """`cartelle.py migra --ods` su una copia in XLSX del registro A di 01: elenco, conferma (--applica), registro riletto uguale."""
+    import tempfile
+    from openpyxl import Workbook
+    import registro_evidenze
+    import tabelle
+    ods = E1 / "registri/registro_A.ods"
+    foglio = tabelle.apri(ods).attivo
+    with tempfile.TemporaryDirectory() as t:
+        c = Path(t) / "01_VERIFICA_RETTE"
+        (c / "registri").mkdir(parents=True)
+        shutil.copy(E1 / "progetto.json", c / "progetto.json")
+        x = Workbook()
+        for riga in foglio.righe:
+            x.active.append(riga)
+        for u in foglio.unite:
+            x.active.merge_cells(u)
+        x.save(c / "registri/registro_A.xlsx")
+        elenco = run(PY, SCRIPTS / "cartelle.py", "migra", c, "--ods").stdout
+        run(PY, SCRIPTS / "cartelle.py", "migra", c, "--ods", "--applica")
+        assert (c / "registri/registro_A_DEPRECATO.xlsx").is_file()
+        assert registro_evidenze.read(c / "registri/registro_A.ods") == registro_evidenze.read(ods), "migrazione non fedele"
+        (RADICE / "_sintesi/migrazione_ods.txt").write_text(elenco.replace(f"{t}/", "") + "(applicato con --applica dopo la conferma del docente: registro_A.ods riletto identico)\n", encoding="utf-8")
+
+
 def altri():
     run(PY, QUI / "generatori/genera_esami.py")
     run(PY, QUI / "generatori/genera_quiz.py")
@@ -391,6 +415,7 @@ def altri():
         verifica(c)
     for path in RADICE.glob("*/scalette/scaletta_*.md"):
         controlla_difficolta(path)
+    migrazione_ods()
     print("schema delle cartelle: ok")
 
 

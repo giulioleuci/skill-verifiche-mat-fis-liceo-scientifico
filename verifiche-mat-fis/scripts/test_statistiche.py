@@ -1,10 +1,10 @@
-"""Check di cartelle, statistiche, importa, banca e domande_xlsx: python scripts/test_statistiche.py (alunni fittizi)"""
+"""Check di cartelle, statistiche, importa, banca e domande_foglio: python scripts/test_statistiche.py (alunni fittizi)"""
 import csv, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import banca, cartelle, conversione_voto as c, domande_xlsx, statistiche
-from openpyxl import Workbook, load_workbook
+import banca, cartelle, conversione_voto as c, domande_foglio, statistiche
+import tabelle
 
 S = Path(__file__).parent
 def py(*a, ok=True):
@@ -42,21 +42,24 @@ with tempfile.TemporaryDirectory() as d:
     (x / "scalette/scaletta_B.md").write_text("x")
     assert "versione B non registrata" in " ".join(cartelle.verifica(x))
 
-    # prova scritta importata dal correttore Excel con una colonna per alunno (anche con colonna vuota e senza nomi)
+    # prova scritta importata dal correttore ODS con una colonna per alunno (anche con colonna vuota e senza nomi)
     ev = lambda i, mx, liv, ind: {"ID evidenza": f"E{i:02d}", "Esercizio": 1 if i < 4 else 2, "Punto/gruppo": "x", "Indicatore": ind, "Sigla argomento": "retta_analitica",
                                   "Max": mx, "Descrizione evidenza": "d", "Nome completo argomento": "Retta", "Livello": liv}
     (d / "r.json").write_text(json.dumps([ev(1, 200, "1A", "ANA"), ev(2, 250, "2A", "SVI"), ev(3, 450, "2", "SVI"), ev(4, 50, "3A", "ARG"), ev(5, 50, "3", "ARG")]))
     (t6 / "registri/evidenze_A.json").write_bytes((d / "r.json").read_bytes())
-    py(S / "registro_xlsx.py", "write", t6, "A", "--classe", "medio")
-    assert (t6 / "registri/registro_A.xlsx").exists() and "evidenze=5" in py(S / "registro_xlsx.py", "check", t6, "A", "--classe", "medio").stdout
-    ca = t6 / "consegne/A/ca.xlsx"; ca.parent.mkdir(parents=True); shutil.copy(t6 / "registri/registro_A.xlsx", ca)  # punteggi del docente: registro + una colonna per alunno
-    w = load_workbook(ca); ws = w.active; k0 = ws.max_column
+    py(S / "registro_evidenze.py", "write", t6, "A", "--classe", "medio")
+    assert (t6 / "registri/registro_A.ods").exists() and "evidenze=5" in py(S / "registro_evidenze.py", "check", t6, "A", "--classe", "medio").stdout
+    ca = t6 / "consegne/A/ca.ods"; ca.parent.mkdir(parents=True); shutil.copy(t6 / "registri/registro_A.ods", ca)  # punteggi del docente: registro + una colonna per alunno
+    w = tabelle.apri(ca); ws = w.attivo; k0 = ws.max_column
     for k, pct in enumerate(({"E01": 100, "E02": 100, "E03": 100, "E04": 100, "E05": 100}, {"E01": 100, "E02": 0}, {}), 1):
-        ws.cell(1, k0 + k, f"Alunno{k} Fittizio")
+        ws.imposta(1, k0 + k, f"Alunno{k} Fittizio")
         for r in range(2, ws.max_row + 1):
-            ws.cell(r, k0 + k, pct.get(ws.cell(r, 1).value, 0) if ws.cell(r, 1).value else None)
-    w.save(ca)
-    w = load_workbook(ca); w.active.insert_cols(load_workbook(t6 / "registri/registro_A.xlsx").active.max_column + 1); w.save(ca)  # colonna vuota prima degli alunni
+            ws.imposta(r, k0 + k, pct.get(ws.valore(r, 1), 0) if ws.valore(r, 1) else None)
+    w.salva(ca)
+    w = tabelle.apri(ca)
+    for r in w.attivo.righe:
+        r.insert(k0, None)
+    w.salva(ca)  # colonna vuota prima degli alunni
     r = py(S / "importa.py", "prova", t6, "A", ca)
     assert "sembrano nomi" in r.stderr and "Fittizio" not in r.stdout + r.stderr
     ris = t6 / "statistiche/A"
@@ -68,7 +71,7 @@ with tempfile.TemporaryDirectory() as d:
     p = json.loads((t6 / "progetto.json").read_text()); p["versioni"] = {"A": {"fase": "correttore approvato"}}
     (t6 / "progetto.json").write_text(json.dumps(p))
     py(S / "statistiche.py", "chiudi", t6); py(S / "statistiche.py", "report", t6)
-    assert (d / "_storico/storico.csv").exists() and (d / "_storico/storico.xlsx").exists() and (ris / "report_classe.md").exists()
+    assert (d / "_storico/storico.csv").exists() and (d / "_storico/storico.ods").exists() and (d / "_storico/storico.png").stat().st_size > 1000 and (ris / "report_classe.md").exists()
     assert {r["prova"] for r in statistiche.leggi_csv(d / "_storico/storico.csv")} == {"06_TERZA/A"}
     p = json.loads((t6 / "progetto.json").read_text())
     assert p["fase"] == "chiusa" and p["versioni"]["A"]["fase"] == "chiusa"  # anche con versioni: elenco e stato la mostrano
@@ -80,76 +83,77 @@ with tempfile.TemporaryDirectory() as d:
     dom = [{"argomento": "retta_analitica", "indicatore": "ANA", "versioni": [{"testo": f"Quanto fa $1+{i}$?", "corretta": str(1 + i), "errate": ["7", "8", "9"]}]} for i in range(3)]
     q = b
     (q / "domande/domande_rette.json").write_text(json.dumps(dom))
-    assert py(S / "domande_xlsx.py", "write", q, q / "domande/domande_rette.json").returncode == 0 and (q / "domande/domande.xlsx").exists()
+    assert py(S / "domande_foglio.py", "write", q, q / "domande/domande_rette.json").returncode == 0 and (q / "domande/domande.ods").exists()
     dom[0]["versioni"][0]["errate"] = ["7", "7", "9"]; (d / "d.json").write_text(json.dumps(dom))
-    domande_xlsx_prima = (q / "domande/domande.xlsx").read_bytes()
-    assert py(S / "domande_xlsx.py", "write", q, d / "d.json", ok=False).returncode == 1  # alternativa ripetuta
-    assert (q / "domande/domande.xlsx").read_bytes() == domande_xlsx_prima
-    wb = Workbook(); ws = wb.active  # colonne in un altro ordine; con 'Alternative fisse' la corretta sta fra le alternative
+    domande_foglio_prima = (q / "domande/domande.ods").read_bytes()
+    assert py(S / "domande_foglio.py", "write", q, d / "d.json", ok=False).returncode == 1  # alternativa ripetuta
+    assert (q / "domande/domande.ods").read_bytes() == domande_foglio_prima
+    wb = tabelle.Libro(); ws = wb.crea("D01")  # colonne in un altro ordine; con 'Alternative fisse' la corretta sta fra le alternative
     ws.append(["Argomento", "Risposta corretta", "Testo della domanda", "Alternativa 1", "Alternativa 2", "Alternative fisse"])
-    ws.append(["retta_analitica", "2", "Quanto fa $1+1$?", "2", "Nessuna delle precedenti", 1]); wb.save(d / "fisse.xlsx")
-    assert domande_xlsx.controlla(d / "fisse.xlsx")[0] == []
-    domande_xlsx.conferma(q, mostra=True)
-    domande_xlsx.conferma(q)
+    ws.append(["retta_analitica", "2", "Quanto fa $1+1$?", "2", "Nessuna delle precedenti", 1]); wb.salva(d / "fisse.ods")
+    assert domande_foglio.controlla(d / "fisse.ods")[0] == []
+    domande_foglio.conferma(q, mostra=True)
+    domande_foglio.conferma(q)
     py(S / "quiz.py", "genera", q, "--varianti", "2", "--no-pdf")
     k = json.loads((q / "varianti/quiz_chiavi.json").read_text())["varianti"]
-    wb = Workbook(); ws = wb.active
+    wb = tabelle.Libro(); ws = wb.crea("Punteggi")
     ws.append(["Domanda", "x", "y", "z"]); ws.append(["Variante", k[0]["codice"], k[0]["codice"], k[1]["codice"]])
     for n in range(3):
         ws.append([n + 1, k[0]["domande"][n]["corretta"], "Z", None])
-    wb.save(q / "consegne/p.xlsx")
+    wb.salva(q / "consegne/p.ods")
     import shutil as _sh; _sh.rmtree(q / "correzioni"); (q / "correzioni").mkdir()  # il modello vuoto di genera: l'importazione scrive il suo
-    py(S / "importa.py", "quiz", q, q / "consegne/p.xlsx", "--chiavi", q / "varianti/quiz_chiavi.json")
+    py(S / "importa.py", "quiz", q, q / "consegne/p.ods", "--chiavi", q / "varianti/quiz_chiavi.json")
     dist = statistiche.leggi_csv(q / "statistiche/statistiche_domande.csv")
-    assert len(dist) == 3 and (q / "statistiche/statistiche_distrattori.csv").exists() and (q / "correzioni/quiz_risultati.xlsx").exists()
-    studenti = load_workbook(q / "correzioni/quiz_risultati.xlsx")["Studenti"]
-    assert [(r[0], r[3]) for r in studenti.iter_rows(min_row=2, values_only=True)] == [("A01", 0), ("A02", 0), ("A03", 3)]
-    prima = (q / "correzioni/risposte_studenti.xlsx").read_bytes()
-    ws.delete_rows(5)
-    wb.save(q / "consegne/p.xlsx")
-    r = py(S / "importa.py", "quiz", q, q / "consegne/p.xlsx", "--chiavi", q / "varianti/quiz_chiavi.json", ok=False)
-    assert r.returncode and "mancanti" in r.stderr and (q / "correzioni/risposte_studenti.xlsx").read_bytes() == prima
+    assert len(dist) == 3 and (q / "statistiche/statistiche_distrattori.csv").exists() and (q / "correzioni/quiz_risultati.ods").exists()
+    assert all((q / "statistiche" / f).stat().st_size > 1000 for f in ("distribuzione.png", "esiti_domande.png"))
+    studenti = tabelle.apri(q / "correzioni/quiz_risultati.ods")["Studenti"]
+    assert [(r[0], r[3]) for r in studenti.righe[1:]] == [("A01", 0), ("A02", 0), ("A03", 3)]
+    prima = (q / "correzioni/risposte_studenti.ods").read_bytes()
+    del ws.righe[4]
+    wb.salva(q / "consegne/p.ods")
+    r = py(S / "importa.py", "quiz", q, q / "consegne/p.ods", "--chiavi", q / "varianti/quiz_chiavi.json", ok=False)
+    assert r.returncode and "mancanti" in r.stderr and (q / "correzioni/risposte_studenti.ods").read_bytes() == prima
     assert cartelle.verifica(q) == [], cartelle.verifica(q)
     py(S / "banca.py", "aggiungi", q)
-    b = load_workbook(d / "_banca/banca.xlsx").active
-    assert b.max_row == 4 and b["G2"].value is not None and b["I2"].value == q.name and b["C2"].value.splitlines() == ["7", "8", "9"]
+    b = tabelle.apri(d / "_banca/banca.ods").attivo
+    assert b.max_row == 4 and b.valore(2, 7) is not None and b.valore(2, 9) == q.name and b.valore(2, 3).splitlines() == ["7", "8", "9"]
     assert "già nella banca" in py(S / "banca.py", "aggiungi", q, ok=False).stderr  # due volte = alunni contati due volte
-    assert load_workbook(d / "_banca/banca.xlsx").active["H2"].value == b["H2"].value
+    assert tabelle.apri(d / "_banca/banca.ods").attivo.valore(2, 8) == b.valore(2, 8)
     q2 = cartelle.nuova(d, "dalla banca", "quiz")
     py(S / "banca.py", "componi", q2, "--n", "2", "--indicatore", "ANA")
-    assert len(load_workbook(q2 / "domande/domande.xlsx").sheetnames) == 2
+    assert len(tabelle.apri(q2 / "domande/domande.ods").nomi) == 2
     # quiz senza chiavi: 1/0
     q3 = cartelle.nuova(d, "esiti", "quiz", importata=True)
-    wb = Workbook(); ws = wb.active
+    wb = tabelle.Libro(); ws = wb.crea("Punteggi")
     ws.append(["Domanda", "x", "y", "z"])
     ws.append(["Variante", "A", "B", "A"])
     for n in (1, 2):
         ws.append([n, 1, 0])
-    wb.save(q3 / "consegne/u.xlsx")
+    wb.salva(q3 / "consegne/u.ods")
     (q3 / "statistiche/statistiche_distrattori.csv").write_text("vecchio risultato")
-    py(S / "importa.py", "quiz", q3, q3 / "consegne/u.xlsx")
+    py(S / "importa.py", "quiz", q3, q3 / "consegne/u.ods")
     assert not (q3 / "statistiche/statistiche_distrattori.csv").exists() and (q3 / "statistiche/statistiche_domande.csv").exists()
-    assert load_workbook(q3 / "correzioni/quiz_risultati.xlsx")["Studenti"].max_row == 4
+    assert tabelle.apri(q3 / "correzioni/quiz_risultati.ods")["Studenti"].max_row == 4
 
     # La banca conserva l'ordine fisso e i punteggi per domanda.
     fissa = cartelle.nuova(d, "storia", "quiz")
-    wb = load_workbook(d / "fisse.xlsx")
-    wb.active["C2"] = "Una domanda distinta"
-    wb.active.append(["retta_analitica", "1", "Altra domanda", "1", "Un'alternativa\nsu due righe", "tutte"])
-    wb.active["G1"] = "Punteggio corretta"
-    wb.active["G3"] = 6
-    wb.save(fissa / "domande/domande.xlsx")
+    wb = tabelle.apri(d / "fisse.ods")
+    wb.attivo.imposta(2, 3, "Una domanda distinta")
+    wb.attivo.append(["retta_analitica", "1", "Altra domanda", "1", "Un'alternativa\nsu due righe", "tutte"])
+    wb.attivo.imposta(1, 7, "Punteggio corretta")
+    wb.attivo.imposta(3, 7, 6)
+    wb.salva(fissa / "domande/domande.ods")
     py(S / "banca.py", "aggiungi", fissa)
     py(S / "banca.py", "componi", q2, "--n", 5, "--argomento", "retta_analitica")
     import quiz
-    riprese = {v[0]["testo"]: v[0] for v in quiz.leggi_domande(q2 / "domande/domande.xlsx").values()}
+    riprese = {v[0]["testo"]: v[0] for v in quiz.leggi_domande(q2 / "domande/domande.ods").values()}
     assert riprese["Altra domanda"]["fisse"] == 2 and riprese["Altra domanda"]["punti"][0] == 6
     assert riprese["Altra domanda"]["errate"] == ["Un'alternativa\nsu due righe"]
 
     # migrazione dal vecchio layout (risultati/, scansioni/, quiz_out/): elenco senza --applica, poi spostamento
     old = d / "07_VECCHIO"
-    for f in ("domande.xlsx", "quiz_stampa.pdf", "quiz_out/quiz_AB12.pdf", "quiz_out/quiz_chiavi.json", "quiz_out/risposte_studenti.xlsx",
-              "quiz_out/letture/letture.json", "scansioni/Rossi_Fittizio.pdf", "risultati/statistiche_classe.csv", "risultati/quiz_risultati.xlsx", "progetto_stato.txt"):
+    for f in ("domande.ods", "quiz_stampa.pdf", "quiz_out/quiz_AB12.pdf", "quiz_out/quiz_chiavi.json", "quiz_out/risposte_studenti.ods",
+              "quiz_out/letture/letture.json", "scansioni/Rossi_Fittizio.pdf", "risultati/statistiche_classe.csv", "risultati/quiz_risultati.ods", "progetto_stato.txt"):
         (old / f).parent.mkdir(parents=True, exist_ok=True); (old / f).write_text("x")
     (old / "progetto.json").write_text(json.dumps({"tipo": "quiz", "nome": "VECCHIO"}))
     assert len(cartelle.migra(old)) == 10 and (old / "quiz_out").exists()
@@ -158,7 +162,7 @@ with tempfile.TemporaryDirectory() as d:
     conflitto.write_text("già presente")
     (old / ".gitignore").write_text("dati_privati/\n")
     r = py(S / "cartelle.py", "migra", old, "--applica", ok=False)
-    assert r.returncode and (old / "domande.xlsx").exists() and (old / "scansioni/Rossi_Fittizio.pdf").exists()
+    assert r.returncode and (old / "domande.ods").exists() and (old / "scansioni/Rossi_Fittizio.pdf").exists()
     conflitto.unlink()
     cartelle.migra(old, applica=True)
     assert (old / ".gitignore").read_text() == "dati_privati/\nconsegne/\ncorrezioni/\n"

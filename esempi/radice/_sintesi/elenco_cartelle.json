@@ -45,13 +45,13 @@
     "cartella": "08_QUIZ_MATEMATICA_SCANSIONI",
     "tipo": "quiz",
     "fase": "nuova",
-    "statistiche": 5
+    "statistiche": 7
   },
   {
     "cartella": "09_QUIZ_FISICA_INDICATORI",
     "tipo": "quiz",
     "fase": "nuova",
-    "statistiche": 6
+    "statistiche": 8
   },
   {
     "cartella": "10_QUIZ_A3_FASCICOLO",
@@ -69,13 +69,13 @@
     "cartella": "12_QUIZ_CINEMATICA_IMPORTATO",
     "tipo": "quiz",
     "fase": "chiusa",
-    "statistiche": 7
+    "statistiche": 9
   },
   {
     "cartella": "13_QUIZ_ESITI_IMPORTATO",
     "tipo": "quiz",
     "fase": "nuova",
-    "statistiche": 4
+    "statistiche": 6
   },
   {
     "cartella": "14_VERIFICA_RETTE_IMPORTATA",

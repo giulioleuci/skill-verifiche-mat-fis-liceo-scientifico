@@ -2,7 +2,7 @@
 
 Tutti gli script stanno in `verifiche-mat-fis/scripts/`. Si lanciano dalla radice della skill (o dal percorso in cui è installata) con `python3 scripts/<nome>.py`. Prendono la cartella `NN_NOME` (e, per le prove, l'ID versione) e ricavano i percorsi da `cartelle.py`: non esistono `--out` o percorsi liberi. Di solito li lancia l'assistente; puoi lanciarli anche tu. Per i comandi della skill che li usano vedi [comandi.md](comandi.md).
 
-Dipendenze: `python3 -m pip install -r verifiche-mat-fis/requirements.txt` (`openpyxl`, `opencv-python-headless`, `numpy`, `sympy`). Programmi esterni: `pdflatex` (o `xelatex`/`lualatex`), `latexmk`, `pdfinfo`, `pdftotext`, `pdftoppm`, `pdfunite` (Poppler). Solo su Linux è verificato.
+Dipendenze: `python3 -m pip install -r verifiche-mat-fis/requirements.txt` (`odfpy`, `openpyxl` per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`). Programmi esterni: `pdflatex` (o `xelatex`/`lualatex`), `latexmk`, `pdfinfo`, `pdftotext`, `pdftoppm`, `pdfunite` (Poppler). Solo su Linux è verificato.
 
 ## Indice
 
@@ -20,6 +20,7 @@ Schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e gestione delle car
 | `elenco [--radice DIR]` | Tipo, fase e file di statistiche di ogni cartella. |
 | `verifica NN_NOME` | Elenca le difformità dallo schema (exit 1). |
 | `migra NN_NOME [--versione V] [--applica]` | Porta il vecchio layout a quello attuale; senza `--applica` elenca soltanto. |
+| `migra DIR --ods [--applica]` | Rigenera in ODS i vecchi XLSX di `DIR` (registri con note comprese) e li rinomina `nome_DEPRECATO.xlsx`. Senza `--applica` elenca soltanto: chiedi conferma al docente prima. I grafici non si migrano; dopo la migrazione dei quiz rifai anteprima e approvazione delle domande. |
 
 `controlla-consegne NN_NOME V` verifica i nomi codificati delle scansioni scritte senza mostrarli.
 
@@ -42,17 +43,17 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 
 ## Registro e correttore
 
-### `registro_xlsx.py`
+### `registro_evidenze.py`
 
 Generazione, formattazione scura (`#1C1C1C`), validazione e aggiornamento del registro delle evidenze.
 
 | Sottocomando | Effetto |
 |---|---|
-| `write NN_NOME V --classe basso\|medio\|alto [--layout merged\|flat] [--griglia matematica\|fisica\|mista]` | Crea `registri/registro_<V>.xlsx` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti.  |
+| `write NN_NOME V --classe basso\|medio\|alto [--layout merged\|flat] [--griglia matematica\|fisica\|mista]` | Crea `registri/registro_<V>.ods` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti.  |
 | `check NN_NOME V --classe …` | Valida schema, campi, totale 1000, 1–50 evidenze, livelli e quote; stampa i riepiloghi per esercizio, indicatore, sigla e livello. |
 | `update NN_NOME V --classe … [--nota E05=E07]` | Se cambia una riga annotata, mostra le azioni e chiede la destinazione. Mantiene il file finché il docente decide. |
 
-Trova i [campi Excel](../verifiche-mat-fis/references/registro_evidenze.md#6-registro-excel-prima-del-latex) per intestazione, in entrambi i layout. Usa sigle canoniche o locali confermate.
+Trova i [campi ODS](../verifiche-mat-fis/references/registro_evidenze.md#6-registro-ods-prima-del-latex) per intestazione, in entrambi i layout. Usa sigle canoniche o locali confermate.
 
 ### `correttore.py`
 
@@ -114,29 +115,29 @@ Adattato da [multiple-choice-randomizer-latex](https://github.com/giulioleuci/mu
 
 | Sottocomando | Effetto |
 |---|---|
-| `genera NN_NOME [--varianti 2] [--corretta 4] [--non-data 1] [--errata 0] [--annullata P] [--minimo P] [--soglia 0.58] [--pesi ANA=250,…] [--no-pdf]` | `domande/domande.xlsx` → `varianti/`, `stampa/quiz_stampa.pdf`, `correzioni/risposte_studenti.xlsx`. Non sovrascrive `quiz_chiavi.json`. |
-| `leggi NN_NOME` | Legge `consegne/` con OpenCV e scrive `correzioni/risposte_scansioni.xlsx` e `letture/`. Rilanciabile: aggiunge solo i file nuovi. |
+| `genera NN_NOME [--varianti 2] [--corretta 4] [--non-data 1] [--errata 0] [--annullata P] [--minimo P] [--soglia 0.58] [--pesi ANA=250,…] [--no-pdf]` | `domande/domande.ods` → `varianti/`, `stampa/quiz_stampa.pdf`, `correzioni/risposte_studenti.ods`. Non sovrascrive `quiz_chiavi.json`. |
+| `leggi NN_NOME` | Legge `consegne/` con OpenCV e scrive `correzioni/risposte_scansioni.ods` e `letture/`. Rilanciabile: aggiunge solo i file nuovi. |
 | `rivedi NN_NOME [--no-browser]` | Server locale (`127.0.0.1`, porta casuale, token) con l'editor di `assets/rivedi/`. Tasti: `A`–`J` imposta, `0` svuota, `*` annulla, `Invio` conferma, frecce e `[` `]` navigano. Salvataggio automatico. |
-| `correggi NN_NOME [--risposte FILE] [--revisione-confermata] [--soglia S]` | `quiz_risultati.xlsx` (Studenti, Domande, Distrattori, Classe) e `statistiche/`. Per le scansioni esige la conferma del docente. Si ferma per ID duplicati o codici sconosciuti. |
+| `correggi NN_NOME [--risposte FILE] [--revisione-confermata] [--soglia S]` | `quiz_risultati.ods` (Studenti, Domande, Distrattori, Classe) e `statistiche/`. Per le scansioni esige la conferma del docente. Si ferma per ID duplicati o codici sconosciuti. |
 
-Colonne di `domande.xlsx`: obbligatorie `Testo della domanda`, `Risposta corretta`, almeno una `Alternativa N`; facoltative `Numero Colonne Alternative`, `Punteggio corretta/non data/errata`, `Indicatore` (ANA, SVI, ARG, COM), `Alternative fisse` (vuota = tutto mescolato; `tutte` = ordine scritto; `N` = ultime N in fondo). Al massimo 10 alternative (A–J). Un `%` senza `\` ferma lo script.
+Colonne di `domande.ods`: obbligatorie `Testo della domanda`, `Risposta corretta`, almeno una `Alternativa N`; facoltative `Numero Colonne Alternative`, `Punteggio corretta/non data/errata`, `Indicatore` (ANA, SVI, ARG, COM), `Alternative fisse` (vuota = tutto mescolato; `tutte` = ordine scritto; `N` = ultime N in fondo). Al massimo 10 alternative (A–J). Un `%` senza `\` ferma lo script.
 
 ### `omr.py`
 
 Modulo (non da terminale): geometria del foglio risposte, TikZ del foglio e lettura OpenCV (quadrati di riferimento, QR, riempimento dei cerchi). La geometria è salvata in `quiz_chiavi.json`, quindi stampa e lettura usano gli stessi numeri.
 
-### `domande_xlsx.py`
+### `domande_foglio.py`
 
 | Sottocomando | Effetto |
 |---|---|
-| `write NN_QUIZ domande/domande_<tema>.json` | Controlla e scrive `domande/domande.xlsx`, un foglio per domanda (D01, D02…). Exit 1 se trova errori; segnala avvisi. |
-| `check NN_QUIZ` | Controlla un `domande.xlsx` fornito dal docente. |
+| `write NN_QUIZ domande/domande_<tema>.json` | Controlla e scrive `domande/domande.ods`, un foglio per domanda (D01, D02…). Exit 1 se trova errori; segnala avvisi. |
+| `check NN_QUIZ` | Controlla un `domande.ods` fornito dal docente. |
 | `anteprima NN_QUIZ` | Scrive `controlli/anteprima_domande.pdf` con testi, alternative e risposte corrette evidenziate. |
-| `approva NN_QUIZ` | Registra il consenso esplicito sull’anteprima. `quiz.py genera` verifica l’impronta dell’Excel prima dell’estrazione. |
+| `approva NN_QUIZ` | Registra il consenso esplicito sull’anteprima. `quiz.py genera` verifica l’impronta dell’ODS prima dell’estrazione. |
 
 ### `banca.py`
 
-`aggiungi NN_QUIZ` e `componi NN_QUIZ [--argomento A] [--indicatore ANA] [--difficolta 0.3-0.7] [--n 10]` sulla banca `_banca/banca.xlsx` ([comandi.md](comandi.md#banca-domande)).
+`aggiungi NN_QUIZ` e `componi NN_QUIZ [--argomento A] [--indicatore ANA] [--difficolta 0.3-0.7] [--n 10]` sulla banca `_banca/banca.ods` ([comandi.md](comandi.md#banca-domande)).
 
 ## Correzione, importazione e statistiche
 
@@ -155,7 +156,7 @@ Usa `scheda_alunno_template.tex`, compila due volte e richiede una pagina A4 per
 
 ### `importa.py`
 
-`prova NN_NOME V PUNTEGGI.xlsx [--formato percentuali|punti]` e `quiz NN_NOME PUNTEGGI.xlsx [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]`. Si ferma se mancano evidenze, se un valore non è numerico o supera il massimo.
+`prova NN_NOME V PUNTEGGI.ods [--formato percentuali|punti]` e `quiz NN_NOME PUNTEGGI.ods [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]`. Si ferma se mancano evidenze, se un valore non è numerico o supera il massimo.
 
 ### `statistiche.py`
 
@@ -167,8 +168,8 @@ Usa `scheda_alunno_template.tex`, compila due volte e richiede una pagina A4 per
 
 | Sottocomando | Effetto |
 |---|---|
-| `analizza CM [FILE.csv] [--nome sigla="Nome completo"]… [--radice DIR]` | CSV anonimo → `_registro/<CM>/{registro.csv, digest.json, analisi.xlsx, insufficienti.xlsx}`. Usa `testi.json` se presente. Senza `FILE.csv` rilegge `registro.csv`. |
-| `gruppi CM` | Legge `insufficienti.xlsx` (anche modificato), assegna `REC1`, `REC2`… e scrive `gruppi_recupero.json`. |
+| `analizza CM [FILE.csv] [--nome sigla="Nome completo"]… [--radice DIR]` | CSV anonimo → `_registro/<CM>/{registro.csv, digest.json, analisi.ods, insufficienti.ods}`. Usa `testi.json` se presente. Senza `FILE.csv` rilegge `registro.csv`. |
+| `gruppi CM` | Legge `insufficienti.ods` (anche modificato), assegna `REC1`, `REC2`… e scrive `gruppi_recupero.json`. |
 | `fonti CM` | Esercizi già assegnati per argomento → `fonti_recupero.json`. |
 
 `CM` è classe_materia in maiuscolo (`3A_MAT`, `4B_FIS`). Il CSV ha colonne fisse fino a «Quota individuale», poi una colonna per alunno; righe `Scritto`, `Evidenza`, `Stato recupero`, `Voto finale`, `Orale` (in centesimi). Vedi [analisi_registro.md](../verifiche-mat-fis/references/analisi_registro.md). `esempio.csv` nella radice del repository mostra il tracciato.
@@ -186,6 +187,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_statistiche.py` | Cartelle, statistiche, importazione, banca e domande, migrazione. |
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
+| `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazione `migra --ods`. |
 
 ```sh
 for t in progetto livelli quiz correzione statistiche registro_online calcoli; do python3 verifiche-mat-fis/scripts/test_$t.py; done

@@ -5,7 +5,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from openpyxl import load_workbook
+import tabelle
 
 import registro_online as ro
 
@@ -30,14 +30,15 @@ def prova():
             csv.writer(o).writerows([H] + RIGHE)
         ro.cmd_analizza("3A_MAT", f, t, [])
         d = Path(t) / "_registro/3A_MAT"
-        al = load_workbook(d / "analisi.xlsx")["Alunni"]
-        r = {row[0]: row for row in al.iter_rows(min_row=2, values_only=True)}
+        al = tabelle.apri(d / "analisi.ods")["Alunni"]
+        r = {row[0]: row for row in al.righe[1:]}
         assert [r[c][1] for c in ("S01", "S02", "S03")] == [6.0, 5.75, 7.5], r  # S03: (8*50 + 7*50)/100, il recupero T2 sostituisce T1
         assert r["S02"][5] == ro.PREFISSO + "Fasci di rette", r["S02"][5]  # 50% < 60, lavoro_energia_def 100%
-        ins = load_workbook(d / "insufficienti.xlsx")["Alunni"]
-        assert [row[0] for row in ins.iter_rows(min_row=2, values_only=True)] == ["S02"], "soglia: 5,75 in giù, 6 escluso"
-        ins.parent["Alunni"].cell(2, 6).value = ro.PREFISSO + "Lavoro, energia e potenza, Fasci di rette"  # modifica del docente
-        ins.parent.save(d / "insufficienti.xlsx")
+        lb = tabelle.apri(d / "insufficienti.ods")
+        ins = lb["Alunni"]
+        assert [row[0] for row in ins.righe[1:]] == ["S02"], "soglia: 5,75 in giù, 6 escluso"
+        ins.imposta(2, 6, ro.PREFISSO + "Lavoro, energia e potenza, Fasci di rette")  # modifica del docente
+        lb.salva(d / "insufficienti.ods")
         ro.cmd_gruppi("3A_MAT", t)
         g = json.loads((d / "gruppi_recupero.json").read_text(encoding="utf-8"))
         assert g[0]["argomenti"] == ["Fasci di rette", "Lavoro, energia e potenza"], g  # la virgola nel nome non separa
@@ -53,9 +54,9 @@ def prova():
         with f.open("w", newline="", encoding="utf-8") as o:
             csv.writer(o).writerows([H, RIGHE[0][:10]])
         ro.cmd_analizza("3A_MAT", f, t, [])
-        wb = load_workbook(d / "analisi.xlsx")
-        assert wb["Alunni"]["A2"].value == "S01" and wb["Alunni"]["B2"].value is None
-        assert wb["Classe"]["B3"].value is None
+        wb = tabelle.apri(d / "analisi.ods")
+        assert wb["Alunni"].valore(2, 1) == "S01" and wb["Alunni"].valore(2, 2) is None
+        assert wb["Classe"].valore(3, 2) is None
         ro.cmd_analizza("3A_MAT", d / "registro.csv", t, [])
     assert ro.elenco("", set()) == []
     with tempfile.TemporaryDirectory() as t:

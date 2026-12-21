@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Statistiche comuni a prove scritte e quiz, storico e report di classe (nessun nome di alunno).
 
-Uso: statistiche.py chiudi NN_NOME      aggiorna _storico/storico.csv/xlsx nella radice e segna la prova come chiusa
+Uso: statistiche.py chiudi NN_NOME      aggiorna _storico/storico.csv/ods nella radice e segna la prova come chiusa
      statistiche.py report NN_NOME      scrive report_classe.md accanto alle statistiche (statistiche/ nei quiz, statistiche/<ID>/ nelle prove)
 Le tabelle (statistiche_*.csv, statistiche.md) le scrivono quiz.py e importa.py con scrivi().
 """
@@ -13,10 +13,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-from openpyxl import Workbook
-from openpyxl.chart import LineChart, Reference
-
 import cartelle
+import grafici
+import tabelle
 
 N_MIN = 20       # sotto questo numero di alunni discriminazione e affidabilita' sono poco affidabili
 DEBOLE = 60      # media % sotto la quale un indicatore o argomento e' segnalato come debole
@@ -185,18 +184,14 @@ def chiudi(c):
     scrivi_atomico(f, buf.getvalue())  # lo storico di tutte le prove: mai a metà
     prove = sorted({r[0] for r in storico})
     voci = sorted({r[1] for r in storico}, key=lambda v: (v != "TOTALE", v))
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "Andamento"
-    ws.append(["Prova"] + voci)
-    for p in prove:
-        ws.append([p] + [next((float(r[3]) for r in storico if r[0] == p and r[1] == v), None) for v in voci])
-    g = LineChart()
-    g.title, g.y_axis.title = "Media % per prova", "%"
-    g.add_data(Reference(ws, min_col=2, max_col=len(voci) + 1, min_row=1, max_row=len(prove) + 1), titles_from_data=True)
-    g.set_categories(Reference(ws, min_col=1, min_row=2, max_row=len(prove) + 1))
-    ws.add_chart(g, "H2")
-    wb.save(sd / "storico.xlsx")
+    wb = tabelle.Libro()
+    wb.crea("Andamento", [["Prova"] + voci] + [[p] + [next((float(r[3]) for r in storico if r[0] == p and r[1] == v), None) for v in voci] for p in prove],
+            stile="intestazione")
+    wb.salva(sd / "storico.ods")
+    try:
+        grafici.andamento(prove, voci, [[next((float(r[3]) for r in storico if r[0] == p and r[1] == v), None) for v in voci] for p in prove], sd / "storico.png")
+    except ImportError:
+        print("matplotlib mancante: grafico non prodotto (pip install matplotlib)", file=sys.stderr)
     p = c / "progetto.json"
     if p.exists():
         d = json.loads(p.read_text(encoding="utf-8"))

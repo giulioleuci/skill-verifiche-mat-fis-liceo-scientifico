@@ -14,7 +14,7 @@ from calc_varianti import cerca_dati, confronta_onere, onere
 import cartelle
 import compila
 import progetto
-import registro_xlsx
+import registro_evidenze
 
 
 MODELLO = Path(__file__).resolve().parents[1] / "assets" / "modello_verifica.tex"
@@ -125,7 +125,7 @@ def scaletta(config):
 
 def contenuti(config):
     testo, punti, risultati, _ = esercizio(config["dati"], config["contesto"], config["ridotta"])
-    base, intermedio, avanzato = registro_xlsx.BERSAGLIO[config["classe"]]
+    base, intermedio, avanzato = registro_evidenze.BERSAGLIO[config["classe"]]
     livelli = {"1": base * 10, "2": intermedio * 10, "3": avanzato * 10}
     presenti = {liv for _, _, _, azioni in punti for *_, liv in azioni}
     quote = {}  # le evidenze di accesso valgono il 40% del livello, se il livello ha anche evidenze non di accesso
@@ -145,7 +145,7 @@ def contenuti(config):
             progressivi[livello] += peso
             massimo = quote[livello] * progressivi[livello] // totali[livello] - prima
             valori = (eid, 1, punto, indicatore, SIGLA, massimo, descrizione, "Retta", livello, "")
-            registro.append(dict(zip(registro_xlsx.COLS, valori)))
+            registro.append(dict(zip(registro_evidenze.COLS, valori)))
             passaggio = f"{punto}.{indicatore}"
             svolgimenti[punto][passaggio] = svolgimento
             evidenze[eid] = {"passaggi": [passaggio]}
@@ -251,7 +251,7 @@ def genera(cartella, versione):
     if not evidenze.exists():
         progetto.scrivi(evidenze, righe)
     if not registro.exists():
-        registro_xlsx.write(evidenze, registro, config["classe"])
+        registro_evidenze.write(evidenze, registro, config["classe"])
     print(registro)
     compila.compila(cartella, versione, ("prova",))
 
@@ -263,8 +263,8 @@ def correttore(cartella, versione, svolgimento):
     if blocco_prova(config) not in prova.read_text(encoding="utf-8"):
         raise ValueError("Le consegne sono cambiate: aggiorna la soluzione prima di generare il correttore.")
     righe, soluzione, valori = contenuti(config)
-    lette = registro_xlsx.read(cartelle.percorso(cartella, "registro", versione))
-    campi = set(registro_xlsx.COLS) - {"Max", "Note utente"}
+    lette = registro_evidenze.read(cartelle.percorso(cartella, "registro", versione))
+    campi = set(registro_evidenze.COLS) - {"Max", "Note utente"}
     if [{k: r[k] for k in campi} for r in lette] != [{k: r[k] for k in campi} for r in righe]:
         raise ValueError("Sono cambiate le azioni del registro: aggiorna la soluzione prima di generare il correttore.")
     soluzione["revisione_registro"] = corrente["approvazioni"]["registro"]["revisione"]
@@ -293,7 +293,7 @@ def main():
         comando.add_argument("cartella", type=Path)
         comando.add_argument("versione", type=cartelle.valida_versione)
     proposta = comandi.choices["proponi"]
-    proposta.add_argument("--classe", choices=registro_xlsx.BERSAGLIO, required=True)
+    proposta.add_argument("--classe", choices=registro_evidenze.BERSAGLIO, required=True)
     proposta.add_argument("--griglia", choices=("competenze", "nessuna"), required=True)
     proposta.add_argument("--senza-supporti", action="store_true", required=True,
                           help="Conferma la scelta di omettere supporti e risultati intermedi")

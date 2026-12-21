@@ -13,7 +13,7 @@ Può invece: dire che cosa l'alunno ha fatto bene e che cosa ha sbagliato, indic
 Il docente sceglie la cartella `NN_NOME` della prova ([cartelle](cartelle.md#2-percorso-non-quiz-tipo-prova)). Per ogni versione `<V>` (la fila è la versione):
 
 ```
-registri/registro_<V>.xlsx   approvato, invariato (riferimento delle azioni attese)
+registri/registro_<V>.ods   approvato, invariato (riferimento delle azioni attese)
 consegne/<V>/                S01.pdf, oppure sottocartella S01/ con foto, oppure S01_1.jpg… (nomi oscurati dal docente)
 correzioni/<V>/              qui scrivi: correzioni.json (argomento, classe, data), feedback.json, schede/, fascicolo/, note_correzione.md
 ```
@@ -75,7 +75,7 @@ In `correzioni/<V>/note_correzione.md` annota: esercizi non trovati (foglio manc
 
 In chat basta: schede prodotte, casi da controllare, punti deboli ricorrenti della classe (a parole). Nessun voto, nessuna media, nessun elenco dei passaggi.
 
-**Punteggi e voti, solo del docente.** Il docente assegna le percentuali con il correttore (leggendo le schede e le note come appoggio) e le scrive in un file Excel: copia del registro approvato con una colonna per alunno ([statistiche §2](statistiche.md#2-importa-punteggi)). Il calcolo dei totali, del voto in decimi (`conversione_voto.voto`) e delle statistiche è di software deterministico: `python scripts/importa.py prova NN_NOME V consegne/V/punteggi.xlsx`. L'agente lancia il comando soltanto su richiesta del docente, non apre il file dei punteggi e non lo compila.
+**Punteggi e voti, solo del docente.** Il docente assegna le percentuali con il correttore (leggendo le schede e le note come appoggio) e le scrive in un file ODS: copia del registro approvato con una colonna per alunno ([statistiche §2](statistiche.md#2-importa-punteggi)). Il calcolo dei totali, del voto in decimi (`conversione_voto.voto`) e delle statistiche è di software deterministico: `python scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods`. L'agente lancia il comando soltanto su richiesta del docente, non apre il file dei punteggi e non lo compila.
 
 ## 8. Aggiornamenti
 

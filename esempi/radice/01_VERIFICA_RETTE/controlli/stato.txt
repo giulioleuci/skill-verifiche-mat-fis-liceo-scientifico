@@ -7,7 +7,7 @@
     "finalita": "ordinaria",
     "scaletta": "approvato",
     "registro": "approvato",
-    "prossima_azione": "registro_A.xlsx: rileggi le note e usa genera-correttore"
+    "prossima_azione": "registro_A.ods: rileggi le note e usa genera-correttore"
   },
   "A_DSA": {
     "standard": "A",
@@ -27,7 +27,7 @@
     "finalita": "ordinaria",
     "scaletta": "mancante",
     "registro": "da revisionare",
-    "prossima_azione": "registro_A_FLAT.xlsx da revisionare: confronta, valida e chiedi conferma"
+    "prossima_azione": "registro_A_FLAT.ods da revisionare: confronta, valida e chiedi conferma"
   },
   "A_REV1": {
     "standard": null,
@@ -37,7 +37,7 @@
     "finalita": "ordinaria",
     "scaletta": "mancante",
     "registro": "da revisionare",
-    "prossima_azione": "registro_A_REV1.xlsx da revisionare: confronta, valida e chiedi conferma"
+    "prossima_azione": "registro_A_REV1.ods da revisionare: confronta, valida e chiedi conferma"
   },
   "A_TEMPO": {
     "standard": "A",
@@ -47,7 +47,7 @@
     "finalita": "ordinaria",
     "scaletta": "approvato",
     "registro": "approvato",
-    "prossima_azione": "registro_A_TEMPO.xlsx: rileggi le note e usa genera-correttore"
+    "prossima_azione": "registro_A_TEMPO.ods: rileggi le note e usa genera-correttore"
   },
   "B": {
     "standard": "A",
@@ -57,7 +57,7 @@
     "finalita": "ordinaria",
     "scaletta": "approvato",
     "registro": "approvato",
-    "prossima_azione": "registro_B.xlsx: rileggi le note e usa genera-correttore"
+    "prossima_azione": "registro_B.ods: rileggi le note e usa genera-correttore"
   },
   "ASS": {
     "standard": "A",

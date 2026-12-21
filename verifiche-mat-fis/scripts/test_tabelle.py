@@ -1,0 +1,71 @@
+"""Check di tabelle.py (ODS) e della migrazione dai vecchi XLSX: python scripts/test_tabelle.py"""
+import io, json, sys, tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import cartelle
+import registro_evidenze
+import tabelle
+from openpyxl import Workbook
+
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t)
+    # andata e ritorno: tipi, formule come testo, a capo, spazi, unite, caratteri di controllo rifiutati
+    lb = tabelle.Libro()
+    f = lb.crea("A", stile="scuro", unite={"B1:E1"}, blocca=(1, 0))
+    f.append(["ID", "d", None, None, None, "x"])
+    f.append(["E01", "=1+2\nriga  due", 42, 3.5, True, ""])
+    f.append([])
+    f.append(["z", None, None, None, None, "fine"])
+    lb.crea("B").append(["solo"])
+    lb.salva(t / "a.ods")
+    r = tabelle.apri(t / "a.ods")
+    assert r.nomi == ["A", "B"] and r["A"].unite == {"B1:E1"} and not r["A"].formule
+    assert r["A"].righe == [["ID", "d", None, None, None, "x"], ["E01", "=1+2\nriga  due", 42, 3.5, True], [], ["z", None, None, None, None, "fine"]], r["A"].righe
+    assert tabelle.apri(io.BytesIO((t / "a.ods").read_bytes())).nomi == ["A", "B"]
+    try:
+        tabelle.Libro([tabelle.Foglio("X", [["a\x01"]])]).salva(t / "x.ods")
+        raise AssertionError("carattere di controllo accettato")
+    except ValueError:
+        pass
+    # lettura di un vecchio XLSX (formule segnalate) e fallback .ods -> .xlsx
+    wb = Workbook(); ws = wb.active; ws.append(["a", "b"]); ws.append([1, "=A2+1"]); wb.save(t / "v.xlsx")
+    v = tabelle.apri(t / "v.ods")
+    assert v.attivo.righe[0] == ["a", "b"] and v.attivo.formule == {(2, 2)}
+    try:
+        tabelle.apri(t / "inesistente.ods")
+        raise AssertionError
+    except (ValueError, FileNotFoundError):
+        pass
+
+    # migrazione di una cartella con registro e altri fogli in XLSX
+    c = cartelle.nuova(t, "migra", "prova")
+    ev = lambda i, mx, liv: {"ID evidenza": f"E{i:02d}", "Esercizio": 1, "Punto/gruppo": "x", "Indicatore": "SVI", "Sigla argomento": "retta_analitica",
+                             "Max": mx, "Descrizione evidenza": "d", "Nome completo argomento": "Retta", "Livello": liv}
+    rows = [ev(1, 200, "1A"), ev(2, 250, "2A"), ev(3, 400, "2"), ev(4, 50, "3A"), ev(5, 100, "3")]
+    rows[2]["Note utente"] = "nota"
+    (c / "registri/evidenze_A.json").write_text(json.dumps(rows))
+    registro_evidenze.write(c / "registri/evidenze_A.json", c / "registri/registro_A.ods", "medio")
+    ods = c / "registri/registro_A.ods"
+    layout = tabelle.apri(ods).attivo
+    registro_evidenze._save(registro_evidenze.validate(rows, nomi=cartelle.nomi_file(ods)), c / "registri/registro_B.ods")
+    # il vecchio registro XLSX: stesso foglio scritto da openpyxl
+    x = Workbook(); xs = x.active
+    for riga in layout.righe:
+        xs.append(riga)
+    for u in layout.unite:
+        xs.merge_cells(u)
+    x.save(c / "registri/registro_C.xlsx")
+    ods.unlink(); (c / "registri/registro_B.ods").unlink()
+    (c / "controlli").joinpath("storico.xlsx").write_bytes((t / "v.xlsx").read_bytes())
+    assert registro_evidenze.read(c / "registri/registro_C.xlsx")  # ancora leggibile
+    mosse = cartelle.migra_ods(c)
+    assert len(mosse) == 2 and (c / "registri/registro_C.xlsx").exists(), mosse  # solo elenco
+    cartelle.migra_ods(c, applica=True)
+    assert (c / "registri/registro_C.ods").is_file() and (c / "registri/registro_C_DEPRECATO.xlsx").is_file()
+    assert (c / "controlli/storico.ods").is_file() and (c / "controlli/storico_DEPRECATO.xlsx").is_file()
+    nuovo = registro_evidenze.read(c / "registri/registro_C.ods")
+    assert [r["Note utente"] for r in nuovo] == ["", "", "nota", "", ""] and sum(r["Max"] for r in nuovo) == 1000
+    assert not [e for e in cartelle.verifica(c) if "DEPRECATO" in e or ".ods" in e], cartelle.verifica(c)
+    assert cartelle.migra_ods(c) == []  # niente da fare una seconda volta
+print("ok")

@@ -25,7 +25,7 @@ Se compare un dato identificativo, l'assistente si ferma, non lo trascrive e chi
 
 ## 3. Elaborazione solo locale
 
-`quiz.py leggi`, `rivedi`, `correggi`, `fascicolo.py` e `importa.py` lavorano sul computer del docente: le scansioni dei quiz sono lette con OpenCV, l'editor di revisione gira su `127.0.0.1` con token, nessun dato esce dal PC. Per questi comandi i **nomi sono ammessi** nei file di `consegne/` e `correzioni/` a condizione che l'assistente lanci i comandi **senza aprire, mostrare o stampare** quei file e quelle immagini (`letture/*_nome.png`, `risposte_*.xlsx`, `quiz_risultati.xlsx`, `valutazioni.md`, foglio `Anomalie`). Gli script non scrivono nomi su stdout. All'assistente servono solo i file anonimi di `statistiche/`. Se deve vedere un foglio, il docente oscura prima i nomi.
+`quiz.py leggi`, `rivedi`, `correggi`, `fascicolo.py` e `importa.py` lavorano sul computer del docente: le scansioni dei quiz sono lette con OpenCV, l'editor di revisione gira su `127.0.0.1` con token, nessun dato esce dal PC. Per questi comandi i **nomi sono ammessi** nei file di `consegne/` e `correzioni/` a condizione che l'assistente lanci i comandi **senza aprire, mostrare o stampare** quei file e quelle immagini (`letture/*_nome.png`, `risposte_*.ods`, `quiz_risultati.ods`, `valutazioni.md`, foglio `Anomalie`). Gli script non scrivono nomi su stdout. All'assistente servono solo i file anonimi di `statistiche/`. Se deve vedere un foglio, il docente oscura prima i nomi.
 
 ## 4. Nessun punteggio né voto dall'assistente
 

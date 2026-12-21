@@ -80,26 +80,26 @@ ARG valuta giustificazioni indispensabili e non banali, senza numero fisso per e
 
 COM valuta lo stesso errore ripetuto una volta per evidenza; nessuna detrazione per occorrenza. Richiedi gli argomenti degli operatori anche nei passaggi intermedi. Se un simbolo ambiguo esprime un errore concettuale, assegnalo al contenuto pertinente senza duplicarlo in COM. Formula diretta, derivazione letterale, sostituzione finale e unità seguono i criteri disciplinari.
 
-## 6. Registro Excel prima del LaTeX
+## 6. Registro ODS prima del LaTeX
 
-Prepara e mostra al docente `registri/registro_<V>.xlsx` (partendo da `registri/evidenze_<V>.json`), una riga per evidenza. In chat collega il file, mostra i riepiloghi di `check` per esercizio, indicatore e sigla, le modifiche e le scelte aperte. Offri la calibrazione Base come controllo facoltativo (§10). Campi:
+Prepara e mostra al docente `registri/registro_<V>.ods` (partendo da `registri/evidenze_<V>.json`), una riga per evidenza. In chat collega il file, mostra i riepiloghi di `check` per esercizio, indicatore e sigla, le modifiche e le scelte aperte. Offri la calibrazione Base come controllo facoltativo (§10). Campi:
 
 `ID evidenza`, `Descrizione evidenza`, `Esercizio`, `Indicatore`, `Sigla argomento`, `Max`, `% esercizio`, `% verifica`, `Punto/gruppo`, `Nome completo argomento`, `Livello`, `Note utente`. Trova i campi per intestazione in entrambi i layout.
 
 Lo script calcola `% esercizio` e `% verifica` dal `Max` sul totale corrispondente. Escludile dal JSON. Gli arrotondamenti all’intero possono dare somme diverse da 100.
 
-Lascia vuota `Note utente` per il docente. Usa `merged` salvo richiesta esplicita di `--layout flat`. Delega ordine, celle unite e compatibilità storica a `registro_xlsx.py`.
+Lascia vuota `Note utente` per il docente. Usa `merged` salvo richiesta esplicita di `--layout flat`. Delega ordine, celle unite e compatibilità storica a `registro_evidenze.py`.
 
-Dalla radice della skill (richiede `openpyxl`):
+Dalla radice della skill (richiede `odfpy`):
 
 | Comando | Effetto |
 |---|---|
-| `python scripts/registro_xlsx.py write NN_NOME V --classe medio` | Crea `registri/registro_<V>.xlsx` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti. |
-| `python scripts/registro_xlsx.py check NN_NOME V --classe medio` | Valida schema, campi, totale e livelli e stampa i riepiloghi per esercizio, indicatore, sigla argomento e livello. |
-| `python scripts/registro_xlsx.py write NN_NOME V --classe medio --griglia fisica` | Solo per le griglie d'esame su richiesta (`matematica`, `fisica`, `mista`): impone i massimi per indicatore: matematica ANA 250, IND 300, SVI 250, ARG 200; fisica e mista ANA 250, SVI 300, DAT 250, ARG 200. `check` e `update` accettano la stessa opzione; senza, IND o DAT rilevano la griglia. |
-| `python scripts/registro_xlsx.py update NN_NOME V --classe medio` | Conserva la nota se cambia solo il massimo. Blocca conflitti, eliminazioni e cambi di azione. |
+| `python scripts/registro_evidenze.py write NN_NOME V --classe medio` | Crea `registri/registro_<V>.ods` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti. |
+| `python scripts/registro_evidenze.py check NN_NOME V --classe medio` | Valida schema, campi, totale e livelli e stampa i riepiloghi per esercizio, indicatore, sigla argomento e livello. |
+| `python scripts/registro_evidenze.py write NN_NOME V --classe medio --griglia fisica` | Solo per le griglie d'esame su richiesta (`matematica`, `fisica`, `mista`): impone i massimi per indicatore: matematica ANA 250, IND 300, SVI 250, ARG 200; fisica e mista ANA 250, SVI 300, DAT 250, ARG 200. `check` e `update` accettano la stessa opzione; senza, IND o DAT rilevano la griglia. |
+| `python scripts/registro_evidenze.py update NN_NOME V --classe medio` | Conserva la nota se cambia solo il massimo. Blocca conflitti, eliminazioni e cambi di azione. |
 
-Se cambiano esercizio, punto, indicatore, argomento o descrizione di una riga annotata, mostra prima e dopo. Proponi la destinazione da `derivazioni_<V>.json`. Lascia intatto Excel. Dopo decisione esplicita ripeti `update` con `--nota E05=E07` per ogni spostamento. Controlla la corrispondenza.
+Se cambiano esercizio, punto, indicatore, argomento o descrizione di una riga annotata, mostra prima e dopo. Proponi la destinazione da `derivazioni_<V>.json`. Lascia intatto ODS. Dopo decisione esplicita ripeti `update` con `--nota E05=E07` per ogni spostamento. Controlla la corrispondenza.
 
 Mostra il file validato. Dopo consenso esplicito esegui `progetto.py approva NN_NOME V registro --classe medio` con il livello dichiarato. Gli avvisi sul bersaglio consentono di proseguire. Errori di schema, massimi, totale o quote obbligatorie bloccano. Correggi e chiedi conferma della revisione. Per la sola composizione passa a [genera-correttore](correttore.md).
 

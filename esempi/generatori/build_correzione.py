@@ -9,9 +9,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from openpyxl import load_workbook  # noqa: E402
 
 from comune import RADICE, script  # noqa: E402
+import tabelle  # noqa: E402
 import manoscritto as M  # noqa: E402
 from elaborati import ELAB  # noqa: E402
 
@@ -56,21 +56,21 @@ def scansioni(v, dst):
 def punteggi_docente(v, reg):
     """Simula il file che il docente compila da sé (mai l'agente): registro + una colonna per alunno con le percentuali.
     Poi `importa.py` calcola in modo deterministico totali, voti e statistiche anonime."""
-    wb = load_workbook(reg)
-    ws = wb.active
+    wb = tabelle.apri(reg)
+    ws = wb.attivo
     k0 = ws.max_column
     for k, (nome, e) in enumerate(ELAB[v].items(), 1):
-        ws.cell(1, k0 + k, nome)  # codice dell'alunno
+        ws.imposta(1, k0 + k, nome)  # codice dell'alunno
         for r in range(2, ws.max_row + 1):
-            if ws.cell(r, 1).value:
-                ws.cell(r, k0 + k, e["pct"][ws.cell(r, 1).value])
-    dst = E1 / "consegne" / v / "punteggi.xlsx"
-    wb.save(dst)
+            if ws.valore(r, 1):
+                ws.imposta(r, k0 + k, e["pct"][ws.valore(r, 1)])
+    dst = E1 / "consegne" / v / "punteggi.ods"
+    wb.salva(dst)
     script("importa.py", "prova", E1, v, dst, "--formato", "percentuali")
 
 
 def versione(v):
-    reg = E1 / "registri" / f"registro_{v}.xlsx"  # approvato, invariato: riferimento delle azioni attese
+    reg = E1 / "registri" / f"registro_{v}.ods"  # approvato, invariato: riferimento delle azioni attese
     shutil.rmtree(E1 / "statistiche" / v, ignore_errors=True)
     scansioni(v, E1 / "consegne" / v)
     script("cartelle.py", "controlla-consegne", E1, v)

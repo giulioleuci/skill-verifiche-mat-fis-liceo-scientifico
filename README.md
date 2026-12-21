@@ -22,19 +22,19 @@ Ridurre il tempo di preparazione e correzione senza perdere controllo didattico:
 | Varianti ordinarie equivalenti (Fila A/B), prove per assenti | PDF e LaTeX |
 | Prove adattate (BES/DSA, tempi ridotti) con formulario o mappa | PDF e LaTeX, anche OpenDyslexic |
 | Prove di recupero con griglia NR/PR/R e recuperi personalizzati da 90 minuti | PDF e LaTeX |
-| Registro delle evidenze (1–50 evidenze, totale 1000, indicatori ANA/SVI/ARG/COM, livelli 1/2/3 e accessi) | Excel `.xlsx` |
+| Registro delle evidenze (1–50 evidenze, totale 1000, indicatori ANA/SVI/ARG/COM, livelli 1/2/3 e accessi) | ODS (`.ods`) |
 | Correttore del docente e svolgimento per gli studenti (su richiesta) | PDF e LaTeX |
-| Quiz a scelta multipla randomizzati con foglio risposte a cerchi, chiavi e correzione da scansione | PDF, Excel |
+| Quiz a scelta multipla randomizzati con foglio risposte a cerchi, chiavi e correzione da scansione | PDF, ODS |
 | Feedback descrittivo per alunno sugli elaborati scansionati, senza punteggi né voti | Schede PDF e fascicolo |
-| Statistiche anonime (difficoltà, discriminazione, affidabilità, distrattori), storico e report di classe | Markdown, CSV, Excel |
-| Analisi per alunno del registro online e file degli insufficienti | Excel |
+| Statistiche anonime (difficoltà, discriminazione, affidabilità, distrattori), storico e report di classe | Markdown, CSV, ODS |
+| Analisi per alunno del registro online e file degli insufficienti | ODS |
 
 ## Come funziona in breve
 
 1. **Dai un comando** all'assistente in linguaggio naturale, per esempio *«nuova-verifica di fisica per la 4ª, urti e quantità di moto, 90 minuti»*.
 2. L'assistente **raccoglie in un turno** i dati mancanti (argomenti svolti, livello della classe, supporti, struttura).
 3. Ti mostra la **scaletta**; tu la approvi; l'assistente genera il PDF dopo averne verificato i calcoli con Python.
-4. Per il **correttore** costruisce il registro delle evidenze in Excel; tu lo rivedi e lo approvi; poi viene composto il correttore.
+4. Per il **correttore** costruisce il registro delle evidenze in ODS; tu lo rivedi e lo approvi; poi viene composto il correttore.
 5. Tutti i file stanno in una **cartella numerata** `NN_NOME` nella radice che scegli tu, mai dentro la skill.
 
 Esempi di richieste:
@@ -56,16 +56,16 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 | `recupero` | Prova mirata con griglia NR/PR/R | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `rivedi-prova` | Proposta circoscritta, tempi e dipendenze prima di modificare la traccia | [Revisioni](verifiche-mat-fis/references/generatore.md#4-revisioni) |
 | `preferenze` | Mostra, riprendi da una prova o ripristina le scelte selezionate | [Preferenze](verifiche-mat-fis/references/progetto.md#preferenze) |
-| `prepara-registro` (alias `correttore`) | Evidenze e registro Excel | [Registro](verifiche-mat-fis/references/registro_evidenze.md) |
+| `prepara-registro` (alias `correttore`) | Evidenze e registro ODS | [Registro](verifiche-mat-fis/references/registro_evidenze.md) |
 | `genera-correttore` (alias `rigenera-correttore`) | Prima stesura e aggiornamenti. Svolgimento facoltativo | [Composizione](verifiche-mat-fis/references/correttore.md) e [soluzione](verifiche-mat-fis/references/soluzione.md) |
 | `stato`, `confronta`, `copertura` | Approvazioni, confronto fra registri, matrice di copertura | [progetto.md](verifiche-mat-fis/references/progetto.md) |
 | `verifica-calcoli`, `risultati-correttore` | Script sympy a due vie; numeri e grafici con `\ris{chiave}` | [calcoli.md](verifiche-mat-fis/references/calcoli.md) |
 | `cartelle` | Cartelle `NN_NOME`: creazione, elenco, verifica, migrazione | [cartelle.md](verifiche-mat-fis/references/cartelle.md) |
 | `compila` | Compilazione LaTeX in locale con controllo del PDF | [latex.md](verifiche-mat-fis/references/latex.md) |
-| `quiz-domande` | Intervista, scaletta e `domande.xlsx` con anteprima | [quiz_domande.md](verifiche-mat-fis/references/quiz_domande.md) |
+| `quiz-domande` | Intervista, scaletta e `domande.ods` con anteprima | [quiz_domande.md](verifiche-mat-fis/references/quiz_domande.md) |
 | `banca-domande` | Banca con difficoltà misurata e composizione di quiz | [quiz_domande.md](verifiche-mat-fis/references/quiz_domande.md#5-banca-delle-domande) |
 | `quiz` | Varianti randomizzate, foglio risposte, chiavi | [quiz.md](verifiche-mat-fis/references/quiz.md) |
-| `correggi-quiz` | Revisione locale delle scansioni oppure Excel già compilato | [Scansioni](verifiche-mat-fis/references/quiz_scansioni.md) e [esiti](verifiche-mat-fis/references/quiz_esiti.md) |
+| `correggi-quiz` | Revisione locale delle scansioni oppure ODS già compilato | [Scansioni](verifiche-mat-fis/references/quiz_scansioni.md) e [esiti](verifiche-mat-fis/references/quiz_esiti.md) |
 | `correggi` | Feedback descrittivo per alunno, **nessun punteggio né voto** | [feedback_elaborati.md](verifiche-mat-fis/references/feedback_elaborati.md) |
 | `importa-punteggi` | Totali, voti e statistiche dai punteggi decisi dal docente | [statistiche.md](verifiche-mat-fis/references/statistiche.md#2-importa-punteggi) |
 | `statistiche` | Lettura delle statistiche anonime | [statistiche.md](verifiche-mat-fis/references/statistiche.md) |
@@ -78,7 +78,7 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 
 - `stato` indica cosa aprire e dove riprendere. Verifica le impronte del TeX e delle figure prima della consegna. Per migrare un progetto esistente controlla la [traccia](verifiche-mat-fis/references/progetto.md#traccia) e riapprova il registro col livello della classe.
 - Stima i tempi dal testo completo. Per assenti cambia problemi e decisioni conservando gli obiettivi. Riserva `rette.py --standard` alle file parallele e alle riduzioni.
-- Per i quiz approva l’anteprima del file Excel definitivo. Una modifica richiede nuova anteprima. I risultati di calcolo comuni richiedono `risultati_condivisi` esplicito.
+- Per i quiz approva l’anteprima del file ODS definitivo. Una modifica richiede nuova anteprima. I risultati di calcolo comuni richiedono `risultati_condivisi` esplicito.
 
 - **Approvazione prima del TeX.** La scaletta approvata precede la prova; il registro approvato precede il correttore. Le prove adattate hanno un'approvazione distinta, dopo lo standard e le varianti ordinarie. Le approvazioni sono legate all'impronta del file: se il file cambia, serve una nuova conferma.
 - **Evidenze e punteggi.** Da 1 a 50 evidenze per versione, massimi interi positivi, somma esattamente 1000. Ogni evidenza ha un indicatore (ANA, SVI, ARG, COM), una sigla di argomento delle schede e un livello (`1`, `1A`, `2`, `2A`, `3`, `3A`). Regole in [docs/valutazione.md](docs/valutazione.md).
@@ -95,7 +95,7 @@ La skill tiene conto del DM MIM n. 215 del 6 novembre 2026 e del relativo Allega
 
 - **Sistema operativo**: il codice è scritto e testato solo su Linux (`bash`, `pdflatex`, `pdfinfo`, `pdftoppm`, `pdfunite`, `pdftotext`, `latexmk`). Su macOS e Windows non è verificato.
 - Un assistente compatibile con le skill (Claude, Codex, OpenCode, Antigravity, …).
-- **Python 3.9+** con `openpyxl`, `opencv-python-headless`, `numpy`, `sympy`:
+- **Python 3.9+** con `odfpy` (`openpyxl` solo per leggere i vecchi XLSX), `opencv-python-headless`, `numpy`, `sympy`:
   ```bash
   python3 -m pip install -r verifiche-mat-fis/requirements.txt
   ```

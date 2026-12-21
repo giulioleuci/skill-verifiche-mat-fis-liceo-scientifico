@@ -25,11 +25,11 @@ Commenta i risultati con numeri (quali indicatori e argomenti sono deboli, quali
 Per le prove scritte corrette dal docente (con il feedback di `correggi` come appoggio, se vuole) o con altri strumenti: è il solo modo di ottenere totali, voti e statistiche di una prova scritta. Il docente fornisce un file **anonimo**; l'intestazione degli alunni può essere vuota, una sigla o un nome (non viene mai scritta nei risultati: gli alunni diventano A01, A02...).
 
 ```
-python scripts/importa.py prova NN_NOME V consegne/V/punteggi.xlsx [--formato percentuali|punti]   # registro in registri/registro_<V>.xlsx; scrive statistiche/<V>/
-python scripts/importa.py quiz NN_NOME consegne/punteggi.xlsx [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]   # scrive correzioni/ e statistiche/
+python scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods [--formato percentuali|punti]   # registro in registri/registro_<V>.ods; scrive statistiche/<V>/
+python scripts/importa.py quiz NN_NOME consegne/punteggi.ods [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]   # scrive correzioni/ e statistiche/
 ```
 
-**Prova scritta**: stesso schema del correttore Excel: le colonne del registro (prima intestazione `ID evidenza`), eventuali colonne vuote, poi **una colonna per alunno**. Il docente parte da una copia del registro approvato e aggiunge le colonne. Celle: percentuale 0-100 per evidenza oppure punti. Il formato si riconosce dai massimi del registro; se i valori sono validi in entrambi i modi lo script si ferma e chiede `--formato`: chiedi al docente. Celle vuote = 0 punti, con avviso. Si ferma se mancano evidenze, se un valore non è un numero o se supera il massimo.
+**Prova scritta**: stesso schema del correttore ODS: le colonne del registro (prima intestazione `ID evidenza`), eventuali colonne vuote, poi **una colonna per alunno**. Il docente parte da una copia del registro approvato e aggiunge le colonne. Celle: percentuale 0-100 per evidenza oppure punti. Il formato si riconosce dai massimi del registro; se i valori sono validi in entrambi i modi lo script si ferma e chiede `--formato`: chiedi al docente. Celle vuote = 0 punti, con avviso. Si ferma se mancano evidenze, se un valore non è un numero o se supera il massimo.
 
 **Quiz**: una riga per domanda (numero nel primo campo), **una colonna per alunno**, più una riga con «Variante» nel primo campo e il codice della variante di ciascuno. Con `--chiavi` (il `quiz_chiavi.json` della skill) le celle sono lettere e si hanno anche le statistiche sui distrattori. Senza chiavi le celle sono 1 (corretta), 0 (errata) o vuote (non data): niente distrattori.
 
@@ -42,4 +42,4 @@ python scripts/statistiche.py chiudi NN_NOME    # _storico/storico.csv/xlsx nell
 python scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle statistiche (statistiche/ nei quiz, statistiche/<V>/ nelle prove)
 ```
 
-`_storico/storico.csv` ha una riga per prova (nelle prove `NN_NOME/<V>`, una per versione) e voce (`TOTALE` più gli indicatori ANA/SVI/ARG/COM): prova, voce, alunni, media %. `storico.xlsx` ha il grafico di andamento. `chiudi` è idempotente: richiamarlo aggiorna le righe della stessa prova. Dopo `chiudi` proponi al docente le revisioni delle evidenze e delle domande segnalate (nuova revisione del registro con `update`, o domande da sostituire nella banca). `report-classe` elenca indicatori e argomenti dal più debole (candidati al recupero), le segnalazioni e, con almeno due prove, l'andamento. Nessun nome.
+`_storico/storico.csv` ha una riga per prova (nelle prove `NN_NOME/<V>`, una per versione) e voce (`TOTALE` più gli indicatori ANA/SVI/ARG/COM): prova, voce, alunni, media %. `storico.ods` ha lo stesso andamento in tabella (nessun grafico). `chiudi` è idempotente: richiamarlo aggiorna le righe della stessa prova. Dopo `chiudi` proponi al docente le revisioni delle evidenze e delle domande segnalate (nuova revisione del registro con `update`, o domande da sostituire nella banca). `report-classe` elenca indicatori e argomenti dal più debole (candidati al recupero), le segnalazioni e, con almeno due prove, l'andamento. Nessun nome.

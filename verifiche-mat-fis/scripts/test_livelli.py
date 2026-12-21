@@ -1,11 +1,11 @@
-"""Check di registro_xlsx.py sui livelli: python scripts/test_livelli.py"""
+"""Check di registro_evidenze.py sui livelli: python scripts/test_livelli.py"""
 import json, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import cartelle
 
-R = Path(__file__).with_name("registro_xlsx.py")
+R = Path(__file__).with_name("registro_evidenze.py")
 run = lambda *a: subprocess.run([sys.executable, str(R), *a], capture_output=True, text=True)
 
 def ev(i, es, mx, liv):
@@ -23,8 +23,8 @@ with tempfile.TemporaryDirectory() as d:
         return run("write", str(d), nome.upper(), "--classe", classe, *extra)
     r = prova("ok", base); assert r.returncode == 0, r.stderr
     c = run("check", str(d), "OK", "--classe", "medio"); assert c.returncode == 0 and "L1=20%" in c.stdout, c
-    from openpyxl import load_workbook
-    intestazione = [x.value for x in load_workbook(d / "registri/registro_OK.xlsx").active[1]]
+    import tabelle
+    intestazione = tabelle.apri(d / "registri/registro_OK.ods").attivo.intestazione()
     assert intestazione[:2] == ["ID evidenza", "Descrizione evidenza"], intestazione
     i = intestazione.index("Esercizio"); assert intestazione[i:i + 4] == ["Esercizio", "Indicatore", "Sigla argomento", "Max"], intestazione
     # esercizio 2 con livello 3 ma senza 3A
@@ -53,5 +53,5 @@ with tempfile.TemporaryDirectory() as d:
     r = prova("t", glob); assert r.returncode == 0, r.stderr
     assert "riservata" in prova("t2", glob[:6] + [{**tr, "Esercizio": 2}]).stderr
     assert "TRASVERSALE" in prova("t3", glob[:6] + [{**tr, "Nome completo argomento": "Altro"}]).stderr
-    assert cartelle.verifica(d) == [] or all("non registrata" in e for e in cartelle.verifica(d))  # nomi registro_<ID>.xlsx secondo lo schema
+    assert cartelle.verifica(d) == [] or all("non registrata" in e for e in cartelle.verifica(d))  # nomi registro_<ID>.ods secondo lo schema
 print("ok")

@@ -88,7 +88,7 @@ def errori_tipici(formula, dati, escludi=(), extra=None):
 
 
 def domanda(testo, formula, dati, quanti=3, cifre=3, colonne=2, argomento=None, indicatore=None, punti=None, formato=str, escludi=("unità",), extra=None):
-    """Domanda nel formato di domande_xlsx.py: risposta corretta e `quanti` distrattori da errori tipici, con `cifre` cifre significative.
+    """Domanda nel formato di domande_foglio.py: risposta corretta e `quanti` distrattori da errori tipici, con `cifre` cifre significative.
     `formato`: funzione che trasforma il numero (stringa) nel testo dell'alternativa, per esempio con l'unita' in LaTeX.
     Ritorna (dict domanda, spiegazioni [(alternativa, errore)]). Alternative distinte anche dopo l'arrotondamento a `cifre` cifre, senza zeri finali; `extra` come in errori_tipici."""
     from calc_risultati import normalizza, sig

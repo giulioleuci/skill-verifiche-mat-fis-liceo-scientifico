@@ -1,4 +1,4 @@
-"""Banche di domande per gli esempi di quiz (LaTeX nei testi). Ogni voce = un foglio Excel = una domanda;
+"""Banche di domande per gli esempi di quiz (LaTeX nei testi). Ogni voce = un foglio ODS = una domanda;
 ogni riga della lista = una versione alternativa. Riga: (testo, corretta, [alternative], extra) con extra opzionale
 {'colonne': n, 'corretta': p, 'non_data': p, 'errata': p, 'ind': 'ANA'}."""
 

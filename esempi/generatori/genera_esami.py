@@ -154,8 +154,8 @@ def main():
                          "Descrizione evidenza": tit, "Nome completo argomento": nomi[sig], "Livello": liv})
             d["_passi"][rid] = passi
         (c / "registri/evidenze_A.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-        script("registro_xlsx.py", "write", c, "A", "--classe", "medio", "--griglia", nome)
-        script("registro_xlsx.py", "check", c, "A", "--classe", "medio", "--griglia", nome, out=c / "controlli/check_A.txt")
+        script("registro_evidenze.py", "write", c, "A", "--classe", "medio", "--griglia", nome)
+        script("registro_evidenze.py", "check", c, "A", "--classe", "medio", "--griglia", nome, out=c / "controlli/check_A.txt")
         shutil.copy(QUI / f"calcoli_{nome}.py", c / "calcoli/verifica_calcoli.py")  # verifica-calcoli: scrive calcoli/risultati.json
         script("calcoli.py", "esegui", c)
         tempi = {

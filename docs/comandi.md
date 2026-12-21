@@ -91,7 +91,7 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 Sinonimo accettato `correttore`.
 
-**Scopo.** Costruisce le **evidenze** e il **registro Excel** della prova: l'elenco delle azioni osservabili, ciascuna con indicatore, argomento, livello e massimo, per un totale di 1000 punti.
+**Scopo.** Costruisce le **evidenze** e il **registro ODS** della prova: l'elenco delle azioni osservabili, ciascuna con indicatore, argomento, livello e massimo, per un totale di 1000 punti.
 
 **Che cosa chiede.** Testo completo della prova, argomenti confermati, standard di riferimento, pesi imposti, soluzione e metodi del docente, adattamenti, granularità (alta di default, media o bassa, anche per esercizio), se vuoi una COM complessiva, se vuoi nel correttore la descrizione dei livelli osservabili.
 
@@ -101,11 +101,11 @@ Sinonimo accettato `correttore`.
 - Livello `1`, `1A`, `2`, `2A`, `3`, `3A` con quote e obblighi per esercizio ([valutazione.md §3](valutazione.md#3-livelli-di-difficoltà)).
 - In fisica le sostituzioni numeriche sono separate dai calcoli letterali.
 
-**Che cosa fa.** Risolve ogni richiesta, scrive `registri/evidenze_<V>.json`, lo converte in Excel con `registro_xlsx.py write`, valida con `check`, mostra i riepiloghi per esercizio, indicatore, sigla e livello. Attende la conferma del docente, che può modificare campi e `Note utente`; poi rilegge il file e registra l'approvazione.
+**Che cosa fa.** Risolve ogni richiesta, scrive `registri/evidenze_<V>.json`, lo converte in ODS con `registro_evidenze.py write`, valida con `check`, mostra i riepiloghi per esercizio, indicatore, sigla e livello. Attende la conferma del docente, che può modificare campi e `Note utente`; poi rilegge il file e registra l'approvazione.
 
 **Opzioni.** `--griglia matematica|fisica|mista` per le griglie d'esame (solo su richiesta); `--layout flat` per un foglio senza celle unite (solo su richiesta); calibrazione Base facoltativa.
 
-**Output.** `registri/registro_<V>.xlsx`, `controlli/check_<V>.txt`.
+**Output.** `registri/registro_<V>.ods`, `controlli/check_<V>.txt`.
 
 **Guida.** [Registro ed evidenze](../verifiche-mat-fis/references/registro_evidenze.md).
 
@@ -162,8 +162,9 @@ python3 scripts/cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice
 python3 scripts/cartelle.py elenco [--radice DIR]
 python3 scripts/cartelle.py verifica NN_NOME
 python3 scripts/cartelle.py migra NN_NOME [--versione V] [--applica]
+python3 scripts/cartelle.py migra DIR --ods [--applica]
 ```
-`migra` senza `--applica` elenca soltanto gli spostamenti dal vecchio layout (`risultati/`, `scansioni/`, `quiz_out/`…).
+`migra` senza `--applica` elenca soltanto gli spostamenti dal vecchio layout (`risultati/`, `scansioni/`, `quiz_out/`…). `migra DIR --ods` rigenera in ODS i vecchi XLSX e li rinomina `_DEPRECATO`, solo dopo la conferma del docente (`--applica`); gli script continuano a leggere i vecchi XLSX senza riscriverli.
 
 **Guida.** [cartelle.md](../verifiche-mat-fis/references/cartelle.md).
 
@@ -173,13 +174,13 @@ python3 scripts/cartelle.py migra NN_NOME [--versione V] [--applica]
 
 ### `quiz-domande`
 
-**Scopo.** Guida la scrittura di `domande.xlsx` per un quiz a scelta multipla, con la stessa disciplina della prova scritta.
+**Scopo.** Guida la scrittura di `domande.ods` per un quiz a scelta multipla, con la stessa disciplina della prova scritta.
 
 **Che cosa fa.**
 1. **Intervista**: materia, anno, livello classe, durata, argomenti (da scheda), numero di domande e alternative (default 4), indicatori ANA/SVI/ARG/COM con pesi su 1000, versioni equivalenti per domanda, supporti, punteggi, alternative da non mescolare.
 2. **Scaletta** in `controlli/scaletta_domande.md` (numero, argomento, indicatore, richiesta, difficoltà attesa, versioni). Le domande non si scrivono prima dell'approvazione.
 3. **Scrittura**: una sola risposta corretta; distrattori plausibili che corrispondono a errori tipici (generati con `calc_varianti.domanda` per le domande numeriche); versioni che valutano la stessa abilità con dati diversi.
-4. **File**: `domande/domande_<tema>.json` → `domande_xlsx.py write` → `domande/domande.xlsx` (un foglio per domanda); `domande_xlsx.py anteprima` produce `controlli/anteprima_domande.pdf` da approvare prima di generare le varianti.
+4. **File**: `domande/domande_<tema>.json` → `domande_foglio.py write` → `domande/domande.ods` (un foglio per domanda); `domande_foglio.py anteprima` produce `controlli/anteprima_domande.pdf` da approvare prima di generare le varianti.
 
 **Guida.** [quiz_domande.md §1–4](../verifiche-mat-fis/references/quiz_domande.md).
 
@@ -188,18 +189,18 @@ python3 scripts/cartelle.py migra NN_NOME [--versione V] [--applica]
 **Scopo.** Raccoglie le domande dei quiz con la difficoltà misurata sugli alunni e compone quiz bilanciati.
 
 ```sh
-python3 scripts/banca.py aggiungi NN_QUIZ     # dopo correggi-quiz: unisce domande e difficoltà misurata in _banca/banca.xlsx
+python3 scripts/banca.py aggiungi NN_QUIZ     # dopo correggi-quiz: unisce domande e difficoltà misurata in _banca/banca.ods
 python3 scripts/banca.py componi NN_QUIZ [--argomento A] [--indicatore ANA] [--difficolta 0.3-0.7] [--n 10]
 ```
-Difficoltà = 1 − quota di risposte corrette; con più quiz è la media pesata sugli alunni. `aggiungi` vale una volta per quiz. `componi` estrae a caso fra le domande che rispettano i filtri e scrive un `domande.xlsx` pronto per `quiz.py genera`; l'elenco va confermato prima di generare. Sotto 20 alunni la difficoltà è indicativa.
+Difficoltà = 1 − quota di risposte corrette; con più quiz è la media pesata sugli alunni. `aggiungi` vale una volta per quiz. `componi` estrae a caso fra le domande che rispettano i filtri e scrive un `domande.ods` pronto per `quiz.py genera`; l'elenco va confermato prima di generare. Sotto 20 alunni la difficoltà è indicativa.
 
 **Guida.** [quiz_domande.md §5](../verifiche-mat-fis/references/quiz_domande.md#5-banca-delle-domande).
 
 ### `quiz`
 
-**Scopo.** Da `domande.xlsx` produce varianti randomizzate con foglio risposte a cerchi, chiavi e file di stampa.
+**Scopo.** Da `domande.ods` produce varianti randomizzate con foglio risposte a cerchi, chiavi e file di stampa.
 
-Per qualunque provenienza verifica `domande.xlsx` con `check` e `anteprima`. Dopo conferma del PDF esegui `domande_xlsx.py approva NN_NOME`. Se cambia il file ripeti i controlli.
+Per qualunque provenienza verifica `domande.ods` con `check` e `anteprima`. Dopo conferma del PDF esegui `domande_foglio.py approva NN_NOME`. Se cambia il file ripeti i controlli.
 ```sh
 python3 scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 --errata 0 --annullata 0 --minimo 0 --soglia 0.58 --pesi ANA=250,SVI=400,ARG=200,COM=150 --no-pdf]
 ```
@@ -208,7 +209,7 @@ python3 scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 -
 
 **Il foglio.** Anonimo: nessun titolo, materia o fila; codice di 4 caratteri della variante (per esempio `K7Q2`) in intestazione e nel QR; foglio risposte con cerchi A…J, quattro quadrati neri di riferimento e casella per cognome e nome. Lo studente annerisce un cerchio; per annullare ne annerisce due o più; nessuna correzione. Numero pari di pagine per la stampa fronte-retro; fascicolo A3 con 3 o più pagine.
 
-**Output.** `varianti/quiz_<COD>.tex/.pdf`, `varianti/quiz_<COD>_A3.pdf`, `varianti/quiz_chiavi.json/.xlsx`, `stampa/quiz_stampa.pdf`, `correzioni/risposte_studenti.xlsx` (modello vuoto).
+**Output.** `varianti/quiz_<COD>.tex/.pdf`, `varianti/quiz_<COD>_A3.pdf`, `varianti/quiz_chiavi.json/.ods`, `stampa/quiz_stampa.pdf`, `correzioni/risposte_studenti.ods` (modello vuoto).
 
 **Attenzione.** Se `quiz_chiavi.json` esiste, `genera` si ferma: codici nuovi renderebbero incorreggibili i quiz stampati. Si rigenera solo cancellando `varianti/` e `stampa/` prima della stampa.
 
@@ -223,16 +224,16 @@ python3 scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 -
 ```sh
 python3 scripts/quiz.py leggi NN_NOME
 python3 scripts/quiz.py rivedi NN_NOME [--no-browser]
-python3 scripts/quiz.py correggi NN_NOME [--risposte file.xlsx] [--revisione-confermata] [--soglia 0.58]
+python3 scripts/quiz.py correggi NN_NOME [--risposte file.ods] [--revisione-confermata] [--soglia 0.58]
 ```
 
 **Lettura.** Ogni risposta riceve uno stato: `ok` (riempimento ≥ 50% e secondo segno < 15%), `proposta` (probabile, da confermare), `annullata` (due cerchi, scritto `*`), `vuota`. Ogni domanda ha una confidenza 0–1; l'editor mostra prima i dubbi maggiori. Rilanciare `leggi` aggiunge solo i file nuovi.
 
-**Output.** `correzioni/risposte_scansioni.xlsx` (con foglio `Anomalie`), `correzioni/letture/`, `correzioni/quiz_risultati.xlsx` (Studenti, Domande, Distrattori, Classe), `statistiche/`.
+**Output.** `correzioni/risposte_scansioni.ods` (con foglio `Anomalie`), `correzioni/letture/`, `correzioni/quiz_risultati.ods` (Studenti, Domande, Distrattori, Classe), `statistiche/`.
 
 **Voto.** Totale su 1000 e voto in decimi con passo 0,25 e minimo 2, da software ([valutazione.md §6](valutazione.md#6-dal-totale-al-voto)).
 
-**Guide.** [Scansioni](../verifiche-mat-fis/references/quiz_scansioni.md) solo se servono. Con Excel compilato passa agli [esiti](../verifiche-mat-fis/references/quiz_esiti.md).
+**Guide.** [Scansioni](../verifiche-mat-fis/references/quiz_scansioni.md) solo se servono. Con ODS compilato passa agli [esiti](../verifiche-mat-fis/references/quiz_esiti.md).
 
 ---
 
@@ -260,8 +261,8 @@ python3 scripts/quiz.py correggi NN_NOME [--risposte file.xlsx] [--revisione-con
 **Scopo.** Ottiene totali, voti e statistiche a partire dai **punteggi decisi dal docente**, anche per prove corrette con altri strumenti.
 
 ```sh
-python3 scripts/importa.py prova NN_NOME V consegne/V/punteggi.xlsx [--formato percentuali|punti]
-python3 scripts/importa.py quiz NN_NOME consegne/punteggi.xlsx [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
+python3 scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods [--formato percentuali|punti]
+python3 scripts/importa.py quiz NN_NOME consegne/punteggi.ods [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
 ```
 
 **Prova scritta.** Il file è una copia del registro approvato (ID evidenza in colonna A, riga 1 intestazioni) con **una colonna per alunno** (percentuale 0–100 o punti). Il formato è riconosciuto dai massimi; se ambiguo serve `--formato`. Celle vuote = 0 con avviso.
@@ -283,7 +284,7 @@ Gli alunni diventano A01, A02… e i nomi non sono mai scritti nei risultati. L'
 ### `chiudi-prova`, `report-classe`
 
 ```sh
-python3 scripts/statistiche.py chiudi NN_NOME    # _storico/storico.csv e storico.xlsx (con grafico), fase = chiusa
+python3 scripts/statistiche.py chiudi NN_NOME    # _storico/storico.csv e storico.ods, fase = chiusa
 python3 scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle statistiche
 ```
 `chiudi` è idempotente: richiamarlo aggiorna le righe della stessa prova. `report` elenca indicatori e argomenti dal più debole (candidati al recupero), le segnalazioni e, con almeno due prove, l'andamento. Nessun nome. Dopo `chiudi` l'assistente propone revisioni di evidenze e domande segnalate.
@@ -296,10 +297,10 @@ python3 scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle
 
 ### `analisi-registro`
 
-**Scopo.** Analizza per alunno il CSV **anonimo** di un registro online e produce due Excel: `analisi.xlsx` (tutti gli alunni più foglio «Classe») e `insufficienti.xlsx` (solo voto medio ≤ 5,75).
+**Scopo.** Analizza per alunno il CSV **anonimo** di un registro online e produce due ODS: `analisi.ods` (tutti gli alunni più foglio «Classe») e `insufficienti.ods` (solo voto medio ≤ 5,75).
 
 **Che cosa fa.**
-1. `registro_online.py analizza CM FILE.csv [--nome sigla="Nome completo"] [--radice DIR]` scrive `registro.csv`, `digest.json`, `analisi.xlsx`, `insufficienti.xlsx` in `_registro/<CM>/`. Gli alunni diventano `S01`, `S02`… nell'ordine delle colonne.
+1. `registro_online.py analizza CM FILE.csv [--nome sigla="Nome completo"] [--radice DIR]` scrive `registro.csv`, `digest.json`, `analisi.ods`, `insufficienti.ods` in `_registro/<CM>/`. Gli alunni diventano `S01`, `S02`… nell'ordine delle colonne.
 2. L'assistente legge **solo** `digest.json` e scrive `testi.json` con forza, debolezza e consigli per codice (senza voti, percentuali o giudizi sintetici).
 3. Rilancia `analizza CM` per inserire i testi.
 

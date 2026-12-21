@@ -1,0 +1,3 @@
+01_VERIFICA_RETTE/registri/registro_A.xlsx -> 01_VERIFICA_RETTE/registri/registro_A.ods
+(solo elenco: usa --applica per spostare)
+(applicato con --applica dopo la conferma del docente: registro_A.ods riletto identico)

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Importa punteggi anonimi del docente e produce le stesse statistiche di una correzione fatta dalla skill.
 
-Uso: importa.py prova NN_NOME ID PUNTEGGI.xlsx [--formato percentuali|punti]   registro in registri/registro_<ID>.xlsx; scrive statistiche/<ID>/
-     importa.py quiz NN_NOME PUNTEGGI.xlsx [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
+Uso: importa.py prova NN_NOME ID PUNTEGGI.ods (o XLSX) [--formato percentuali|punti]   registro in registri/registro_<ID>.ods; scrive statistiche/<ID>/
+     importa.py quiz NN_NOME PUNTEGGI.ods (o XLSX) [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
                                                                               scrive correzioni/ (risposte e risultati) e statistiche/
-PUNTEGGI.xlsx: il file del docente, da tenere in consegne/ (con nomi o no: i nomi non vengono mai letti).
+PUNTEGGI.ods (o XLSX): il file del docente, da tenere in consegne/ (con nomi o no: i nomi non vengono mai letti).
 
-prova: PUNTEGGI.xlsx ha le colonne del registro (ID evidenza in colonna A, riga 1 intestazioni), eventuali colonne
+prova: PUNTEGGI.ods (o XLSX) ha le colonne del registro (ID evidenza in colonna A, riga 1 intestazioni), eventuali colonne
 vuote, poi una colonna per alunno (intestazione libera o vuota) con la percentuale 0-100 o i punti di ogni evidenza.
 quiz: una riga per domanda (colonna A = numero), una colonna per alunno; una riga con A = "Variante" con il codice
 della variante di ciascuno. Celle = lettera scelta (con --chiavi) oppure 1/0 (senza chiavi); vuoto = non data.
@@ -21,12 +21,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-from openpyxl import Workbook, load_workbook
 
 import cartelle
 import conversione_voto
 import quiz
-import registro_xlsx
+import registro_evidenze
+import tabelle
 import statistiche
 
 SIGLA = re.compile(r"^[A-Za-z]{0,3}\d{1,3}$")
@@ -34,21 +34,21 @@ SIGLA = re.compile(r"^[A-Za-z]{0,3}\d{1,3}$")
 
 def alunni_colonne(ws, prima, righe):
     """Colonne (dopo `prima`) con almeno un valore nelle righe indicate; le intestazioni sospette si contano senza stamparle."""
-    cols = [c for c in range(prima + 1, ws.max_column + 1) if any(ws.cell(r, c).value not in (None, "") for r in righe)]
-    nomi = sum(1 for c in cols if ws.cell(1, c).value not in (None, "") and not SIGLA.match(str(ws.cell(1, c).value).strip()))
+    cols = [c for c in range(prima + 1, ws.max_column + 1) if any(ws.valore(r, c) not in (None, "") for r in righe)]
+    nomi = sum(1 for c in cols if ws.valore(1, c) not in (None, "") and not SIGLA.match(str(ws.valore(1, c)).strip()))
     if nomi:
         print(f"Attenzione: {nomi} intestazioni sembrano nomi: ignorate, gli alunni sono rinominati A01, A02...", file=sys.stderr)
     return cols
 
 
 def prova(registro, punteggi, dest, formato=None):
-    rows = registro_xlsx.read(registro)
+    rows = registro_evidenze.read(registro)
     ids = {r["ID evidenza"]: r for r in rows}
-    ncol = load_workbook(registro).active.max_column
-    ws = load_workbook(punteggi, data_only=True).active
+    ncol = tabelle.apri(registro).attivo.max_column
+    ws = tabelle.apri(punteggi).attivo
     riga = {}
     for r in range(2, ws.max_row + 1):
-        id_ = ws.cell(r, 1).value
+        id_ = ws.valore(r, 1)
         if id_ in ids:
             if id_ in riga:
                 sys.exit(f"Riga {r}: evidenza {id_} duplicata")
@@ -61,9 +61,9 @@ def prova(registro, punteggi, dest, formato=None):
     val = {}
     for k, c in enumerate(cols, 1):
         for i, r in riga.items():
-            v = ws.cell(r, c).value
+            v = ws.valore(r, c)
             if v is not None and (type(v) not in (int, float) or not isfinite(v) or v < 0):
-                sys.exit(f"Cella {ws.cell(r, c).coordinate}: serve un numero finito ≥ 0")
+                sys.exit(f"Cella {tabelle.colonna(c)}{r}: serve un numero finito ≥ 0")
             val[(f"A{k:02d}", i)] = v
     vuote = sum(v is None for v in val.values())
     if vuote:
@@ -82,8 +82,8 @@ def prova(registro, punteggi, dest, formato=None):
     punti = {a: {} for a, _ in val}
     for (a, i), v in val.items():
         punti[a][i] = 0 if v is None else (v / 100 * ids[i]["Max"] if formato == "percentuali" else v)
-    tabelle, tot = statistiche.prova(rows, punti)
-    statistiche.scrivi(dest, tabelle, "Statistiche della prova importata")
+    tab, tot = statistiche.prova(rows, punti)
+    statistiche.scrivi(dest, tab, "Statistiche della prova importata")
     with open(Path(dest) / "punteggi_anonimi.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["alunno", "punti", "voto"])
@@ -93,14 +93,14 @@ def prova(registro, punteggi, dest, formato=None):
 
 
 def quiz_import(punteggi, dest, stat, chiavi, base):
-    ws = load_workbook(punteggi, data_only=True).active
-    varianti = [r for r in range(1, ws.max_row + 1) if quiz.s(ws.cell(r, 1).value).lower() == "variante"]
+    ws = tabelle.apri(punteggi).attivo
+    varianti = [r for r in range(1, ws.max_row + 1) if quiz.s(ws.valore(r, 1)).lower() == "variante"]
     if len(varianti) > 1:
         sys.exit("Il file contiene più righe «Variante»")
     var = varianti[0] if varianti else None
     dom = {}
     for r in range(1, ws.max_row + 1):
-        n = ws.cell(r, 1).value
+        n = ws.valore(r, 1)
         if isinstance(n, (int, float)):
             if isinstance(n, bool) or not isfinite(n) or n < 1 or n != int(n) or int(n) in dom:
                 sys.exit(f"Riga {r}: numero di domanda non valido o duplicato")
@@ -119,28 +119,26 @@ def quiz_import(punteggi, dest, stat, chiavi, base):
         chiavi = {"base": base, "soglia": 0.58, "pesi": None, "senza_distrattori": True, "varianti": [{"codice": "IMPR", "domande": [
             {"n": n, "foglio": f"D{n:02d}", "riga": 2, "alternative": ["corretta", "errata"],
              "corretta": "A", "punti": base, "ind": None} for n in dom]}]}
-    wb = Workbook()
-    out = wb.active
+    wb = tabelle.Libro()
+    out = wb.crea("Risposte", stile="intestazione")
     out.append(["ID", "Codice", *dom])
     for k, c in enumerate(cols, 1):
-        cod = quiz.s(ws.cell(var, c).value).upper() if con_chiavi else "IMPR"
+        cod = quiz.s(ws.valore(var, c)).upper() if con_chiavi else "IMPR"
         risposte = []
         for r in dom.values():
-            v = ws.cell(r, c).value
+            v = ws.valore(r, c)
             if con_chiavi:
                 risposte.append(quiz.s(v).upper())
             elif isinstance(v, bool) or v not in (None, "", 0, 1):
-                sys.exit(f"Cella {ws.cell(r, c).coordinate}: senza chiavi servono 1, 0 o vuoto")
+                sys.exit(f"Cella {tabelle.colonna(c)}{r}: senza chiavi servono 1, 0 o vuoto")
             else:
                 risposte.append({1: "A", 0: "B"}.get(v, ""))
         out.append([f"A{k:02d}", cod, *risposte])
-        for cella in out[out.max_row]:
-            cella.data_type = "s"
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest) as tmp:
-        risposte = Path(tmp) / "risposte_studenti.xlsx"
-        wb.save(risposte)
+        risposte = Path(tmp) / "risposte_studenti.ods"
+        wb.salva(risposte)
         quiz.correggi(chiavi, risposte, None, dest, stat)
         risposte.replace(dest / risposte.name)
 

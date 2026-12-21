@@ -6,7 +6,7 @@ Flusso per i comandi `quiz` e `correggi-quiz`. Il quiz è una prova a sé: non u
 
 ## 1. Domande
 
-Usa il file Excel definitivo del docente, della banca o di `quiz-domande`. Un foglio è una domanda; ogni riga valida del foglio è una sua versione alternativa, e ogni variante ne estrae una. Colonne:
+Usa il file ODS definitivo del docente, della banca o di `quiz-domande`. Un foglio è una domanda; ogni riga valida del foglio è una sua versione alternativa, e ogni variante ne estrae una. Colonne:
 
 - obbligatorie: `Testo della domanda`, `Risposta corretta`, almeno una `Alternativa N`;
 - facoltative: `Numero Colonne Alternative`, `Punteggio corretta`, `Punteggio non data`, `Punteggio errata` (sovrascrivono i valori predefiniti per quella riga), `Indicatore` (ANA, SVI, ARG o COM), `Alternative fisse` (vuota = si mescola tutto; `tutte` = ordine come scritto nelle colonne; un numero N = le ultime N colonne restano in fondo nell'ordine scritto, le altre si mescolano: `1` per «nessuna delle precedenti», `2` per «tutte le precedenti» seguita da un'altra alternativa fissa). Con questa colonna la risposta corretta deve comparire anche fra le colonne `Alternativa`, altrimenti lo script si ferma.
@@ -27,14 +27,14 @@ Riepiloga i valori predefiniti e chiedi insieme i soli parametri mancanti che ri
 
 ## 3. Generazione
 
-Per Excel del docente, banca e `quiz-domande` usa sempre `domande/domande.xlsx` definitivo. Esegui `domande_xlsx.py check NN_NOME` e `domande_xlsx.py anteprima NN_NOME`. Mostra il PDF e la [stima per versione](generatore.md#stima-dei-tempi). Attendi la conferma esplicita delle domande effettive, distinta dalla scaletta. Solo allora esegui `domande_xlsx.py approva NN_NOME`. Registra così impronte di Excel e PDF in `progetto.json`. Se cambia il file riparti dal controllo. Conserva le chiavi già prodotte.
+Per ODS del docente, banca e `quiz-domande` usa sempre `domande/domande.ods` definitivo. Esegui `domande_foglio.py check NN_NOME` e `domande_foglio.py anteprima NN_NOME`. Mostra il PDF e la [stima per versione](generatore.md#stima-dei-tempi). Attendi la conferma esplicita delle domande effettive, distinta dalla scaletta. Solo allora esegui `domande_foglio.py approva NN_NOME`. Registra così impronte del foglio e del PDF in `progetto.json`. Se cambia il file riparti dal controllo. Conserva le chiavi già prodotte.
 
 
 ```
 python scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 --errata 0 --annullata 0 --minimo 0 --soglia 0.58]
 ```
 
-Legge `domande/domande.xlsx` e scrive ([cartelle](cartelle.md#3-percorso-quiz-tipo-quiz)): in `varianti/` `quiz_<codice>.tex` e `.pdf` per variante (con foglio risposte), `quiz_<codice>_A3.pdf` (solo con 3 o più pagine: fascicolo A3 orizzontale, due pagine A4 per facciata, pagine bianche fino a multiplo di 4; stampa fronte-retro con ribaltamento sul lato corto, piega e pinzatura al centro), `quiz_chiavi.json` (usato dalla correzione) e `quiz_chiavi.xlsx` (chiavi, solo docente); in `stampa/` `quiz_stampa.pdf` (un solo file con tutte le varianti in ordine, A3 dove previsto, pronto per la stampa); in `correzioni/` `risposte_studenti.xlsx` (modello vuoto). Se `quiz_chiavi.json` esiste già, `genera` si ferma: codici nuovi renderebbero incorreggibili i quiz stampati; se le varianti non sono ancora state stampate, il docente può cancellare `varianti/` e `stampa/`. Lo script pubblica le varianti dopo aver compilato i PDF e preparato la stampa unica. In caso di errore LaTeX conserva il `.log` in `controlli/`. Correggi il testo e rilancia nella stessa cartella. Se il docente ha già compilato `risposte_studenti.xlsx`, il file viene conservato. Ordine delle domande e delle alternative cambia a ogni variante; il modello è [quiz_template.tex](../assets/quiz_template.tex), derivato dal modello canonico.
+Legge `domande/domande.ods` e scrive ([cartelle](cartelle.md#3-percorso-quiz-tipo-quiz)): in `varianti/` `quiz_<codice>.tex` e `.pdf` per variante (con foglio risposte), `quiz_<codice>_A3.pdf` (solo con 3 o più pagine: fascicolo A3 orizzontale, due pagine A4 per facciata, pagine bianche fino a multiplo di 4; stampa fronte-retro con ribaltamento sul lato corto, piega e pinzatura al centro), `quiz_chiavi.json` (usato dalla correzione) e `quiz_chiavi.ods` (chiavi, solo docente); in `stampa/` `quiz_stampa.pdf` (un solo file con tutte le varianti in ordine, A3 dove previsto, pronto per la stampa); in `correzioni/` `risposte_studenti.ods` (modello vuoto). Se `quiz_chiavi.json` esiste già, `genera` si ferma: codici nuovi renderebbero incorreggibili i quiz stampati; se le varianti non sono ancora state stampate, il docente può cancellare `varianti/` e `stampa/`. Lo script pubblica le varianti dopo aver compilato i PDF e preparato la stampa unica. In caso di errore LaTeX conserva il `.log` in `controlli/`. Correggi il testo e rilancia nella stessa cartella. Se il docente ha già compilato `risposte_studenti.ods`, il file viene conservato. Ordine delle domande e delle alternative cambia a ogni variante; il modello è [quiz_template.tex](../assets/quiz_template.tex), derivato dal modello canonico.
 
 Regole del foglio studente:
 

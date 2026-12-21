@@ -27,7 +27,7 @@ crea-distribution.py                        distribuzioni web per Claude, ChatGP
 esempio.csv                                 esempio del CSV di un registro online (dati fittizi)
 verifiche-mat-fis/                          sorgente unico della skill
   SKILL.md
-  requirements.txt                          openpyxl, opencv-python-headless, numpy, sympy
+  requirements.txt                          odfpy, openpyxl, opencv-python-headless, numpy, sympy
   references/                               guide operative (sezione 3)
     schede/                                 argomenti per materia e anno: matematica_classe1-5.md, fisica_classe1-5.md
   assets/                                   template e frammenti (sezione 5)
@@ -40,7 +40,7 @@ esempi/                                     flussi di esempio (sezione 7)
 | File | Contenuto |
 |---|---|
 | `generatore.md` | Contesto e parametri, scaletta, generazione, revisioni, varianti ordinarie e per assenti, recupero, prove adattate, flusso parametrico sulle rette, sintesi stampabile. |
-| `registro_evidenze.md`, `soluzione.md`, `correttore.md` | Evidenze e Excel, passaggi strutturati, composizione e consegna. |
+| `registro_evidenze.md`, `soluzione.md`, `correttore.md` | Evidenze e ODS, passaggi strutturati, composizione e consegna. |
 | `criteri_disciplinari.md` | Confini degli indicatori, criteri comuni per classi 1–5, livelli di difficoltà 1/2/3 e accesso A, pesi orientativi, difficoltà del calcolo per anno, fisica, laboratorio. |
 | `griglia_valutazione.md` | Griglia ordinaria ANA/SVI/ARG/COM con cinque livelli e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista. |
 | `schede/` | Argomenti predefiniti per materia e anno, con ID e sigla stabile. L'elenco è una proposta, non attesta il programma svolto. |
@@ -51,7 +51,7 @@ esempi/                                     flussi di esempio (sezione 7)
 | `figure.md` | Grafici e figure per prove e correttori: TikZ, PGFPlots, Inkscape, Matplotlib, schemi di meccanica. |
 | `latex.md` | Regole comuni e compilazione. |
 | `quiz.md`, `quiz_scansioni.md`, `quiz_esiti.md` | Preparazione e stampa, revisione locale, correzione e statistiche. |
-| `quiz_domande.md` | Intervista, scaletta, scrittura di `domande.xlsx`, banca delle domande. |
+| `quiz_domande.md` | Intervista, scaletta, scrittura di `domande.ods`, banca delle domande. |
 | `feedback_elaborati.md` | Feedback qualitativo su elaborati scansionati, scheda dell'alunno, fascicolo. Nessun punteggio. |
 | `statistiche.md` | Statistiche comuni, importazione dei punteggi del docente, storico, report di classe. |
 | `analisi_registro.md` | Analisi per alunno del CSV di un registro online e recuperi personalizzati di 90 minuti. |
@@ -63,9 +63,9 @@ Gli script prendono sempre la cartella `NN_NOME` (e l'ID versione) e ricavano i 
 | Gruppo | File |
 |---|---|
 | Percorsi e progetto | `cartelle.py`, `progetto.py` |
-| Registro e correttore | `registro_xlsx.py`, `correttore.py`, `compila.py`, `rette.py` |
+| Registro e correttore | `registro_evidenze.py`, `correttore.py`, `compila.py`, `rette.py` |
 | Calcoli | `calcoli.py`, `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py` |
-| Quiz | `quiz.py`, `omr.py`, `domande_xlsx.py`, `banca.py` |
+| Quiz | `quiz.py`, `omr.py`, `domande_foglio.py`, `banca.py` |
 | Correzione e statistiche | `conversione_voto.py`, `fascicolo.py`, `importa.py`, `statistiche.py` |
 | Registro online | `registro_online.py` |
 | Test | `test_progetto.py`, `test_livelli.py`, `test_quiz.py`, `test_correzione.py`, `test_statistiche.py`, `test_registro_online.py`, `test_calcoli.py` |
@@ -89,8 +89,8 @@ I materiali del docente non stanno mai dentro la skill. Il docente indica una **
 ```
 radice/
   01_VERIFICA_RETTE/  02_QUIZ_CINEMATICA/  ...      cartelle NN_NOME
-  _banca/banca.xlsx                                  banca delle domande dei quiz
-  _storico/storico.csv  storico.xlsx                 aggiornati da chiudi-prova
+  _banca/banca.ods                                  banca delle domande dei quiz
+  _storico/storico.csv  storico.ods                 aggiornati da chiudi-prova
   _sintesi/                                          sintesi stampabile del flusso (aiuto)
   _registro/<CM>/                                    analisi del registro online di una classe-materia
 ```
@@ -105,11 +105,11 @@ Copre verifiche, varianti, assenti, adattate, recuperi, laboratorio e griglie d'
 |---|---|---|
 | `scalette/` | `scaletta_<V>.md` | locale |
 | `prove/` | `prova_<V>.tex` e `.pdf` | consegnabile |
-| `registri/` | `registro_<V>.xlsx`, `evidenze_<V>.json`, `derivazioni_<V>.json`, `copertura_<V>.json` | locale |
+| `registri/` | `registro_<V>.ods`, `evidenze_<V>.json`, `derivazioni_<V>.json`, `copertura_<V>.json` | locale |
 | `correttori/` | `soluzione_<V>.json`, `correttore_<V>.tex/.pdf`, `svolgimento_<V>.tex/.pdf` | locale |
 | `calcoli/` | `verifica_calcoli.py`, `esito.txt`, `risultati.json`, `figure/` | locale |
 | `controlli/` | `check_<V>.txt`, `lint_<V>.txt`, `ricette_<V>.txt`, `confronta_<V1>_<V2>.txt`, `stato.txt`, `testo_<V>.txt`, `chiusura.txt` | senza nomi |
-| `consegne/<V>/` | scansioni degli elaborati con codici (`S01.pdf`), `punteggi.xlsx` del docente | **privata** |
+| `consegne/<V>/` | scansioni degli elaborati con codici (`S01.pdf`), `punteggi.ods` del docente | **privata** |
 | `correzioni/<V>/` | `correzioni.json`, `feedback.json`, `schede/`, `fascicolo/`, `note_correzione.md` | **privata** |
 | `statistiche/<V>/` | `statistiche.md`, `statistiche_<tabella>.csv`, `report_classe.md` | anonima |
 
@@ -119,12 +119,12 @@ Un solo quiz per cartella.
 
 | Cartella | Contenuto | Privacy |
 |---|---|---|
-| `domande/` | `domande.xlsx`, `domande_<tema>.json` | locale |
-| `varianti/` | `quiz_<COD>.tex/.pdf`, `quiz_<COD>_A3.pdf`, `quiz_chiavi.json/.xlsx` | anonima |
+| `domande/` | `domande.ods`, `domande_<tema>.json` | locale |
+| `varianti/` | `quiz_<COD>.tex/.pdf`, `quiz_<COD>_A3.pdf`, `quiz_chiavi.json/.ods` | anonima |
 | `stampa/` | `quiz_stampa.pdf` (tutte le varianti in un file) | anonima |
 | `controlli/` | `scaletta_domande.md`, `controllo_domande.txt`, `anteprima_domande.pdf`, `chiusura.txt` | senza nomi |
 | `consegne/` | fogli risposte scansionati | **privata** |
-| `correzioni/` | `risposte_studenti.xlsx`, `risposte_scansioni.xlsx`, `letture/`, `anomalie_lettura.txt`, `quiz_risultati.xlsx`, `valutazioni.md` | **privata** |
+| `correzioni/` | `risposte_studenti.ods`, `risposte_scansioni.ods`, `letture/`, `anomalie_lettura.txt`, `quiz_risultati.ods`, `valutazioni.md` | **privata** |
 | `statistiche/` | `statistiche.md`, `statistiche_{classe,domande,distrattori,indicatori,distribuzione}.csv`, `report_classe.md` | anonima |
 
 Le cartelle importate (`cartelle.py nuova NOME --tipo prova|quiz --importata`) contengono solo i punteggi anonimi del docente: `registri/`, `controlli/`, `consegne/`, `correzioni/`, `statistiche/` (prove) oppure `domande/`, `controlli/`, `consegne/`, `correzioni/`, `statistiche/` (quiz).
@@ -136,7 +136,7 @@ Il `.gitignore` di ogni cartella `NN_NOME` esclude `consegne/` e `correzioni/`. 
 `progetto.json` è nella radice di ogni cartella `NN_NOME` e contiene metadati, preferenze e approvazioni. Le impronte delle tracce usano percorsi relativi allo schema.
 
 - **Versioni**: ID in maiuscole, cifre e underscore. `A`, `B` (fila), `ASS` (assenti), `REC` o `REC1…` (recupero), `<base>_<ADT>` per le adattate (`A_DSA`, `A_TEMPO`, `A_BES`). Si registrano con `progetto.py versione NN_NOME V --durata MIN --font FONT [--standard V0]`. Le derivate indicano lo standard da cui provengono.
-- `finalita` distingue i recuperi. `tracce` conserva le impronte di TeX e figure per versione. Per i quiz `anteprima` conserva impronte di Excel e PDF e consenso. In `preferenze`, `diciture` e `locali` separano rinomine e nuove coppie. Vedi [progetto](../verifiche-mat-fis/references/progetto.md).
+- `finalita` distingue i recuperi. `tracce` conserva le impronte di TeX e figure per versione. Per i quiz `anteprima` conserva impronte del foglio e del PDF e consenso. In `preferenze`, `diciture` e `locali` separano rinomine e nuove coppie. Vedi [progetto](../verifiche-mat-fis/references/progetto.md).
 - **Approvazioni**: `progetto.py approva NN_NOME V scaletta|registro [--classe medio]` salva l'impronta SHA-256 del file approvato, con contesto e standard di riferimento. L'agente lo esegue solo dopo la conferma esplicita del docente sulla revisione precisa mostrata.
 - **Stato** (`progetto.py stato`), distinto per scaletta e registro: `mancante`, `da revisionare` (nessuna approvazione, oppure file o contesto cambiati), `approvato`, `da riallineare` (derivata approvata rispetto a uno standard cambiato dopo).
 - **Ordine delle approvazioni**: scaletta → TeX della prova → registro → TeX del correttore. Standard e varianti ordinarie prima delle adattate, che richiedono un'approvazione distinta.

@@ -11,7 +11,7 @@ Valgono per ogni comando che scrive file. Questo è l'**unico** documento dei pe
   - `quiz`: un solo quiz per cartella.
 - `--importata`: punteggi anonimi forniti dal docente, nessun file generato dalla skill. Crea solo le cartelle che servono (§2 e §3).
 - Ogni script prende la cartella (`NN_NOME`) e, per le prove, l'ID della versione. Non esistono `--out` o `--risultati`.
-- `cartelle.py verifica NN_NOME` elenca le difformità dallo schema (exit 1): lancialo alla fine di ogni flusso e prima di `chiudi-prova`. `cartelle.py elenco [--radice DIR]` mostra tipo, fase e file di statistiche di ogni cartella. `cartelle.py migra NN_NOME [--versione V] [--applica]` porta una cartella del vecchio layout (`risultati/`, `scansioni/`, `quiz_out/`...) a quello attuale: senza `--applica` elenca soltanto gli spostamenti.
+- `cartelle.py verifica NN_NOME` elenca le difformità dallo schema (exit 1): lancialo alla fine di ogni flusso e prima di `chiudi-prova`. `cartelle.py elenco [--radice DIR]` mostra tipo, fase e file di statistiche di ogni cartella. `cartelle.py migra NN_NOME [--versione V] [--applica]` porta una cartella del vecchio layout (`risultati/`, `scansioni/`, `quiz_out/`...) a quello attuale: senza `--applica` elenca soltanto gli spostamenti. `cartelle.py migra DIR --ods [--applica]` rigenera in ODS i vecchi XLSX (registri con le note) e li rinomina `_DEPRECATO.xlsx`: chiedi sempre conferma al docente prima di `--applica`. I vecchi XLSX restano leggibili (sola lettura).
 
 ## 2. Percorso non-quiz (`tipo: prova`)
 
@@ -22,7 +22,7 @@ NN_NOME/
   progetto.json  .gitignore
   scalette/    scaletta_<V>.md
   prove/       prova_<V>.tex|pdf
-  registri/    registro_<V>.xlsx  evidenze_<V>.json  derivazioni_<V>.json  copertura_<V>.json
+  registri/    registro_<V>.ods  evidenze_<V>.json  derivazioni_<V>.json  copertura_<V>.json
   correttori/  soluzione_<V>.json  correttore_<V>.tex|pdf  svolgimento_<V>.tex|pdf
   calcoli/     verifica_calcoli_<V>.py  esito*.txt  risultati_<V>.json (risultati.json se condivisi)  (laboratorio: dati e analisi)
                figure/  sorgenti e file da includere nei documenti, se presenti
@@ -34,11 +34,11 @@ NN_NOME/
 ```
 
 - Le prove importate hanno solo `registri/`, `controlli/`, `consegne/`, `correzioni/`, `statistiche/`.
-- Il suffisso `_<V>` identifica la versione in ogni file; il prefisso è il ruolo. Niente `registro_evidenze.xlsx` o `correttore.tex` senza suffisso.
+- Il suffisso `_<V>` identifica la versione in ogni file; il prefisso è il ruolo. Niente `registro.ods` o `correttore.tex` senza suffisso.
 - `progetto.json` registra versioni, preferenze, approvazioni e [impronte dei sorgenti](progetto.md#traccia).
 - Compila in una cartella temporanea: in `prove/` e `correttori/` restano solo `.tex` e `.pdf` (niente `.aux`, `.log`, `.out`). Il testo estratto del PDF va in `controlli/testo_<V>.txt`.
 - `fascicolo/` contiene `Schede_complete.pdf` e `Schede_complete_fronteretro.pdf`.
-- `consegne/<V>/punteggi.xlsx` (facoltativo) è il file dei punteggi che il docente compila da sé: registro più una colonna per alunno ([statistiche §2](statistiche.md#2-importa-punteggi)).
+- `consegne/<V>/punteggi.ods` (facoltativo) è il file dei punteggi che il docente compila da sé: registro più una colonna per alunno ([statistiche §2](statistiche.md#2-importa-punteggi)).
 
 | Comando | Scrive in |
 |---|---|
@@ -61,24 +61,24 @@ NN_NOME/
 ```
 NN_NOME/
   progetto.json  .gitignore
-  domande/     domande.xlsx  domande_<tema>.json
+  domande/     domande.ods  domande_<tema>.json
   varianti/    quiz_<COD>.tex|pdf  quiz_<COD>_A3.tex|pdf  quiz_chiavi.json|xlsx    (anonima)
   stampa/      quiz_stampa.pdf
   controlli/   scaletta_domande.md  controllo_domande.txt  anteprima_domande.pdf  chiusura.txt
   consegne/    Cognome_Nome.pdf|jpg (o S01.pdf): fogli risposte scansionati; con nomi solo se l'agente non li apre
-  correzioni/  risposte_studenti.xlsx  risposte_scansioni.xlsx  letture/  anomalie_lettura.txt  quiz_risultati.xlsx  valutazioni.md   (con nomi)
+  correzioni/  risposte_studenti.ods  risposte_scansioni.ods  letture/  anomalie_lettura.txt  quiz_risultati.ods  valutazioni.md   (con nomi)
   statistiche/ statistiche.md  statistiche_{classe,domande,distrattori,indicatori,distribuzione}.csv  report_classe.md   (anonimo)
 ```
 
 - Il quiz importato ha solo `domande/`, `controlli/`, `consegne/`, `correzioni/`, `statistiche/`.
 - `varianti/` contiene solo PDF, sorgenti e chiavi: nessun nome e nessun file che cambia dopo la stampa. `quiz_chiavi.json` va conservato e `genera` non lo sovrascrive: per rigenerare, il docente cancella `varianti/` e `stampa/` (solo se non ha ancora stampato).
-- `genera` scrive anche il modello vuoto `correzioni/risposte_studenti.xlsx`.
+- `genera` scrive anche il modello vuoto `correzioni/risposte_studenti.ods`.
 
 | Comando | Scrive in |
 |---|---|
 | `quiz-domande` | `domande/`, `controlli/` (scaletta, validazione e anteprima PDF) |
 | `banca-domande` | `_banca/`, `domande/` |
-| `quiz` (`genera`) | `varianti/`, `stampa/`, `correzioni/risposte_studenti.xlsx` |
+| `quiz` (`genera`) | `varianti/`, `stampa/`, `correzioni/risposte_studenti.ods` |
 | `correggi-quiz` (`leggi`, `rivedi`, `correggi`) | `correzioni/`, `statistiche/` |
 | `importa-punteggi` (quiz) | `correzioni/`, `statistiche/` |
 | `statistiche`, `report-classe`, `chiudi-prova` | `statistiche/`, `_storico/` |
@@ -88,10 +88,10 @@ NN_NOME/
 ```
 radice/
   01_VERIFICA_RETTE/  02_QUIZ_CINEMATICA/  ...      cartelle NN_NOME
-  _banca/banca.xlsx                                  banca delle domande dei quiz
-  _storico/storico.csv  storico.xlsx                 aggiornati da `chiudi-prova`
+  _banca/banca.ods                                  banca delle domande dei quiz
+  _storico/storico.csv  storico.ods                 aggiornati da `chiudi-prova`
   _sintesi/                                          sintesi stampabile del flusso (`aiuto`)
-  _registro/<CM>/                                    analisi del registro online di una classe-materia (`analisi-registro`): registro.csv  digest.json  testi.json  analisi.xlsx  insufficienti.xlsx  gruppi_recupero.json  fonti_recupero.json  nomi.json  (una riga per alunno: .gitignore esclude tutto)
+  _registro/<CM>/                                    analisi del registro online di una classe-materia (`analisi-registro`): registro.csv  digest.json  testi.json  analisi.ods  insufficienti.ods  gruppi_recupero.json  fonti_recupero.json  nomi.json  (una riga per alunno: .gitignore esclude tutto)
 ```
 
 Nella radice ci sono solo cartelle `NN_NOME` e cartelle che iniziano con `_`. Una prova già esistente, chiamata diversamente, resta com'è finché il docente non chiede `migra`: proponi la numerazione solo per le nuove.
@@ -120,7 +120,7 @@ Per gli scritti usa `cartelle.py controlla-consegne NN_NOME V`. Controlla solo l
 | `correggi-quiz` | Solo docente e software locale per immagini, letture, anomalie, fogli nominativi ed esiti individuali | Esito tecnico e statistiche anonime | Manca conferma della revisione delle scansioni |
 | `importa-punteggi`, fascicolo | Script locale e docente | Esito tecnico e statistiche anonime | Dati identificativi in input destinati all’agente |
 | `analisi-registro` | Docente verifica il CSV anonimo, script lo elabora in locale | Solo codici, argomenti, indicatori e tendenze qualitative necessarie dal digest | CSV non anonimizzato o rischio di riconoscimento |
-| `recupero-personalizzato` | Docente e script aprono gli Excel | Gruppi senza codici e fonti didattiche anonime | Collegamento versione-persona |
+| `recupero-personalizzato` | Docente e script aprono gli ODS | Gruppi senza codici e fonti didattiche anonime | Collegamento versione-persona |
 | `statistiche`, `chiudi-prova`, `report-classe` | Script e agente su risultati anonimi | Solo aggregati necessari | Possibile reidentificazione |
 - **Prove adattate**: non dire per quale alunno è una versione adattata né perché; dai alla versione un ID neutro e non collegare codice e adattamento.
 - **Supervisione umana**: valutare elaborati che valgono per il voto è un uso ad alto rischio (AI Act). L'agente **non assegna punteggi né voti** agli elaborati: dà solo un feedback descrittivo ([correzione §0](feedback_elaborati.md#0-divieto-nessun-punteggio-nessun-voto)). Punteggi e voti li decide il docente e li calcola software deterministico (`importa.py`, `quiz.py`). Non usare la skill per ammissioni, orientamento, comportamento, né per dedurre emozioni o personalità.

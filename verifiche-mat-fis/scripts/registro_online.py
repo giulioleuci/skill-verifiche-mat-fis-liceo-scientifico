@@ -2,10 +2,10 @@
 """Analisi per alunno della scheda di un registro online (un CSV per coppia classe-materia) e base dei recuperi personalizzati.
 
 Uso: registro_online.py analizza CM [FILE.csv] [--nome sigla="Nome completo"]... [--radice DIR]
-         CSV anonimo (una colonna per alunno, nessun nome) -> _registro/<CM>/{registro.csv, digest.json, analisi.xlsx, insufficienti.xlsx}
+         CSV anonimo (una colonna per alunno, nessun nome) -> _registro/<CM>/{registro.csv, digest.json, analisi.ods, insufficienti.ods}
          Gli alunni sono S01, S02... nell'ordine delle colonne. Se esiste testi.json (scritto dall'LLM dal digest) lo usa per forza,
          debolezza e consigli; senza, punti di forza e debolezza sono elenchi automatici e i consigli restano vuoti. Senza FILE.csv rilegge registro.csv.
-     registro_online.py gruppi CM       legge insufficienti.xlsx (anche modificato dal docente): un gruppo di argomenti = una versione REC1, REC2...
+     registro_online.py gruppi CM       legge insufficienti.ods (anche modificato dal docente): un gruppo di argomenti = una versione REC1, REC2...
                                         -> colonna «Versione recupero» e gruppi_recupero.json (senza codici)
      registro_online.py fonti CM        esercizi già assegnati (registri delle prove della radice) per gli argomenti dei gruppi -> fonti_recupero.json
 CM = classe_materia (es. 3A_MAT). Privacy e flusso: references/analisi_registro.md.
@@ -21,11 +21,10 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from openpyxl import Workbook, load_workbook
-from openpyxl.styles import Alignment, Font, PatternFill
 
 import cartelle
-import registro_xlsx
+import registro_evidenze
+import tabelle
 import statistiche
 
 SOGLIA = 5.75   # voto medio insufficiente: da 5,75 in giù
@@ -179,33 +178,23 @@ COLONNE = [("Codice", "codice"), ("Voto medio", "voto"), ("Punti di forza", "for
 LARGHE = {"Punti di forza": 45, "Punti di debolezza": 45, "Consigli per migliorare": 60, COL_ARG: 70}
 
 
+def formatta(ws):
+    ws.stile, ws.blocca = "intestazione", (1, 1)
+    ws.larghezze = {i: LARGHE.get(h, 16) for i, h in enumerate(ws.righe[0], 1)}
+
+
 def foglio(wb, titolo, righe, intest):
-    ws = wb.create_sheet(titolo)
-    ws.append(intest)
-    for r in righe:
-        ws.append(r)
-    for row in ws.iter_rows(min_row=2):  # testi del CSV: niente formule (=, +, -, @) nelle celle
-        for c in row:
-            if isinstance(c.value, str) and c.value[:1] in "=+-@\t\r":
-                c.data_type = "s"
-    for c in ws[1]:
-        c.font, c.fill = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor="1C1C1C")
-        c.alignment = Alignment(wrap_text=True, vertical="center")
-        ws.column_dimensions[c.column_letter].width = LARGHE.get(c.value, 16)
-    for row in ws.iter_rows(min_row=2):
-        for c in row:
-            c.alignment = Alignment(wrap_text=True, vertical="top")
-    ws.freeze_panes = "B2"
+    ws = wb.crea(titolo, [intest, *righe])
+    formatta(ws)
     return ws
 
 
 def scrivi(path, alunni, righe_classe, extra=()):
-    wb = Workbook()
-    wb.remove(wb.active)
+    wb = tabelle.Libro()
     foglio(wb, "Alunni", [[a.get(k) if k not in INDICATORI else a["ind"].get(k) for _, k in COLONNE] + [""] * len(extra) for a in alunni],
            [c for c, _ in COLONNE] + list(extra))
     foglio(wb, "Classe", righe_classe[1:], righe_classe[0])
-    wb.save(path)
+    wb.salva(path)
 
 
 def classe(alunni, nomi):
@@ -254,9 +243,9 @@ def cmd_analizza(cm, csv_path, radice, extra_nomi):
             "superiore" if a["orali"] > a["scritti"] else "inferiore" if a["orali"] < a["scritti"] else "pari")}
         for a in alunni]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     rc = classe(alunni, nomi)
-    scrivi(d / "analisi.xlsx", alunni, rc)
+    scrivi(d / "analisi.ods", alunni, rc)
     ins = [a for a in alunni if a["voto"] is not None and round(a["voto"], 2) <= SOGLIA]
-    scrivi(d / "insufficienti.xlsx", ins, rc, extra=[COL_VER])
+    scrivi(d / "insufficienti.ods", ins, rc, extra=[COL_VER])
     print(f"{len(alunni)} alunni, {len(ins)} con voto medio ≤ {SOGLIA}. File in {d}" + ("" if testi else "\nManca testi.json: forza, debolezza e consigli vanno scritti dal digest (analisi_registro.md §3)"))
 
 
@@ -273,18 +262,22 @@ def elenco(testo, noti):
 
 def cmd_gruppi(cm, radice):
     d = cartella(radice, cm)
-    wb = load_workbook(d / "insufficienti.xlsx")
+    wb = tabelle.apri(d / "insufficienti.ods")
     ws = wb["Alunni"]
-    col = {c.value: c.column for c in ws[1]}
+    col = {v: i for i, v in enumerate(ws.righe[0], 1)}
     nomi = nomi_cm(d)
     sigle = {v: k for k, v in nomi.items()}
-    ins = {r: tuple(sorted(elenco(ws.cell(r, col[COL_ARG]).value or "", set(sigle)))) for r in range(2, ws.max_row + 1)}
+    ins = {r: tuple(sorted(elenco(ws.valore(r, col[COL_ARG]) or "", set(sigle)))) for r in range(2, ws.max_row + 1)}
     gruppi = sorted({g for g in ins.values() if g}, key=lambda g: (-sum(x == g for x in ins.values()), g))
     for r, g in ins.items():
-        ws.cell(r, col[COL_VER]).value = f"REC{gruppi.index(g) + 1}" if g else None
+        riga = ws.righe[r - 1]
+        riga += [None] * (col[COL_VER] - len(riga))
+        riga[col[COL_VER] - 1] = f"REC{gruppi.index(g) + 1}" if g else None
         if not g:
-            print(f"Attenzione: {ws.cell(r, col['Codice']).value} senza argomenti da recuperare: nessuna versione", file=sys.stderr)
-    wb.save(d / "insufficienti.xlsx")
+            print(f"Attenzione: {ws.valore(r, col['Codice'])} senza argomenti da recuperare: nessuna versione", file=sys.stderr)
+    for f in wb.fogli:
+        formatta(f)
+    wb.salva(d / "insufficienti.ods")
     out = [{"versione": f"REC{k}", "argomenti": list(g), "sigle": [sigle.get(x) for x in g], "alunni": sum(x == g for x in ins.values())} for k, g in enumerate(gruppi, 1)]
     (d / "gruppi_recupero.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(out)} versioni di recupero per {sum(o['alunni'] for o in out)} alunni:")
@@ -297,13 +290,14 @@ def cmd_fonti(cm, radice):
     gruppi = json.loads((d / "gruppi_recupero.json").read_text(encoding="utf-8"))
     cerca = {n: s for g in gruppi for n, s in zip(g["argomenti"], g["sigle"])}  # corrispondenza per sigla o nome completo: il resto lo abbina l'agente
     out, registri = defaultdict(list), set()
-    for c in sorted(Path(radice).glob("[0-9][0-9]_*/registri/registro_*.xlsx")):
+    registri_file = {p for e in ("ods", "xlsx") for p in Path(radice).glob(f"[0-9][0-9]_*/registri/registro_*.{e}")}
+    for c in sorted(p for p in registri_file if p.suffix == ".ods" or p.with_suffix(".ods") not in registri_file):
         v = c.stem.removeprefix("registro_")
         info = cartelle.progetto(c.parent.parent).get("versioni", {}).get(v, {})
         if "_" in v or info.get("finalita") == "recupero":  # solo prove ordinarie: niente adattate né recuperi
             continue
         try:
-            righe = registro_xlsx.read(c)
+            righe = registro_evidenze.read(c)
         except (ValueError, SystemExit) as e:
             print(f"Attenzione: {c.relative_to(radice)} non letto ({e})", file=sys.stderr)
             continue
