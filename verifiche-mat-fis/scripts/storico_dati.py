@@ -19,7 +19,6 @@ import progetto
 import regole
 from regole import problema as _p
 
-BANALI = {"0", "1", "2"}
 NUMERO = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?(?![\w])")
 DERIVATE = ("ridotta", "adattata")
 
@@ -38,8 +37,8 @@ def numeri(tex):
     """Numeri non banali dei dati della prova (argomenti di \\um, \\SI, \\num e numeri nel testo e nelle formule)."""
     t = re.sub(r"\\(?:includegraphics|vspace|hspace|setlength)\*?(?:\[[^\]]*\])?\{[^}]*\}", " ", _corpo(tex))
     t = re.sub(r"\\begin\{(?:tikzpicture|axis)\}.*?\\end\{(?:tikzpicture|axis)\}", " ", t, flags=re.S)
-    trovati = {n.replace(",", ".") for n in NUMERO.findall(t)}
-    return sorted(n for n in trovati if n.rstrip("0").rstrip(".") not in BANALI and float(n) not in (0, 1, 2, -1))
+    trovati = {n.replace(",", ".") for n in NUMERO.findall(t.replace("{,}", "."))}
+    return sorted(n for n in trovati if float(n) not in (0, 1, 2))
 
 
 def parole(tex):
@@ -47,10 +46,9 @@ def parole(tex):
     return re.findall(r"[^\W\d_]+", t.lower())
 
 
-def similarita(a, b, n=3):
-    """Jaccard sugli n-grammi di parole."""
-    g = lambda p: {tuple(p[i:i + n]) for i in range(max(0, len(p) - n + 1))}
-    x, y = g(a), g(b)
+def similarita(a, b):
+    """Jaccard sui trigrammi di parole."""
+    x, y = (set(zip(p, p[1:], p[2:])) for p in (a, b))
     return len(x & y) / len(x | y) if x | y else 0.0
 
 
@@ -84,7 +82,7 @@ def controlla(c, v, oggi=None):
     if dati.get("tipo") in DERIVATE:
         return []
     tex = cartelle.percorso(c, "prova", v).read_text(encoding="utf-8")
-    mie, mie_parole = set(numeri(tex)), parole(tex)
+    mie, mie_parole = set(map(float, numeri(tex))), parole(tex)
     assenti = dati.get("tipo") == "assenti"
     out = []
     anno = anno_scolastico(oggi or datetime.date.today())
@@ -92,11 +90,11 @@ def controlla(c, v, oggi=None):
         stessa = chiave.split("/")[0] == c.name
         if chiave == f"{c.name}/{v}" or (stessa and not assenti):
             continue
-        comuni = mie & set(e["numeri"])
+        comuni = mie & set(map(float, e["numeri"]))  # 0,5 e 0,50 sono lo stesso dato
         sim = similarita(mie_parole, e["parole"])
         if assenti:
             if comuni:
-                out.append(_p("REGOLA-STO-01", "errore", chiave, f"numeri già usati: {', '.join(sorted(comuni, key=float))}", "Cambia i dati con calc_varianti.cerca_dati(..., escludi_numeri=storico)."))
+                out.append(_p("REGOLA-STO-01", "errore", chiave, f"numeri già usati: {', '.join(f'{n:g}' for n in sorted(comuni))}", "Cambia i dati con calc_varianti.cerca_dati(..., escludi_numeri=storico)."))
             if sim >= regole.valori()["similarita_testo_assenti"]:
                 out.append(_p("REGOLA-STO-02", "errore", chiave, f"testo simile al {sim:.0%}", "Riscrivi richieste, ordine e contesto: nessun pattern riconoscibile."))
         else:
@@ -123,10 +121,11 @@ def tabella(c, v):
         raise ValueError(f"{v}: versione senza base: nessuna derivazione")
     bc, bv = progetto.dove(c, base)
     orig = {e["ID evidenza"]: e for e in registro_evidenze.read(cartelle.percorso(bc, "registro", bv))}
+    punto = lambda e, k: f"{e['Esercizio']}{'' if e['Punto/gruppo'] == 'intero' else e['Punto/gruppo']} ({k})"
     righe = ["| Obiettivo | Punto originale | Punto derivato |", "|---|---|---|"]
     for e in registro_evidenze.read(cartelle.percorso(c, "registro", v)):
         fonti = mappa.get(e["ID evidenza"]) or ([e["ID evidenza"]] if e["ID evidenza"] in orig else [])
-        righe.append(f"| {e['Descrizione evidenza']} | {', '.join(f'{orig[f]['Esercizio']}{orig[f]['Punto/gruppo'] if orig[f]['Punto/gruppo'] != 'intero' else ''} ({f})' for f in fonti if f in orig) or '—'} | {e['Esercizio']}{e['Punto/gruppo'] if e['Punto/gruppo'] != 'intero' else ''} ({e['ID evidenza']}) |")
+        righe.append(f"| {e['Descrizione evidenza']} | {', '.join(punto(orig[f], f) for f in fonti if f in orig) or '—'} | {punto(e, e['ID evidenza'])} |")
     dst = cartelle.percorso(c, "controlli", crea=True) / f"derivazione_{v}.md"
     dst.write_text("\n".join(righe) + "\n", encoding="utf-8")
     return dst

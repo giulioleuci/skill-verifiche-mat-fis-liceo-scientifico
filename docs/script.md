@@ -193,7 +193,7 @@ Usa `scheda_alunno_template.tex`, compila due volte e richiede una pagina A4 per
 
 ### `statistiche.py`
 
-`chiudi NN_NOME` (storico nella radice, fase chiusa) e `report NN_NOME` (`report_classe.md`). Nelle prove importate produce anche la tabella `prerequisiti` (per classe e alunno). Il calcolo comune (descrittive, difficoltà, discriminazione al 27%, affidabilità, errore standard di misura, segnalazioni) è usato anche da `quiz.py` e `importa.py`.
+`chiudi NN_NOME` (storico nella radice, fase chiusa) e `report NN_NOME` (`report_classe.md`). Nelle prove importate produce anche la tabella `prerequisiti` (solo classe); il dettaglio per alunno va in `correzioni/<V>/prerequisiti_alunni.csv`, privato. Il calcolo comune (descrittive, difficoltà, discriminazione al 27%, affidabilità, errore standard di misura, segnalazioni) è usato anche da `quiz.py` e `importa.py`.
 
 ### `grafici.py`
 
@@ -207,7 +207,7 @@ Modulo di sola libreria (nessun comando): `istogramma`, `esiti_domande` e `andam
 
 ### `recupero.py`
 
-`nuovo NN_NOME sigle`, `gruppi`, `verifica`, `esiti`: abbinamento codici anonimi → argomenti in `controlli/gruppi_recupero.ods`, gruppi `REC<n>` con durata proposta (60, 90 o 120 minuti) ed esercizi per argomento, controlli ([REGOLA-REC-01..04](../verifiche-mat-fis/references/regole.md)) e report anonimo degli esiti NR/PR/R per argomento.
+`nuovo NN_NOME sigle`, `gruppi`, `verifica`, `esiti`: abbinamento codici anonimi → argomenti in `controlli/gruppi_recupero.ods` (escluso da git), gruppi `REC<n>` con durata proposta (60, 90 o 120 minuti) ed esercizi per argomento, controlli ([REGOLA-REC-01..04](../verifiche-mat-fis/references/regole.md)) e report anonimo degli esiti NR/PR/R per argomento.
 
 ### `registro_online.py`
 

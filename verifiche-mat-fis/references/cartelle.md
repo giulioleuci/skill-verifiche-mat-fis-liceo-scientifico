@@ -31,7 +31,7 @@ NN_NOME/
   controlli/   brief.ods  check_<V>.txt  lint_<V>.txt  ricette_<V>.txt  confronta_<V1>_<V2>.txt  stato.txt  testo_<V>.txt  chiusura.txt
   consegne/<V>/        S01.pdf o cartella S01/                          (codici, nomi oscurati)
   correzioni/<V>/      correzioni.json (argomento, classe, data)  feedback.json  schede/S01.pdf  fascicolo/  note_feedback_elaborati.md
-                       (feedback senza punteggi né voti, solo codici)
+                       (feedback senza punteggi né voti, solo codici)  punteggi_anonimi.csv  prerequisiti_alunni.csv  (da `importa-punteggi`)
   statistiche/<V>/     statistiche.md  statistiche_<tabella>.csv  report_classe.md   (anonimo)
 ```
 
@@ -52,7 +52,7 @@ NN_NOME/
 | `verifica-calcoli`, `risultati-correttore` | `calcoli/`, `controlli/lint_<V>.txt`, `controlli/ricette_<V>.txt` |
 | `compila` | `prove/` o `correttori/`, `controlli/testo_<V>.txt` |
 | `correggi` | `correzioni/<V>/` |
-| `importa-punteggi` (prova) | `statistiche/<V>/` |
+| `importa-punteggi` (prova) | `statistiche/<V>/` (classe), `correzioni/<V>/` (punteggi, voti e prerequisiti per alunno) |
 | `statistiche`, `report-classe` | `statistiche/<V>/` |
 | `chiudi-prova` | `_storico/`, `controlli/chiusura.txt` |
 | `analisi-registro` | `_registro/<CM>/` (radice, non una cartella `NN_NOME`) |
@@ -104,9 +104,9 @@ Tre cartelle di ruolo, con lo stesso significato nei due percorsi:
 
 - `consegne/`: input del docente. Privata.
 - `correzioni/`: output per alunno (schede di feedback, letture, risposte, risultati dei quiz). Privata.
-- `statistiche/`: output anonimo (alunni indicati come A01, A02...). Versionabile.
+- `statistiche/`: solo dati della classe, nessuna riga per alunno. Versionabile.
 
-Il `.gitignore` della cartella esclude `consegne/` e `correzioni/` per intero; `statistiche/` e `controlli/` non contengono mai nomi. Non copiare nomi in altri file.
+Il `.gitignore` della cartella esclude `consegne/` e `correzioni/` per intero; `controlli/.gitignore` esclude i fogli per alunno del recupero (`*_recupero.ods`); `statistiche/` e `controlli/` non contengono mai nomi. Non copiare nomi in altri file.
 
 ### Uso dell'IA a scuola (DM MIM n. 215 del 6 novembre 2026 e Allegato tecnico)
 

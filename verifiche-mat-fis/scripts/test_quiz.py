@@ -82,8 +82,10 @@ with tempfile.TemporaryDirectory() as d:
     for v in k:
         pg = omr.pagine(q / f"varianti/quiz_{v['codice']}.pdf")
         assert len(pg) % 2 == 0, f"pagine dispari: {len(pg)}"
-    i, ox, oy = omr.foglio_in_pagine(pg, k[2]["foglio"]["h"])
-    g, mm = pg[i], 200 / 25.4
+    mm = 200 / 25.4
+    i, m = next((i, m) for i, g in enumerate(pg) if (m := omr._marker(g, k[2]["foglio"]["h"])))
+    g = pg[i]
+    ox, oy = (v - 12 * mm for v in m[0][:2])  # origine del foglio in pixel
     B = [[[x + ox / mm, y + oy / mm] for x, y in riga] for riga in k[2]["foglio"]["bolle"]]  # cerchi in mm della pagina
     k2 = k[2]
     for n, j in ((0, 1), (1, 0), (1, 2), (2, 2)):  # 1: B ok; 2: due cerchi = annullata; 3: C ok

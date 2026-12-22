@@ -29,7 +29,7 @@ def _stile(righe, v):
     for i, r in enumerate(righe, 1):
         eid, d = r["ID evidenza"], r["Descrizione evidenza"].strip()
         if eid != f"E{i:02d}":
-            out.append(_p("REGOLA-EVI-02", "errore", eid, f"ID atteso E{i:02d}", f"Rinumera con `update`: gli ID sono consecutivi."))
+            out.append(_p("REGOLA-EVI-02", "errore", eid, f"ID atteso E{i:02d}", "Rinumera con `update`: gli ID sono consecutivi."))
         verbo = d.split()[0] if d else ""
         if verbo in vietati:
             out.append(_p("REGOLA-EVI-03", "errore", eid, f"«{verbo}» non è osservabile", "Usa un verbo di ciò che lo studente scrive, calcola o rappresenta (Indica, Scrive, Imposta…)."))
@@ -37,7 +37,7 @@ def _stile(righe, v):
             out.append(_p("REGOLA-EVI-03", "avviso", eid, f"verbo «{verbo}» fuori catalogo", "Usa un verbo di `verbi_osservabili` o aggiungilo al catalogo."))
         if len(d) > v["lunghezza_max"]:
             out.append(_p("REGOLA-EVI-05", "avviso", eid, f"descrizione di {len(d)} caratteri (massimo {v['lunghezza_max']})", "Accorcia o dividi l'evidenza."))
-        azioni = sum(1 for w in re.findall(r"\b[A-Za-zàèéìòù]+\b", d) if w.capitalize() in ammessi or w in {x.lower() for x in ammessi})
+        azioni = sum(1 for w in re.findall(r"\b[A-Za-zàèéìòù]+\b", d) if w.capitalize() in ammessi)
         if azioni > v["azioni_max"]:
             out.append(_p("REGOLA-EVI-05", "avviso", eid, f"{azioni} azioni (massimo {v['azioni_max']})", "Dividi in evidenze distinte."))
     for e in sorted({str(r["Esercizio"]) for r in righe}):

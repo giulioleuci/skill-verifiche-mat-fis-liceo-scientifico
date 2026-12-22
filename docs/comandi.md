@@ -272,7 +272,7 @@ python3 scripts/importa.py quiz NN_NOME consegne/punteggi.ods [--chiavi quiz_chi
 
 **Quiz.** Una riga per domanda, una colonna per alunno, più una riga «Variante». Con `--chiavi` le celle sono lettere (e si hanno i distrattori), senza chiavi 1/0/vuoto.
 
-Gli alunni diventano A01, A02… e i nomi non sono mai scritti nei risultati. L'assistente non apre né compila il file dei punteggi.
+Gli alunni diventano A01, A02… e i nomi non sono mai scritti nei risultati. Nelle prove scritte punti, voti e prerequisiti per alunno vanno in `correzioni/<V>/`, privata; `statistiche/<V>/` ha solo dati della classe. L'assistente non apre né compila il file dei punteggi.
 
 **Guida.** [statistiche.md §2](../verifiche-mat-fis/references/statistiche.md#2-importa-punteggi).
 

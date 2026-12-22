@@ -72,9 +72,9 @@ def indice():
     for r in skill.splitlines():
         if not r.startswith("| `"):
             continue
-        comando, resto = r.strip("| ").split("|", 1)[0].strip(), r
+        comando = r.strip("| ").split("|", 1)[0].strip()
         voci, totale = [], 0
-        for m in LINK.finditer(resto):
+        for m in LINK.finditer(r):
             if not m[1].startswith("references/"):
                 continue
             f = SKILL / m[1]

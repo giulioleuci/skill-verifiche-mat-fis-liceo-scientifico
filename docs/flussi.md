@@ -78,7 +78,7 @@ Per un quiz già corretto con altri strumenti: cartella `--importata` e `importa
 3. **⚙ Skill** Legge le scansioni, confronta con le evidenze e produce la scheda di **un solo** alunno (`fascicolo.py NN_NOME A --scheda S01`). **▶ Tu** confermi tono e dettaglio.
 4. **⚙ Skill** Scrive `feedback.json` per gli altri, lancia `fascicolo.py NN_NOME A --genera-schede`; schede in `schede/`, fascicolo in `fascicolo/`, casi da decidere in `note_correzione.md`.
 5. **▶ Tu** Decidi i punteggi con il correttore, leggendo schede e note come appoggio. Parti da una copia del registro approvato e aggiungi **una colonna per alunno** (percentuale 0–100 o punti). Salva in `consegne/<V>/punteggi.ods`. L'assistente non lo apre né lo compila.
-6. **▶ Tu** Chiedi `importa-punteggi`. **⚙ Skill** `importa.py prova NN_NOME A consegne/A/punteggi.ods` → `statistiche/A/`: totali, voti in decimi (passo 0,25), statistiche anonime.
+6. **▶ Tu** Chiedi `importa-punteggi`. **⚙ Skill** `importa.py prova NN_NOME A consegne/A/punteggi.ods` → `statistiche/A/`: statistiche della classe; `correzioni/A/`, privata: totali e voti in decimi (passo 0,25) per alunno.
 
 ## F. Chiusura, storico e banca
 

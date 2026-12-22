@@ -37,7 +37,6 @@ def verifica_argomenti(righe, nomi):
 
 def aggiungi(quiz_dir):
     q = Path(quiz_dir).resolve()
-    radice = q.parent
     dif = {}  # (foglio, riga) -> (alunni, % corrette)
     f = cartelle.percorso(q, "statistiche") / "statistiche_distrattori.csv"
     if f.exists():
@@ -49,7 +48,7 @@ def aggiungi(quiz_dir):
                 dif[k] = [0, int(r["Scelte"])]
         for k, v in dif.items():
             v[0] = tot[k]
-    banca = Path(radice) / "_banca" / "banca.ods"
+    banca = q.parent / "_banca" / "banca.ods"
     righe = {(r[0], r[1]): r for r in leggi(banca)}
     if any(q.name in (r[8] or "").split(", ") for r in righe.values()):
         sys.exit(f"{q.name} è già nella banca: aggiungerlo di nuovo conterebbe due volte gli stessi alunni")

@@ -190,12 +190,3 @@ def leggi_pagina(g, per_codice):
         return res
     res["domande"] = leggi_bolle(w, per_codice[codice]["foglio"]["bolle"])
     return res
-
-
-def foglio_in_pagine(pag, hs, mm=200 / 25.4):
-    """(indice pagina, x, y in pixel dell'origine del foglio) fra le pagine rasterizzate a 200 dpi di `pagine()`; per test ed esempi."""
-    for i, g in enumerate(pag):
-        m = _marker(g, hs)
-        if m:
-            return i, m[0][0] - 12 * mm, m[0][1] - 12 * mm
-    raise ValueError("foglio risposte non trovato")

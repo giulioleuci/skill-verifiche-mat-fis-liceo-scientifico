@@ -74,7 +74,7 @@ class Risultati:
     def incertezza(self, chiave, valore, errore, unita=""):
         """Misura con incertezza, arrotondata con la regola scolastica (1 cifra, 2 se la prima e' 1): \\SI{v +- e}{u}."""
         import calc_lab
-        v, e, testo = calc_lab.arrotonda(valore, errore)
+        testo = calc_lab.arrotonda(valore, errore)[2]
         self._scrivi(chiave, tipo="num", valore=float(valore), tex=f"\\SI{{{testo}}}{{{unita}}}" if unita else f"\\num{{{testo}}}")
         return valore, errore
 

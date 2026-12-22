@@ -7,7 +7,6 @@ Stile: `stile` del Foglio ("scuro" = tema #1C1C1C del registro, "intestazione" =
 Grafici: non supportati in ODS (i dati restano nel foglio).
 """
 import re
-from io import BytesIO
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
@@ -205,7 +204,7 @@ def _scrivi(libro, path):
                 t.addElement(TableColumn(stylename=s))
             else:
                 t.addElement(TableColumn())
-        unite = {_range(u): u for u in f.unite}
+        unite = [_range(u) for u in f.unite]
         for i, riga in enumerate(f.righe, 1):
             kw = {}
             if i in f.altezze:
@@ -231,9 +230,7 @@ def _scrivi(libro, path):
             t.addElement(tr)
         doc.spreadsheet.addElement(t)
     _blocca(doc, libro)
-    if isinstance(path, (str, Path)):
-        path = str(path)
-    doc.save(path, False)
+    doc.save(str(path), False)
 
 
 # ---------------------------------------------------------------- lettura

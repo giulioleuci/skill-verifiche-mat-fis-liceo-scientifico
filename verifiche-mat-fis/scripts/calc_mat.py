@@ -279,8 +279,7 @@ def integrazione_numerica(f, a, b, n, metodo="simpson"):
 
 def volume_rotazione(f, a, b, v=x):
     """Volume del solido di rotazione attorno all'asse x: pi * integrale di f^2 (esatto, controllato con mpmath.quad)."""
-    ex, num = integrale_definito(sp.pi * f**2, a, b, v)
-    return ex
+    return integrale_definito(sp.pi * f**2, a, b, v)[0]
 
 
 # ---------- successioni ----------

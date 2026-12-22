@@ -15,7 +15,7 @@ Le statistiche sono oggettive (calcolate, non commentate a occhio) e uguali per 
 | `domande`, `distrattori` (quiz) | esiti, difficoltà, discriminazione, scelte per alternativa, distrattori mai scelti o più scelti della corretta |
 | `indicatori`, `livelli`, `argomenti` | media punti e media % di ogni gruppo di evidenze (nei quiz solo gli indicatori, se presenti; `TRASVERSALE` non è un argomento); scostamento dall'atteso (90% L1, 80% L2, 20% L3, [REGOLA-STA-01](regole.md#regola-sta-01--scostamento-dallatteso-per-livello)): «sotto l'atteso» oltre 10 punti percentuali |
 | `distribuzione` | alunni per fascia di punteggio (10 fasce) |
-| `prerequisiti` (prove importate) | prerequisiti non acquisiti, per la classe e per alunno (codici), con l'argomento in cui emergono e le evidenze ([REGOLA-PRE-01](regole.md#regola-pre-01--sigla-prerequisito)) |
+| `prerequisiti` (prove importate) | prerequisiti non acquisiti della classe, con l'argomento in cui emergono e le evidenze ([REGOLA-PRE-01](regole.md#regola-pre-01--sigla-prerequisito)). Il dettaglio per alunno è in `correzioni/<V>/prerequisiti_alunni.csv`, privato: l'agente non lo apre |
 
 **Segnalazioni «rivedere»** nella colonna `Nota`: discriminazione negativa; domanda raggiunta da meno del 10% degli alunni; domanda raggiunta da oltre il 95% («poco informativa»). Nelle prove «raggiunta» significa almeno metà del massimo; nei quiz risposta corretta. Sotto 20 alunni discriminazione, affidabilità e «mai scelto» sono poco attendibili: dillo al docente.
 
@@ -23,10 +23,10 @@ Commenta i risultati con numeri (quali indicatori e argomenti sono deboli, quali
 
 ## 2. `importa-punteggi`
 
-Per le prove scritte corrette dal docente (con il feedback di `correggi` come appoggio, se vuole) o con altri strumenti: è il solo modo di ottenere totali, voti e statistiche di una prova scritta. Il docente fornisce un file **anonimo**; l'intestazione degli alunni può essere vuota, una sigla o un nome (non viene mai scritta nei risultati: gli alunni diventano A01, A02...).
+Per le prove scritte corrette dal docente (con il feedback di `correggi` come appoggio, se vuole) o con altri strumenti: è il solo modo di ottenere totali, voti e statistiche di una prova scritta. Il docente fornisce un file **anonimo**; l'intestazione degli alunni può essere vuota, una sigla o un nome (non viene mai scritta nei risultati: gli alunni diventano A01, A02...). Punti e voti per alunno sono in `correzioni/<V>/punteggi_anonimi.csv`, privato: l'agente non lo apre.
 
 ```
-python scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods [--formato percentuali|punti]   # registro in registri/registro_<V>.ods; scrive statistiche/<V>/
+python scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods [--formato percentuali|punti]   # registro in registri/registro_<V>.ods; scrive statistiche/<V>/ e, per alunno, correzioni/<V>/
 python scripts/importa.py quiz NN_NOME consegne/punteggi.ods [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]   # scrive correzioni/ e statistiche/
 ```
 

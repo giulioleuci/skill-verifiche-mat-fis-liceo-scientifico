@@ -211,7 +211,7 @@ def proponi(a):
     path = cartelle.percorso(a.cartella, "scaletta", a.versione)
     salva_testo(path, testo)
     if corrente is None:
-        progetto.versione(a.cartella, a.versione, durata, "Palatino", a.base, metadati={"rette": config})
+        progetto.versione(a.cartella, a.versione, durata, "Palatino", a.base, metadati={"rette": config, **({"tipo": "ridotta"} if a.ridotta else {})})
     print(path)
 
 

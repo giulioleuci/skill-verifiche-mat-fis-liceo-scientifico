@@ -113,7 +113,7 @@ Una cartella per giorno di somministrazione e per tipo (assenti, adattate, ridot
 | `calcoli/` | `verifica_calcoli.py`, `esito.txt`, `risultati.json`, `figure/` | locale |
 | `controlli/` | `check_<V>.txt`, `lint_<V>.txt`, `ricette_<V>.txt`, `confronta_<V1>_<V2>.txt`, `stato.txt`, `testo_<V>.txt`, `chiusura.txt` | senza nomi |
 | `consegne/<V>/` | scansioni degli elaborati con codici (`S01.pdf`), `punteggi.ods` del docente | **privata** |
-| `correzioni/<V>/` | `correzioni.json`, `feedback.json`, `schede/`, `fascicolo/`, `note_correzione.md` | **privata** |
+| `correzioni/<V>/` | `correzioni.json`, `feedback.json`, `schede/`, `fascicolo/`, `note_correzione.md`, `punteggi_anonimi.csv`, `prerequisiti_alunni.csv` | **privata** |
 | `statistiche/<V>/` | `statistiche.md`, `statistiche_<tabella>.csv`, `report_classe.md` | anonima |
 
 ### Percorso dei quiz (`tipo: quiz`)
@@ -132,7 +132,7 @@ Un solo quiz per cartella.
 
 Le cartelle importate (`cartelle.py nuova NOME --tipo prova|quiz --importata`) contengono solo i punteggi anonimi del docente: `registri/`, `controlli/`, `consegne/`, `correzioni/`, `statistiche/` (prove) oppure `domande/`, `controlli/`, `consegne/`, `correzioni/`, `statistiche/` (quiz).
 
-Il `.gitignore` di ogni cartella `NN_NOME` esclude `consegne/` e `correzioni/`. La cartella `_registro/<CM>/` ha un `.gitignore` che esclude tutto.
+Il `.gitignore` di ogni cartella `NN_NOME` esclude `consegne/` e `correzioni/`; `controlli/.gitignore` esclude i fogli per alunno del recupero. La cartella `_registro/<CM>/` ha un `.gitignore` che esclude tutto.
 
 ## 7. Progetto, versioni e approvazioni
 

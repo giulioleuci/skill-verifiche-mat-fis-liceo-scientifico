@@ -288,7 +288,7 @@ def destinazione(rel, tipo, v):
         return Path("consegne") / v / rel.relative_to(top)
     if top == "risultati":
         sotto = rel.relative_to(top)
-        stat = n.startswith("statistiche") or n in ("report_classe.md", "punteggi_anonimi.csv")
+        stat = n.startswith("statistiche") or n == "report_classe.md"
         if stat:
             return Path("statistiche") / v / sotto
         if n in ("copertina.pdf", "Schede_complete.pdf", "Schede_complete_fronteretro.pdf"):

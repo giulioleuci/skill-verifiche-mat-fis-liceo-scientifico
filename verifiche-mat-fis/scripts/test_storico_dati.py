@@ -12,10 +12,11 @@ import storico_dati as sd
 
 assert sd.anno_scolastico("2026-12-21") == "2026/27" and sd.anno_scolastico("2027-03-01") == "2026/27" and sd.anno_scolastico("2027-09-01") == "2027/28"
 assert sd.numeri("\\begin{document}Un carrello di \\um{0.50}{kg} a \\SI{4.0}{m/s}, $2x+1=7$ e % commento 99\n\\end{document}") == ["0.50", "4.0", "7"]
+assert sd.numeri("\\begin{document}10 kg, 20 m, 100 s, 1.0, 2 e $v=2{,}5$") == ["10", "100", "2.5", "20"], "solo 0, 1 e 2 sono banali"
 
 TESTO = lambda dati, frase: "\\begin{document}\n\\question " + frase + " " + dati + "\n\\end{document}\n"
 A = TESTO("Massa \\um{0.50}{kg}, velocità \\um{4.0}{m/s}, massa \\um{1.5}{kg}.", "Un carrello urta un secondo carrello fermo e restano agganciati. Calcola la velocità finale.")
-B_ass_stessi_dati = TESTO("Massa \\um{0.50}{kg}, velocità \\um{3.0}{m/s}.", "Una palla di gomma colpisce una parete verticale e rimbalza. Determina l'impulso.")
+B_ass_stessi_dati = TESTO("Massa \\um{0.5}{kg}, velocità \\um{3.0}{m/s}.", "Una palla di gomma colpisce una parete verticale e rimbalza. Determina l'impulso.")
 C_ass_testo_uguale = TESTO("Massa \\um{0.70}{kg}, velocità \\um{5.0}{m/s}, massa \\um{2.5}{kg}.", "Un carrello urta un secondo carrello fermo e restano agganciati. Calcola la velocità finale.")
 D_ass_ok = TESTO("Massa \\um{0.70}{kg}, velocità \\um{5.0}{m/s}.", "Una palla di gomma colpisce una parete verticale e rimbalza. Determina l'impulso.")
 
@@ -38,7 +39,7 @@ with tempfile.TemporaryDirectory() as t:
     s = json.loads(sd._file(c).read_text(encoding="utf-8"))
     assert list(s) == ["2026/27"] and list(s["2026/27"]) == [f"{c.name}/A"], s
     r = lambda v: {(x["regola"], x["severita"]) for x in sd.controlla(ass if v in "BCD" else c, v, "2026-12-22")}
-    assert r("B") == {("REGOLA-STO-01", "errore")}, r("B")        # 0.50 già usato
+    assert r("B") == {("REGOLA-STO-01", "errore")}, r("B")        # 0.5 = 0.50 già usato
     assert ("REGOLA-STO-02", "errore") in r("C"), r("C")           # stesso testo
     assert r("D") == set(), r("D")
     assert r("R") == set() and r("A") == set()

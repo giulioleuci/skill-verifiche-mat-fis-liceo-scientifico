@@ -376,9 +376,8 @@ def approva(path, name, kind, classe=None, conferma=None, delega=None):
 def versione(path, name, durata, font, riferimento=None, fase='nuova', metadati=None):
     """Registra una versione (ID valido, durata e font concordati) in progetto.json."""
     path = Path(path)
-    cartelle.progetto(path)
-    cartelle.valida_versione(name, (metadati or {}).get('tipo'))
     data = cartelle.progetto(path)
+    cartelle.valida_versione(name, (metadati or {}).get('tipo'))
     if riferimento and '/' in riferimento:
         corrente, visti = (path, riferimento), {(path.resolve(), name)}
         while corrente[1]:

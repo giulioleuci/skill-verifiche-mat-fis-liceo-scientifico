@@ -1,9 +1,9 @@
 """Check di cartelle, statistiche, importa, banca e domande_foglio: python scripts/test_statistiche.py (alunni fittizi)"""
-import csv, json, shutil, subprocess, sys, tempfile
+import json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import banca, cartelle, conversione_voto as c, domande_foglio, statistiche
+import cartelle, domande_foglio, statistiche
 import tabelle
 
 S = Path(__file__).parent
@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as d:
     # prova scritta importata dal correttore ODS con una colonna per alunno (anche con colonna vuota e senza nomi)
     ev = lambda i, mx, liv, ind: {"ID evidenza": f"E{i:02d}", "Esercizio": 1 if i < 4 else 2, "Punto/gruppo": "x", "Indicatore": ind, "Sigla argomento": "retta_analitica",
                                   "Max": mx, "Descrizione evidenza": ["Calcola la velocità finale", "Scrive la legge adatta", "Ricava la tensione del filo", "Spiega il moto", "Traccia il grafico"][i - 1], "Nome completo argomento": "Retta", "Livello": liv, "Minimo": "sì"}
-    (d / "r.json").write_text(json.dumps([ev(1, 200, "1A", "ANA"), ev(2, 250, "2A", "SVI"), ev(3, 450, "2", "SVI"), ev(4, 50, "3A", "ARG"), ev(5, 50, "3", "ARG")]))
+    (d / "r.json").write_text(json.dumps([ev(1, 200, "1A", "ANA"), {**ev(2, 250, "2A", "SVI"), "Sigla prerequisito": "eq_2grado"}, ev(3, 450, "2", "SVI"), ev(4, 50, "3A", "ARG"), ev(5, 50, "3", "ARG")]))
     (t6 / "registri/evidenze_A.json").write_bytes((d / "r.json").read_bytes())
     py(S / "registro_evidenze.py", "write", t6, "A", "--classe", "medio")
     assert (t6 / "registri/registro_A.ods").exists() and "evidenze=5" in py(S / "registro_evidenze.py", "check", t6, "A", "--classe", "medio").stdout
@@ -66,6 +66,10 @@ with tempfile.TemporaryDirectory() as d:
     classe = {x["Misura"]: x["Valore"] for x in statistiche.leggi_csv(ris / "statistiche_classe.csv")}
     assert classe["Studenti"] == "3" and "meno di 20" in classe["Avviso"]
     assert "Fittizio" not in "".join(p.read_text() for p in ris.glob("*")), "nessun nome nelle statistiche"
+    assert [x["Alunno"] for x in statistiche.leggi_csv(ris / "statistiche_prerequisiti.csv")] == ["Classe"], "nessuna riga per alunno in statistiche/"
+    assert [x["Alunno"] for x in statistiche.leggi_csv(t6 / "correzioni/A/prerequisiti_alunni.csv")] == ["A02", "A03"]
+    assert not (ris / "punteggi_anonimi.csv").exists(), "punti e voti per alunno solo in correzioni/"
+    assert len(statistiche.leggi_csv(t6 / "correzioni/A/punteggi_anonimi.csv")) == 3
     assert {x["Indicatore"] for x in statistiche.leggi_csv(ris / "statistiche_indicatori.csv")} == {"ANA", "SVI", "ARG"}
     # cella vuota = evidenza non assegnata: fuori dall'analisi, totale riportato sulle assegnate
     righe = json.loads((d / "r.json").read_text())

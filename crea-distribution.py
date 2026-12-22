@@ -22,7 +22,7 @@ GRUPPI = {
 
 PREAMBOLO = """Ambiente: chat web, senza accesso al disco del docente.
 - I rimandi `references/x.md` e `assets/x.tex` indicano le sezioni `FILE: references/x.md` / `FILE: assets/x.tex` dei file di conoscenza allegati: consultali prima di rispondere.
-- Gli script `scripts/*.py` non sono eseguibili qui{scripts}. Dove la guida dice di lanciare uno script, esegui i calcoli con lo strumento di codice se disponibile (altrimenti dichiaralo) e consegna sorgenti (.tex, .json, .py) come file o blocchi di codice, con il comando da lanciare in locale.
+- Gli script `scripts/*.py` non sono eseguibili qui tranne con Code Interpreter, dove `scripts.zip` si decomprime in /mnt/data. Dove la guida dice di lanciare uno script, esegui i calcoli con lo strumento di codice se disponibile (altrimenti dichiaralo) e consegna sorgenti (.tex, .json, .py) come file o blocchi di codice, con il comando da lanciare in locale.
 - Mantieni tutti i vincoli sotto (approvazioni, privacy, nessun punteggio né voto sugli elaborati).
 
 """
@@ -82,10 +82,10 @@ with zipfile.ZipFile(dist / "gemini" / "verifiche-mat-fis.zip") as z, \
 g = dist / "chatgpt" / "gpt_personalizzato"
 g.mkdir()
 corpo = re.sub(r"\A---.*?---\n", "", (skill / "SKILL.md").read_text(encoding="utf-8"), flags=re.S)
-(g / "istruzioni.md").write_text(PREAMBOLO.format(scripts=" tranne con Code Interpreter, dove `scripts.zip` si decomprime in /mnt/data") + corpo, encoding="utf-8")
+(g / "istruzioni.md").write_text(PREAMBOLO + corpo, encoding="utf-8")
 for f, nomi in GRUPPI.items():
     (g / f).write_text(sorgenti(nomi), encoding="utf-8")
-(g / "7_template_latex.tex.txt").write_text("\n\n".join(
+(g / "8_template_latex.tex.txt").write_text("\n\n".join(
     f"# ===== FILE: {f.relative_to(skill).as_posix()} =====\n\n" + f.read_text(encoding="utf-8")
     for f in sorted((skill / "assets").rglob("*.tex"))), encoding="utf-8")
 zippa(skill / "scripts", g / "scripts.zip", Path("scripts"))

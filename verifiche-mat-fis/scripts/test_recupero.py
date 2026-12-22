@@ -1,5 +1,4 @@
 """Recupero per gruppi: foglio ODS, gruppi REC<n>, durata, esercizi comuni, nessun registro, esiti. python scripts/test_recupero.py"""
-import json
 import sys
 import tempfile
 from pathlib import Path
@@ -26,6 +25,7 @@ with tempfile.TemporaryDirectory() as t:
     c = cartelle.nuova(t, "recupero", "prova")
     recupero.nuovo(c, ["retta_analitica", "circonferenza_analitica"])
     ws_path = Path(cartelle.percorso(c, "controlli")) / "gruppi_recupero.ods"
+    assert (ws_path.parent / ".gitignore").read_text() == "*_recupero.ods\n", "righe per alunno fuori dal repository"
     libro = tabelle.apri(ws_path)
     ws = libro.attivo
     ws.righe[:] = [["Codice", "retta_analitica", "circonferenza_analitica"], ["S01", "x", "x"], ["S02", "x", "x"], ["S03", "x", None], ["S04", None, None]]

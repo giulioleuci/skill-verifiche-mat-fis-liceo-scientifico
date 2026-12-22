@@ -16,6 +16,7 @@ import progetto
 import regole
 from regole import problema as _p
 import scaletta
+import storico_dati
 
 STANDARD = Path(__file__).resolve().parent.parent / "references" / "tempi_standard.json"
 
@@ -54,7 +55,7 @@ def verifica(c, v):
         raise ValueError("livello della classe sconosciuto: chiedilo al docente (brief livello_classe)")
     out = []
     fattore = dati.get("fattore_tempo")
-    if dati.get("base") and not fattore:
+    if dati.get("tipo") in storico_dati.DERIVATE and not fattore:
         out.append(_p("REGOLA-TEM-02", "errore", v, "versione ridotta o adattata senza fattore di tempo", "Chiedi al docente il fattore e registralo: progetto.py versione … --fattore-tempo X."))
     stima = r["minuti"] * (fattore or 1)
     durata = r["durata"]

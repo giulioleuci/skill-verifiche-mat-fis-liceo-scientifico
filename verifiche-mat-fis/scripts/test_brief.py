@@ -1,5 +1,4 @@
 """Brief: definizione, foglio per cartella, validazione dei valori, decisioni pendenti. python scripts/test_brief.py"""
-import json
 import subprocess
 import sys
 import tempfile

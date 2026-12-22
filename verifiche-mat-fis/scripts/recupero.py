@@ -27,7 +27,10 @@ FOGLIO, ESITI_FOGLIO, GRUPPI = "gruppi_recupero.ods", "esiti_recupero.ods", "gru
 
 
 def _cartella(c):
-    return Path(cartelle.percorso(c, "controlli", crea=True))
+    d = cartelle.percorso(c, "controlli", crea=True)
+    if not (d / ".gitignore").exists():
+        (d / ".gitignore").write_text("*_recupero.ods\n", encoding="utf-8")  # una riga per alunno: privata anche se anonima
+    return d
 
 
 def nuovo(c, sigle):

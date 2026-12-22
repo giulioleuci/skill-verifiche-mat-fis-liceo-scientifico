@@ -8,7 +8,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 |---|---|---|
 | `nuova-verifica` | generatore.md#1-contesto-e-parametri, criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti, supporti_prova.md, generatore.md#3-generazione, latex.md#compilazione | 5149 |
 | `versioni` | generatore.md#5-versioni-parallele, adattate.md#prove-adattate | 1495 |
-| `recupero` | generatore.md#6-recupero | 423 |
+| `recupero` | generatore.md#6-recupero | 427 |
 | `prepara-registro` | registro_evidenze.md, registro_ods.md | 5084 |
 | `genera-correttore` | correttore.md, soluzione.md | 2003 |
 | `rivedi-prova` | generatore.md#4-revisioni | 152 |
@@ -20,8 +20,8 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | `quiz` | quiz.md#1-domande | 321 |
 | `correggi-quiz` | quiz_esiti.md, quiz_scansioni.md | 1963 |
 | `correggi` | feedback_elaborati.md | 2068 |
-| `statistiche` | statistiche.md#1-cosa-producono | 515 |
-| `importa-punteggi` | statistiche.md#2-importa-punteggi | 592 |
+| `statistiche` | statistiche.md#1-cosa-producono | 537 |
+| `importa-punteggi` | statistiche.md#2-importa-punteggi | 629 |
 | `chiudi-prova`, `report-classe` | statistiche.md#3-chiudi-prova-e-report-classe | 285 |
 | `banca-domande` | quiz_domande.md#5-banca-delle-domande | 394 |
 | `analisi-registro` | analisi_registro.md#1-privacy | 68 |
@@ -36,14 +36,14 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | adattate.md | 843 |
 | analisi_registro.md | 1654 |
 | calcoli.md | 1569 |
-| cartelle.md | 3798 |
+| cartelle.md | 3861 |
 | correttore.md | 1225 |
 | criteri_disciplinari.md | 3155 |
 | criteri_fisica.md | 982 |
 | criteri_livelli.md | 2146 |
 | feedback_elaborati.md | 2068 |
 | figure.md | 1698 |
-| generatore.md | 3681 |
+| generatore.md | 3685 |
 | glossario.md | 623 |
 | griglia_valutazione.md | 3513 |
 | latex.md | 1278 |
@@ -57,5 +57,5 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | regole.md | 5794 |
 | rette_parametriche.md | 689 |
 | soluzione.md | 778 |
-| statistiche.md | 1555 |
+| statistiche.md | 1614 |
 | supporti_prova.md | 2206 |

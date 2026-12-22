@@ -43,7 +43,7 @@ I punteggi e i voti vengono da due sole fonti: **punteggi decisi dal docente** e
 | Cartella o file | Stato |
 |---|---|
 | `consegne/`, `correzioni/` | Privati; esclusi dal `.gitignore` di ogni cartella `NN_NOME`. |
-| `statistiche/`, `controlli/` | Anonimi (A01, A02…); non contengono mai nomi; versionabili. |
+| `statistiche/`, `controlli/` | Dati della classe, mai nomi né punteggi per alunno (`punteggi_anonimi.csv` è in `correzioni/<V>/`); versionabili. Fanno eccezione i fogli per alunno `controlli/*_recupero.ods`, esclusi da `controlli/.gitignore`. |
 | `_registro/<CM>/` | Una riga per alunno è un dato personale anche senza nome: `.gitignore` esclude tutto. Nel contesto dell'assistente entrano solo `digest.json` e i gruppi di argomenti (senza codici). |
 | Repository della skill e `esempi/` | Solo alunni fittizi; nessun nome reale in file, log o test. |
 

@@ -45,7 +45,7 @@ def gulpease(testo):
 
 
 def _p(regola, severita, riga, messaggio, correzione):
-    return {"regola": regola, "severita": severita, "posizione": f"riga {riga}", "messaggio": messaggio, "correzione": correzione}
+    return regole.problema(regola, severita, f"riga {riga}", messaggio, correzione)
 
 
 def _senza_commenti(testo):

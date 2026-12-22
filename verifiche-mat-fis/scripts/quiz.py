@@ -479,8 +479,8 @@ def cmd_correggi(a):
              cartelle.percorso(a.cartella, "statistiche", crea=True), a.revisione_confermata)
 
 
-def correggi(chiavi, risposte, dest, stat=None, revisione_confermata=False):
-    """Scrive quiz_risultati.ods in dest, statistiche_*.csv e statistiche.md in stat (default: dest)."""
+def correggi(chiavi, risposte, dest, stat, revisione_confermata=False):
+    """Scrive quiz_risultati.ods in dest, statistiche_*.csv e statistiche.md in stat."""
     dest.mkdir(parents=True, exist_ok=True)
     studenti = correggi_studenti(chiavi, risposte, revisione_confermata)
     domande, classe, perc = calcola_statistiche(studenti)
@@ -522,13 +522,12 @@ def correggi(chiavi, risposte, dest, stat=None, revisione_confermata=False):
         wc.append(list(r))
     wc.append([])
     wc.append(["Fascia %", "Studenti"])
-    base = wc.max_row
     for r in statistiche.fasce(perc):
         wc.append(r)
     wb.salva(dest / "quiz_risultati.ods")
     try:  # grafici anonimi in file separati accanto alle statistiche
-        grafici.istogramma(statistiche.fasce(perc), Path(stat or dest) / "distribuzione.png")
-        grafici.esiti_domande(wd.righe[1:], Path(stat or dest) / "esiti_domande.png")
+        grafici.istogramma(statistiche.fasce(perc), stat / "distribuzione.png")
+        grafici.esiti_domande(wd.righe[1:], stat / "esiti_domande.png")
     except ImportError:
         print("matplotlib mancante: grafici non prodotti (pip install matplotlib)", file=sys.stderr)
     tab = {"classe": (["Misura", "Valore"], classe),
@@ -538,9 +537,9 @@ def correggi(chiavi, risposte, dest, stat=None, revisione_confermata=False):
     if ind_tab:
         tab["indicatori"] = (["Indicatore", "Evidenze", "Max", "Media punti", "Media %", "Nota"], ind_tab)
     tab["distribuzione"] = (["Fascia %", "Studenti"], statistiche.fasce(perc))
-    statistiche.scrivi(stat or dest, tab, "Statistiche del quiz")
+    statistiche.scrivi(stat, tab, "Statistiche del quiz")
     for nome in {"distrattori", "indicatori"} - tab.keys():
-        (Path(stat or dest) / f"statistiche_{nome}.csv").unlink(missing_ok=True)
+        (stat / f"statistiche_{nome}.csv").unlink(missing_ok=True)
     print(f"{len(studenti)} studenti corretti, media {classe[1][1]}%. Risultati in {dest / 'quiz_risultati.ods'}")
 
 

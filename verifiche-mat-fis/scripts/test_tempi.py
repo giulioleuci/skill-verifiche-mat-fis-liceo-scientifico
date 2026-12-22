@@ -1,5 +1,4 @@
 """Tempi: stima per punto, margine minimo, fattore delle versioni ridotte o adattate, coerenza peso/tempo. python scripts/test_tempi.py"""
-import json
 import sys
 import tempfile
 from pathlib import Path
@@ -42,9 +41,10 @@ r = prova([(5, 35, 5)] * 2, 100)           # 90 su 100: margine 10% < 15%
 assert [x["regola"] for x in r["problemi"]] == ["REGOLA-TEM-01"], r
 assert not prova([(5, 35, 5)] * 2, 100, "alto")["problemi"], "alto: margine minimo 10%"
 assert prova([(5, 30, 5)] * 2, 100, "basso")["problemi"] == [], "basso: 20% esatto"
-r = prova([(5, 20, 5)] * 2, 100, base="A")
+r = prova([(5, 20, 5)] * 2, 100, base="A", tipo="ridotta")
 assert [x["regola"] for x in r["problemi"]] == ["REGOLA-TEM-02"], "versione ridotta o adattata senza fattore"
-r = prova([(5, 20, 5)] * 2, 100, base="A", fattore_tempo=1.5)  # 60 x 1,5 = 90: margine 10% < 15%
+assert not prova([(5, 20, 5)] * 2, 100, base="A", tipo="parallela")["problemi"], "parallela: nessun fattore"
+r = prova([(5, 20, 5)] * 2, 100, base="A", tipo="ridotta", fattore_tempo=1.5)  # 60 x 1,5 = 90: margine 10% < 15%
 assert [x["regola"] for x in r["problemi"]] == ["REGOLA-TEM-01"] and r["stima_minuti"] == 90, r
-assert not prova([(5, 20, 5)] * 2, 100, base="A", fattore_tempo=1.2)["problemi"]
+assert not prova([(5, 20, 5)] * 2, 100, base="A", tipo="ridotta", fattore_tempo=1.2)["problemi"]
 print("ok")

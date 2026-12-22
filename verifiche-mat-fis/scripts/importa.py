@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Importa punteggi anonimi del docente e produce le stesse statistiche di una correzione fatta dalla skill.
 
-Uso: importa.py prova NN_NOME ID PUNTEGGI.ods (o XLSX) [--formato percentuali|punti]   registro in registri/registro_<ID>.ods; scrive statistiche/<ID>/
+Uso: importa.py prova NN_NOME ID PUNTEGGI.ods (o XLSX) [--formato percentuali|punti]   registro in registri/registro_<ID>.ods; scrive statistiche/<ID>/ e,
+                                                                              per alunno, correzioni/<ID>/ (privata)
      importa.py quiz NN_NOME PUNTEGGI.ods (o XLSX) [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
                                                                               scrive correzioni/ (risposte e risultati) e statistiche/
 PUNTEGGI.ods (o XLSX): il file del docente, da tenere in consegne/ (con nomi o no: i nomi non vengono mai letti).
@@ -42,7 +43,7 @@ def alunni_colonne(ws, prima, righe):
     return cols
 
 
-def prova(registro, punteggi, dest, formato=None):
+def prova(registro, punteggi, dest, privata, formato=None):
     rows = registro_evidenze.read(registro)
     ids = {r["ID evidenza"]: r for r in rows}
     ncol = tabelle.apri(registro).attivo.max_column
@@ -85,13 +86,18 @@ def prova(registro, punteggi, dest, formato=None):
         if v is not None:  # vuota = evidenza non assegnata
             punti[a][i] = v / 100 * ids[i]["Max"] if formato == "percentuali" else v
     tab, tot = statistiche.prova(rows, punti)
+    # le righe per alunno restano private (correzioni/): in statistiche/ solo la classe, un codice non rende anonimi i dati
+    head, righe = tab["prerequisiti"]
+    tab["prerequisiti"] = (head, [r for r in righe if r[0] == "Classe"])
     statistiche.scrivi(dest, tab, "Statistiche della prova importata")
-    with open(Path(dest) / "punteggi_anonimi.csv", "w", newline="", encoding="utf-8") as f:
+    with open(Path(privata) / "prerequisiti_alunni.csv", "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([head[:-1]] + [r[:-1] for r in righe if r[0] != "Classe"])
+    with open(Path(privata) / "punteggi_anonimi.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["alunno", "punti", "voto"])
         for a, t in zip(sorted(punti), tot):  # il registro somma sempre 1000
             w.writerow([a, round(t, 2), conversione_voto.voto(t)[0]])
-    print(f"{len(punti)} alunni importati (formato {formato}). Statistiche in {dest}")
+    print(f"{len(punti)} alunni importati (formato {formato}). Statistiche in {dest}, punteggi e voti in {privata}")
 
 
 def quiz_import(punteggi, dest, stat, chiavi, base):
@@ -157,7 +163,8 @@ if __name__ == "__main__":
         b.add_argument(f"--{k}", type=float, default=d)
     x = p.parse_args()
     if x.cmd == "prova":
-        prova(cartelle.percorso(x.cartella, "registro", x.versione), x.punteggi, cartelle.percorso(x.cartella, "statistiche", x.versione, crea=True), x.formato)
+        prova(cartelle.percorso(x.cartella, "registro", x.versione), x.punteggi, cartelle.percorso(x.cartella, "statistiche", x.versione, crea=True),
+              cartelle.percorso(x.cartella, "correzioni", x.versione, crea=True), x.formato)
     else:
         quiz_import(x.punteggi, cartelle.percorso(x.cartella, "correzioni", crea=True), cartelle.percorso(x.cartella, "statistiche", crea=True),
                     json.loads(Path(x.chiavi).read_text(encoding="utf-8")) if x.chiavi else None, [x.corretta, x.non_data, x.errata])

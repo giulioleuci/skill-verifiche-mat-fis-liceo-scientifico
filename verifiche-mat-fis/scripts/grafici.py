@@ -17,17 +17,17 @@ def _salva(fig, path):
     return Path(path)
 
 
-def istogramma(fasce, path, titolo="Distribuzione dei punteggi"):
+def istogramma(fasce, path):
     """fasce: [[etichetta, n], ...]."""
     plt = _plt()
     fig, ax = plt.subplots(figsize=(7, 3.5))
     ax.bar([str(f[0]) for f in fasce], [f[1] for f in fasce], color="#4C78A8")
-    ax.set(title=titolo, xlabel="Fascia %", ylabel="Studenti")
+    ax.set(title="Distribuzione dei punteggi", xlabel="Fascia %", ylabel="Studenti")
     ax.tick_params(axis="x", rotation=45)
     return _salva(fig, path)
 
 
-def esiti_domande(domande, path, titolo="Esiti per domanda"):
+def esiti_domande(domande, path):
     """domande: [[foglio, corrette, errate, non date, ...], ...] (colonne del foglio «Domande»)."""
     plt = _plt()
     fig, ax = plt.subplots(figsize=(max(5, 0.5 * len(domande) + 2), 3.5))
@@ -36,18 +36,18 @@ def esiti_domande(domande, path, titolo="Esiti per domanda"):
         v = [d[k] for d in domande]
         ax.bar([d[0] for d in domande], v, bottom=base, label=nome, color=colore)
         base = [b + x for b, x in zip(base, v)]
-    ax.set(title=titolo, ylabel="Studenti")
+    ax.set(title="Esiti per domanda", ylabel="Studenti")
     ax.legend()
     return _salva(fig, path)
 
 
-def andamento(prove, voci, valori, path, titolo="Media % per prova"):
+def andamento(prove, voci, valori, path):
     """valori[i][j] = media % della prova i per la voce j (None = assente)."""
     plt = _plt()
     fig, ax = plt.subplots(figsize=(7, 3.5))
     for j, voce in enumerate(voci):
         ax.plot(prove, [v[j] for v in valori], marker="o", label=voce)
-    ax.set(title=titolo, ylabel="%")
+    ax.set(title="Media % per prova", ylabel="%")
     ax.tick_params(axis="x", rotation=45)
     ax.legend()
     return _salva(fig, path)
