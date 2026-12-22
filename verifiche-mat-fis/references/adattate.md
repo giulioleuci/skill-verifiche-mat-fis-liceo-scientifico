@@ -1,6 +1,6 @@
 # Prove adattate
 
-Personalizzazioni per BES e per esigenze di tempo, derivate da una versione di base approvata.
+Personalizzazioni per BES e per esigenze di tempo, derivate da una versione di base approvata. Le adattate stanno tutte insieme in una cartella dedicata `NN_ADATTATE_<NOME>`, agganciate alla prova di base con `--base NN_ORIGINE/ID` ([cartelle §1](cartelle.md#1-regola)).
 
 ## Prove adattate
 

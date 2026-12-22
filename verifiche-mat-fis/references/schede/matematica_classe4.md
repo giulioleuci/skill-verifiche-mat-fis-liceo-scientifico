@@ -6,27 +6,27 @@ Età indicativa: 17–18 anni. Ambito: prove scritte e laboratorio. Si legge con
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento | Unità |
+| Sigla | Argomento | Minimo |
 |---|---|---|
-| gon_funzioni | Funzioni goniometriche | 5.1 |
-| gon_grafici | Grafici delle funzioni goniometriche | 5.1 |
-| gon_formule | Formule goniometriche | 5.2 |
-| gon_formule_avanzate | Formule parametriche, prostaferesi e Werner | 5.2 |
-| eq_diseq_gon | Equazioni e disequazioni goniometriche | 5.3 |
-| eq_gon_avanzate | Sistemi ed equazioni parametriche goniometriche | 5.3 |
-| trig_rettangoli | Trigonometria dei triangoli rettangoli | 5.4 |
-| trig_qualunque | Trigonometria dei triangoli qualunque | 5.4 |
-| complessi_algebrica | Numeri complessi in forma algebrica | 5.5 |
-| complessi_trig | Forma trigonometrica e radici complesse | 5.5 |
-| geom_solida | Geometria solida | 6.1 |
-| spazio_analitica | Geometria analitica nello spazio | 6.1 |
-| geom_solida_complementi | Complementi di geometria solida | 6.1 |
-| trasf_geometriche | Traslazioni, simmetrie e omotetia | 7.1 |
-| trasf_avanzate | Rotazioni, isometrie, similitudini e affinità | 7.1 |
-| calcolo_combinatorio | Calcolo combinatorio | 8.1 |
-| prob_eventi_somma_prod | Eventi, somma e prodotto logico | 8.2 |
-| prob_condizionata_bayes | Probabilità condizionata e Bayes | 8.2 |
-| prove_ripetute | Prove ripetute | 8.2 |
+| gon_funzioni | Funzioni goniometriche | sì |
+| gon_grafici | Grafici delle funzioni goniometriche | sì |
+| gon_formule | Formule goniometriche | sì |
+| gon_formule_avanzate | Formule parametriche, prostaferesi e Werner | sì |
+| eq_diseq_gon | Equazioni e disequazioni goniometriche | sì |
+| eq_gon_avanzate | Sistemi ed equazioni parametriche goniometriche | sì |
+| trig_rettangoli | Trigonometria dei triangoli rettangoli | sì |
+| trig_qualunque | Trigonometria dei triangoli qualunque | sì |
+| complessi_algebrica | Numeri complessi in forma algebrica | sì |
+| complessi_trig | Forma trigonometrica e radici complesse | sì |
+| geom_solida | Geometria solida | sì |
+| spazio_analitica | Geometria analitica nello spazio | sì |
+| geom_solida_complementi | Complementi di geometria solida | sì |
+| trasf_geometriche | Traslazioni, simmetrie e omotetia | sì |
+| trasf_avanzate | Rotazioni, isometrie, similitudini e affinità | sì |
+| calcolo_combinatorio | Calcolo combinatorio | sì |
+| prob_eventi_somma_prod | Eventi, somma e prodotto logico | sì |
+| prob_condizionata_bayes | Probabilità condizionata e Bayes | sì |
+| prove_ripetute | Prove ripetute | sì |
 
 ## Aspettative della classe
 
@@ -55,7 +55,7 @@ Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scal
 
 Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
 
-### Unità 5.1 · Funzioni goniometriche
+### Funzioni goniometriche
 
 **Contenuti**
 
@@ -71,7 +71,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Calcolare le funzioni goniometriche di angoli particolari
 - minimo · Determinare le caratteristiche delle funzioni sinusoidali: ampiezza, periodo, pulsazione, sfasamento
 
-### Unità 5.2 · Formule goniometriche
+### Formule goniometriche
 
 **Contenuti**
 
@@ -88,7 +88,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Applicare le formule di addizione, sottrazione, duplicazione, bisezione
 - non minimo · Applicare le formule parametriche, di prostaferesi, di Werner
 
-### Unità 5.3 · Equazioni e disequazioni goniometriche
+### Equazioni e disequazioni goniometriche
 
 **Contenuti**
 
@@ -109,7 +109,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Risolvere sistemi di disequazioni goniometriche
 - non minimo · Risolvere equazioni goniometriche parametriche
 
-### Unità 5.4 · Trigonometria
+### Trigonometria
 
 **Contenuti**
 
@@ -126,7 +126,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Applicare il teorema del coseno
 - non minimo · Applicare la trigonometria alla fisica, a contesti della realtà e alla geometria
 
-### Unità 5.5 · Numeri complessi
+### Numeri complessi
 
 **Contenuti**
 
@@ -149,7 +149,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Calcolare la radice n-esima di un numero complesso
 - non minimo · Operare con i numeri complessi in forma esponenziale
 
-### Unità 6.1 · Geometria dello spazio
+### Geometria dello spazio
 
 **Contenuti**
 
@@ -177,7 +177,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Calcolare il volume di solidi notevoli
 - minimo · Calcolare l’equazione di piani, rette e superfici notevoli nello spazio
 
-### Unità 7.1 · Trasformazioni geometriche del piano
+### Trasformazioni geometriche del piano
 
 **Contenuti**
 
@@ -202,7 +202,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Riconoscere e studiare una similitudine
 - non minimo · Riconoscere e studiare una affinità
 
-### Unità 8.1 · Calcolo combinatorio
+### Calcolo combinatorio
 
 **Contenuti**
 
@@ -221,7 +221,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Calcolare il numero di combinazioni
 - minimo · Operare con i coefficienti binomiali
 
-### Unità 8.2 · Calcolo delle probabilità
+### Calcolo delle probabilità
 
 **Contenuti**
 

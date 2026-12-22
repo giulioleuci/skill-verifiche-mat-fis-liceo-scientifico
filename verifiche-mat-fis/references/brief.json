@@ -11,7 +11,7 @@
     {"id": "durata_minuti", "domanda": "Durata effettiva della prova, in minuti?", "tipo": "intero", "default": null, "stato": "obbligatorio"},
     {"id": "argomenti", "domanda": "Quali argomenti confermi, aggiungi o togli rispetto alla scheda?", "tipo": "testo", "default": null, "stato": "da_chiedere"},
     {"id": "struttura", "domanda": "Struttura e tipo di punti?", "tipo": "testo", "default": null, "stato": "da_chiedere"},
-    {"id": "griglia", "domanda": "Griglia in calce?", "tipo": "scelta", "valori": ["competenze", "recupero", "nessuna"], "default": null, "stato": "da_chiedere"},
+    {"id": "griglia", "domanda": "Griglia in calce?", "tipo": "scelta", "valori": ["competenze", "esame_matematica", "esame_fisica", "esame_mista", "laboratorio", "recupero", "nessuna"], "default": null, "stato": "da_chiedere"},
     {"id": "prove_adattate", "domanda": "Serviranno prove adattate (tempo ridotto, BES, DSA)?", "tipo": "scelta", "valori": ["si", "no"], "default": null, "stato": "da_chiedere"},
     {"id": "granularita", "domanda": "Granularità delle evidenze?", "tipo": "scelta", "valori": ["alta", "media", "bassa"], "default": "alta", "stato": "non_chiedere"},
     {"id": "risultati_intermedi", "domanda": "Si forniscono risultati intermedi per proseguire?", "tipo": "scelta", "valori": ["si", "no"], "default": "no", "stato": "non_chiedere"},

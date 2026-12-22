@@ -1,6 +1,6 @@
 # Fisica: classe 3
 
-Età indicativa: 16–17 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri. Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri.
+Età indicativa: 16–17 anni. Ambito: prove scritte (il laboratorio ha la sua scheda). Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.
 
 Nel moto parabolico parti dalle leggi orarie e delle velocità. Ricava altezza massima e gittata senza formule preconfezionate.
 
@@ -8,45 +8,33 @@ Nel moto parabolico parti dalle leggi orarie e delle velocità. Ricava altezza m
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento | Unità |
+| Sigla | Argomento | Minimo |
 |---|---|---|
-| vettori_cinematica_1d | Vettori e cinematica unidimensionale | 0.A |
-| moto_parabolico | Moto parabolico | 0.A |
-| moti_circolari | Moti circolari | 0.A |
-| principi_dinamica | Principi della dinamica | 0.B |
-| lavoro_energia_def | Lavoro, energia e potenza | 0.B |
-| lavoro_traiettorie_generiche | Lavoro lungo traiettorie generiche | 0.B |
-| conservazione_energia_mecc | Conservazione dell'energia meccanica | 0.B |
-| relativita_galileiana | Relatività galileiana | 1.1 |
-| sistemi_non_inerziali | Sistemi non inerziali | 1.1 |
-| impulso_momento_angolare | Impulso, quantità di moto e momento angolare | 1.2 |
-| teorema_impulso | Teorema dell'impulso | 1.2 |
-| urti_qdm | Urti e conservazione della quantità di moto | 1.3 |
-| centro_massa | Centro di massa | 1.3 |
-| dinamica_rotazionale | Dinamica del corpo rigido | 1.4 |
-| huygens_rotolamento | Huygens-Steiner e rotolamento | 1.4 |
-| gravitazione | Gravitazione universale | 1.5 |
-| energia_gravitazionale | Energia gravitazionale e orbite | 1.5 |
-| dinamica_fluidi | Dinamica dei fluidi | 1.6 |
-| leggi_gas | Leggi dei gas | 2.1 |
-| lavoro_termodinamico | Lavoro termodinamico | 2.2 |
-| primo_principio | Primo principio della termodinamica | 2.2 |
-| macchine_termiche | Macchine termiche e secondo principio | 2.3 |
-| entropia | Entropia | 2.3 |
-| teoria_cinetica | Teoria cinetica dei gas | 2.4 |
-| maxwell_gas_reali | Maxwell-Boltzmann e gas reali | 2.4 |
-
-### Laboratorio
-
-| Sigla | Argomento | Unità |
-|---|---|---|
-| lab3_analisi_regressione | Analisi dei dati e regressione lineare | LAB |
-| lab3_errori_sist_casuali | Errori sistematici e casuali e loro discussione | LAB |
-| lab3_relazione | Relazione scientifica: documentazione, analisi, conclusioni | LAB |
-| lab3_meccanica_recupero | Esperienze di meccanica del primo biennio non ancora svolte | LAB |
-| lab3_cons_qdm | Verifica della conservazione della quantità di moto con la rotaia a cuscino d'aria | LAB |
-| lab3_leggi_gas | Verifica delle leggi di Boyle-Mariotte, Charles, Gay-Lussac | LAB |
-| lab3_calore_lavoro | Verifica dell'equivalenza tra calore e lavoro | LAB |
+| vettori_cinematica_1d | Vettori e cinematica unidimensionale | sì |
+| moto_parabolico | Moto parabolico | sì |
+| moti_circolari | Moti circolari | sì |
+| principi_dinamica | Principi della dinamica | sì |
+| lavoro_energia_def | Lavoro, energia e potenza | sì |
+| lavoro_traiettorie_generiche | Lavoro lungo traiettorie generiche | sì |
+| conservazione_energia_mecc | Conservazione dell'energia meccanica | sì |
+| relativita_galileiana | Relatività galileiana | sì |
+| sistemi_non_inerziali | Sistemi non inerziali | sì |
+| impulso_momento_angolare | Impulso, quantità di moto e momento angolare | sì |
+| teorema_impulso | Teorema dell'impulso | sì |
+| urti_qdm | Urti e conservazione della quantità di moto | sì |
+| centro_massa | Centro di massa | sì |
+| dinamica_rotazionale | Dinamica del corpo rigido | sì |
+| huygens_rotolamento | Huygens-Steiner e rotolamento | sì |
+| gravitazione | Gravitazione universale | no |
+| energia_gravitazionale | Energia gravitazionale e orbite | no |
+| dinamica_fluidi | Dinamica dei fluidi | no |
+| leggi_gas | Leggi dei gas | no |
+| lavoro_termodinamico | Lavoro termodinamico | no |
+| primo_principio | Primo principio della termodinamica | no |
+| macchine_termiche | Macchine termiche e secondo principio | no |
+| entropia | Entropia | no |
+| teoria_cinetica | Teoria cinetica dei gas | no |
+| maxwell_gas_reali | Maxwell-Boltzmann e gas reali | no |
 
 ## Aspettative della classe
 
@@ -73,7 +61,7 @@ Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scal
 
 Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
 
-### Unità 0.A · I vettori e le leggi del moto
+### I vettori e le leggi del moto
 
 **Contenuti**
 
@@ -91,7 +79,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Applicare le equazioni del moto rettilineo uniforme e del moto rettilineo uniformemente accelerato
 - minimo · Applicare le leggi del moto circolare uniforme
 
-### Unità 0.B · Principi della dinamica, lavoro ed energia
+### Principi della dinamica, lavoro ed energia
 
 **Contenuti**
 
@@ -114,7 +102,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Saper applicare a problemi reali il principio di conservazione dell’energia meccanica.
 - non minimo · Saper determinare la potenza.
 
-### Unità 1.1 · Sistemi di riferimento e principi della dinamica
+### Sistemi di riferimento e principi della dinamica
 
 **Contenuti**
 
@@ -132,7 +120,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Distinguere fra forza centripeta e forza centrifuga.
 - non minimo · Spiegare la dinamica di semplici moti rispetto a sistemi di riferimento non inerziali.
 
-### Unità 1.2 · Impulso, quantità di moto e momento angolare
+### Impulso, quantità di moto e momento angolare
 
 **Contenuti**
 
@@ -148,7 +136,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Applicare la relazione fra la variazione della quantità di moto di un corpo e l’impulso della forza agente.
 - non minimo · Risolvere semplici problemi di dinamica rotazionale.
 
-### Unità 1.3 · I sistemi di corpi e gli urti
+### I sistemi di corpi e gli urti
 
 **Contenuti**
 
@@ -163,7 +151,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Determinare la quantità di moto di un punto materiale e la quantità di moto totale di un sistema.
 - non minimo · Applicare il principio di conservazione della quantità di moto per risolvere problemi sugli urti.
 
-### Unità 1.4 · La dinamica del corpo rigido
+### La dinamica del corpo rigido
 
 **Contenuti**
 
@@ -181,7 +169,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Applicare il principio di conservazione del momento angolare.
 - non minimo · Risolvere semplici problemi di dinamica rotazionale.
 
-### Unità 1.5 · La gravitazione
+### La gravitazione
 
 **Contenuti**
 
@@ -199,7 +187,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Conoscere la definizione di campo gravitazionale.
 - non minimo · Applicare il principio di conservazione dell’energia a problemi riguardanti l’interazione gravitazionale.
 
-### Unità 1.6 · La dinamica dei fluidi
+### La dinamica dei fluidi
 
 **Contenuti**
 
@@ -215,7 +203,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Risolvere semplici problemi di fluidodinamica in regime stazionario.
 - non minimo · Conoscere il teorema di Bernoulli e saperlo applicare a problemi concreti.
 
-### Unità 2.1 · Variabili termodinamiche e leggi dei gas
+### Variabili termodinamiche e leggi dei gas
 
 **Contenuti**
 
@@ -235,7 +223,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Determinare la massa di una mole di una sostanza.
 - non minimo · Applicare la legge di Boyle-Mariotte, le due leggi di Gay-Lussac e l’equazione di stato dei gas perfetti.
 
-### Unità 2.2 · Il primo principio della termodinamica
+### Il primo principio della termodinamica
 
 **Contenuti**
 
@@ -250,7 +238,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 
 - non minimo · Applicare il primo principio all’analisi delle trasformazioni termodinamiche.
 
-### Unità 2.3 · Il secondo principio della termodinamica e l’entropia
+### Il secondo principio della termodinamica e l’entropia
 
 **Contenuti**
 
@@ -268,7 +256,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Determinare the rendimento di una macchina termica e confrontarlo con il rendimento di una macchina di Carnot che operi fra le stesse temperature.
 - non minimo · Determinare la variazione di entropia in particolari trasformazioni.
 
-### Unità 2.4 · Interpretazione microscopica dei fenomeni termici
+### Interpretazione microscopica dei fenomeni termici
 
 **Contenuti**
 
@@ -286,21 +274,3 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 
 - non minimo · Saper determinare la velocità quadratica media e l’energia cinetica media delle molecole di un gas perfetto.
 - non minimo · Sapere interpretare a livello microscopico il primo principio e il secondo principio della termodinamica.
-
-### Unità LAB · Laboratorio
-
-**Contenuti**
-
-- non minimo · tutte le esperienze di meccanica previste per il primo biennio e non già svolte
-- non minimo · verifica del principio di conservazione della quantità di moto con la rotaia a cuscino d’aria
-- non minimo · verifica delle leggi di Boyle-Mariotte, Charles, Gay-Lussac
-- non minimo · verifica dell’equivalenza tra calore e lavoro
-
-**Abilità**
-
-- non minimo · Utilizzare i principali strumenti di misura
-- non minimo · Misurare le principali grandezze fisiche con la loro incertezza
-- non minimo · Documentare il montaggio dell’apparato sperimentale e la fase di acquisizione delle misure
-- non minimo · Effettuare misure indirette propagando correttamente gli errori
-- non minimo · Utilizzare grafici e tabelle per rappresentare misure e analisi
-- non minimo · Scrivere una relazione scientificamente adeguata

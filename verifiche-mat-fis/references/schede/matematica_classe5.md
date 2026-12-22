@@ -6,30 +6,30 @@ Età indicativa: 18–19 anni. Ambito: prove scritte e laboratorio. Si legge con
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento | Unità |
+| Sigla | Argomento | Minimo |
 |---|---|---|
-| funzioni_reali | Funzioni reali | 9.1 |
-| successioni_induzione | Successioni e induzione | 9.1 |
-| limiti | Limiti | 10.1 |
-| limiti_calcolo | Calcolo dei limiti | 10.2 |
-| continuita_asintoti | Continuità e asintoti | 10.2 |
-| derivata_definizione | Definizione di derivata | 11.1 |
-| derivate_calcolo | Calcolo di derivate | 11.1 |
-| differenziale | Differenziale | 11.1 |
-| teoremi_calcolo_diff | Teoremi del calcolo differenziale | 11.2 |
-| teorema_cauchy | Teorema di Cauchy | 11.2 |
-| max_min_flessi | Massimi, minimi e flessi | 11.3 |
-| problemi_max_min | Problemi di massimo e minimo | 11.3 |
-| max_min_derivate_succ | Estremi e flessi con derivate successive | 11.3 |
-| studio_funzione | Studio di funzione | 11.4 |
-| risoluzione_approssimata | Risoluzione approssimata di equazioni | 11.2 |
-| integrali_indef_calcolo | Integrali indefiniti | 12.1 |
-| integrale_definito | Integrale definito e impropri | 12.2 |
-| volumi_solidi | Volumi dei solidi | 12.2 |
-| integrazione_numerica | Integrazione numerica | 12.2 |
-| eq_diff | Equazioni differenziali | 13.1 |
-| var_casuali_discrete | Variabili casuali discrete | 14.1 |
-| distribuzioni_notevoli | Distribuzioni di probabilità notevoli | 14.1 |
+| funzioni_reali | Funzioni reali | sì |
+| successioni_induzione | Successioni e induzione | sì |
+| limiti | Limiti | sì |
+| limiti_calcolo | Calcolo dei limiti | sì |
+| continuita_asintoti | Continuità e asintoti | sì |
+| derivata_definizione | Definizione di derivata | sì |
+| derivate_calcolo | Calcolo di derivate | sì |
+| differenziale | Differenziale | sì |
+| teoremi_calcolo_diff | Teoremi del calcolo differenziale | sì |
+| teorema_cauchy | Teorema di Cauchy | sì |
+| max_min_flessi | Massimi, minimi e flessi | sì |
+| problemi_max_min | Problemi di massimo e minimo | sì |
+| max_min_derivate_succ | Estremi e flessi con derivate successive | sì |
+| studio_funzione | Studio di funzione | sì |
+| risoluzione_approssimata | Risoluzione approssimata di equazioni | sì |
+| integrali_indef_calcolo | Integrali indefiniti | sì |
+| integrale_definito | Integrale definito e impropri | sì |
+| volumi_solidi | Volumi dei solidi | sì |
+| integrazione_numerica | Integrazione numerica | sì |
+| eq_diff | Equazioni differenziali | no |
+| var_casuali_discrete | Variabili casuali discrete | sì |
+| distribuzioni_notevoli | Distribuzioni di probabilità notevoli | sì |
 
 ## Aspettative della classe
 
@@ -58,7 +58,7 @@ Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scal
 
 Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
 
-### Unità 9.1 · Funzioni e successioni
+### Funzioni e successioni
 
 **Contenuti**
 
@@ -76,7 +76,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Trasformare geometricamente il grafico di una funzione
 - non minimo · Rappresentare una successione con espressione analitica e per ricorsione
 
-### Unità 10.1 · Limiti delle funzioni
+### Limiti delle funzioni
 
 **Contenuti**
 
@@ -91,7 +91,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Verificare il limite di una funzione mediante la definizione in casi semplici
 - non minimo · Applicare i primi teoremi sui limiti (unicità del limite, permanenza del segno, confronto)
 
-### Unità 10.2 · Calcolo dei limiti e continuità
+### Calcolo dei limiti e continuità
 
 **Contenuti**
 
@@ -114,7 +114,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Calcolare gli asintoti di una funzione
 - minimo · Disegnare il grafico probabile di una funzione
 
-### Unità 11.1 · Derivata di una funzione
+### Derivata di una funzione
 
 **Contenuti**
 
@@ -139,7 +139,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Calcolare il differenziale di una funzione
 - minimo · Applicare le derivate alla fisica
 
-### Unità 11.2 · Teoremi del calcolo differenziale
+### Teoremi del calcolo differenziale
 
 **Contenuti**
 
@@ -155,7 +155,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Applicare il teorema di Lagrange
 - minimo · Applicare il teorema di De L’Hopital
 
-### Unità 11.3 · Massimi, minimi, flessi
+### Massimi, minimi, flessi
 
 **Contenuti**
 
@@ -172,7 +172,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Determinare i massimi, i minimi e i flessi mediante le derivate successive
 - minimo · Risolvere i problemi di massimo e di minimo
 
-### Unità 11.4 · Studio delle funzioni
+### Studio delle funzioni
 
 **Contenuti**
 
@@ -190,7 +190,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Separare le radici di un’equazione
 - non minimo · Risolvere in modo approssimato un’equazione con il metodo: di bisezione, delle secanti, delle tangenti
 
-### Unità 12.1 · Integrali indefiniti
+### Integrali indefiniti
 
 **Contenuti**
 
@@ -206,7 +206,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Calcolare un integrale indefinito con il metodo di sostituzione o di integrazione per parti
 - minimo · Calcolare l’integrale indefinito di funzioni razionali fratte
 
-### Unità 12.2 · Integrali definiti
+### Integrali definiti
 
 **Contenuti**
 
@@ -230,7 +230,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Calcolare il valore approssimato di un integrale definito mediante il metodo dei rettangoli o dei trapezi
 - non minimo · Valutare l’errore di approssimazione
 
-### Unità 13.1 · Equazioni differenziali
+### Equazioni differenziali
 
 **Contenuti**
 
@@ -247,7 +247,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Risolvere problemi di Cauchy del primo e del secondo ordine
 - non minimo · Applicare le equazioni differenziali alla fisica
 
-### Unità 14.1 · Distribuzioni di probabilità
+### Distribuzioni di probabilità
 
 **Contenuti**
 

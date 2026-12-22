@@ -21,19 +21,28 @@ D_ass_ok = TESTO("Massa \\um{0.70}{kg}, velocità \\um{5.0}{m/s}.", "Una palla d
 
 with tempfile.TemporaryDirectory() as t:
     c = cartelle.nuova(t, "storico", "prova")
-    for v, tipo, tex in (("A", None, A), ("B", "assenti", B_ass_stessi_dati), ("C", "assenti", C_ass_testo_uguale), ("D", "assenti", D_ass_ok), ("R", "ridotta", A)):
+    for v, tipo, tex in (("A", None, A), ("R", "ridotta", A)):
         progetto.versione(c, v, 60, "Palatino", metadati={"tipo": tipo} if tipo else None)
         cartelle.percorso(c, "prova", v).write_text(tex, encoding="utf-8")
+    try:
+        progetto.versione(c, "B", 60, "Palatino", metadati={"tipo": "assenti"})
+        raise SystemExit("assenti e prova ordinaria nella stessa cartella")
+    except ValueError:
+        pass
+    ass = cartelle.nuova(t, "assenti", "prova")  # giorno diverso: cartella a parte
+    for v, tex in (("B", B_ass_stessi_dati), ("C", C_ass_testo_uguale), ("D", D_ass_ok)):
+        progetto.versione(ass, v, 60, "Palatino", metadati={"tipo": "assenti"})
+        cartelle.percorso(ass, "prova", v).write_text(tex, encoding="utf-8")
     assert sd.registra(c, "R") is None, "le versioni ridotte non entrano nello storico"
     sd.registra(c, "A", "2026-12-21")
     s = json.loads(sd._file(c).read_text(encoding="utf-8"))
     assert list(s) == ["2026/27"] and list(s["2026/27"]) == [f"{c.name}/A"], s
-    r = lambda v: {(x["regola"], x["severita"]) for x in sd.controlla(c, v, "2026-12-22")}
+    r = lambda v: {(x["regola"], x["severita"]) for x in sd.controlla(ass if v in "BCD" else c, v, "2026-12-22")}
     assert r("B") == {("REGOLA-STO-01", "errore")}, r("B")        # 0.50 già usato
     assert ("REGOLA-STO-02", "errore") in r("C"), r("C")           # stesso testo
     assert r("D") == set(), r("D")
     assert r("R") == set() and r("A") == set()
-    assert sd.controlla(c, "B", "2027-10-01") == [], "anno scolastico successivo: storico non pluriennale"
+    assert sd.controlla(ass, "B", "2027-10-01") == [], "anno scolastico successivo: storico non pluriennale"
     assert sd.dati_esclusi(c, "2026-12-22") == {0.5, 4.0, 1.5}
     d = var.cerca_dati(lambda g: {"a": g.randint(1, 9)}, lambda d: True, 3, seed=1, escludi_numeri={3.0, 4.0})
     assert all(x["a"] not in (3, 4) for x in d)

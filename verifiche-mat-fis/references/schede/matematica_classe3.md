@@ -6,26 +6,26 @@ Età indicativa: 16–17 anni. Ambito: prove scritte e laboratorio. Si legge con
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento | Unità |
+| Sigla | Argomento | Minimo |
 |---|---|---|
-| diseq_algebriche | Disequazioni algebriche | 1.1 |
-| val_ass_irrazionali | Valore assoluto e irrazionali | 1.1 |
-| funzioni_proprieta | Proprietà delle funzioni | 1.2 |
-| successioni_progressioni | Successioni e progressioni | 1.2 |
-| piano_cart_segmento | Piano cartesiano | 2.1 |
-| retta_analitica | Retta | 2.1 |
-| fasci_rette | Fasci di rette | 2.1 |
-| retta_param | Retta nel piano in forma parametrica | 2.1 |
-| parabola_analitica | Parabola | 2.2 |
-| fasci_parabole | Fasci di parabole | 2.2 |
-| circonferenza_analitica | Circonferenza | 2.3 |
-| fasci_circonferenze | Fasci di circonferenze | 2.3 |
-| ellisse_iperbole | Ellisse e iperbole | 2.4 |
-| coniche | Coniche | 2.5 |
-| esponenziali | Esponenziali | 3.1 |
-| logaritmi | Logaritmi | 3.1 |
-| stat_distribuzioni | Distribuzioni statistiche | 4.1 |
-| stat_indici_variabilita | Indici di posizione e variabilità | 4.1 |
+| diseq_algebriche | Disequazioni algebriche | sì |
+| val_ass_irrazionali | Valore assoluto e irrazionali | sì |
+| funzioni_proprieta | Proprietà delle funzioni | sì |
+| successioni_progressioni | Successioni e progressioni | sì |
+| piano_cart_segmento | Piano cartesiano | sì |
+| retta_analitica | Retta | sì |
+| fasci_rette | Fasci di rette | sì |
+| retta_param | Retta nel piano in forma parametrica | sì |
+| parabola_analitica | Parabola | sì |
+| fasci_parabole | Fasci di parabole | sì |
+| circonferenza_analitica | Circonferenza | sì |
+| fasci_circonferenze | Fasci di circonferenze | sì |
+| ellisse_iperbole | Ellisse e iperbole | sì |
+| coniche | Coniche | no |
+| esponenziali | Esponenziali | sì |
+| logaritmi | Logaritmi | sì |
+| stat_distribuzioni | Distribuzioni statistiche | sì |
+| stat_indici_variabilita | Indici di posizione e variabilità | sì |
 
 ## Aspettative della classe
 
@@ -58,7 +58,7 @@ Controllati da `registro_evidenze.py check` ([REGOLA-ARG-01](../regole.md#regola
 
 Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
 
-### Unità 1.1 · Equazioni e disequazioni
+### Equazioni e disequazioni
 
 **Contenuti**
 
@@ -77,7 +77,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Risolvere sistemi di disequazioni
 - minimo · Risolvere equazioni e disequazioni con valore assoluto e irrazionali
 
-### Unità 1.2 · Funzioni, successioni, progressioni
+### Funzioni, successioni, progressioni
 
 **Contenuti**
 
@@ -94,7 +94,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Determinare i termini di una progressione noti alcuni elementi
 - non minimo · Determinare la somma dei primi n termini di una progressione
 
-### Unità 2.1 · Piano cartesiano e retta
+### Piano cartesiano e retta
 
 **Contenuti**
 
@@ -117,7 +117,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Determinare punto medio di un segmento, baricentro di un triangolo, asse di un segmento, bisettrice di un angolo
 - minimo · Operare con i fasci di rette
 
-### Unità 2.2 · Parabola
+### Parabola
 
 **Contenuti**
 
@@ -136,7 +136,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Operare con i fasci di parabole
 - non minimo · Risolvere particolari equazioni e disequazioni mediante la rappresentazione grafica di archi di parabole
 
-### Unità 2.3 · Circonferenza
+### Circonferenza
 
 **Contenuti**
 
@@ -155,7 +155,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Operare con i fasci di circonferenze
 - non minimo · Risolvere particolari equazioni e disequazioni mediante la rappresentazione grafica di archi di circonferenze
 
-### Unità 2.4 · Ellisse e iperbole
+### Ellisse e iperbole
 
 **Contenuti**
 
@@ -174,7 +174,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Determinare le equazioni di ellissi traslate ed iperboli equilatere e traslate
 - non minimo · Risolvere particolari equazioni e disequazioni mediante la rappresentazione grafica di archi di ellissi e di iperboli
 
-### Unità 2.5 · Coniche
+### Coniche
 
 **Contenuti**
 
@@ -192,7 +192,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Risolvere particolari equazioni e disequazioni mediante la rappresentazione grafica di archi di coniche
 - non minimo · Risolvere problemi geometrici con l’utilizzo delle coniche
 
-### Unità 3.1 · Esponenziali e logaritmi
+### Esponenziali e logaritmi
 
 **Contenuti**
 
@@ -215,7 +215,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Risolvere equazioni e disequazioni esponenziali
 - minimo · Risolvere equazioni e disequazioni logaritmiche
 
-### Unità 4.1 · Statistica
+### Statistica
 
 **Contenuti**
 

@@ -6,7 +6,7 @@ Usa §1–2 per progettare, §3 dopo l’approvazione, §4 per revisioni e §5�
 
 Il docente fornisce materia, anno, argomenti e vincoli già noti. Identifica comando, materia e anno, presenta subito gli argomenti predefiniti della scheda come proposta iniziale e recupera preferenze e fase raggiunta con `stato`. Non ripetere approvazioni della stessa revisione.
 
-Raccogli insieme i parametri mancanti che si possono decidere subito: nuclei da verificare o escludere, programma dell’anno già svolto, durata effettiva, livello della classe (basso, medio o alto: obbligatorio, mai presunto), struttura e tipo di punti, strumenti, griglia in calce (competenze, recupero o nessuna).
+Raccogli insieme i parametri mancanti che si possono decidere subito: nuclei da verificare o escludere, programma dell’anno già svolto, durata effettiva, livello della classe (basso, medio o alto: obbligatorio, mai presunto), struttura e tipo di punti, strumenti, griglia in calce (competenze, esame di matematica, esame di fisica, esame misto, laboratorio, recupero o nessuna).
 
 Chiedi se serviranno prove adattate (meno tempo, BES inclusi DSA, esigenze combinate) soltanto se non già chiarito. Annota il bisogno e approfondiscilo dopo l’approvazione della versione di base (§7). Non chiedere dati identificativi, diagnosi documentate o nomi degli studenti.
 
@@ -50,7 +50,7 @@ Con `rivedi-prova` leggi `stato`, identifica versione e revisione. Riprendi le s
 
 ## 5. Versioni parallele
 
-Chiarisci solo la finalità mancante. Per versioni parallele usa anche dati o contesti isomorfi. Per riduzioni applica [adattate](adattate.md).
+Chiarisci solo la finalità mancante. Le versioni parallele e le ridotte che sono un sottoinsieme restano nella cartella della prova; **la prova per assenti, le adattate, le ridotte non sottoinsieme (`--non-sottoinsieme`) e ogni prova di un altro giorno vanno in una nuova cartella numerata** ([cartelle §1](cartelle.md#1-regola)). Per versioni parallele usa anche dati o contesti isomorfi. Per riduzioni applica [adattate](adattate.md).
 
 **Assenti, anche con adattamenti.** Presumi noti traccia e svolgimento. Estrai per obiettivo conoscenze, abilità, competenze, autonomia, difficoltà e profondità. Parti dalla sintesi senza seguire la sequenza originale. Cambia situazione, informazioni disponibili, incognite e legami fra punti. Scegli contesti familiari. Per esempio, parti dalla ricezione simultanea presso una stazione e ricava il luogo delle posizioni ammissibili.
 
@@ -62,7 +62,7 @@ Rigenera le figure che dipendono da dati o contesto modificati. Confronta le inf
 
 ## 6. Recupero
 
-Registra `--finalita recupero`. Esiti NR/PR/R e superamento per argomento: [REGOLA-REC-01](regole.md#regola-rec-01--esiti-nrprr-e-superamento-per-argomento). **Il registro del recupero non si genera mai** ([REGOLA-REC-04](regole.md#regola-rec-04--nessun-registro-del-recupero)): la valutazione usa la griglia NR/PR/R per argomento.
+Registra `--finalita recupero` in una cartella nuova, distinta da quella della prova. Esiti NR/PR/R e superamento per argomento: [REGOLA-REC-01](regole.md#regola-rec-01--esiti-nrprr-e-superamento-per-argomento). **Il registro del recupero non si genera mai** ([REGOLA-REC-04](regole.md#regola-rec-04--nessun-registro-del-recupero)): la valutazione usa la griglia NR/PR/R per argomento.
 Seleziona con il docente i nuclei da recuperare e isola i passaggi che rendono osservabili le lacune. Usa la macro canonica `\grigliarecupero` con una `\linearecupero` per argomento; esiti NR/PR/R secondo la griglia del modello. Nessuna griglia di contenuto precompilata nel template. Per gruppi di studenti con argomenti diversi usa `recupero.py`: `nuovo NN_NOME sigle` crea il foglio `controlli/gruppi_recupero.ods` (codici anonimi, una colonna per argomento, «x» = da recuperare); `gruppi` forma `REC1…` e propone durata (60, 90 o 120 minuti) ed esercizi per argomento, che il docente conferma; `verifica` controlla durata, argomenti, esercizi comuni identici e assenza del registro ([REGOLA-REC-02](regole.md#regola-rec-02--prove-di-gruppo), [REC-03](regole.md#regola-rec-03--esercizi-comuni-fra-gruppi)); `esiti` produce il report anonimo per argomento da `controlli/esiti_recupero.ods` (codice, argomento, NR/PR/R, decisi dal docente). Per i recuperi personalizzati da `insufficienti.ods` (una versione per gruppo di argomenti, 90 minuti) vedi [analisi_registro §4](analisi_registro.md#4-recupero-personalizzato).
 
 ## Sintesi stampabile

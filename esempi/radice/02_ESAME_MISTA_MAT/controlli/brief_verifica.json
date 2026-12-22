@@ -7,7 +7,7 @@
     "durata_minuti": 120,
     "argomenti": "eq_diff, studio_funzione, autoinduzione_energia, lab5_analisi_dati, volumi_solidi, induzione_elettromagnetica, distribuzioni_notevoli",
     "struttura": "Un problema in 4 punti e tre quesiti, senza scelte",
-    "griglia": "nessuna",
+    "griglia": "esame_mista",
     "prove_adattate": "no",
     "granularita": "alta",
     "risultati_intermedi": "no",

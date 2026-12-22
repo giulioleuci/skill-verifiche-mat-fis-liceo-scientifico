@@ -6,38 +6,38 @@ Età indicativa: 14–15 anni. Ambito: prove scritte e laboratorio. Si legge con
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento | Unità |
+| Sigla | Argomento | Minimo |
 |---|---|---|
-| numeri_n_z_q | Insiemi numerici N, Z, Q | 1.1 |
-| divisibilita | Divisibilità, MCD e mcm | 1.1 |
-| sist_numerazione | Sistemi di numerazione | 1.1 |
-| prop_percentuali | Proporzioni e percentuali | 1.2 |
-| numeri_reali | Numeri reali e approssimazioni | 1.2 |
-| insiemi | Insiemi | 1.3 |
-| logica | Logica | 1.3 |
-| relazioni | Relazioni | 1.4 |
-| monomi | Monomi | 2.1 |
-| polinomi | Polinomi | 2.2 |
-| prodotti_notevoli | Prodotti notevoli | 2.2 |
-| funzioni | Funzioni numeriche | 3.1 |
-| funzioni_composizione | Composizione e proprietà delle funzioni | 3.1 |
-| eq_lineari | Equazioni lineari | 3.2 |
-| diseq_lineari | Disequazioni lineari | 3.3 |
-| div_polinomi | Divisione tra polinomi | 4.1 |
-| scomposizione | Scomposizione dei polinomi | 4.2 |
-| frazioni_algebriche | Frazioni algebriche | 4.3 |
-| eq_fratte_letterali | Equazioni fratte e letterali | 4.4 |
-| diseq_fratte | Disequazioni fratte e sistemi | 4.5 |
-| diseq_letterali | Disequazioni letterali | 4.5 |
-| stat_descrittiva | Statistica descrittiva | 5.1 |
-| geom_fondamenti | Fondamenti di geometria euclidea | 6.1 |
-| congruenza_misura | Congruenza e misura | 6.2 |
-| triangoli | Triangoli e congruenza | 6.3 |
-| triangoli_complementi | Disuguaglianze nei triangoli e costruzioni | 6.3 |
-| perpendicolari_parallele | Rette perpendicolari e parallele | 6.4 |
-| quadrilateri | Quadrilateri | 6.5 |
-| talete_fascio | Fascio di rette parallele | 6.2 |
-| isometrie | Isometrie | 6.6 |
+| numeri_n_z_q | Insiemi numerici N, Z, Q | no |
+| divisibilita | Divisibilità, MCD e mcm | no |
+| sist_numerazione | Sistemi di numerazione | no |
+| prop_percentuali | Proporzioni e percentuali | no |
+| numeri_reali | Numeri reali e approssimazioni | no |
+| insiemi | Insiemi | no |
+| logica | Logica | no |
+| relazioni | Relazioni | no |
+| monomi | Monomi | sì |
+| polinomi | Polinomi | sì |
+| prodotti_notevoli | Prodotti notevoli | sì |
+| funzioni | Funzioni numeriche | sì |
+| funzioni_composizione | Composizione e proprietà delle funzioni | sì |
+| eq_lineari | Equazioni lineari | sì |
+| diseq_lineari | Disequazioni lineari | sì |
+| div_polinomi | Divisione tra polinomi | sì |
+| scomposizione | Scomposizione dei polinomi | sì |
+| frazioni_algebriche | Frazioni algebriche | sì |
+| eq_fratte_letterali | Equazioni fratte e letterali | sì |
+| diseq_fratte | Disequazioni fratte e sistemi | sì |
+| diseq_letterali | Disequazioni letterali | sì |
+| stat_descrittiva | Statistica descrittiva | sì |
+| geom_fondamenti | Fondamenti di geometria euclidea | sì |
+| congruenza_misura | Congruenza e misura | sì |
+| triangoli | Triangoli e congruenza | sì |
+| triangoli_complementi | Disuguaglianze nei triangoli e costruzioni | sì |
+| perpendicolari_parallele | Rette perpendicolari e parallele | sì |
+| quadrilateri | Quadrilateri | sì |
+| talete_fascio | Fascio di rette parallele | sì |
+| isometrie | Isometrie | no |
 
 ## Aspettative della classe
 
@@ -74,7 +74,7 @@ Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinom
 
 Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
 
-### Unità 1.1 · I numeri naturali e i numeri interi
+### I numeri naturali e i numeri interi
 
 **Contenuti**
 
@@ -84,7 +84,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 
 - non minimo · Applicare le leggi di monotonia per ricavare una variabile numerica in una formula
 
-### Unità 1.2 · I numeri razionali e i numeri reali
+### I numeri razionali e i numeri reali
 
 **Contenuti**
 
@@ -94,7 +94,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 
 - non minimo · Calcolare e confrontare errori assoluti e percentuali
 
-### Unità 1.3 · Gli insiemi e la logica
+### Gli insiemi e la logica
 
 **Contenuti**
 
@@ -104,9 +104,9 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 
 - non minimo · Trasformare enunciati aperti in proposizioni mediante i quantificatori
 
-### Unità 1.4 · Le relazioni
+### Le relazioni
 
-### Unità 2.1 · I monomi
+### I monomi
 
 **Contenuti**
 
@@ -121,7 +121,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Semplificare espressioni con operazioni e potenze di monomi
 - minimo · Calcolare il M.C.D. e il m.c.m. fra monomi
 
-### Unità 2.2 · I polinomi
+### I polinomi
 
 **Contenuti**
 
@@ -137,7 +137,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Applicare i prodotti notevoli
 - minimo · Utilizzare il calcolo letterale per rappresentare e risolvere problemi
 
-### Unità 3.1 · Le funzioni
+### Le funzioni
 
 **Contenuti**
 
@@ -150,7 +150,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Rappresentare una funzione e stabilire se è iniettiva, suriettiva o biunivoca
 - minimo · Disegnare il grafico di una funzione lineare, quadratica, di proporzionalità diretta e inversa
 
-### Unità 3.2 · Equazioni di primo grado numeriche intere
+### Equazioni di primo grado numeriche intere
 
 **Contenuti**
 
@@ -167,7 +167,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Risolvere equazioni intere
 - minimo · Utilizzare le equazioni per rappresentare e risolvere problemi
 
-### Unità 3.3 · Le disequazioni di primo grado numeriche intere
+### Le disequazioni di primo grado numeriche intere
 
 **Contenuti**
 
@@ -184,7 +184,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Risolvere sistemi di disequazioni
 - minimo · Utilizzare le disequazioni per rappresentare e risolvere problemi
 
-### Unità 4.1 · Divisibilità tra polinomi
+### Divisibilità tra polinomi
 
 **Contenuti**
 
@@ -198,7 +198,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Applicare la regola di Ruffini
 - minimo · Applicare il teorema del resto
 
-### Unità 4.2 · La scomposizione dei polinomi
+### La scomposizione dei polinomi
 
 **Contenuti**
 
@@ -212,7 +212,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Fattorizzare un polinomio
 - minimo · Calcolare il M.C.D. e il m.c.m. fra polinomi
 
-### Unità 4.3 · Le frazioni algebriche
+### Le frazioni algebriche
 
 **Contenuti**
 
@@ -227,7 +227,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Eseguire operazioni e potenze con le frazioni algebriche
 - minimo · Semplificare espressioni con le frazioni algebriche
 
-### Unità 4.4 · Equazioni frazionarie e letterali
+### Equazioni frazionarie e letterali
 
 **Contenuti**
 
@@ -240,7 +240,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Risolvere equazioni letterali
 - non minimo · Utilizzare le equazioni per rappresentare e risolvere problemi
 
-### Unità 4.5 · Disequazioni frazionarie e letterali
+### Disequazioni frazionarie e letterali
 
 **Contenuti**
 
@@ -255,7 +255,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Risolvere sistemi di disequazioni
 - minimo · Utilizzare le disequazioni per rappresentare e risolvere problemi
 
-### Unità 5.1 · Statistica
+### Statistica
 
 **Contenuti**
 
@@ -273,7 +273,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Calcolare gli indici di posizione centrale di una serie di dati
 - non minimo · Calcolare gli indici di variabilità di una serie di dati
 
-### Unità 6.1 · Piano euclideo
+### Piano euclideo
 
 **Contenuti**
 
@@ -288,7 +288,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Eseguire operazioni tra segmenti e angoli
 - non minimo · Eseguire costruzioni
 
-### Unità 6.2 · Dalla congruenza alla misura
+### Dalla congruenza alla misura
 
 **Contenuti**
 
@@ -303,7 +303,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Eseguire costruzioni
 - minimo · Dimostrare teoremi su segmenti e angoli
 
-### Unità 6.3 · Congruenza dei triangoli
+### Congruenza dei triangoli
 
 **Contenuti**
 
@@ -319,7 +319,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Utilizzare le proprietà dei triangoli isosceli ed equilateri
 - minimo · Dimostrare teoremi sui triangoli
 
-### Unità 6.4 · Perpendicolari e parallele
+### Perpendicolari e parallele
 
 **Contenuti**
 
@@ -334,7 +334,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Applicare i criteri di congruenza dei triangoli rettangoli
 - minimo · Dimostrare teoremi sugli angoli dei poligoni
 
-### Unità 6.5 · Quadrilateri
+### Quadrilateri
 
 **Contenuti**
 
@@ -352,7 +352,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Dimostrare teoremi sui trapezi e utilizzare le proprietà del trapezio isoscele
 - non minimo · Dimostrare e applicare (*) il teorema del fascio di rette parallele
 
-### Unità 6.6 · Isometrie
+### Isometrie
 
 **Contenuti**
 

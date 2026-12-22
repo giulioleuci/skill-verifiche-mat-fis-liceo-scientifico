@@ -4,18 +4,18 @@
 
 
  1
-        Problema. Un circuito è formato da un generatore ideale di f.e.m.                          𝑡=0
-                                                                                                                𝑅
+        Problema. Un circuito è formato da un generatore ideale di f.e.m.                           𝑡=0
+                                                                                                                    𝑅
         𝜀 = 12,0 V, da un resistore di resistenza 𝑅 = 40 Ω e da un induttore
         di induttanza nominale 𝐿 = 0,80 H (tolleranza 10%), collegati in
         serie come in figura. L’interruttore è chiuso all’istante 𝑡 = 0, con
-                                                                             𝜀                                              𝐿
+                                                                             𝜀                                                   𝐿
         corrente nulla. Si trascura la resistenza dell’induttore.
 
-                                                                                                                                     𝜀
-        a) Scrivi l’equazione differenziale per 𝑖(𝑡) ricavata con la legge delle maglie e verifica che la funzione 𝑖(𝑡) =              1 − 𝑒 −𝑡/𝜏 ,
-                                                                                                                                                 
-                                                                                                                                     𝑅
+                                                                                                                                      𝜀
+        a) Scrivi l’equazione differenziale per 𝑖(𝑡) ricavata con la legge delle maglie e verifica che la funzione 𝑖(𝑡) =               1 − 𝑒 −𝑡/𝜏 ,
+                                                                                                                                                  
+                                                                                                                                      𝑅
             con 𝜏 = 𝐿/𝑅, la soddisfa con 𝑖(0) = 0. Calcola 𝜏.
         b) Studia 𝑖(𝑡) per 𝑡 ≥ 0 (limite per 𝑡 → +∞, monotonia, concavità) e disegna il grafico, indicando il valore di 𝑖 all’istante
            𝑡 = 𝜏.
@@ -23,8 +23,8 @@
            immagazzinata nell’induttore all’istante 𝑡 = 2𝜏 e commenta il bilancio.
         d) In laboratorio la corrente è misurata a diversi istanti, con 𝐼∞ = 300 mA a regime:
 
-            𝑡 (ms)     5        10    15    20     30     40     50
-            𝑖 (mA)    64       113   152   179    232    258    272
+            𝑡 (ms)     5        10      15    20    30        40    50
+            𝑖 (mA)    64       113     152   179   232       258   272
             Linearizza la legge 𝑖(𝑡) con un logaritmo, rappresenta i dati linearizzati e determina 𝜏 con la retta di regressione; ricava
             𝐿 e confrontala con il valore nominale e la sua tolleranza.
                            1
@@ -47,5 +47,13 @@
 
 
 
-Cognome e Nome:                                                                      Classe:                             Data:
+Cognome e Nome:                                                                      Classe:                                  Data:
+
+ Indicatori                              N    Q    S     D     B    O      Voto
+ Analizzare                                                                                      Legenda giudizi:
+                                                                                                 N: Non sufficiente     D: Discreto
+ Sviluppare
+                                                                                                 Q: Quasi sufficiente   B: Buono
+ Interpretare e rappresentare i dati                                                             S: Sufficiente         O: Ottimo
+ Argomentare
 

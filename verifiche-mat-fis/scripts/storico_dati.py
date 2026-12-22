@@ -124,7 +124,8 @@ def tabella(c, v):
     mappa = json.loads(deriv.read_text(encoding="utf-8")) if deriv.is_file() else {}
     if not base:
         raise ValueError(f"{v}: versione senza base: nessuna derivazione")
-    orig = {e["ID evidenza"]: e for e in registro_evidenze.read(cartelle.percorso(c, "registro", base))}
+    bc, bv = progetto.dove(c, base)
+    orig = {e["ID evidenza"]: e for e in registro_evidenze.read(cartelle.percorso(bc, "registro", bv))}
     righe = ["| Obiettivo | Punto originale | Punto derivato |", "|---|---|---|"]
     for e in registro_evidenze.read(cartelle.percorso(c, "registro", v)):
         fonti = mappa.get(e["ID evidenza"]) or ([e["ID evidenza"]] if e["ID evidenza"] in orig else [])

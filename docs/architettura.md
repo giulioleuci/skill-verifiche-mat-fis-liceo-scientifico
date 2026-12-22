@@ -29,7 +29,7 @@ verifiche-mat-fis/                          sorgente unico della skill
   SKILL.md
   requirements.txt                          odfpy, openpyxl, opencv-python-headless, numpy, sympy
   references/                               guide operative (sezione 3)
-    schede/                                 argomenti per materia e anno: matematica_classe1-5.md, fisica_classe1-5.md
+    schede/                                 argomenti per materia e anno: matematica_classe1-5.md, fisica_classe1-5.md, laboratorio_classe1-5.md
   assets/                                   template e frammenti (sezione 5)
   scripts/                                  utility Python e test (sezione 4)
 esempi/                                     flussi di esempio (sezione 7)
@@ -43,7 +43,7 @@ esempi/                                     flussi di esempio (sezione 7)
 | `registro_evidenze.md`, `soluzione.md`, `correttore.md` | Evidenze e ODS, passaggi strutturati, composizione e consegna. |
 | `criteri_disciplinari.md` | Confini degli indicatori, criteri comuni per classi 1–5, livelli cognitivi 1/2/3 e accesso A, pesi orientativi, difficoltà del calcolo per anno, fisica, laboratorio. |
 | `griglia_valutazione.md` | Griglia ordinaria ANA/SVI/ARG/COM con cinque livelli e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista. |
-| `schede/` | Argomenti predefiniti per materia e anno, con sigla stabile, e programma completo (contenuti e abilità, minimi e non minimi). L'elenco è una proposta, non attesta il programma svolto. |
+| `schede/` | Quindici schede (matematica, fisica, laboratorio di fisica; classi 1–5): argomenti predefiniti per materia e anno, con sigla stabile, e programma completo (contenuti e abilità, minimi e non minimi). L'elenco è una proposta, non attesta il programma svolto. |
 | `supporti_prova.md` | Costanti, formule, formulari e mappe ammessi nelle prove; proposta numerata e conferma esplicita. |
 | `progetto.md` | `progetto.json`, versioni, approvazioni a impronta, stato, confronto fra registri, matrice di copertura. |
 | `cartelle.md` | Schema unico dei percorsi `NN_NOME`, radice, tabelle comando → cartella, privacy e uso dell'IA a scuola. |
@@ -69,7 +69,7 @@ Gli script prendono sempre la cartella `NN_NOME` (e l'ID versione) e ricavano i 
 | Registro e correttore | `registro_evidenze.py`, `correttore.py`, `compila.py`, `rette.py` |
 | Calcoli | `calcoli.py`, `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py` |
 | Quiz | `quiz.py`, `omr.py`, `domande_foglio.py`, `banca.py` |
-| Correzione e statistiche | `conversione_voto.py`, `fascicolo.py`, `importa.py`, `statistiche.py` |
+| Correzione e statistiche | `conversione_voto.py`, `fascicolo.py`, `importa.py`, `statistiche.py`, `grafici.py` |
 | Registro online | `registro_online.py` |
 | Test | `test_progetto.py`, `test_livelli.py`, `test_quiz.py`, `test_correzione.py`, `test_statistiche.py`, `test_registro_online.py`, `test_calcoli.py` |
 
@@ -77,7 +77,7 @@ Gli script prendono sempre la cartella `NN_NOME` (e l'ID versione) e ricavano i 
 
 | File | Uso |
 |---|---|
-| `modello_verifica.tex` | Prova per lo studente: monocromatica, senza soluzioni, versione o titolo. Macro `\supportiprova`, `\grigliacompetenze`, `\grigliarecupero` e `\linearecupero`, `\um`. |
+| `modello_verifica.tex` | Prova per lo studente: monocromatica, senza soluzioni, versione o titolo. Macro `\supportiprova`, `\grigliacompetenze` (ANA/SVI/ARG/COM), `\grigliaesamematematica` (ANA/IND/SVI/ARG), `\grigliaesamefisica` (ANA/SVI/DAT/ARG), `\grigliaesamemista` (ANA/SVI/DAT/ARG con rappresentazione dei dati), `\griglialaboratorio` (DOC/ANL/RAP/ARG/COM), tutte su `\grigliaindicatori`, `\grigliarecupero` e `\linearecupero`, `\um`. |
 | `correttore_template.tex` | Correttore del docente: a colori per indicatore, riquadri delle evidenze, riepiloghi per esercizio, indicatore e argomento, macro `\evidenza`, `\livelli`, `\tabpunti`, `\tabpuntiesame`. |
 | `svolgimento_studenti_template.tex` | Risoluzione per gli studenti, solo su richiesta esplicita, senza note docente né metadati valutativi. |
 | `scheda_alunno_template.tex` | Scheda di feedback di una pagina A4, senza punteggi né voti (✓ verde e ✗ rosso ammessi solo qui). |
@@ -102,7 +102,7 @@ Nella radice ci sono solo cartelle `NN_NOME` e cartelle che iniziano con `_`. `c
 
 ### Percorso delle prove (`tipo: prova`)
 
-Copre verifiche, versioni, assenti, adattate, recuperi, laboratorio e griglie d'esame. Ogni file porta il suffisso `_<V>` dell'ID versione.
+Una cartella per giorno di somministrazione e per tipo (assenti, adattate, ridotte non sottoinsieme e recuperi in cartelle a parte). Copre verifiche, versioni, assenti, adattate, recuperi, laboratorio e griglie d'esame. Ogni file porta il suffisso `_<V>` dell'ID versione.
 
 | Cartella | Contenuto | Privacy |
 |---|---|---|

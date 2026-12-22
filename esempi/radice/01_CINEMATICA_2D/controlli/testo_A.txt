@@ -6,7 +6,7 @@
  1
         Una pallina è lanciata dal bordo di un terrazzo con velocità di modulo
         14 m/s, inclinata di 35◦ sopra l’orizzontale, su un terreno piano (figura). Si
-        trascura la resistenza dell’aria.                                                                                  35◦
+        trascura la resistenza dell’aria.                                                                                       35◦
 
 
                                                                                                 8,0 m
@@ -26,7 +26,7 @@
  3
         Un nuotatore attraversa un canale largo 60 m, dove l’acqua scorre parallela
         alle rive con velocità di modulo 0,80 m/s (figura). Rispetto all’acqua può
-        nuotare con velocità di modulo 1,5 m/s.                                                                corrente   60 m
+        nuotare con velocità di modulo 1,5 m/s.                                                                  corrente     60 m
 
 
 
@@ -42,5 +42,13 @@
 
 Accelerazione di gravità: 𝑔 = 9,81 m/s2 .
 
-Cognome e Nome:                                                                      Classe:                              Data:
+Cognome e Nome:                                                                      Classe:                                  Data:
+
+ Indicatori        N     Q     S    D     B    O       Voto
+ Analizzare                                                                                      Legenda giudizi:
+                                                                                                 N: Non sufficiente     D: Discreto
+ Sviluppare
+                                                                                                 Q: Quasi sufficiente   B: Buono
+ Argomentare                                                                                     S: Sufficiente         O: Ottimo
+ Comunicare
 

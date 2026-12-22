@@ -44,7 +44,7 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 **Scopo.** Prepara una verifica scritta di matematica, fisica, laboratorio o una prova mista (classi 1ª–5ª) e genera il PDF dopo la tua conferma.
 
-**Che cosa chiede.** Materia, anno, argomenti da verificare o escludere, programma svolto, durata effettiva, livello della classe, struttura e tipo di punti, strumenti, griglia in calce (competenze, recupero o nessuna), supporti (costanti e formule, uno per uno, in elenco numerato), eventuali risultati intermedi forniti per i punti dipendenti, bisogno di prove adattate o versioni. Non chiede dati identificativi degli studenti.
+**Che cosa chiede.** Materia, anno, argomenti da verificare o escludere, programma svolto, durata effettiva, livello della classe, struttura e tipo di punti, strumenti, griglia in calce (competenze, esame di matematica, esame di fisica, esame misto, laboratorio, recupero o nessuna), supporti (costanti e formule, uno per uno, in elenco numerato), eventuali risultati intermedi forniti per i punti dipendenti, bisogno di prove adattate o versioni. Non chiede dati identificativi degli studenti.
 
 **Che cosa fa.**
 1. Propone una scaletta con ID stabili per argomento, livelli `1/2/3` di esercizi e punti (distribuzione per classe in [valutazione.md §3](valutazione.md#3-livelli-cognitivi)), tempi e supporti.
@@ -69,6 +69,8 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 - **Assenti**. Presumi già nota la soluzione. Cambia decisioni, dati, incognite, figura e dipendenze. Confronta le due soluzioni per obiettivo e [ristima i tempi](../verifiche-mat-fis/references/generatore.md#stima-dei-tempi). Anche per adattamenti.
 - **Ridotta** (meno tempo) e **adattate** (BES inclusi DSA, esigenze combinate): derivano dalla versione di base approvato; si eliminano pochi sottopunti ripetitivi o si riduce il carico accessorio, mantenendo copertura, livelli e profondità. Formulario e mappa, OpenDyslexic e durata sono chiesti esplicitamente. La scaletta adattata richiede un'**approvazione distinta**, dopo quella delle versioni di base.
 
+**Cartelle.** A/B e ridotte sottoinsieme restano nella cartella della prova. Assenti, adattate (tutte insieme), ridotte non sottoinsieme (`--non-sottoinsieme`) e recuperi vanno in una nuova cartella `NN_NOME`, agganciata alla prova con `--base NN_ORIGINE/ID` ([cartelle §1](../verifiche-mat-fis/references/cartelle.md#1-regola)).
+
 **Output.** File con suffisso `_<V>` in `scalette/` e `prove/`; ID versione neutri (nessun riferimento a diagnosi o alunno); corrispondenza dei punti con la versione di base conservata nel progetto.
 
 **Guida.** [generatore.md §5 e §7](../verifiche-mat-fis/references/generatore.md).
@@ -79,7 +81,7 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 **Che cosa fa.** Seleziona con te i nuclei e isola i passaggi che rendono osservabili le lacune. Usa la macro `\grigliarecupero` con una `\linearecupero` per argomento. I livelli cognitivi 1/2/3 non valgono per il recupero. Per i recuperi personalizzati per alunno vedi [`recupero-personalizzato`](#recupero-personalizzato).
 
-**Output.** `scalette/`, `prove/prova_REC.*`.
+**Output.** `scalette/`, `prove/prova_REC.*`, in una nuova cartella `NN_NOME` distinta da quella della prova.
 
 **Guida.** [generatore.md §6](../verifiche-mat-fis/references/generatore.md).
 

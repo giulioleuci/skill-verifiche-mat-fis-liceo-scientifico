@@ -5,8 +5,8 @@ Tre prove complete, generate dagli script reali della skill con dati fittizi. No
 | Cartella (`radice/`) | Prova | Cosa mostra |
 |---|---|---|
 | `01_CINEMATICA_2D` | Fisica, 3ª, livello medio, 100 minuti: lancio da un terrazzo, moto circolare uniforme, nuotatore in un canale | Prova ordinaria con tre esercizi e figure nella consegna, supporto `g`, registro a quattro indicatori (ANA, SVI, ARG, COM), correttore con alternative verificate, dipendenze ed errori tipici |
-| `02_ESAME_MISTA_MAT` | Matematica e fisica, 5ª, livello alto, 120 minuti, ispirata alla seconda prova dell'esame di Stato: un esercizio con quattro punti (circuito RL con dati misurati) e tre esercizi a domanda singola (volume di rotazione, f.e.m. indotta, distribuzione binomiale), senza scelte | Griglia d'esame mista (ANA, SVI, DAT, ARG su 1000, nessun COM), derivate e integrali anche in fisica su richiesta del docente, grafici e tabelle generati dai calcoli |
-| `03_LABORATORIO_PENDOLO` | Laboratorio di fisica, 1ª, livello medio, 100 minuti: pendolo semplice, relazione su dati misurati dagli studenti | Griglia di laboratorio (DOC, ANL, RAP, ARG, COM), dati sintetici con `calc_lab`, correttore con legenda e riquadri a cinque voci |
+| `02_ESAME_MISTA_MAT` | Matematica e fisica, 5ª, livello alto, 120 minuti, ispirata alla seconda prova dell'esame di Stato: un esercizio con quattro punti (circuito RL con dati misurati) e tre esercizi a domanda singola (volume di rotazione, f.e.m. indotta, distribuzione binomiale), senza scelte | Griglia d'esame mista (ANA, SVI, DAT, ARG su 1000, nessun COM) stampata in calce con `\grigliaesamemista`, derivate e integrali anche in fisica su richiesta del docente, grafici e tabelle generati dai calcoli |
+| `03_LABORATORIO_PENDOLO` | Laboratorio di fisica, 1ª, livello medio, 100 minuti: pendolo semplice, relazione su dati misurati dagli studenti | Griglia di laboratorio (DOC, ANL, RAP, ARG, COM) stampata in calce con `\griglialaboratorio`, dati sintetici con `calc_lab`, correttore con legenda e riquadri a cinque voci |
 
 ## Contenuto di ogni cartella
 

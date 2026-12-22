@@ -7,7 +7,7 @@
     "durata_minuti": 100,
     "argomenti": "lab1_pendolo_g, lab1_misure_ripetute, lab1_misure_indirette, lab1_tabelle_grafici, lab1_compatibilita",
     "struttura": "Due esercizi di laboratorio: misure ripetute di T10 e retta T^2-L",
-    "griglia": "nessuna",
+    "griglia": "laboratorio",
     "prove_adattate": "no",
     "granularita": "alta",
     "risultati_intermedi": "no",

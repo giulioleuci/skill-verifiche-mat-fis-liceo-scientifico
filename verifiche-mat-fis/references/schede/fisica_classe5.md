@@ -1,45 +1,33 @@
 # Fisica: classe 5
 
-Età indicativa: 18–19 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri. Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri.
+Età indicativa: 18–19 anni. Ambito: prove scritte (il laboratorio ha la sua scheda). Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento | Unità |
+| Sigla | Argomento | Minimo |
 |---|---|---|
-| induzione_elettromagnetica | Induzione elettromagnetica | 5.1 |
-| autoinduzione_energia | Autoinduzione ed energia magnetica | 5.1 |
-| corrente_alternata | Corrente alternata e trasformatore | 5.2 |
-| circuiti_rlc_lc | Circuiti RLC e LC | 5.2 |
-| maxwell_onde_em | Equazioni di Maxwell e onde elettromagnetiche | 5.3 |
-| spettro_em | Spettro elettromagnetico | 5.3 |
-| relativita_tempo_spazio | Relatività del tempo e dello spazio | 6.1 |
-| doppler_relativistico | Effetto Doppler relativistico | 6.1 |
-| spaziotempo_velocita | Spazio-tempo e composizione delle velocità | 6.2 |
-| dinamica_relativistica | Dinamica relativistica | 6.2 |
-| corpo_nero_fotoni | Corpo nero e fotoni | 7.1 |
-| modelli_atomici_bohr | Modelli atomici e modello di Bohr | 7.1 |
-| esperimenti_atomici | Esperimenti di Millikan e Franck-Hertz | 7.1 |
-| indeterminazione_sovrapposizione | Indeterminazione e sovrapposizione | 7.1 |
-| dualismo_onda_corpuscolo | Dualismo onda-corpuscolo | 7.1 |
-| atomo_quantistico_laser | Atomo quantistico e laser | 7.1 |
-| decadimento_fissione_fusione | Decadimento, fissione e fusione | 8.1 |
-| nuclei_radioattivita | Nuclei, radioattività e dosimetria | 8.1 |
-| stato_solido_particelle | Stato solido, particelle e unificazione | 8.2 |
-| relativita_generale_cosmo | Relatività generale e cosmologia | 8.2 |
-
-### Laboratorio
-
-| Sigla | Argomento | Unità |
-|---|---|---|
-| lab5_analisi_dati | Analisi dei dati, incertezze e grafici | LAB |
-| lab5_compatibilita_modello | Confronto modello teorico-dati e discussione delle discrepanze | LAB |
-| lab5_relazione | Relazione scientifica: documentazione, analisi, conclusioni | LAB |
-| lab5_induzione | Osservazioni sul fenomeno dell'induzione elettromagnetica | LAB |
-| lab5_elettroni_qual | Determinazione qualitativa delle caratteristiche degli elettroni | LAB |
-| lab5_righe_spettrali | Verifica delle leggi sulle righe spettrali | LAB |
-| lab5_carica_massa | Misura del rapporto carica/massa dell'elettrone | LAB |
+| induzione_elettromagnetica | Induzione elettromagnetica | sì |
+| autoinduzione_energia | Autoinduzione ed energia magnetica | sì |
+| corrente_alternata | Corrente alternata e trasformatore | sì |
+| circuiti_rlc_lc | Circuiti RLC e LC | sì |
+| maxwell_onde_em | Equazioni di Maxwell e onde elettromagnetiche | sì |
+| spettro_em | Spettro elettromagnetico | sì |
+| relativita_tempo_spazio | Relatività del tempo e dello spazio | sì |
+| doppler_relativistico | Effetto Doppler relativistico | sì |
+| spaziotempo_velocita | Spazio-tempo e composizione delle velocità | sì |
+| dinamica_relativistica | Dinamica relativistica | sì |
+| corpo_nero_fotoni | Corpo nero e fotoni | sì |
+| modelli_atomici_bohr | Modelli atomici e modello di Bohr | sì |
+| esperimenti_atomici | Esperimenti di Millikan e Franck-Hertz | sì |
+| indeterminazione_sovrapposizione | Indeterminazione e sovrapposizione | sì |
+| dualismo_onda_corpuscolo | Dualismo onda-corpuscolo | sì |
+| atomo_quantistico_laser | Atomo quantistico e laser | sì |
+| decadimento_fissione_fusione | Decadimento, fissione e fusione | sì |
+| nuclei_radioattivita | Nuclei, radioattività e dosimetria | sì |
+| stato_solido_particelle | Stato solido, particelle e unificazione | no |
+| relativita_generale_cosmo | Relatività generale e cosmologia | no |
 
 ## Aspettative della classe
 
@@ -66,7 +54,7 @@ Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scal
 
 Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
 
-### Unità 5.1 · L’induzione elettromagnetica
+### L’induzione elettromagnetica
 
 **Contenuti**
 
@@ -90,7 +78,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Risolvere esercizi e problemi di applicazione delle formule studiate inclusi quelli che richiedono il calcolo delle forze su conduttori in moto in un campo magnetico
 - non minimo · Essere in grado di esaminare una situazione fisica che veda coinvolto il fenomeno dell’induzione elettromagnetica
 
-### Unità 5.2 · La corrente alternata
+### La corrente alternata
 
 **Contenuti**
 
@@ -109,7 +97,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Utilizzare le relazioni matematiche individuate per risolvere i problemi relativi a ogni singola situazione descritta.
 - non minimo · Sapere descrivere il funzionamento dell'alternatore e del trasformatore, calcolandone anche le principali grandezze associate.
 
-### Unità 5.3 · Le onde elettromagnetiche
+### Le onde elettromagnetiche
 
 **Contenuti**
 
@@ -135,7 +123,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Discutere il concetto di corrente di spostamento e il suo ruolo nel quadro complessivo delle equazioni di Maxwell.
 - non minimo · Descrivere e illustrare gli effetti e le principali applicazioni delle onde elettromagnetiche in funzione della lunghezza d'onda e della frequenza.
 
-### Unità 6.1 · La relatività del tempo e dello spazio
+### La relatività del tempo e dello spazio
 
 **Contenuti**
 
@@ -156,7 +144,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Conoscere e utilizzare le trasformazioni di Lorentz.
 - non minimo · Saper riconoscere il ruolo della relatività in situazioni sperimentali e nelle applicazioni tecnologiche
 
-### Unità 6.2 · La relatività ristretta
+### La relatività ristretta
 
 **Contenuti**
 
@@ -179,7 +167,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Conoscere il quadrivettore energia-quantità di moto e la sua conservazione.
 - non minimo · Discutere situazioni in cui la massa totale di un sistema non si conserva.
 
-### Unità 7.1 · La crisi della fisica classica / La fisica quantistica
+### La crisi della fisica classica / La fisica quantistica
 
 **Contenuti**
 
@@ -224,7 +212,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Descrivere il laser
 - non minimo · Saper riconoscere il ruolo della fisica quantistica in situazioni reali e in applicazioni tecnologiche
 
-### Unità 8.1 · La fisica nucleare
+### La fisica nucleare
 
 **Contenuti**
 
@@ -248,7 +236,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Discutere rischi e benefici della produzione di energia nucleare.
 - non minimo · Comprendere le principali grandezze dosimetriche.
 
-### Unità 8.2 · Le frontiere della ricerca
+### Le frontiere della ricerca
 
 **Contenuti**
 
@@ -283,21 +271,3 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Sapere esporre le principali unificazioni nella storia della fisica.
 - non minimo · Comprendere come le similitudini tra i valori delle costanti di accoppiamento possano portare a una possibile unificazione elettroforte.
 - non minimo · Conoscere le grandezze di Planck
-
-### Unità LAB · Laboratorio
-
-**Contenuti**
-
-- non minimo · osservazioni sul fenomeno dell’induzione elettromagnetica
-- non minimo · determinazione qualitativa delle caratteristiche degli elettroni
-- non minimo · verifica delle leggi sulle righe spettrali
-- non minimo · misura del rapporto carica/massa dell’elettrone
-
-**Abilità**
-
-- non minimo · Utilizzare i principali strumenti di misura
-- non minimo · Misurare le principali grandezze fisiche con la loro incertezza
-- non minimo · Documentare il montaggio dell’apparato sperimentale e la fase di acquisizione delle misure
-- non minimo · Effettuare misure indirette propagando correttamente gli errori
-- non minimo · Utilizzare grafici e tabelle per rappresentare misure e analisi
-- non minimo · Scrivere una relazione scientificamente adeguata

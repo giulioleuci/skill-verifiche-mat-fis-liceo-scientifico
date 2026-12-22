@@ -72,6 +72,8 @@ Per percentuali decimali le fasce contigue sono [0,40), [40,59), [59,69), [69,87
 
 ## Griglie dell'esame di Stato (solo su richiesta esplicita)
 
+Tabella in calce alla prova dello studente: `\grigliaesamematematica` (Comprendere, Individuare, Sviluppare, Argomentare) o `\grigliaesamefisica` (Analizzare, Sviluppare, Interpretare i dati, Argomentare), `\grigliaesamemista` (come la fisica, con «Interpretare e rappresentare i dati»); per il laboratorio `\griglialaboratorio` (Documentare, Analizzare i dati, Rappresentare, Argomentare, Comunicare). Stessa scala N/Q/S/D/B/O della griglia ordinaria `\grigliacompetenze`.
+
 Usale unicamente se il docente le chiede (prova modellata sulla seconda prova); altrimenti vale la griglia ordinaria. Fonte: quadri di riferimento ministeriali (liceo scientifico, LI02/LI15). Gli indicatori ministeriali valgono 5/6/5/4 su 20: qui sono riportati su 1000 (×50) e **i massimi per indicatore sono fissi**, quindi la proporzione ministeriale è identica. `registro_evidenze.py` con `--griglia matematica|fisica|mista` impone la somma esatta per indicatore. COM non esiste in queste griglie e non è ammessa; ogni evidenza ha un solo indicatore. Pesi, livelli cognitivi e numero di evidenze (1–50, somma 1000) restano quelli del correttore; si distribuiscono i punti solo dentro ciascun indicatore. Per i livelli di prestazione si usano le cinque fasce della griglia ordinaria; il quadro ministeriale non ne ha.
 
 ### Matematica

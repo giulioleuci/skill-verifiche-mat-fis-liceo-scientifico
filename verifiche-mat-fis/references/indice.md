@@ -6,16 +6,16 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 
 | Comando | Sezioni | Token |
 |---|---|---|
-| `nuova-verifica` | generatore.md#1-contesto-e-parametri, criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti, supporti_prova.md, generatore.md#3-generazione, latex.md#compilazione | 5131 |
-| `versioni` | generatore.md#5-versioni-parallele, adattate.md#prove-adattate | 1366 |
-| `recupero` | generatore.md#6-recupero | 408 |
+| `nuova-verifica` | generatore.md#1-contesto-e-parametri, criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti, supporti_prova.md, generatore.md#3-generazione, latex.md#compilazione | 5149 |
+| `versioni` | generatore.md#5-versioni-parallele, adattate.md#prove-adattate | 1495 |
+| `recupero` | generatore.md#6-recupero | 423 |
 | `prepara-registro` | registro_evidenze.md, registro_ods.md | 4807 |
 | `genera-correttore` | correttore.md, soluzione.md | 1896 |
 | `rivedi-prova` | generatore.md#4-revisioni | 152 |
 | `preferenze` | progetto.md#preferenze | 311 |
-| `stato`, `confronta`, `copertura` | progetto.md | 3295 |
+| `stato`, `confronta`, `copertura` | progetto.md | 3364 |
 | `verifica-calcoli`, `risultati-correttore` | calcoli.md | 1563 |
-| `cartelle` | cartelle.md#1-regola | 467 |
+| `cartelle` | cartelle.md#1-regola | 818 |
 | `quiz-domande` | quiz_domande.md#1-intervista | 472 |
 | `quiz` | quiz.md#1-domande | 321 |
 | `correggi-quiz` | quiz_esiti.md, quiz_scansioni.md | 1963 |
@@ -33,21 +33,21 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 
 | File | Token |
 |---|---|
-| adattate.md | 794 |
+| adattate.md | 843 |
 | analisi_registro.md | 1657 |
 | calcoli.md | 1563 |
-| cartelle.md | 3395 |
+| cartelle.md | 3798 |
 | correttore.md | 1225 |
 | criteri_disciplinari.md | 3155 |
-| criteri_fisica.md | 971 |
+| criteri_fisica.md | 982 |
 | criteri_livelli.md | 2146 |
 | feedback_elaborati.md | 2068 |
 | figure.md | 1698 |
-| generatore.md | 3568 |
+| generatore.md | 3682 |
 | glossario.md | 623 |
-| griglia_valutazione.md | 3381 |
+| griglia_valutazione.md | 3513 |
 | latex.md | 1278 |
-| progetto.md | 3295 |
+| progetto.md | 3364 |
 | quiz.md | 2184 |
 | quiz_domande.md | 1850 |
 | quiz_esiti.md | 864 |

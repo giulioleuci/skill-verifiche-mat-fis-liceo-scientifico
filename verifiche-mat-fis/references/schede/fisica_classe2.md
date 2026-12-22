@@ -1,41 +1,25 @@
 # Fisica: classe 2
 
-Età indicativa: 15–16 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri. Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri.
+Età indicativa: 15–16 anni. Ambito: prove scritte (il laboratorio ha la sua scheda). Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento | Unità |
+| Sigla | Argomento | Minimo |
 |---|---|---|
-| cinematica_mru | Moto rettilineo uniforme | 5.1 |
-| cinematica_mrua | Moto uniformemente accelerato | 5.1 |
-| moto_piano_proiettile | Moto nel piano e moto del proiettile | 5.2 |
-| moto_circolare_uniforme | Moto circolare uniforme | 5.2 |
-| moto_armonico | Moto armonico | 5.2 |
-| leggi_dinamica | Leggi della dinamica | 6.1 |
-| applicazioni_dinamica | Applicazioni della dinamica | 6.1 |
-| lavoro_energia_potenza | Lavoro, energia e potenza | 6.2 |
-| conservazione_energia | Conservazione dell'energia | 6.2 |
-| temperatura_calore | Temperatura e calore | 7.1 |
-| dilatazione_propagazione | Dilatazione e propagazione del calore | 7.1 |
-| cambiamenti_stato | Cambiamenti di stato | 7.2 |
-
-### Laboratorio
-
-| Sigla | Argomento | Unità |
-|---|---|---|
-| lab2_grafici_andamenti | Grafici dei dati sperimentali, andamenti e linearizzazione | LAB |
-| lab2_propagazione_incertezze | Propagazione delle incertezze nelle misure indirette | LAB |
-| lab2_compatibilita_modello | Confronto modello teorico-dati, errori sistematici e casuali | LAB |
-| lab2_relazione | Relazione scientifica: documentazione, analisi, conclusioni | LAB |
-| lab2_rotaia_moti | Studio dei moti con la rotaia a cuscino d'aria | LAB |
-| lab2_secondo_principio | Verifica del secondo principio della dinamica con la rotaia a cuscino d'aria | LAB |
-| lab2_cons_energia | Verifica della conservazione dell'energia meccanica con la rotaia a cuscino d'aria | LAB |
-| lab2_termoscopio | Taratura di un termoscopio | LAB |
-| lab2_dilatazione | Verifica della dilatazione termica lineare | LAB |
-| lab2_calore_specifico | Determinazione del calore specifico di alcuni solidi | LAB |
-| lab2_passaggi_stato | Andamento della temperatura nei passaggi di stato | LAB |
+| cinematica_mru | Moto rettilineo uniforme | sì |
+| cinematica_mrua | Moto uniformemente accelerato | sì |
+| moto_piano_proiettile | Moto nel piano e moto del proiettile | sì |
+| moto_circolare_uniforme | Moto circolare uniforme | sì |
+| moto_armonico | Moto armonico | sì |
+| leggi_dinamica | Leggi della dinamica | sì |
+| applicazioni_dinamica | Applicazioni della dinamica | sì |
+| lavoro_energia_potenza | Lavoro, energia e potenza | sì |
+| conservazione_energia | Conservazione dell'energia | sì |
+| temperatura_calore | Temperatura e calore | sì |
+| dilatazione_propagazione | Dilatazione e propagazione del calore | sì |
+| cambiamenti_stato | Cambiamenti di stato | no |
 
 ## Aspettative della classe
 
@@ -61,7 +45,7 @@ Mantiene la raccolta esplicita e le convenzioni della prima. Distingue la scelta
 
 Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
 
-### Unità 5.1 · La descrizione del moto
+### La descrizione del moto
 
 **Contenuti**
 
@@ -80,7 +64,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Utilizzare il diagramma orario di un moto per dedurne velocità medie ed istantanee e il grafico velocità-tempo per dedurne accelerazioni medie ed istantanee
 - minimo · Applicare le equazioni del moto rettilineo uniforme e del moto rettilineo uniformemente accelerato
 
-### Unità 5.2 · Moti in due dimensioni
+### Moti in due dimensioni
 
 **Contenuti**
 
@@ -96,7 +80,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Applicare le leggi sulla scomposizione di spostamenti e velocità
 - non minimo · Applicare le leggi del moto circolare uniforme (*) e del moto armonico
 
-### Unità 6.1 · Le leggi della dinamica
+### Le leggi della dinamica
 
 **Contenuti**
 
@@ -112,7 +96,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Applicare le leggi del moto circolare uniforme (*) e del moto armonico
 - non minimo · Determinare il periodo di un moto armonico, nota la forza elastica che lo causa
 
-### Unità 6.2 · Lavoro ed energia
+### Lavoro ed energia
 
 **Contenuti**
 
@@ -130,7 +114,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Determinare la potenza sviluppata da una forza
 - minimo · Applicare a casi particolari il teorema dell’energia cinetica, il principio di conservazione dell’energia meccanica e il teorema lavoro-energia
 
-### Unità 7.1 · Temperatura e calore
+### Temperatura e calore
 
 **Contenuti**
 
@@ -147,7 +131,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Convertire in Joule una quantità di calore espressa in calorie e viceversa
 - minimo · Utilizzare le leggi degli scambi termici per determinare la temperatura di equilibrio o il calore specifico di una sostanza
 
-### Unità 7.2 · Gli stati della materia e i cambiamenti di stato
+### Gli stati della materia e i cambiamenti di stato
 
 **Contenuti**
 
@@ -160,24 +144,3 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 **Abilità**
 
 - non minimo · Applicare le leggi che descrivono gli scambi di calore durante i cambiamenti di stato
-
-### Unità LAB · Laboratorio
-
-**Contenuti**
-
-- non minimo · studio dei moti con la rotaia a cuscino d’aria
-- non minimo · verifica del secondo principio della dinamica con la rotaia a cuscino d’aria
-- non minimo · verifica del principio di conservazione dell’energia meccanica con la rotaia a cuscino d’aria
-- non minimo · taratura di un termoscopio
-- non minimo · verifica della dilatazione termica lineare
-- non minimo · determinazione del calore specifico di alcuni solidi
-- non minimo · andamento della temperatura nei passaggi di stato
-
-**Abilità**
-
-- non minimo · Utilizzare i principali strumenti di misura
-- non minimo · Misurare le principali grandezze fisiche con la loro incertezza
-- non minimo · Documentare il montaggio dell’apparato sperimentale e la fase di acquisizione delle misure
-- non minimo · Effettuare misure indirette propagando correttamente gli errori
-- non minimo · Utilizzare grafici e tabelle per rappresentare misure e analisi
-- non minimo · Scrivere una relazione scientificamente adeguata

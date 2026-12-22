@@ -1,55 +1,34 @@
 # Fisica: classe 4
 
-Età indicativa: 17–18 anni. Ambito: prove scritte e laboratorio. Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri. Per il laboratorio di fisica applica la griglia autonoma a cinque voci dei criteri.
+Età indicativa: 17–18 anni. Ambito: prove scritte (il laboratorio ha la sua scheda). Si legge con i [criteri disciplinari](../criteri_disciplinari.md), validi sia per progettare la prova sia per il correttore; la difficoltà del calcolo per anno è nella tabella unica dei criteri.
 
 ## Argomenti predefiniti
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento | Unità |
+| Sigla | Argomento | Minimo |
 |---|---|---|
-| onde_interferenza | Onde e interferenza | 3.1 |
-| doppler_stazionarie | Effetto Doppler e onde stazionarie | 3.1 |
-| luce_interferenza_diffrazione | Natura, interferenza e diffrazione della luce | 3.2 |
-| luce_approfondimenti | Energia della luce e doppia riflessione | 3.2 |
-| carica_coulomb | Carica elettrica e legge di Coulomb | 4.1 |
-| polarizzazione_isolanti | Polarizzazione degli isolanti | 4.1 |
-| campo_elettrico_gauss | Campo elettrico e teorema di Gauss | 4.2 |
-| campi_distribuzioni_simm | Campi di distribuzioni simmetriche | 4.2 |
-| potenziale_elettrico | Potenziale elettrico | 4.3 |
-| conduttori_equilibrio | Conduttori in equilibrio elettrostatico | 4.4 |
-| condensatori | Condensatori | 4.4 |
-| corrente_ohm | Corrente elettrica e leggi di Ohm | 4.5 |
-| circuiti_cc | Circuiti in corrente continua | 4.5 |
-| circuiti_rc | Circuiti RC | 4.5 |
-| conduzione_metalli | Corrente elettrica nei metalli | 4.6 |
-| conduzione_altri_mezzi | Conduzione in elettroliti e gas | 4.6 |
-| campo_magnetico_lorentz | Campo magnetico e forza di Lorentz | 4.7 |
-| fenomeni_magnetici_applic | Fenomeni magnetici e applicazioni | 4.7 |
-| flusso_circuitazione_magn | Flusso e circuitazione del campo magnetico | 4.8 |
-| spira_momento | Momento magnetico su una spira | 4.8 |
-| magnetismo_complementi | Campi particolari, motori e materiali magnetici | 4.8 |
-
-### Laboratorio
-
-| Sigla | Argomento | Unità |
-|---|---|---|
-| lab4_incertezze_elettriche | Incertezze degli strumenti di misura elettrici e analisi dei dati | LAB |
-| lab4_grafici_linearizzazione | Grafici, linearizzazione e interpretazione dei dati | LAB |
-| lab4_compatibilita_modello | Confronto modello teorico-dati e discussione delle discrepanze | LAB |
-| lab4_relazione | Relazione scientifica: documentazione, analisi, conclusioni | LAB |
-| lab4_elettrizzazione | Esperienze sull'elettrizzazione dei corpi | LAB |
-| lab4_multimetro | Utilizzo del multimetro | LAB |
-| lab4_linee_forza | Osservazione delle linee di forza dei campi elettrici e magnetici | LAB |
-| lab4_ohm | Verifica delle leggi di Ohm | LAB |
-| lab4_kirchhoff | Verifica delle leggi di Kirchhoff | LAB |
-| lab4_joule | Verifica dell'effetto Joule | LAB |
-| lab4_resistenze | Verifica delle leggi delle resistenze in serie e in parallelo | LAB |
-| lab4_campo_terrestre | Misura del campo magnetico terrestre | LAB |
-| lab4_ondoscopio | Misura della velocità di un'onda meccanica con l'ondoscopio | LAB |
-| lab4_ottica_recupero | Esperienze di ottica geometrica non svolte in prima | LAB |
-| lab4_young | Esperimento di Young | LAB |
-| lab4_reticoli | Verifica delle leggi sui reticoli di diffrazione | LAB |
+| onde_interferenza | Onde e interferenza | sì |
+| doppler_stazionarie | Effetto Doppler e onde stazionarie | sì |
+| luce_interferenza_diffrazione | Natura, interferenza e diffrazione della luce | sì |
+| luce_approfondimenti | Energia della luce e doppia riflessione | sì |
+| carica_coulomb | Carica elettrica e legge di Coulomb | sì |
+| polarizzazione_isolanti | Polarizzazione degli isolanti | sì |
+| campo_elettrico_gauss | Campo elettrico e teorema di Gauss | sì |
+| campi_distribuzioni_simm | Campi di distribuzioni simmetriche | sì |
+| potenziale_elettrico | Potenziale elettrico | sì |
+| conduttori_equilibrio | Conduttori in equilibrio elettrostatico | sì |
+| condensatori | Condensatori | sì |
+| corrente_ohm | Corrente elettrica e leggi di Ohm | sì |
+| circuiti_cc | Circuiti in corrente continua | sì |
+| circuiti_rc | Circuiti RC | sì |
+| conduzione_metalli | Corrente elettrica nei metalli | sì |
+| conduzione_altri_mezzi | Conduzione in elettroliti e gas | sì |
+| campo_magnetico_lorentz | Campo magnetico e forza di Lorentz | sì |
+| fenomeni_magnetici_applic | Fenomeni magnetici e applicazioni | sì |
+| flusso_circuitazione_magn | Flusso e circuitazione del campo magnetico | sì |
+| spira_momento | Momento magnetico su una spira | sì |
+| magnetismo_complementi | Campi particolari, motori e materiali magnetici | sì |
 
 ## Aspettative della classe
 
@@ -73,7 +52,7 @@ Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scal
 
 Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
 
-### Unità 3.1 · Le onde ed il suono
+### Le onde ed il suono
 
 **Contenuti**
 
@@ -102,7 +81,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Calcolare le frequenze percepite nei casi in cui la sorgente sonora e il ricevitore siano in moto reciproco relativo.
 - non minimo · Riconoscere l’importanza delle applicazioni dell’effetto Doppler in molte situazioni della vita reale.
 
-### Unità 3.2 · La natura della luce
+### La natura della luce
 
 **Contenuti**
 
@@ -127,7 +106,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Analizzare l’interferenza per doppia riflessione.
 - non minimo · Applicare il principio di Huygens all'analisi dei fenomeni della riflessione e della rifrazione.
 
-### Unità 4.1 · La carica elettrica e la legge di Coulomb
+### La carica elettrica e la legge di Coulomb
 
 **Contenuti**
 
@@ -150,7 +129,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Interrogarsi sul significato di “forza a distanza”.
 - non minimo · Utilizzare le relazioni matematiche appropriate alla risoluzione dei problemi proposti.
 
-### Unità 4.2 · Forze e campi elettrici
+### Forze e campi elettrici
 
 **Contenuti**
 
@@ -173,7 +152,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Applicare le relazioni appropriate alla risoluzione dei problemi proposti.
 - non minimo · Mettere a confronto campo elettrico e campo gravitazionale.
 
-### Unità 4.3 · Il potenziale elettrico
+### Il potenziale elettrico
 
 **Contenuti**
 
@@ -192,7 +171,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Rappresentare graficamente le superfici equipotenziali in maniera coerente con le linee di campo.
 - non minimo · Utilizzare le relazioni matematiche e grafiche opportune per la risoluzione dei problemi proposti.
 
-### Unità 4.4 · I conduttori carichi
+### I conduttori carichi
 
 **Contenuti**
 
@@ -214,7 +193,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Dimostrare il teorema di Coulomb.
 - non minimo · Dimostrare che le cariche contenute sulle superfici di due sfere in equilibrio elettrostatico sono direttamente proporzionali ai loro raggi.
 
-### Unità 4.5 · I circuiti elettrici
+### I circuiti elettrici
 
 **Contenuti**
 
@@ -241,7 +220,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Risolvere i circuiti determinando valore e verso di tutte le correnti nonché le differenze di potenziale ai capi dei resistori.
 - non minimo · Valutare quanto sia importante il ricorso ai circuiti elettrici nella maggior parte dei dispositivi utilizzati nella vita sociale ed economica.
 
-### Unità 4.6 · La conduzione elettrica nella materia
+### La conduzione elettrica nella materia
 
 **Contenuti**
 
@@ -269,7 +248,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Valutare l’utilità e l’impiego di pile e accumulatori.
 - non minimo · Descrivere gli strumenti che utilizzano tubi a raggi catodici.
 
-### Unità 4.7 · Fenomeni magnetici fondamentali
+### Fenomeni magnetici fondamentali
 
 **Contenuti**
 
@@ -297,7 +276,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Utilizzare le relazioni appropriate alla risoluzione dei singoli problemi.
 - non minimo · Comprendere le potenzialità dello spettrometro di massa come strumento di ricerca.
 
-### Unità 4.8 · Magnetismo
+### Magnetismo
 
 **Contenuti**
 
@@ -320,29 +299,3 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Descrivere come la magnetizzazione residua possa essere utilizzata nella realizzazione di memorie magnetiche digitali.
 - non minimo · Discutere l’importanza e l’utilizzo di un elettromagnete.
 - non minimo · Valutare l’impatto del motore elettrico in tutte le diverse situazioni della vita reale.
-
-### Unità LAB · Laboratorio
-
-**Contenuti**
-
-- non minimo · esperienze sull’elettrizzazione dei corpi
-- non minimo · utilizzo del multimetro
-- non minimo · osservazione delle linee di forza dei campi elettrici e magnetici
-- non minimo · verifica delle leggi di Ohm
-- non minimo · verifica delle leggi di Kirchhoff
-- non minimo · verifica dell’effetto Joule
-- non minimo · verifica delle leggi delle resistenze in serie e in parallelo
-- non minimo · misura del campo magnetico terrestre
-- non minimo · misura della velocità di un’onda meccanica con l’ondoscopio
-- non minimo · tutte le esperienze di ottica geometrica non già svolte nella classe prima
-- non minimo · esperimento di Young
-- non minimo · verifica delle leggi sui reticoli di diffrazioni
-
-**Abilità**
-
-- non minimo · Utilizzare i principali strumenti di misura
-- non minimo · Misurare le principali grandezze fisiche con la loro incertezza
-- non minimo · Documentare il montaggio dell’apparato sperimentale e la fase di acquisizione delle misure
-- non minimo · Effettuare misure indirette propagando correttamente gli errori
-- non minimo · Utilizzare grafici e tabelle per rappresentare misure e analisi
-- non minimo · Scrivere una relazione scientificamente adeguata

@@ -20,7 +20,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 
 **Documentazione di dettaglio.** [README.md](README.md) (panoramica e comandi) e `docs/`: [architettura](docs/architettura.md), [comandi](docs/comandi.md), [flussi](docs/flussi.md), [script](docs/script.md), [valutazione](docs/valutazione.md), [privacy](docs/privacy.md), [sviluppo](docs/sviluppo.md).
 
-Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul testo completo. Usa `durata_minuti` solo per il confronto finale. Registra la finalità del recupero con `--finalita recupero`. Mantieni la griglia NR/PR/R senza registro del recupero. Prima di aprire scansioni di scritti esegui `controlla-consegne` e richiedi l'oscuramento. Per i quiz attendi la revisione locale del docente.
+Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` per giorno di somministrazione: A/B, ridotte sottoinsieme e varianti del quiz insieme; assenti, adattate, ridotte non sottoinsieme e recuperi in cartelle nuove, agganciate alla prova con `--base NN_ORIGINE/ID`. Stima ogni versione sul testo completo. Usa `durata_minuti` solo per il confronto finale. Registra la finalità del recupero con `--finalita recupero`. Mantieni la griglia NR/PR/R senza registro del recupero. Prima di aprire scansioni di scritti esegui `controlla-consegne` e richiedi l'oscuramento. Per i quiz attendi la revisione locale del docente.
 
 ## Manutenzione di questi file (obbligatoria)
 
@@ -51,9 +51,9 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `regole.md`: fonte unica dei valori (blocco JSON) e delle regole (sezioni con ID `REGOLA-<AREA>-NN`), modificata a mano. Gli altri riferimenti richiamano le regole per ID.
     - `latex.md`: preambolo canonico, convenzioni tipografiche e regole di compilazione.
     - `supporti_prova.md`: formule, costanti e formulari ammessi.
-    - `schede/`: schede tematiche per materia e classe. Un solo `.md` per scheda (`matematica_classe*.md`, `fisica_classe*.md`), unica fonte: argomenti con sigla come unico identificatore e `unita`, aspettative, criteri, tetti per argomento e Programma (contenuti e abilità, minimi e non minimi, per unità). `scripts/schede.py formatta` li riporta alla forma canonica.
+    - `schede/`: quindici schede tematiche per materia e classe. Un solo `.md` per scheda (`matematica_classe*.md`, `fisica_classe*.md`, `laboratorio_classe*.md`), unica fonte: argomenti con sigla come unico identificatore e colonna Minimo, aspettative e criteri (non nel laboratorio, che usa la griglia a cinque voci), tetti per argomento e Programma (contenuti e abilità, minimi e non minimi, per titolo di unità, senza codici). `scripts/schede.py formatta` li riporta alla forma canonica.
   - `assets/`: template LaTeX canonici:
-    - `modello_verifica.tex`: layout della prova per lo studente (senza soluzioni né intestazioni di versione).
+    - `modello_verifica.tex`: layout della prova per lo studente (senza soluzioni né intestazioni di versione), con le griglie in calce `\grigliacompetenze`, `\grigliaesamematematica`, `\grigliaesamefisica`, `\grigliaesamemista`, `\griglialaboratorio` (tutte su `\grigliaindicatori`) e `\grigliarecupero`.
     - `correttore_template.tex`: layout del correttore docente (a colori, con riquadri evidenze; indicatori ANA/SVI/ARG/COM, IND e DAT delle griglie d'esame, DOC/ANL/RAP del laboratorio).
     - `svolgimento_studenti_template.tex`: risoluzione per gli studenti (solo su richiesta esplicita).
     - `scheda_alunno_template.tex`: scheda di feedback per l'alunno, una pagina, senza punteggi né voti (✓ verde e ✗ rosso accesi ammessi solo qui).
@@ -70,7 +70,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `scaletta.py`: scaletta a tabella fissa (`ID | Consegna | Obiettivo | Sigla | Livello | Minimo | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`): `verifica` (errori, avvisi) e `scheletro` delle evidenze (anche `progetto.py scaletta …`).
     - `regole.py`: legge `regole.md` (`valori()`, `carica()`) e ne verifica ID e blocco dei valori.
     - `glossario.py`: lint dei sinonimi vietati nei riferimenti, nelle docs e nel README (exit 1).
-    - `schede.py`: lettura e schema delle schede `.md`, `verifica`, `formatta` e `importa DOCX` (sezione Programma: tutti i contenuti e le abilità del programma del dipartimento, «minimo» se con asterisco; `con_minimi()` elenca gli argomenti con voci minime).
+    - `schede.py`: lettura e schema delle schede `.md`, `verifica`, `formatta` e `importa DOCX` (sezione Programma: tutti i contenuti e le abilità del programma del dipartimento, «minimo» se con asterisco; `con_minimi()` elenca gli argomenti con Minimo «sì»).
     - `registro_evidenze.py`: generazione, formattazione dark `#1C1C1C`, validazione (`check`) e aggiornamento (`update` con `--nota` per trasferimenti espliciti) del registro evidenze.
     - `correttore.py`: compone il correttore (e, su richiesta, lo svolgimento studenti) da registro approvato e `soluzione_<V>.json`.
     - `compila.py`: `prova` e `correttore`: compilazione locale con `latexmk`, controllo delle pagine e testo estratto in `controlli/`.
@@ -79,6 +79,7 @@ Distingui versioni parallele e nuove prove per assenti. Stima ogni versione sul 
     - `correzione.py` mantiene gli import storici. `conversione_voto.py` contiene la sola conversione deterministica del totale su 1000 in voto in decimi (passo 0,25, minimo 2), usata da `quiz.py`, `importa.py` e `statistiche.py`.
     - `fascicolo.py`: schede di feedback unite in `Schede_complete*.pdf` (anche fronte-retro) con pdflatex e pdfpages.
     - `quiz.py`: creazione varianti con foglio risposte a cerchi (`genera`, con `--annullata`, `--minimo` e colonna `Alternative fisse`; non sovrascrive `quiz_chiavi.json`), lettura delle scansioni con risposte proposte e confidenza (`leggi`, rilanciabile: aggiunge solo i file nuovi), editor nel browser (`rivedi`, server locale con `assets/rivedi/`, anche scelta del codice se il QR non si legge) e reportistica statistica (`correggi` con `--revisione-confermata` per scansioni).
+    - `grafici.py`: grafici anonimi in PNG (matplotlib) dei dati già scritti negli ODS (`istogramma`, `esiti_domande`, `andamento`), sempre file separati, mai dentro il foglio.
     - `statistiche.py`: statistiche comuni (descrittive, difficoltà, discriminazione, affidabilità, segnalazioni), storico (`chiudi`) e report di classe (`report`).
     - `registro_online.py`: `analizza` (CSV anonimo → `analisi.ods` e `insufficienti.ods` con voto medio ≤ 5,75, testi da `testi.json` scritto dall'LLM), `gruppi` (una versione `REC<n>` per gruppo di argomenti), `fonti` (esercizi già assegnati per argomento).
     - `recupero.py`: `nuovo`, `gruppi`, `verifica`, `esiti` per il recupero per gruppi (foglio ODS codici → argomenti, `REC<n>` di 60/90/120 minuti, esercizi comuni identici, nessun registro, report anonimo NR/PR/R per argomento).

@@ -6,6 +6,8 @@ Valgono per ogni comando che scrive file. Questo è l'**unico** documento dei pe
 
 - Una cartella per prova o quiz, chiamata `NN_NOME` (`01_VERIFICA_RETTE`, `02_QUIZ_CINEMATICA`). La numerazione è unica e progressiva per tutti i tipi. Il numero successivo è il massimo esistente più uno: non riusa i buchi e non rinumera.
 - **Prima di scrivere acquisisci la radice dal docente** (default: la cartella corrente). Riusa quella già indicata. Per una nuova prova o quiz crea la cartella con `python scripts/cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice DIR]`. Non scrivere mai nella cartella della skill né fuori dallo schema.
+- **Una cartella per giorno di somministrazione e per tipo di prova.** Nella stessa cartella stanno solo versioni date insieme e che derivano dalla stessa prova: A/B su file, versioni ridotte che sono un sottoinsieme dell'ordinaria (stessi punti, meno punti), le varianti di un quiz. Hanno una cartella nuova, col numero successivo: la prova per assenti (`NN_ASSENTI_<NOME>`), le prove adattate (tutte insieme, `NN_ADATTATE_<NOME>`), le versioni ridotte il cui testo non è un sottoinsieme dell'ordinaria (`--non-sottoinsieme`), il recupero, ogni prova di un altro giorno. `progetto.py versione` rifiuta una versione di tipo diverso da quelle già presenti nella cartella.
+- **Aggancio fra cartelle.** Una versione (adattata, ridotta non sottoinsieme, per assenti) che deriva da una prova di un'altra cartella si registra con `--base NN_ORIGINE/ID` (es. `--base 01_VERIFICA_RETTE/A`; la cartella è accanto, nella stessa radice). `stato`, `approva` (richiede prima la base approvata), il riallineamento, `confronta NN_NOME NN_ORIGINE/ID ID` e `storico_dati.py tabella` leggono la base nell'altra cartella. `stato` indica anche il documento da approvare nell'altra cartella. Il nome della cartella di origine compare in `progetto.json`: non scriverci dati personali.
 - Due tipi, due percorsi:
   - `prova`: verifica, versioni, assenti, adattate, recupero, laboratorio, griglie d'esame (varia solo il contenuto);
   - `quiz`: un solo quiz per cartella.
@@ -15,7 +17,7 @@ Valgono per ogni comando che scrive file. Questo è l'**unico** documento dei pe
 
 ## 2. Percorso non-quiz (`tipo: prova`)
 
-ID versione `<V>`: maiuscole, cifre e underscore. `A`, `B` (file), `ASS` (assenti), `REC` (recupero), `A_TEMPO` per la ridotta e `<base>_ADATTATA`, eventualmente numerata (`A_ADATTATA`, `A_ADATTATA2`), per le adattate ([REGOLA-PRI-01](regole.md#regola-pri-01--id-neutri-per-le-versioni-adattate)): niente sigle che rivelano il bisogno. Si registra con `progetto.py versione NN_NOME V --durata MIN --font FONT [--base V0] [--tipo adattata]`.
+ID versione `<V>`: maiuscole, cifre e underscore. `A`, `B` (file), `ASS` (assenti, in una cartella a parte), `REC` (recupero, in una cartella a parte), `A_TEMPO` per la ridotta (in una cartella a parte se non è un sottoinsieme) e `<base>_ADATTATA`, eventualmente numerata (`A_ADATTATA`, `A_ADATTATA2`), per le adattate ([REGOLA-PRI-01](regole.md#regola-pri-01--id-neutri-per-le-versioni-adattate)): niente sigle che rivelano il bisogno. Si registra con `progetto.py versione NN_NOME V --durata MIN --font FONT [--base V0] [--tipo adattata]`.
 
 ```
 NN_NOME/
@@ -42,7 +44,7 @@ NN_NOME/
 
 | Comando | Scrive in |
 |---|---|
-| `nuova-verifica`, `versioni`, `recupero` | `scalette/`, `prove/`, `progetto.json` |
+| `nuova-verifica`, `versioni`, `recupero` | `scalette/`, `prove/`, `progetto.json`. Assenti, adattate, ridotte non sottoinsieme e recupero in una nuova cartella `NN_NOME` |
 | `prepara-registro` (alias `correttore`) | `registri/`, `controlli/check_<V>.txt` |
 | `genera-correttore` (alias `rigenera-correttore`) | `correttori/`, `registri/copertura_<V>.json` se richiesto lo svolgimento |
 | `stato`, `confronta`, `copertura` | Sola lettura. Eventuali resoconti in `controlli/`. |

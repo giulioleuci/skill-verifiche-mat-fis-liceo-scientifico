@@ -34,7 +34,7 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 
 | Sottocomando | Effetto |
 |---|---|
-| `versione NN_NOME ID --durata MIN --font FONT [--base ID] [--fase FASE]` | Registra una versione in `progetto.json`. |
+| `versione NN_NOME ID --durata MIN --font FONT [--base ID] [--fase FASE] [--tipo T] [--non-sottoinsieme]` | Registra una versione in `progetto.json`. Rifiuta tipi che non stanno insieme (assenti, adattate, ridotte non sottoinsieme, recupero): una cartella ciascuno. `--base NN_ORIGINE/ID` aggancia una prova di un'altra cartella. |
 | `stato NN_NOME` | Stato di scaletta e registro per versione. |
 | `approva NN_NOME ID scaletta\|registro (--conferma TESTO \| --delega TESTO) [--classe medio]` | Valida prima di salvare in `approvazioni.json`, con data ed esito. Serve la conferma del docente o la sua delega per quell'approvazione. Chiedi il livello mancante. |
 | `brief nuova\|imposta\|verifica NN_NOME [id=valore …]` | Brief della prova in `controlli/brief.ods` ([brief.py](#briefpy)). `verifica` stampa le decisioni pendenti in JSON ed esce con 3 se ce ne sono. |
@@ -53,8 +53,8 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 | Sottocomando | Effetto |
 |---|---|
 | `formatta` | Riscrive ogni scheda di `references/schede/` nella forma canonica. |
-| `verifica` | Exit 1 se una scheda viola lo schema (sigle duplicate, tetti non validi, voci del programma malformate, unità degli argomenti assenti dal programma). |
-| `importa DOCX` | Riscrive la sezione «Programma» di ogni scheda: tutti i contenuti e le abilità per unità, «minimo» le voci con asterisco; il laboratorio di fisica sta nell'unità `LAB`. Bozza da rivedere con il docente. |
+| `verifica` | Exit 1 se una scheda viola lo schema (sigle duplicate, tetti non validi, voci del programma malformate, criteri mancanti fuori dal laboratorio). |
+| `importa DOCX` | Riscrive la sezione «Programma» di ogni scheda: tutti i contenuti e le abilità per titolo di unità (senza codici), «minimo» le voci con asterisco; il laboratorio di fisica sta nelle schede `laboratorio_classe<N>.md`. La colonna Minimo degli argomenti non cambia. Bozza da rivedere con il docente. |
 
 ### `brief.py`
 
@@ -193,6 +193,10 @@ Usa `scheda_alunno_template.tex`, compila due volte e richiede una pagina A4 per
 ### `statistiche.py`
 
 `chiudi NN_NOME` (storico nella radice, fase chiusa) e `report NN_NOME` (`report_classe.md`). Il calcolo comune (descrittive, difficoltà, discriminazione al 27%, affidabilità, errore standard di misura, segnalazioni) è usato anche da `quiz.py` e `importa.py`.
+
+### `grafici.py`
+
+Modulo di sola libreria (nessun comando): `istogramma`, `esiti_domande` e `andamento` scrivono grafici anonimi in PNG (matplotlib) dai dati già presenti negli ODS, in file separati, mai dentro il foglio.
 
 ## Registro online
 

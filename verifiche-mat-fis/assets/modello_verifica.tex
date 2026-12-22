@@ -81,8 +81,9 @@
 %%%%%%%%%%%%%%%%%% GRIGLIE DI VALUTAZIONE %%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% --- OPZIONE 1: Griglia Competenze con Legenda a Destra ---
-\newcommand{\grigliacompetenze}{
+% --- OPZIONE 1: Griglie per indicatori con Legenda a Destra ---
+% \grigliaindicatori{righe}: una riga per indicatore con sei \cbox; la prima porta \votoriga{n}.
+\newcommand{\grigliaindicatori}[1]{
 \vspace{1mm}
 \noindent
 \begin{minipage}[c]{0.62\linewidth}
@@ -95,10 +96,7 @@
 \rowcolor{gray!10}
 \textbf{Indicatori} & \textbf{N} & \textbf{Q} & \cellcolor{gray!20}\textbf{S} & \textbf{D} & \textbf{B} & \textbf{O} & \textbf{Voto} \\
 \midrule
-Analizzare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \multirow{4}{*}{\rule{1.4cm}{0pt}} \\
-Sviluppare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
-Argomentare   & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
-Comunicare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+#1
 \bottomrule
 \end{tabular}
 \end{minipage}\hfill
@@ -112,6 +110,44 @@ Comunicare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
 \end{tabular}
 \end{minipage}
 }
+% Il voto occupa l'ultima colonna: la prima riga porta il \multirow, le altre restano vuote.
+\newcommand{\votoriga}[1]{\multirow{#1}{*}{\rule{1.4cm}{0pt}}}
+
+% Griglia ordinaria: ANA, SVI, ARG, COM.
+\newcommand{\grigliacompetenze}{\grigliaindicatori{%
+Analizzare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \votoriga{4} \\
+Sviluppare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+Argomentare   & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+Comunicare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\}}
+
+% Prova d'esame di matematica: ANA (Comprendere), IND, SVI, ARG.
+\newcommand{\grigliaesamematematica}{\grigliaindicatori{%
+Comprendere   & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \votoriga{4} \\
+Individuare   & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+Sviluppare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+Argomentare   & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\}}
+
+% Prova d'esame di fisica: ANA, SVI, DAT, ARG.
+\newcommand{\grigliaesamefisica}{\grigliaindicatori{%
+Analizzare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \votoriga{4} \\
+Sviluppare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+Interpretare i dati & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+Argomentare   & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\}}
+
+% Prova d'esame mista (matematica e fisica): ANA, SVI, DAT (con rappresentazione), ARG.
+\newcommand{\grigliaesamemista}{\grigliaindicatori{%
+Analizzare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \votoriga{4} \\
+Sviluppare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+Interpretare e rappresentare i dati & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+Argomentare   & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\}}
+
+% Prova di laboratorio: DOC, ANL, RAP, ARG, COM.
+\newcommand{\griglialaboratorio}{\grigliaindicatori{%
+Documentare   & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \votoriga{5} \\
+Analizzare i dati & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+Rappresentare & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+Argomentare   & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\
+Comunicare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\}}
 
 % --- OPZIONE 2: Griglia Recupero per Argomenti con Legenda a Destra ---
 \newcommand{\linearecupero}[1]{#1 & \cbox & \cbox & \cbox & \\}
@@ -175,6 +211,7 @@ Scrivere i passaggi in modo chiaro e leggibile, esplicitando formule, passaggi f
 \textbf{Data:}\enspace\makebox[2.5cm]{\hrulefill}
 
 \vspace{3mm}
+% Griglie disponibili: \grigliacompetenze, \grigliaesamematematica, \grigliaesamefisica, \grigliaesamemista, \griglialaboratorio.
 % Sostituire o omettere questa griglia secondo il tipo di prova concordato.
 \grigliacompetenze
 \end{document}

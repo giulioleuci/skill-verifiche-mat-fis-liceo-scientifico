@@ -11,22 +11,24 @@ import schede
 
 assert subprocess.run([sys.executable, str(Path(__file__).parent / "schede.py"), "verifica"]).returncode == 0
 files = sorted(schede.SCHEDE.glob("*.md"))
-assert len(files) == 10
+assert len(files) == 15 and len(list(schede.SCHEDE.glob("laboratorio_classe*.md"))) == 5
 for f in files:
     assert schede.markdown(schede.carica(f)) == f.read_text(encoding="utf-8"), f"{f.name} non in forma canonica: python3 scripts/schede.py formatta"
 sigle = cartelle.sigle_schede()  # solleva se una sigla è ambigua
 assert len(sigle) == sum(len(schede.carica(f)["argomenti"]) for f in files), "sigle duplicate fra schede"
 for f in files:
     d = schede.carica(f)
-    assert all(a["sigla"] and a["nome"] for a in d["argomenti"]) and d["aspettative"] and d["criteri"], f.name
-    assert all(not a.get("laboratorio") or a["sigla"].startswith("lab") for a in d["argomenti"]), f.name
+    lab = d["materia"] == schede.LAB
+    assert all(a["sigla"] and a["nome"] for a in d["argomenti"]) and (lab or (d["aspettative"] and d["criteri"])), f.name
+    assert all(a["sigla"].startswith("lab") == lab for a in d["argomenti"]), f.name
+    assert "### Unità" not in f.read_text(encoding="utf-8") and "| Unità |" not in f.read_text(encoding="utf-8"), f.name  # niente «Unità X.X»
 
-# programma: ogni scheda elenca tutte le voci, con minimi e non minimi, e ogni unità degli argomenti esiste
+# programma: ogni scheda elenca tutte le voci (il laboratorio solo non minimi) e gli argomenti con minimi stanno nelle schede con voci minime
 for f in files:
     d = schede.carica(f)
     voci = [v for u in d["programma"] for v in u["voci"]]
-    assert voci and any(v["minimo"] for v in voci) and any(not v["minimo"] for v in voci), f.name
-    assert {a["sigla"] for a in d["argomenti"] if not a.get("laboratorio")} <= schede.con_minimi() | {a["sigla"] for a in d["argomenti"]}, f.name
+    assert voci and any(not v["minimo"] for v in voci) and (d["materia"] == schede.LAB or any(v["minimo"] for v in voci)), f.name
+    assert all(a["minimo"] for a in d["argomenti"]) <= any(v["minimo"] for v in voci) and not (d["materia"] == schede.LAB and any(a["minimo"] for a in d["argomenti"])), f.name
 assert "retta_analitica" in schede.con_minimi() and "lab3_relazione" not in schede.con_minimi()
 
 # importazione: tutte le voci, con (*) = minimo

@@ -121,13 +121,16 @@ with tempfile.TemporaryDirectory() as tmp:
     r = esegui("cartelle.py", "controlla-consegne", c, "A")
     assert r.returncode and "Fittizio" not in r.stdout + r.stderr
 
-    progetto.versione(c, "REC1", 90, "Palatino")
-    src = cartelle.percorso(c, "evidenze", "REC1")
-    dst = cartelle.percorso(c, "registro", "REC1")
+    rc = cartelle.nuova(tmp, "rec", "prova")  # il recupero ha un'altra cartella
+    with error(ValueError, "stessa cartella"):
+        progetto.versione(c, "REC1", 90, "Palatino", metadati={"finalita": "recupero"})
+    progetto.versione(rc, "REC1", 90, "Palatino")
+    src = cartelle.percorso(rc, "evidenze", "REC1")
+    dst = cartelle.percorso(rc, "registro", "REC1")
     src.write_text(json.dumps([{**righe[0], "Max": 1000, "Livello": "1"}]))
     with error(ValueError, "L3 deve"):
         registro_evidenze.write(src, dst, "medio")
-    progetto.versione(c, "REC1", 90, "Palatino", metadati={"finalita": "recupero"})
+    progetto.versione(rc, "REC1", 90, "Palatino", metadati={"finalita": "recupero"})
     with error(ValueError, "REGOLA-REC-04"):
         registro_evidenze.write(src, dst, "medio")  # il registro del recupero non si genera
 
@@ -189,5 +192,29 @@ with tempfile.TemporaryDirectory() as tmp:
     for file, cmd in [("domande_foglio.py", "check"), ("domande_foglio.py", "anteprima"), ("quiz.py", "genera")]:
         r = esegui(file, cmd, q)
         assert r.returncode and "Foglio 'D01' riga 2: alternative ripetute" in r.stdout + r.stderr
+
+    # base in un'altra cartella: NN_NOME/ID
+    ad = cartelle.nuova(tmp, "adattate", "prova")
+    rif = f"{c.name}/A"
+    with error(ValueError, "non trovata"):
+        progetto.versione(ad, "A_ADATTATA", 45, "Palatino", "99_ALTRA/A", metadati={"tipo": "adattata"})
+    progetto.versione(ad, "A_ADATTATA", 45, "Palatino", rif, metadati={"tipo": "adattata"})
+    cartelle.percorso(ad, "scaletta", "A_ADATTATA").write_text("Quesito sul segno, ridotto")
+    assert progetto.stato(ad)["A_ADATTATA"]["scaletta"] == "da revisionare"
+    with error(ValueError, "approvare prima"):
+        progetto.approva(ad, "A_ADATTATA", "scaletta", conferma="ok")
+    progetto.approva(c, "A", "scaletta", conferma="ok")
+    testo_base = cartelle.percorso(c, "scaletta", "A").read_text()
+    progetto.approva(ad, "A_ADATTATA", "scaletta", conferma="ok")
+    assert progetto.stato(ad)["A_ADATTATA"]["scaletta"] == "approvato"
+    cartelle.percorso(c, "scaletta", "A").write_text("Quesito sul segno, cambiato")  # la base cambia
+    st = progetto.stato(ad)["A_ADATTATA"]
+    assert st["scaletta"] == "da riallineare" and st["documento_da_approvare"] == f"{c.name}/scalette/scaletta_A.md" and c.name in st["comando_successivo"], st
+    cartelle.percorso(c, "scaletta", "A").write_text(testo_base)  # ripristinata
+    assert progetto.stato(ad)["A_ADATTATA"]["scaletta"] == "approvato"
+    with error(ValueError, "ciclo"):
+        progetto.versione(c, "A", 45, "Palatino", f"{ad.name}/A_ADATTATA")
+    cartelle.percorso(ad, "registro", "A_ADATTATA").write_bytes(cartelle.percorso(c, "registro", "A").read_bytes())
+    assert progetto.confronta(ad, rif, "A_ADATTATA")["eliminati"] == []
 
 print("ok")

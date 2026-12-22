@@ -23,7 +23,7 @@ Esempi: `esempi/radice/01_CINEMATICA_2D` (fisica), `02_ESAME_MISTA_MAT` (griglia
 
 1. **▶ Tu** Chiedi: «nuova-verifica di matematica per la 3ª, disequazioni e sistemi, 100 minuti».
 2. **⚙ Skill** Crea la cartella (`cartelle.py nuova VERIFICA_RETTE --tipo prova`), registra la versione (`progetto.py versione NN_NOME A --durata 100 --font Palatino`), crea il brief (`progetto.py brief nuova NN_NOME`).
-3. **▶ Tu** Rispondi alle domande pendenti di `progetto.py brief verifica NN_NOME`, raccolte in un turno (`brief imposta` le registra): argomenti svolti, livello della classe, struttura, strumenti, griglia in calce, supporti numerati (costanti, formule), risultati intermedi forniti o no.
+3. **▶ Tu** Rispondi alle domande pendenti di `progetto.py brief verifica NN_NOME`, raccolte in un turno (`brief imposta` le registra): argomenti svolti, livello della classe, struttura, strumenti, griglia in calce (competenze, esame di matematica, fisica o mista, laboratorio, recupero, nessuna), supporti numerati (costanti, formule), risultati intermedi forniti o no.
 4. **Skill** Scrive le consegne complete, un livello cognitivo 1/2/3 per esercizio e punto, tempi stimati per attività e margine rispetto alla disponibilità.
 5. **▶ Tu** Approvi la scaletta. **⚙ Skill** `progetto.py approva NN_NOME A scaletta --conferma "<parole del docente>"`.
 6. **⚙ Skill** Verifica i calcoli (`calcoli/verifica_calcoli.py`, `calcoli.py esegui`), scrive `prove/prova_A.tex`, registra `progetto.py traccia NN_NOME A`, compila (`compila.py prova NN_NOME A`), controlla il PDF e il testo estratto. Consegna il PDF.
@@ -40,7 +40,7 @@ Se modifichi il registro dopo la consegna: `genera-correttore`. Per il laborator
 
 1. Completa e approva **prima** la versione di base (scaletta e registro del flusso A).
 2. **▶ Tu** Chiedi `versioni` e indica la finalità: assenti, tempo ridotto, entrambe o altro.
-3. **Skill** Per gli assenti riprogetta dagli obiettivi. Confronta soluzioni, decisioni e durata per versione. Riserva la variazione numerica alle versioni parallele. Registra `--base A`.
+3. **Skill** Per gli assenti riprogetta dagli obiettivi. Confronta soluzioni, decisioni e durata per versione. Riserva la variazione numerica alle versioni parallele. Registra `--base A`; assenti, adattate e ridotte non sottoinsieme vanno in una nuova cartella `NN_NOME`, agganciata alla prova con `--base NN_ORIGINE/A`.
 4. **▶ Tu** Approvi la scaletta della versione (approvazioni distinte per versione).
 5. **⚙ Skill** Registro e correttore della versione come nel flusso A; `progetto.py confronta NN_NOME A B` verifica punti e pesi (con `registri/derivazioni_B.json` per accorpamenti). L'equivalenza didattica la motivi tu: il confronto non la certifica.
 6. **Adattate** (solo dopo la versione di base): **▶ Tu** indichi in modo generico i bisogni (meno tempo, lettura, scrittura, calcolo), se servono formulario o mappa, se usare OpenDyslexic. **⚙ Skill** deriva dalla versione di base, conserva argomenti, livelli e profondità, ricalibra a 1000 e segnala conflitti con gli intervalli dei livelli. L'ID versione è neutro.

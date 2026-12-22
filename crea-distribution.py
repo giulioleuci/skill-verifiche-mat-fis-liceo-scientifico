@@ -17,6 +17,7 @@ GRUPPI = {
     "4_correzione_registro.md": ["feedback_elaborati", "analisi_registro"],
     "5_schede_matematica.md": [f"schede/matematica_classe{n}" for n in range(1, 6)],
     "6_schede_fisica.md": [f"schede/fisica_classe{n}" for n in range(1, 6)],
+    "7_schede_laboratorio.md": [f"schede/laboratorio_classe{n}" for n in range(1, 6)],
 }
 
 PREAMBOLO = """Ambiente: chat web, senza accesso al disco del docente.

@@ -18,7 +18,7 @@ Ridurre il tempo di preparazione e correzione senza perdere controllo didattico:
 
 | Prodotto | Formato |
 |---|---|
-| Verifiche scritte di matematica, fisica, laboratorio e prove miste | PDF e sorgente LaTeX, monocromatico, anonimo, pronto da fotocopiare |
+| Verifiche scritte di matematica, fisica, laboratorio e prove miste | PDF e sorgente LaTeX, monocromatico, anonimo, pronto da fotocopiare; griglia in calce a scelta (competenze, esame di matematica, fisica o mista, laboratorio) |
 | Versioni parallele (A/B), prove per assenti | PDF e LaTeX |
 | Prove adattate (BES/DSA, tempi ridotti) con formulario o mappa | PDF e LaTeX, anche OpenDyslexic |
 | Prove di recupero con griglia NR/PR/R e recuperi personalizzati da 90 minuti | PDF e LaTeX |
@@ -35,7 +35,7 @@ Ridurre il tempo di preparazione e correzione senza perdere controllo didattico:
 2. L'assistente **raccoglie in un turno** i dati mancanti (argomenti svolti, livello della classe, supporti, struttura).
 3. Ti mostra la **scaletta**; tu la approvi; l'assistente genera il PDF dopo averne verificato i calcoli con Python.
 4. Per il **correttore** costruisce il registro delle evidenze in ODS; tu lo rivedi e lo approvi; poi viene composto il correttore.
-5. Tutti i file stanno in una **cartella numerata** `NN_NOME` nella radice che scegli tu, mai dentro la skill.
+5. Tutti i file stanno in una **cartella numerata** `NN_NOME` nella radice che scegli tu, mai dentro la skill. Una cartella per giorno di somministrazione: A/B, ridotte sottoinsieme e varianti del quiz insieme; assenti, adattate, ridotte non sottoinsieme e recuperi in cartelle nuove, agganciate alla prova con `--base NN_ORIGINE/ID`.
 
 Esempi di comandi:
 
@@ -52,7 +52,7 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 | Comando | Scopo | Guida |
 |---|---|---|
 | `nuova-verifica` | Scaletta da approvare e prova | [generatore.md](verifiche-mat-fis/references/generatore.md) |
-| `versioni` | Versioni parallele, per assenti, ridotte e adattate | [generatore.md](verifiche-mat-fis/references/generatore.md) |
+| `versioni` | Versioni parallele (stessa cartella); per assenti, ridotte e adattate (cartelle nuove) | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `recupero` | Prova mirata con griglia NR/PR/R | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `rivedi-prova` | Proposta circoscritta, tempi e dipendenze prima di modificare la traccia | [Revisioni](verifiche-mat-fis/references/generatore.md#4-revisioni) |
 | `preferenze` | Mostra, riprendi da una prova o ripristina le scelte selezionate | [Preferenze](verifiche-mat-fis/references/progetto.md#preferenze) |

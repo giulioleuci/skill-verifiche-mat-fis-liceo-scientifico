@@ -24,8 +24,16 @@ with tempfile.TemporaryDirectory() as t:
     for brutto in ("A_DSA", "A_BES", "PDP", "A_PEI2", "ADHD"):
         assert rifiuta(progetto.versione, c, brutto, 60, "Palatino"), brutto
     assert rifiuta(progetto.versione, c, "A_TEMPO", 60, "Palatino", metadati={"tipo": "adattata"}), "una adattata si chiama <BASE>_ADATTATA"
-    progetto.versione(c, "A_ADATTATA", 60, "OpenDyslexic", riferimento="A", metadati={"tipo": "adattata"})
-    progetto.versione(c, "A_ADATTATA2", 60, "OpenDyslexic", riferimento="A", metadati={"tipo": "adattata"})
+    ad = cartelle.nuova(t, "adattate", "prova")  # le adattate hanno una cartella dedicata
+    progetto.versione(ad, "A_ADATTATA", 60, "OpenDyslexic", metadati={"tipo": "adattata"})
+    progetto.versione(ad, "A_ADATTATA2", 60, "OpenDyslexic", metadati={"tipo": "adattata"})
+    for ID, meta in (("A_ADATTATA3", {"tipo": "adattata"}), ("A_TEMPO", {"tipo": "ridotta", "non_sottoinsieme": True})):
+        try:
+            progetto.versione(c if ID == "A_ADATTATA3" else ad, ID, 60, "Palatino", metadati=meta)
+            raise SystemExit(f"{ID} nella cartella sbagliata")
+        except ValueError:
+            pass
+    progetto.versione(c, "A_TEMPO", 40, "Palatino", metadati={"tipo": "ridotta"})  # sottoinsieme: resta con l'ordinaria
     assert cartelle.verifica(c) == [], cartelle.verifica(c)
     (c / "calcoli/nota_dsa.json").write_text("{}", encoding="utf-8")
     (c / "calcoli/dati.json").write_text(json.dumps({"nota": "studente con diagnosi di dislessia"}), encoding="utf-8")

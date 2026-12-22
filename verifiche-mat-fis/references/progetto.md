@@ -11,11 +11,11 @@ Comandi `versione`, `stato`, `approva`, `confronta` e `copertura` di `scripts/pr
 | `schema`, `tipo`, `origine`, `nome`, `fase` | Scritti da `cartelle.py nuova`: `schema` è 2, `tipo` è `prova` o `quiz`, `origine` è `generata` o `importata`. `fase` indica lo stato della cartella (`chiusa` dopo `chiudi-prova`). |
 | `preferenze` | Oggetto con materia, classe, argomenti, impostazioni concordate, eventuali risultati intermedi, adattamenti e supporti comuni esplicitamente confermati. Non inserire dati personali. |
 | `versioni` | Oggetto indicizzato dagli identificativi delle versioni. |
-| `versioni.<ID>.base` | ID della versione da cui deriva; assente o null per una versione di base indipendente. Niente cicli. |
+| `versioni.<ID>.base` | ID della versione da cui deriva, oppure `NN_NOME/ID` se sta in un'altra cartella della stessa radice; assente o null per una versione di base indipendente. Niente cicli, anche fra cartelle. |
 | `versioni.<ID>.durata_minuti` | Intero positivo: durata effettiva concordata. |
 | `versioni.<ID>.font` | Stringa non vuota: font concordato. |
 | `versioni.<ID>.fase` | Stringa non vuota: fase di lavoro raggiunta. |
-| `versioni.<ID>.tipo` | Facoltativo: `parallela`, `assenti`, `ridotta` o `adattata` (`versione --tipo`). La prova per assenti è controllata contro lo storico dell'anno; ridotte e adattate non entrano nello storico. |
+| `versioni.<ID>.tipo` | Facoltativo: `parallela`, `assenti`, `ridotta` o `adattata` (`versione --tipo`). Assenti, adattate e ridotte non sottoinsieme (`--non-sottoinsieme`) stanno in cartelle dedicate, con `base` `NN_NOME/ID` ([cartelle §1](cartelle.md#1-regola)); la prova per assenti è controllata contro lo storico dell'anno; ridotte e adattate non entrano nello storico. |
 | `versioni.<ID>.fattore_tempo`, `tempo_osservato_minuti` | Facoltativi, numeri positivi (`versione --fattore-tempo`, `--tempo-osservato`). Il fattore di una versione ridotta o adattata si chiede sempre al docente ([REGOLA-TEM-02](regole.md#regola-tem-02--fattore-di-tempo-delle-prove-adattate)). |
 | `approvazioni.json` (file a parte) | `{ID: {scaletta|registro: voce}}` scritto dal comando `approva`: revisione SHA-256 del file, contesto, `base` (versione di base), `data`, `esito`, e `conferma` (parole del docente) oppure `delega` (parole con cui il docente ha delegato quella sola approvazione). Non compilarlo a mano. Per i progetti esistenti: `cartelle.py migra DIR --approvazioni --applica`. |
 

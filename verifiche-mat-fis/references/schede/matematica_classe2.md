@@ -6,36 +6,36 @@ Età indicativa: 15–16 anni. Ambito: prove scritte e laboratorio. Si legge con
 
 Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
 
-| Sigla | Argomento | Unità |
+| Sigla | Argomento | Minimo |
 |---|---|---|
-| algoritmi | Algoritmi e diagrammi di flusso | 7.1 |
-| radicali | Radicali | 8.1 |
-| piano_cartesiano | Piano cartesiano | 8.2 |
-| funzione_lineare | Funzione lineare | 8.2 |
-| sistemi_lineari | Sistemi lineari | 8.3 |
-| sistemi_letterali_matrici | Sistemi letterali e matrici | 8.3 |
-| retta | Equazione della retta | 8.4 |
-| distanza_punto_retta | Distanza punto-retta e semipiani | 8.4 |
-| eq_2grado | Equazioni di secondo grado | 9.1 |
-| eq_parametriche_2grado | Equazioni parametriche di secondo grado | 9.1 |
-| parabola | Parabola | 9.2 |
-| sistemi_2grado | Sistemi di secondo grado | 9.2 |
-| diseq_2grado | Disequazioni di secondo grado | 9.3 |
-| eq_diseq_grado_sup | Equazioni e disequazioni di grado superiore | 9.4 |
-| eq_polinomiali_sistemi | Equazioni polinomiali e sistemi di grado superiore | 9.4 |
-| eq_diseq_irrazionali | Equazioni e disequazioni irrazionali | 9.5 |
-| eq_diseq_val_assoluto | Equazioni e disequazioni con valore assoluto | 9.6 |
-| prob_eventi | Eventi e definizioni di probabilità | 10.1 |
-| prob_somma_prodotto | Somma e prodotto logico di eventi | 10.1 |
-| circonferenza_cerchio | Circonferenza e cerchio | 11.1 |
-| poligoni_inscr_circoscr | Poligoni inscritti e circoscritti | 11.2 |
-| poligoni_regolari | Poligoni regolari | 11.2 |
-| aree_poligoni | Aree dei poligoni | 12.1 |
-| equiestensione_cerchio | Equiestensione e area del cerchio | 12.1 |
-| pitagora_euclide | Teoremi di Pitagora e di Euclide | 12.1 |
-| talete_similitudine | Teorema di Talete e similitudine | 13.1 |
-| similitudine_complementi | Complementi di similitudine e omotetie | 13.1 |
-| trigonometria_cenni | Cenni di trigonometria | 13.1 |
+| algoritmi | Algoritmi e diagrammi di flusso | no |
+| radicali | Radicali | sì |
+| piano_cartesiano | Piano cartesiano | sì |
+| funzione_lineare | Funzione lineare | sì |
+| sistemi_lineari | Sistemi lineari | sì |
+| sistemi_letterali_matrici | Sistemi letterali e matrici | sì |
+| retta | Equazione della retta | sì |
+| distanza_punto_retta | Distanza punto-retta e semipiani | sì |
+| eq_2grado | Equazioni di secondo grado | sì |
+| eq_parametriche_2grado | Equazioni parametriche di secondo grado | sì |
+| parabola | Parabola | sì |
+| sistemi_2grado | Sistemi di secondo grado | sì |
+| diseq_2grado | Disequazioni di secondo grado | sì |
+| eq_diseq_grado_sup | Equazioni e disequazioni di grado superiore | sì |
+| eq_polinomiali_sistemi | Equazioni polinomiali e sistemi di grado superiore | sì |
+| eq_diseq_irrazionali | Equazioni e disequazioni irrazionali | no |
+| eq_diseq_val_assoluto | Equazioni e disequazioni con valore assoluto | no |
+| prob_eventi | Eventi e definizioni di probabilità | no |
+| prob_somma_prodotto | Somma e prodotto logico di eventi | no |
+| circonferenza_cerchio | Circonferenza e cerchio | sì |
+| poligoni_inscr_circoscr | Poligoni inscritti e circoscritti | sì |
+| poligoni_regolari | Poligoni regolari | sì |
+| aree_poligoni | Aree dei poligoni | sì |
+| equiestensione_cerchio | Equiestensione e area del cerchio | sì |
+| pitagora_euclide | Teoremi di Pitagora e di Euclide | sì |
+| talete_similitudine | Teorema di Talete e similitudine | sì |
+| similitudine_complementi | Complementi di similitudine e omotetie | sì |
+| trigonometria_cenni | Cenni di trigonometria | sì |
 
 ## Aspettative della classe
 
@@ -64,7 +64,7 @@ Mantiene la raccolta esplicita e le convenzioni della prima. Distingue la scelta
 
 Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
 
-### Unità 7.1 · Elementi di informatica (solo per le classi degli indirizzi di ordinamento e sportivo)
+### Elementi di informatica (solo per le classi degli indirizzi di ordinamento e sportivo)
 
 **Contenuti**
 
@@ -83,7 +83,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Saper descrivere un algoritmo mediante pseudocodifica
 - non minimo · Saper risolvere un problema di geometria sfruttando i software di geometria dinamica
 
-### Unità 8.1 · Radicali e numeri reali
+### Radicali e numeri reali
 
 **Contenuti**
 
@@ -102,7 +102,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Razionalizzare il denominatore di una frazione
 - minimo · Risolvere equazioni e disequazioni con coefficienti irrazionali
 
-### Unità 8.2 · Piano cartesiano e funzioni lineari
+### Piano cartesiano e funzioni lineari
 
 **Contenuti**
 
@@ -118,7 +118,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Riconoscere e applicare semplici isometrie
 - minimo · Risolvere problemi lineari
 
-### Unità 8.3 · Sistemi lineari e matrici
+### Sistemi lineari e matrici
 
 **Contenuti**
 
@@ -137,7 +137,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Risolvere sistemi di tre equazioni in tre incognite
 - minimo · Risolvere problemi mediante i sistemi
 
-### Unità 8.4 · Geometria analitica delle rette
+### Geometria analitica delle rette
 
 **Contenuti**
 
@@ -155,7 +155,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Calcolare l’equazione di semipiani e altre figure
 - minimo · Risolvere problemi su rette e segmenti
 
-### Unità 9.1 · Equazioni di secondo grado
+### Equazioni di secondo grado
 
 **Contenuti**
 
@@ -173,7 +173,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Risolvere quesiti riguardanti equazioni parametriche di secondo grado
 - minimo · Risolvere problemi di secondo grado
 
-### Unità 9.2 · Parabola e sistemi di secondo grado
+### Parabola e sistemi di secondo grado
 
 **Contenuti**
 
@@ -188,7 +188,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Disegnare una parabola, individuando vertice ed asse
 - minimo · Risolvere sistemi di secondo grado e problemi di ottimizzazione
 
-### Unità 9.3 · Disequazioni di secondo grado
+### Disequazioni di secondo grado
 
 **Contenuti**
 
@@ -205,7 +205,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Risolvere disequazioni fratte
 - minimo · Risolvere sistemi di disequazioni
 
-### Unità 9.4 · Algebra di grado superiore al secondo
+### Algebra di grado superiore al secondo
 
 **Contenuti**
 
@@ -220,7 +220,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Risolvere equazioni biquadratiche, binomie e trinomie
 - non minimo · Risolvere disequazioni (*) e sistemi di grado superiore al secondo
 
-### Unità 9.5 · Equazioni e disequazioni irrazionali
+### Equazioni e disequazioni irrazionali
 
 **Contenuti**
 
@@ -235,7 +235,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Risolvere equazioni e disequazioni irrazionali
 - non minimo · Risolvere problemi modellizzabili con equazioni irrazionali
 
-### Unità 9.6 · Equazioni e disequazioni con valori assoluti
+### Equazioni e disequazioni con valori assoluti
 
 **Contenuti**
 
@@ -249,7 +249,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Risolvere equazioni e disequazioni con valori assoluti
 - non minimo · Risolvere problemi modellizzabili con equazioni con valori assoluti
 
-### Unità 10.1 · Probabilità
+### Probabilità
 
 **Contenuti**
 
@@ -267,7 +267,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - non minimo · Calcolare la probabilità condizionata
 - non minimo · Calcolare la probabilità di un evento aleatorio, secondo la concezione statistica
 
-### Unità 11.1 · Circonferenza e cerchio
+### Circonferenza e cerchio
 
 **Contenuti**
 
@@ -283,7 +283,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Dimostrare le proprietà delle corde, degli angoli, delle tangenti ad una circonferenza
 - minimo · Individuare la posizione reciproca tra due circonferenze
 
-### Unità 11.2 · Poligoni inscritti e circoscritti
+### Poligoni inscritti e circoscritti
 
 **Contenuti**
 
@@ -298,7 +298,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Disegnare correttamente le figure descritte
 - minimo · Individuare i punti notevoli di un triangolo e le relative proprietà
 
-### Unità 12.1 · Aree e teoremi di Pitagora e Euclide
+### Aree e teoremi di Pitagora e Euclide
 
 **Contenuti**
 
@@ -318,7 +318,7 @@ Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo mini
 - minimo · Ricostruire dimostrazioni di geometria con particolare riferimento ai teoremi di Pitagora ed Euclide
 - minimo · Risolvere problemi utilizzando i teoremi di Pitagora e di Euclide
 
-### Unità 13.1 · Teorema di Talete e similitudine
+### Teorema di Talete e similitudine
 
 **Contenuti**
 

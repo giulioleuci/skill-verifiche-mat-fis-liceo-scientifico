@@ -49,14 +49,18 @@ def copia(sorgente, destinazione):
     shutil.copy(sorgente, destinazione)
 
 
-def prova_da_modello(corpo, supporti=None, preambolo=""):
+MACRO_GRIGLIA = {"competenze": "grigliacompetenze", "esame_matematica": "grigliaesamematematica",
+                 "esame_fisica": "grigliaesamefisica", "esame_mista": "grigliaesamemista", "laboratorio": "griglialaboratorio"}
+
+
+def prova_da_modello(corpo, supporti=None, preambolo="", griglia="competenze"):
     """Prova dal modello canonico: consegne al posto del segnaposto, supporti confermati dopo l'unico \\vfill,
-    nessuna griglia in calce (brief griglia = nessuna)."""
+    griglia in calce scelta nel brief (macro del modello)."""
     t = (SKILL / "assets/modello_verifica.tex").read_text(encoding="utf-8")
     t = re.sub(r"% Inserire qui le consegne concordate[^\n]*\n", lambda _: corpo.strip() + "\n", t)
     t = re.sub(r"% Inserire qui \\supportiprova.*?% Identificativi studente su riga aperta\.\n",
                lambda _: (supporti.strip() + "\n\n" if supporti else ""), t, flags=re.S)
-    t = re.sub(r"\n% Sostituire o omettere questa griglia[^\n]*\n\\grigliacompetenze\n", "\n", t)
+    t = re.sub(r"\n% Griglie disponibili[^\n]*\n% Sostituire o omettere[^\n]*\n\\grigliacompetenze\n", f"\n\\\\{MACRO_GRIGLIA[griglia]}\n", t)
     if preambolo:
         t = t.replace("\\begin{document}", preambolo.strip() + "\n\n\\begin{document}", 1)
     return t
@@ -71,7 +75,7 @@ def brief(c, **valori):
     progetto("brief", "verifica", c, out=k / "brief_verifica.json")
 
 
-def scaletta_e_prova(c, nome, durata, conferma, corpo, supporti=None, preambolo=""):
+def scaletta_e_prova(c, nome, durata, conferma, corpo, supporti=None, preambolo="", griglia="competenze"):
     """Scaletta controllata e approvata, poi prova dal modello, traccia e PDF."""
     k = c / "controlli"
     progetto("versione", c, "A", "--durata", durata, "--font", "Palatino")
@@ -80,7 +84,7 @@ def scaletta_e_prova(c, nome, durata, conferma, corpo, supporti=None, preambolo=
     progetto("tempi", c, "A", out=k / "tempi_A.json")
     progetto("approva", c, "A", "scaletta", "--conferma", conferma)
     progetto("scaletta", "scheletro", c, "A")
-    (c / "prove/prova_A.tex").write_text(prova_da_modello(corpo, supporti, preambolo), encoding="utf-8")
+    (c / "prove/prova_A.tex").write_text(prova_da_modello(corpo, supporti, preambolo, griglia), encoding="utf-8")
     progetto("traccia", c, "A")
     script("compila.py", "prova", c, "A")
 
@@ -113,7 +117,7 @@ def es01(sorg="01_CINEMATICA_2D"):
     brief(c, livello_classe="medio", anno_classe=3, durata_minuti=100,
           programma_svolto="Vettori, cinematica unidimensionale, moto parabolico e moti circolari",
           argomenti="moto_parabolico, moti_circolari, vettori_cinematica_1d",
-          struttura="Tre esercizi: un problema in 4 punti, uno in 3 punti, uno in 2 punti", griglia="nessuna", prove_adattate="no")
+          struttura="Tre esercizi: un problema in 4 punti, uno in 3 punti, uno in 2 punti", griglia="competenze", prove_adattate="no")
     copia(SORGENTI / sorg / "calcoli/verifica_calcoli_A.py", c / "calcoli/verifica_calcoli_A.py")
     script("calcoli.py", "esegui", c, "verifica_calcoli_A.py")
     scaletta_e_prova(c, sorg, 100, "Approvata dal docente (esempio)",
@@ -131,11 +135,11 @@ def es02(sorg="02_ESAME_MISTA_MAT"):
     brief(c, livello_classe="alto", anno_classe=5, durata_minuti=120,
           programma_svolto="Equazioni differenziali, studio di funzione, volumi dei solidi, induzione elettromagnetica, circuiti RL, distribuzioni di probabilità",
           argomenti="eq_diff, studio_funzione, autoinduzione_energia, lab5_analisi_dati, volumi_solidi, induzione_elettromagnetica, distribuzioni_notevoli",
-          struttura="Un problema in 4 punti e tre quesiti, senza scelte", griglia="nessuna", prove_adattate="no")
+          struttura="Un problema in 4 punti e tre quesiti, senza scelte", griglia="esame_mista", prove_adattate="no")
     copia(src / "calcoli/verifica_calcoli_A.py", c / "calcoli/verifica_calcoli_A.py")
     script("calcoli.py", "esegui", c, "verifica_calcoli_A.py")
     scaletta_e_prova(c, sorg, 120, "Approvata dal docente (esempio)", (src / "corpo_prova_A.tex").read_text(encoding="utf-8"),
-                     preambolo=(src / "preambolo_A.tex").read_text(encoding="utf-8"))
+                     preambolo=(src / "preambolo_A.tex").read_text(encoding="utf-8"), griglia="esame_mista")
     registro_approvato(c, sorg, "alto", "Approvato dal docente (esempio)", "--griglia", "mista")
     correttore(c, sorg, "alto")
     chiudi(c)
@@ -148,11 +152,11 @@ def es03(sorg="03_LABORATORIO_PENDOLO"):
     brief(c, livello_classe="medio", anno_classe=1, durata_minuti=100,
           programma_svolto="Misure ripetute, semidispersione, misure indirette e propagazione, tabelle e grafici con barre di errore, compatibilità",
           argomenti="lab1_pendolo_g, lab1_misure_ripetute, lab1_misure_indirette, lab1_tabelle_grafici, lab1_compatibilita",
-          struttura="Due esercizi di laboratorio: misure ripetute di T10 e retta T^2-L", griglia="nessuna", prove_adattate="no")
+          struttura="Due esercizi di laboratorio: misure ripetute di T10 e retta T^2-L", griglia="laboratorio", prove_adattate="no")
     copia(src / "calcoli/verifica_calcoli_A.py", c / "calcoli/verifica_calcoli_A.py")
     script("calcoli.py", "esegui", c, "verifica_calcoli_A.py")
     scaletta_e_prova(c, sorg, 100, "Approvata dal docente (esempio)", (src / "corpo_prova_A.tex").read_text(encoding="utf-8"),
-                     (src / "supporti_A.tex").read_text(encoding="utf-8"))
+                     (src / "supporti_A.tex").read_text(encoding="utf-8"), griglia="laboratorio")
     registro_approvato(c, sorg, "medio", "Approvato dal docente (esempio)", "--griglia", "laboratorio")
     correttore(c, sorg, "medio")
     chiudi(c)
