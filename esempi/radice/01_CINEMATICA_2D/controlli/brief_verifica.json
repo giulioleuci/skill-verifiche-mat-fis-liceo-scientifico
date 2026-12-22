@@ -3,9 +3,9 @@
   "valori": {
     "livello_classe": "medio",
     "anno_classe": "3",
-    "programma_svolto": "Vettori, cinematica unidimensionale, moto parabolico e moti circolari",
+    "programma_svolto": "Vettori, moto parabolico, moto circolare uniforme e composizione delle velocità",
     "durata_minuti": 100,
-    "argomenti": "moto_parabolico, moti_circolari, vettori_cinematica_1d",
+    "argomenti": "moto_parabolico, moto_circolare_uniforme, relativita_galileiana",
     "struttura": "Tre esercizi: un problema in 4 punti, uno in 3 punti, uno in 2 punti",
     "griglia": "competenze",
     "prove_adattate": "no",

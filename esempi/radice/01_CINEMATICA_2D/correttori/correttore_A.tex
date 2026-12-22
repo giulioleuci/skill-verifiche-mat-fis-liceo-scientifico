@@ -259,7 +259,7 @@ E09 & Scrive le componenti della velocità all'istante di impatto & d & \sigla{A
 E10 & Calcola il modulo della velocità e l'angolo di impatto con la calcolatrice & d & \sigla{SVI} & 30\\
 E11 & Spiega che la componente orizzontale è costante perché manca accelerazione orizzontale & d & \sigla{ARG} & 35\\
 }
-\registrogruppo{2}{moti\_circolari}{
+\registrogruppo{2}{moto\_circolare\_uniforme}{
 E12 & Scrive le relazioni fra periodo, frequenza, velocità angolare e velocità & a & \sigla{ANA} & 30\\
 E13 & Calcola frequenza e velocità angolare con le unità & a & \sigla{SVI} & 30\\
 E14 & Calcola il modulo della velocità & a & \sigla{SVI} & 15\\
@@ -269,7 +269,7 @@ E17 & Sceglie assi con origine nel centro e scrive le componenti per ogni asse &
 E18 & Ricava l'angolo percorso e le componenti con i segni corretti & c & \sigla{SVI} & 50\\
 E19 & Verifica i moduli e commenta il significato del segno delle componenti & c & \sigla{ARG} & 35\\
 }
-\registrogruppo{3}{vettori\_cinematica\_1d}{
+\registrogruppo{3}{relativita\_galileiana}{
 E20 & Disegna i vettori velocità del nuotatore e della corrente e ne scrive le componenti con unità & a & \sigla{COM} & 50\\
 E21 & Individua la condizione di approdo di fronte: componente della velocità lungo la riva nulla & a & \sigla{ANA} & 55\\
 E22 & Sceglie il sistema di riferimento con un asse lungo la riva & a & \sigla{ANA} & 30\\
@@ -290,8 +290,8 @@ Totale & 355 & 370 & 145 & 130 & 1000\\\bottomrule
 \end{tabular}}{\begin{tabular}{@{}lr@{}}\toprule
 Argomento & Max\\\midrule
 moto\_parabolico & 400\\
-moti\_circolari & 250\\
-vettori\_cinematica\_1d & 350\\
+moto\_circolare\_uniforme & 250\\
+relativita\_galileiana & 350\\
 \midrule
 Totale & 1000\\\bottomrule
 \end{tabular}}
@@ -406,21 +406,21 @@ Un seggiolino di una giostra descrive in un piano orizzontale una circonferenza 
 \begin{enumerate}[label=\alph*),leftmargin=*,nosep]\item Calcola frequenza, velocità angolare e modulo della velocità.\item Calcola il modulo dell'accelerazione e rappresenta, nella posizione iniziale, i vettori velocità e accelerazione.\item Scrivi le componenti cartesiane della velocità e dell'accelerazione all'istante $t=\um{1.0}{s}$ e verificane i moduli.\end{enumerate}
 \end{enun}
 \punto{Punto a}
-\evidenza{E12}{2/a}{ANA}{moti\_circolari}{30}
+\evidenza{E12}{2/a}{ANA}{moto\_circolare\_uniforme}{30}
 \begin{boxana}[{Scrive le relazioni fra periodo, frequenza, velocità angolare e velocità}]
 \begin{enumerate}
 \item { Relazioni: $f=\dfrac1T$, $\omega=\dfrac{2\pi}{T}$ e $v=\omega\,R$. }
 \end{enumerate}
 
 \end{boxana}
-\evidenza{E13}{2/a}{SVI}{moti\_circolari}{30}
+\evidenza{E13}{2/a}{SVI}{moto\_circolare\_uniforme}{30}
 \begin{boxsvi}[{Calcola frequenza e velocità angolare con le unità}]
 \begin{enumerate}
 \item { Frequenza e velocità angolare: $f=\ris{es2.f}$ e $\omega=\ris{es2.omega}$. }
 \end{enumerate}
 
 \end{boxsvi}
-\evidenza{E14}{2/a}{SVI}{moti\_circolari}{15}
+\evidenza{E14}{2/a}{SVI}{moto\_circolare\_uniforme}{15}
 \begin{boxsvi}[{Calcola il modulo della velocità}]
 \begin{enumerate}
 \item { Velocità: $v=\omega\,R=\ris{es2.v}$. }
@@ -429,7 +429,7 @@ Un seggiolino di una giostra descrive in un piano orizzontale una circonferenza 
 \criteri{\item{Errore trascinato da E13. Con $\omega$ errata ma coerente il prodotto $\omega R$ ottiene il massimo.}}
 \end{boxsvi}
 \punto{Punto b}
-\evidenza{E15}{2/b}{SVI}{moti\_circolari}{20}
+\evidenza{E15}{2/b}{SVI}{moto\_circolare\_uniforme}{20}
 \begin{boxsvi}[{Calcola il modulo dell'accelerazione centripeta}]
 \begin{enumerate}
 \item { Accelerazione centripeta: $a_{\text{c}}=\omega^2R=\dfrac{v^2}{R}=\ris{es2.ac}$. }
@@ -437,7 +437,7 @@ Un seggiolino di una giostra descrive in un piano orizzontale una circonferenza 
 
 \criteri{\item{Errore trascinato da E14. Con $v$ errata ma coerente $v^2/R$ ottiene il massimo.}}
 \end{boxsvi}
-\evidenza{E16}{2/b}{COM}{moti\_circolari}{30}
+\evidenza{E16}{2/b}{COM}{moto\_circolare\_uniforme}{30}
 \begin{boxcom}[{Rappresenta in un disegno direzione e verso dei vettori velocità e accelerazione}]
 \begin{enumerate}
 \item { In $(R,0)$ la velocità è tangente alla circonferenza, parallela all'asse $y$ e nel verso del moto; l'accelerazione è diretta verso il centro, lungo $-x$. \begin{center}\ris{es2.schema}\end{center} }
@@ -446,14 +446,14 @@ Un seggiolino di una giostra descrive in un piano orizzontale una circonferenza 
 \criteri{\item{Velocità tangente nel verso del moto, accelerazione verso il centro.}}
 \end{boxcom}
 \punto{Punto c}
-\evidenza{E17}{2/c}{ANA}{moti\_circolari}{40}
+\evidenza{E17}{2/c}{ANA}{moto\_circolare\_uniforme}{40}
 \begin{boxana}[{Sceglie assi con origine nel centro e scrive le componenti per ogni asse}]
 \begin{enumerate}
 \item { Assi con origine nel centro e $x$ per la posizione iniziale; con $\varphi$ angolo percorso, per ogni asse: $v_x=-v\sen\varphi$, $v_y=v\cos\varphi$, $a_x=-a_{\text{c}}\cos\varphi$, $a_y=-a_{\text{c}}\sen\varphi$. }
 \end{enumerate}
 
 \end{boxana}
-\evidenza{E18}{2/c}{SVI}{moti\_circolari}{50}
+\evidenza{E18}{2/c}{SVI}{moto\_circolare\_uniforme}{50}
 \begin{boxsvi}[{Ricava l'angolo percorso e le componenti con i segni corretti}]
 \begin{enumerate}
 \item { Angolo percorso dopo $\um{1.0}{s}$: $\varphi=\omega\,t=\ris{es2.fase}$. }
@@ -464,7 +464,7 @@ Un seggiolino di una giostra descrive in un piano orizzontale una circonferenza 
 \criteri{\item{Errore trascinato da E13. L'angolo $\omega t$ con $\omega$ errata ma coerente è accettato.}
 \item{Errore tipico. Usa l'angolo in gradi nella formula di $\omega$.}}
 \end{boxsvi}
-\evidenza{E19}{2/c}{ARG}{moti\_circolari}{35}
+\evidenza{E19}{2/c}{ARG}{moto\_circolare\_uniforme}{35}
 \begin{boxarg}[{Verifica i moduli e commenta il significato del segno delle componenti}]
 \begin{enumerate}
 \item { Moduli: $\sqrt{v_x^2+v_y^2}=\ris{es2.v_ver}$ e $\sqrt{a_x^2+a_y^2}=\ris{es2.a_ver}$, uguali a $v$ e $a_{\text{c}}$. Con $v_x<0$ e $v_y>0$ la velocità punta in alto a sinistra; con $a_x<0$ e $a_y<0$ l'accelerazione punta in basso a sinistra, verso il centro. }
@@ -478,7 +478,7 @@ Un nuotatore attraversa un canale largo $\um{60}{m}$, dove l'acqua scorre parall
 \begin{enumerate}[label=\alph*),leftmargin=*,nosep]\item Individua come orientare la direzione di nuoto rispetto alla riva per approdare di fronte al punto di partenza e calcola la durata della traversata.\item Determina di quanto sarebbe trascinato dalla corrente nuotando perpendicolarmente alla riva e confronta le durate delle due traversate.\end{enumerate}
 \end{enun}
 \punto{Punto a}
-\evidenza{E20}{3/a}{COM}{vettori\_cinematica\_1d}{50}
+\evidenza{E20}{3/a}{COM}{relativita\_galileiana}{50}
 \begin{boxcom}[{Disegna i vettori velocità del nuotatore e della corrente e ne scrive le componenti con unità}]
 \begin{enumerate}
 \item { Vettori: corrente $\vec u=(u,0)$ parallela alla riva; velocità di nuoto $\vec v_{\text{n}}$ di modulo $\um{1.5}{m/s}$ inclinata dell'angolo $\theta$ rispetto all'asse $y$, verso monte. Componenti: $v_{\text{n},x}=-v_{\text{n}}\sen\theta$ e $v_{\text{n},y}=v_{\text{n}}\cos\theta$ (in $\si{m/s}$). }
@@ -486,7 +486,7 @@ Un nuotatore attraversa un canale largo $\um{60}{m}$, dove l'acqua scorre parall
 
 \criteri{\item{Il disegno mostra riva, corrente, velocità di nuoto e angolo con la normale alla riva.}}
 \end{boxcom}
-\evidenza{E21}{3/a}{ANA}{vettori\_cinematica\_1d}{55}
+\evidenza{E21}{3/a}{ANA}{relativita\_galileiana}{55}
 \begin{boxana}[{Individua la condizione di approdo di fronte: componente della velocità lungo la riva nulla}]
 \begin{enumerate}
 \item { Approdo di fronte: la velocità rispetto alla riva, $\vec v=\vec u+\vec v_{\text{n}}$, non ha componente lungo $x$. }
@@ -494,21 +494,21 @@ Un nuotatore attraversa un canale largo $\um{60}{m}$, dove l'acqua scorre parall
 
 \criteri{\item{Si accetta anche la formulazione «le componenti lungo la riva si compensano».}}
 \end{boxana}
-\evidenza{E22}{3/a}{ANA}{vettori\_cinematica\_1d}{30}
+\evidenza{E22}{3/a}{ANA}{relativita\_galileiana}{30}
 \begin{boxana}[{Sceglie il sistema di riferimento con un asse lungo la riva}]
 \begin{enumerate}
 \item { Riferimento: asse $x$ lungo la riva nel verso della corrente, asse $y$ perpendicolare alla riva verso l'altra sponda, origine nel punto di partenza. }
 \end{enumerate}
 
 \end{boxana}
-\evidenza{E23}{3/a}{ANA}{vettori\_cinematica\_1d}{35}
+\evidenza{E23}{3/a}{ANA}{relativita\_galileiana}{35}
 \begin{boxana}[{Scrive le equazioni per ogni asse con la corrente e la velocità di nuoto}]
 \begin{enumerate}
 \item { Equazioni per asse: $v_x=u-v_{\text{n}}\sen\theta=0$ e $v_y=v_{\text{n}}\cos\theta$. }
 \end{enumerate}
 
 \end{boxana}
-\evidenza{E24}{3/a}{SVI}{vettori\_cinematica\_1d}{40}
+\evidenza{E24}{3/a}{SVI}{relativita\_galileiana}{40}
 \begin{boxsvi}[{Ricava il seno dell'angolo di nuoto e la componente trasversale della velocità}]
 \begin{enumerate}
 \item { Dall'asse $x$: $\sen\theta=\dfrac{u}{v_{\text{n}}}=\ris{es3.sin}$, quindi $\theta=\ris{es3.theta}$ con la funzione inversa del seno della calcolatrice. Componente trasversale: $v_y=\sqrt{v_{\text{n}}^2-u^2}=\ris{es3.v_trasv}$. }
@@ -516,7 +516,7 @@ Un nuotatore attraversa un canale largo $\um{60}{m}$, dove l'acqua scorre parall
 
 \criteri{\item{Errore trascinato da E23. Con equazioni sbagliate ma coerenti il calcolo del seno ottiene il massimo se $\sen\theta\le1$.}}
 \end{boxsvi}
-\evidenza{E25}{3/a}{SVI}{vettori\_cinematica\_1d}{30}
+\evidenza{E25}{3/a}{SVI}{relativita\_galileiana}{30}
 \begin{boxsvi}[{Calcola la durata della traversata con la componente trasversale}]
 \begin{enumerate}
 \item { Durata: $t=\dfrac{\um{60}{m}}{v_y}=\ris{es3.t_att}$. }
@@ -524,7 +524,7 @@ Un nuotatore attraversa un canale largo $\um{60}{m}$, dove l'acqua scorre parall
 
 \criteri{\item{Errore trascinato da E24. Il rapporto con una componente errata è accettato se il procedimento è corretto.}}
 \end{boxsvi}
-\evidenza{E26}{3/a}{ARG}{vettori\_cinematica\_1d}{40}
+\evidenza{E26}{3/a}{ARG}{relativita\_galileiana}{40}
 \begin{boxarg}[{Giustifica che l'approdo di fronte richiede velocità di nuoto maggiore di quella della corrente}]
 \begin{enumerate}
 \item { La condizione $\sen\theta\le1$ richiede $u\le v_{\text{n}}$: qui la corrente è più lenta del nuotatore e l'approdo di fronte è possibile; se fosse $u>v_{\text{n}}$ nessun orientamento annullerebbe la deriva. }
@@ -532,7 +532,7 @@ Un nuotatore attraversa un canale largo $\um{60}{m}$, dove l'acqua scorre parall
 
 \end{boxarg}
 \punto{Punto b}
-\evidenza{E27}{3/b}{SVI}{vettori\_cinematica\_1d}{35}
+\evidenza{E27}{3/b}{SVI}{relativita\_galileiana}{35}
 \begin{boxsvi}[{Calcola durata e deriva nuotando perpendicolarmente alla riva}]
 \begin{enumerate}
 \item { Nuoto perpendicolare ($\theta=0$): $t_\perp=\dfrac{\um{60}{m}}{v_{\text{n}}}=\ris{es3.t_perp}$. }
@@ -540,7 +540,7 @@ Un nuotatore attraversa un canale largo $\um{60}{m}$, dove l'acqua scorre parall
 \end{enumerate}
 
 \end{boxsvi}
-\evidenza{E28}{3/b}{ARG}{vettori\_cinematica\_1d}{35}
+\evidenza{E28}{3/b}{ARG}{relativita\_galileiana}{35}
 \begin{boxarg}[{Confronta le due durate e spiega quale traversata è più breve}]
 \begin{enumerate}
 \item { Confronto: la traversata perpendicolare dura $\ris{es3.t_perp}$, circa $\ris{es3.dt}$ in meno di $\ris{es3.t_att}$, perché tutta la velocità di nuoto serve ad attraversare. Per approdare di fronte una parte serve a contrastare la corrente. }

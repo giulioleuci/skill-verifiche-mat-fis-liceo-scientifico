@@ -36,6 +36,9 @@ assert ("REGOLA-EVI-03", "avviso") in regole([{**buono[0], "Descrizione evidenza
 poco = [{**r, "Minimo": "no"} if i < 5 else dict(r) for i, r in enumerate(buono)]  # restano 410 punti con «sì»
 assert ("REGOLA-MIN-01", "errore") in regole(poco), "minimi sotto 600"
 assert ("REGOLA-MIN-01", "errore") in regole([{**buono[0], "Sigla argomento": "lab1_relazione"}, *buono[1:]]), "sì su argomento senza minimi"
+assert ("REGOLA-MIN-01", "errore") in regole([{**buono[0], "Sigla prerequisito": "logica_inesistente"}, *buono[1:]]), "sì con prerequisito non minimo"
+assert ("REGOLA-MIN-01", "errore") not in regole([{**buono[0], "Sigla prerequisito": "matematica"}, *buono[1:]]), "«matematica» non pesa sul Minimo"
+assert ("REGOLA-MIN-01", "errore") not in regole([{**buono[0], "Sigla prerequisito": "eq_2grado"}, *buono[1:]]), "prerequisito minimo ammesso"
 assert not any(x["regola"] == "REGOLA-MIN-01" for x in rd.controlla([{**r, "Minimo": "no", "Indicatore": "IND"} for r in buono])), "griglia d'esame esente"
 
 simili = [dict(r) for r in buono]

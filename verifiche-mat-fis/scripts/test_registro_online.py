@@ -13,7 +13,7 @@ H = ["Tipo riga", "ID prova", "Prova", "Evidenza", "Indicatore", "Argomento", "D
 RIGHE = [
     ["Scritto", "T1", "Prova uno", "", "", "", "2026-01-10", "50,00%", "", "", "", "", ""],
     ["Evidenza", "T1", "Prova uno", "E01", "ANA", "fasci_rette", "2026-01-10", "50,00%", "100", "", "100", "50", "20"],
-    ["Evidenza", "T1", "Prova uno", "E02", "SVI", "lavoro_energia_def", "2026-01-10", "50,00%", "100", "", "100", "100", "10"],
+    ["Evidenza", "T1", "Prova uno", "E02", "SVI", "energia", "2026-01-10", "50,00%", "100", "", "100", "100", "10"],
     ["Stato recupero", "T1", "Prova uno", "", "", "", "2026-01-10", "50,00%", "", "", "", "", "Ancora insufficiente"],
     ["Voto finale", "T1", "Prova uno", "", "", "", "2026-01-10", "50,00%", "", "", "6", "5,75", "4"],
     ["Orale", "O1", "", "", "", "", "2026-01-20", "50,00%", "", "", "", "", "70"],
@@ -33,15 +33,15 @@ def prova():
         al = tabelle.apri(d / "analisi.ods")["Alunni"]
         r = {row[0]: row for row in al.righe[1:]}
         assert [r[c][1] for c in ("S01", "S02", "S03")] == [6.0, 5.75, 7.5], r  # S03: (8*50 + 7*50)/100, il recupero T2 sostituisce T1
-        assert r["S02"][5] == ro.PREFISSO + "Fasci di rette", r["S02"][5]  # 50% < 60, lavoro_energia_def 100%
+        assert r["S02"][5] == ro.PREFISSO + "Fasci di rette", r["S02"][5]  # 50% < 60, energia 100%
         lb = tabelle.apri(d / "insufficienti.ods")
         ins = lb["Alunni"]
         assert [row[0] for row in ins.righe[1:]] == ["S02"], "soglia: 5,75 in giù, 6 escluso"
-        ins.imposta(2, 6, ro.PREFISSO + "Lavoro, energia e potenza, Fasci di rette")  # modifica del docente
+        ins.imposta(2, 6, ro.PREFISSO + "Massimi, minimi e flessi, Fasci di rette")  # modifica del docente
         lb.salva(d / "insufficienti.ods")
         ro.cmd_gruppi("3A_MAT", t)
         g = json.loads((d / "gruppi_recupero.json").read_text(encoding="utf-8"))
-        assert g[0]["argomenti"] == ["Fasci di rette", "Lavoro, energia e potenza"], g  # la virgola nel nome non separa
+        assert g[0]["argomenti"] == ["Fasci di rette", "Massimi, minimi e flessi"], g  # la virgola nel nome non separa
         prima = (d / "registro.csv").read_bytes()
         f.write_text("CSV,non,valido\n", encoding="utf-8")
         try:

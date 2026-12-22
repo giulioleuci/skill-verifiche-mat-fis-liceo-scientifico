@@ -4,40 +4,38 @@ Età indicativa: 14–15 anni. Ambito: prove scritte e laboratorio. Si legge con
 
 ## Argomenti predefiniti
 
-Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
+Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita. Una riga per sigla, nell'ordine di svolgimento: «Minimo» vale per tutta la riga ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)), «Programma» ne elenca i contenuti.
 
-| Sigla | Argomento | Minimo |
-|---|---|---|
-| numeri_n_z_q | Insiemi numerici N, Z, Q | no |
-| divisibilita | Divisibilità, MCD e mcm | no |
-| sist_numerazione | Sistemi di numerazione | no |
-| prop_percentuali | Proporzioni e percentuali | no |
-| numeri_reali | Numeri reali e approssimazioni | no |
-| insiemi | Insiemi | no |
-| logica | Logica | no |
-| relazioni | Relazioni | no |
-| monomi | Monomi | sì |
-| polinomi | Polinomi | sì |
-| prodotti_notevoli | Prodotti notevoli | sì |
-| funzioni | Funzioni numeriche | sì |
-| funzioni_composizione | Composizione e proprietà delle funzioni | sì |
-| eq_lineari | Equazioni lineari | sì |
-| diseq_lineari | Disequazioni lineari | sì |
-| div_polinomi | Divisione tra polinomi | sì |
-| scomposizione | Scomposizione dei polinomi | sì |
-| frazioni_algebriche | Frazioni algebriche | sì |
-| eq_fratte_letterali | Equazioni fratte e letterali | sì |
-| diseq_fratte | Disequazioni fratte e sistemi | sì |
-| diseq_letterali | Disequazioni letterali | sì |
-| stat_descrittiva | Statistica descrittiva | sì |
-| geom_fondamenti | Fondamenti di geometria euclidea | sì |
-| congruenza_misura | Congruenza e misura | sì |
-| triangoli | Triangoli e congruenza | sì |
-| triangoli_complementi | Disuguaglianze nei triangoli e costruzioni | sì |
-| perpendicolari_parallele | Rette perpendicolari e parallele | sì |
-| quadrilateri | Quadrilateri | sì |
-| talete_fascio | Fascio di rette parallele | sì |
-| isometrie | Isometrie | no |
+| Sigla | Argomento | Minimo | Programma |
+|---|---|---|---|
+| numeri_n_z_q | Insiemi numerici, divisibilità e numerazione | no | insiemi N, Z, Q; operazioni, espressioni e proprietà; multipli, divisori e numeri primi; potenze con esponente naturale e intero; frazioni e numeri decimali; leggi di monotonia; sistemi di numerazione |
+| prop_percentuali | Proporzioni, percentuali e approssimazioni | no | proporzioni e percentuali; numeri irrazionali e reali; approssimazioni ed errori |
+| insiemi | Insiemi e relazioni | no | insiemi, simboli e operazioni; relazioni binarie, rappresentazioni e proprietà |
+| logica | Logica | no | simboli logici; proposizioni e connettivi; espressioni logiche ed equivalenza; analogie con le operazioni fra insiemi; quantificatori |
+| monomi | Monomi | sì | monomi, operazioni ed espressioni; M.C.D. e m.c.m. fra monomi |
+| polinomi | Polinomi e prodotti notevoli | sì | polinomi, operazioni ed espressioni; prodotti notevoli |
+| funzioni | Funzioni numeriche | sì | funzioni; funzioni lineari, quadratiche, di proporzionalità diretta e inversa |
+| funzioni_composizione | Composizione e proprietà delle funzioni | no | composizione di funzioni; funzioni iniettive, suriettive, biunivoche |
+| eq_lineari | Equazioni lineari | sì | identità ed equazioni; princìpi di equivalenza; equazioni determinate, indeterminate, impossibili |
+| diseq_lineari | Disequazioni lineari e sistemi | sì | disuguaglianze e disequazioni; princìpi di equivalenza; disequazioni sempre verificate e impossibili; sistemi di disequazioni, anche fratte o di grado superiore |
+| div_polinomi | Divisione tra polinomi | sì | divisione tra polinomi; teorema del resto; teorema di Ruffini |
+| scomp_raccoglimenti | Scomposizione per raccoglimento | sì | scomposizione per raccoglimento totale e parziale; M.C.D. e m.c.m. fra polinomi |
+| scomp_prodotti_notevoli | Scomposizione con i prodotti notevoli | sì | scomposizione con i prodotti notevoli |
+| scomp_trinomi | Scomposizione dei trinomi | sì | scomposizione dei trinomi |
+| scomp_ruffini | Scomposizione con Ruffini | sì | scomposizione con la regola di Ruffini; scomposizioni ed equazioni |
+| frazioni_algebriche | Frazioni algebriche | sì | frazioni algebriche e condizioni di esistenza; operazioni con le frazioni algebriche |
+| eq_fratte | Equazioni fratte | sì | equazioni lineari fratte; problemi modello |
+| eq_letterali | Equazioni letterali | no | equazioni lineari letterali; problemi modello |
+| diseq_fratte | Disequazioni fratte e prodotto | sì | disequazioni frazionarie; disequazioni prodotto e risolubili in modo analogo |
+| diseq_letterali | Disequazioni letterali | no | disequazioni letterali |
+| stat_descrittiva | Statistica descrittiva | sì | dati statistici, organizzazione e rappresentazione; frequenza e frequenza relativa; indici di posizione centrale e di variabilità |
+| geom_fondamenti | Enti geometrici, segmenti, angoli e misura | sì | definizioni, postulati, teoremi, dimostrazioni; punti, rette, piani; segmenti, angoli, poligonali e poligoni; congruenza e misura |
+| triangoli | Triangoli e congruenza | sì | triangoli; criteri di congruenza |
+| triangoli_complementi | Disuguaglianze nei triangoli e costruzioni | no | disuguaglianze nei triangoli; costruzioni con riga e compasso |
+| perpendicolari_parallele | Rette perpendicolari e parallele | sì | rette perpendicolari e parallele; criteri di parallelismo; angoli dei poligoni; congruenza dei triangoli rettangoli |
+| quadrilateri | Quadrilateri | sì | parallelogramma, rettangolo, quadrato, rombo, trapezio |
+| talete_fascio | Piccolo teorema di Talete e fascio di parallele | sì | piccolo teorema di Talete; fascio di rette parallele |
+| isometrie | Isometrie | no | isometrie nel piano cartesiano; traslazioni, simmetrie, rotazioni; composizione di trasformazioni |
 
 ## Aspettative della classe
 
@@ -69,300 +67,3 @@ Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinom
 | Prime dimostrazioni su segmenti e angoli | ARG | Il livello base comprende la sola elencazione delle proprietà fondamentali, anche se non comprende tutte quelle necessarie alla dimostrazione completa. |
 | Congruenza dei triangoli | ANA / SVI / ARG / COM | Dà lo stesso peso ad ANA e SVI e meno peso ad ARG. Richiede i segni sul disegno in COM. |
 | Perpendicolari e parallele | SVI / ARG | La figura da sola non basta mai a dimostrare, come in tutta la geometria euclidea dimostrativa. |
-
-## Programma
-
-Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
-
-### I numeri naturali e i numeri interi
-
-**Contenuti**
-
-- non minimo · Le leggi di monotonia nelle uguaglianze e nelle disuguaglianze
-
-**Abilità**
-
-- non minimo · Applicare le leggi di monotonia per ricavare una variabile numerica in una formula
-
-### I numeri razionali e i numeri reali
-
-**Contenuti**
-
-- non minimo · Approssimazioni ed errori
-
-**Abilità**
-
-- non minimo · Calcolare e confrontare errori assoluti e percentuali
-
-### Gli insiemi e la logica
-
-**Contenuti**
-
-- non minimo · Analogie e differenze nelle operazioni tra insiemi e tra proposizioni logiche
-
-**Abilità**
-
-- non minimo · Trasformare enunciati aperti in proposizioni mediante i quantificatori
-
-### Le relazioni
-
-### I monomi
-
-**Contenuti**
-
-- minimo · I monomi
-- minimo · Le operazioni e le espressioni con i monomi
-- minimo · M.C.D. e m.c.m. fra monomi
-
-**Abilità**
-
-- minimo · Sommare algebricamente i monomi
-- minimo · Calcolare prodotti, potenze e quozienti di monomi
-- minimo · Semplificare espressioni con operazioni e potenze di monomi
-- minimo · Calcolare il M.C.D. e il m.c.m. fra monomi
-
-### I polinomi
-
-**Contenuti**
-
-- minimo · I polinomi
-- minimo · Le operazioni e le espressioni con i polinomi
-- minimo · I prodotti notevoli
-
-**Abilità**
-
-- minimo · Sommare algebricamente i polinomi
-- minimo · Eseguire addizione, sottrazione e moltiplicazione di polinomi
-- minimo · Semplificare espressioni con operazioni e potenze di polinomi
-- minimo · Applicare i prodotti notevoli
-- minimo · Utilizzare il calcolo letterale per rappresentare e risolvere problemi
-
-### Le funzioni
-
-**Contenuti**
-
-- minimo · Le funzioni
-- non minimo · La composizione di funzioni
-- minimo · Le funzioni numeriche (lineari, quadratiche, di proporzionalità diretta e inversa)
-
-**Abilità**
-
-- non minimo · Rappresentare una funzione e stabilire se è iniettiva, suriettiva o biunivoca
-- minimo · Disegnare il grafico di una funzione lineare, quadratica, di proporzionalità diretta e inversa
-
-### Equazioni di primo grado numeriche intere
-
-**Contenuti**
-
-- non minimo · Le identità
-- minimo · Le equazioni
-- minimo · Le equazioni equivalenti e i princìpi di equivalenza
-- minimo · Equazioni determinate, indeterminate, impossibili
-
-**Abilità**
-
-- non minimo · Stabilire se un’uguaglianza è un’identità
-- minimo · Stabilire se un valore è soluzione di un’equazione
-- minimo · Applicare i princìpi di equivalenza delle equazioni
-- minimo · Risolvere equazioni intere
-- minimo · Utilizzare le equazioni per rappresentare e risolvere problemi
-
-### Le disequazioni di primo grado numeriche intere
-
-**Contenuti**
-
-- non minimo · Le disuguaglianze numeriche
-- minimo · Le disequazioni
-- minimo · Le disequazioni equivalenti e i princìpi di equivalenza
-- minimo · Disequazioni sempre verificate e disequazioni impossibili
-- minimo · I sistemi di disequazioni
-
-**Abilità**
-
-- minimo · Applicare i princìpi di equivalenza delle disequazioni
-- minimo · Risolvere disequazioni lineari e rappresentarne le soluzioni su una retta
-- minimo · Risolvere sistemi di disequazioni
-- minimo · Utilizzare le disequazioni per rappresentare e risolvere problemi
-
-### Divisibilità tra polinomi
-
-**Contenuti**
-
-- minimo · Divisione tra due polinomi
-- minimo · Teorema del resto
-- minimo · Il teorema di Ruffini
-
-**Abilità**
-
-- minimo · Eseguire la divisione tra due polinomi
-- minimo · Applicare la regola di Ruffini
-- minimo · Applicare il teorema del resto
-
-### La scomposizione dei polinomi
-
-**Contenuti**
-
-- minimo · La scomposizione in fattori dei polinomi
-- minimo · M.C.D. ed m.c.m. tra polinomi
-- minimo · Scomposizioni ed equazioni
-
-**Abilità**
-
-- minimo · Raccogliere a fattore comune
-- minimo · Fattorizzare un polinomio
-- minimo · Calcolare il M.C.D. e il m.c.m. fra polinomi
-
-### Le frazioni algebriche
-
-**Contenuti**
-
-- minimo · Le frazioni algebriche
-- minimo · Le operazioni con le frazioni algebriche
-- minimo · Le condizioni di esistenza di una frazione algebrica
-
-**Abilità**
-
-- minimo · Determinare le condizioni di esistenza di una frazione algebrica
-- minimo · Semplificare frazioni algebriche
-- minimo · Eseguire operazioni e potenze con le frazioni algebriche
-- minimo · Semplificare espressioni con le frazioni algebriche
-
-### Equazioni frazionarie e letterali
-
-**Contenuti**
-
-- minimo · Le equazioni lineari letterali e fratte
-- non minimo · Problemi che hanno come modello equazioni frazionarie e letterali
-
-**Abilità**
-
-- minimo · Risolvere equazioni fratte
-- non minimo · Risolvere equazioni letterali
-- non minimo · Utilizzare le equazioni per rappresentare e risolvere problemi
-
-### Disequazioni frazionarie e letterali
-
-**Contenuti**
-
-- minimo · Disequazioni frazionarie
-- minimo · Disequazioni prodotto e disequazioni risolubili con procedimento analogo
-- non minimo · Sistemi di disequazioni contenenti disequazioni frazionarie o di grado superiore al primo
-- non minimo · Disequazioni letterali
-
-**Abilità**
-
-- minimo · Risolvere disequazioni fratte
-- minimo · Risolvere sistemi di disequazioni
-- minimo · Utilizzare le disequazioni per rappresentare e risolvere problemi
-
-### Statistica
-
-**Contenuti**
-
-- minimo · I dati statistici, la loro organizzazione e la loro rappresentazione
-- minimo · La frequenza e la frequenza relativa
-- minimo · Gli indici di posizione centrale: media aritmetica, media ponderata, mediana e moda
-- minimo · Gli indici di variabilità: campo di variazione, scarto semplice medio, deviazione standard
-
-**Abilità**
-
-- minimo · Raccogliere, organizzare e rappresentare i dati
-- non minimo · Determinare frequenze assolute e relative
-- non minimo · Trasformare una frequenza relativa in percentuale
-- non minimo · Rappresentare graficamente una tabella di frequenze
-- non minimo · Calcolare gli indici di posizione centrale di una serie di dati
-- non minimo · Calcolare gli indici di variabilità di una serie di dati
-
-### Piano euclideo
-
-**Contenuti**
-
-- minimo · Definizioni, postulati, teoremi, dimostrazioni
-- minimo · I punti, le rette, i piani, lo spazio
-- minimo · Le parti della retta e le poligonali
-- minimo · Semipiani ed angoli
-- minimo · Poligoni
-
-**Abilità**
-
-- minimo · Eseguire operazioni tra segmenti e angoli
-- non minimo · Eseguire costruzioni
-
-### Dalla congruenza alla misura
-
-**Contenuti**
-
-- minimo · La congruenza ed i segmenti
-- minimo · La congruenza e gli angoli
-- minimo · Misure di segmenti ed angoli
-- minimo · La congruenza delle figure
-
-**Abilità**
-
-- minimo · Confrontare segmenti e angoli
-- non minimo · Eseguire costruzioni
-- minimo · Dimostrare teoremi su segmenti e angoli
-
-### Congruenza dei triangoli
-
-**Contenuti**
-
-- minimo · I triangoli
-- minimo · Criteri di congruenza per i triangoli
-- non minimo · Disuguaglianze nei triangoli
-- non minimo · Costruzioni con riga e compasso
-
-**Abilità**
-
-- minimo · Riconoscere gli elementi di un triangolo e le relazioni tra di essi
-- minimo · Applicare i criteri di congruenza dei triangoli
-- minimo · Utilizzare le proprietà dei triangoli isosceli ed equilateri
-- minimo · Dimostrare teoremi sui triangoli
-
-### Perpendicolari e parallele
-
-**Contenuti**
-
-- minimo · Le rette perpendicolari
-- minimo · Le rette parallele
-- minimo · Criteri di parallelismo
-- non minimo · Proprietà degli angoli nei poligoni
-- non minimo · Congruenza e triangoli rettangoli
-
-**Abilità**
-
-- minimo · Applicare i criteri di congruenza dei triangoli rettangoli
-- minimo · Dimostrare teoremi sugli angoli dei poligoni
-
-### Quadrilateri
-
-**Contenuti**
-
-- minimo · Il parallelogramma
-- minimo · Il rettangolo
-- minimo · Il quadrato
-- minimo · Il rombo
-- minimo · Il trapezio
-- non minimo · Piccolo teorema di Talete
-
-**Abilità**
-
-- minimo · Applicare il teorema delle rette parallele e il suo inverso
-- minimo · Dimostrare teoremi sui parallelogrammi e le loro proprietà
-- non minimo · Dimostrare teoremi sui trapezi e utilizzare le proprietà del trapezio isoscele
-- non minimo · Dimostrare e applicare (*) il teorema del fascio di rette parallele
-
-### Isometrie
-
-**Contenuti**
-
-- non minimo · Le isometrie nel piano cartesiano
-- non minimo · Traslazione
-- non minimo · Simmetrie
-- non minimo · Rotazioni
-- non minimo · La composizione di trasformazioni nel piano cartesiano
-
-**Abilità**
-
-- non minimo · Applicare le trasformazioni geometriche studiate a punti, rette e coniche, determinando coordinate ed equazioni degli elementi trasformati
-- non minimo · Determinare le equazioni di trasformazioni composte

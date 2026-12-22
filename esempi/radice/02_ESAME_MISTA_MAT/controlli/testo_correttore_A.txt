@@ -64,7 +64,7 @@ E27   Spiega con la legge di Lenz il verso della corrente indotta               
 
 
 
-Esercizio 4 distribuzioni_notevoli
+Esercizio 4 var_casuali_discrete
 ID    Evidenza                                                                                 Punto     Ind.   Max
 E28   Individua la distribuzione binomiale e i parametri n e p                                 intero    ANA     35
 E29   Calcola la probabilità di almeno 7 registrazioni corrette                                intero    SVI     30
@@ -76,17 +76,17 @@ E32   Commenta valore atteso e deviazione standard rispetto all’evento        
 Riepiloghi
 
                                                                          Argomento                      Max
-              ANA      SVI     DAT    ARG       Tot                      eq_diff                         65
+              ANA      SVI     DAT       ARG     Tot                     eq_diff                         65
                                                                          studio_funzione                100
-Esercizio 1      100    135      90      75     400
+Esercizio 1      100    135         90     75    400
                                                                          autoinduzione_energia          115
-Esercizio 2       45     65      50      40     200
+Esercizio 2       45     65         50     40    200
                                                                          lab5_analisi_dati              120
-Esercizio 3       70     70      40      20     200
+Esercizio 3       70     70         40     20    200
                                                                          volumi_solidi                  200
-Esercizio 4       35     30      70      65     200
+Esercizio 4       35     30         70     65    200
                                                                          induzione_elettromagnetica     200
-Totale           250    300     250     200    1000                      distribuzioni_notevoli         200
+Totale           250    300        250    200   1000                     var_casuali_discrete           200
                                                                          Totale                         1000
 
 

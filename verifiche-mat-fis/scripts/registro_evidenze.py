@@ -6,7 +6,10 @@ Nome completo argomento. ID evidenza: stringa non vuota senza spazi esterni. ID 
 è assegnato dall'autore; nelle revisioni rinumerate serve una mappa delle azioni.
 Esercizio: testo non vuoto o intero positivo; Punto/gruppo: testo non vuoto
 ("intero" per quesiti singoli). Max: intero positivo. Gli altri campi sono
-testi non vuoti; Note utente è una stringa opzionale. 
+testi non vuoti; Note utente è una stringa opzionale.
+Sigla prerequisito (facoltativa, a destra di Max): argomento pregresso su cui si appoggia il passaggio (REGOLA-PRE-01): sigla delle
+schede o locale, oppure «matematica» per i calcoli matematici in fisica; diversa dalla sigla argomento, vuota nelle TRASVERSALE.
+Una sigla argomento già presente in un'altra verifica della stessa classe è un avviso (REGOLA-ARG-02).
 
 Livello: 1, 1A, 2, 2A, 3, 3A (A = accesso); --classe basso|medio|alto verifica
 L1 20-25%, L3 10-20%, ogni A >= 30% del proprio livello; per esercizio (esclusa
@@ -28,6 +31,7 @@ Uso: registro_evidenze.py write|update NN_NOME ID --classe basso|medio|alto   re
 import argparse
 from collections import Counter
 from io import BytesIO
+from itertools import combinations
 import json
 import os
 from pathlib import Path
@@ -42,15 +46,17 @@ import tabelle
 from regole_didattiche import GLOBALE
 
 TRASVERSALE = ("TRASVERSALE", "Competenze trasversali")
+PREREQUISITO = "Sigla prerequisito"
+MATEMATICA = "matematica"  # sigla ammessa solo come prerequisito
 
 COLS = ["ID evidenza", "Esercizio", "Punto/gruppo", "Indicatore", "Sigla argomento", "Max",
-        "Descrizione evidenza", "Nome completo argomento", "Livello", "Note utente", "Minimo"]
-OPZIONALI = ("Livello", "Minimo")  # colonne assenti nei registri precedenti: leggibili, «Minimo» vale «no»
+        "Descrizione evidenza", "Nome completo argomento", "Livello", "Note utente", "Minimo", PREREQUISITO]
+OPZIONALI = ("Livello", "Minimo", PREREQUISITO)  # colonne assenti nei registri precedenti: leggibili, «Minimo» vale «no»
 SI_NO = ("sì", "no")
-# Ordine delle colonne nel foglio: ID, Descrizione, Esercizio, Indicatore, Sigla argomento e Max adiacenti in quest'ordine;
-# le percentuali seguono Max, poi Punto/gruppo e il resto.
+# Ordine delle colonne nel foglio: ID, Descrizione, Esercizio, Indicatore, Sigla argomento, Max e Sigla prerequisito adiacenti
+# in quest'ordine; poi le percentuali, Punto/gruppo e il resto.
 # COLS resta l'ordine dei campi del JSON; i fogli con l'ordine di COLS si leggono ancora.
-FOGLIO = ["ID evidenza", "Descrizione evidenza", "Esercizio", "Indicatore", "Sigla argomento", "Max",
+FOGLIO = ["ID evidenza", "Descrizione evidenza", "Esercizio", "Indicatore", "Sigla argomento", "Max", PREREQUISITO,
           "Punto/gruppo", "Nome completo argomento", "Livello", "Minimo", "Note utente"]
 
 # Livello 1/2/3 di difficoltà dell'evidenza; "A" = di accesso (svolgibile anche da chi non completa la richiesta).
@@ -76,16 +82,16 @@ def _griglia(rows, griglia):
     return GRIGLIE["matematica" if "IND" in ind else "fisica" if "DAT" in ind else "laboratorio" if ind & {"DOC", "ANL", "RAP"} else "ordinaria"]
 
 
-# Colonne calcolate inserite dopo Max nel foglio (non fanno parte dello schema JSON).
+# Colonne calcolate inserite dopo Max (o dopo Sigla prerequisito) nel foglio (non fanno parte dello schema JSON).
 PCT_COLS = ["% esercizio", "% verifica"]
 
 # Intestazioni attese per tutti i formati supportati in lettura: (has_pct, span, colonne logiche, intestazione).
-# Le percentuali stanno dopo Max; «Descrizione evidenza» occupa `span` celle (4 se unite).
+# Le percentuali stanno dopo Max o Sigla prerequisito; «Descrizione evidenza» occupa `span` celle (4 se unite).
 def _intestazione(cols, has_pct, span):
-    h = []
+    h, prima_pct = [], PREREQUISITO if PREREQUISITO in cols and cols.index(PREREQUISITO) == cols.index("Max") + 1 else "Max"
     for c in cols:
         h.append(c)
-        if c == "Max" and has_pct:
+        if c == prima_pct and has_pct:
             h += PCT_COLS
         if c == "Descrizione evidenza":
             h += [None] * (span - 1)
@@ -93,19 +99,20 @@ def _intestazione(cols, has_pct, span):
 
 
 _HEADERS = [(pct, span, cols, _intestazione(cols, pct, span))
-            for base in (FOGLIO, COLS) for omessi in ((), ("Livello",), ("Minimo",), OPZIONALI) for cols in ([c for c in base if c not in omessi],)
+            for base in (FOGLIO, COLS) for n in range(len(OPZIONALI) + 1) for omessi in combinations(OPZIONALI, n)
+            for cols in ([c for c in base if c not in omessi],)
             for pct in (True, False) for span in (4, 1)]
 
 
 def _foglio(header, righe):
     """Foglio ODS del registro: tema scuro, descrizione unita su 4 celle, percentuali dopo Max."""
-    larghezze = [12, 15, 15, 15, 15, 12, 12, 16, 8, 8, 8, 20, 20, 8, 8, 18]
+    larghezze = [12, 15, 15, 15, 15, 12, 12, 16, 8, 18, 8, 8, 20, 20, 8, 8, 18]
     max_col, desc_col = header.index("Max") + 1, header.index("Descrizione evidenza") + 1
     centrate = {"ID evidenza", "Esercizio", "Indicatore", "Max", "Livello", "Minimo", *PCT_COLS}
     f = tabelle.Foglio("Registro", [header, *righe], stile="scuro", blocca=(1, 0),
                        larghezze=dict(enumerate(larghezze, 1)),
                        centrate={i for i, h in enumerate(header, 1) if h in centrate},
-                       mono={max_col}, percentuali=set(range(max_col + 1, max_col + 1 + len(PCT_COLS))),
+                       mono={max_col}, percentuali={header.index(c) + 1 for c in PCT_COLS},
                        altezze={1: 28})
     f.unite = {f"{tabelle.colonna(desc_col)}{n}:{tabelle.colonna(desc_col + 3)}{n}" for n in range(1, len(righe) + 2)}
     larghezza = sum(larghezze[desc_col - 1: desc_col + 2])
@@ -135,6 +142,8 @@ def validate(rows, row_numbers=None, livelli=True, griglia=None, nomi=None):
         for column in row.keys() - COLS:
             _error(number, column, "colonna sconosciuta")
         for column in COLS:
+            if column == PREREQUISITO:  # facoltativa: controllata più sotto
+                continue
             if column == "Livello" and not livelli:
                 continue
             if column == "Minimo":
@@ -175,9 +184,20 @@ def validate(rows, row_numbers=None, livelli=True, griglia=None, nomi=None):
             _error(number, "Nome completo argomento", f"Sigla argomento {tid} associata a nomi diversi")
         if name in names and names[name] != tid:
             _error(number, "Sigla argomento", f"nome argomento già associato a {names[name]}")
+        pre = row.get(PREREQUISITO) or ""
+        if not isinstance(pre, str) or pre != pre.strip():
+            _error(number, PREREQUISITO, "attesa una sigla senza spazi, oppure vuoto")
+        if pre:
+            if tid == TRASVERSALE[0]:
+                _error(number, PREREQUISITO, f"le evidenze {tid} non hanno prerequisito")
+            if pre == tid:
+                _error(number, PREREQUISITO, "il prerequisito è un argomento pregresso, diverso dalla sigla argomento")
+            if pre != MATEMATICA and pre not in nomi:
+                _error(number, PREREQUISITO, f"{pre!r} non è una sigla delle schede né {MATEMATICA!r}")
         ids.add(eid)
         topics[tid], names[name] = name, tid
-        result.append({**row, "Note utente": row.get("Note utente", ""), "Livello": row.get("Livello"), "Minimo": row.get("Minimo", "no")})
+        result.append({**row, "Note utente": row.get("Note utente", ""), "Livello": row.get("Livello"), "Minimo": row.get("Minimo", "no"),
+                       PREREQUISITO: pre})
     if sum(row["Max"] for row in result) != 1000:
         _error(1, "Max", "la somma deve essere 1000")
     for ind, massimo in ammessi.items():
@@ -219,7 +239,7 @@ def _read(path, griglia=None, origine=None):
         for column, (index, cell) in ((h, ic) for h, ic in zip(header, enumerate(cells, 1)) if h in cols):
             if (number, index) in ws.formule:
                 _error(number, column, "formule ed errori del foglio non ammessi")
-            row[column] = "" if column == "Note utente" and cell is None else cell
+            row[column] = "" if column in ("Note utente", PREREQUISITO) and cell is None else cell
         rows.append(row)
         numbers.append(number)
     if ws.unite != expected_merges:
@@ -294,6 +314,35 @@ def livelli_problemi(rows, classe):
     return riepilogo, errori
 
 
+def doppioni(c, rows):
+    """REGOLA-ARG-02 (avviso): sigle argomento già presenti nel registro di un'altra verifica della stessa classe.
+    Le cartelle agganciate con `--base` (assenti, adattate, recuperi) sono la stessa verifica."""
+    sigle = {r["Sigla argomento"] for r in rows} - {TRASVERSALE[0]}
+
+    def radici(d):
+        basi = (v.get("base") for v in cartelle.progetto(d).get("versioni", {}).values())
+        return {d.name} | {b.split("/")[0] for b in basi if b and "/" in b}
+
+    def anno(d):
+        return str(brief.valori(d).get("anno_classe", "")) if cartelle.percorso(d, "brief").is_file() else ""
+
+    mie, mio_anno, out = radici(c), anno(c), []
+    for d in sorted(c.resolve().parent.iterdir()):
+        if d.name == c.resolve().name or not cartelle.NN.match(d.name) or not (d / "progetto.json").is_file() or mie & radici(d):
+            continue
+        if mio_anno and anno(d) and anno(d) != mio_anno:
+            continue
+        for f in sorted(d.glob("registri/registro_*.ods")):
+            try:
+                altre = {r["Sigla argomento"] for r in _read(f)[0]}
+            except (ValueError, OSError):
+                continue  # registro di uno schema superato: non confrontabile
+            out += [regole.problema("REGOLA-ARG-02", "avviso", s, f"sigla argomento già verificata in {d.name}",
+                                    "Se è la stessa verifica agganciala con --base; altrimenti usa un'altra sigla o, nel ripasso, il prerequisito.")
+                    for s in sorted(sigle & altre)]
+    return [x for i, x in enumerate(out) if x not in out[:i]]
+
+
 def verifica_regole(path, rows, classe, didattiche=True):
     """Quote dei livelli e regole didattiche: stampa il riepilogo e i problemi in JSON; ValueError se ci sono errori."""
     if classe not in BERSAGLIO:
@@ -305,6 +354,8 @@ def verifica_regole(path, rows, classe, didattiche=True):
         recupero = cartelle.progetto(c).get("versioni", {}).get(versione, {}).get("finalita") == "recupero"
     contesto = brief.verifica(c)["valori"] if cartelle.percorso(c, "brief").is_file() else None
     problemi = regole_didattiche.controlla(rows, recupero, contesto) if didattiche else []
+    if didattiche and not recupero and (c / "progetto.json").is_file():
+        problemi += doppioni(c, rows)
     if recupero:
         print("Recupero NR/PR/R: quote ordinarie escluse")
     else:

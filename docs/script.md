@@ -53,8 +53,7 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 | Sottocomando | Effetto |
 |---|---|
 | `formatta` | Riscrive ogni scheda di `references/schede/` nella forma canonica. |
-| `verifica` | Exit 1 se una scheda viola lo schema (sigle duplicate, tetti non validi, voci del programma malformate, criteri mancanti fuori dal laboratorio). |
-| `importa DOCX` | Riscrive la sezione «Programma» di ogni scheda: tutti i contenuti e le abilità per titolo di unità (senza codici), «minimo» le voci con asterisco; il laboratorio di fisica sta nelle schede `laboratorio_classe<N>.md`. La colonna Minimo degli argomenti non cambia. Bozza da rivedere con il docente. |
+| `verifica` | Exit 1 se una scheda viola lo schema (sigle duplicate, righe senza Minimo o Programma, tetti non validi, criteri mancanti fuori dal laboratorio). |
 
 ### `brief.py`
 
@@ -94,7 +93,7 @@ Trova i [campi ODS](../verifiche-mat-fis/references/registro_ods.md#1-registro-o
 ```sh
 python3 scripts/correttore.py NN_NOME V [--svolgimento] [--livelli]
 ```
-Compone il correttore (e, su richiesta, lo svolgimento studenti) dal registro approvato e da `correttori/soluzione_<V>.json`. Con `--svolgimento` scrive anche `registri/copertura_<V>.json`. Usa `correttore_template.tex` e `svolgimento_studenti_template.tex`.
+Compone il correttore (e, su richiesta, lo svolgimento studenti) dal registro approvato e da `correttori/soluzione_<V>.json`. Con `--svolgimento` scrive anche `registri/copertura_<V>.json`. Usa `correttore_template.tex` e `svolgimento_studenti_template.tex`. Il campo facoltativo `evidenze.<ID>.titolo` (LaTeX, con matematica) sostituisce nel correttore la descrizione del registro.
 
 ## Compilazione e verifica parametrica
 
@@ -194,7 +193,7 @@ Usa `scheda_alunno_template.tex`, compila due volte e richiede una pagina A4 per
 
 ### `statistiche.py`
 
-`chiudi NN_NOME` (storico nella radice, fase chiusa) e `report NN_NOME` (`report_classe.md`). Il calcolo comune (descrittive, difficoltà, discriminazione al 27%, affidabilità, errore standard di misura, segnalazioni) è usato anche da `quiz.py` e `importa.py`.
+`chiudi NN_NOME` (storico nella radice, fase chiusa) e `report NN_NOME` (`report_classe.md`). Nelle prove importate produce anche la tabella `prerequisiti` (per classe e alunno). Il calcolo comune (descrittive, difficoltà, discriminazione al 27%, affidabilità, errore standard di misura, segnalazioni) è usato anche da `quiz.py` e `importa.py`.
 
 ### `grafici.py`
 
@@ -244,7 +243,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_regole_didattiche.py` | Regole didattiche del registro: ID, verbi, similarità, tetti, soglia, vincoli per argomento. |
 | `test_scaletta.py` | Scaletta: tabella, livelli, sigle, dipendenze, tempi, argomenti del brief, scheletro. |
 | `test_brief.py` | Brief: definizione, foglio, validazione dei valori, decisioni pendenti, tabella delle decisioni. |
-| `test_schede.py` | Schede markdown: schema, forma canonica, sigle uniche, importazione del programma con minimi e non minimi. |
+| `test_schede.py` | Schede markdown: schema, forma canonica, sigle, colonne Minimo e Programma. |
 | `test_regole.py` | `regole.md` valido, ID delle regole esistenti, nessuna frase lunga duplicata fra riferimenti, docs e README, `AGENTS.md` = `CLAUDE.md`. |
 | `test_glossario.py` | Lint dei sinonimi vietati su riferimenti, docs e README (`glossario.py`). |
 

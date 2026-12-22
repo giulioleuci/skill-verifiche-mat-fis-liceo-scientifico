@@ -23,71 +23,73 @@ import calc_risultati as cr
 
 AQUI = Path(__file__).resolve().parent
 RICETTE = """
-numeri_n_z_q = mat.semplifica | prop_percentuali = mat.percentuale | numeri_reali = mat.semplifica | monomi = mat.semplifica mat.equivalenti
-polinomi = mat.semplifica mat.equivalenti | prodotti_notevoli = mat.equivalenti mat.scomponi | funzioni = mat.dominio | funzioni_composizione = mat.dominio
-eq_lineari = mat.risolvi | diseq_lineari = mat.disequazione | div_polinomi = mat.dividi | scomposizione = mat.scomponi | frazioni_algebriche = mat.semplifica mat.dominio
-eq_fratte_letterali = mat.risolvi | diseq_fratte = mat.disequazione mat.tabella_segni | diseq_letterali = mat.disequazione | stat_descrittiva = mat.indici
-triangoli = mat.triangolo | triangoli_complementi = mat.triangolo | isometrie = mat.trasforma | radicali = mat.semplifica | piano_cartesiano = mat.retta_per_punti
-funzione_lineare = mat.retta_per_punti | sistemi_lineari = mat.sistema mat.sistema_lineare | sistemi_letterali_matrici = mat.sistema_lineare | retta = mat.retta_per_punti
-distanza_punto_retta = mat.distanza_punto_retta mat.area_triangolo | eq_2grado = mat.risolvi | eq_parametriche_2grado = mat.risolvi mat.disequazione
-parabola = mat.parabola_3p mat.tangenti_da_punto | sistemi_2grado = mat.sistema | diseq_2grado = mat.disequazione | eq_diseq_grado_sup = mat.risolvi mat.disequazione
-eq_polinomiali_sistemi = mat.sistema | eq_diseq_irrazionali = mat.risolvi mat.disequazione | eq_diseq_val_assoluto = mat.risolvi mat.disequazione
-prob_eventi = mat.combinatoria | prob_somma_prodotto = mat.combinatoria | poligoni_inscr_circoscr = mat.triangolo mat.poligono_regolare | poligoni_regolari = mat.poligono_regolare
-aree_poligoni = mat.triangolo mat.area_triangolo | equiestensione_cerchio = mat.triangolo | pitagora_euclide = mat.triangolo | talete_similitudine = mat.triangolo
-similitudine_complementi = mat.triangolo | trigonometria_cenni = mat.triangolo | diseq_algebriche = mat.disequazione | val_ass_irrazionali = mat.risolvi mat.disequazione
-funzioni_proprieta = mat.dominio mat.studio_funzione | successioni_progressioni = mat.progressione_aritmetica mat.progressione_geometrica
-piano_cart_segmento = mat.retta_per_punti mat.asse_segmento | retta_analitica = mat.retta_per_punti mat.distanza_punto_retta
-fasci_rette = mat.fascio mat.k_per_punto | fasci_parabole = mat.fascio mat.k_per_punto | fasci_circonferenze = mat.fascio mat.k_per_punto | retta_param = mat.retta_per_punti
-parabola_analitica = mat.parabola_3p mat.tangenti_da_punto | circonferenza_analitica = mat.circonferenza_3p mat.tangenti_da_punto
-ellisse_iperbole = mat.intersezioni mat.tangenti_da_punto | coniche = mat.intersezioni mat.tangenti_da_punto | esponenziali = mat.risolvi mat.disequazione
-logaritmi = mat.risolvi mat.disequazione | stat_distribuzioni = mat.indici | stat_indici_variabilita = mat.indici | gon_funzioni = mat.risolvi_gon
-gon_grafici = mat.tikz_funzione | gon_formule = mat.equivalenti | gon_formule_avanzate = mat.equivalenti | eq_diseq_gon = mat.risolvi_gon mat.disequazione
-eq_gon_avanzate = mat.risolvi_gon | trig_rettangoli = mat.triangolo | trig_qualunque = mat.triangolo | complessi_algebrica = mat.complesso | complessi_trig = mat.complesso mat.radici_complesse
-geom_solida = mat.solido | geom_solida_complementi = mat.solido | spazio_analitica = mat.piano_3p mat.distanza_punto_piano | trasf_geometriche = mat.trasforma
-trasf_avanzate = mat.trasforma | calcolo_combinatorio = mat.combinatoria | prob_eventi_somma_prod = mat.combinatoria | prob_condizionata_bayes = mat.bayes
-prove_ripetute = mat.binomiale | funzioni_reali = mat.dominio | successioni_induzione = mat.limite | limiti = mat.limite | limiti_calcolo = mat.limite
-continuita_asintoti = mat.limite mat.asintoti | derivata_definizione = mat.derivata mat.limite | derivate_calcolo = mat.derivata | differenziale = mat.derivata
-teoremi_calcolo_diff = mat.derivata mat.risolvi | teorema_cauchy = mat.derivata mat.risolvi | max_min_flessi = mat.studio_funzione | problemi_max_min = mat.derivata mat.studio_funzione
-max_min_derivate_succ = mat.studio_funzione | studio_funzione = mat.studio_funzione mat.tikz_funzione | risoluzione_approssimata = mat.bisezione mat.newton
-integrali_indef_calcolo = mat.integrale | integrale_definito = mat.integrale_definito | volumi_solidi = mat.volume_rotazione | integrazione_numerica = mat.integrazione_numerica
-eq_diff = mat.ode | var_casuali_discrete = mat.distribuzione_discreta | distribuzioni_notevoli = mat.binomiale mat.poisson mat.normale_cdf
 grandezze_fisiche = fis.converti fis.verifica_dimensioni | grafici_proporzionalita = lab.regressione lab.tikz_dati | incertezza_misura = lab.misura lab.arrotonda
-propagazione_errori = lab.propaga | vettori = fis.scomponi | forze = fis.scomponi fis.piano_inclinato | equilibrio_punto_materiale = fis.scomponi
+propagazione_errori = lab.propaga | vettori_scomposizione = fis.scomponi | vettori_somma = fis.scomponi | forze = fis.scomponi fis.piano_inclinato | equilibrio_punto_materiale = fis.scomponi
 equilibrio_corpo_rigido = fis.equilibrio_momenti | leve_risultante = fis.equilibrio_momenti | pressione_fluidi = fis.stevino | statica_fluidi = fis.stevino fis.archimede
-riflessione_rifrazione = fis.snell | specchi_lenti = fis.lente_sottile | lab1_strumenti_misura = lab.misura | lab1_misure_ripetute = lab.misura lab.arrotonda
-lab1_misure_indirette = lab.propaga | lab1_tabelle_grafici = lab.tikz_dati | lab1_compatibilita = lab.compatibilita | lab1_calibro_palmer = lab.misura
-lab1_densita = lab.propaga | lab1_pendolo_g = lab.pendolo | lab1_hooke = lab.regressione | lab1_archimede = fis.archimede | lab1_parallelogramma = fis.scomponi
-lab1_piano_inclinato = fis.piano_inclinato | lab1_attrito_statico = fis.piano_inclinato | lab1_leve = fis.equilibrio_momenti | lab1_rifl_rifraz = fis.snell
-lab1_lenti = fis.lente_sottile | cinematica_mru = fis.mua | cinematica_mrua = fis.mua | moto_piano_proiettile = fis.moto_parabolico | moto_circolare_uniforme = fis.circolare
-moto_armonico = fis.molla fis.pendolo_semplice | leggi_dinamica = fis.piano_inclinato | applicazioni_dinamica = fis.piano_inclinato
-lavoro_energia_potenza = fis.lavoro_variabile | conservazione_energia = fis.rotolamento_discesa fis.moto_parabolico | temperatura_calore = fis.calore_scambiato fis.temperatura_equilibrio
-dilatazione_propagazione = fis.dilatazione | cambiamenti_stato = fis.calore_scambiato | lab2_grafici_andamenti = lab.regressione | lab2_propagazione_incertezze = lab.propaga
+riflessione_rifrazione = fis.snell | specchi_lenti = fis.lente_sottile | cinematica_mru = fis.mua | cinematica_mrua = fis.mua | composizione_moti = fis.scomponi
+moto_proiettile = fis.moto_parabolico | moto_circolare_uniforme = fis.circolare | moto_armonico = fis.molla fis.pendolo_semplice | leggi_dinamica = fis.piano_inclinato
+applicazioni_dinamica = fis.piano_inclinato | lavoro = fis.lavoro_variabile | energia = fis.lavoro_variabile | conservazione_energia = fis.rotolamento_discesa fis.moto_parabolico
+temperatura_calore = fis.calore_scambiato fis.temperatura_equilibrio | dilatazione_propagazione = fis.dilatazione | cambiamenti_stato = fis.calore_scambiato
+moto_parabolico = fis.moto_parabolico | moto_circolare_accelerato = fis.circolare | principi_dinamica = fis.piano_inclinato | lavoro_traiettorie_generiche = fis.lavoro_variabile
+conservazione_energia_mecc = fis.rotolamento_discesa fis.moto_parabolico | relativita_galileiana = fis.scomponi | sistemi_non_inerziali = fis.scomponi | quantita_moto = fis.urto_1d
+momento_angolare = fis.momento_inerzia | teorema_impulso = fis.urto_1d | urti_anelastici = fis.urto_1d | urti_elastici = fis.urto_1d | urti_due_dimensioni = fis.urto_obliquo
+centro_massa = fis.centro_massa | dinamica_rotazionale = fis.momento_inerzia | huygens_rotolamento = fis.huygens_steiner fis.rotolamento_discesa | gravitazione = fis.gravita
+energia_gravitazionale = fis.gravita | dinamica_fluidi = fis.bernoulli | leggi_gas = fis.gas fis.trasformazione | primo_principio = fis.trasformazione | macchine_termiche = fis.ciclo
+entropia = fis.entropia_scambio fis.trasformazione | teoria_cinetica = fis.teoria_cinetica | onde_interferenza = fis.young | onde_stazionarie = fis.onde_stazionarie
+luce_interferenza_diffrazione = fis.young fis.reticolo | luce_approfondimenti = fis.reticolo | carica_coulomb = fis.coulomb | polarizzazione_isolanti = fis.coulomb
+campo_elettrico = fis.campo_puntiforme | flusso_gauss = fis.campo_puntiforme | campi_distribuzioni_simm = fis.campo_puntiforme | potenziale_elettrico = fis.campo_puntiforme
+conduttori_equilibrio = fis.campo_puntiforme | condensatori = fis.condensatore_piano | corrente_ohm = fis.resistenze fis.potenza_joule | circuiti_resistenze = fis.resistenze
+circuiti_kirchhoff = fis.kirchhoff | circuiti_rc = fis.rc_carica | conduzione_altri_mezzi = fis.resistenze | campo_magnetico_lorentz = fis.lorentz_circolare fis.campo_filo
+flusso_circuitazione_magn = fis.campo_solenoide fis.campo_filo | fenomeni_magnetici_applic = fis.lorentz_circolare fis.campo_filo | magnetismo_complementi = fis.campo_solenoide
+induzione_elettromagnetica = fis.fem_indotta | autoinduzione_energia = fis.fem_indotta | corrente_alternata = fis.valore_efficace fis.trasformatore | circuiti_rlc_lc = fis.rlc_serie
+onde_em = fis.onda_em | spettro_em = fis.onda_em fis.fotone | relativita_tempo_spazio = fis.gamma fis.lorentz | doppler_relativistico = fis.doppler_relativistico
+spaziotempo_velocita = fis.composizione_velocita fis.lorentz | dinamica_relativistica = fis.energia_relativistica | corpo_nero_fotoni = fis.wien fis.stefan_boltzmann fis.fotone
+modelli_atomici_bohr = fis.bohr_energia fis.rydberg_lunghezza_onda | esperimenti_atomici = lab.carica_elementare | dualismo_onda_corpuscolo = fis.de_broglie fis.effetto_fotoelettrico
+atomo_quantistico_laser = fis.fotone | decadimento_fissione_fusione = fis.decadimento fis.difetto_massa_energia | nuclei_radioattivita = fis.decadimento
+relativita_generale_cosmo = fis.gravita fis.gamma | lab1_strumenti_misura = lab.misura | lab1_misure_ripetute = lab.misura lab.arrotonda | lab1_misure_indirette = lab.propaga
+lab1_tabelle_grafici = lab.tikz_dati | lab1_compatibilita = lab.compatibilita | lab1_densita = lab.propaga | lab1_pendolo_g = lab.pendolo | lab1_hooke = lab.regressione
+lab1_archimede = fis.archimede | lab1_parallelogramma = fis.scomponi | lab1_piano_inclinato = fis.piano_inclinato | lab1_attrito_statico = fis.piano_inclinato
+lab1_leve = fis.equilibrio_momenti | lab1_rifl_rifraz = fis.snell | lab1_lenti = fis.lente_sottile | lab2_grafici_andamenti = lab.regressione | lab2_propagazione_incertezze = lab.propaga
 lab2_compatibilita_modello = lab.compatibilita | lab2_rotaia_moti = lab.regressione | lab2_secondo_principio = lab.regressione | lab2_cons_energia = lab.compatibilita
 lab2_termoscopio = lab.regressione | lab2_dilatazione = lab.regressione fis.dilatazione | lab2_calore_specifico = fis.temperatura_equilibrio | lab2_passaggi_stato = lab.regressione
-vettori_cinematica_1d = fis.mua fis.scomponi | moto_parabolico = fis.moto_parabolico | moti_circolari = fis.circolare | principi_dinamica = fis.piano_inclinato
-lavoro_energia_def = fis.lavoro_variabile | lavoro_traiettorie_generiche = fis.lavoro_variabile | conservazione_energia_mecc = fis.rotolamento_discesa fis.moto_parabolico
-relativita_galileiana = fis.scomponi | sistemi_non_inerziali = fis.scomponi | impulso_momento_angolare = fis.urto_1d | teorema_impulso = fis.urto_1d
-urti_qdm = fis.urto_1d fis.urto_obliquo | centro_massa = fis.centro_massa | dinamica_rotazionale = fis.momento_inerzia | huygens_rotolamento = fis.huygens_steiner fis.rotolamento_discesa
-gravitazione = fis.gravita | energia_gravitazionale = fis.gravita | dinamica_fluidi = fis.bernoulli | leggi_gas = fis.gas fis.trasformazione
-lavoro_termodinamico = fis.trasformazione | primo_principio = fis.trasformazione | macchine_termiche = fis.ciclo | entropia = fis.entropia_scambio fis.trasformazione
-teoria_cinetica = fis.teoria_cinetica | maxwell_gas_reali = fis.teoria_cinetica | lab3_analisi_regressione = lab.regressione lab.regressione_xy | lab3_errori_sist_casuali = lab.misura
-lab3_meccanica_recupero = lab.regressione | lab3_cons_qdm = lab.conservazione_qdm | lab3_leggi_gas = lab.boyle lab.zero_assoluto | lab3_calore_lavoro = lab.calore_lavoro
-onde_interferenza = fis.young | doppler_stazionarie = fis.onde_stazionarie | luce_interferenza_diffrazione = fis.young fis.reticolo | luce_approfondimenti = fis.reticolo
-carica_coulomb = fis.coulomb | polarizzazione_isolanti = fis.coulomb | campo_elettrico_gauss = fis.campo_puntiforme | campi_distribuzioni_simm = fis.campo_puntiforme
-potenziale_elettrico = fis.campo_puntiforme | conduttori_equilibrio = fis.campo_puntiforme | condensatori = fis.condensatore_piano | corrente_ohm = fis.resistenze fis.potenza_joule
-circuiti_cc = fis.kirchhoff fis.resistenze | circuiti_rc = fis.rc_carica | conduzione_metalli = fis.resistenze | conduzione_altri_mezzi = fis.resistenze
-campo_magnetico_lorentz = fis.lorentz_circolare | fenomeni_magnetici_applic = fis.lorentz_circolare fis.campo_filo | flusso_circuitazione_magn = fis.campo_solenoide fis.campo_filo
-spira_momento = fis.campo_filo | magnetismo_complementi = fis.campo_solenoide | lab4_incertezze_elettriche = lab.propaga | lab4_grafici_linearizzazione = lab.linearizza
-lab4_compatibilita_modello = lab.compatibilita | lab4_multimetro = lab.misura | lab4_ohm = lab.regressione lab.regressione_xy | lab4_kirchhoff = fis.kirchhoff | lab4_joule = fis.potenza_joule
-lab4_resistenze = fis.resistenze | lab4_campo_terrestre = fis.campo_solenoide | lab4_ondoscopio = fis.onde_stazionarie | lab4_ottica_recupero = fis.lente_sottile
-lab4_young = fis.young | lab4_reticoli = fis.reticolo | induzione_elettromagnetica = fis.fem_indotta | autoinduzione_energia = fis.fem_indotta
-corrente_alternata = fis.valore_efficace fis.trasformatore | circuiti_rlc_lc = fis.rlc_serie | maxwell_onde_em = fis.onda_em | spettro_em = fis.onda_em fis.fotone
-relativita_tempo_spazio = fis.gamma fis.lorentz | doppler_relativistico = fis.doppler_relativistico | spaziotempo_velocita = fis.composizione_velocita fis.lorentz
-dinamica_relativistica = fis.energia_relativistica | corpo_nero_fotoni = fis.wien fis.stefan_boltzmann fis.fotone | modelli_atomici_bohr = fis.bohr_energia fis.rydberg_lunghezza_onda
-esperimenti_atomici = lab.carica_elementare | dualismo_onda_corpuscolo = fis.de_broglie fis.effetto_fotoelettrico | atomo_quantistico_laser = fis.fotone
-decadimento_fissione_fusione = fis.decadimento fis.difetto_massa_energia | nuclei_radioattivita = fis.decadimento | relativita_generale_cosmo = fis.gravita fis.gamma
+lab3_analisi_regressione = lab.regressione lab.regressione_xy | lab3_errori_sist_casuali = lab.misura | lab3_cons_qdm = lab.conservazione_qdm | lab3_leggi_gas = lab.boyle lab.zero_assoluto
+lab3_calore_lavoro = lab.calore_lavoro | lab4_grafici_linearizzazione = lab.linearizza | lab4_compatibilita_modello = lab.compatibilita | lab4_multimetro = lab.misura lab.propaga
+lab4_ohm = lab.regressione lab.regressione_xy | lab4_kirchhoff = fis.kirchhoff | lab4_joule = fis.potenza_joule | lab4_resistenze = fis.resistenze
+lab4_campo_terrestre = fis.campo_solenoide | lab4_ondoscopio = fis.onde_stazionarie | lab4_young = fis.young | lab4_reticoli = fis.reticolo
 lab5_analisi_dati = lab.regressione lab.regressione_xy | lab5_compatibilita_modello = lab.compatibilita | lab5_induzione = fis.fem_indotta | lab5_elettroni_qual = lab.carica_elementare
-lab5_righe_spettrali = lab.balmer | lab5_carica_massa = lab.e_su_m
+lab5_righe_spettrali = lab.balmer | lab5_carica_massa = lab.e_su_m | numeri_n_z_q = mat.semplifica | prop_percentuali = mat.percentuale | monomi = mat.semplifica mat.equivalenti
+polinomi = mat.semplifica mat.equivalenti mat.scomponi | funzioni = mat.dominio | funzioni_composizione = mat.dominio | eq_lineari = mat.risolvi | diseq_lineari = mat.disequazione
+div_polinomi = mat.dividi | scomp_raccoglimenti = mat.scomponi | scomp_prodotti_notevoli = mat.scomponi | scomp_trinomi = mat.scomponi | scomp_ruffini = mat.scomponi mat.dividi
+frazioni_algebriche = mat.semplifica mat.dominio | eq_fratte = mat.risolvi | eq_letterali = mat.risolvi | diseq_fratte = mat.disequazione mat.tabella_segni
+diseq_letterali = mat.disequazione | stat_descrittiva = mat.indici | triangoli = mat.triangolo | triangoli_complementi = mat.triangolo | isometrie = mat.trasforma
+radicali_proprieta = mat.semplifica | radicali_operazioni = mat.semplifica | piano_cartesiano = mat.retta_per_punti | funzione_lineare = mat.retta_per_punti
+sistemi_sostituzione = mat.sistema mat.sistema_lineare | sistemi_confronto = mat.sistema mat.sistema_lineare | sistemi_riduzione = mat.sistema mat.sistema_lineare
+sistemi_cramer = mat.sistema_lineare | sistemi_lineari = mat.sistema mat.sistema_lineare | sistemi_letterali_matrici = mat.sistema_lineare
+retta = mat.retta_per_punti mat.distanza_punto_retta mat.area_triangolo | eq_2grado = mat.risolvi | eq_parametriche_2grado = mat.risolvi mat.disequazione
+parabola = mat.parabola_3p mat.tangenti_da_punto | sistemi_2grado = mat.sistema | diseq_2grado = mat.disequazione | eq_diseq_grado_sup = mat.risolvi mat.disequazione
+eq_polinomiali_sistemi = mat.sistema | eq_diseq_irrazionali = mat.risolvi mat.disequazione | eq_diseq_val_assoluto = mat.risolvi mat.disequazione | probabilita = mat.combinatoria
+poligoni_inscr_circoscr = mat.triangolo mat.poligono_regolare | poligoni_regolari_aree = mat.poligono_regolare mat.triangolo mat.area_triangolo | equiestensione_cerchio = mat.triangolo
+pitagora_euclide = mat.triangolo | talete_similitudine = mat.triangolo | similitudine_trigonometria = mat.triangolo | diseq_algebriche = mat.disequazione
+val_ass_irrazionali = mat.risolvi mat.disequazione | funzioni_proprieta = mat.dominio mat.studio_funzione | successioni_progressioni = mat.progressione_aritmetica mat.progressione_geometrica
+piano_cart_segmento = mat.retta_per_punti mat.asse_segmento | retta_analitica = mat.retta_per_punti mat.distanza_punto_retta | fasci_rette = mat.fascio mat.k_per_punto
+retta_param = mat.retta_per_punti | parabola_analitica = mat.parabola_3p mat.tangenti_da_punto | fasci_parabole = mat.fascio mat.k_per_punto
+circonferenza_analitica = mat.circonferenza_3p mat.tangenti_da_punto | fasci_circonferenze = mat.fascio mat.k_per_punto | ellisse = mat.intersezioni mat.tangenti_da_punto
+iperbole = mat.intersezioni mat.tangenti_da_punto | coniche = mat.intersezioni mat.tangenti_da_punto | exp_funzione = mat.tikz_funzione | exp_eq_elementari = mat.risolvi
+exp_diseq_elementari = mat.disequazione | exp_eq_non_elementari = mat.risolvi | exp_diseq_non_elementari = mat.disequazione | log_funzione = mat.tikz_funzione
+log_eq_elementari = mat.risolvi | log_diseq_elementari = mat.disequazione | log_eq_non_elementari = mat.risolvi | log_diseq_non_elementari = mat.disequazione
+stat_distribuzioni = mat.indici | stat_indici_variabilita = mat.indici | gon_funzioni = mat.risolvi_gon | gon_grafici = mat.tikz_funzione | gon_formule = mat.equivalenti
+gon_formule_avanzate = mat.equivalenti | eq_gon_elementari = mat.risolvi_gon | diseq_gon_elementari = mat.risolvi_gon mat.disequazione | eq_gon_non_elementari = mat.risolvi_gon
+diseq_gon_non_elementari = mat.risolvi_gon mat.disequazione | eq_gon_avanzate = mat.risolvi_gon | trig_rettangoli = mat.triangolo | trig_qualunque = mat.triangolo
+complessi_algebrica = mat.complesso | complessi_trig = mat.complesso mat.radici_complesse | geom_solida = mat.solido | spazio_analitica = mat.piano_3p mat.distanza_punto_piano
+geom_solida_complementi = mat.solido | trasf_geometriche = mat.trasforma | trasf_avanzate = mat.trasforma | calcolo_combinatorio = mat.combinatoria
+prob_eventi_somma_prod = mat.combinatoria | prob_condizionata_bayes = mat.bayes | prove_ripetute = mat.binomiale | funzioni_reali = mat.dominio | successioni_induzione = mat.limite
+limiti = mat.limite | limiti_forme_indeterminate = mat.limite | limiti_notevoli = mat.limite | limiti_confronto = mat.limite | continuita_asintoti = mat.limite mat.asintoti
+derivata_definizione = mat.derivata mat.limite | derivate_fondamentali = mat.derivata | derivate_regole = mat.derivata | differenziale = mat.derivata
+teoremi_calcolo_diff = mat.derivata mat.risolvi | teorema_cauchy = mat.derivata mat.risolvi | max_min_flessi = mat.studio_funzione | max_min_derivate_succ = mat.studio_funzione
+problemi_max_min = mat.derivata mat.studio_funzione | studio_funzione = mat.studio_funzione mat.tikz_funzione | integrali_immediati = mat.integrale | integrali_notevoli = mat.integrale
+integrali_parti = mat.integrale | integrali_sostituzione = mat.integrale | integrali_fratte = mat.integrale | integrale_definito = mat.integrale_definito
+volumi_solidi = mat.volume_rotazione | metodi_numerici = mat.bisezione mat.newton mat.integrazione_numerica | eq_diff = mat.ode
+var_casuali_discrete = mat.distribuzione_discreta mat.binomiale mat.poisson | var_casuali_continue = mat.normale_cdf
 """
 
 

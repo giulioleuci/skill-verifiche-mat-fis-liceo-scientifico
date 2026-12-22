@@ -8,6 +8,7 @@ PUNTEGGI.ods (o XLSX): il file del docente, da tenere in consegne/ (con nomi o n
 
 prova: PUNTEGGI.ods (o XLSX) ha le colonne del registro (ID evidenza in colonna A, riga 1 intestazioni), eventuali colonne
 vuote, poi una colonna per alunno (intestazione libera o vuota) con la percentuale 0-100 o i punti di ogni evidenza.
+Cella vuota = evidenza non assegnata a quell'alunno: esclusa dall'analisi, totale riportato sulle evidenze assegnate.
 quiz: una riga per domanda (colonna A = numero), una colonna per alunno; una riga con A = "Variante" con il codice
 della variante di ciascuno. Celle = lettera scelta (con --chiavi) oppure 1/0 (senza chiavi); vuoto = non data.
 I nomi delle intestazioni non vengono mai scritti: gli alunni diventano A01, A02...
@@ -55,7 +56,7 @@ def prova(registro, punteggi, dest, formato=None):
             riga[id_] = r
     if len(riga) != len(ids):
         sys.exit(f"Evidenze del registro assenti nel file (colonna A): {', '.join(sorted(set(ids) - set(riga)))}")
-    cols = alunni_colonne(ws, ncol, [1, *riga.values()])
+    cols = alunni_colonne(ws, ncol, list(riga.values()))
     if not cols:
         sys.exit(f"Nessuna colonna alunno dopo la colonna {ncol} (ultima del registro)")
     val = {}
@@ -67,7 +68,7 @@ def prova(registro, punteggi, dest, formato=None):
             val[(f"A{k:02d}", i)] = v
     vuote = sum(v is None for v in val.values())
     if vuote:
-        print(f"Attenzione: {vuote} celle vuote contate come 0 punti.", file=sys.stderr)
+        print(f"Attenzione: {vuote} celle vuote: evidenze non assegnate a quell'alunno, escluse dall'analisi.", file=sys.stderr)
     dati = [(i, v) for (_, i), v in val.items() if v is not None]
     pct_ok = all(v <= 100 for _, v in dati)
     pt_ok = all(v <= ids[i]["Max"] for i, v in dati)
@@ -81,7 +82,8 @@ def prova(registro, punteggi, dest, formato=None):
         sys.exit(f"Valori fuori scala per --formato {formato}")
     punti = {a: {} for a, _ in val}
     for (a, i), v in val.items():
-        punti[a][i] = 0 if v is None else (v / 100 * ids[i]["Max"] if formato == "percentuali" else v)
+        if v is not None:  # vuota = evidenza non assegnata
+            punti[a][i] = v / 100 * ids[i]["Max"] if formato == "percentuali" else v
     tab, tot = statistiche.prova(rows, punti)
     statistiche.scrivi(dest, tab, "Statistiche della prova importata")
     with open(Path(dest) / "punteggi_anonimi.csv", "w", newline="", encoding="utf-8") as f:

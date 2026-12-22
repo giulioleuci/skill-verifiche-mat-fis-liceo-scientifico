@@ -158,7 +158,7 @@ with tempfile.TemporaryDirectory() as tmp:
         progetto.argomento(folder, "retta_param", "Percorsi")
         progetto.argomento(folder, "locale", "Percorsi locali", True)
     nomi = cartelle.nomi_file(cartelle.percorso(q, "domande"))
-    assert nomi["retta_param"] == cartelle.argomenti({})["retta_param"] == "Retta nel piano in forma parametrica"
+    assert nomi["retta_param"] == cartelle.argomenti({})["retta_param"] == "Equazioni parametriche della retta"
     assert registro_online.nomi_cm(dest / "controlli", ["esterna=Tema esterno"])["esterna"] == "Tema esterno"
     with error(ValueError, "ambiguo"):
         progetto.argomento(q, "nuova", "Percorsi", True)

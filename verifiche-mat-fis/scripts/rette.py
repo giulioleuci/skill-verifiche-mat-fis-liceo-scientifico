@@ -146,7 +146,7 @@ def contenuti(config):
             prima = quote[livello] * progressivi[livello] // totali[livello]
             progressivi[livello] += peso
             massimo = quote[livello] * progressivi[livello] // totali[livello] - prima
-            valori = (eid, 1, punto, indicatore, SIGLA, massimo, descrizione, "Retta", livello, "", "sì")  # la verifica sulle rette è tutta su voci minime della 3ª
+            valori = (eid, 1, punto, indicatore, SIGLA, massimo, descrizione, "Retta", livello, "", "sì", "")  # la verifica sulle rette è tutta su voci minime della 3ª
             registro.append(dict(zip(registro_evidenze.COLS, valori)))
             passaggio = f"{punto}.{indicatore}"
             svolgimenti[punto][passaggio] = svolgimento
@@ -266,7 +266,7 @@ def correttore(cartella, versione, svolgimento):
         raise ValueError("Le consegne sono cambiate: aggiorna la soluzione prima di generare il correttore.")
     righe, soluzione, valori = contenuti(config)
     lette = registro_evidenze.read(cartelle.percorso(cartella, "registro", versione))
-    campi = set(registro_evidenze.COLS) - {"Max", "Note utente"}
+    campi = set(registro_evidenze.COLS) - {"Max", "Note utente", registro_evidenze.PREREQUISITO}
     if [{k: r[k] for k in campi} for r in lette] != [{k: r[k] for k in campi} for r in righe]:
         raise ValueError("Sono cambiate le azioni del registro: aggiorna la soluzione prima di generare il correttore.")
     soluzione["revisione_registro"] = progetto.approvazione(cartella, versione, "registro")["revisione"]

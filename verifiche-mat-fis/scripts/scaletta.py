@@ -150,7 +150,7 @@ def scheletro(c, v):
         esercizio, punto = re.match(r"(\d+)(.*)", p["ID"]).groups()
         ind = next((i for i, rx in INDICATORE if re.search(rx, p["Consegna"] + " " + p["Obiettivo"], re.I)), "SVI")
         out.append({"ID evidenza": f"E{n:02d}", "Esercizio": int(esercizio), "Punto/gruppo": punto or "intero", "Indicatore": ind,
-                    "Sigla argomento": p["Sigla"], "Minimo": p["Minimo"], "Max": None, "Descrizione evidenza": p["Obiettivo"],
+                    "Sigla argomento": p["Sigla"], "Sigla prerequisito": "", "Minimo": p["Minimo"], "Max": None, "Descrizione evidenza": p["Obiettivo"],
                     "Nome completo argomento": nomi[p["Sigla"]], "Livello": p["Livello"]})
     dst = cartelle.percorso(c, "controlli", crea=True) / f"scheletro_{v}.json"
     dst.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

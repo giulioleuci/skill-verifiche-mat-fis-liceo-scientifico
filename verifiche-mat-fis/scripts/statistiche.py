@@ -85,25 +85,63 @@ def affidabilita_righe(M, n, unita):
     return r
 
 
+def in_bianco(punti, massimo):
+    """Evidenza «al 10%»: 10% del massimo, arrotondato per difetto o per eccesso (REGOLA-PRE-01)."""
+    return punti > 0 and abs(punti - massimo / 10) <= 0.5
+
+
+def prerequisiti(rows, punti):
+    """Prerequisiti non acquisiti (sotto il `DEBOLE`% del massimo), per la classe e per alunno, con l'argomento in cui emergono.
+    Nessuna soglia sul numero di evidenze; fuori le evidenze non assegnate e quelle in bianco (10%)."""
+    conti = {}  # (prerequisito, argomento) -> {alunno: [non acquisite, valutate]}
+    for r in rows:
+        pre = r.get("Sigla prerequisito")
+        if not pre:
+            continue
+        for a, p in punti.items():
+            x = p.get(r["ID evidenza"])
+            if x is None or in_bianco(x, r["Max"]):
+                continue
+            c = conti.setdefault((pre, r["Sigla argomento"]), {}).setdefault(a, [0, 0])
+            c[0] += 100 * x < DEBOLE * r["Max"]
+            c[1] += 1
+    classe, alunni = [], []
+    for (pre, arg), per in sorted(conti.items()):
+        deboli = sum(1 for n, _ in per.values() if n)
+        if deboli:
+            classe.append(["Classe", pre, arg, sum(n for n, _ in per.values()), sum(t for _, t in per.values()), f"{deboli} su {len(per)}"])
+        alunni += [[a, pre, arg, n, t, ""] for a, (n, t) in per.items() if n]
+    return (["Alunno", "Prerequisito", "Argomento", "Evidenze non acquisite", "Evidenze valutate", "Alunni"], classe + sorted(alunni))
+
+
 def prova(rows, punti):
-    """Tabelle di una prova scritta. rows: righe del registro; punti: {alunno: {ID evidenza: punti}}."""
+    """Tabelle di una prova scritta. rows: righe del registro; punti: {alunno: {ID evidenza: punti}}.
+    Un'evidenza assente per un alunno non gli era assegnata: esce dalle statistiche e il totale si riporta su quelle assegnate."""
     import conversione_voto
     alunni = sorted(punti)
-    M = [[punti[a].get(r["ID evidenza"], 0) for a in alunni] for r in rows]
+    M = [[punti[a].get(r["ID evidenza"]) for a in alunni] for r in rows]  # None = non assegnata
     mx = sum(r["Max"] for r in rows)
-    tot = [sum(c) for c in zip(*M)]
+    tot = [sum(x for x in c if x is not None) * mx / sum(r["Max"] for r, x in zip(rows, c) if x is not None) for c in zip(*M)]
     perc = [100 * t / mx for t in tot]
     voti = [conversione_voto.voto(t * 1000 / mx)[1] for t in tot]
     classe = descrittive(perc) + [("Media voto (decimi)", round(st.fmean(voti), 2)),
                                   ("Sufficienti % (voto ≥ 6)", round(100 * sum(v >= 6 for v in voti) / len(voti), 2))]
-    classe += affidabilita_righe(M, len(alunni), "punti su 1000" if mx == 1000 else "punti")
+    assegnate = [v for v in M if any(x is not None for x in v)]
+    completi = [j for j in range(len(alunni)) if all(v[j] is not None for v in assegnate)]  # alpha vuole la matrice piena
+    classe += affidabilita_righe([[v[j] for j in completi] for v in assegnate], len(completi), "punti su 1000" if mx == 1000 else "punti")
     attesa = regole.valori()["riuscita_attesa"]
     tol = regole.valori()["tolleranza_attesa_pp"]
     evid, gruppi = [], {k: {} for k in ("Indicatore", "Livello", "Sigla argomento")}
     for r, v in zip(rows, M):
+        ha = [j for j, x in enumerate(v) if x is not None]
+        if not ha:
+            evid.append([r["ID evidenza"], r["Esercizio"], r["Indicatore"], r["Livello"], r["Sigla argomento"], r["Max"],
+                         None, None, None, None, "non assegnata a nessuno"])
+            continue
+        v = [v[j] for j in ha]
         fr = [x / r["Max"] for x in v]
         att = st.fmean(f >= 0.5 for f in fr)
-        disc = discriminazione(fr, tot)
+        disc = discriminazione(fr, [tot[j] for j in ha])
         evid.append([r["ID evidenza"], r["Esercizio"], r["Indicatore"], r["Livello"], r["Sigla argomento"], r["Max"],
                      round(100 * st.fmean(fr), 1), round(100 * att, 1), round(1 - st.fmean(fr), 2), disc, segnale(att, disc)])
         for k, g in gruppi.items():
@@ -117,7 +155,8 @@ def prova(rows, punti):
             "evidenze": (["ID", "Esercizio", "Indicatore", "Livello", "Argomento", "Max", "Media %", "% alunni ≥50% del max",
                            "Difficoltà (1-media)", "Discriminazione", "Nota"], evid),
             "indicatori": tab("Indicatore", gruppi["Indicatore"]), "livelli": tab("Livello", gruppi["Livello"]),
-            "argomenti": tab("Argomento", gruppi["Sigla argomento"]),
+            "argomenti": tab("Argomento", {k: e for k, e in gruppi["Sigla argomento"].items() if k != "TRASVERSALE"}),
+            "prerequisiti": prerequisiti(rows, punti),
             "distribuzione": (["Fascia %", "Studenti"], fasce(perc))}, tot
 
 
@@ -280,6 +319,12 @@ def report_unita(c, nome, ris):
         if f.exists():
             r = sorted(leggi_csv(f), key=lambda x: float(x["Scostamento pp"]))
             L += [f"\n## {titolo} (dallo scostamento minore)\n"] + [f"- {x[list(x)[0]]}: {x['Media %']}% (atteso {x['Atteso %']}%, scostamento {x['Scostamento pp']} pp)" + (" · **sotto l'atteso** (candidato al recupero)" if x["Nota"] else "") for x in r]
+    f = ris / "statistiche_prerequisiti.csv"
+    if f.exists():
+        pre = [x for x in leggi_csv(f) if x["Alunno"] == "Classe"]
+        if pre:
+            L += ["\n## Prerequisiti non acquisiti (segnalazione, non misura di padronanza)\n"] + [
+                f"- {x['Prerequisito']} dentro {x['Argomento']}: {x['Alunni']} alunni, {x['Evidenze non acquisite']} evidenze su {x['Evidenze valutate']}" for x in pre]
     rv = da_rivedere(ris)
     L += ["\n## Da rivedere in una prossima prova\n"] + ([f"- {i}: {n}" for i, n in rv] or ["- nessuna segnalazione"])
     s = c.parent / "_storico" / "storico.csv"

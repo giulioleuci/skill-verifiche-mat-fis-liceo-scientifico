@@ -67,6 +67,21 @@ with tempfile.TemporaryDirectory() as d:
     assert classe["Studenti"] == "3" and "meno di 20" in classe["Avviso"]
     assert "Fittizio" not in "".join(p.read_text() for p in ris.glob("*")), "nessun nome nelle statistiche"
     assert {x["Indicatore"] for x in statistiche.leggi_csv(ris / "statistiche_indicatori.csv")} == {"ANA", "SVI", "ARG"}
+    # cella vuota = evidenza non assegnata: fuori dall'analisi, totale riportato sulle assegnate
+    righe = json.loads((d / "r.json").read_text())
+    tab, tot = statistiche.prova(righe, {"A01": {"E01": 200, "E02": 0}, "A02": {r["ID evidenza"]: r["Max"] for r in righe[:4]}})
+    assert [round(t, 1) for t in tot] == [444.4, 1000], tot
+    evid = {r[0]: r for r in tab["evidenze"][1]}
+    assert evid["E03"][6] == 100 and evid["E05"][10] == "non assegnata a nessuno"
+    assert [r[1] for r in tab["indicatori"][1]] == [1, 1, 2], "E05 esce anche dai raggruppamenti"
+    # prerequisiti: per classe e alunno; in bianco (10%) e non assegnate fuori; TRASVERSALE non è un argomento
+    base = {"Esercizio": 1, "Indicatore": "SVI", "Livello": "2", "Max": 100}
+    righe = [{**base, "ID evidenza": "E01", "Sigla argomento": "exp_eq_elementari", "Sigla prerequisito": "eq_2grado"},
+             {**base, "ID evidenza": "E02", "Sigla argomento": "exp_eq_elementari", "Sigla prerequisito": "eq_2grado"},
+             {**base, "ID evidenza": "E03", "Sigla argomento": "TRASVERSALE", "Indicatore": "COM"}]
+    tab, _ = statistiche.prova(righe, {"A01": {"E01": 20, "E02": 10, "E03": 50}, "A02": {"E01": 100, "E03": 100}, "A03": {"E01": 10, "E02": 10}})
+    assert tab["prerequisiti"][1] == [["Classe", "eq_2grado", "exp_eq_elementari", 1, 2, "1 su 2"], ["A01", "eq_2grado", "exp_eq_elementari", 1, 1, ""]], tab["prerequisiti"]
+    assert [r[0] for r in tab["argomenti"][1]] == ["exp_eq_elementari"] and {r[0] for r in tab["indicatori"][1]} == {"SVI", "COM"}
     # chiudi, report, storico
     p = json.loads((t6 / "progetto.json").read_text()); p["versioni"] = {"A": {"fase": "correttore approvato"}}
     (t6 / "progetto.json").write_text(json.dumps(p))

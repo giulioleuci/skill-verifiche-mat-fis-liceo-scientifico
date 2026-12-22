@@ -127,13 +127,13 @@ def esempio(sorg, durata, classe, griglia="competenze", opzioni=(), **valori):
 ESEMPI = {
     "01": lambda: esempio(  # fisica, terza: moto parabolico, moto circolare uniforme, composizione di velocità
         "01_CINEMATICA_2D", 100, "medio", anno_classe=3,
-        programma_svolto="Vettori, cinematica unidimensionale, moto parabolico e moti circolari",
-        argomenti="moto_parabolico, moti_circolari, vettori_cinematica_1d",
+        programma_svolto="Vettori, moto parabolico, moto circolare uniforme e composizione delle velocità",
+        argomenti="moto_parabolico, moto_circolare_uniforme, relativita_galileiana",
         struttura="Tre esercizi: un problema in 4 punti, uno in 3 punti, uno in 2 punti"),
     "02": lambda: esempio(  # prova mista di quinta (griglia d'esame ANA/SVI/DAT/ARG): un problema e tre quesiti in 120 minuti
         "02_ESAME_MISTA_MAT", 120, "alto", "esame_mista", ("--griglia", "mista"), anno_classe=5,
         programma_svolto="Equazioni differenziali, studio di funzione, volumi dei solidi, induzione elettromagnetica, circuiti RL, distribuzioni di probabilità",
-        argomenti="eq_diff, studio_funzione, autoinduzione_energia, lab5_analisi_dati, volumi_solidi, induzione_elettromagnetica, distribuzioni_notevoli",
+        argomenti="eq_diff, studio_funzione, autoinduzione_energia, lab5_analisi_dati, volumi_solidi, induzione_elettromagnetica, var_casuali_discrete",
         struttura="Un problema in 4 punti e tre quesiti, senza scelte"),
     "03": lambda: esempio(  # laboratorio di prima: pendolo semplice, relazione su dati misurati (griglia DOC/ANL/RAP/ARG/COM)
         "03_LABORATORIO_PENDOLO", 100, "medio", "laboratorio", ("--griglia", "laboratorio"), anno_classe=1,

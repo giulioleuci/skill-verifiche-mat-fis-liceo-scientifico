@@ -11,50 +11,50 @@ ARG: Argomentare         COM: Comunicare
 Registro delle evidenze
 
 Esercizio 1 moto_parabolico
-ID    Evidenza                                                                                          Punto      Ind.   Max
-E01   Disegna traiettoria e vettori velocità e accelerazione, scrive le componenti con unità            a          COM     50
-E02   Sceglie il sistema di riferimento con origine e assi orientati                                    a          ANA     40
-E03   Scrive le equazioni del moto per ogni asse con le componenti iniziali                             b          ANA     60
-E04   Scrive i segni di velocità e accelerazione secondo il riferimento scelto                          b          SVI     25
-E05   Ricava il tempo di salita e la quota massima rispetto al terreno                                  b          SVI     40
-E06   Imposta la condizione di impatto y = 0 nell’equazione verticale                                   c          ANA     35
-E07   Risolve l’equazione di secondo grado e sceglie la radice positiva                                 c          SVI     35
-E08   Calcola la distanza orizzontale con la componente v0x                                             c          SVI     20
-E09   Scrive le componenti della velocità all’istante di impatto                                        d          ANA     30
-E10   Calcola il modulo della velocità e l’angolo di impatto con la calcolatrice                        d          SVI     30
-E11   Spiega che la componente orizzontale è costante perché manca accelerazione orizzontale            d          ARG     35
+ID    Evidenza                                                                                          Punto     Ind.   Max
+E01   Disegna traiettoria e vettori velocità e accelerazione, scrive le componenti con unità            a         COM     50
+E02   Sceglie il sistema di riferimento con origine e assi orientati                                    a         ANA     40
+E03   Scrive le equazioni del moto per ogni asse con le componenti iniziali                             b         ANA     60
+E04   Scrive i segni di velocità e accelerazione secondo il riferimento scelto                          b         SVI     25
+E05   Ricava il tempo di salita e la quota massima rispetto al terreno                                  b         SVI     40
+E06   Imposta la condizione di impatto y = 0 nell’equazione verticale                                   c         ANA     35
+E07   Risolve l’equazione di secondo grado e sceglie la radice positiva                                 c         SVI     35
+E08   Calcola la distanza orizzontale con la componente v0x                                             c         SVI     20
+E09   Scrive le componenti della velocità all’istante di impatto                                        d         ANA     30
+E10   Calcola il modulo della velocità e l’angolo di impatto con la calcolatrice                        d         SVI     30
+E11   Spiega che la componente orizzontale è costante perché manca accelerazione orizzontale            d         ARG     35
 
-Esercizio 2 moti_circolari
-ID    Evidenza                                                                                          Punto      Ind.   Max
-E12   Scrive le relazioni fra periodo, frequenza, velocità angolare e velocità                          a          ANA     30
-E13   Calcola frequenza e velocità angolare con le unità                                                a          SVI     30
-E14   Calcola il modulo della velocità                                                                  a          SVI     15
-E15   Calcola il modulo dell’accelerazione centripeta                                                   b          SVI     20
-E16   Rappresenta in un disegno direzione e verso dei vettori velocità e accelerazione                  b          COM     30
-E17   Sceglie assi con origine nel centro e scrive le componenti per ogni asse                          c          ANA     40
-E18   Ricava l’angolo percorso e le componenti con i segni corretti                                     c          SVI     50
-E19   Verifica i moduli e commenta il significato del segno delle componenti                            c          ARG     35
+Esercizio 2 moto_circolare_uniforme
+ID    Evidenza                                                                                          Punto     Ind.   Max
+E12   Scrive le relazioni fra periodo, frequenza, velocità angolare e velocità                          a         ANA     30
+E13   Calcola frequenza e velocità angolare con le unità                                                a         SVI     30
+E14   Calcola il modulo della velocità                                                                  a         SVI     15
+E15   Calcola il modulo dell’accelerazione centripeta                                                   b         SVI     20
+E16   Rappresenta in un disegno direzione e verso dei vettori velocità e accelerazione                  b         COM     30
+E17   Sceglie assi con origine nel centro e scrive le componenti per ogni asse                          c         ANA     40
+E18   Ricava l’angolo percorso e le componenti con i segni corretti                                     c         SVI     50
+E19   Verifica i moduli e commenta il significato del segno delle componenti                            c         ARG     35
 
-Esercizio 3 vettori_cinematica_1d
-ID    Evidenza                                                                                          Punto      Ind.   Max
-E20   Disegna i vettori velocità del nuotatore e della corrente e ne scrive le componenti con unità     a          COM     50
-E21   Individua la condizione di approdo di fronte: componente della velocità lungo la riva nulla       a          ANA     55
-E22   Sceglie il sistema di riferimento con un asse lungo la riva                                       a          ANA     30
-E23   Scrive le equazioni per ogni asse con la corrente e la velocità di nuoto                          a          ANA     35
-E24   Ricava il seno dell’angolo di nuoto e la componente trasversale della velocità                    a          SVI     40
-E25   Calcola la durata della traversata con la componente trasversale                                  a          SVI     30
-E26   Giustifica che l’approdo di fronte richiede velocità di nuoto maggiore di quella della corrente   a          ARG     40
-E27   Calcola durata e deriva nuotando perpendicolarmente alla riva                                     b          SVI     35
-E28   Confronta le due durate e spiega quale traversata è più breve                                     b          ARG     35
+Esercizio 3 relativita_galileiana
+ID    Evidenza                                                                                          Punto     Ind.   Max
+E20   Disegna i vettori velocità del nuotatore e della corrente e ne scrive le componenti con unità     a         COM     50
+E21   Individua la condizione di approdo di fronte: componente della velocità lungo la riva nulla       a         ANA     55
+E22   Sceglie il sistema di riferimento con un asse lungo la riva                                       a         ANA     30
+E23   Scrive le equazioni per ogni asse con la corrente e la velocità di nuoto                          a         ANA     35
+E24   Ricava il seno dell’angolo di nuoto e la componente trasversale della velocità                    a         SVI     40
+E25   Calcola la durata della traversata con la componente trasversale                                  a         SVI     30
+E26   Giustifica che l’approdo di fronte richiede velocità di nuoto maggiore di quella della corrente   a         ARG     40
+E27   Calcola durata e deriva nuotando perpendicolarmente alla riva                                     b         SVI     35
+E28   Confronta le due durate e spiega quale traversata è più breve                                     b         ARG     35
 
 
 Riepiloghi
 
-              ANA       SVI    ARG       COM        Tot                      Argomento                      Max
-Esercizio 1      165     150        35      50      400                      moto_parabolico                400
-Esercizio 2       70     115        35      30      250                      moti_circolari                 250
-Esercizio 3      120     105        75      50      350                      vettori_cinematica_1d          350
-Totale           355     370     145       130     1000                      Totale                         1000
+               ANA      SVI     ARG       COM       Tot                      Argomento                      Max
+Esercizio 1      165     150         35     50      400                      moto_parabolico                    400
+Esercizio 2       70     115         35     30      250                      moto_circolare_uniforme            250
+Esercizio 3      120     105         75     50      350                      relativita_galileiana              350
+Totale           355     370        145    130     1000                      Totale                         1000
 
 
 

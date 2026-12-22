@@ -206,7 +206,17 @@ I tetti per argomento stanno nella sezione «Tetti per argomento» della scheda 
 
 ## REGOLA-MIN-01 · Obiettivi minimi: almeno 600 su 1000
 
-Nel registro di una prova scritta le evidenze su obiettivi minimi (colonna Minimo = «sì») valgono almeno `minimi_min` punti su 1000, la soglia di sufficienza: chi svolge solo i minimi raggiunge il 6. «sì» vale solo per un'evidenza che verifica una voce «minimo» della sezione «Programma» della scheda, in un'unità dell'argomento; le altre hanno «no». Errore bloccante di `registro_evidenze.py check`. Non vale per recupero, griglie d'esame e laboratorio: il programma non indica minimi di laboratorio. Se la somma non basta, riassegna punti o aggiungi evidenze su voci minime; se l'argomento non ha voci minime, cambia argomento o rivedi la scheda con il docente. Nella scaletta la colonna Minimo prepara il controllo.
+Nel registro di una prova scritta le evidenze con colonna Minimo = «sì» valgono almeno `minimi_min` punti su 1000, la soglia di sufficienza: chi svolge solo i minimi raggiunge il 6. Un'evidenza è «sì» solo se sono minimi (colonna Minimo delle schede) l'argomento principale dell'esercizio (la sigla con più punti; a parità ne basta uno), la sigla argomento dell'evidenza e l'eventuale sigla prerequisito; le altre hanno «no». Il prerequisito `matematica` non conta: non rende l'evidenza «no». Errore bloccante di `registro_evidenze.py check`. Non vale per recupero, griglie d'esame e laboratorio, che non ha argomenti minimi. Se la somma non basta, riassegna punti o aggiungi evidenze su argomenti minimi; se non è possibile, cambia argomento o rivedi la scheda con il docente. Nella scaletta la colonna Minimo prepara il controllo.
+
+## REGOLA-ARG-02 · Una sigla argomento in una sola verifica
+
+Ogni sigla argomento sta in una sola verifica per classe e materia; versioni A e B, prove per assenti, ridotte, adattate e recuperi sono la stessa verifica. `check` avvisa se trova la sigla nel registro di un'altra cartella della stessa classe non agganciata con `--base`. Eccezione: `TRASVERSALE` (evidenze sull'intero elaborato) si può ripetere; non è un argomento: non misura padronanza, non entra nel recupero, ha Minimo «no» e nessun prerequisito, si legge per indicatore. In 3ª il ripasso ripete sigle di anni precedenti: sono sigle argomento a tutti gli effetti.
+
+## REGOLA-PRE-01 · Sigla prerequisito
+
+Colonna facoltativa del registro, subito a destra di `Max`. Si compila quando un passaggio si appoggia a un argomento pregresso, di una verifica o di un anno precedente (con la sigla dell'anno originale); il passaggio conserva la sigla argomento dell'esercizio. I calcoli correnti non si segnano: serve un metodo riconoscibile, come una scomposizione o un'operazione con radicali. Scrivere una condizione di esistenza non è un prerequisito; risolverla sì, se l'equazione o disequazione è pregressa. In fisica: calcoli solo matematici `matematica`; componenti o modulo di un vettore `vettori_scomposizione`; la fisica già studiata ha la sua sigla. Vuota nelle evidenze `TRASVERSALE`.
+
+Nell'analisi è una segnalazione, non una misura di padronanza: non si somma ai risultati dell'argomento. Prerequisito non acquisito: evidenza sotto il 60% del massimo, senza soglia sul numero di evidenze. Le evidenze al 10% (in bianco, 10% del massimo arrotondato) sono escluse dal solo calcolo dei prerequisiti e restano nel risultato dell'argomento e nel voto. Cella vuota: alunno non valutato in quell'evidenza.
 
 ## REGOLA-COM-03 · Un aspetto COM una sola volta
 

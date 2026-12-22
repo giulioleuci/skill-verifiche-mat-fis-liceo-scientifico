@@ -143,13 +143,30 @@ def _argomenti(righe):
 
 
 def _minimi(righe, v):
-    """REGOLA-MIN-01: evidenze «Minimo = sì» su argomenti con voci minime e somma almeno `minimi_min`; esclusi laboratorio e griglie d'esame."""
+    """REGOLA-MIN-01: un'evidenza è «Minimo = sì» solo se sono minimi l'argomento principale dell'esercizio (quello con più punti),
+    la sigla argomento e l'eventuale prerequisito; la somma è almeno `minimi_min`; esclusi laboratorio e griglie d'esame."""
     if {r["Indicatore"] for r in righe} & {"IND", "DAT", "DOC", "ANL", "RAP"}:
         return []
     ammessi = schede.con_minimi()
     minimi = [r for r in righe if r.get("Minimo") == "sì"]
-    out = [_p("REGOLA-MIN-01", "errore", r["ID evidenza"], f"Minimo = sì, ma l'argomento {r['Sigla argomento']} non ha obiettivi minimi nella scheda",
-              "Metti no, oppure usa un argomento con voci «minimo» nel Programma.") for r in minimi if r["Sigla argomento"] not in ammessi]
+    punti = {}
+    for r in righe:
+        e = punti.setdefault(str(r["Esercizio"]), {})
+        e[r["Sigla argomento"]] = e.get(r["Sigla argomento"], 0) + r["Max"]
+    # a parità di punti basta che uno degli argomenti principali sia minimo
+    principali = {e: [s for s, x in per.items() if x == max(per.values())] for e, per in punti.items() if e != GLOBALE}
+    out = []
+    for r in minimi:
+        pre, motivi = r.get("Sigla prerequisito", ""), []
+        if r["Sigla argomento"] not in ammessi:
+            motivi.append(f"l'argomento {r['Sigla argomento']} non è minimo")
+        if pre and pre != "matematica" and pre not in ammessi:  # «matematica» non pesa sul Minimo
+            motivi.append(f"il prerequisito {pre} non è minimo")
+        main = principali.get(str(r["Esercizio"]), [])
+        if main and not ammessi.intersection(main):
+            motivi.append(f"l'argomento principale dell'esercizio ({', '.join(main)}) non è minimo")
+        if motivi:
+            out.append(_p("REGOLA-MIN-01", "errore", r["ID evidenza"], "Minimo = sì, ma " + "; ".join(motivi), "Metti no."))
     totale = sum(r["Max"] for r in minimi)
     if totale < v["minimi_min"]:
         out.append(_p("REGOLA-MIN-01", "errore", "registro", f"le evidenze su obiettivi minimi valgono {totale} punti (almeno {v['minimi_min']})",

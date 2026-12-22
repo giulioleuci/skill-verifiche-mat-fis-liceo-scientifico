@@ -14,7 +14,7 @@ TESTA = "| " + " | ".join(scaletta.COLONNE) + " |\n|" + "---|" * len(scaletta.CO
 BUONA = [
     "| 1 | Date $A$ e $B$. | Situazione comune | retta_analitica | 2 | sì | — | — | — | — | — | — |",
     "| 1a | Scrivi la retta $AB$. | Equazione della retta | retta_analitica | 1 | sì | — | — | — | 2 | 6 | 1 |",
-    "| 1b | Calcola la distanza di $C$ da $AB$. | Distanza | distanza_punto_retta | 2 | sì | 1a(dato) | — | formulario | 3 | 10 | — |",
+    "| 1b | Calcola la distanza di $C$ da $AB$. | Distanza | circonferenza_analitica | 2 | sì | 1a(dato) | — | formulario | 3 | 10 | — |",
     "| 2 | Spiega perché il fascio non contiene $r$. | Spiegazione | fasci_rette | 3 | no | 1b(dato) | schizzo | — | 4 | 8 | 2 |",
 ]
 STIMA = "\nStima {} min. Disponibili {} min. Margine {} min.\n"

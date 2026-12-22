@@ -268,7 +268,7 @@ python3 scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods [--formato pe
 python3 scripts/importa.py quiz NN_NOME consegne/punteggi.ods [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
 ```
 
-**Prova scritta.** Il file è una copia del registro approvato (ID evidenza in colonna A, riga 1 intestazioni) con **una colonna per alunno** (percentuale 0–100 o punti). Il formato è riconosciuto dai massimi; se ambiguo serve `--formato`. Celle vuote = 0 con avviso.
+**Prova scritta.** Il file è una copia del registro approvato (ID evidenza in colonna A, riga 1 intestazioni) con **una colonna per alunno** (percentuale 0–100 o punti). Il formato è riconosciuto dai massimi; se ambiguo serve `--formato`. Cella vuota = evidenza non assegnata a quell'alunno: esclusa dalle statistiche, totale riportato su 1000 sulle evidenze assegnate, con avviso.
 
 **Quiz.** Una riga per domanda, una colonna per alunno, più una riga «Variante». Con `--chiavi` le celle sono lettere (e si hanno i distrattori), senza chiavi 1/0/vuoto.
 

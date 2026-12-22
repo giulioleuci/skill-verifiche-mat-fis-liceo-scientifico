@@ -1,7 +1,7 @@
 evidenze=32 (1-50) somma Max=1000 (1000)
 Esercizio: 1=400, 2=200, 3=200, 4=200
 Indicatore: ANA=250, SVI=300, DAT=250, ARG=200
-Sigla argomento: eq_diff=65, studio_funzione=100, autoinduzione_energia=115, lab5_analisi_dati=120, volumi_solidi=200, induzione_elettromagnetica=200, distribuzioni_notevoli=200
-Minimo: sì=815 (REGOLA-MIN-01: almeno 600)
+Sigla argomento: eq_diff=65, studio_funzione=100, autoinduzione_energia=115, lab5_analisi_dati=120, volumi_solidi=200, induzione_elettromagnetica=200, var_casuali_discrete=200
+Minimo: sì=415 (REGOLA-MIN-01: almeno 600)
 classe alto: L1=21% (bersaglio 20%), L2=61% (bersaglio 60%), L3=18% (bersaglio 20%)
 accesso: 1A=45% di L1, 2A=30% di L2, 3A=36% di L3

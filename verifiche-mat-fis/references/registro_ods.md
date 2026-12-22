@@ -6,7 +6,7 @@ Costruzione, controlli e aggiornamento del registro ODS; vedi [registro_evidenze
 
 Prepara e mostra al docente `registri/registro_<V>.ods` (partendo da `registri/evidenze_<V>.json`), una riga per evidenza. In chat collega il file, mostra i riepiloghi di `check` per esercizio, indicatore e sigla, le modifiche e le scelte aperte. Offri la calibrazione Base come controllo facoltativo (§10). Campi:
 
-`ID evidenza`, `Descrizione evidenza`, `Esercizio`, `Indicatore`, `Sigla argomento`, `Max`, `% esercizio`, `% verifica`, `Punto/gruppo`, `Nome completo argomento`, `Livello`, `Minimo`, `Note utente`. `Minimo` è «sì» o «no» ([REGOLA-MIN-01](regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)); manca nei registri precedenti e vale «no». Trova i campi per intestazione, anche nei vecchi registri senza celle unite.
+`ID evidenza`, `Descrizione evidenza`, `Esercizio`, `Indicatore`, `Sigla argomento`, `Max`, `Sigla prerequisito`, `% esercizio`, `% verifica`, `Punto/gruppo`, `Nome completo argomento`, `Livello`, `Minimo`, `Note utente`. `Minimo` è «sì» o «no» ([REGOLA-MIN-01](regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)); manca nei registri precedenti e vale «no». `Sigla prerequisito` è facoltativa ([REGOLA-PRE-01](regole.md#regola-pre-01--sigla-prerequisito)). Trova i campi per intestazione, anche nei vecchi registri senza celle unite.
 
 Lo script calcola `% esercizio` e `% verifica` dal `Max` sul totale corrispondente. Escludile dal JSON. Gli arrotondamenti all’intero possono dare somme diverse da 100.
 

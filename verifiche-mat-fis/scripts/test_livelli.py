@@ -28,10 +28,21 @@ with tempfile.TemporaryDirectory() as d:
         return run("write", str(d), nome.upper(), "--classe", classe, *extra)
     r = prova("ok", base); assert r.returncode == 0, r.stderr
     c = run("check", str(d), "OK", "--classe", "medio"); assert c.returncode == 0 and "L1=20%" in c.stdout, c
+    import shutil
+    altra = cartelle.nuova(d.parent, "altra", "prova")
+    shutil.copy(d / "registri/registro_OK.ods", altra / "registri/registro_A.ods")
+    c = run("check", str(altra), "A", "--classe", "medio"); assert c.returncode == 0 and "REGOLA-ARG-02" in c.stdout and d.name in c.stdout, c
+    shutil.rmtree(altra)
     import tabelle
     intestazione = tabelle.apri(d / "registri/registro_OK.ods").attivo.intestazione()
     assert intestazione[:2] == ["ID evidenza", "Descrizione evidenza"], intestazione
-    i = intestazione.index("Esercizio"); assert intestazione[i:i + 4] == ["Esercizio", "Indicatore", "Sigla argomento", "Max"], intestazione
+    i = intestazione.index("Esercizio"); assert intestazione[i:i + 5] == ["Esercizio", "Indicatore", "Sigla argomento", "Max", "Sigla prerequisito"], intestazione
+    # sigla prerequisito: facoltativa, sigla delle schede o «matematica», diversa dalla sigla argomento; si rilegge dal foglio
+    import registro_evidenze
+    r = prova("pre", [{**base[0], "Sigla prerequisito": "eq_2grado"}, {**base[1], "Sigla prerequisito": "matematica"}, *base[2:]]); assert r.returncode == 0, r.stderr
+    assert [x["Sigla prerequisito"] for x in registro_evidenze.read(d / "registri/registro_PRE.ods")][:3] == ["eq_2grado", "matematica", ""]
+    for nome, sigla in (("p1", "inesistente"), ("p2", "retta_analitica")):
+        r = prova(nome, [{**base[0], "Sigla prerequisito": sigla}, *base[1:]]); assert r.returncode == 1 and "Sigla prerequisito" in r.stderr, r
     # esercizio 2 con livello 3 ma senza 3A
     assert "esercizio 2: livello 3 senza evidenza 3A" in prova("e", base[:4] + [ev(5, 2, 150, "3")]).stderr
     # esercizio 1 con 2A ma senza evidenza 2 non di accesso

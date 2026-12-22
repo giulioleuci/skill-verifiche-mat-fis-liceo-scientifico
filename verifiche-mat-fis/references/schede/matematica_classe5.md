@@ -4,32 +4,38 @@ Età indicativa: 18–19 anni. Ambito: prove scritte e laboratorio. Si legge con
 
 ## Argomenti predefiniti
 
-Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
+Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita. Una riga per sigla, nell'ordine di svolgimento: «Minimo» vale per tutta la riga ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)), «Programma» ne elenca i contenuti.
 
-| Sigla | Argomento | Minimo |
-|---|---|---|
-| funzioni_reali | Funzioni reali | sì |
-| successioni_induzione | Successioni e induzione | sì |
-| limiti | Limiti | sì |
-| limiti_calcolo | Calcolo dei limiti | sì |
-| continuita_asintoti | Continuità e asintoti | sì |
-| derivata_definizione | Definizione di derivata | sì |
-| derivate_calcolo | Calcolo di derivate | sì |
-| differenziale | Differenziale | sì |
-| teoremi_calcolo_diff | Teoremi del calcolo differenziale | sì |
-| teorema_cauchy | Teorema di Cauchy | sì |
-| max_min_flessi | Massimi, minimi e flessi | sì |
-| problemi_max_min | Problemi di massimo e minimo | sì |
-| max_min_derivate_succ | Estremi e flessi con derivate successive | sì |
-| studio_funzione | Studio di funzione | sì |
-| risoluzione_approssimata | Risoluzione approssimata di equazioni | sì |
-| integrali_indef_calcolo | Integrali indefiniti | sì |
-| integrale_definito | Integrale definito e impropri | sì |
-| volumi_solidi | Volumi dei solidi | sì |
-| integrazione_numerica | Integrazione numerica | sì |
-| eq_diff | Equazioni differenziali | no |
-| var_casuali_discrete | Variabili casuali discrete | sì |
-| distribuzioni_notevoli | Distribuzioni di probabilità notevoli | sì |
+| Sigla | Argomento | Minimo | Programma |
+|---|---|---|---|
+| funzioni_reali | Funzioni reali | sì | funzioni reali di variabile reale; proprietà; funzione inversa e composta |
+| successioni_induzione | Successioni e induzione | no | successioni e progressioni; principio di induzione |
+| limiti | Topologia, definizioni e teoremi sui limiti | sì | topologia della retta; definizioni di limite finito e infinito; primi teoremi sui limiti |
+| limiti_forme_indeterminate | Operazioni sui limiti e forme indeterminate | sì | operazioni sui limiti; calcolo dei limiti e forme indeterminate |
+| limiti_notevoli | Limiti notevoli | sì | limiti notevoli |
+| limiti_confronto | Confronto di infinitesimi e infiniti | sì | infinitesimi, infiniti e loro confronto |
+| continuita_asintoti | Continuità e asintoti | sì | funzioni continue; punti di discontinuità; asintoti; grafico probabile |
+| derivata_definizione | Definizione di derivata, tangente e derivabilità | sì | derivata di una funzione; retta tangente; continuità e derivabilità |
+| derivate_fondamentali | Derivate fondamentali | sì | derivate fondamentali; linearità |
+| derivate_regole | Regole di derivazione | sì | teoremi sul calcolo delle derivate; funzione composta, inversa, f(x)^g(x); ordine superiore; applicazioni alla fisica |
+| differenziale | Differenziale | no | differenziale di una funzione |
+| teoremi_calcolo_diff | Teoremi di Rolle, Lagrange e De L'Hôpital | sì | teorema di Rolle; teorema di Lagrange e conseguenze; teorema di De L'Hôpital |
+| teorema_cauchy | Teorema di Cauchy | no | teorema di Cauchy |
+| max_min_flessi | Massimi, minimi e flessi | sì | definizioni di massimo, minimo e flesso; derivata prima e seconda |
+| max_min_derivate_succ | Estremi e flessi con derivate successive | no | estremi e flessi con le derivate successive |
+| problemi_max_min | Problemi di massimo e minimo | sì | problemi di massimo e di minimo |
+| studio_funzione | Studio di funzione | sì | studio di funzione; grafici di una funzione e della sua derivata; applicazioni |
+| integrali_immediati | Integrali immediati e a essi riconducibili | sì | integrale indefinito e proprietà; integrali immediati e riconducibili |
+| integrali_notevoli | Integrali notevoli | sì | integrali notevoli |
+| integrali_parti | Integrazione per parti | sì | integrazione per parti |
+| integrali_sostituzione | Integrazione per sostituzione | sì | integrazione per sostituzione |
+| integrali_fratte | Integrali di funzioni razionali fratte | no | integrazione di funzioni razionali fratte |
+| integrale_definito | Integrale definito, aree e impropri | sì | integrale definito e proprietà; teorema fondamentale; aree; integrali impropri; applicazioni alla fisica |
+| volumi_solidi | Volumi dei solidi | no | volumi dei solidi |
+| metodi_numerici | Metodi numerici | no | risoluzione approssimata di equazioni; integrazione numerica |
+| eq_diff | Equazioni differenziali | no | equazioni differenziali del primo ordine, a variabili separabili, lineari di primo e secondo ordine; applicazioni alla fisica |
+| var_casuali_discrete | Variabili casuali discrete, binomiale e Poisson | no | variabili casuali discrete; giochi aleatori; valori caratterizzanti; distribuzioni di uso frequente, binomiale e Poisson |
+| var_casuali_continue | Variabili casuali continue e normale | sì | variabili casuali continue; distribuzioni uniforme e normale; standardizzazione |
 
 ## Aspettative della classe
 
@@ -53,215 +59,3 @@ Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scal
 | Studio di funzione | ANA / SVI / ARG / COM | Valuta soprattutto la coerenza interna tra risultati e grafici. Ripartizione delle evidenze: 1. Dominio: impostare TUTTE le condizioni (anche quelle ridondanti) è ANA; calcoli SVI; rappresentarlo sul piano cartesiano è COM (indicando i punti esclusi con crocetta `x` sull'asse x); mostrare il risultato anche come unione di intervalli è COM (solo in quinta). 2. Segno e intersezioni assi: impostare equazioni, disequazioni e sistemi è ANA (peso ridotto/vale poco); calcoli SVI; rappresentazione sul piano cartesiano COM. 3. Punti stazionari: derivate e porle $=0$ è ANA, calcoli SVI. 4. Monotonia: studio segno derivata prima è ANA, calcoli SVI, sintesi grafica con segni $+/- /0$, frecce e $\max/\min/\text{flesso}$ è ANA. 5. Concavità e flessi: analoghi a stazionari e monotonia con derivata seconda (riconoscimento/condizioni ANA, calcoli SVI, grafico segni/concavità/flessi ANA). 6. Grafico complessivo cartesiano in COM coerente con tutti gli elementi calcolati. ARG previsto se si chiede interpretazione o giustificazione specifica. |
 | Integrali indefiniti | ANA / SVI / ARG / COM | Determina pesi e dettaglio in base all’integrale specifico, senza una ripartizione fissa. |
 | Integrali definiti e impropri | ANA / SVI | Dà più importanza alla scelta degli intervalli e del segno rispetto al metodo e ai calcoli. |
-
-## Programma
-
-Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
-
-### Funzioni e successioni
-
-**Contenuti**
-
-- minimo · Funzioni reali di variabile reale
-- minimo · Proprietà delle funzioni
-- minimo · Funzione inversa
-- minimo · Funzione composta
-- non minimo · Successioni e progressioni
-- non minimo · Principio di induzione
-
-**Abilità**
-
-- minimo · Individuare dominio, segno, iniettività, suriettività, biettività, simmetrie, monotonia, periodicità, funzione inversa di una funzione
-- minimo · Determinare la funzione composta di due o più funzioni
-- minimo · Trasformare geometricamente il grafico di una funzione
-- non minimo · Rappresentare una successione con espressione analitica e per ricorsione
-
-### Limiti delle funzioni
-
-**Contenuti**
-
-- minimo · La topologia della retta
-- minimo · Il limite finito di una funzione per x che tende ad un valore finito e per x che tende ad ad un valore infinito
-- minimo · Il limite infinito di una funzione per x che tende ad un valore finito e per x che tende ad un valore infinito
-- minimo · Primi teoremi sui limiti
-
-**Abilità**
-
-- minimo · Operare con la topologia della retta: intervalli, intorno di un punto, punti isolati e di accumulazione di un insieme
-- non minimo · Verificare il limite di una funzione mediante la definizione in casi semplici
-- non minimo · Applicare i primi teoremi sui limiti (unicità del limite, permanenza del segno, confronto)
-
-### Calcolo dei limiti e continuità
-
-**Contenuti**
-
-- minimo · Le operazioni sui limiti
-- minimo · Il calcolo dei limiti e le forme indeterminate
-- minimo · I limiti notevoli
-- minimo · Gli infinitesimi, gli infiniti e il loro confronto
-- minimo · Le funzioni continue
-- minimo · I punti di discontinuità di una funzione
-- minimo · Gli asintoti e la loro ricerca
-- minimo · Il grafico probabile di una funzione
-
-**Abilità**
-
-- minimo · Calcolare il limite di somme, prodotti, quozienti e potenze di funzioni
-- minimo · Calcolare limiti che si presentano sotto forma indeterminata
-- minimo · Calcolare limiti ricorrendo ai limiti notevoli
-- minimo · Confrontare infinitesimi e infiniti
-- minimo · Studiare la continuità o discontinuità di una funzione in un punto
-- minimo · Calcolare gli asintoti di una funzione
-- minimo · Disegnare il grafico probabile di una funzione
-
-### Derivata di una funzione
-
-**Contenuti**
-
-- minimo · La derivata di una funzione
-- minimo · La retta tangente al grafico di una funzione
-- minimo · La continuità e la derivabilità
-- minimo · Le derivate fondamentali
-- minimo · I teoremi sul calcolo delle derivate
-- minimo · La derivata di una funzione composta
-- minimo · La derivata di f(x)g(x)
-- minimo · La derivata della funzione inversa
-- minimo · Le derivate di ordine superiore al primo
-- non minimo · Il differenziale di una funzione
-- minimo · Le applicazioni delle derivate alla fisica
-
-**Abilità**
-
-- minimo · Calcolare la derivata di una funzione mediante la definizione
-- minimo · Calcolare la retta tangente al grafico di una funzione
-- minimo · Calcolare la derivata di una funzione mediante le derivate fondamentali e le regole di derivazione
-- minimo · Calcolare le derivate di ordine superiore
-- non minimo · Calcolare il differenziale di una funzione
-- minimo · Applicare le derivate alla fisica
-
-### Teoremi del calcolo differenziale
-
-**Contenuti**
-
-- minimo · Il teorema di Rolle
-- minimo · Il teorema di Lagrange
-- minimo · Le conseguenze del teorema di Lagrange
-- non minimo · Il teorema di Cauchy
-- minimo · Il teorema di De L’Hopital
-
-**Abilità**
-
-- minimo · Applicare il teorema di Rolle
-- minimo · Applicare il teorema di Lagrange
-- minimo · Applicare il teorema di De L’Hopital
-
-### Massimi, minimi, flessi
-
-**Contenuti**
-
-- minimo · Le definizioni di massimo, di minimo e di flesso
-- minimo · Massimi, minimi, flessi a tangente orizzontale e derivata prima
-- minimo · Flessi e derivata seconda
-- non minimo · Massimi, minimi, flessi e derivate successive
-- minimo · I problemi di massimo e di minimo
-
-**Abilità**
-
-- minimo · Determinare i massimi, i minimi e i flessi orizzontali mediante la derivata prima
-- minimo · Determinare i flessi mediante la derivata seconda
-- non minimo · Determinare i massimi, i minimi e i flessi mediante le derivate successive
-- minimo · Risolvere i problemi di massimo e di minimo
-
-### Studio delle funzioni
-
-**Contenuti**
-
-- minimo · Lo studio di una funzione
-- minimo · I grafici di una funzione e della sua derivata
-- minimo · Applicazioni dello studio di una funzione
-- non minimo · La risoluzione approssimata di un’equazione
-
-**Abilità**
-
-- minimo · Studiare una funzione e tracciare il suo grafico
-- minimo · Passare dal grafico di una funzione a quello della sua derivata e viceversa
-- minimo · Risolvere equazioni e disequazioni per via grafica
-- minimo · Risolvere i problemi con le funzioni
-- non minimo · Separare le radici di un’equazione
-- non minimo · Risolvere in modo approssimato un’equazione con il metodo: di bisezione, delle secanti, delle tangenti
-
-### Integrali indefiniti
-
-**Contenuti**
-
-- minimo · L’integrale indefinito e le sue proprietà
-- minimo · Gli integrali indefiniti immediati
-- minimo · L’integrazione per sostituzione
-- minimo · L’integrazione per parti
-- minimo · L’integrazione di funzioni razionali fratte
-
-**Abilità**
-
-- minimo · Calcolare gli integrali indefiniti di funzioni mediante gli integrali immediati e le proprietà di linearità
-- minimo · Calcolare un integrale indefinito con il metodo di sostituzione o di integrazione per parti
-- minimo · Calcolare l’integrale indefinito di funzioni razionali fratte
-
-### Integrali definiti
-
-**Contenuti**
-
-- minimo · L’integrale definito e le sue proprietà
-- minimo · Il teorema fondamentale del calcolo integrale
-- minimo · Il calcolo delle aree
-- non minimo · Il calcolo dei volumi
-- minimo · Gli integrali impropri
-- minimo · Applicazioni degli integrali alla fisica
-- non minimo · L’integrazione numerica
-
-**Abilità**
-
-- non minimo · Calcolare gli integrali definiti mediante il teorema fondamentale del calcolo integrale
-- minimo · Calcolare il valor medio di una funzione
-- minimo · Operare con la funzione integrale e la sua derivata
-- minimo · Calcolare l’area di superfici piane
-- non minimo · Calcolare il volume di solidi
-- minimo · Calcolare gli integrali impropri
-- minimo · Applicare gli integrali alla fisica
-- non minimo · Calcolare il valore approssimato di un integrale definito mediante il metodo dei rettangoli o dei trapezi
-- non minimo · Valutare l’errore di approssimazione
-
-### Equazioni differenziali
-
-**Contenuti**
-
-- non minimo · Le equazioni differenziali del primo ordine
-- non minimo · Le equazioni differenziali del tipo y’(x)=f(x)
-- non minimo · Le equazioni differenziali a variabili separabili
-- non minimo · Le equazioni differenziali lineari del primo e del secondo ordine a coefficienti costanti
-- non minimo · Applicazioni delle equazioni differenziali alla fisica
-
-**Abilità**
-
-- non minimo · Risolvere le equazioni differenziali del primo ordine, del tipo y’(x)=f(x), a variabili separabili
-- non minimo · Risolvere le equazioni differenziali del primo e secondo ordine lineari a coefficienti costanti
-- non minimo · Risolvere problemi di Cauchy del primo e del secondo ordine
-- non minimo · Applicare le equazioni differenziali alla fisica
-
-### Distribuzioni di probabilità
-
-**Contenuti**
-
-- non minimo · Le variabili casuali discrete e le distribuzioni di probabilità
-- non minimo · I giochi aleatori
-- non minimo · I valori caratterizzanti una variabile casuale discreta
-- non minimo · Le distribuzioni di probabilità di uso frequente
-- non minimo · Le variabili casuali standardizzate
-- minimo · Le variabili casuali continue
-
-**Abilità**
-
-- non minimo · Determinare la distribuzione di probabilità e la funzione di ripartizione di una variabile casuale discreta, valutandone media, varianza, deviazione standard
-- non minimo · Valutare l’equità e la posta di un gioco aleatorio
-- minimo · Studiare variabili casuali che hanno distribuzione uniforme discreta, binomiale o di Poisson
-- minimo · Standardizzare una variabile casuale
-- minimo · Studiare variabili casuali continue che hanno distribuzione uniforme continua o normale

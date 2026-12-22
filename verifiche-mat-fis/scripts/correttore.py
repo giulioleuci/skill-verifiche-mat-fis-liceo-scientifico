@@ -46,7 +46,13 @@ def tabella(colonne, righe):
                       r"\midrule", " & ".join(map(str, righe[-1])) + r"\\\bottomrule", r"\end{tabular}"])
 
 
-def registro(righe, indicatori):
+def titolo_evidenza(riga, evidenze):
+    """`titolo` della soluzione (LaTeX, con matematica) se presente, altrimenti la descrizione del registro."""
+    titolo = evidenze.get(riga["ID evidenza"], {}).get("titolo")
+    return titolo or testo_registro(riga["Descrizione evidenza"])
+
+
+def registro(righe, indicatori, evidenze):
     per_esercizio = defaultdict(Counter)
     per_argomento = Counter()
     totali = Counter()
@@ -61,7 +67,7 @@ def registro(righe, indicatori):
     for (esercizio, argomento), gruppo in groupby(righe, lambda r: (r["Esercizio"], r["Sigla argomento"])):
         tab = []
         for r in gruppo:
-            celle = [r["ID evidenza"], testo_registro(r["Descrizione evidenza"]), tex(r["Punto/gruppo"]),
+            celle = [r["ID evidenza"], titolo_evidenza(r, evidenze), tex(r["Punto/gruppo"]),
                      macro("sigla", r["Indicatore"]), str(r["Max"])]
             tab.append(" & ".join(celle) + r"\\")
         yield macro("registrogruppo", tex(esercizio), tex(argomento), "\n" + "\n".join(tab) + "\n")
@@ -126,7 +132,7 @@ def corpo_docente(soluzione, righe, passaggi, indicatori, livelli):
             yield macro("renewcommand", r"\nomeDAT", nome_dat)
         yield r"\renewcommand{\nomeSVI}{Sviluppare il processo risolutivo}"
         yield macro("legendaesame", *indicatori)
-    yield from registro(righe, indicatori)
+    yield from registro(righe, indicatori, soluzione["evidenze"])
 
     esercizi = dict(soluzione["esercizi"])
     if any(str(r["Esercizio"]) == GLOBALE for r in righe):
@@ -149,7 +155,7 @@ def corpo_docente(soluzione, righe, passaggi, indicatori, livelli):
             yield macro("evidenza", id_, tex(f"{numero}/{punto}" if esercizio else GLOBALE),
                         indicatore, tex(r["Sigla argomento"]), r["Max"])
             box = f"box{indicatore.lower()}"
-            yield rf"\begin{{{box}}}[{{{testo_registro(r['Descrizione evidenza'])}}}]"
+            yield rf"\begin{{{box}}}[{{{titolo_evidenza(r, soluzione['evidenze'])}}}]"
             sviluppo = [passaggi[p] for p in contenuto["passaggi"]] if esercizio else []
             sviluppo += contenuto.get("passaggi_docente", [])
             if not sviluppo:

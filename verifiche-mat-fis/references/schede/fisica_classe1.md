@@ -4,24 +4,28 @@ Età indicativa: 14–15 anni. Ambito: prove scritte (il laboratorio ha la sua s
 
 ## Argomenti predefiniti
 
-Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita.
+Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita. Una riga per sigla, nell'ordine di svolgimento: «Minimo» vale per tutta la riga ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)), «Programma» ne elenca i contenuti.
 
-| Sigla | Argomento | Minimo |
-|---|---|---|
-| metodo_sperimentale | Metodo sperimentale e leggi fisiche | sì |
-| grandezze_fisiche | Grandezze fisiche e notazione scientifica | sì |
-| grafici_proporzionalita | Grafici e proporzionalità | sì |
-| incertezza_misura | Strumenti di misura e incertezza | sì |
-| propagazione_errori | Propagazione degli errori | sì |
-| vettori | Vettori | sì |
-| forze | Forze | sì |
-| equilibrio_punto_materiale | Equilibrio del punto materiale | sì |
-| equilibrio_corpo_rigido | Equilibrio del corpo rigido | sì |
-| leve_risultante | Leve e risultante di forze | sì |
-| pressione_fluidi | Fluidi e pressione | sì |
-| statica_fluidi | Leggi della statica dei fluidi | sì |
-| riflessione_rifrazione | Riflessione e rifrazione | sì |
-| specchi_lenti | Specchi e lenti | sì |
+| Sigla | Argomento | Minimo | Programma |
+|---|---|---|---|
+| metodo_sperimentale | Metodo sperimentale e leggi fisiche | sì | la fisica intorno a noi; metodo sperimentale; leggi fisiche |
+| grandezze_fisiche | Grandezze fisiche e notazione scientifica | sì | grandezze fondamentali e derivate; equivalenze; cifre significative e notazione scientifica |
+| grafici_proporzionalita | Grafici e proporzionalità | sì | relazioni tra grandezze; proporzionalità diretta, inversa, quadratica; dipendenza lineare |
+| incertezza_misura | Strumenti di misura e incertezza | sì | strumenti di misura; cause degli errori sperimentali; incertezza di una misura |
+| propagazione_errori | Propagazione degli errori | no | propagazione degli errori; adattamento dei dati a una curva |
+| vettori_grandezze | Grandezze scalari e vettoriali | sì | grandezze scalari e vettoriali |
+| vettori_scomposizione | Scomposizione dei vettori | sì | scomposizione e rappresentazione cartesiana |
+| vettori_somma | Somma dei vettori | sì | somma e differenza di vettori; moltiplicazione per uno scalare |
+| vettori_prodotto_scalare | Prodotto scalare | sì | prodotto scalare |
+| prodotto_vettoriale | Prodotto vettoriale | no | prodotto vettoriale |
+| forze | Forze | sì | concetto di forza; forza peso, forza elastica, reazioni vincolari, attrito |
+| equilibrio_punto_materiale | Equilibrio del punto materiale | sì | equilibrio del punto materiale; piano inclinato |
+| equilibrio_corpo_rigido | Equilibrio del corpo rigido e carrucole | sì | corpi estesi; momento di una forza; equilibrio del corpo rigido; carrucole |
+| leve_risultante | Leve e risultante di forze | no | punto di applicazione della risultante; leve |
+| pressione_fluidi | Fluidi e pressione | sì | fluidi e pressione |
+| statica_fluidi | Leggi della statica dei fluidi | no | pressione nei liquidi; principio di Pascal; pressione atmosferica; principio di Archimede |
+| riflessione_rifrazione | Riflessione e rifrazione | sì | propagazione della luce; riflessione; rifrazione |
+| specchi_lenti | Specchi e lenti | no | formazione delle immagini; specchi piani e sferici; lenti sottili |
 
 ## Aspettative della classe
 
@@ -41,148 +45,3 @@ Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinom
 | Vettori | ANA / SVI / COM | Ammette somma e sottrazione per componenti, regola del parallelogramma e metodo punta–coda; ammette la moltiplicazione di uno scalare per un vettore. |
 | Equilibrio del punto materiale | ANA / SVI / ARG / COM | Applica la sequenza dei problemi vettoriali: 1. Rappresenta la situazione problematica (COM), se non fornita dal testo; 2. Rappresenta tutti i vettori forza (COM), con punteggio proporzionale a quante cose vanno disegnate e/o fornite già dal testo; 3. Sceglie un opportuno sistema di riferimento (ANA); 4. Scompone tutti i vettori lungo gli assi del sistema scelto (COM); 5. Scrive le equazioni di equilibrio per ogni asse: ANA per aver scelto i vettori corretti lungo gli assi, SVI per aver scelto i segni giusti ($+/-$); 6. Risolve le equazioni algebriche (SVI); 7. Eventualmente interpreta il risultato (ARG). |
 | Statica del corpo rigido | ANA / SVI / ARG / COM | Applica la sequenza vettoriale ([REGOLA-SEQ-01](../regole.md#regola-seq-01--sequenza-vettoriale)) e per le rotazioni lungo un asse perpendicolare al foglio sceglie il polo e il riferimento in ANA tracciando una freccetta ruotata in verso orario o antiorario con indicazione $+/-$ per il verso positivo o negativo. Scrive le equazioni per forze e momenti con vettori corretti in ANA e segni algebrici giusti in SVI, risolve in SVI e commenta i risultati in ARG. |
-
-## Programma
-
-Contenuti e abilità del programma del dipartimento. «minimo» = obiettivo minimo (asterisco del programma), «non minimo» = obiettivo non minimo. Il registro segna con «sì» nella colonna Minimo le evidenze su obiettivi minimi ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)).
-
-### Introduzione: che cos’è la fisica
-
-**Contenuti**
-
-- non minimo · La fisica intorno a noi
-- minimo · Le grandezze fisiche
-- minimo · Il metodo sperimentale
-- minimo · Le leggi fisiche
-
-### Grandezze fisiche
-
-**Contenuti**
-
-- minimo · Le grandezze fisiche fondamentali
-- minimo · Le grandezze fisiche derivate
-- minimo · Le equivalenze
-- minimo · Cifre significative e notazione scientifica
-
-**Abilità**
-
-- minimo · Distinguere grandezze fondamentali e derivate
-- non minimo · Scrivere il risultato di una misura con l’adeguato numero di cifre significative
-- non minimo · Confrontare ordini di grandezza e utilizzare la notazione scientifica
-
-### Rappresentare le grandezze fisiche e le loro relazioni
-
-**Contenuti**
-
-- minimo · Rappresentare relazioni tra grandezze
-- minimo · Proporzionalità diretta e dipendenza lineare
-- minimo · La proporzionalità inversa
-- minimo · La proporzionalità quadratica
-
-**Abilità**
-
-- minimo · Rappresentare dei dati: dalla tabella al grafico e viceversa
-- minimo · Distinguere proporzionalità diretta e inversa
-- minimo · Saper riconoscere i vari tipi di proporzionalità
-
-### L’analisi dei dati sperimentali
-
-**Contenuti**
-
-- minimo · Gli strumenti di misura
-- minimo · Le cause degli errori sperimentali
-- minimo · L’incertezza di una misura
-- non minimo · La propagazione degli errori
-- non minimo · L’adattamento dei dati sperimentali di una curva
-
-**Abilità**
-
-- minimo · Valutare le incertezze per misure dirette e indirette
-- minimo · Scrivere il risultato di una misura con l’adeguato numero di cifre significative
-- minimo · Riconoscere i diversi tipi di errore
-- non minimo · Saper stimare correttamente l’errore su una misura sperimentale
-
-### I vettori
-
-**Contenuti**
-
-- minimo · Grandezze scalari e grandezze vettoriali
-- minimo · La moltiplicazione tra un vettore e uno scalare
-- minimo · La somma e la differenza tra vettori
-- minimo · Scomposizione e rappresentazione cartesiana
-- minimo · Il prodotto scalare
-- minimo · Il prodotto vettoriale
-
-**Abilità**
-
-- minimo · Saper operare con i vettori: somma, differenza, prodotto di uno scalare per un vettore, scomposizione, prodotto scalare, prodotto vettoriale
-
-### Le forze e l’equilibrio del punto materiale
-
-**Contenuti**
-
-- minimo · Il concetto di forza e l’equilibrio
-- minimo · La forza peso
-- minimo · La forza elastica
-- minimo · Le reazioni vincolari
-- minimo · L’attrito
-- minimo · L’equilibrio sul piano inclinato
-
-**Abilità**
-
-- minimo · Riconoscere e distinguere i vari tipi di forze
-- minimo · Disegnare un diagramma di corpo libero
-- minimo · Determinare le forze agenti su un punto materiale in equilibrio
-
-### La statica del corpo rigido
-
-**Contenuti**
-
-- minimo · I corpi estesi e l’equilibrio
-- minimo · Il momento di una forza
-- minimo · L’equilibrio del corpo rigido
-- non minimo · Il punto di applicazione della risultante
-- non minimo · Le macchine semplici: leve
-- minimo · Le macchine semplici: carrucole
-
-**Abilità**
-
-- minimo · Saper definire un corpo esteso
-- minimo · Determinare le forze agenti su un corpo in equilibrio
-- non minimo · Saper riconoscere le condizioni di equilibrio di un corpo esteso
-- non minimo · Valutare la vantaggiosità delle macchine semplici
-
-### La statica dei fluidi
-
-**Contenuti**
-
-- minimo · I fluidi e la pressione
-- non minimo · La pressione nei liquidi
-- non minimo · Il principio di Pascal
-- non minimo · La pressione atmosferica
-- non minimo · Il principio di Archimede
-
-**Abilità**
-
-- minimo · Calcolare la pressione e la forza su una superficie
-- non minimo · Eseguire conversioni tra le diverse unità di misura della pressione
-- non minimo · Applicare correttamente le leggi di Stevino, di Pascal e di Archimede
-
-### Ottica geometrica: la luce
-
-**Contenuti**
-
-- minimo · La propagazione della luce
-- minimo · La riflessione
-- minimo · La rifrazione
-- non minimo · La formazione delle immagini
-- non minimo · Gli specchi piani
-- non minimo · Gli specchi sferici
-- non minimo · Le lenti sottili
-
-**Abilità**
-
-- minimo · Applicare le leggi della riflessione, della rifrazione
-- non minimo · Applicare l’equazione dei punti coniugati degli specchi sferici e delle lenti
-- non minimo · Costruire graficamente l’immagine prodotta da uno specchio e da una lente
-- non minimo · Classificare specchi e lenti.

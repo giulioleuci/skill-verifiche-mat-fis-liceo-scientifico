@@ -35,4 +35,7 @@ lab = [dict(r, Indicatore=i, **{"Sigla argomento": "lab1_pendolo_g", "Descrizion
 passaggi, _ = correttore.struttura(sol(), lab)
 corpo = "\n".join(correttore.corpo_docente(sol(), lab, passaggi, ["DOC", "ANL", "RAP", "ARG", "COM"], False))
 assert r"\legendalab" in corpo and r"\begin{boxdoc}" in corpo and r"\begin{boxanl}" in corpo
+# `titolo` della soluzione: matematica in tabella e riquadro, il registro resta invariato
+corpo = "\n".join(correttore.corpo_docente(sol(e1={"titolo": r"Calcola $m_1$"}), lab, passaggi, ["DOC", "ANL"], False))
+assert corpo.count(r"Calcola $m_1$") == 2 and r"\begin{boxanl}[{d}]" in corpo
 print("ok")

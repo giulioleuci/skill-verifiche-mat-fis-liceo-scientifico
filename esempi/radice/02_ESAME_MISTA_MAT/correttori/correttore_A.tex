@@ -302,7 +302,7 @@ E25 & Individua i candidati al massimo in modulo: estremo iniziale e punto stazi
 E26 & Confronta i valori della f.e.m. nei candidati e indica il massimo in modulo & intero & \sigla{DAT} & 40\\
 E27 & Spiega con la legge di Lenz il verso della corrente indotta & intero & \sigla{ARG} & 20\\
 }
-\registrogruppo{4}{distribuzioni\_notevoli}{
+\registrogruppo{4}{var\_casuali\_discrete}{
 E28 & Individua la distribuzione binomiale e i parametri $n$ e $p$ & intero & \sigla{ANA} & 35\\
 E29 & Calcola la probabilità di almeno 7 registrazioni corrette & intero & \sigla{SVI} & 30\\
 E30 & Calcola in tabella le probabilità per $k=0,\dots,10$ & intero & \sigla{DAT} & 25\\
@@ -325,7 +325,7 @@ autoinduzione\_energia & 115\\
 lab5\_analisi\_dati & 120\\
 volumi\_solidi & 200\\
 induzione\_elettromagnetica & 200\\
-distribuzioni\_notevoli & 200\\
+var\_casuali\_discrete & 200\\
 \midrule
 Totale & 1000\\\bottomrule
 \end{tabular}}
@@ -564,14 +564,14 @@ Una bobina di $N=200$ spire, ciascuna di area $S=\um{50}{cm^2}$, ha l'asse paral
 \begin{enun}
 Un rivelatore registra correttamente ciascun evento con probabilità $p=0{,}70$, indipendentemente dagli altri. Su $n=10$ eventi, la variabile $X$ conta quelli registrati correttamente. Calcola la probabilità che almeno $7$ eventi siano registrati correttamente, rappresenta con un istogramma la distribuzione di $X$ e commenta il significato di valore atteso e deviazione standard rispetto a questa probabilità.
 \end{enun}
-\evidenza{E28}{4/intero}{ANA}{distribuzioni\_notevoli}{35}
+\evidenza{E28}{4/intero}{ANA}{var\_casuali\_discrete}{35}
 \begin{boxana}[{Individua la distribuzione binomiale e i parametri $n$ e $p$}]
 \begin{enumerate}
 \item { Eventi indipendenti, due esiti, probabilità costante: $X$ è binomiale con $n=10$ e $p=0{,}70$, $P(X=k)=\dbinom{n}{k}\,p^k(1-p)^{n-k}$. }
 \end{enumerate}
 
 \end{boxana}
-\evidenza{E29}{4/intero}{SVI}{distribuzioni\_notevoli}{30}
+\evidenza{E29}{4/intero}{SVI}{var\_casuali\_discrete}{30}
 \begin{boxsvi}[{Calcola la probabilità di almeno 7 registrazioni corrette}]
 \begin{enumerate}
 \item { $P(X\ge7)=P(7)+P(8)+P(9)+P(10)=\ris{p7}$, cioè $\ris{p7_perc}$. }
@@ -580,7 +580,7 @@ Un rivelatore registra correttamente ciascun evento con probabilità $p=0{,}70$,
 \criteri{\item{Metodo alternativo valido. Evento complementare: $P(X\ge7)=1-P(X\le6)=\ris{p7_compl}$.}
 \item{Errore trascinato da E28. Con parametri errati ma coerenti si accetta il risultato che ne segue.}}
 \end{boxsvi}
-\evidenza{E30}{4/intero}{DAT}{distribuzioni\_notevoli}{25}
+\evidenza{E30}{4/intero}{DAT}{var\_casuali\_discrete}{25}
 \begin{boxdat}[{Calcola in tabella le probabilità per $k=0,\dots,10$}]
 \begin{enumerate}
 \item { Distribuzione per $k=0,\dots,10$. \begin{center}\ris{tabella_binomiale}\end{center} }
@@ -588,7 +588,7 @@ Un rivelatore registra correttamente ciascun evento con probabilità $p=0{,}70$,
 
 \criteri{\item{Errore trascinato da E28. Con parametri errati ma coerenti si valutano le probabilità che ne seguono.}}
 \end{boxdat}
-\evidenza{E31}{4/intero}{DAT}{distribuzioni\_notevoli}{45}
+\evidenza{E31}{4/intero}{DAT}{var\_casuali\_discrete}{45}
 \begin{boxdat}[{Rappresenta la distribuzione con un istogramma}]
 \begin{enumerate}
 \item { Istogramma con una barra di altezza $P(X=k)$ per ogni $k$; il massimo è in $k=7$, con $P(X=7)=\ris{p_max}$. \begin{center}\ris{grafico_binomiale}\end{center} }
@@ -596,7 +596,7 @@ Un rivelatore registra correttamente ciascun evento con probabilità $p=0{,}70$,
 
 \criteri{\item{Errore trascinato da E30. Le barre sono valutate sulle probabilità della tabella dello studente.}}
 \end{boxdat}
-\evidenza{E32}{4/intero}{ARG}{distribuzioni\_notevoli}{65}
+\evidenza{E32}{4/intero}{ARG}{var\_casuali\_discrete}{65}
 \begin{boxarg}[{Commenta valore atteso e deviazione standard rispetto all'evento}]
 \begin{enumerate}
 \item { Valore atteso $\mu=np=\ris{mu}$ e deviazione standard $\sigma=\sqrt{np(1-p)}=\ris{sigma}$. La soglia $7$ coincide con il valore atteso, ma la probabilità di raggiungerla o superarla ($\ris{p7_perc}$) supera il $50\%$: la distribuzione è asimmetrica e la barra in $k=7$ è la più alta. I risultati si addensano entro uno scarto $\sigma$ dal valore atteso. }

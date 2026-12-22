@@ -10,7 +10,8 @@ Questo documento riassume le regole con cui la skill costruisce il **correttore*
 - Ogni evidenza ha **un solo indicatore** e **una sola sigla di argomento** (canonica o locale confermata). Un aspetto va a un solo indicatore, senza doppio conteggio.
 - ID consecutivi `E01`, `E02`… nell'ordine delle righe; dopo inserimenti, eliminazioni o riordini si rinumera e si conserva la mappa fra revisioni (`registri/derivazioni_<V>.json`).
 - Punti ottenuti = massimo × percentuale / 100. Percentuale aggregata = 100 × somma ottenuti / somma massimi, senza arrotondare prima di determinare il livello. I riepiloghi per esercizio, indicatore e argomento sono viste dello stesso totale e non si sommano.
-- **Obiettivi minimi.** Ogni evidenza ha `Minimo` = «sì» se verifica una voce «minimo» della sezione Programma della scheda, altrimenti «no». Le evidenze «sì» valgono almeno **600 punti su 1000** (soglia di sufficienza): [REGOLA-MIN-01](../verifiche-mat-fis/references/regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000). Non vale per recupero, griglie d'esame e laboratorio.
+- **Obiettivi minimi.** Ogni evidenza ha `Minimo` = «sì» solo se sono minimi (colonna Minimo delle schede) l'argomento principale dell'esercizio, la sigla argomento e l'eventuale sigla prerequisito (`matematica` esclusa: non conta). Le evidenze «sì» valgono almeno **600 punti su 1000** (soglia di sufficienza): [REGOLA-MIN-01](../verifiche-mat-fis/references/regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000). Non vale per recupero, griglie d'esame e laboratorio.
+- **Sigla argomento e prerequisito.** Ogni sigla argomento sta in una sola verifica per classe e materia (`check` avvisa); i passaggi su argomenti pregressi hanno anche la «Sigla prerequisito», che l'analisi segnala per alunno e classe: [REGOLA-ARG-02](../verifiche-mat-fis/references/regole.md#regola-arg-02--una-sigla-argomento-in-una-sola-verifica), [REGOLA-PRE-01](../verifiche-mat-fis/references/regole.md#regola-pre-01--sigla-prerequisito).
 - Evidenze complessive (`Intero elaborato`, sigla `TRASVERSALE`, nome «Competenze trasversali») in fondo al registro; COM complessiva solo dopo aver chiesto al docente.
 
 | Indicatore | Colore | Che cosa osserva |
@@ -88,6 +89,8 @@ Nelle griglie d'esame non c'è COM. IND (arancio) e DAT (teal) sono propri di qu
 **Laboratorio di fisica (classi 1–5)**: griglia autonoma a cinque voci, senza conversione nei quattro indicatori: documentare le fasi preliminari, analizzare i dati, rappresentare i dati e le analisi, argomentare, comunicare. Pesi e livelli si concordano col docente prima del correttore. L'analisi usa software per propagare gli errori.
 
 ## 6. Dal totale al voto
+
+Nelle prove scritte importate una cella vuota è un'evidenza non assegnata a quell'alunno: esce dalle statistiche e il totale si riporta su 1000 sulle evidenze assegnate.
 
 `conversione_voto.py` è la sola sede della conversione, usata da `quiz.py`, `importa.py` e `statistiche.py`:
 
