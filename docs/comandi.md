@@ -95,9 +95,9 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 Una cella vuota, un altro simbolo o un nome fermano lo script. Un argomento che non è nelle schede diventa locale alla cartella; se il nome vale per più anni, scrivi la sigla. Le righe diventano `S01`, `S02`… nell'ordine della tabella.
 
-**Che cosa fa.** Senza tabella prepara da sé `controlli/gruppi_recupero.ods`: una colonna per argomento delle prove scelte (sigla, nome, prova di origine) e 30 righe `S01…`. Tu metti «x» sugli argomenti da recuperare e salvi; aggiungi o togli righe se serve. Chi ha le stesse crocette svolge la stessa prova, con durata proposta da confermare. Il foglio è escluso da git e l'assistente non lo apre. Poi isola i passaggi che rendono osservabili le lacune. Usa la macro `\grigliarecupero` con una `\linearecupero` per argomento. I livelli cognitivi 1/2/3 non valgono per il recupero. Per i recuperi personalizzati per alunno vedi [`recupero-personalizzato`](#recupero-personalizzato).
+**Che cosa fa.** Senza tabella prepara da sé `controlli/gruppi_recupero.ods`: una colonna per argomento delle prove scelte (sigla, nome, prova di origine) e 30 righe `S01…`. Tu metti «x» sugli argomenti da recuperare e salvi; aggiungi o togli righe se serve. Chi ha le stesse crocette svolge la stessa prova, con durata proposta da confermare. Gli argomenti di una prova non hanno limite: se 120 minuti non bastano, la durata cresce di 30 in 30. Il foglio è escluso da git e l'assistente non lo apre. Poi isola i passaggi che rendono osservabili le lacune. Usa la macro `\grigliarecupero` con una `\linearecupero` per argomento. I livelli cognitivi 1/2/3 non valgono per il recupero. Per i recuperi personalizzati per alunno vedi [`recupero-personalizzato`](#recupero-personalizzato).
 
-**Nome e titolo.** Ogni prova si riconosce dagli argomenti, comunque sia stata generata: file `prova_REC1_GON_FORMULE.pdf` (al più tre sigle, poi `PIU_<k>`), titolo «Prova di recupero» e sottotitolo con tutti gli argomenti col nome esteso. Senza titolo corretto la prova non si compila.
+**Nome e titolo.** Ogni prova si riconosce dagli argomenti, comunque sia stata generata: file `prova_REC1_GON_FORMULE.pdf` (tutti gli argomenti; le sigle si accorciano solo se il nome supera 200 caratteri), titolo «Prova di recupero» e sottotitolo con tutti gli argomenti col nome esteso. Senza titolo corretto la prova non si compila.
 
 **Output.** `controlli/gruppi_recupero.ods`, `scalette/`, `prove/prova_REC<n>_<ARGOMENTI>.*`, in una nuova cartella `NN_NOME` distinta da quella della prova.
 
@@ -337,7 +337,7 @@ python3 scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle
 1. `registro_online.py gruppi CM`: raggruppa gli alunni con gli stessi argomenti, assegna una versione `REC1_<ARGOMENTI>` e scrive `gruppi_recupero.json` (senza codici).
 2. `registro_online.py fonti CM`: elenca in `fonti_recupero.json` le evidenze delle prove già assegnate per ogni argomento; gli abbinamenti incerti si confermano col docente.
 3. L'assistente propone blocchi di esercizi di livello 1 e accessi `1A`/`2A`, riscritti con dati nuovi, con tempi stimati; il docente conferma.
-4. Si compone ogni versione con **90 minuti disponibili** e stima indipendente in una nuova cartella `NN_RECUPERO_<CM>`; scaletta, approvazione, TeX come per `recupero`. Registro e correttore solo su richiesta.
+4. Si compone ogni versione con **90 minuti disponibili**, di più se gli argomenti non ci stanno, e stima indipendente in una nuova cartella `NN_RECUPERO_<CM>`; scaletta, approvazione, TeX come per `recupero`. Registro e correttore solo su richiesta.
 
 L'ID dice solo gli argomenti: l'assistente non dice quale alunno ha quale versione.
 

@@ -6,12 +6,13 @@ Uso: recupero.py nuovo NN_NOME                   elenca in JSON le prove e i qui
                                                  una colonna per argomento, una riga per codice anonimo (S01…); il docente mette «x» = da recuperare
      recupero.py tabella NN_NOME FILE|-          dalla tabella del docente (ODS, XLSX, CSV o testo; «-» = incollata su stdin): argomenti in colonna, un alunno per riga,
                                                  solo i simboli della legenda, mai nomi. Riempie lo stesso foglio (da recuperare = ✗ e ◐) e forma subito i gruppi
-     recupero.py gruppi NN_NOME                  raggruppa i codici con gli stessi argomenti, scrive controlli/gruppi_recupero.json con ID REC<n>_<ARGOMENTI>, durata proposta (60, 90 o 120) ed esercizi
+     recupero.py gruppi NN_NOME                  raggruppa i codici con gli stessi argomenti, scrive controlli/gruppi_recupero.json con ID REC<n>_<ARGOMENTI>, durata proposta (60, 90, 120 o più) ed esercizi
      recupero.py verifica NN_NOME                JSON; exit 1 con errori: durata, argomenti, esercizi comuni identici, nessun registro (REGOLA-REC-01..04)
      recupero.py esiti NN_NOME                   dal foglio controlli/esiti_recupero.ods (codice, argomento, NR|PR|R) scrive controlli/report_recupero.md, anonimo, per argomento
 Il recupero è superato per argomento. Il registro del recupero non si genera mai. Non assegna esiti: li decide il docente.
 """
 import csv
+import itertools
 import json
 import re
 import sys
@@ -50,8 +51,12 @@ def _slug(nome):
 
 
 def id_versione(k, sigle):
-    """REC<k>_<ARGOMENTI> (REGOLA-REC-05): le prime tre sigle, poi quante altre."""
-    return "_".join([f"REC{k}", *(_slug(s).upper() for s in sigle[:3]), *([f"PIU_{len(sigle) - 3}"] if len(sigle) > 3 else [])])
+    """REC<k>_<ARGOMENTI> (REGOLA-REC-05): tutti gli argomenti. Un nome di file ha al più 255 byte: oltre 200 caratteri si accorciano le sigle più lunghe."""
+    for largo in range(40, 0, -1):
+        nome = "_".join([f"REC{k}", *(_slug(s)[:largo].rstrip("_").upper() for s in sigle)])
+        if len(nome) <= 200:
+            break
+    return nome
 
 
 def argomenti_prova(d):
@@ -171,13 +176,15 @@ def nuovo(c, voci):
 
 
 def proposta(n_argomenti, margine_pct):
-    """(durata, esercizi per argomento) con il margine minimo; sopra 120 minuti un solo esercizio per argomento e avviso."""
+    """(durata, esercizi per argomento) con il margine minimo di tempi.verifica. Nessun limite agli argomenti:
+    se non bastano 120 minuti con un esercizio ciascuno, la durata cresce di 30 in 30."""
     v = regole.valori()
+    basta = lambda esercizi, durata: n_argomenti * esercizi * v["recupero_minuti_per_esercizio"] * 100 <= durata * (100 - margine_pct)
     for esercizi in (v["recupero_esercizi_per_argomento"], 1):
         for durata in v["recupero_durate"]:
-            if n_argomenti * esercizi * v["recupero_minuti_per_esercizio"] * (1 + margine_pct / 100) <= durata:
+            if basta(esercizi, durata):
                 return durata, esercizi
-    return v["recupero_durate"][-1], 1
+    return next(d for d in itertools.count(v["recupero_durate"][-1] + 30, 30) if basta(1, d)), 1
 
 
 def _margine(c):
@@ -227,8 +234,8 @@ def verifica(c):
             continue
         if versioni[v].get("finalita") != "recupero":
             out.append(_p("REGOLA-REC-01", "errore", v, "versione di gruppo senza finalità recupero", f"progetto.py versione … {v} --finalita recupero"))
-        if versioni[v]["durata_minuti"] not in regole.valori()["recupero_durate"]:
-            out.append(_p("REGOLA-REC-02", "errore", v, f"durata {versioni[v]['durata_minuti']} min: ammesse {regole.valori()['recupero_durate']}", "Scegli 60, 90 o 120 minuti e confermala col docente."))
+        if versioni[v]["durata_minuti"] < regole.valori()["recupero_durate"][0] or versioni[v]["durata_minuti"] % 30:
+            out.append(_p("REGOLA-REC-02", "errore", v, f"durata {versioni[v]['durata_minuti']} min: servono multipli di 30, da 60 in su", "Scegli la durata proposta dai gruppi e confermala col docente."))
         if cartelle.percorso(c, "registro", v).exists():
             out.append(_p("REGOLA-REC-04", "errore", v, "registro di una prova di recupero", "Elimina il registro: per il recupero non si genera."))
             continue

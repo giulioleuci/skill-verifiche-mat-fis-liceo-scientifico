@@ -8,7 +8,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 |---|---|---|
 | `nuova-verifica` | generatore.md#1-contesto-e-parametri, criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti, supporti_prova.md, generatore.md#3-generazione, latex.md#compilazione | 5161 |
 | `versioni` | generatore.md#5-versioni-parallele, adattate.md#prove-adattate | 1495 |
-| `recupero` | generatore.md#6-recupero | 724 |
+| `recupero` | generatore.md#6-recupero | 726 |
 | `prepara-registro` | registro_evidenze.md, registro_ods.md | 5084 |
 | `genera-correttore` | correttore.md, soluzione.md | 2003 |
 | `rivedi-prova` | generatore.md#4-revisioni | 152 |
@@ -25,7 +25,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | `chiudi-prova`, `report-classe` | statistiche.md#3-chiudi-prova-e-report-classe | 285 |
 | `banca-domande` | quiz_domande.md#5-banca-delle-domande | 394 |
 | `analisi-registro` | analisi_registro.md#1-privacy | 68 |
-| `recupero-personalizzato` | analisi_registro.md#4-recupero-personalizzato | 576 |
+| `recupero-personalizzato` | analisi_registro.md#4-recupero-personalizzato | 614 |
 | `compila` | latex.md#compilazione | 809 |
 | `aiuto` | generatore.md#sintesi-stampabile | 112 |
 
@@ -34,7 +34,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | File | Token |
 |---|---|
 | adattate.md | 843 |
-| analisi_registro.md | 1687 |
+| analisi_registro.md | 1725 |
 | calcoli.md | 1569 |
 | cartelle.md | 3938 |
 | correttore.md | 1225 |
@@ -43,7 +43,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | criteri_livelli.md | 2146 |
 | feedback_elaborati.md | 2068 |
 | figure.md | 1698 |
-| generatore.md | 3994 |
+| generatore.md | 3995 |
 | glossario.md | 627 |
 | griglia_valutazione.md | 3513 |
 | latex.md | 1278 |
@@ -54,7 +54,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | quiz_scansioni.md | 1099 |
 | registro_evidenze.md | 3678 |
 | registro_ods.md | 1406 |
-| regole.md | 6046 |
+| regole.md | 6102 |
 | rette_parametriche.md | 689 |
 | soluzione.md | 778 |
 | statistiche.md | 1614 |

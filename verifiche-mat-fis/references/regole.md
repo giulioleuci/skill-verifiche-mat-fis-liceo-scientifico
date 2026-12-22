@@ -110,7 +110,7 @@ Il totale su 1000 si converte in decimi con passo 0,25 (7,25 è 7+); la sufficie
 
 ## REGOLA-REC-02 · Prove di gruppo
 
-Chi recupera che cosa lo decide il docente, in uno di due modi: sceglie le prove della radice e mette le crocette (`recupero.py nuovo`), oppure fornisce la tabella argomenti × alunni, senza nomi (`recupero.py tabella`). Nella tabella si recuperano solo ✗ (da recuperare) e ◐ (parziale), equivalenti; ✓, ✓R, –, ✗NR e ✗NM no. Gli studenti con lo stesso insieme di argomenti formano un gruppo con una prova di 60, 90 o 120 minuti, proposta da `recupero.py gruppi` e confermata dal docente, con il margine minimo per classe (REGOLA-TEM-01). Ogni argomento del gruppo ha almeno un esercizio, preferibilmente più di uno; la prova non contiene altri argomenti. Gli esercizi sono simili ma non identici a quelli già assegnati: dati e contesto diversi (REGOLA-STO-03).
+Chi recupera che cosa lo decide il docente, in uno di due modi: sceglie le prove della radice e mette le crocette (`recupero.py nuovo`), oppure fornisce la tabella argomenti × alunni, senza nomi (`recupero.py tabella`). Nella tabella si recuperano solo ✗ (da recuperare) e ◐ (parziale), equivalenti; ✓, ✓R, –, ✗NR e ✗NM no. Gli studenti con lo stesso insieme di argomenti formano un gruppo con una prova di 60, 90 o 120 minuti, proposta da `recupero.py gruppi` e confermata dal docente, con il margine minimo per classe (REGOLA-TEM-01). Il numero di argomenti non ha limite: se 120 minuti non bastano con un esercizio ciascuno, la durata cresce di 30 in 30. Non togliere né accorpare argomenti per rientrare nei tempi. Ogni argomento del gruppo ha almeno un esercizio, preferibilmente più di uno; la prova non contiene altri argomenti. Gli esercizi sono simili ma non identici a quelli già assegnati: dati e contesto diversi (REGOLA-STO-03).
 
 ## REGOLA-REC-03 · Esercizi comuni fra gruppi
 
@@ -122,7 +122,7 @@ Per le prove di recupero non si generano registro delle evidenze né correttore 
 
 ## REGOLA-REC-05 · Nome e titolo della prova di recupero
 
-Ogni prova di recupero, comunque generata, si riconosce dagli argomenti. ID e file: `REC<n>_<SIGLE>` con le prime tre sigle e `PIU_<k>` per le altre (`prova_REC1_GON_FORMULE.pdf`), proposto dai gruppi e preteso da `progetto.py versione`. Sul foglio: `\titolorecupero` in testa, con «Prova di recupero» e, nel sottotitolo, tutti gli argomenti col nome esteso, uno per riga. `prova_lint.py` blocca la compilazione se mancano o non coincidono con la scaletta. L'ID non compare sul foglio.
+Ogni prova di recupero, comunque generata, si riconosce dagli argomenti. ID e file: `REC<n>_<SIGLE>` con tutte le sigle, accorciate solo se il nome supera 200 caratteri (`prova_REC1_GON_FORMULE.pdf`), proposto dai gruppi e preteso da `progetto.py versione`. Sul foglio: `\titolorecupero` in testa, con «Prova di recupero» e, nel sottotitolo, tutti gli argomenti col nome esteso, uno per riga. `prova_lint.py` blocca la compilazione se mancano o non coincidono con la scaletta. L'ID non compare sul foglio.
 
 ## REGOLA-PRI-01 · ID neutri per le versioni adattate
 

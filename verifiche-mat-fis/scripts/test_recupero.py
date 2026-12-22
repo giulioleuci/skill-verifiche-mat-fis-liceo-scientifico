@@ -15,8 +15,11 @@ import recupero
 import tabelle
 
 R1, R2 = "REC1_RETTA_ANALITICA_CIRCONFERENZA_ANALITICA", "REC2_RETTA_ANALITICA"
-assert recupero.id_versione(4, ["a", "b", "c", "d", "e"]) == "REC4_A_B_C_PIU_2"
-assert [recupero.proposta(n, 15) for n in (1, 2, 3, 5, 8)] == [(60, 2), (90, 2), (120, 2), (90, 1), (120, 1)]
+assert recupero.id_versione(4, ["a", "b", "c", "d", "e"]) == "REC4_A_B_C_D_E"
+tante = [f"argomento_molto_lungo_numero_{i}" for i in range(30)]  # nessun limite agli argomenti: tutti nel nome, che resta un nome di file valido
+assert recupero.id_versione(1, tante).count("_ARG") == 30 and len(recupero.id_versione(1, tante)) <= 200
+assert [recupero.proposta(n, 15) for n in (1, 2, 3, 5, 8, 20)] == [(60, 2), (90, 2), (120, 2), (90, 1), (150, 1), (360, 1)]
+assert all(n * e * 15 <= d * (100 - m) / 100 for m in (10, 15, 20) for n in range(1, 41) for d, e in [recupero.proposta(n, m)])  # sempre accettata da tempi.verifica
 
 TESTA = "| " + " | ".join(["ID", "Consegna", "Obiettivo", "Sigla", "Livello", "Minimo", "Dipendenze", "Figura", "Supporti", "Comprensione", "Svolgimento", "Controllo"]) + " |\n|" + "---|" * 12 + "\n"
 riga = lambda i, testo, sigla: f"| {i} | {testo} | Obiettivo | {sigla} | 1 | no | — | — | — | 1 | 5 | — |"
@@ -25,6 +28,11 @@ riga = lambda i, testo, sigla: f"| {i} | {testo} | Obiettivo | {sigla} | 1 | no 
 def scaletta_rec(c, v, durata, righe):
     tot = 6 * sum("| 5 |" in r for r in righe)  # una riga introduttiva non ha tempi
     cartelle.percorso(c, "scaletta", v).write_text(f"# {v}\n\n" + TESTA + "\n".join(righe) + f"\n\nStima {tot} min. Disponibili {durata} min. Margine {durata - tot} min.\n", encoding="utf-8")
+
+
+def scrivi_tabella(f, sigle):
+    f.write_text(";".join(sigle) + "\n" + ";".join(["✗", "◐"] * (len(sigle) // 2)) + "\n", encoding="utf-8")
+    return str(f)
 
 
 with tempfile.TemporaryDirectory() as t:
@@ -157,5 +165,23 @@ with tempfile.TemporaryDirectory() as t:
     compila.compila(c, v, ("prova",))
     testo = (c / f"controlli/testo_{v}.txt").read_text(encoding="utf-8")
     assert "Prova di recupero" in testo and "Equazioni e disequazioni goniometriche" in testo and v not in testo, testo
+    assert cartelle.verifica(c) == [], cartelle.verifica(c)
+    # dodici argomenti in una sola prova: gruppi, controlli e compilazione senza limiti
+    c = cartelle.nuova(t, "dodici", "prova")
+    tutte = list(cartelle.argomenti({}))[:12]
+    g, = recupero.tabella(c, scrivi_tabella(Path(t) / "dodici.csv", tutte))
+    v = g["versione"]
+    assert g["sigle"] == tutte and len(g["argomenti"]) == 12 and (g["durata_proposta"], g["esercizi_per_argomento"]) == (240, 1), g
+    progetto.versione(c, v, 240, "Palatino", metadati={"finalita": "recupero"})
+    brief.nuova(c); brief.imposta(c, {"livello_classe": "medio"})
+    scaletta_rec(c, v, 240, [riga(str(i), f"Esercizio {i}.", s) for i, s in enumerate(tutte, 1)])
+    errori = [x for x in recupero.verifica(c) if x["severita"] == "errore"]
+    assert errori == [], errori
+    cartelle.percorso(c, "prova", v).write_text(modello.replace("\\begin{document}\n", "\\begin{document}\n" + prova_lint.titolo_recupero(c, v) + "\n", 1), encoding="utf-8")
+    progetto.approva(c, v, "scaletta", conferma="ok (test)")
+    progetto.traccia(c, v)
+    compila.compila(c, v, ("prova",))
+    testo = " ".join((c / f"controlli/testo_{v}.txt").read_text(encoding="utf-8").split())
+    assert g["argomenti"][0] in testo and g["argomenti"][-1] in testo, testo
     assert cartelle.verifica(c) == [], cartelle.verifica(c)
 print("ok")

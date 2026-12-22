@@ -99,7 +99,7 @@ Per un quiz già corretto con altri strumenti: cartella `--importata` e `importa
 4. **▶ Tu** Rivedi `analisi.ods` e `insufficienti.ods` (voto medio ≤ 5,75), puoi modificarli.
 5. **▶ Tu** `recupero-personalizzato`. **⚙ Skill** `registro_online.py gruppi 3A_MAT` (versioni `REC1_<ARGOMENTI>`), `registro_online.py fonti 3A_MAT` (esercizi già assegnati per argomento).
 6. **▶ Tu** Confermi gli abbinamenti incerti e la tabella argomento → blocchi → minuti.
-7. **⚙ Skill** Crea `NN_RECUPERO_3A_MAT`, registra le versioni (`--durata 90 --finalita recupero`), scrive scalette e prove con 90 minuti disponibili e tempi stimati separatamente sugli obiettivi minimi. **▶ Tu** approvi; **⚙ Skill** compila.
+7. **⚙ Skill** Crea `NN_RECUPERO_3A_MAT`, registra le versioni (`--durata 90 --finalita recupero`), scrive scalette e prove con 90 minuti disponibili (di più se gli argomenti non ci stanno) e tempi stimati separatamente sugli obiettivi minimi. **▶ Tu** approvi; **⚙ Skill** compila.
 
 Per rifare tutto dopo nuove prove: `analizza` con il nuovo CSV, poi di nuovo `gruppi`.
 

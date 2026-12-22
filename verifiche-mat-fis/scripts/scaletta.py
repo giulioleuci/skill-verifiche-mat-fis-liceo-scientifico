@@ -77,7 +77,7 @@ def analizza(c, v):
             errori.append(f"{i_d}: l'argomento {r['Sigla']} non ha obiettivi minimi nella scheda: Minimo = no")
         if not r["Consegna"] or not r["Obiettivo"]:
             errori.append(f"{i_d}: consegna e obiettivo obbligatori")
-        figli = any(x.startswith(i_d) and x != i_d for x in ids) and i_d.isdigit()
+        figli = i_d.isdigit() and any(x[:-1] == i_d and x[-1].isalpha() for x in ids)  # 1a è un punto di 1, 10 no
         if figli:
             if (r["Comprensione"], r["Svolgimento"]) != (VUOTO, VUOTO):
                 errori.append(f"{i_d}: la riga dell'esercizio con punti non ha tempi")
