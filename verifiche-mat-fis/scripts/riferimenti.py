@@ -40,7 +40,7 @@ def titoli(testo):
 
 
 def documenti():
-    ext = [RADICE / "README.md", RADICE / "CLAUDE.md", RADICE / "AGENTS.md"]
+    ext = [RADICE / "README.md", RADICE / "AGENTS.md"]
     return sorted([*SKILL.rglob("*.md"), *(RADICE / "docs").glob("*.md"), *ext])
 
 

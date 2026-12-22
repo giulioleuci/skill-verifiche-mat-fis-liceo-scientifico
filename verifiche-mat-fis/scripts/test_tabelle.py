@@ -49,6 +49,11 @@ with tempfile.TemporaryDirectory() as t:
     ods = c / "registri/registro_A.ods"
     layout = tabelle.apri(ods).attivo
     registro_evidenze._save(registro_evidenze.validate(rows, nomi=cartelle.nomi_file(ods)), c / "registri/registro_B.ods")
+    # vecchio registro senza celle unite: non si scrive più, si legge ancora
+    piatto, colonne = tabelle.Libro(), [i for i, h in enumerate(layout.righe[0]) if h]
+    piatto.crea("Registro", [[r[i] if i < len(r) else None for i in colonne] for r in layout.righe])
+    piatto.salva(t / "piatto.ods")
+    assert registro_evidenze.read(t / "piatto.ods") == registro_evidenze.read(ods)
     # il vecchio registro XLSX: stesso foglio scritto da openpyxl
     x = Workbook(); xs = x.active
     for riga in layout.righe:

@@ -17,16 +17,13 @@ import brief
 import cartelle
 import progetto
 import regole
+from regole import problema as _p
 import scaletta
 import tabelle
 import tempi
 
 ESITI = ("NR", "PR", "R")
 FOGLIO, ESITI_FOGLIO, GRUPPI = "gruppi_recupero.ods", "esiti_recupero.ods", "gruppi_recupero.json"
-
-
-def _p(regola, severita, posizione, messaggio, correzione):
-    return {"regola": regola, "severita": severita, "posizione": posizione, "messaggio": messaggio, "correzione": correzione}
 
 
 def _cartella(c):
@@ -103,7 +100,7 @@ def verifica(c):
         r = scaletta.analizza(c, v)
         out += [_p("REGOLA-REC-02", "errore", v, e, "Correggi la scaletta.") for e in r["errori"]]
         try:
-            out += tempi.verifica(c, v)
+            out += tempi.verifica(c, v)["problemi"]
         except ValueError as e:
             out.append(_p("REGOLA-TEM-01", "avviso", v, str(e), "Imposta il livello della classe."))
         for s in g["sigle"]:

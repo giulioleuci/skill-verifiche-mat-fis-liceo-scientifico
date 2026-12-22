@@ -1,21 +1,18 @@
-#!/usr/bin/env python3
 """Scaletta strutturata: tabella a struttura fissa in scalette/scaletta_<V>.md.
 
-Uso: scaletta.py verifica NN_NOME V     errori (exit 1) e avvisi: tabella, livelli, sigle, dipendenze, tempi, argomenti del brief
-     scaletta.py scheletro NN_NOME V    scrive controlli/scheletro_<V>.json: un'evidenza candidata per punto, da completare (anche `progetto.py scaletta …`)
+Uso: progetto.py scaletta verifica NN_NOME V     errori (exit 1) e avvisi: tabella, livelli, sigle, dipendenze, tempi, argomenti del brief
+     progetto.py scaletta scheletro NN_NOME V    scrive controlli/scheletro_<V>.json: un'evidenza candidata per punto, da completare
 Tabella: | ID | Consegna | Obiettivo | Sigla | Livello | Minimo | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo |
 Una riga di esercizio senza tempi («—») introduce i suoi punti (1a, 1b…); ogni altra riga è un punto con tempi in minuti
 (Controllo facoltativo). Dipendenze: ID separati da virgola, «(dato)» se il risultato è fornito. Ultima riga: «Stima N min. Disponibili D min. Margine M min.»
 """
 import json
 import re
-import sys
 from pathlib import Path
 
 import brief
 import cartelle
 import progetto
-import regole
 import registro_evidenze
 import schede
 
@@ -158,17 +155,3 @@ def scheletro(c, v):
     dst = cartelle.percorso(c, "controlli", crea=True) / f"scheletro_{v}.json"
     dst.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return dst
-
-
-if __name__ == "__main__":
-    if len(sys.argv) != 4 or sys.argv[1] not in ("verifica", "scheletro"):
-        sys.exit(__doc__)
-    try:
-        if sys.argv[1] == "scheletro":
-            print(scheletro(sys.argv[2], sys.argv[3]))
-        else:
-            r = verifica(sys.argv[2], sys.argv[3])
-            print(json.dumps(r, ensure_ascii=False, indent=2))
-            sys.exit(1 if r["errori"] else 0)
-    except (ValueError, OSError, KeyError) as e:
-        sys.exit(f"Errore: {e}")

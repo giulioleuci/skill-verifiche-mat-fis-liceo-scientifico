@@ -13,27 +13,7 @@ Per gli esempi servono `pdflatex`, `latexmk`, `pdfinfo` e `pdftotext`. Per compi
 ## 2. Test
 
 ```sh
-python3 verifiche-mat-fis/scripts/test_progetto.py
-python3 verifiche-mat-fis/scripts/test_livelli.py
-python3 verifiche-mat-fis/scripts/test_quiz.py
-python3 verifiche-mat-fis/scripts/test_correzione.py
-python3 verifiche-mat-fis/scripts/test_statistiche.py
-python3 verifiche-mat-fis/scripts/test_registro_online.py
-python3 verifiche-mat-fis/scripts/test_calcoli.py
-python3 verifiche-mat-fis/scripts/test_tabelle.py
-python3 verifiche-mat-fis/scripts/test_glossario.py
-python3 verifiche-mat-fis/scripts/test_regole.py
-python3 verifiche-mat-fis/scripts/test_schede.py
-python3 verifiche-mat-fis/scripts/test_brief.py
-python3 verifiche-mat-fis/scripts/test_scaletta.py
-python3 verifiche-mat-fis/scripts/test_regole_didattiche.py
-python3 verifiche-mat-fis/scripts/test_prova_lint.py
-python3 verifiche-mat-fis/scripts/test_tempi.py
-python3 verifiche-mat-fis/scripts/test_storico_dati.py
-python3 verifiche-mat-fis/scripts/test_privacy.py
-python3 verifiche-mat-fis/scripts/test_recupero.py
-python3 verifiche-mat-fis/scripts/test_correttore.py
-python3 verifiche-mat-fis/scripts/test_riferimenti.py
+ls verifiche-mat-fis/scripts/test_*.py | xargs -n1 -P4 python3    # in parallelo; exit 123 se un test fallisce
 ```
 Cosa verifica ciascuno: [script.md §Test](script.md#test). I test usano alunni fittizi.
 
@@ -81,7 +61,7 @@ Questi file descrivono la struttura della skill e **vanno aggiornati a ogni modi
 | `docs/flussi.md` | Sequenze di lavoro e punti di approvazione. |
 | `docs/valutazione.md` | Evidenze, indicatori, livelli, griglie, conversione in voto. |
 | `docs/privacy.md` | Regole di privacy e divieto di punteggi dall'assistente. |
-| `AGENTS.md` e `CLAUDE.md` | Generalità, obiettivo, struttura e convenzioni per gli agenti; i due file sono identici nel contenuto. |
+| `AGENTS.md` e `CLAUDE.md` | Generalità, obiettivo, struttura e convenzioni per gli agenti; `CLAUDE.md` è un collegamento simbolico ad `AGENTS.md`. |
 | `verifiche-mat-fis/SKILL.md` | Tabella dei comandi e vincoli comuni per l'agente. |
 | `esempi/README.md` | Descrizione dei tre esempi e come rigenerarli. |
 

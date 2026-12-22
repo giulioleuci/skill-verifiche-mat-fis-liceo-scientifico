@@ -28,6 +28,11 @@ def valori():
     return carica()["valori"]
 
 
+def problema(regola, severita, posizione, messaggio, correzione):
+    """Formato comune dei problemi segnalati dai controlli."""
+    return {"regola": regola, "severita": severita, "posizione": posizione, "messaggio": messaggio, "correzione": correzione}
+
+
 def verifica():
     d = carica()
     ids = [r["id"] for r in d["regole"]]

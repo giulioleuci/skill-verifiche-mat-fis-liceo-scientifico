@@ -1,10 +1,11 @@
 {
   "revisione_registro": {
-    "sha256": "d0573613d10626b5c2100543290d0e738858daa48a874861bc598e4a06ed0660",
+    "sha256": "91297fef682cfc4ae99803fc438015957ceeaace07ba323692c972d8da9160b4",
     "contesto": "b50908d6c27db63b48ca1a47c51d50d32f0adbb42f52569f0866bdf20835d4a8"
   },
   "materia": "Fisica",
   "classe": "Classe terza, cinematica bidimensionale, livello medio",
+  "argomenti": "Cinematica bidimensionale",
   "esercizi": {
     "1": {
       "titolo": "Lancio dal terrazzo",

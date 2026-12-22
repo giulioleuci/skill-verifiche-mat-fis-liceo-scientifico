@@ -11,10 +11,9 @@ import calc_risultati
 import cartelle
 import progetto
 from fascicolo import elenco, tex
-from registro_evidenze import GRIGLIE, _griglia, check
+from registro_evidenze import GLOBALE, _griglia, check
 
 ASSET = Path(__file__).resolve().parents[1] / "assets"
-GLOBALE = progetto.EVIDENZA_GLOBALE
 
 
 def macro(nome, *argomenti):
@@ -29,11 +28,14 @@ def testo_registro(valore):
 
 def documento(modello, soluzione, righe):
     preambolo = (ASSET / modello).read_text(encoding="utf-8").split(r"\begin{document}", 1)[0]
-    stile = [macro("renewcommand", r"\materia", tex(soluzione["materia"])),
-             macro("renewcommand", r"\classe", tex(soluzione["classe"]))]
-    titolo = "Correttore" if modello == "correttore_template.tex" else "Svolgimento"
+    if modello == "correttore_template.tex":  # niente materia, classe né livello
+        stile, titolo, sotto = [], "Correttore", tex(soluzione.get("argomenti", ""))
+    else:
+        stile = [macro("renewcommand", r"\materia", tex(soluzione["materia"])),
+                 macro("renewcommand", r"\classe", tex(soluzione["classe"]))]
+        titolo, sotto = r"Svolgimento\ \materia", r"\classe"
     return "\n".join([preambolo, *stile, r"\begin{document}", r"\begin{center}",
-                      rf"{{\LARGE\bfseries {titolo}\ \materia}}\\[3pt]", r"\classe",
+                      rf"{{\LARGE\bfseries {titolo}}}\\[3pt]", sotto,
                       r"\end{center}", *righe, r"\end{document}", ""])
 
 

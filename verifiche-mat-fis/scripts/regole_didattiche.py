@@ -9,6 +9,7 @@ import difflib
 import re
 
 import regole
+from regole import problema as _p
 import schede
 
 GLOBALE = "Intero elaborato"
@@ -20,10 +21,6 @@ PASSI = [("rappresenta la situazione", r"situazione|schema|disegn|figur"), ("rap
          ("sceglie il sistema di riferimento", r"sistema di riferimento|\bassi\b"), ("scompone i vettori", r"scompon|component"),
          ("scrive le equazioni per asse", r"equazion\w* (?:per|lungo|di) (?:ogni )?(?:asse|assi|component)|per ogni asse"),
          ("risolve le equazioni", r"risolv|ricav"), ("interpreta il risultato", r"interpret|commenta|spiega|significat")]
-
-
-def _p(regola, severita, posizione, messaggio, correzione):
-    return {"regola": regola, "severita": severita, "posizione": posizione, "messaggio": messaggio, "correzione": correzione}
 
 
 def _stile(righe, v):

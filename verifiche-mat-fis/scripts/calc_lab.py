@@ -173,11 +173,12 @@ def balmer(lam_m, n):
 
 
 def e_su_m(V, r, I, N, Rb, sV, sr, sI, sR=0.0):
-    """Rapporto carica/massa dell'elettrone con le bobine di Helmholtz: B = (4/5)^(3/2) mu0 N I / Rb, e/m = 2 V / (B r)^2. Incertezza propagata."""
+    """Rapporto carica/massa dell'elettrone con le bobine di Helmholtz: B = (4/5)^(3/2) mu0 N I / Rb, e/m = 2 V / (B r)^2.
+    Incertezza propagata; sR: incertezza sul raggio Rb delle bobine."""
     import sympy as sp
-    Vs, rs, Is = sp.symbols("V r I", positive=True)
-    B = (sp.Rational(4, 5)) ** sp.Rational(3, 2) * COSTANTI["mu0"]["valore"] * N * Is / Rb
-    return propaga(2 * Vs / (B * rs) ** 2, [Vs, rs, Is], [V, r, I], [sV, sr, sI])
+    Vs, rs, Is, Rs = sp.symbols("V r I R", positive=True)
+    B = (sp.Rational(4, 5)) ** sp.Rational(3, 2) * COSTANTI["mu0"]["valore"] * N * Is / Rs
+    return propaga(2 * Vs / (B * rs) ** 2, [Vs, rs, Is, Rs], [V, r, I, Rb], [sV, sr, sI, sR])
 
 
 def carica_elementare(q, tolleranza=0.1):

@@ -181,18 +181,14 @@
   \begin{itemize}[itemsep=1pt,topsep=1pt]#1\end{itemize}}}
 
 % ---------- intestazione e piè di pagina ----------
-\newcommand{\materia}{}
-\newcommand{\classe}{}
 \newcommand{\argomenti}{}
 \pagestyle{fancy}\fancyhf{}
 \renewcommand{\headrulewidth}{0.3pt}
-\lhead{\small\textsc{Correttore\ \materia}}
+\lhead{\small\textsc{Correttore}}
 \rhead{}
 \cfoot{\small Pag.\ \thepage\ di \pageref{LastPage}}
 
 
-\renewcommand{\materia}{Fisica (laboratorio)}
-\renewcommand{\classe}{Classe prima, pendolo semplice e misura di g, livello medio}
 % RISULTATI-INIZIO (generato da calcoli.py applica: non modificare)
 \makeatletter
 \newcommand{\ris}[1]{\ifcsname ris@#1\endcsname\csname ris@#1\endcsname\else\PackageError{calcoli}{Risultato mancante: #1}{Esegui calcoli.py esegui}\fi}
@@ -247,8 +243,8 @@ $L\,(\mathrm{m})$ & $T\,(\mathrm{s})$ & $\sigma_T\,(\mathrm{s})$ & $T^2\,(\mathr
 % RISULTATI-FINE
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Correttore\ \materia}\\[3pt]
-\classe
+{\LARGE\bfseries Correttore}\\[3pt]
+Pendolo semplice e misura di g
 \end{center}
 \legendalab
 \sez{Registro delle evidenze}

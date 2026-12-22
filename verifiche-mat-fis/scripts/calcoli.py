@@ -70,7 +70,7 @@ relativita_galileiana = fis.scomponi | sistemi_non_inerziali = fis.scomponi | im
 urti_qdm = fis.urto_1d fis.urto_obliquo | centro_massa = fis.centro_massa | dinamica_rotazionale = fis.momento_inerzia | huygens_rotolamento = fis.huygens_steiner fis.rotolamento_discesa
 gravitazione = fis.gravita | energia_gravitazionale = fis.gravita | dinamica_fluidi = fis.bernoulli | leggi_gas = fis.gas fis.trasformazione
 lavoro_termodinamico = fis.trasformazione | primo_principio = fis.trasformazione | macchine_termiche = fis.ciclo | entropia = fis.entropia_scambio fis.trasformazione
-teoria_cinetica = fis.teoria_cinetica | maxwell_gas_reali = fis.teoria_cinetica | lab3_analisi_regressione = lab.regressione | lab3_errori_sist_casuali = lab.misura
+teoria_cinetica = fis.teoria_cinetica | maxwell_gas_reali = fis.teoria_cinetica | lab3_analisi_regressione = lab.regressione lab.regressione_xy | lab3_errori_sist_casuali = lab.misura
 lab3_meccanica_recupero = lab.regressione | lab3_cons_qdm = lab.conservazione_qdm | lab3_leggi_gas = lab.boyle lab.zero_assoluto | lab3_calore_lavoro = lab.calore_lavoro
 onde_interferenza = fis.young | doppler_stazionarie = fis.onde_stazionarie | luce_interferenza_diffrazione = fis.young fis.reticolo | luce_approfondimenti = fis.reticolo
 carica_coulomb = fis.coulomb | polarizzazione_isolanti = fis.coulomb | campo_elettrico_gauss = fis.campo_puntiforme | campi_distribuzioni_simm = fis.campo_puntiforme
@@ -78,7 +78,7 @@ potenziale_elettrico = fis.campo_puntiforme | conduttori_equilibrio = fis.campo_
 circuiti_cc = fis.kirchhoff fis.resistenze | circuiti_rc = fis.rc_carica | conduzione_metalli = fis.resistenze | conduzione_altri_mezzi = fis.resistenze
 campo_magnetico_lorentz = fis.lorentz_circolare | fenomeni_magnetici_applic = fis.lorentz_circolare fis.campo_filo | flusso_circuitazione_magn = fis.campo_solenoide fis.campo_filo
 spira_momento = fis.campo_filo | magnetismo_complementi = fis.campo_solenoide | lab4_incertezze_elettriche = lab.propaga | lab4_grafici_linearizzazione = lab.linearizza
-lab4_compatibilita_modello = lab.compatibilita | lab4_multimetro = lab.misura | lab4_ohm = lab.regressione | lab4_kirchhoff = fis.kirchhoff | lab4_joule = fis.potenza_joule
+lab4_compatibilita_modello = lab.compatibilita | lab4_multimetro = lab.misura | lab4_ohm = lab.regressione lab.regressione_xy | lab4_kirchhoff = fis.kirchhoff | lab4_joule = fis.potenza_joule
 lab4_resistenze = fis.resistenze | lab4_campo_terrestre = fis.campo_solenoide | lab4_ondoscopio = fis.onde_stazionarie | lab4_ottica_recupero = fis.lente_sottile
 lab4_young = fis.young | lab4_reticoli = fis.reticolo | induzione_elettromagnetica = fis.fem_indotta | autoinduzione_energia = fis.fem_indotta
 corrente_alternata = fis.valore_efficace fis.trasformatore | circuiti_rlc_lc = fis.rlc_serie | maxwell_onde_em = fis.onda_em | spettro_em = fis.onda_em fis.fotone
@@ -86,7 +86,7 @@ relativita_tempo_spazio = fis.gamma fis.lorentz | doppler_relativistico = fis.do
 dinamica_relativistica = fis.energia_relativistica | corpo_nero_fotoni = fis.wien fis.stefan_boltzmann fis.fotone | modelli_atomici_bohr = fis.bohr_energia fis.rydberg_lunghezza_onda
 esperimenti_atomici = lab.carica_elementare | dualismo_onda_corpuscolo = fis.de_broglie fis.effetto_fotoelettrico | atomo_quantistico_laser = fis.fotone
 decadimento_fissione_fusione = fis.decadimento fis.difetto_massa_energia | nuclei_radioattivita = fis.decadimento | relativita_generale_cosmo = fis.gravita fis.gamma
-lab5_analisi_dati = lab.regressione | lab5_compatibilita_modello = lab.compatibilita | lab5_induzione = fis.fem_indotta | lab5_elettroni_qual = lab.carica_elementare
+lab5_analisi_dati = lab.regressione lab.regressione_xy | lab5_compatibilita_modello = lab.compatibilita | lab5_induzione = fis.fem_indotta | lab5_elettroni_qual = lab.carica_elementare
 lab5_righe_spettrali = lab.balmer | lab5_carica_massa = lab.e_su_m
 """
 

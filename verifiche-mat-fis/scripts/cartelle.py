@@ -17,6 +17,7 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 SCHEDE = Path(__file__).resolve().parent.parent / "references" / "schede"
@@ -89,6 +90,15 @@ RUOLI = {
 }
 # un solo percorso di file/cartella per ruolo e tipo; le cartelle per versione si creano alla prima scrittura
 RISERVATE = "consegne/\ncorrezioni/\n"  # nomi, scansioni, letture, voti: mai nel repository. statistiche/ e controlli/ sono anonimi
+
+
+def scrivi_atomico(path, testo):
+    """File temporaneo poi sostituito in un colpo: un'interruzione (Ctrl+C) non lascia mai il file a metà."""
+    path = Path(path)
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        provvisorio = Path(tmp) / path.name
+        provvisorio.write_text(testo, encoding="utf-8", newline="")
+        provvisorio.replace(path)
 
 
 def progetto(c):
@@ -292,11 +302,6 @@ def destinazione(rel, tipo, v):
 
 
 DEPRECATO = "_DEPRECATO"
-
-
-def leggibile(p):
-    import tabelle
-    return tabelle._leggibile(p)
 
 
 def migra_ods(c, applica=False):

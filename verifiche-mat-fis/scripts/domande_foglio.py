@@ -131,7 +131,7 @@ def anteprima(path, dst):
 
 
 def conferma(c, mostra=False):
-    xlsx = cartelle.leggibile(cartelle.percorso(c, "domande"))
+    xlsx = tabelle.leggibile(cartelle.percorso(c, "domande"))
     dst = cartelle.percorso(c, "controlli", crea=True) / "anteprima_domande.pdf"
     data = cartelle.progetto(c)
     impronta = progetto.digest(xlsx.read_bytes())

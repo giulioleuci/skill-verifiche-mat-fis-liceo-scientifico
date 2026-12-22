@@ -319,7 +319,7 @@ def _leggi_xlsx(sorgente):
     return libro
 
 
-def _leggibile(p):
+def leggibile(p):
     p = Path(p)
     if p.suffix == ".ods" and not p.exists():
         for vecchio in (p.with_suffix(".xlsx"), p.with_name(p.stem + "_DEPRECATO.xlsx")):
@@ -331,7 +331,7 @@ def _leggibile(p):
 def apri(sorgente):
     """Legge un ODS (o un XLSX storico) da percorso o BytesIO; il formato si riconosce dal contenuto, non dall'estensione."""
     if isinstance(sorgente, (str, Path)):  # vecchi XLSX accanto all'ODS atteso: sola lettura
-        sorgente = _leggibile(sorgente)
+        sorgente = leggibile(sorgente)
     try:
         with ZipFile(sorgente) as z:
             ods = "mimetype" in z.namelist() and z.read("mimetype").decode("ascii", "ignore").strip() == MIME_ODS

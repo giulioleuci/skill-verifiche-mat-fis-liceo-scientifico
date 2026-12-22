@@ -24,7 +24,7 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
 
 ## Manutenzione di questi file (obbligatoria)
 
-**`AGENTS.md` e `CLAUDE.md` hanno lo stesso contenuto e vanno modificati insieme, nello stesso commit, a ogni modifica della struttura della skill**: file o cartelle aggiunti, rinominati o rimossi; nuovi comandi, sottocomandi, opzioni o formati; cambi allo schema delle cartelle `NN_NOME`, a `progetto.json`, al registro, alle chiavi dei quiz; nuove regole di valutazione o di privacy. Nello stesso commit aggiorna anche `README.md`, i file di `docs/` interessati ([elenco](docs/sviluppo.md#6-documentazione-da-tenere-allineata)), la tabella dei comandi di `verifiche-mat-fis/SKILL.md` ed `esempi/README.md`. Prima di chiudere il lavoro verifica che l'elenco della sezione «Struttura della Directory» corrisponda ai file effettivi (`git ls-files`) e che `diff AGENTS.md CLAUDE.md` sia vuoto.
+**`CLAUDE.md` è un collegamento simbolico ad `AGENTS.md`: modifica solo `AGENTS.md`, nello stesso commit di ogni modifica della struttura della skill**: file o cartelle aggiunti, rinominati o rimossi; nuovi comandi, sottocomandi, opzioni o formati; cambi allo schema delle cartelle `NN_NOME`, a `progetto.json`, al registro, alle chiavi dei quiz; nuove regole di valutazione o di privacy. Nello stesso commit aggiorna anche `README.md`, i file di `docs/` interessati ([elenco](docs/sviluppo.md#6-documentazione-da-tenere-allineata)), la tabella dei comandi di `verifiche-mat-fis/SKILL.md` ed `esempi/README.md`. Prima di chiudere il lavoro verifica che l'elenco della sezione «Struttura della Directory» corrisponda ai file effettivi (`git ls-files`).
 
 ## Struttura della Directory
 
@@ -61,13 +61,13 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
     - `figure/piano_carrucola.tex`: frammento TikZ riutilizzabile (piano inclinato scabro con molla, carrucola e massetta).
     - `rivedi/`: editor delle letture dei quiz nel browser (`tsconfig.json`, `rivedi.html`, `rivedi.ts` e `rivedi.js` compilato: dopo ogni modifica al `.ts` esegui `npx -p typescript tsc -p verifiche-mat-fis/assets/rivedi` e versiona anche il `.js`; nessuna dipendenza a runtime).
   - `scripts/`: utility Python a supporto:
-    - `brief.py`: `nuova`, `imposta`, `verifica` (decisioni pendenti in JSON, exit 3) e `genera` per il brief `controlli/brief.ods` (anche `progetto.py brief …`).
+    - `brief.py`: `nuova`, `imposta`, `verifica` (decisioni pendenti in JSON, exit 3) per il brief `controlli/brief.ods` (comandi `progetto.py brief …`); `brief.py genera` stampa la tabella delle decisioni.
     - `regole_didattiche.py`: regole didattiche di `registro_evidenze.py check` (errori e avvisi in JSON); i tetti per argomento stanno nella sezione «Tetti per argomento» delle schede.
     - `prova_lint.py`: lint del TeX di prova, correttore e svolgimento (notazioni per anno, virgola decimale, prova anonima), eseguito da `compila.py`.
     - `storico_dati.py`: storico dei dati usati per anno scolastico (`_storico/dati_usati.json`), controllo delle prove per assenti, tabella obiettivo → punto originale → punto derivato.
     - `riferimenti.py`: verifica link e ancore dei `.md`, limite di 4.000 token per file di riferimento e generazione di `references/indice.md`.
-    - `tempi.py` e `references/tempi_standard.json`: stima dei minuti per profilo di classe, margine minimo, fattore di tempo delle versioni ridotte o adattate (anche `progetto.py tempi …`).
-    - `scaletta.py`: scaletta a tabella fissa (`ID | Consegna | Obiettivo | Sigla | Livello | Minimo | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`): `verifica` (errori, avvisi) e `scheletro` delle evidenze (anche `progetto.py scaletta …`).
+    - `tempi.py` e `references/tempi_standard.json`: stima dei minuti per profilo di classe, margine minimo, fattore di tempo delle versioni ridotte o adattate (comando `progetto.py tempi …`).
+    - `scaletta.py`: scaletta a tabella fissa (`ID | Consegna | Obiettivo | Sigla | Livello | Minimo | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`): `verifica` (errori, avvisi) e `scheletro` delle evidenze (comandi `progetto.py scaletta …`).
     - `regole.py`: legge `regole.md` (`valori()`, `carica()`) e ne verifica ID e blocco dei valori.
     - `glossario.py`: lint dei sinonimi vietati nei riferimenti, nelle docs e nel README (exit 1).
     - `schede.py`: lettura e schema delle schede `.md`, `verifica`, `formatta` e `importa DOCX` (sezione Programma: tutti i contenuti e le abilità del programma del dipartimento, «minimo» se con asterisco; `con_minimi()` elenca gli argomenti con Minimo «sì»).
@@ -76,7 +76,7 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
     - `compila.py`: `prova` e `correttore`: compilazione locale con `latexmk`, controllo delle pagine e testo estratto in `controlli/`.
     - `rette.py`: `proponi`, `genera`, `correttore` per la verifica parametrica di 45 minuti sulle rette (3ª), con versioni parallele (`--base --seme`) e ridotta (`--ridotta`).
     - `progetto.py`: versioni, `stato` (JSON con documento da approvare, decisioni pendenti, comando successivo), `approva` con `--conferma` o `--delega` (registra in `approvazioni.json`) e `--classe` per il registro, `brief`, `traccia` con impronte di TeX e figure (`--tipografia` per refusi motivati), `preferenze`, `argomento` (`--locale` per nuove coppie), confronto e copertura.
-    - `correzione.py` mantiene gli import storici. `conversione_voto.py` contiene la sola conversione deterministica del totale su 1000 in voto in decimi (passo 0,25, minimo 2), usata da `quiz.py`, `importa.py` e `statistiche.py`.
+    - `conversione_voto.py`: sola conversione deterministica del totale su 1000 in voto in decimi (passo 0,25, minimo 2), usata da `quiz.py`, `importa.py` e `statistiche.py`.
     - `fascicolo.py`: schede di feedback unite in `Schede_complete*.pdf` (anche fronte-retro) con pdflatex e pdfpages.
     - `quiz.py`: creazione varianti con foglio risposte a cerchi (`genera`, con `--annullata`, `--minimo` e colonna `Alternative fisse`; non sovrascrive `quiz_chiavi.json`), lettura delle scansioni con risposte proposte e confidenza (`leggi`, rilanciabile: aggiunge solo i file nuovi), editor nel browser (`rivedi`, server locale con `assets/rivedi/`, anche scelta del codice se il QR non si legge) e reportistica statistica (`correggi` con `--revisione-confermata` per scansioni).
     - `grafici.py`: grafici anonimi in PNG (matplotlib) dei dati già scritti negli ODS (`istogramma`, `esiti_domande`, `andamento`), sempre file separati, mai dentro il foglio.
@@ -88,7 +88,7 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
     - `test_statistiche.py`: test di regressione di cartelle, statistiche, importazione, banca e domande.
     - `omr.py`: geometria del foglio risposte, TikZ e lettura OpenCV (quadrati di riferimento, QR, riempimento dei cerchi).
     - `tabelle.py`: lettura e scrittura dei fogli di calcolo (`Libro`, `Foglio`): ODS con tema scuro, celle unite e riquadri bloccati; i vecchi XLSX si leggono soltanto (formato riconosciuto dal contenuto; se manca un `.ods` si apre l'`.xlsx` o `_DEPRECATO.xlsx` omonimo). Grafici non supportati.
-    - `test_progetto.py`, `test_quiz.py`, `test_livelli.py`, `test_correzione.py`, `test_registro_online.py`, `test_tabelle.py`, `test_glossario.py`, `test_regole.py`, `test_schede.py`, `test_brief.py`, `test_scaletta.py`, `test_regole_didattiche.py`, `test_prova_lint.py`, `test_tempi.py`, `test_storico_dati.py`, `test_privacy.py`, `test_recupero.py`, `test_correttore.py`, `test_riferimenti.py`: test di regressione delle utility.
+    - `test_*.py`: test di regressione delle utility, uno per script o tema.
     - `calcoli.py`: `esegui` (script di `calcoli/`, `--versione` per risultati isolati, `risultati_condivisi` esplicito per il file comune), `applica` (`\ris{chiave}` → valori da `risultati.json`), `lint` (numeri senza origine), `ricette`, `costanti`.
     - `calc_risultati.py`, `calc_mat.py`, `calc_fis.py`, `calc_lab.py`, `calc_varianti.py`: moduli di calcolo (sympy esatto, controlli a due vie) importati dagli script di `calcoli/`; guida in `references/calcoli.md`. `test_calcoli.py`: test di regressione.
   - `requirements.txt`: dipendenze Python (`odfpy`, `openpyxl` solo per leggere i vecchi XLSX, `opencv-python-headless`, `numpy`, `sympy`).
@@ -109,27 +109,7 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
   ```
 - **Esecuzione test**:
   ```bash
-  python3 verifiche-mat-fis/scripts/test_progetto.py
-  python3 verifiche-mat-fis/scripts/test_livelli.py
-  python3 verifiche-mat-fis/scripts/test_quiz.py
-  python3 verifiche-mat-fis/scripts/test_correzione.py
-  python3 verifiche-mat-fis/scripts/test_statistiche.py
-  python3 verifiche-mat-fis/scripts/test_registro_online.py
-  python3 verifiche-mat-fis/scripts/test_calcoli.py
-  python3 verifiche-mat-fis/scripts/test_tabelle.py
-  python3 verifiche-mat-fis/scripts/test_glossario.py
-  python3 verifiche-mat-fis/scripts/test_regole.py
-  python3 verifiche-mat-fis/scripts/test_schede.py
-  python3 verifiche-mat-fis/scripts/test_brief.py
-  python3 verifiche-mat-fis/scripts/test_scaletta.py
-  python3 verifiche-mat-fis/scripts/test_regole_didattiche.py
-  python3 verifiche-mat-fis/scripts/test_prova_lint.py
-  python3 verifiche-mat-fis/scripts/test_tempi.py
-  python3 verifiche-mat-fis/scripts/test_storico_dati.py
-  python3 verifiche-mat-fis/scripts/test_privacy.py
-  python3 verifiche-mat-fis/scripts/test_recupero.py
-  python3 verifiche-mat-fis/scripts/test_correttore.py
-  python3 verifiche-mat-fis/scripts/test_riferimenti.py
+  ls verifiche-mat-fis/scripts/test_*.py | xargs -n1 -P4 python3    # in parallelo; exit 123 se un test fallisce
   ```
 - **Rigenerazione degli esempi** (dalla radice; richiede `sympy`, `pdflatex`, `latexmk`, `pdfinfo` e `pdftotext`):
   ```bash

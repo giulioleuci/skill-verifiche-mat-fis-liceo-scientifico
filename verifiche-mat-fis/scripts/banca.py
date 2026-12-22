@@ -23,7 +23,7 @@ HEAD = ["Testo della domanda", "Risposta corretta", "Alternative errate", "Numer
 
 
 def leggi(banca):
-    return [(r + [None] * len(HEAD))[:len(HEAD)] for r in tabelle.apri(banca).attivo.righe[1:]] if cartelle.leggibile(banca).exists() else []
+    return [(r + [None] * len(HEAD))[:len(HEAD)] for r in tabelle.apri(banca).attivo.righe[1:]] if tabelle.leggibile(banca).exists() else []
 
 
 def verifica_argomenti(righe, nomi):

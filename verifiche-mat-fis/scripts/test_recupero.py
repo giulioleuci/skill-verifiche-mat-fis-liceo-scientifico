@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import brief
 import cartelle
 import progetto
 import recupero
@@ -38,6 +39,9 @@ with tempfile.TemporaryDirectory() as t:
     assert recupero.verifica(c) == [], recupero.verifica(c)
     scaletta_rec(c, "REC1", 90, [riga("1a", "Scrivi la retta per $A$ e $B$.", "retta_analitica"), riga("1b", "Scrivi la retta per $C$ e $D$.", "retta_analitica"), riga("2a", "Calcola la distanza di $P$ da $r$.", "distanza_punto_retta"), riga("2b", "Calcola la distanza di $Q$ da $s$.", "distanza_punto_retta")])
     scaletta_rec(c, "REC2", 60, [riga("1a", "Scrivi la retta per $A$ e $B$.", "retta_analitica"), riga("1b", "Scrivi la retta per $C$ e $D$.", "retta_analitica")])
+    assert [x for x in recupero.verifica(c) if x["severita"] == "errore"] == [], recupero.verifica(c)
+    brief.nuova(c)
+    brief.imposta(c, {"livello_classe": "medio"})  # col livello noto entrano anche i problemi di tempi.py
     assert [x for x in recupero.verifica(c) if x["severita"] == "errore"] == [], recupero.verifica(c)
     scaletta_rec(c, "REC2", 60, [riga("1a", "Scrivi la retta per $A$ e $B$.", "retta_analitica"), riga("1b", "Scrivi la retta per $E$ e $F$.", "retta_analitica")])
     assert {x["regola"] for x in recupero.verifica(c) if x["severita"] == "errore"} == {"REGOLA-REC-03"}, "esercizi comuni diversi"

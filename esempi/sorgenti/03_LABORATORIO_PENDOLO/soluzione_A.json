@@ -1,6 +1,7 @@
 {
  "materia": "Fisica (laboratorio)",
  "classe": "Classe prima, pendolo semplice e misura di g, livello medio",
+ "argomenti": "Pendolo semplice e misura di g",
  "griglia": "laboratorio",
  "esercizi": {
   "1": {

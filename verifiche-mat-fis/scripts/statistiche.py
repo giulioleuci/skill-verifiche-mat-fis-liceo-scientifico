@@ -11,7 +11,6 @@ import json
 import re
 import statistics as st
 import sys
-import tempfile
 from pathlib import Path
 
 import cartelle
@@ -141,15 +140,6 @@ def scrivi(dest, tabelle, titolo="Statistiche"):
 
 # ------------------------------------------------------------ storico, report
 
-def scrivi_atomico(path, testo):
-    """File temporaneo poi sostituito in un colpo: un'interruzione (Ctrl+C) non lascia mai il file a metà."""
-    path = Path(path)
-    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
-        provvisorio = Path(tmp) / path.name
-        provvisorio.write_text(testo, encoding="utf-8", newline="")
-        provvisorio.replace(path)
-
-
 def leggi_csv(path):
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
@@ -193,7 +183,7 @@ def chiudi(c):
     storico = sorted(storico + righe)
     buf = io.StringIO()
     csv.writer(buf).writerows([["prova", "voce", "studenti", "media_perc"]] + storico)
-    scrivi_atomico(f, buf.getvalue())  # lo storico di tutte le prove: mai a metà
+    cartelle.scrivi_atomico(f, buf.getvalue())  # lo storico di tutte le prove: mai a metà
     prove = sorted({r[0] for r in storico})
     voci = sorted({r[1] for r in storico}, key=lambda v: (v != "TOTALE", v))
     wb = tabelle.Libro()
@@ -214,7 +204,7 @@ def chiudi(c):
         d["fase"] = "chiusa"
         for v in (d.get("versioni") or {}).values():  # elenco e stato mostrano la fase delle versioni (fase non entra nelle approvazioni)
             v["fase"] = "chiusa"
-        scrivi_atomico(p, json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+        cartelle.scrivi_atomico(p, json.dumps(d, ensure_ascii=False, indent=2) + "\n")
     print(f"Storico aggiornato: {f.name} ({len(prove)} prove). Prova segnata come chiusa.")
     proposte = []
     for nome, ris in cartelle.unita_statistiche(c):

@@ -1,6 +1,7 @@
 {
  "materia": "Fisica",
  "classe": "Classe terza, cinematica bidimensionale, livello medio",
+ "argomenti": "Cinematica bidimensionale",
  "esercizi": {
   "1": {
    "titolo": "Lancio dal terrazzo",

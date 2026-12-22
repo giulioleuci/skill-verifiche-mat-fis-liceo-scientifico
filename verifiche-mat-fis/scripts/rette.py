@@ -151,7 +151,7 @@ def contenuti(config):
             passaggio = f"{punto}.{indicatore}"
             svolgimenti[punto][passaggio] = svolgimento
             evidenze[eid] = {"passaggi": [passaggio]}
-    soluzione = {"materia": "Matematica", "classe": "Classe terza",
+    soluzione = {"materia": "Matematica", "classe": "Classe terza", "argomenti": "Retta nel piano cartesiano",
                  "esercizi": {"1": {"titolo": "Rette nel piano cartesiano",
                                     "testo": traccia(testo, punti, prova=False), "punti": svolgimenti}},
                  "evidenze": evidenze}

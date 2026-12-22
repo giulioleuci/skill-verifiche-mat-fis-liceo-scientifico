@@ -72,7 +72,7 @@ assert len(mat.tangenti_da_punto(x**2 + y**2 - 4, (2, 5))) == 2  # una verticale
 assert mat.k_per_punto(mat.fascio(x + y - 1, x - y), (2, 3)) == [4]
 assert mat.circonferenza_3p((0, 0), (4, 0), (0, 2))[2] == sp.sqrt(5)
 f_ = sp.Function("f")
-assert mat.ode(f_(x).diff(x) - f_(x), f_(x), ics={f_(0): 2}) == sp.Eq(f_(x), 2 * sp.exp(x))
+assert mat.ode(f_(x).diff(x) - f_(x), f_(x), x, ics={f_(0): 2}) == sp.Eq(f_(x), 2 * sp.exp(x))
 assert abs(mat.bisezione(lambda z: z * z - 2, 1, 2)[0] - math.sqrt(2)) < 1e-9 and mat.newton(lambda z: z * z - 2, lambda z: 2 * z, 1)[1] < 8
 assert mat.volume_rotazione(sp.sqrt(x), 0, 4) == 8 * sp.pi and mat.triangolo(3, 4, 5)["area"] == 6
 assert mat.solido("sfera", r=2)["V"] == 32 * sp.pi / 3 and mat.bayes([0.3, 0.7], [0.9, 0.2])["posteriori"][0] == mat.Fraction(27, 41)
@@ -118,6 +118,10 @@ retta = lab.regressione([1, 2, 3, 4], [2.1, 3.9, 6.2, 7.8], [0.1] * 4)
 assert abs(retta["a"] - 1.94) < 1e-9 and retta["dof"] == 2 and retta["chi2_rid"] is not None
 assert abs(lab.regressione([0, 1, 2, 3], [1, 3, 5, 7])["a"] - 2) < 1e-12
 assert lab.misura([9.81, 9.79, 9.84, 9.80], 0.01)["n"] == 4
+xy = lab.regressione_xy([1, 2, 3, 4], [2.1, 3.9, 6.2, 7.8], 0.1, 0.1)  # sigma costanti: stessa pendenza, incertezza per sqrt(1 + a^2)
+assert abs(xy["a"] - retta["a"]) < 1e-9 and abs(xy["sa"] / retta["sa"] - np.hypot(1, retta["a"])) < 1e-9
+em = lab.e_su_m(250, 0.05, 1.37, 130, 0.15, 0, 0, 0, sR=0.0015)  # solo l'1% sul raggio delle bobine: 2% su e/m
+assert abs(em[0] - 1.759e11) < 2e9 and abs(em[1] / em[0] - 0.02) < 1e-9
 Vs, Ys = sp.symbols("V Y", positive=True)
 v0, s0_ = lab.propaga(Vs * Ys**2, [Vs, Ys], [2, 3], [0.05, 0.1])
 assert v0 == 18 and abs(s0_ - 1.2816) < 1e-3

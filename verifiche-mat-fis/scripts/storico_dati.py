@@ -17,6 +17,7 @@ from pathlib import Path
 import cartelle
 import progetto
 import regole
+from regole import problema as _p
 
 BANALI = {"0", "1", "2"}
 NUMERO = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?(?![\w])")
@@ -75,10 +76,6 @@ def registra(c, v, oggi=None):
     f.parent.mkdir(exist_ok=True)
     f.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return f
-
-
-def _p(regola, severita, posizione, messaggio, correzione):
-    return {"regola": regola, "severita": severita, "posizione": posizione, "messaggio": messaggio, "correzione": correzione}
 
 
 def controlla(c, v, oggi=None):

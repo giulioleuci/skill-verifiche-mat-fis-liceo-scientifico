@@ -105,7 +105,7 @@ Sinonimo accettato `correttore`.
 
 **Che cosa fa.** Risolve ogni punto, scrive `registri/evidenze_<V>.json`, lo converte in ODS con `registro_evidenze.py write`, valida con `check`, mostra i riepiloghi per esercizio, indicatore, sigla e livello. Attende la conferma del docente, che può modificare campi e `Note utente`; poi rilegge il file e registra l'approvazione.
 
-**Opzioni.** `--griglia matematica|fisica|mista|laboratorio` per le griglie d'esame (solo su richiesta) e per il laboratorio a cinque voci DOC/ANL/RAP/ARG/COM da 200/300/200/200/100 ([REGOLA-LAB-01](../verifiche-mat-fis/references/regole.md)); `--layout flat` per un foglio senza celle unite (solo su richiesta); calibrazione Base facoltativa.
+**Opzioni.** `--griglia matematica|fisica|mista|laboratorio` per le griglie d'esame (solo su richiesta) e per il laboratorio a cinque voci DOC/ANL/RAP/ARG/COM da 200/300/200/200/100 ([REGOLA-LAB-01](../verifiche-mat-fis/references/regole.md)); calibrazione Base facoltativa.
 
 **Output.** `registri/registro_<V>.ods`, `controlli/check_<V>.txt`.
 

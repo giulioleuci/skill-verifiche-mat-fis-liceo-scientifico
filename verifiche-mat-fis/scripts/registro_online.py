@@ -34,11 +34,6 @@ INDICATORI = ("ANA", "SVI", "ARG", "COM")
 COL_ARG, COL_VER = "Conoscenze e competenze da recuperare", "Versione recupero"
 
 
-def nomi_argomenti():
-    """sigla -> nome completo dalle schede della skill (references/schede)."""
-    return {sigla: nome for sigla, (nome, _) in cartelle.sigle_schede().items()}
-
-
 def num(x):
     x = x.strip().replace("%", "").replace(",", ".")
     if not x:
@@ -53,7 +48,7 @@ def nomi_cm(d, extra=()):
     """Nomi delle schede più quelli dati con --nome, conservati in nomi.json per i comandi successivi."""
     f = d / "nomi.json"
     mio = (json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {})
-    canonici = nomi_argomenti()
+    canonici = cartelle.argomenti({})
     for voce in extra:
         sigla, _, nome = voce.partition("=")
         if (not sigla or not nome.strip() or mio.get(sigla, nome) != nome
@@ -127,7 +122,7 @@ def pct(parti):
     return sum(p * q for p, q in parti) / tot if tot else None
 
 
-def analizza(prove, evid, orali, n, nomi):
+def analizza(prove, evid, orali, n):
     alunni = []
     for s in range(n):
         ok, ngruppi = valide(prove, s)
@@ -223,7 +218,7 @@ def cmd_analizza(cm, csv_path, radice, extra_nomi):
         sys.exit(f"{d / 'registro.csv'} manca: indica FILE.csv")
     dati = leggi(fonte)
     nomi = nomi_cm(d, extra_nomi)
-    alunni = analizza(*dati, nomi)
+    alunni = analizza(*dati)
     testi = json.loads((d / "testi.json").read_text(encoding="utf-8")) if (d / "testi.json").is_file() else {}
     codici = {a["codice"] for a in alunni}
     if set(testi) - codici or any(set(t) - {"forza", "debolezza", "consigli"} for t in testi.values()):

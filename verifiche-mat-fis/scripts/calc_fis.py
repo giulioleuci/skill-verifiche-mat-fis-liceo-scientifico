@@ -201,10 +201,6 @@ def urto_obliquo(m1, v1, m2, v2, n, e=1.0):
     return dict(u1=u1, u2=u2, K_iniziale=Ki, K_finale=Kf)
 
 
-def impulso_forza_costante(F, dt):
-    return F * dt
-
-
 def centro_massa(masse, posizioni):
     m = np.asarray(masse, float)
     return (m[:, None] * np.asarray(posizioni, float)).sum(0) / m.sum()

@@ -1,10 +1,11 @@
 {
   "revisione_registro": {
-    "sha256": "60eea1b3be43be452b2ed7d9ba12037f0511f7c3e5ba46b4c4244ac0e54bd778",
+    "sha256": "6fe829fca45fc231bb5f0bc014a7b905330cf170a4ec0698e0082615a1e8fd66",
     "contesto": "a6f29d19becbd4809aaca77bc5705ab4bbebb8946eb2cd025cd74d14582490b2"
   },
   "materia": "Matematica e fisica",
   "classe": "Classe quinta, prova mista, livello alto",
+  "argomenti": "Prova mista",
   "griglia": "mista",
   "esercizi": {
     "1": {

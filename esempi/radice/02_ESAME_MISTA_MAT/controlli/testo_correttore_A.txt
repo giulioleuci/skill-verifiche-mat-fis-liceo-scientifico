@@ -1,9 +1,9 @@
-C ORRETTORE M ATEMATICA E FISICA
+C ORRETTORE
 
 
 
-                                 Correttore Matematica e fisica
-                                          Classe quinta, prova mista, livello alto
+                                                      Correttore
+                                                          Prova mista
 
 ANA: Analizzare       SVI: Sviluppare il processo risolutivo
 DAT: Interpretare, rappresentare, elaborare i dati           ARG: Argomentare
@@ -60,7 +60,7 @@ E27   Spiega con la legge di Lenz il verso della corrente indotta               
 
 
                                                            Pag. 1 di 8
-C ORRETTORE M ATEMATICA E FISICA
+C ORRETTORE
 
 
 
@@ -93,7 +93,7 @@ Totale           250    300     250     200    1000                      distrib
 
 
                                                        Pag. 2 di 8
-C ORRETTORE M ATEMATICA E FISICA
+C ORRETTORE
 
 
 
@@ -115,54 +115,54 @@ Esercizio 1 — Problema: circuito RL
       confrontala con il valore nominale e la sua tolleranza.
 
 Punto a
-  E01 ANA Scrive l’equazione differenziale dalla legge delle maglie con la f.e.m. autoindotta
+ E01 ANA Scrive l’equazione differenziale dalla legge delle maglie con la f.e.m. autoindotta
                                     di
-   1. Legge delle maglie: ε − L        = R i, cioè l’equazione differenziale L i′ (t) + R i(t) = ε.
+  1. Legge delle maglie: ε − L         = R i, cioè l’equazione differenziale L i′ (t) + R i(t) = ε.
                                     dt
-  Alternative, errori e criteri
+ Alternative, errori e criteri
   • Sono accettate la forma ε = L i′ + R i e la forma con il segno della f.e.m. autoindotta, purché coerenti.
 
-  E02 SVI Deriva i (t) e verifica che soddisfa l’equazione differenziale
-                                              ε −t/τ      ε                                                     
-   1. Derivata della funzione data: i′ (t) =       e   = e−t/τ . Sostituzione: L i′ + R i = ε e−t/τ + ε 1 − e−t/τ = ε,
-                                             Rτ           L
-      quindi l’equazione è soddisfatta per ogni t.
-  Alternative, errori e criteri
+ E02 SVI Deriva i (t) e verifica che soddisfa l’equazione differenziale
+                                             ε −t/τ      ε                                                     
+  1. Derivata della funzione data: i′ (t) =       e   = e−t/τ . Sostituzione: L i′ + R i = ε e−t/τ + ε 1 − e−t/τ = ε,
+                                            Rτ           L
+     quindi l’equazione è soddisfatta per ogni t.
+ Alternative, errori e criteri
   • Errore tipico. Verifica solo per qualche valore di t invece che per ogni t.
 
-  E03 SVI Verifica i (0) = 0 e calcola τ = L/R
+ E03 SVI Verifica i (0) = 0 e calcola τ = L/R
                                        ε                                    L
-   1. Condizione iniziale: i (0) =       (1 − 1) = 0. Costante di tempo: τ = = 20,0 ms.
+  1. Condizione iniziale: i (0) =        (1 − 1) = 0. Costante di tempo: τ = = 20,0 ms.
                                        R                                    R
-  Alternative, errori e criteri
+ Alternative, errori e criteri
   • Errore trascinato da E02. Il calcolo di τ non dipende dalla verifica e ottiene il massimo anche se questa è incompleta.
 
 
 Punto b
-  E04 ANA Scrive le condizioni sul segno di i′ e i′′ per monotonia e concavità
-   1. Si studiano il segno di i′ (monotonia) e quello di i′′ (concavità) per t ≥ 0.
+ E04 ANA Scrive le condizioni sul segno di i′ e i′′ per monotonia e concavità
+  1. Si studiano il segno di i′ (monotonia) e quello di i′′ (concavità) per t ≥ 0.
 
-  E05 SVI Calcola il limite per t → +∞ e le derivate prima e seconda
-                              ε                             ε                         ε −t/τ
-   1. Limite: limt→+∞ i (t) =   = 300 mA. Derivate: i′ (t) = e−t/τ > 0 e i′′ (t) = −    e    < 0 per ogni t; in particolare
-                              R                             L                        Lτ
-               ε
-      i′ (0) = = 15,0 A/s.
-              L
-  Alternative, errori e criteri
+ E05 SVI Calcola il limite per t → +∞ e le derivate prima e seconda
+                             ε                             ε                         ε −t/τ
+  1. Limite: limt→+∞ i (t) =   = 300 mA. Derivate: i′ (t) = e−t/τ > 0 e i′′ (t) = −    e    < 0 per ogni t; in particolare
+                             R                             L                        Lτ
+              ε
+     i′ (0) = = 15,0 A/s.
+             L
+ Alternative, errori e criteri
   • Errore tipico. Calcola la derivata prima ma non la seconda e non conclude sulla concavità.
 
-  E06 DAT Rappresenta il grafico con asintoto e valore a t = τ
-   1. Grafico: curva crescente e concava verso il basso, che parte da 0 con pendenza ε/L e ha come asintoto la retta
-                                         ε
-      i = 300 mA. All’istante τ: i (τ ) = (1 − e−1 ) = 190 mA, il 63,2 % del valore di regime.
-                                         R
+ E06 DAT Rappresenta il grafico con asintoto e valore a t = τ
+  1. Grafico: curva crescente e concava verso il basso, che parte da 0 con pendenza ε/L e ha come asintoto la retta
+                                        ε
+     i = 300 mA. All’istante τ: i (τ ) = (1 − e−1 ) = 190 mA, il 63,2 % del valore di regime.
+                                        R
 
 
 
 
                                                                   Pag. 3 di 8
-C ORRETTORE M ATEMATICA E FISICA
+C ORRETTORE
 
 
 
@@ -178,27 +178,27 @@ Punto b
                                                                                                    t (ms)
                                                    20                40             60        80         100
 
-  Alternative, errori e criteri
+ Alternative, errori e criteri
   • Errore trascinato da E05. Il grafico è valutato coerentemente con monotonia e concavità trovate.
 
   E07 ARG Interpreta il limite come corrente a regime ε/R
-   1. A regime i′ = 0, quindi L i′ = 0 e l’equazione dà ε = R i: la corrente di regime è ε/R, come nel limite.
+  1. A regime i′ = 0, quindi L i′ = 0 e l’equazione dà ε = R i: la corrente di regime è ε/R, come nel limite.
 
 Punto c
   E08 ANA Scrive le energie fornita e dissipata come integrali di potenza su [0, 2τ ]
                                                                                                                              Z 2τ
-   1. Le potenze sono ε i (generatore) e R i2 (resistore); le energie si ottengono integrando su [0, 2τ ]: Egen =                   ε i dt e
+  1. Le potenze sono ε i (generatore) e R i2 (resistore); le energie si ottengono integrando su [0, 2τ ]: Egen =                    ε i dt e
              Z 2τ                                                                                                             0
 
       ER =          R i2 dt.
-               0
+              0
 
   E09 SVI Calcola l’energia fornita dal generatore
                                           2τ
    1. Con I∞ = ε/R: Egen = εI∞ t + τe−t/τ 0 = εI∞ τ (1 + e−2 ) = 81,7 mJ.
                                
 
-  Alternative, errori e criteri
+ Alternative, errori e criteri
   • Errore trascinato da E08. Con un integrale impostato in modo diverso ma coerente si accetta il risultato che ne segue.
 
   E10 SVI Calcola l’energia dissipata nel resistore
@@ -206,7 +206,7 @@ Punto c
              2
    1. ER = RI∞        1 − e−t/τ dt = εI∞ τ 12 + 2e−2 − 12 e−4 = 54,8 mJ.
                      0
-  Alternative, errori e criteri
+ Alternative, errori e criteri
   • Errore trascinato da E08. Con un integrale impostato in modo diverso ma coerente si accetta il risultato che ne segue.
                                                       2
   • Errore tipico. Sviluppa male il quadrato 1 − e−t/τ .
@@ -219,9 +219,9 @@ Punto c
                                                            81,7 mJ        54,8 mJ   26,9 mJ
 
   E12 ARG Commenta il bilancio energetico con l’energia del campo magnetico
-   1. Bilancio: ER + EL = Egen , perché l’energia fornita o è dissipata o è immagazzinata. L’induttore trattiene il 32,9 %
-      dell’energia fornita; a regime non assorbe più energia e tutta la potenza del generatore è dissipata in R.
-  Alternative, errori e criteri
+  1. Bilancio: ER + EL = Egen , perché l’energia fornita o è dissipata o è immagazzinata. L’induttore trattiene il 32,9 %
+     dell’energia fornita; a regime non assorbe più energia e tutta la potenza del generatore è dissipata in R.
+ Alternative, errori e criteri
   • Errore trascinato da E10. Il commento è valutato sui valori ottenuti dallo studente.
 
 Punto d
@@ -230,22 +230,22 @@ Punto d
 
 
                                                                   Pag. 4 di 8
-C ORRETTORE M ATEMATICA E FISICA
+C ORRETTORE
 
 
 
-  E13 ANA Individua la linearizzazione ln(1 − i/I∞ ) = −t/τ
-                                                                                           
-                                   i                                                    i      t
-   1. Da i = I∞ 1 − e−t/τ si ha 1 −     = e−t/τ e, con il logaritmo naturale, y = ln 1 −      = − : una retta per
-                                    I∞                                                   I∞      τ
-      l’origine con pendenza −1/τ.
+ E13 ANA Individua la linearizzazione ln(1 − i/I∞ ) = −t/τ
+                                                                                          
+                                  i                                                    i      t
+  1. Da i = I∞ 1 − e−t/τ si ha 1 −     = e−t/τ e, con il logaritmo naturale, y = ln 1 −      = − : una retta per
+                                   I∞                                                   I∞      τ
+     l’origine con pendenza −1/τ.
 
-  E14 DAT Calcola i valori linearizzati e li riporta in tabella e in grafico
-   1. Valori linearizzati (con I∞ = 300 mA) e grafico con la retta di regressione.
+ E14 DAT Calcola i valori linearizzati e li riporta in tabella e in grafico
+  1. Valori linearizzati (con I∞ = 300 mA) e grafico con la retta di regressione.
 
-                             t (ms)                      5        10       15        20       30          40         50
-                        y = ln(1 − i/I∞ )              −0,240    −0,473   −0,707    −0,908   −1,484      −1,966     −2,372
+                            t (ms)                       5        10       15        20       30          40         50
+                       y = ln(1 − i/I∞ )               −0,240    −0,473   −0,707    −0,908   −1,484      −1,966     −2,372
 
                                                    0
 
@@ -263,28 +263,28 @@ Punto d
                                                        0        10        20        30       40         50
                                                                                t (ms)
 
-  Alternative, errori e criteri
+ Alternative, errori e criteri
   • Errore trascinato da E13. Con una trasformazione diversa ma coerente si valutano tabella e grafico che ne seguono.
 
-  E15 SVI Esegue la regressione lineare e ricava τ dalla pendenza
-   1. Regressione lineare di y in t: pendenza a = −48,4/s e intercetta 0,012, compatibile con 0 come previsto. Costante di
-                    1
-      tempo: τ = − = (20,6 ± 0,4) ms.
-                    a
-  Alternative, errori e criteri
+ E15 SVI Esegue la regressione lineare e ricava τ dalla pendenza
+  1. Regressione lineare di y in t: pendenza a = −48,4/s e intercetta 0,012, compatibile con 0 come previsto. Costante di
+                   1
+     tempo: τ = − = (20,6 ± 0,4) ms.
+                   a
+ Alternative, errori e criteri
   • Sono accettate la regressione con calcolatrice o la retta tracciata a vista, con pendenza calcolata da due punti lontani.
 
-  E16 ARG Confronta L = τR con il valore nominale e giudica la compatibilità
-   1. Induttanza: L = τR = (0,826 ± 0,016) H. L’intervallo di tolleranza del valore nominale è da 0,72 H a 0,88 H: il valore
-      misurato vi cade, con uno scostamento di 3,2 % dal nominale, quindi dati e valore nominale sono compatibili.
-  Alternative, errori e criteri
+ E16 ARG Confronta L = τR con il valore nominale e giudica la compatibilità
+  1. Induttanza: L = τR = (0,826 ± 0,016) H. L’intervallo di tolleranza del valore nominale è da 0,72 H a 0,88 H: il valore
+     misurato vi cade, con uno scostamento di 3,2 % dal nominale, quindi dati e valore nominale sono compatibili.
+ Alternative, errori e criteri
   • Errore trascinato da E15. Il confronto è valutato sul valore di τ trovato dallo studente.
 
 
 
 
                                                                       Pag. 5 di 8
-C ORRETTORE M ATEMATICA E FISICA
+C ORRETTORE
 
 
 
@@ -295,54 +295,54 @@ Esercizio 2 — Quesito: volume di rotazione
  x. Disegna la regione, scrivi e calcola il volume del solido ottenuto e confrontalo con il volume del cilindro di raggio 1 e
  altezza 2 che lo contiene.
 
-  E17 DAT Disegna la regione e il solido di rotazione con assi e scala
-   1. Regione: f è positiva e decrescente, da f (0) = 1 a f (2) = 0,447; la regione sta sotto il grafico, sopra l’asse x, fra x = 0 e
-      x = 2. Il solido è un tronco a sezioni circolari di raggio f ( x ).
-                                           y
-                                       1
+ E17 DAT Disegna la regione e il solido di rotazione con assi e scala
+  1. Regione: f è positiva e decrescente, da f (0) = 1 a f (2) = 0,447; la regione sta sotto il grafico, sopra l’asse x, fra x = 0 e
+     x = 2. Il solido è un tronco a sezioni circolari di raggio f ( x ).
+                                          y
+                                      1
 
 
 
-                                     0,5
+                                    0,5
 
 
 
-                                                                                                                 x
-                                                  0,2       0,4      0,6    0,8     1    1,2   1,4   1,6   1,8       2
+                                                                                                                x
+                                                 0,2       0,4      0,6    0,8     1    1,2   1,4   1,6   1,8       2
 
-                                                 R2
-  E18 ANA Scrive il volume come π                 0    f ( x )2 dx
-                         Z 2                     Z 2
-                                                         dx
-   1. Volume: V = π            f ( x )2 dx = π                .
-                           0                      0    1 + x2
-  Alternative, errori e criteri
+                                                R2
+ E18 ANA Scrive il volume come π                 0    f ( x )2 dx
+                        Z 2                     Z 2
+                                                        dx
+  1. Volume: V = π            f ( x )2 dx = π                .
+                          0                      0    1 + x2
+ Alternative, errori e criteri
   • Errore tipico. Dimentica il quadrato di f nell’integrando.
 
-  E19 SVI Semplifica l’integrando e individua la primitiva arctan x
-                           1
-   1. L’integrando è            , la cui primitiva è arctan x.
-                         1 + x2
-  Alternative, errori e criteri
+ E19 SVI Semplifica l’integrando e individua la primitiva arctan x
+                          1
+  1. L’integrando è            , la cui primitiva è arctan x.
+                        1 + x2
+ Alternative, errori e criteri
   • Errore trascinato da E18. Con integrando errato ma coerente si valuta la primitiva trovata.
 
-  E20 SVI Calcola l’integrale definito e il volume
-                   2
-   1. V = π arctan x 0 = π arctan 2 = 3,48.
-  Alternative, errori e criteri
+ E20 SVI Calcola l’integrale definito e il volume
+                  2
+  1. V = π arctan x 0 = π arctan 2 = 3,48.
+ Alternative, errori e criteri
   • Errore trascinato da E19. Si valutano i passaggi con la primitiva dello studente.
 
-  E21 ARG Confronta il volume con quello del cilindro circoscritto e commenta
-   1. Cilindro circoscritto: Vcil = π · 12 · 2 = 6,28. Rapporto: V/Vcil = 55,4 %; il solido occupa meno del cilindro perché f
-      scende da 1 a 0,447.
-  Alternative, errori e criteri
+ E21 ARG Confronta il volume con quello del cilindro circoscritto e commenta
+  1. Cilindro circoscritto: Vcil = π · 12 · 2 = 6,28. Rapporto: V/Vcil = 55,4 %; il solido occupa meno del cilindro perché f
+     scende da 1 a 0,447.
+ Alternative, errori e criteri
   • Errore trascinato da E20. Il confronto è valutato sul volume ottenuto dallo studente.
 
 
 
 
-                                                                           Pag. 6 di 8
-C ORRETTORE M ATEMATICA E FISICA
+                                                                          Pag. 6 di 8
+C ORRETTORE
 
 
 
@@ -354,45 +354,45 @@ Esercizio 3 — Quesito: f.e.m. indotta
                                                T
  quali istanti si annulla e in quale istante t ≥ 0 è massima in modulo; spiega il verso della corrente indotta per 0 < t < T.
 
-  E22 ANA Scrive la legge di Faraday-Neumann-Lenz per N spire
+ E22 ANA Scrive la legge di Faraday-Neumann-Lenz per N spire
                                                                          dΦ1
-   1. Legge di Faraday-Neumann-Lenz per N spire: ε = − N                     , con Φ1 (t) = B(t) S flusso attraverso una spira (asse
+  1. Legge di Faraday-Neumann-Lenz per N spire: ε = − N                      , con Φ1 (t) = B(t) S flusso attraverso una spira (asse
                                                                           dt
       parallelo al campo).
 
-  E23 SVI Deriva il flusso e scrive la f.e.m. in funzione del tempo
-                                                                          
-                d   t −t/T       1        t                         NSB0 t                NSB0
-   1. Derivata:      e        =      1−       e−t/T , da cui ε(t) =         − 1 e−t/T con      = 0,800 V.
-                dt T             T        T                          T    T                T
-  Alternative, errori e criteri
+ E23 SVI Deriva il flusso e scrive la f.e.m. in funzione del tempo
+                                                                         
+               d   t −t/T       1        t                         NSB0 t                NSB0
+  1. Derivata:      e        =      1−       e−t/T , da cui ε(t) =         − 1 e−t/T con      = 0,800 V.
+               dt T             T        T                          T    T                T
+ Alternative, errori e criteri
   • Errore tipico. Deriva solo t/T o solo l’esponenziale, senza la regola del prodotto.
 
-  E24 SVI Determina l’istante di annullamento e i punti stazionari della f.e.m.
-                                                                                     
-                                                                         NSB0       t
-   1. Zeri: ε(t) = 0 solo per t = T = 0,50 s. Punti stazionari: ε′ (t) =        2 −     e−t/T , nulla per t = 2T = 1,0 s.
-                                                                          T2        T
-  Alternative, errori e criteri
+ E24 SVI Determina l’istante di annullamento e i punti stazionari della f.e.m.
+                                                                                    
+                                                                        NSB0       t
+  1. Zeri: ε(t) = 0 solo per t = T = 0,50 s. Punti stazionari: ε′ (t) =        2 −     e−t/T , nulla per t = 2T = 1,0 s.
+                                                                         T2        T
+ Alternative, errori e criteri
   • Errore trascinato da E23. Con una f.e.m. sbagliata ma coerente si valutano zeri e punti stazionari che ne seguono.
 
-  E25 ANA Individua i candidati al massimo in modulo: estremo iniziale e punto stazionario
-   1. ε è continua per t ≥ 0 e tende a 0 per t → +∞: i candidati al massimo di |ε| sono l’estremo t = 0 e il punto stazionario
-      t = 2T.
-  Alternative, errori e criteri
+ E25 ANA Individua i candidati al massimo in modulo: estremo iniziale e punto stazionario
+  1. ε è continua per t ≥ 0 e tende a 0 per t → +∞: i candidati al massimo di |ε| sono l’estremo t = 0 e il punto stazionario
+     t = 2T.
+ Alternative, errori e criteri
   • Il candidato t = 0 è spesso dimenticato: vale solo se lo studente discute l’estremo dell’intervallo.
 
-  E26 DAT Confronta i valori della f.e.m. nei candidati e indica il massimo in modulo
-                                          NSB0 −2
-   1. Valori: |ε(0)| = 0,800 V e ε(2T ) =     e = 0,108 V, pari a 0,135 volte il primo. Il massimo in modulo si ha a t = 0.
-                                           T
-  Alternative, errori e criteri
+ E26 DAT Confronta i valori della f.e.m. nei candidati e indica il massimo in modulo
+                                         NSB0 −2
+  1. Valori: |ε(0)| = 0,800 V e ε(2T ) =     e = 0,108 V, pari a 0,135 volte il primo. Il massimo in modulo si ha a t = 0.
+                                          T
+ Alternative, errori e criteri
   • Errore trascinato da E25. Il confronto riguarda i candidati individuati dallo studente.
 
-  E27 ARG Spiega con la legge di Lenz il verso della corrente indotta
-   1. Per 0 < t < T il campo cresce e con esso il flusso: per la legge di Lenz la corrente indotta genera un campo opposto a
-      ⃗B, cioè è oraria per un osservatore verso cui ⃗B è diretto. Concorda con ε < 0 rispetto al verso positivo associato a ⃗B.
-  Alternative, errori e criteri
+ E27 ARG Spiega con la legge di Lenz il verso della corrente indotta
+  1. Per 0 < t < T il campo cresce e con esso il flusso: per la legge di Lenz la corrente indotta genera un campo opposto a
+     ⃗B, cioè è oraria per un osservatore verso cui ⃗B è diretto. Concorda con ε < 0 rispetto al verso positivo associato a ⃗B.
+ Alternative, errori e criteri
   • La spiegazione è corretta se lega l’aumento del flusso al campo indotto opposto; il verso orario o antiorario dipende dall’orientamento
     dichiarato.
 
@@ -400,7 +400,7 @@ Esercizio 3 — Quesito: f.e.m. indotta
 
 
                                                                  Pag. 7 di 8
-C ORRETTORE M ATEMATICA E FISICA
+C ORRETTORE
 
 
 
@@ -410,30 +410,30 @@ Esercizio 4 — Quesito: distribuzione binomiale
  correttamente, rappresenta con un istogramma la distribuzione di X e commenta il significato di valore atteso e deviazione
  standard rispetto a questa probabilità.
 
-  E28 ANA Individua la distribuzione binomiale e i parametri n e p
+ E28 ANA Individua la distribuzione binomiale e i parametri n e p
                                                                                                                                        
                                                                                                                                        n
-   1. Eventi indipendenti, due esiti, probabilità costante: X è binomiale con n = 10 e p = 0,70, P( X = k ) =                             p k (1 −
+  1. Eventi indipendenti, due esiti, probabilità costante: X è binomiale con n = 10 e p = 0,70, P( X = k ) =                              p k (1 −
                                                                                                                                        k
       p)n−k .
 
-  E29 SVI Calcola la probabilità di almeno 7 registrazioni corrette
-   1. P( X ≥ 7) = P(7) + P(8) + P(9) + P(10) = 0,650, cioè 65,0 %.
-  Alternative, errori e criteri
+ E29 SVI Calcola la probabilità di almeno 7 registrazioni corrette
+  1. P( X ≥ 7) = P(7) + P(8) + P(9) + P(10) = 0,650, cioè 65,0 %.
+ Alternative, errori e criteri
   • Metodo alternativo valido. Evento complementare: P( X ≥ 7) = 1 − P( X ≤ 6) = 0,650.
   • Errore trascinato da E28. Con parametri errati ma coerenti si accetta il risultato che ne segue.
 
-  E30 DAT Calcola in tabella le probabilità per k = 0, . . . , 10
-   1. Distribuzione per k = 0, . . . , 10.
+ E30 DAT Calcola in tabella le probabilità per k = 0, . . . , 10
+  1. Distribuzione per k = 0, . . . , 10.
 
-         k                 0         1                 2            3         4            5        6            7         8        9       10
-         P( X = k)      0,0000    0,0001            0,0014       0,0090    0,0368       0,1029   0,2001       0,2668    0,2335   0,1211   0,0282
+         k                0          1                 2            3         4            5        6            7         8        9       10
+         P( X = k)     0,0000     0,0001            0,0014       0,0090    0,0368       0,1029   0,2001       0,2668    0,2335   0,1211   0,0282
 
-  Alternative, errori e criteri
+ Alternative, errori e criteri
   • Errore trascinato da E28. Con parametri errati ma coerenti si valutano le probabilità che ne seguono.
 
-  E31 DAT Rappresenta la distribuzione con un istogramma
-   1. Istogramma con una barra di altezza P( X = k) per ogni k; il massimo è in k = 7, con P( X = 7) = 0,267.
+ E31 DAT Rappresenta la distribuzione con un istogramma
+  1. Istogramma con una barra di altezza P( X = k) per ogni k; il massimo è in k = 7, con P( X = 7) = 0,267.
 
 
 
@@ -449,15 +449,15 @@ Esercizio 4 — Quesito: distribuzione binomiale
                                                      0       1     2      3    4        5    6    7       8      9     10
                                                                                         k
 
-  Alternative, errori e criteri
+ Alternative, errori e criteri
   • Errore trascinato da E30. Le barre sono valutate sulle probabilità della tabella dello studente.
 
-  E32 ARG Commenta valore atteso e deviazione standard rispetto all’evento
-                                                              p
-   1. Valore atteso µ = np = 7,0 e deviazione standard σ = np(1 − p) = 1,45. La soglia 7 coincide con il valore atteso, ma
-      la probabilità di raggiungerla o superarla (65,0 %) supera il 50%: la distribuzione è asimmetrica e la barra in k = 7 è la
-      più alta. I risultati si addensano entro uno scarto σ dal valore atteso.
-  Alternative, errori e criteri
+ E32 ARG Commenta valore atteso e deviazione standard rispetto all’evento
+                                                             p
+  1. Valore atteso µ = np = 7,0 e deviazione standard σ = np(1 − p) = 1,45. La soglia 7 coincide con il valore atteso, ma
+     la probabilità di raggiungerla o superarla (65,0 %) supera il 50%: la distribuzione è asimmetrica e la barra in k = 7 è la
+     più alta. I risultati si addensano entro uno scarto σ dal valore atteso.
+ Alternative, errori e criteri
   • Errore trascinato da E31. Il commento è valutato sui valori e sul grafico dello studente.
 
 

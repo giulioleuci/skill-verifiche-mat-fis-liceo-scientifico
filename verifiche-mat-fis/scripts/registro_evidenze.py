@@ -39,14 +39,12 @@ import cartelle
 import regole
 import regole_didattiche
 import tabelle
+from regole_didattiche import GLOBALE
 
-# Evidenze complessive: riga "Intero elaborato" (come progetto.EVIDENZA_GLOBALE, non importabile: import circolare).
-GLOBALE, TRASVERSALE = "Intero elaborato", ("TRASVERSALE", "Competenze trasversali")
-
+TRASVERSALE = ("TRASVERSALE", "Competenze trasversali")
 
 COLS = ["ID evidenza", "Esercizio", "Punto/gruppo", "Indicatore", "Sigla argomento", "Max",
         "Descrizione evidenza", "Nome completo argomento", "Livello", "Note utente", "Minimo"]
-COLS_OLD = [c for c in COLS if c != "Livello"]  # registri precedenti ai livelli: leggibili, da aggiornare
 OPZIONALI = ("Livello", "Minimo")  # colonne assenti nei registri precedenti: leggibili, «Minimo» vale «no»
 SI_NO = ("sì", "no")
 # Ordine delle colonne nel foglio: ID, Descrizione, Esercizio, Indicatore, Sigla argomento e Max adiacenti in quest'ordine;
@@ -80,12 +78,6 @@ def _griglia(rows, griglia):
 
 # Colonne calcolate inserite dopo Max nel foglio (non fanno parte dello schema JSON).
 PCT_COLS = ["% esercizio", "% verifica"]
-N_PCT = len(PCT_COLS)
-
-CARBON = "1C1C1C"
-TEXT = "FFFFFF"
-MUTED = "E0E0E0"
-GRID = "222222"
 
 # Intestazioni attese per tutti i formati supportati in lettura: (has_pct, span, colonne logiche, intestazione).
 # Le percentuali stanno dopo Max; «Descrizione evidenza» occupa `span` celle (4 se unite).
@@ -105,23 +97,18 @@ _HEADERS = [(pct, span, cols, _intestazione(cols, pct, span))
             for pct in (True, False) for span in (4, 1)]
 
 
-def _foglio(header, righe, layout):
-    """Foglio ODS del registro: tema scuro, descrizione unita su 4 celle (layout merged), percentuali dopo Max."""
-    if layout == "merged":
-        larghezze = [12, 15, 15, 15, 15, 12, 12, 16, 8, 8, 8, 20, 20, 8, 8, 18]
-    else:
-        larghezze = [12, 20, 12, 12, 16, 8, 8, 8, 20, 20, 8, 8, 18]
+def _foglio(header, righe):
+    """Foglio ODS del registro: tema scuro, descrizione unita su 4 celle, percentuali dopo Max."""
+    larghezze = [12, 15, 15, 15, 15, 12, 12, 16, 8, 8, 8, 20, 20, 8, 8, 18]
     max_col, desc_col = header.index("Max") + 1, header.index("Descrizione evidenza") + 1
-    span = 4 if layout == "merged" else 1
     centrate = {"ID evidenza", "Esercizio", "Indicatore", "Max", "Livello", "Minimo", *PCT_COLS}
     f = tabelle.Foglio("Registro", [header, *righe], stile="scuro", blocca=(1, 0),
                        larghezze=dict(enumerate(larghezze, 1)),
                        centrate={i for i, h in enumerate(header, 1) if h in centrate},
-                       mono={max_col}, percentuali=set(range(max_col + 1, max_col + 1 + N_PCT)),
+                       mono={max_col}, percentuali=set(range(max_col + 1, max_col + 1 + len(PCT_COLS))),
                        altezze={1: 28})
-    if span > 1:
-        f.unite = {f"{tabelle.colonna(desc_col)}{n}:{tabelle.colonna(desc_col + span - 1)}{n}" for n in range(1, len(righe) + 2)}
-    larghezza = sum(larghezze[desc_col - 1: desc_col + 2]) if layout == "merged" else larghezze[desc_col - 1]
+    f.unite = {f"{tabelle.colonna(desc_col)}{n}:{tabelle.colonna(desc_col + 3)}{n}" for n in range(1, len(righe) + 2)}
+    larghezza = sum(larghezze[desc_col - 1: desc_col + 2])
     for n, riga in enumerate(righe, 2):
         righe_testo = max(1, (len(str(riga[desc_col - 1] or "")) + larghezza - 1) // larghezza)
         f.altezze[n] = min(60, max(18, righe_testo * 12))
@@ -246,9 +233,7 @@ def _source(src, griglia=None):
         return validate(json.load(source), griglia=griglia, nomi=cartelle.nomi_file(src))
 
 
-def _save(rows, dst, previous=None, layout="merged", griglia=None):
-    if layout not in ("merged", "flat"):
-        raise ValueError(f"layout non supportato: {layout}")
+def _save(rows, dst, previous=None, griglia=None):
     dst = Path(dst)
 
     # Totali per esercizio usati per le percentuali indicative.
@@ -257,13 +242,13 @@ def _save(rows, dst, previous=None, layout="merged", griglia=None):
         ex = str(row["Esercizio"])
         exercise_totals[ex] = exercise_totals.get(ex, 0) + row["Max"]
 
-    header = _intestazione(FOGLIO, True, 4 if layout == "merged" else 1)
+    header = _intestazione(FOGLIO, True, 4)
     righe = []
     for row in rows:
         calcolate = {"% esercizio": round(row["Max"] / exercise_totals[str(row["Esercizio"])] * 100),
                      "% verifica": round(row["Max"] / 1000 * 100)}
         righe.append([calcolate[h] if h in calcolate else row[h] if h else None for h in header])
-    libro = tabelle.Libro([_foglio(header, righe, layout)])
+    libro = tabelle.Libro([_foglio(header, righe)])
     fd, temporary = tempfile.mkstemp(prefix=f".{dst.name}.", suffix=".ods", dir=dst.parent)
     os.close(fd)
     try:
@@ -290,7 +275,7 @@ def livelli_problemi(rows, classe):
         f"L{n}={tot[n] / 10:g}% (bersaglio {t}%)" + (" AVVISO scostamento > 2,5 punti" if abs(tot[n] / 10 - t) > 2.5 else "")
         for n, t in zip("123", BERSAGLIO[classe])),
         "accesso: " + ", ".join(f"{n}A={acc[n] / tot[n] * 100 if tot[n] else 0:.0f}% di L{n}" for n in "123")]
-    p = regole_didattiche._p
+    p = regole.problema
     errori = []
     if not 200 <= tot["1"] <= 250:
         errori.append(p("REGOLA-LIV-01", "errore", "registro", f"L1 deve valere 20-25% del totale (ora {tot['1'] / 10:g}%)", "Non cambiare il livello di evidenze già scritte: aggiungi o riscrivi l'evidenza di L1."))
@@ -334,7 +319,7 @@ def verifica_regole(path, rows, classe, didattiche=True):
     return problemi
 
 
-def write(src, dst, classe, layout="merged", griglia=None):
+def write(src, dst, classe, griglia=None):
     """Crea un nuovo registro; una destinazione esistente è sempre rifiutata."""
     if os.path.lexists(dst):
         raise FileExistsError(f"destinazione già esistente: {dst}; usare update per aggiornarla")
@@ -343,10 +328,10 @@ def write(src, dst, classe, layout="merged", griglia=None):
         raise ValueError("il registro del recupero non si genera (REGOLA-REC-04): usa la griglia NR/PR/R")
     rows = _source(src, griglia)
     verifica_regole(dst, rows, classe, didattiche=False)
-    _save(rows, dst, layout=layout, griglia=griglia)
+    _save(rows, dst, griglia=griglia)
 
 
-def update(src, dst, classe, layout="merged", griglia=None, note=None):
+def update(src, dst, classe, griglia=None, note=None):
     """Aggiorna esplicitamente conservando tutte le note per ID evidenza."""
     dst = Path(dst)
     if dst.is_symlink():
@@ -379,7 +364,7 @@ def update(src, dst, classe, layout="merged", griglia=None, note=None):
             _error(number, "Note utente", f"nota in conflitto per ID {target}")
         destinazioni.add(target)
         nuova["Note utente"] = nota
-    _save(rows, dst, previous, layout, griglia)
+    _save(rows, dst, previous, griglia)
 
 
 def check(path, classe, griglia=None):
@@ -404,8 +389,6 @@ def main(argv=None):
         command.add_argument("cartella", help="NN_NOME: legge registri/evidenze_<V>.json, scrive registri/registro_<V>.ods")
         command.add_argument("versione", help="ID versione (A, B, A_ADATTATA...)")
         command.add_argument("--classe", choices=sorted(BERSAGLIO), required=True, help="livello della classe")
-        command.add_argument("--layout", choices=("merged", "flat"), default="merged",
-                             help="formato del foglio (default: merged; flat solo se richiesto)")
     commands.choices["update"].add_argument("--nota", action="append", default=[], metavar="ID=DEST")
     command = commands.add_parser("check", help="valida schema, campi, evidenze, totale e livelli; stampa i riepiloghi per esercizio, indicatore, argomento e livello")
     command.add_argument("cartella", help="NN_NOME: controlla registri/registro_<V>.ods")
@@ -420,12 +403,12 @@ def main(argv=None):
         else:
             src, dst = (cartelle.percorso(args.cartella, r, args.versione, crea=True) for r in ("evidenze", "registro"))
             if args.command == "write":
-                write(src, dst, args.classe, args.layout, args.griglia)
+                write(src, dst, args.classe, args.griglia)
             else:
                 note = dict(x.split("=", 1) for x in args.nota)
                 if len(note) != len(args.nota):
                     raise ValueError("--nota: destinazione duplicata")
-                update(src, dst, args.classe, args.layout, args.griglia, note)
+                update(src, dst, args.classe, args.griglia, note)
     except (ValueError, OSError, KeyError) as error:
         print(f"Errore: {error}", file=sys.stderr)
         return 1

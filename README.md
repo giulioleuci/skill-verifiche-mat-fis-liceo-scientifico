@@ -115,7 +115,7 @@ Per preparare i file da caricare nelle chat web, esegui `python3 crea-distributi
 ## Struttura del repository
 
 ```
-README.md  AGENTS.md  CLAUDE.md   panoramica, regole per gli agenti (stesso contenuto in AGENTS.md e CLAUDE.md)
+README.md  AGENTS.md  CLAUDE.md   panoramica, regole per gli agenti (CLAUDE.md è un collegamento ad AGENTS.md)
 docs/                             documentazione di dettaglio
 installa-verifiche-mat-fis.sh     installatore
 crea-distribution.py              genera distribution/ (file per le chat web di Claude, ChatGPT, Gemini; in .gitignore)
@@ -154,13 +154,7 @@ python3 esempi/genera_esempi.py
 ## Verifiche automatiche
 
 ```bash
-python3 verifiche-mat-fis/scripts/test_progetto.py
-python3 verifiche-mat-fis/scripts/test_livelli.py
-python3 verifiche-mat-fis/scripts/test_quiz.py
-python3 verifiche-mat-fis/scripts/test_correzione.py
-python3 verifiche-mat-fis/scripts/test_statistiche.py
-python3 verifiche-mat-fis/scripts/test_registro_online.py
-python3 verifiche-mat-fis/scripts/test_calcoli.py
+ls verifiche-mat-fis/scripts/test_*.py | xargs -n1 -P4 python3    # in parallelo; exit 123 se un test fallisce
 ```
 
 ## Manutenzione della documentazione

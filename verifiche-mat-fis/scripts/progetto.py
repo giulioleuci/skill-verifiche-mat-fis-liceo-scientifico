@@ -19,19 +19,14 @@ import difflib
 from collections import defaultdict
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import sys
-import tempfile
 from zipfile import BadZipFile
 
 
 import cartelle
-from registro_evidenze import BERSAGLIO, check, read
-
-
-EVIDENZA_GLOBALE = "Intero elaborato"
+from registro_evidenze import BERSAGLIO, GLOBALE, check, read
 
 
 def leggi_json(path):
@@ -40,17 +35,7 @@ def leggi_json(path):
 
 
 def scrivi(path, data):
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent,
-                                         prefix='.progetto-', suffix='.json', delete=False) as output:
-            temporary = Path(output.name)
-            json.dump(data, output, ensure_ascii=False, indent=2)
-            output.write('\n')
-        os.replace(temporary, path)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+    cartelle.scrivi_atomico(path, json.dumps(data, ensure_ascii=False, indent=2) + '\n')
 
 
 def carica(cartella):
@@ -491,7 +476,7 @@ def copertura(path, name, data=None, righe=None):
             if not isinstance(evidence, str) or evidence not in rows:
                 issues.append(f"punto {request['id']}: evidenza sconosciuta {evidence}")
                 continue
-            if str(rows[evidence]['Esercizio']) == EVIDENZA_GLOBALE:
+            if str(rows[evidence]['Esercizio']) == GLOBALE:
                 issues.append(f"punto {request['id']}: evidenza complessiva non associabile a un punto specifica {evidence}")
                 continue
             linked.add(evidence)
@@ -502,9 +487,9 @@ def copertura(path, name, data=None, righe=None):
                 issues.append(f"punto {request['id']}: punto diverso per {evidence}")
     for evidence in rows:
         row = rows[evidence]
-        is_global = str(row['Esercizio']) == EVIDENZA_GLOBALE
-        if is_global and row['Punto/gruppo'] != EVIDENZA_GLOBALE:
-            issues.append(f'evidenza {evidence}: punto/gruppo deve essere {EVIDENZA_GLOBALE}')
+        is_global = str(row['Esercizio']) == GLOBALE
+        if is_global and row['Punto/gruppo'] != GLOBALE:
+            issues.append(f'evidenza {evidence}: punto/gruppo deve essere {GLOBALE}')
         if not is_global and evidence not in linked:
             issues.append(f'evidenza {evidence}: priva di punto corrispondente')
         links = coverage.get(evidence, [])

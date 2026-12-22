@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lint del glossario (references/glossario.md): segnala nei documenti i sinonimi vietati. Exit 1 se ce ne sono.
 
-Uso: glossario.py [FILE...]   (default: SKILL.md, references/, docs/, README.md, CLAUDE.md, AGENTS.md ed esempi/README.md)
+Uso: glossario.py [FILE...]   (default: SKILL.md, references/, docs/, README.md, AGENTS.md ed esempi/README.md)
 """
 import re
 import sys
@@ -38,7 +38,7 @@ def controlla(path):
 def file_predefiniti():
     skill = RADICE / "verifiche-mat-fis"
     return [skill / "SKILL.md", *sorted((skill / "references").rglob("*.md")), *sorted((RADICE / "docs").glob("*.md")),
-            RADICE / "README.md", RADICE / "CLAUDE.md", RADICE / "AGENTS.md", RADICE / "esempi/README.md"]
+            RADICE / "README.md", RADICE / "AGENTS.md", RADICE / "esempi/README.md"]
 
 
 if __name__ == "__main__":

@@ -36,12 +36,11 @@ def progetto(*a, **k):
     return script("progetto.py", *a, **k)
 
 
-def nuova(nome):
-    """Crea la cartella NN_NOME successiva con lo schema della skill e ne ritorna il percorso."""
-    for vecchia in RADICE.glob(f"[0-9][0-9]_{nome}"):  # rigenera una sola cartella senza spostare la numerazione
-        shutil.rmtree(vecchia)
-    r = script("cartelle.py", "nuova", nome, "--tipo", "prova", "--radice", RADICE)
-    return Path(r.stdout.strip().splitlines()[-1])
+def nuova(sorg):
+    """Crea la cartella con lo schema della skill e ne ritorna il percorso."""
+    shutil.rmtree(RADICE / sorg, ignore_errors=True)
+    r = script("cartelle.py", "nuova", sorg.split("_", 1)[1], "--tipo", "prova", "--radice", RADICE)
+    return Path(r.stdout.strip().splitlines()[-1]).rename(RADICE / sorg)  # una sola cartella rigenerata tiene il suo numero
 
 
 def copia(sorgente, destinazione):
@@ -111,63 +110,45 @@ def chiudi(c):
     script("cartelle.py", "verifica", c)
 
 
-def es01(sorg="01_CINEMATICA_2D"):
-    """Fisica, terza: cinematica bidimensionale (moto parabolico, moto circolare uniforme, composizione di velocità)."""
-    c = nuova("CINEMATICA_2D")
-    brief(c, livello_classe="medio", anno_classe=3, durata_minuti=100,
-          programma_svolto="Vettori, cinematica unidimensionale, moto parabolico e moti circolari",
-          argomenti="moto_parabolico, moti_circolari, vettori_cinematica_1d",
-          struttura="Tre esercizi: un problema in 4 punti, uno in 3 punti, uno in 2 punti", griglia="competenze", prove_adattate="no")
-    copia(SORGENTI / sorg / "calcoli/verifica_calcoli_A.py", c / "calcoli/verifica_calcoli_A.py")
-    script("calcoli.py", "esegui", c, "verifica_calcoli_A.py")
-    scaletta_e_prova(c, sorg, 100, "Approvata dal docente (esempio)",
-                     (SORGENTI / sorg / "corpo_prova_A.tex").read_text(encoding="utf-8"),
-                     (SORGENTI / sorg / "supporti_A.tex").read_text(encoding="utf-8"))
-    registro_approvato(c, sorg, "medio", "Approvato dal docente (esempio)")
-    correttore(c, sorg, "medio")
-    chiudi(c)
-
-
-def es02(sorg="02_ESAME_MISTA_MAT"):
-    """Prova mista di quinta (griglia d'esame ANA/SVI/DAT/ARG): un problema e tre quesiti in 120 minuti."""
-    c = nuova("ESAME_MISTA_MAT")
-    src = SORGENTI / sorg
-    brief(c, livello_classe="alto", anno_classe=5, durata_minuti=120,
-          programma_svolto="Equazioni differenziali, studio di funzione, volumi dei solidi, induzione elettromagnetica, circuiti RL, distribuzioni di probabilità",
-          argomenti="eq_diff, studio_funzione, autoinduzione_energia, lab5_analisi_dati, volumi_solidi, induzione_elettromagnetica, distribuzioni_notevoli",
-          struttura="Un problema in 4 punti e tre quesiti, senza scelte", griglia="esame_mista", prove_adattate="no")
+def esempio(sorg, durata, classe, griglia="competenze", opzioni=(), **valori):
+    """Un esempio completo; `supporti_A.tex` e `preambolo_A.tex` si usano se esistono fra i sorgenti."""
+    c, src = nuova(sorg), SORGENTI / sorg
+    leggi = lambda nome: (src / nome).read_text(encoding="utf-8") if (src / nome).is_file() else ""
+    brief(c, livello_classe=classe, durata_minuti=durata, griglia=griglia, prove_adattate="no", **valori)
     copia(src / "calcoli/verifica_calcoli_A.py", c / "calcoli/verifica_calcoli_A.py")
     script("calcoli.py", "esegui", c, "verifica_calcoli_A.py")
-    scaletta_e_prova(c, sorg, 120, "Approvata dal docente (esempio)", (src / "corpo_prova_A.tex").read_text(encoding="utf-8"),
-                     preambolo=(src / "preambolo_A.tex").read_text(encoding="utf-8"), griglia="esame_mista")
-    registro_approvato(c, sorg, "alto", "Approvato dal docente (esempio)", "--griglia", "mista")
-    correttore(c, sorg, "alto")
+    scaletta_e_prova(c, sorg, durata, "Approvata dal docente (esempio)", leggi("corpo_prova_A.tex"),
+                     leggi("supporti_A.tex"), leggi("preambolo_A.tex"), griglia)
+    registro_approvato(c, sorg, classe, "Approvato dal docente (esempio)", *opzioni)
+    correttore(c, sorg, classe)
     chiudi(c)
 
 
-def es03(sorg="03_LABORATORIO_PENDOLO"):
-    """Laboratorio di prima: pendolo semplice, relazione su dati misurati (griglia DOC/ANL/RAP/ARG/COM)."""
-    c = nuova("LABORATORIO_PENDOLO")
-    src = SORGENTI / sorg
-    brief(c, livello_classe="medio", anno_classe=1, durata_minuti=100,
-          programma_svolto="Misure ripetute, semidispersione, misure indirette e propagazione, tabelle e grafici con barre di errore, compatibilità",
-          argomenti="lab1_pendolo_g, lab1_misure_ripetute, lab1_misure_indirette, lab1_tabelle_grafici, lab1_compatibilita",
-          struttura="Due esercizi di laboratorio: misure ripetute di T10 e retta T^2-L", griglia="laboratorio", prove_adattate="no")
-    copia(src / "calcoli/verifica_calcoli_A.py", c / "calcoli/verifica_calcoli_A.py")
-    script("calcoli.py", "esegui", c, "verifica_calcoli_A.py")
-    scaletta_e_prova(c, sorg, 100, "Approvata dal docente (esempio)", (src / "corpo_prova_A.tex").read_text(encoding="utf-8"),
-                     (src / "supporti_A.tex").read_text(encoding="utf-8"), griglia="laboratorio")
-    registro_approvato(c, sorg, "medio", "Approvato dal docente (esempio)", "--griglia", "laboratorio")
-    correttore(c, sorg, "medio")
-    chiudi(c)
+ESEMPI = {
+    "01": lambda: esempio(  # fisica, terza: moto parabolico, moto circolare uniforme, composizione di velocità
+        "01_CINEMATICA_2D", 100, "medio", anno_classe=3,
+        programma_svolto="Vettori, cinematica unidimensionale, moto parabolico e moti circolari",
+        argomenti="moto_parabolico, moti_circolari, vettori_cinematica_1d",
+        struttura="Tre esercizi: un problema in 4 punti, uno in 3 punti, uno in 2 punti"),
+    "02": lambda: esempio(  # prova mista di quinta (griglia d'esame ANA/SVI/DAT/ARG): un problema e tre quesiti in 120 minuti
+        "02_ESAME_MISTA_MAT", 120, "alto", "esame_mista", ("--griglia", "mista"), anno_classe=5,
+        programma_svolto="Equazioni differenziali, studio di funzione, volumi dei solidi, induzione elettromagnetica, circuiti RL, distribuzioni di probabilità",
+        argomenti="eq_diff, studio_funzione, autoinduzione_energia, lab5_analisi_dati, volumi_solidi, induzione_elettromagnetica, distribuzioni_notevoli",
+        struttura="Un problema in 4 punti e tre quesiti, senza scelte"),
+    "03": lambda: esempio(  # laboratorio di prima: pendolo semplice, relazione su dati misurati (griglia DOC/ANL/RAP/ARG/COM)
+        "03_LABORATORIO_PENDOLO", 100, "medio", "laboratorio", ("--griglia", "laboratorio"), anno_classe=1,
+        programma_svolto="Misure ripetute, semidispersione, misure indirette e propagazione, tabelle e grafici con barre di errore, compatibilità",
+        argomenti="lab1_pendolo_g, lab1_misure_ripetute, lab1_misure_indirette, lab1_tabelle_grafici, lab1_compatibilita",
+        struttura="Due esercizi di laboratorio: misure ripetute di T10 e retta T^2-L"),
+}
 
 
 if __name__ == "__main__":
-    scelti = sys.argv[1:] or ["01", "02", "03"]
+    scelti = sys.argv[1:] or list(ESEMPI)
     if not sys.argv[1:]:
         shutil.rmtree(RADICE, ignore_errors=True)
     RADICE.mkdir(exist_ok=True)
-    for numero, funzione in (("01", es01), ("02", es02), ("03", es03)):
+    for numero, funzione in ESEMPI.items():
         if numero in scelti:
             funzione()
             print(numero, "ok")

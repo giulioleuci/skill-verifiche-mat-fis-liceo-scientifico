@@ -9,12 +9,12 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | `nuova-verifica` | generatore.md#1-contesto-e-parametri, criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti, supporti_prova.md, generatore.md#3-generazione, latex.md#compilazione | 5149 |
 | `versioni` | generatore.md#5-versioni-parallele, adattate.md#prove-adattate | 1495 |
 | `recupero` | generatore.md#6-recupero | 423 |
-| `prepara-registro` | registro_evidenze.md, registro_ods.md | 4807 |
-| `genera-correttore` | correttore.md, soluzione.md | 1896 |
+| `prepara-registro` | registro_evidenze.md, registro_ods.md | 4797 |
+| `genera-correttore` | correttore.md, soluzione.md | 1927 |
 | `rivedi-prova` | generatore.md#4-revisioni | 152 |
 | `preferenze` | progetto.md#preferenze | 311 |
-| `stato`, `confronta`, `copertura` | progetto.md | 3364 |
-| `verifica-calcoli`, `risultati-correttore` | calcoli.md | 1563 |
+| `stato`, `confronta`, `copertura` | progetto.md | 3360 |
+| `verifica-calcoli`, `risultati-correttore` | calcoli.md | 1569 |
 | `cartelle` | cartelle.md#1-regola | 818 |
 | `quiz-domande` | quiz_domande.md#1-intervista | 472 |
 | `quiz` | quiz.md#1-domande | 321 |
@@ -35,7 +35,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 |---|---|
 | adattate.md | 843 |
 | analisi_registro.md | 1657 |
-| calcoli.md | 1563 |
+| calcoli.md | 1569 |
 | cartelle.md | 3798 |
 | correttore.md | 1225 |
 | criteri_disciplinari.md | 3155 |
@@ -47,15 +47,15 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | glossario.md | 623 |
 | griglia_valutazione.md | 3513 |
 | latex.md | 1278 |
-| progetto.md | 3364 |
+| progetto.md | 3360 |
 | quiz.md | 2184 |
 | quiz_domande.md | 1850 |
 | quiz_esiti.md | 864 |
 | quiz_scansioni.md | 1099 |
 | registro_evidenze.md | 3425 |
-| registro_ods.md | 1382 |
+| registro_ods.md | 1372 |
 | regole.md | 5270 |
 | rette_parametriche.md | 689 |
-| soluzione.md | 671 |
+| soluzione.md | 702 |
 | statistiche.md | 1424 |
 | supporti_prova.md | 2206 |

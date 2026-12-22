@@ -181,18 +181,14 @@
   \begin{itemize}[itemsep=1pt,topsep=1pt]#1\end{itemize}}}
 
 % ---------- intestazione e piè di pagina ----------
-\newcommand{\materia}{}
-\newcommand{\classe}{}
 \newcommand{\argomenti}{}
 \pagestyle{fancy}\fancyhf{}
 \renewcommand{\headrulewidth}{0.3pt}
-\lhead{\small\textsc{Correttore\ \materia}}
+\lhead{\small\textsc{Correttore}}
 \rhead{}
 \cfoot{\small Pag.\ \thepage\ di \pageref{LastPage}}
 
 
-\renewcommand{\materia}{Matematica e fisica}
-\renewcommand{\classe}{Classe quinta, prova mista, livello alto}
 % RISULTATI-INIZIO (generato da calcoli.py applica: non modificare)
 \makeatletter
 \newcommand{\ris}[1]{\ifcsname ris@#1\endcsname\csname ris@#1\endcsname\else\PackageError{calcoli}{Risultato mancante: #1}{Esegui calcoli.py esegui}\fi}
@@ -260,8 +256,8 @@ $y=\ln(1-i/I_\infty)$ & \num{-0.240} & \num{-0.473} & \num{-0.707} & \num{-0.908
 % RISULTATI-FINE
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Correttore\ \materia}\\[3pt]
-\classe
+{\LARGE\bfseries Correttore}\\[3pt]
+Prova mista
 \end{center}
 \renewcommand{\nomeDAT}{Interpretare, rappresentare, elaborare i dati}
 \renewcommand{\nomeSVI}{Sviluppare il processo risolutivo}

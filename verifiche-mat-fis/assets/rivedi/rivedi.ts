@@ -160,7 +160,7 @@ $<HTMLInputElement>("nome").addEventListener("change", render);
   const dub = (f: Foglio) => f.codice ? Math.min(2, ...f.domande.filter(dubbio).map(d => d.conf)) : -1; // prima i fogli senza codice, poi i piu' dubbi
   ordine = dati.fogli.slice().sort((a, b) => dub(a) - dub(b));
   const nonLetti = dati.errori.filter(e => !e.id).length; // file senza foglio risposte riconosciuto (gli altri errori si sistemano qui)
-  if (nonLetti) $("avviso").textContent = `${nonLetti} file non letti: vedi il foglio Anomalie di risposte_scansioni.xlsx`;
+  if (nonLetti) $("avviso").textContent = `${nonLetti} file non letti: vedi il foglio Anomalie di risposte_scansioni.ods`;
   if (!ordine.length) { $("righe").replaceChildren(h("p", "vuoto", "Nessun foglio letto.")); return; }
   apri(0);
 })();

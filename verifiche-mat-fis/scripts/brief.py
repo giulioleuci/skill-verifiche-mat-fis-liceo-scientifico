@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Brief della prova: decisioni e default da references/brief.json, valori in controlli/brief.ods.
 
-Uso: brief.py nuova NN_NOME                      crea controlli/brief.ods (una riga per parametro, Valore vuoto)
-     brief.py imposta NN_NOME id=valore ...      scrive i valori scelti dal docente (validati)
-     brief.py verifica NN_NOME                   JSON delle decisioni pendenti; exit 3 se ce ne sono
-     brief.py genera                             stampa la tabella decisione/default/quando chiedere (da brief.json, non versionata)
+Uso: progetto.py brief nuova NN_NOME                      crea controlli/brief.ods (una riga per parametro, Valore vuoto)
+     progetto.py brief imposta NN_NOME id=valore ...      scrive i valori scelti dal docente (validati)
+     progetto.py brief verifica NN_NOME                   JSON delle decisioni pendenti; exit 3 se ce ne sono
+     brief.py genera                                      stampa la tabella decisione/default/quando chiedere (da brief.json, non versionata)
 Nessuno script chiede nulla in modo interattivo: le domande le fa l'agente, tutte insieme, dall'uscita di `verifica`.
 """
 import json
@@ -89,19 +89,6 @@ def tabella():
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    try:
-        if cmd == "genera":
-            print(tabella())
-        elif cmd == "nuova" and len(sys.argv) == 3:
-            print(nuova(sys.argv[2]))
-        elif cmd == "imposta" and len(sys.argv) > 3:
-            print(json.dumps(imposta(sys.argv[2], dict(a.split("=", 1) for a in sys.argv[3:])), ensure_ascii=False, indent=2))
-        elif cmd == "verifica" and len(sys.argv) == 3:
-            r = verifica(sys.argv[2])
-            print(json.dumps(r, ensure_ascii=False, indent=2))
-            sys.exit(PENDENTE if r["pendenti"] else 0)
-        else:
-            sys.exit(__doc__)
-    except (ValueError, OSError) as e:
-        sys.exit(f"Errore: {e}")
+    if sys.argv[1:] != ["genera"]:
+        sys.exit(__doc__)
+    print(tabella())

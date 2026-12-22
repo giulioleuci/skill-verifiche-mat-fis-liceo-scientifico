@@ -169,7 +169,7 @@ $("nome").addEventListener("change", render);
     ordine = dati.fogli.slice().sort((a, b) => dub(a) - dub(b));
     const nonLetti = dati.errori.filter(e => !e.id).length; // file senza foglio risposte riconosciuto (gli altri errori si sistemano qui)
     if (nonLetti)
-        $("avviso").textContent = `${nonLetti} file non letti: vedi il foglio Anomalie di risposte_scansioni.xlsx`;
+        $("avviso").textContent = `${nonLetti} file non letti: vedi il foglio Anomalie di risposte_scansioni.ods`;
     if (!ordine.length) {
         $("righe").replaceChildren(h("p", "vuoto", "Nessun foglio letto."));
         return;

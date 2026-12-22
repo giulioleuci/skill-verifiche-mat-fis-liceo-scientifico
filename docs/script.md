@@ -38,7 +38,7 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 | `stato NN_NOME` | Stato di scaletta e registro per versione. |
 | `approva NN_NOME ID scaletta\|registro (--conferma TESTO \| --delega TESTO) [--classe medio]` | Valida prima di salvare in `approvazioni.json`, con data ed esito. Serve la conferma del docente o la sua delega per quell'approvazione. Chiedi il livello mancante. |
 | `brief nuova\|imposta\|verifica NN_NOME [id=valore …]` | Brief della prova in `controlli/brief.ods` ([brief.py](#briefpy)). `verifica` stampa le decisioni pendenti in JSON ed esce con 3 se ce ne sono. |
-| `scaletta verifica\|scheletro NN_NOME V` | `verifica`: errori e avvisi della scaletta (exit 1 se ci sono errori). `scheletro`: evidenze candidate in `controlli/scheletro_<V>.json` (anche `scaletta.py`). |
+| `scaletta verifica\|scheletro NN_NOME V` | `verifica`: errori e avvisi della scaletta (exit 1 se ci sono errori). `scheletro`: evidenze candidate in `controlli/scheletro_<V>.json`. |
 | `tempi NN_NOME V` | Stima e margine dalla scaletta, margine minimo per classe, fattore di tempo delle versioni ridotte o adattate, coerenza peso/tempo (JSON, exit 1 con errori). `versione` accetta `--fattore-tempo` e `--tempo-osservato`. |
 | `traccia NN_NOME V [--tipografia MOTIVO]` | Registra la traccia e le figure dalla scaletta approvata. Documenta solo refusi a parità di revisione. |
 | `preferenze NN_NOME mostra`, `riprendi CAMPI --da NN_ORIGINE`, `ripristina CAMPI` | Confronta le sole scelte selezionate. Scrivi solo con `--applica`. |
@@ -57,6 +57,8 @@ Versioni, stati, approvazioni, confronto e copertura ([progetto.md](../verifiche
 | `importa DOCX` | Riscrive la sezione «Programma» di ogni scheda: tutti i contenuti e le abilità per titolo di unità (senza codici), «minimo» le voci con asterisco; il laboratorio di fisica sta nelle schede `laboratorio_classe<N>.md`. La colonna Minimo degli argomenti non cambia. Bozza da rivedere con il docente. |
 
 ### `brief.py`
+
+I primi tre si lanciano con `progetto.py brief …`; `genera` con `brief.py genera`.
 
 | Sottocomando | Effetto |
 |---|---|
@@ -81,11 +83,11 @@ Generazione, formattazione scura (`#1C1C1C`), validazione e aggiornamento del re
 
 | Sottocomando | Effetto |
 |---|---|
-| `write NN_NOME V --classe basso\|medio\|alto [--layout merged\|flat] [--griglia matematica\|fisica\|mista]` | Crea `registri/registro_<V>.ods` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti.  |
+| `write NN_NOME V --classe basso\|medio\|alto [--griglia matematica\|fisica\|mista]` | Crea `registri/registro_<V>.ods` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti.  |
 | `check NN_NOME V --classe …` | Valida schema, campi, totale 1000, 1–50 evidenze, livelli, quote e regole didattiche (errori e avvisi in JSON, exit 1 con errori); stampa i riepiloghi per esercizio, indicatore, sigla e livello. |
 | `update NN_NOME V --classe … [--nota E05=E07]` | Se cambia una riga annotata, mostra le azioni e chiede la destinazione. Mantiene il file finché il docente decide. |
 
-Trova i [campi ODS](../verifiche-mat-fis/references/registro_ods.md#1-registro-ods-prima-del-latex) per intestazione, in entrambi i layout. Usa sigle canoniche o locali confermate.
+Trova i [campi ODS](../verifiche-mat-fis/references/registro_ods.md#1-registro-ods-prima-del-latex) per intestazione, anche nei vecchi registri senza celle unite. Usa sigle canoniche o locali confermate.
 
 ### `correttore.py`
 
@@ -134,7 +136,7 @@ python3 scripts/rette.py correttore NN_NOME V [--svolgimento]
 | `calc_risultati.py` | Classe `Risultati`: `num` (cifre significative), `incertezza`, `expr` (sympy → LaTeX), `tex` (codice grezzo, per i grafici). Scrive `calcoli/risultati[_<V>].json`. |
 | `calc_mat.py` | Equazioni, sistemi, disequazioni, domini, tabelle dei segni, derivate, integrali, limiti, asintoti, `studio_funzione`, equazioni differenziali, metodi numerici, geometria analitica, statistica e probabilità, algebra, solidi, trigonometria, complessi, `tikz_funzione`. |
 | `calc_fis.py` | `COSTANTI` (fonte unica), unità e dimensioni, formule letterali, plausibilità, modelli per le classi 1–5 (cinematica, dinamica, urti, rotazioni, fluidi, termodinamica, ottica, onde, elettromagnetismo, relatività, quantistica, nucleare). |
-| `calc_lab.py` | `misura`, `propaga` (formula e Monte Carlo con seme fisso), `compatibilita`, `regressione` pesata, `linearizza`, esperimenti modellati (`pendolo`, `boyle`, `zero_assoluto`, `calore_lavoro`, `balmer`, `e_su_m`, `carica_elementare`, `conservazione_qdm`), `tikz_dati`, `tikz_istogramma`. |
+| `calc_lab.py` | `misura`, `propaga` (formula e Monte Carlo con seme fisso), `compatibilita`, `regressione` pesata, `regressione_xy` (incertezza anche su x), `linearizza`, esperimenti modellati (`pendolo`, `boyle`, `zero_assoluto`, `calore_lavoro`, `balmer`, `e_su_m`, `carica_elementare`, `conservazione_qdm`), `tikz_dati`, `tikz_istogramma`. |
 | `calc_varianti.py` | `cerca_dati`, `onere`, `confronta_onere`, `errori_tipici`, `domanda` (risposta e distrattori da formula e dati). |
 
 Regole: ogni risultato si verifica per due vie diverse; nessun numero del correttore copiato a mano; i dati delle versioni restano da approvare dal docente.
@@ -175,7 +177,7 @@ Modulo (non da terminale): geometria del foglio risposte, TikZ del foglio e lett
 
 ### `conversione_voto.py`
 
-`correzione.py` mantiene compatibili gli import precedenti. Solo conversione deterministica del totale su 1000 in voto in decimi, usata da `quiz.py`, `importa.py` e `statistiche.py`. Vedi [valutazione.md §6](valutazione.md#6-dal-totale-al-voto).
+Solo conversione deterministica del totale su 1000 in voto in decimi, usata da `quiz.py`, `importa.py` e `statistiche.py`. Vedi [valutazione.md §6](valutazione.md#6-dal-totale-al-voto).
 
 ### `fascicolo.py`
 

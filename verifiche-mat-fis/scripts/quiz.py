@@ -546,7 +546,7 @@ def correggi(chiavi, risposte, dest, stat=None, revisione_confermata=False):
 
 def righe_a_mano(dest, L):
     """Righe di risposte_scansioni.ods aggiunte dal docente (ID senza scansione): ogni riscrittura le conserva."""
-    x = cartelle.leggibile(dest / "risposte_scansioni.ods")
+    x = tabelle.leggibile(dest / "risposte_scansioni.ods")
     ids = {f["id"] for f in L["fogli"]}
     return [r for r in tabelle.apri(x).attivo.righe[1:] if r and s(r[0]) and s(r[0]) not in ids] if x.exists() else []
 
@@ -555,7 +555,7 @@ def scrivi_letture(dest, L):
     """letture.json e' la fonte; risposte_scansioni.ods (risposte + Anomalie ancora da rivedere) ne e' derivato.
     Entrambi via file temporaneo: un Ctrl+C durante il salvataggio non tronca la revisione."""
     a_mano = righe_a_mano(dest, L)
-    statistiche.scrivi_atomico(dest / "letture" / "letture.json", json.dumps(L, ensure_ascii=False))
+    cartelle.scrivi_atomico(dest / "letture" / "letture.json", json.dumps(L, ensure_ascii=False))
     wb = tabelle.Libro()
     ws, wa = wb.crea("Risposte", stile="intestazione"), wb.crea("Anomalie", stile="intestazione")
     ws.append(["ID", "Nome", "Codice"] + list(range(1, L["nq"] + 1)))

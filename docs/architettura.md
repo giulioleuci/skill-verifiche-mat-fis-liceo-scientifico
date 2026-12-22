@@ -71,7 +71,7 @@ Gli script prendono sempre la cartella `NN_NOME` (e l'ID versione) e ricavano i 
 | Quiz | `quiz.py`, `omr.py`, `domande_foglio.py`, `banca.py` |
 | Correzione e statistiche | `conversione_voto.py`, `fascicolo.py`, `importa.py`, `statistiche.py`, `grafici.py` |
 | Registro online | `registro_online.py` |
-| Test | `test_progetto.py`, `test_livelli.py`, `test_quiz.py`, `test_correzione.py`, `test_statistiche.py`, `test_registro_online.py`, `test_calcoli.py` |
+| Test | `test_*.py` |
 
 ## 5. Template (`assets/`)
 
