@@ -55,7 +55,7 @@ Con una tabella argomenti × alunni già pronta (simboli ✓ ✗ ◐…, senza n
 2. **▶ Tu** Scegli una o più prove. **⚙ Skill** Prepara `controlli/gruppi_recupero.ods` con i loro argomenti (`recupero.py nuovo NN_NOME NN_PROVA1,NN_PROVA2`).
 3. **▶ Tu** Metti «x» sugli argomenti che ogni codice (`S01`…) deve recuperare e salvi.
 4. **⚙ Skill** `recupero.py gruppi NN_NOME`: una versione `REC1_<ARGOMENTI>` per ogni insieme di argomenti, con durata proposta. **▶ Tu** confermi.
-5. **⚙ Skill** Isola i passaggi osservabili, scrive la scaletta (una `\linearecupero` per argomento, esiti NR/PR/R). **▶ Tu** approvi; **⚙ Skill** genera e compila `prove/prova_REC<n>_<ARGOMENTI>.*` con titolo, argomenti nel sottotitolo e `\grigliarecupero`.
+5. **⚙ Skill** Isola i passaggi osservabili, scrive la scaletta (una `\linearecupero` per argomento, esiti NR/PR/R). **▶ Tu** approvi; **⚙ Skill** genera e compila `prove/prova_REC<n>_<ARGOMENTI>.*` con titolo e argomenti in `\grigliarecupero`.
 
 Per un recupero diverso per ogni alunno insufficiente vedi il [flusso G](#g-registro-online-e-recuperi-personalizzati).
 

@@ -35,6 +35,12 @@ def scrivi_tabella(f, sigle):
     return str(f)
 
 
+def recupero_tex(modello, righe):
+    """Il modello con titolo e griglia di un recupero."""
+    inizio, fine = modello.replace("\\begin{document}\n", "\\begin{document}\n\\titolorecupero\n", 1).rsplit("\\grigliacompetenze", 1)
+    return inizio + "\\grigliarecupero{" + "".join(righe) + "}" + fine
+
+
 with tempfile.TemporaryDirectory() as t:
     # prove di origine: scaletta, registro con una sigla non più nelle schede, quiz; un recupero già fatto non si propone
     reg = lambda righe: tabelle.Libro([tabelle.Foglio("Registro", [["ID evidenza", "Sigla argomento", "Nome completo argomento"], *righe])])
@@ -147,24 +153,24 @@ with tempfile.TemporaryDirectory() as t:
     for testo, atteso in (("Alunno\tRetta\nRossi Fittizio\t✗\n", "mai nomi"), ("Retta\tCirconferenza\n✗\t\n", "cella 2"), ("Parabola\n✗\n", "scrivi la sigla"), ("✗\n✓\n", "prima riga")):
         r = da_testo(d, testo)
         assert r.returncode and atteso in r.stderr and "Fittizio" not in r.stderr + r.stdout and not (d / "controlli/gruppi_recupero.ods").exists(), r
-    # titolo: argomenti della scaletta col nome esteso, controllati prima di ogni compilazione
+    # titolo, e in griglia gli argomenti della scaletta col nome esteso: controllati prima di ogni compilazione
     v = f"REC2_GON_FORMULE_{EQ.upper()}"
     progetto.versione(c, v, 60, "Palatino", metadati={"finalita": "recupero"})
     scaletta_rec(c, v, 60, [riga("1", "Calcola $\\cos 2x$.", "gon_formule"), riga("2", "Data la funzione $f$.", "gon_grafici").replace("| 1 | 5 | — |", "| — | — | — |"), riga("2a", "Risolvi l'equazione.", EQ)])
     modello = (Path(recupero.__file__).parents[1] / "assets/modello_verifica.tex").read_text(encoding="utf-8")
     tex = cartelle.percorso(c, "prova", v)
-    tex.write_text(modello, encoding="utf-8")
-    errori = prova_lint.lint(c, v)[1]
-    assert [x["regola"] for x in errori] == ["REGOLA-REC-05"], errori
-    titolo = "\\titolorecupero{Formule goniometriche\\\\ Equazioni e disequazioni goniometriche}"
-    assert titolo in errori[0]["correzione"], errori
-    tex.write_text(modello.replace("\\begin{document}\n", "\\begin{document}\n" + titolo + "\n", 1), encoding="utf-8")
+    righe = ["\\linearecupero{Formule goniometriche}", "\\linearecupero{Equazioni e disequazioni goniometriche}"]
+    for sbagliato in (modello, recupero_tex(modello, righe[:1]), recupero_tex(modello, righe + ["\\linearecupero{Altro}"]), recupero_tex(modello, righe).replace("{document}\n\\titolorecupero", "{document}")):
+        tex.write_text(sbagliato, encoding="utf-8")
+        errori = prova_lint.lint(c, v)[1]
+        assert [x["regola"] for x in errori] == ["REGOLA-REC-05"] and "".join(righe) in errori[0]["correzione"], errori
+    tex.write_text(recupero_tex(modello, righe), encoding="utf-8")
     assert prova_lint.lint(c, v)[1] == []
     progetto.approva(c, v, "scaletta", conferma="ok (test)")
     progetto.traccia(c, v)
     compila.compila(c, v, ("prova",))
     testo = (c / f"controlli/testo_{v}.txt").read_text(encoding="utf-8")
-    assert "Prova di recupero" in testo and "Equazioni e disequazioni goniometriche" in testo and v not in testo, testo
+    assert "Prova di recupero" in testo and testo.count("Formule goniometriche") == 1 and v not in testo, testo  # argomenti solo in griglia
     assert cartelle.verifica(c) == [], cartelle.verifica(c)
     # dodici argomenti in una sola prova: gruppi, controlli e compilazione senza limiti
     c = cartelle.nuova(t, "dodici", "prova")
@@ -177,7 +183,7 @@ with tempfile.TemporaryDirectory() as t:
     scaletta_rec(c, v, 240, [riga(str(i), f"Esercizio {i}.", s) for i, s in enumerate(tutte, 1)])
     errori = [x for x in recupero.verifica(c) if x["severita"] == "errore"]
     assert errori == [], errori
-    cartelle.percorso(c, "prova", v).write_text(modello.replace("\\begin{document}\n", "\\begin{document}\n" + prova_lint.titolo_recupero(c, v) + "\n", 1), encoding="utf-8")
+    cartelle.percorso(c, "prova", v).write_text(recupero_tex(modello, prova_lint.righe_recupero(c, v)), encoding="utf-8")
     progetto.approva(c, v, "scaletta", conferma="ok (test)")
     progetto.traccia(c, v)
     compila.compila(c, v, ("prova",))

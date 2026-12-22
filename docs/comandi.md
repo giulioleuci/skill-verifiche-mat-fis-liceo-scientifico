@@ -55,7 +55,7 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 **Formato di matematica in 3ª–5ª** (almeno 100 minuti): un problema in 3 o 4 punti e 3 o 4 punti singoli, salvo esigenze diverse.
 
-**Caratteristiche della prova.** Monocromatica, senza soluzioni, risultati, versione o titolo (i recuperi hanno il titolo con gli argomenti); testata vuota e identificativi su riga aperta; esercizi di seguito, senza righe di risposta; supporti e identificativi insieme in fondo dopo l'unico `\vfill`. Per i problemi di realtà si prevede una figura quando aiuta ([figure.md](../verifiche-mat-fis/references/figure.md)).
+**Caratteristiche della prova.** Monocromatica, senza soluzioni, risultati, versione o titolo (i recuperi hanno il titolo «Prova di recupero»); testata vuota e identificativi su riga aperta; esercizi di seguito, senza righe di risposta; supporti e identificativi insieme in fondo dopo l'unico `\vfill`. Per i problemi di realtà si prevede una figura quando aiuta ([figure.md](../verifiche-mat-fis/references/figure.md)).
 
 **Versione locale.** Per una verifica breve di 3ª sulla retta (45 minuti) esiste il flusso parametrico `rette.py` ([flussi.md §H](flussi.md#h-verifica-parametrica-sulle-rette)).
 
@@ -97,7 +97,7 @@ Una cella vuota, un altro simbolo o un nome fermano lo script. Un argomento che 
 
 **Che cosa fa.** Senza tabella prepara da sé `controlli/gruppi_recupero.ods`: una colonna per argomento delle prove scelte (sigla, nome, prova di origine) e 30 righe `S01…`. Tu metti «x» sugli argomenti da recuperare e salvi; aggiungi o togli righe se serve. Chi ha le stesse crocette svolge la stessa prova, con durata proposta da confermare. Gli argomenti di una prova non hanno limite: se 120 minuti non bastano, la durata cresce di 30 in 30. Il foglio è escluso da git e l'assistente non lo apre. Poi isola i passaggi che rendono osservabili le lacune. Usa la macro `\grigliarecupero` con una `\linearecupero` per argomento. I livelli cognitivi 1/2/3 non valgono per il recupero. Per i recuperi personalizzati per alunno vedi [`recupero-personalizzato`](#recupero-personalizzato).
 
-**Nome e titolo.** Ogni prova si riconosce dagli argomenti, comunque sia stata generata: file `prova_REC1_GON_FORMULE.pdf` (tutti gli argomenti; le sigle si accorciano solo se il nome supera 200 caratteri), titolo «Prova di recupero» e sottotitolo con tutti gli argomenti col nome esteso. Senza titolo corretto la prova non si compila.
+**Nome e titolo.** Ogni prova si riconosce dagli argomenti, comunque sia stata generata: file `prova_REC1_GON_FORMULE.pdf` (tutti gli argomenti; le sigle si accorciano solo se il nome supera 200 caratteri), titolo «Prova di recupero» e tutti gli argomenti col nome esteso nella griglia NR/PR/R. Se il titolo manca o la griglia non coincide con la scaletta la prova non si compila.
 
 **Output.** `controlli/gruppi_recupero.ods`, `scalette/`, `prove/prova_REC<n>_<ARGOMENTI>.*`, in una nuova cartella `NN_NOME` distinta da quella della prova.
 

@@ -122,7 +122,7 @@ Per le prove di recupero non si generano registro delle evidenze né correttore 
 
 ## REGOLA-REC-05 · Nome e titolo della prova di recupero
 
-Ogni prova di recupero, comunque generata, si riconosce dagli argomenti. ID e file: `REC<n>_<SIGLE>` con tutte le sigle, accorciate solo se il nome supera 200 caratteri (`prova_REC1_GON_FORMULE.pdf`), proposto dai gruppi e preteso da `progetto.py versione`. Sul foglio: `\titolorecupero` in testa, con «Prova di recupero» e, nel sottotitolo, tutti gli argomenti col nome esteso, uno per riga. `prova_lint.py` blocca la compilazione se mancano o non coincidono con la scaletta. L'ID non compare sul foglio.
+Ogni prova di recupero, comunque generata, si riconosce dagli argomenti. ID e file: `REC<n>_<SIGLE>` con tutte le sigle, accorciate solo se il nome supera 200 caratteri (`prova_REC1_GON_FORMULE.pdf`), proposto dai gruppi e preteso da `progetto.py versione`. Sul foglio: `\titolorecupero` in testa («Prova di recupero») e tutti gli argomenti col nome esteso solo in `\grigliarecupero`, una `\linearecupero` ciascuno; non ripeterli sotto il titolo. `prova_lint.py` blocca la compilazione se mancano o non coincidono con la scaletta. L'ID non compare sul foglio.
 
 ## REGOLA-PRI-01 · ID neutri per le versioni adattate
 

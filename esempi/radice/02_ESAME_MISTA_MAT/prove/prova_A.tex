@@ -180,10 +180,8 @@ Comunicare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\}}
 \end{minipage}
 }
 
-% Solo recupero, obbligatorio: titolo con gli argomenti della prova, nome esteso, uno per riga separati da \\ (REGOLA-REC-05).
-\newcommand{\titolorecupero}[1]{%
-  \begin{center}{\Large\bfseries Prova di recupero}\\[1mm]#1\end{center}%
-}
+% Solo recupero, obbligatorio: titolo. Gli argomenti, col nome esteso, stanno in \grigliarecupero (REGOLA-REC-05).
+\newcommand{\titolorecupero}{\begin{center}\Large\bfseries Prova di recupero\end{center}}
 
 % Contenuto facoltativo: soltanto costanti, formule o supporti approvati.
 \newcommand{\supportiprova}[1]{%
@@ -196,7 +194,7 @@ Comunicare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\}}
 \usetikzlibrary{decorations.pathmorphing}
 
 \begin{document}
-% Solo nei recuperi, qui: \titolorecupero{Primo argomento\\ Secondo argomento}
+% Solo nei recuperi, qui: \titolorecupero
 % intestazione sempre presente e non modificabile salvo esplicita richiesta dell'utente
 \begin{tcolorbox}[istruzionibox]
 È consentito l'uso di penne nere o blu (non è consentito l'uso del lapis e del bianchetto).

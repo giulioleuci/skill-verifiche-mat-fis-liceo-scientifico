@@ -239,7 +239,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_privacy.py` | Privacy: ID neutri, parole sensibili, soglia minima nelle statistiche. |
 | `test_storico_dati.py` | Storico dei dati: anno scolastico, prove per assenti, versioni ridotte o adattate escluse. |
 | `test_tempi.py` | Tempi: stima per punto, margine minimo, fattore delle versioni ridotte o adattate. |
-| `test_prova_lint.py` | Lint TeX: notazioni per anno, virgola decimale, unità, prova anonima, soluzioni nei commenti, verbi di comando, Gulpease (il titolo dei recuperi è in `test_recupero.py`). |
+| `test_prova_lint.py` | Lint TeX: notazioni per anno, virgola decimale, unità, prova anonima, soluzioni nei commenti, verbi di comando, Gulpease (titolo e griglia dei recuperi sono in `test_recupero.py`). |
 | `test_regole_didattiche.py` | Regole didattiche del registro: ID, verbi, similarità, tetti, soglia, vincoli per argomento. |
 | `test_scaletta.py` | Scaletta: tabella, livelli, sigle, dipendenze, tempi, argomenti del brief, scheletro. |
 | `test_brief.py` | Brief: definizione, foglio, validazione dei valori, decisioni pendenti, tabella delle decisioni. |

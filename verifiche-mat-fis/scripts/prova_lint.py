@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lint dei sorgenti TeX di prova, correttore e svolgimento (REGOLA-TEX-01..05) e titolo dei recuperi (REGOLA-REC-05).
+"""Lint dei sorgenti TeX di prova, correttore e svolgimento (REGOLA-TEX-01..05) e titolo e griglia dei recuperi (REGOLA-REC-05).
 
 Uso: prova_lint.py NN_NOME V [prova|correttore|svolgimento]   problemi in JSON, exit 1 con errori
 Un problema è {regola, severita, posizione (riga), messaggio, correzione}. `compila.py` lo esegue prima di compilare.
@@ -111,23 +111,25 @@ def anno_classe(cartella):
     return None
 
 
-def titolo_recupero(cartella, versione):
-    """Riga di titolo attesa: gli argomenti della scaletta col nome esteso, uno per riga; None se non è un recupero."""
+def righe_recupero(cartella, versione):
+    """Righe attese in \\grigliarecupero: una per argomento della scaletta, col nome esteso; vuoto se non è un recupero."""
     dati = cartelle.progetto(cartella)
     f = cartelle.percorso(cartella, "scaletta", versione)
     if dati.get("versioni", {}).get(versione, {}).get("finalita") != "recupero" or not f.is_file():
-        return None
+        return []
     nomi = cartelle.argomenti(dati.get("preferenze", {}))
     sigle = dict.fromkeys(r["Sigla"] for r in scaletta.leggi(f.read_text(encoding="utf-8"))[0] if r["Svolgimento"] != scaletta.VUOTO)  # solo i punti
-    return "\\titolorecupero{" + "\\\\ ".join(_tex(nomi.get(s, s)) for s in sigle) + "}"
+    return [f"\\linearecupero{{{_tex(nomi.get(s, s))}}}" for s in sigle]
 
 
 def lint(cartella, versione, ruolo="prova"):
     testo = cartelle.percorso(cartella, ruolo, versione).read_text(encoding="utf-8")
     problemi = controlla(testo, ruolo, anno_classe(cartella))
-    titolo = titolo_recupero(cartella, versione) if ruolo == "prova" else None
-    if titolo and titolo not in _senza_commenti(_corpo(testo)):
-        problemi.append(_p("REGOLA-REC-05", "errore", 1, "titolo del recupero assente o con argomenti diversi dalla scaletta", f"Subito dopo \\begin{{document}} scrivi: {titolo}"))
+    righe = righe_recupero(cartella, versione) if ruolo == "prova" else []
+    corpo = _senza_commenti(_corpo(testo))
+    if righe and ("\\titolorecupero" not in corpo or corpo.count("\\linearecupero{") != len(righe) or any(x not in corpo for x in righe)):
+        problemi.append(_p("REGOLA-REC-05", "errore", 1, "titolo del recupero assente o griglia con argomenti diversi dalla scaletta",
+                           f"\\titolorecupero subito dopo \\begin{{document}}; griglia: \\grigliarecupero{{{''.join(righe)}}}"))
     errori = [x for x in problemi if x["severita"] == "errore"]
     return problemi, errori
 

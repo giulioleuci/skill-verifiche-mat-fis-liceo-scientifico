@@ -8,7 +8,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 |---|---|---|
 | `nuova-verifica` | generatore.md#1-contesto-e-parametri, criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti, supporti_prova.md, generatore.md#3-generazione, latex.md#compilazione | 5161 |
 | `versioni` | generatore.md#5-versioni-parallele, adattate.md#prove-adattate | 1495 |
-| `recupero` | generatore.md#6-recupero | 726 |
+| `recupero` | generatore.md#6-recupero | 714 |
 | `prepara-registro` | registro_evidenze.md, registro_ods.md | 5084 |
 | `genera-correttore` | correttore.md, soluzione.md | 2003 |
 | `rivedi-prova` | generatore.md#4-revisioni | 152 |
@@ -43,7 +43,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | criteri_livelli.md | 2146 |
 | feedback_elaborati.md | 2068 |
 | figure.md | 1698 |
-| generatore.md | 3995 |
+| generatore.md | 3984 |
 | glossario.md | 627 |
 | griglia_valutazione.md | 3513 |
 | latex.md | 1278 |
@@ -54,7 +54,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | quiz_scansioni.md | 1099 |
 | registro_evidenze.md | 3678 |
 | registro_ods.md | 1406 |
-| regole.md | 6102 |
+| regole.md | 6117 |
 | rette_parametriche.md | 689 |
 | soluzione.md | 778 |
 | statistiche.md | 1614 |

@@ -53,7 +53,7 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 |---|---|---|
 | `nuova-verifica` | Scaletta da approvare e prova | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `versioni` | Versioni parallele (stessa cartella); per assenti, ridotte e adattate (cartelle nuove) | [generatore.md](verifiche-mat-fis/references/generatore.md) |
-| `recupero` | Chiede di quali prove e prepara il foglio per le crocette, oppure legge la tua tabella ✓ ✗ ◐ (file o incollata, senza nomi); poi una prova per gruppo, col titolo degli argomenti e griglia NR/PR/R | [generatore.md](verifiche-mat-fis/references/generatore.md) |
+| `recupero` | Chiede di quali prove e prepara il foglio per le crocette, oppure legge la tua tabella ✓ ✗ ◐ (file o incollata, senza nomi); poi una prova per gruppo, con gli argomenti nel nome del file e nella griglia NR/PR/R | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `rivedi-prova` | Proposta circoscritta, tempi e dipendenze prima di modificare la traccia | [Revisioni](verifiche-mat-fis/references/generatore.md#4-revisioni) |
 | `preferenze` | Mostra, riprendi da una prova o ripristina le scelte selezionate | [Preferenze](verifiche-mat-fis/references/progetto.md#preferenze) |
 | `prepara-registro` (alias `correttore`) | Evidenze e registro ODS | [Registro](verifiche-mat-fis/references/registro_evidenze.md) |
@@ -84,7 +84,7 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 - **Evidenze e punteggi.** Da 1 a 50 evidenze per versione, massimi interi positivi, somma esattamente 1000. Ogni evidenza ha un indicatore (ANA, SVI, ARG, COM), una sigla di argomento delle schede e un livello (`1`, `1A`, `2`, `2A`, `3`, `3A`); le evidenze su obiettivi minimi (colonna `Minimo`) valgono almeno 600 punti; quelle che usano argomenti pregressi hanno anche una sigla prerequisito. Regole in [docs/valutazione.md](docs/valutazione.md).
 - **Livello della classe.** Basso, medio o alto: sempre chiesto, mai presunto. Fissa le quote dei livelli cognitivi.
 - **Calcoli verificati.** Ogni numero di una traccia, di un correttore o di un quiz viene da uno script Python con controllo a due vie.
-- **Prove anonime.** Le prove degli studenti sono monocromatiche, senza soluzioni, versione o titolo; solo i recuperi hanno il titolo con gli argomenti. Colori e barre dei punteggi stanno solo nel correttore del docente.
+- **Prove anonime.** Le prove degli studenti sono monocromatiche, senza soluzioni, versione o titolo; solo i recuperi hanno il titolo «Prova di recupero». Colori e barre dei punteggi stanno solo nel correttore del docente.
 - **Nessun punteggio dall'assistente.** L'assistente non assegna né stima punteggi, percentuali, livelli o voti agli elaborati. I voti vengono da software deterministico (`quiz.py`, `importa.py`) a partire da risposte univoche o da punteggi decisi dal docente.
 
 ## Privacy e uso dell'IA a scuola

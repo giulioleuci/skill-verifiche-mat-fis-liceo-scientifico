@@ -20,7 +20,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 
 **Documentazione di dettaglio.** [README.md](README.md) (panoramica e comandi) e `docs/`: [architettura](docs/architettura.md), [comandi](docs/comandi.md), [flussi](docs/flussi.md), [script](docs/script.md), [valutazione](docs/valutazione.md), [privacy](docs/privacy.md), [sviluppo](docs/sviluppo.md).
 
-Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` per giorno di somministrazione: A/B, ridotte sottoinsieme e varianti del quiz insieme; assenti, adattate, ridotte non sottoinsieme e recuperi in cartelle nuove, agganciate alla prova con `--base NN_ORIGINE/ID`. Stima ogni versione sul testo completo. Usa `durata_minuti` solo per il confronto finale. Registra la finalità del recupero con `--finalita recupero`; ID e titolo del recupero dicono sempre gli argomenti (REGOLA-REC-05). Mantieni la griglia NR/PR/R senza registro del recupero. Prima di aprire scansioni di scritti esegui `controlla-consegne` e richiedi l'oscuramento. Per i quiz attendi la revisione locale del docente.
+Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` per giorno di somministrazione: A/B, ridotte sottoinsieme e varianti del quiz insieme; assenti, adattate, ridotte non sottoinsieme e recuperi in cartelle nuove, agganciate alla prova con `--base NN_ORIGINE/ID`. Stima ogni versione sul testo completo. Usa `durata_minuti` solo per il confronto finale. Registra la finalità del recupero con `--finalita recupero`; ID e griglia del recupero dicono sempre gli argomenti (REGOLA-REC-05). Mantieni la griglia NR/PR/R senza registro del recupero. Prima di aprire scansioni di scritti esegui `controlla-consegne` e richiedi l'oscuramento. Per i quiz attendi la revisione locale del docente.
 
 ## Manutenzione di questi file (obbligatoria)
 
@@ -53,7 +53,7 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
     - `supporti_prova.md`: formule, costanti e formulari ammessi.
     - `schede/`: quindici schede tematiche per materia e classe. Un solo `.md` per scheda (`matematica_classe*.md`, `fisica_classe*.md`, `laboratorio_classe*.md`), unica fonte: argomenti con sigla come unico identificatore e colonna Minimo, aspettative e criteri (non nel laboratorio, che usa la griglia a cinque voci), tetti per argomento. La tabella degli argomenti ha quattro colonne: Sigla, Argomento, Minimo, Programma (contenuti). `scripts/schede.py formatta` li riporta alla forma canonica.
   - `assets/`: template LaTeX canonici:
-    - `modello_verifica.tex`: layout della prova per lo studente (senza soluzioni né intestazioni di versione), con le griglie in calce `\grigliacompetenze`, `\grigliaesamematematica`, `\grigliaesamefisica`, `\grigliaesamemista`, `\griglialaboratorio` (tutte su `\grigliaindicatori`) e `\grigliarecupero`; `\titolorecupero` per titolo e argomenti dei recuperi.
+    - `modello_verifica.tex`: layout della prova per lo studente (senza soluzioni né intestazioni di versione), con le griglie in calce `\grigliacompetenze`, `\grigliaesamematematica`, `\grigliaesamefisica`, `\grigliaesamemista`, `\griglialaboratorio` (tutte su `\grigliaindicatori`) e `\grigliarecupero`; `\titolorecupero` per il titolo dei recuperi.
     - `correttore_template.tex`: layout del correttore docente (a colori, con riquadri evidenze; indicatori ANA/SVI/ARG/COM, IND e DAT delle griglie d'esame, DOC/ANL/RAP del laboratorio).
     - `svolgimento_studenti_template.tex`: risoluzione per gli studenti (solo su richiesta esplicita).
     - `scheda_alunno_template.tex`: scheda di feedback per l'alunno, una pagina, senza punteggi né voti (✓ verde e ✗ rosso accesi ammessi solo qui).
@@ -63,7 +63,7 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
   - `scripts/`: utility Python a supporto:
     - `brief.py`: `nuova`, `imposta`, `verifica` (decisioni pendenti in JSON, exit 3) per il brief `controlli/brief.ods` (comandi `progetto.py brief …`); `brief.py genera` stampa la tabella delle decisioni.
     - `regole_didattiche.py`: regole didattiche di `registro_evidenze.py check` (errori e avvisi in JSON); i tetti per argomento stanno nella sezione «Tetti per argomento» delle schede.
-    - `prova_lint.py`: lint del TeX di prova, correttore e svolgimento (notazioni per anno, virgola decimale, prova anonima, titolo dei recuperi), eseguito da `compila.py`.
+    - `prova_lint.py`: lint del TeX di prova, correttore e svolgimento (notazioni per anno, virgola decimale, prova anonima, titolo e griglia dei recuperi), eseguito da `compila.py`.
     - `storico_dati.py`: storico dei dati usati per anno scolastico (`_storico/dati_usati.json`), controllo delle prove per assenti, tabella obiettivo → punto originale → punto derivato.
     - `riferimenti.py`: verifica link e ancore dei `.md`, limite di 4.000 token per file di riferimento e generazione di `references/indice.md`.
     - `tempi.py` e `references/tempi_standard.json`: stima dei minuti per profilo di classe, margine minimo, fattore di tempo delle versioni ridotte o adattate (comando `progetto.py tempi …`).
