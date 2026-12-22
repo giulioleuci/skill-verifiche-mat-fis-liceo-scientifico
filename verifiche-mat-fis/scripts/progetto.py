@@ -394,6 +394,8 @@ def versione(path, name, durata, font, riferimento=None, fase='nuova', metadati=
         if v.get('tipo') in ('assenti', 'adattata') or v.get('finalita') == 'recupero':
             return 'recupero' if v.get('finalita') == 'recupero' else v['tipo']
         return 'ridotta non sottoinsieme' if v.get('non_sottoinsieme') else 'ordinaria'
+    if nuova.get('finalita') == 'recupero' and name not in data['versioni'] and not re.fullmatch(r'REC\d*(?:_[A-Z0-9]+)+', name):
+        raise ValueError(f"{name}: l'ID di un recupero contiene gli argomenti (REGOLA-REC-05), per esempio REC1_GON_FORMULE: usa quello proposto dai gruppi")
     if nuova.get('non_sottoinsieme') and nuova.get('tipo') != 'ridotta':
         raise ValueError(f"{name}: non_sottoinsieme vale solo per le versioni ridotte")
     altri = {giorno(v) for n, v in data['versioni'].items() if n != name}

@@ -17,7 +17,7 @@ Valgono per ogni comando che scrive file. Questo è l'**unico** documento dei pe
 
 ## 2. Percorso non-quiz (`tipo: prova`)
 
-ID versione `<V>`: maiuscole, cifre e underscore. `A`, `B` (file), `ASS` (assenti, in una cartella a parte), `REC` (recupero, in una cartella a parte), `A_TEMPO` per la ridotta (in una cartella a parte se non è un sottoinsieme) e `<base>_ADATTATA`, eventualmente numerata (`A_ADATTATA`, `A_ADATTATA2`), per le adattate ([REGOLA-PRI-01](regole.md#regola-pri-01--id-neutri-per-le-versioni-adattate)): niente sigle che rivelano il bisogno. Si registra con `progetto.py versione NN_NOME V --durata MIN --font FONT [--base V0] [--tipo adattata]`.
+ID versione `<V>`: maiuscole, cifre e underscore. `A`, `B` (file), `ASS` (assenti, in una cartella a parte), `REC1_GON_FORMULE` (recupero, con gli argomenti, in una cartella a parte), `A_TEMPO` per la ridotta (in una cartella a parte se non è un sottoinsieme) e `<base>_ADATTATA`, eventualmente numerata (`A_ADATTATA`, `A_ADATTATA2`), per le adattate ([REGOLA-PRI-01](regole.md#regola-pri-01--id-neutri-per-le-versioni-adattate)): niente sigle che rivelano il bisogno. Si registra con `progetto.py versione NN_NOME V --durata MIN --font FONT [--base V0] [--tipo adattata]`.
 
 ```
 NN_NOME/
@@ -44,7 +44,7 @@ NN_NOME/
 
 | Comando | Scrive in |
 |---|---|
-| `nuova-verifica`, `versioni`, `recupero` | `scalette/`, `prove/`, `progetto.json`. Assenti, adattate, ridotte non sottoinsieme e recupero in una nuova cartella `NN_NOME` |
+| `nuova-verifica`, `versioni`, `recupero` | `scalette/`, `prove/`, `progetto.json`; `recupero` anche `controlli/gruppi_recupero.ods`. Assenti, adattate, ridotte non sottoinsieme e recupero in una nuova cartella `NN_NOME` |
 | `prepara-registro` (alias `correttore`) | `registri/`, `controlli/check_<V>.txt` |
 | `genera-correttore` (alias `rigenera-correttore`) | `correttori/`, `registri/copertura_<V>.json` se richiesto lo svolgimento |
 | `stato`, `confronta`, `copertura` | Sola lettura. Eventuali resoconti in `controlli/`. |
@@ -56,7 +56,7 @@ NN_NOME/
 | `statistiche`, `report-classe` | `statistiche/<V>/` |
 | `chiudi-prova` | `_storico/`, `controlli/chiusura.txt` |
 | `analisi-registro` | `_registro/<CM>/` (radice, non una cartella `NN_NOME`) |
-| `recupero-personalizzato` | `_registro/<CM>/` (gruppi, fonti); le prove in una cartella `NN_RECUPERO_<CM>` (`recupero`, versioni `REC1`...) |
+| `recupero-personalizzato` | `_registro/<CM>/` (gruppi, fonti); le prove in una cartella `NN_RECUPERO_<CM>` (`recupero`, versioni `REC1_<ARGOMENTI>`...) |
 
 ## 3. Percorso quiz (`tipo: quiz`)
 
@@ -122,6 +122,7 @@ Per gli scritti usa `cartelle.py controlla-consegne NN_NOME V`. Controlla solo l
 | `correggi-quiz` | Solo docente e software locale per immagini, letture, anomalie, fogli nominativi ed esiti individuali | Esito tecnico e statistiche anonime | Manca conferma della revisione delle scansioni |
 | `importa-punteggi`, fascicolo | Script locale e docente | Esito tecnico e statistiche anonime | Dati identificativi in input destinati all’agente |
 | `analisi-registro` | Docente verifica il CSV anonimo, script lo elabora in locale | Solo codici, argomenti, indicatori e tendenze qualitative necessarie dal digest | CSV non anonimizzato o rischio di riconoscimento |
+| `recupero` | Script locale per i file; agente solo per la tabella incollata in chat | Argomenti e simboli, senza nomi né codici; gruppi | Nome o codice in tabella: non trascriverlo |
 | `recupero-personalizzato` | Docente e script aprono gli ODS | Gruppi senza codici e fonti didattiche anonime | Collegamento versione-persona |
 | `statistiche`, `chiudi-prova`, `report-classe` | Script e agente su risultati anonimi | Solo aggregati necessari | Possibile reidentificazione |
 - **Prove adattate**: non dire per quale alunno è una versione adattata né perché; dai alla versione un ID neutro e non collegare codice e adattamento.

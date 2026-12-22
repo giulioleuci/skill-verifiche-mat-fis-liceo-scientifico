@@ -2,7 +2,7 @@
 
 I comandi si danno **all'assistente** in linguaggio naturale, nominando il comando o descrivendo l'obiettivo («fammi una nuova verifica di fisica per la 4ª»). Non sono comandi da terminale: l'assistente li traduce in passaggi e, quando serve, lancia gli [script](script.md). Per ogni comando questo documento indica a che cosa serve, che cosa l'assistente chiede, che cosa produce e dove, e quale guida regola il flusso.
 
-Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architettura §6](architettura.md#6-cartelle-di-lavoro-del-docente)); `<V>` è l'ID della versione (`A`, `B`, `ASS`, `REC`, `A_TEMPO`…). I flussi completi che combinano più comandi sono in [flussi.md](flussi.md).
+Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architettura §6](architettura.md#6-cartelle-di-lavoro-del-docente)); `<V>` è l'ID della versione (`A`, `B`, `ASS`, `REC1_GON_FORMULE`, `A_TEMPO`…). I flussi completi che combinano più comandi sono in [flussi.md](flussi.md).
 
 ## Indice
 
@@ -55,7 +55,7 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 **Formato di matematica in 3ª–5ª** (almeno 100 minuti): un problema in 3 o 4 punti e 3 o 4 punti singoli, salvo esigenze diverse.
 
-**Caratteristiche della prova.** Monocromatica, senza soluzioni, risultati, versione o titolo; testata vuota e identificativi su riga aperta; esercizi di seguito, senza righe di risposta; supporti e identificativi insieme in fondo dopo l'unico `\vfill`. Per i problemi di realtà si prevede una figura quando aiuta ([figure.md](../verifiche-mat-fis/references/figure.md)).
+**Caratteristiche della prova.** Monocromatica, senza soluzioni, risultati, versione o titolo (i recuperi hanno il titolo con gli argomenti); testata vuota e identificativi su riga aperta; esercizi di seguito, senza righe di risposta; supporti e identificativi insieme in fondo dopo l'unico `\vfill`. Per i problemi di realtà si prevede una figura quando aiuta ([figure.md](../verifiche-mat-fis/references/figure.md)).
 
 **Versione locale.** Per una verifica breve di 3ª sulla retta (45 minuti) esiste il flusso parametrico `rette.py` ([flussi.md §H](flussi.md#h-verifica-parametrica-sulle-rette)).
 
@@ -79,9 +79,27 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 **Scopo.** Genera una prova mirata sui nuclei da recuperare con griglia NR/PR/R.
 
-**Che cosa fa.** Seleziona con te i nuclei e isola i passaggi che rendono osservabili le lacune. Usa la macro `\grigliarecupero` con una `\linearecupero` per argomento. I livelli cognitivi 1/2/3 non valgono per il recupero. Per i recuperi personalizzati per alunno vedi [`recupero-personalizzato`](#recupero-personalizzato).
+**Che cosa chiede.** Di quali prove fare il recupero: elenca prove e quiz della radice con i loro argomenti, puoi sceglierne più d'uno. In alternativa dai tu la tabella.
 
-**Output.** `scalette/`, `prove/prova_REC.*`, in una nuova cartella `NN_NOME` distinta da quella della prova.
+**Tabella pronta.** File (ODS, XLSX, CSV, testo) o copia-incolla in chat: prima riga con gli argomenti, poi una riga per alunno, **senza nomi né codici**. Con questa non servono crocette: i gruppi si formano da soli.
+
+| Simbolo | Significato | Si recupera |
+|---|---|---|
+| ✗ | Da recuperare | sì |
+| ◐ | Parziale | sì, come ✗ |
+| ✓ | Acquisito | no |
+| ✓R | Recuperato | no |
+| – | Non valutato | no |
+| ✗NR | Insufficiente da non recuperare | no |
+| ✗NM | Non obiettivo minimo | no |
+
+Una cella vuota, un altro simbolo o un nome fermano lo script. Un argomento che non è nelle schede diventa locale alla cartella; se il nome vale per più anni, scrivi la sigla. Le righe diventano `S01`, `S02`… nell'ordine della tabella.
+
+**Che cosa fa.** Senza tabella prepara da sé `controlli/gruppi_recupero.ods`: una colonna per argomento delle prove scelte (sigla, nome, prova di origine) e 30 righe `S01…`. Tu metti «x» sugli argomenti da recuperare e salvi; aggiungi o togli righe se serve. Chi ha le stesse crocette svolge la stessa prova, con durata proposta da confermare. Il foglio è escluso da git e l'assistente non lo apre. Poi isola i passaggi che rendono osservabili le lacune. Usa la macro `\grigliarecupero` con una `\linearecupero` per argomento. I livelli cognitivi 1/2/3 non valgono per il recupero. Per i recuperi personalizzati per alunno vedi [`recupero-personalizzato`](#recupero-personalizzato).
+
+**Nome e titolo.** Ogni prova si riconosce dagli argomenti, comunque sia stata generata: file `prova_REC1_GON_FORMULE.pdf` (al più tre sigle, poi `PIU_<k>`), titolo «Prova di recupero» e sottotitolo con tutti gli argomenti col nome esteso. Senza titolo corretto la prova non si compila.
+
+**Output.** `controlli/gruppi_recupero.ods`, `scalette/`, `prove/prova_REC<n>_<ARGOMENTI>.*`, in una nuova cartella `NN_NOME` distinta da quella della prova.
 
 **Guida.** [generatore.md §6](../verifiche-mat-fis/references/generatore.md).
 
@@ -316,12 +334,12 @@ python3 scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle
 **Scopo.** Prove di recupero da **90 minuti** sugli obiettivi minimi: ogni alunno svolge solo gli esercizi dei suoi argomenti insufficienti, simili a quelli già assegnati.
 
 **Che cosa fa.**
-1. `registro_online.py gruppi CM`: raggruppa gli alunni con gli stessi argomenti, assegna una versione `REC1`, `REC2`… e scrive `gruppi_recupero.json` (senza codici).
+1. `registro_online.py gruppi CM`: raggruppa gli alunni con gli stessi argomenti, assegna una versione `REC1_<ARGOMENTI>` e scrive `gruppi_recupero.json` (senza codici).
 2. `registro_online.py fonti CM`: elenca in `fonti_recupero.json` le evidenze delle prove già assegnate per ogni argomento; gli abbinamenti incerti si confermano col docente.
 3. L'assistente propone blocchi di esercizi di livello 1 e accessi `1A`/`2A`, riscritti con dati nuovi, con tempi stimati; il docente conferma.
-4. Si compone ogni `RECn` con **90 minuti disponibili** e stima indipendente in una nuova cartella `NN_RECUPERO_<CM>`; scaletta, approvazione, TeX come per `recupero`. Registro e correttore solo su richiesta.
+4. Si compone ogni versione con **90 minuti disponibili** e stima indipendente in una nuova cartella `NN_RECUPERO_<CM>`; scaletta, approvazione, TeX come per `recupero`. Registro e correttore solo su richiesta.
 
-Le versioni sono ID neutri: l'assistente non dice quale alunno ha quale versione.
+L'ID dice solo gli argomenti: l'assistente non dice quale alunno ha quale versione.
 
 **Guida.** [analisi_registro.md §4](../verifiche-mat-fis/references/analisi_registro.md#4-recupero-personalizzato).
 

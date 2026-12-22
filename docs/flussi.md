@@ -49,9 +49,13 @@ OpenDyslexic richiede `xelatex` o `lualatex` e il font installato (`compila.py p
 
 ## C. Recupero di classe
 
-1. **▶ Tu** Chiedi `recupero` e indica i nuclei da recuperare.
-2. **⚙ Skill** Isola i passaggi osservabili, scrive scaletta e prova con `\grigliarecupero` (una `\linearecupero` per argomento, esiti NR/PR/R).
-3. **▶ Tu** Approvi; **⚙ Skill** genera e compila `prove/prova_REC.*`.
+Con una tabella argomenti × alunni già pronta (simboli ✓ ✗ ◐…, senza nomi, file o incollata in chat) i passi 1–3 si saltano: **⚙ Skill** `recupero.py tabella NN_NOME FILE` forma subito i gruppi.
+
+1. **▶ Tu** Chiedi `recupero`. **⚙ Skill** Elenca le prove e i quiz della radice e ti chiede di quali fare il recupero.
+2. **▶ Tu** Scegli una o più prove. **⚙ Skill** Prepara `controlli/gruppi_recupero.ods` con i loro argomenti (`recupero.py nuovo NN_NOME NN_PROVA1,NN_PROVA2`).
+3. **▶ Tu** Metti «x» sugli argomenti che ogni codice (`S01`…) deve recuperare e salvi.
+4. **⚙ Skill** `recupero.py gruppi NN_NOME`: una versione `REC1_<ARGOMENTI>` per ogni insieme di argomenti, con durata proposta. **▶ Tu** confermi.
+5. **⚙ Skill** Isola i passaggi osservabili, scrive la scaletta (una `\linearecupero` per argomento, esiti NR/PR/R). **▶ Tu** approvi; **⚙ Skill** genera e compila `prove/prova_REC<n>_<ARGOMENTI>.*` con titolo, argomenti nel sottotitolo e `\grigliarecupero`.
 
 Per un recupero diverso per ogni alunno insufficiente vedi il [flusso G](#g-registro-online-e-recuperi-personalizzati).
 
@@ -93,7 +97,7 @@ Per un quiz già corretto con altri strumenti: cartella `--importata` e `importa
 2. **⚙ Skill** `registro_online.py analizza 3A_MAT registro.csv` → `_registro/3A_MAT/` con `digest.json`, `analisi.ods`, `insufficienti.ods`.
 3. **⚙ Skill** Legge **solo** `digest.json` e scrive `testi.json` (forza, debolezza, consigli per codice, senza voti né percentuali). Rilancia `analizza 3A_MAT` per inserirli.
 4. **▶ Tu** Rivedi `analisi.ods` e `insufficienti.ods` (voto medio ≤ 5,75), puoi modificarli.
-5. **▶ Tu** `recupero-personalizzato`. **⚙ Skill** `registro_online.py gruppi 3A_MAT` (versioni `REC1`, `REC2`…), `registro_online.py fonti 3A_MAT` (esercizi già assegnati per argomento).
+5. **▶ Tu** `recupero-personalizzato`. **⚙ Skill** `registro_online.py gruppi 3A_MAT` (versioni `REC1_<ARGOMENTI>`), `registro_online.py fonti 3A_MAT` (esercizi già assegnati per argomento).
 6. **▶ Tu** Confermi gli abbinamenti incerti e la tabella argomento → blocchi → minuti.
 7. **⚙ Skill** Crea `NN_RECUPERO_3A_MAT`, registra le versioni (`--durata 90 --finalita recupero`), scrive scalette e prove con 90 minuti disponibili e tempi stimati separatamente sugli obiettivi minimi. **▶ Tu** approvi; **⚙ Skill** compila.
 

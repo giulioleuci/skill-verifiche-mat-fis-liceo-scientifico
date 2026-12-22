@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lint dei sorgenti TeX di prova, correttore e svolgimento (REGOLA-TEX-01..03).
+"""Lint dei sorgenti TeX di prova, correttore e svolgimento (REGOLA-TEX-01..05) e titolo dei recuperi (REGOLA-REC-05).
 
 Uso: prova_lint.py NN_NOME V [prova|correttore|svolgimento]   problemi in JSON, exit 1 con errori
 Un problema è {regola, severita, posizione (riga), messaggio, correzione}. `compila.py` lo esegue prima di compilare.
@@ -13,6 +13,8 @@ from pathlib import Path
 import brief
 import cartelle
 import regole
+import scaletta
+from fascicolo import tex as _tex
 
 ARC = re.compile(r"\\arc(?:sin|sen|cos|tan|tg|ctg|cot)\b|\\arc[a-z]+\b")
 VERSORE = re.compile(r"\\(?:hat|vers|uvec|check)\s*\{?\s*\\?(?:[ijk]|imath|jmath)\b|\\vers\b|\\uvec\b|\\mathbf\{\\hat")
@@ -109,9 +111,23 @@ def anno_classe(cartella):
     return None
 
 
+def titolo_recupero(cartella, versione):
+    """Riga di titolo attesa: gli argomenti della scaletta col nome esteso, uno per riga; None se non è un recupero."""
+    dati = cartelle.progetto(cartella)
+    f = cartelle.percorso(cartella, "scaletta", versione)
+    if dati.get("versioni", {}).get(versione, {}).get("finalita") != "recupero" or not f.is_file():
+        return None
+    nomi = cartelle.argomenti(dati.get("preferenze", {}))
+    sigle = dict.fromkeys(r["Sigla"] for r in scaletta.leggi(f.read_text(encoding="utf-8"))[0] if r["Svolgimento"] != scaletta.VUOTO)  # solo i punti
+    return "\\titolorecupero{" + "\\\\ ".join(_tex(nomi.get(s, s)) for s in sigle) + "}"
+
+
 def lint(cartella, versione, ruolo="prova"):
-    tex = cartelle.percorso(cartella, ruolo, versione)
-    problemi = controlla(tex.read_text(encoding="utf-8"), ruolo, anno_classe(cartella))
+    testo = cartelle.percorso(cartella, ruolo, versione).read_text(encoding="utf-8")
+    problemi = controlla(testo, ruolo, anno_classe(cartella))
+    titolo = titolo_recupero(cartella, versione) if ruolo == "prova" else None
+    if titolo and titolo not in _senza_commenti(_corpo(testo)):
+        problemi.append(_p("REGOLA-REC-05", "errore", 1, "titolo del recupero assente o con argomenti diversi dalla scaletta", f"Subito dopo \\begin{{document}} scrivi: {titolo}"))
     errori = [x for x in problemi if x["severita"] == "errore"]
     return problemi, errori
 

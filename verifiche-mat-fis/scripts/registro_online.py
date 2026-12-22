@@ -5,7 +5,7 @@ Uso: registro_online.py analizza CM [FILE.csv] [--nome sigla="Nome completo"]...
          CSV anonimo (una colonna per alunno, nessun nome) -> _registro/<CM>/{registro.csv, digest.json, analisi.ods, insufficienti.ods}
          Gli alunni sono S01, S02... nell'ordine delle colonne. Se esiste testi.json (scritto dall'LLM dal digest) lo usa per forza,
          debolezza e consigli; senza, punti di forza e debolezza sono elenchi automatici e i consigli restano vuoti. Senza FILE.csv rilegge registro.csv.
-     registro_online.py gruppi CM       legge insufficienti.ods (anche modificato dal docente): un gruppo di argomenti = una versione REC1, REC2...
+     registro_online.py gruppi CM       legge insufficienti.ods (anche modificato dal docente): un gruppo di argomenti = una versione REC<n>_<ARGOMENTI>
                                         -> colonna «Versione recupero» e gruppi_recupero.json (senza codici)
      registro_online.py fonti CM        esercizi già assegnati (registri delle prove della radice) per gli argomenti dei gruppi -> fonti_recupero.json
 CM = classe_materia (es. 3A_MAT). Privacy e flusso: references/analisi_registro.md.
@@ -23,6 +23,7 @@ from pathlib import Path
 
 
 import cartelle
+import recupero
 import registro_evidenze
 import tabelle
 import statistiche
@@ -264,16 +265,17 @@ def cmd_gruppi(cm, radice):
     sigle = {v: k for k, v in nomi.items()}
     ins = {r: tuple(sorted(elenco(ws.valore(r, col[COL_ARG]) or "", set(sigle)))) for r in range(2, ws.max_row + 1)}
     gruppi = sorted({g for g in ins.values() if g}, key=lambda g: (-sum(x == g for x in ins.values()), g))
+    ids = {g: recupero.id_versione(k, [sigle.get(x) or x for x in g]) for k, g in enumerate(gruppi, 1)}
     for r, g in ins.items():
         riga = ws.righe[r - 1]
         riga += [None] * (col[COL_VER] - len(riga))
-        riga[col[COL_VER] - 1] = f"REC{gruppi.index(g) + 1}" if g else None
+        riga[col[COL_VER] - 1] = ids.get(g)
         if not g:
             print(f"Attenzione: {ws.valore(r, col['Codice'])} senza argomenti da recuperare: nessuna versione", file=sys.stderr)
     for f in wb.fogli:
         formatta(f)
     wb.salva(d / "insufficienti.ods")
-    out = [{"versione": f"REC{k}", "argomenti": list(g), "sigle": [sigle.get(x) for x in g], "alunni": sum(x == g for x in ins.values())} for k, g in enumerate(gruppi, 1)]
+    out = [{"versione": v, "argomenti": list(g), "sigle": [sigle.get(x) for x in g], "alunni": sum(x == g for x in ins.values())} for g, v in ids.items()]
     (d / "gruppi_recupero.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(out)} versioni di recupero per {sum(o['alunni'] for o in out)} alunni:")
     for o in out:

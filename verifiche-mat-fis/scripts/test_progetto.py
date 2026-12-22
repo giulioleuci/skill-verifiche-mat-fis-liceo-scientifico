@@ -123,14 +123,16 @@ with tempfile.TemporaryDirectory() as tmp:
 
     rc = cartelle.nuova(tmp, "rec", "prova")  # il recupero ha un'altra cartella
     with error(ValueError, "stessa cartella"):
-        progetto.versione(c, "REC1", 90, "Palatino", metadati={"finalita": "recupero"})
-    progetto.versione(rc, "REC1", 90, "Palatino")
-    src = cartelle.percorso(rc, "evidenze", "REC1")
-    dst = cartelle.percorso(rc, "registro", "REC1")
+        progetto.versione(c, "REC1_RETTA", 90, "Palatino", metadati={"finalita": "recupero"})
+    with error(ValueError, "REGOLA-REC-05"):  # l'ID di un recupero dice gli argomenti
+        progetto.versione(rc, "REC1", 90, "Palatino", metadati={"finalita": "recupero"})
+    progetto.versione(rc, "REC1_RETTA", 90, "Palatino")
+    src = cartelle.percorso(rc, "evidenze", "REC1_RETTA")
+    dst = cartelle.percorso(rc, "registro", "REC1_RETTA")
     src.write_text(json.dumps([{**righe[0], "Max": 1000, "Livello": "1"}]))
     with error(ValueError, "L3 deve"):
         registro_evidenze.write(src, dst, "medio")
-    progetto.versione(rc, "REC1", 90, "Palatino", metadati={"finalita": "recupero"})
+    progetto.versione(rc, "REC1_RETTA", 90, "Palatino", metadati={"finalita": "recupero"})
     with error(ValueError, "REGOLA-REC-04"):
         registro_evidenze.write(src, dst, "medio")  # il registro del recupero non si genera
 

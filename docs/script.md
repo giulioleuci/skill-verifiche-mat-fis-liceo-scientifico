@@ -207,14 +207,14 @@ Modulo di sola libreria (nessun comando): `istogramma`, `esiti_domande` e `andam
 
 ### `recupero.py`
 
-`nuovo NN_NOME sigle`, `gruppi`, `verifica`, `esiti`: abbinamento codici anonimi → argomenti in `controlli/gruppi_recupero.ods` (escluso da git), gruppi `REC<n>` con durata proposta (60, 90 o 120 minuti) ed esercizi per argomento, controlli ([REGOLA-REC-01..04](../verifiche-mat-fis/references/regole.md)) e report anonimo degli esiti NR/PR/R per argomento.
+`nuovo NN_NOME` elenca in JSON prove e quiz della radice con i loro argomenti, da registri, scalette o domande (exit 3: decisione del docente). `nuovo NN_NOME NN_PROVA[,NN_PROVA…]` crea `controlli/gruppi_recupero.ods` (escluso da git) con quegli argomenti in colonna e 30 righe `S01…` da segnare con «x»; una sigla nell'elenco aggiunge un argomento. Legge anche registri con sigle precedenti e le segnala. `tabella NN_NOME FILE|-` legge la tabella argomenti × alunni del docente (ODS, XLSX, CSV, testo o stdin; ✗ e ◐ da recuperare, gli altri simboli della legenda no; ogni altro contenuto è un errore che non lo ripete), riempie lo stesso foglio e forma i gruppi. `gruppi`, `verifica`, `esiti`: gruppi `REC<n>_<ARGOMENTI>` con durata proposta (60, 90 o 120 minuti) ed esercizi per argomento, controlli ([REGOLA-REC-01..05](../verifiche-mat-fis/references/regole.md)) e report anonimo degli esiti NR/PR/R per argomento.
 
 ### `registro_online.py`
 
 | Sottocomando | Effetto |
 |---|---|
 | `analizza CM [FILE.csv] [--nome sigla="Nome completo"]… [--radice DIR]` | CSV anonimo → `_registro/<CM>/{registro.csv, digest.json, analisi.ods, insufficienti.ods}`. Usa `testi.json` se presente. Senza `FILE.csv` rilegge `registro.csv`. |
-| `gruppi CM` | Legge `insufficienti.ods` (anche modificato), assegna `REC1`, `REC2`… e scrive `gruppi_recupero.json`. |
+| `gruppi CM` | Legge `insufficienti.ods` (anche modificato), assegna `REC1_<ARGOMENTI>` e scrive `gruppi_recupero.json`. |
 | `fonti CM` | Esercizi già assegnati per argomento → `fonti_recupero.json`. |
 
 `CM` è classe_materia in maiuscolo (`3A_MAT`, `4B_FIS`). Il CSV ha colonne fisse fino a «Quota individuale», poi una colonna per alunno; righe `Scritto`, `Evidenza`, `Stato recupero`, `Voto finale`, `Orale` (in centesimi). Vedi [analisi_registro.md](../verifiche-mat-fis/references/analisi_registro.md). `esempio.csv` nella radice del repository mostra il tracciato.
@@ -232,14 +232,14 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_statistiche.py` | Cartelle, statistiche, importazione, banca e domande, migrazione. |
 | `test_correttore.py` | Soluzione del correttore: alternative verificate, dipendenze, errori tipici. |
 | `test_riferimenti.py` | Link e ancore dei `.md`, limite di token, indice dei riferimenti aggiornato. |
-| `test_recupero.py` | Recupero per gruppi: foglio, gruppi, durata, esercizi comuni, esiti. |
+| `test_recupero.py` | Recupero per gruppi: scelta delle prove, foglio, gruppi, durata, esercizi comuni, esiti. |
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
 | `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazioni `migra --ods` e `migra --glossario`. |
 | `test_privacy.py` | Privacy: ID neutri, parole sensibili, soglia minima nelle statistiche. |
 | `test_storico_dati.py` | Storico dei dati: anno scolastico, prove per assenti, versioni ridotte o adattate escluse. |
 | `test_tempi.py` | Tempi: stima per punto, margine minimo, fattore delle versioni ridotte o adattate. |
-| `test_prova_lint.py` | Lint TeX: notazioni per anno, virgola decimale, unità, prova anonima, soluzioni nei commenti, verbi di comando, Gulpease. |
+| `test_prova_lint.py` | Lint TeX: notazioni per anno, virgola decimale, unità, prova anonima, soluzioni nei commenti, verbi di comando, Gulpease (il titolo dei recuperi è in `test_recupero.py`). |
 | `test_regole_didattiche.py` | Regole didattiche del registro: ID, verbi, similarità, tetti, soglia, vincoli per argomento. |
 | `test_scaletta.py` | Scaletta: tabella, livelli, sigle, dipendenze, tempi, argomenti del brief, scheletro. |
 | `test_brief.py` | Brief: definizione, foglio, validazione dei valori, decisioni pendenti, tabella delle decisioni. |

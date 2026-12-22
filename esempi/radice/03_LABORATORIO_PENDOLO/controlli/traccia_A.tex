@@ -42,7 +42,7 @@
 }
 
 \pagestyle{headandfoot}
-% INTESTAZIONE VUOTA: Divieto assoluto di titolo, materia, indicazione di versione
+% INTESTAZIONE VUOTA: Divieto assoluto di titolo, materia, indicazione di versione (solo i recuperi usano \titolorecupero nel corpo)
 \firstpageheader{}{}{}
 \firstpagefooter{}{\scriptsize Pagina \thepage\ di \numpages}{}
 \runningheader{}{}{}
@@ -180,6 +180,11 @@ Comunicare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\}}
 \end{minipage}
 }
 
+% Solo recupero, obbligatorio: titolo con gli argomenti della prova, nome esteso, uno per riga separati da \\ (REGOLA-REC-05).
+\newcommand{\titolorecupero}[1]{%
+  \begin{center}{\Large\bfseries Prova di recupero}\\[1mm]#1\end{center}%
+}
+
 % Contenuto facoltativo: soltanto costanti, formule o supporti approvati.
 \newcommand{\supportiprova}[1]{%
   \par\noindent\begin{minipage}{\linewidth}\small
@@ -189,6 +194,7 @@ Comunicare    & \cbox & \cbox & \cbox & \cbox & \cbox & \cbox & \\}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{document}
+% Solo nei recuperi, qui: \titolorecupero{Primo argomento\\ Secondo argomento}
 % intestazione sempre presente e non modificabile salvo esplicita richiesta dell'utente
 \begin{tcolorbox}[istruzionibox]
 È consentito l'uso di penne nere o blu (non è consentito l'uso del lapis e del bianchetto).
