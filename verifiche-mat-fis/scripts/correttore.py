@@ -1,5 +1,6 @@
 """Compone il correttore e, su richiesta, lo svolgimento dagli stessi passaggi verificati."""
 import argparse
+import json
 import re
 import sys
 import tempfile
@@ -10,8 +11,13 @@ from pathlib import Path
 import calc_risultati
 import cartelle
 import progetto
+import prova_lint
+import regole
 from fascicolo import elenco, tex
 from registro_evidenze import GLOBALE, _griglia, check
+
+CAMPI = {"id", "tipo", "evidenza", "testo"}
+TIPO_DA_INDICATORE = {"ANA": "strategia", "IND": "strategia", "SVI": "sviluppo", "COM": "schema", "ARG": "argomentazione", "DAT": "lettura"}
 
 ASSET = Path(__file__).resolve().parents[1] / "assets"
 
@@ -82,21 +88,51 @@ def registro(righe, indicatori, evidenze):
                         + [("Totale", sum(per_argomento.values()))]))
 
 
-def struttura(soluzione, righe):
+def passaggi_punto(numero, punto, lista, righe, per_id, visti):
+    """Valida i passaggi `{id, tipo, evidenza, testo}` di un punto (REGOLA-COR-05); ritorna quelli ben formati."""
+    dove = f"Esercizio {numero}, punto {punto}"
+    if not isinstance(lista, list) or not lista:
+        raise ValueError(f"{dove}: lista di passaggi {{id, tipo, evidenza, testo}} obbligatoria (REGOLA-COR-05).")
+    tipi = regole.valori()["tipi_passaggio"]
+    noti = {i for v in tipi.values() for i in v}
+    for p in lista:
+        if not isinstance(p, dict) or set(p) != CAMPI or any(not isinstance(p[k], str) or not p[k].strip() for k in CAMPI):
+            raise ValueError(f"{dove}: ogni passaggio ha esattamente id, tipo, evidenza e testo non vuoti (REGOLA-COR-05).")
+        if p["id"] in visti:
+            raise ValueError(f"{dove}: ID passaggio duplicato {p['id']}.")
+        visti.add(p["id"])
+        if p["tipo"] not in tipi:
+            raise ValueError(f"{p['id']}: tipo {p['tipo']!r} sconosciuto; ammessi: {', '.join(tipi)}.")
+        r = per_id.get(p["evidenza"])
+        if not r or str(r["Esercizio"]) != numero or punto not in [x.strip() for x in r["Punto/gruppo"].split(",")]:
+            raise ValueError(f"{p['id']}: l'evidenza {p['evidenza']} non appartiene a esercizio {numero}, punto {punto} del registro.")
+        indicatore = r.get("Indicatore")
+        if indicatore in noti and indicatore not in tipi[p["tipo"]]:
+            raise ValueError(f"{p['id']}: il tipo {p['tipo']} non è valutabile con l'indicatore {indicatore} di {p['evidenza']} (REGOLA-COR-05).")
+    return lista
+
+
+def struttura(soluzione, righe, anno=None):
     esercizi, evidenze = soluzione["esercizi"], soluzione["evidenze"]
     if not esercizi or GLOBALE in esercizi or set(evidenze) != {r["ID evidenza"] for r in righe}:
         raise ValueError("La soluzione deve identificare gli esercizi e tutte le evidenze del registro.")
-    passaggi, elenco = {}, []
+    per_id = {r["ID evidenza"]: r for r in righe}
+    passaggi, elenco, visti = {}, [], set()
     for numero, esercizio in esercizi.items():
         if not esercizio["testo"].strip() or not esercizio["punti"]:
             raise ValueError(f"Esercizio {numero}: testo e punti obbligatori.")
-        for punto, sviluppi in esercizio["punti"].items():
-            if not sviluppi or any(not t.strip() for t in sviluppi.values()) or passaggi.keys() & sviluppi.keys():
-                raise ValueError(f"Esercizio {numero}, punto {punto}: passaggi mancanti, vuoti o con ID duplicato.")
-            passaggi.update(sviluppi)
+        propri = []
+        for punto, lista in esercizio["punti"].items():
+            propri += passaggi_punto(numero, punto, lista, righe, per_id, visti)
+            passaggi.update({p["id"]: p for p in lista})
             elenco.append({"id": f"{numero}/{punto}", "esercizio": numero, "punto": punto,
-                              "evidenze": [r["ID evidenza"] for r in righe if str(r["Esercizio"]) == numero
-                                           and punto in [p.strip() for p in r["Punto/gruppo"].split(",")]]})
+                           "evidenze": [r["ID evidenza"] for r in righe if str(r["Esercizio"]) == numero
+                                        and punto in [p.strip() for p in r["Punto/gruppo"].split(",")]]})
+        if (anno in regole.valori()["anni_dati_incognite"] and esercizio.get("problema", True)
+                and any(r.get("Indicatore") in ("ANA", "IND") for r in righe if str(r["Esercizio"]) == numero)
+                and not any(p["tipo"] == "dati_incognite" for p in propri)):
+            raise ValueError(f"Esercizio {numero}: in classe {anno}ª serve un passaggio `dati_incognite` con evidenza ANA; "
+                             "se non è un problema dichiara `\"problema\": false` dopo aver chiesto al docente (REGOLA-COR-06).")
     for r in righe:
         numero = str(r["Esercizio"])
         if numero == GLOBALE:
@@ -105,7 +141,12 @@ def struttura(soluzione, righe):
         if numero not in esercizi or punti - esercizi[numero]["punti"].keys():
             raise ValueError(f"{r['ID evidenza']}: esercizio o punto del registro assente dalla soluzione.")
     ordine = [r["ID evidenza"] for r in righe]
+    copertura = {id_: [p["id"] for p in passaggi.values() if p["evidenza"] == id_] for id_ in evidenze}
     for id_, c in evidenze.items():
+        if "passaggi" in c:
+            raise ValueError(f"{id_}: `passaggi` non esiste più; ogni passaggio indica la sua evidenza nel punto (REGOLA-COR-05).")
+        if str(per_id[id_]["Esercizio"]) != GLOBALE and not copertura[id_]:
+            raise ValueError(f"{id_}: nessun passaggio la valuta (REGOLA-COR-05).")
         if c.get("metodi", 1) > 1 and not c.get("alternative"):
             raise ValueError(f"{id_}: più metodi validi, `alternative` obbligatorie (REGOLA-COR-01).")
         if c.get("alternative") and not c.get("verifica_alternative"):
@@ -113,8 +154,76 @@ def struttura(soluzione, righe):
         for d in c.get("dipende_da", []):
             if d.get("evidenza") not in ordine[:ordine.index(id_)] or not str(d.get("regola", "")).strip():
                 raise ValueError(f"{id_}: `dipende_da` indica un'evidenza precedente e la regola di errore trascinato (REGOLA-COR-02).")
-    return passaggi, {"punti": elenco, "passaggi": list(passaggi),
-                       "copertura_evidenze": {id_: e["passaggi"] for id_, e in evidenze.items()}}
+    for riga in superfluo(soluzione, passaggi, righe):
+        print("Avviso: " + riga, file=sys.stderr)
+    return passaggi, {"punti": elenco, "passaggi": list(passaggi), "copertura_evidenze": copertura}
+
+
+def norma(testo):
+    return " ".join(str(testo).split())
+
+
+def superfluo(soluzione, passaggi, righe):
+    """Righe di avviso sul superfluo (REGOLA-COR-07): testi lunghi o identici, campi vuoti, criteri ripetuti o già nelle note."""
+    massimo = regole.valori()["passaggio_max"]
+    lunghi = [p["id"] for p in passaggi.values() if len(re.sub(r"\\ris\{[^}]*\}", "", p["testo"])) > massimo]
+    identici = [k for k, n in Counter(norma(p["testo"]) for p in passaggi.values()).items() if n > 1]
+    note = {r["ID evidenza"]: norma(r.get("Note utente") or "") for r in righe}
+    vuoti, ripetuti, visti = [], [], set()
+    for id_, c in soluzione["evidenze"].items():
+        vuoti += [f"{id_}.{k}" for k in ("criteri", "passaggi_docente", "alternative", "errori_tipici", "dipende_da") if k in c and not c[k]]
+        voci = [*c.get("criteri", []), *c.get("alternative", []), *c.get("errori_tipici", []),
+                *(d.get("regola", "") for d in c.get("dipende_da", []))]
+        for t in map(norma, voci):
+            if t in visti or (note[id_] and note[id_] in t):
+                ripetuti.append(f"{id_}: {t[:40]}…")
+            visti.add(t)
+    righe_avviso = []
+    for n, cosa, esempi in ((len(lunghi), f"passaggi oltre {massimo} caratteri (spezza l'azione o togli la prosa)", lunghi),
+                            (len(identici), "testi di passaggio identici (un'azione si descrive una volta)", [k[:40] + "…" for k in identici]),
+                            (len(vuoti), "campi vuoti (omettili)", vuoti),
+                            (len(ripetuti), "criteri ripetuti o già nelle note del docente (scrivili una volta)", ripetuti)):
+        if n:
+            righe_avviso.append(f"{n} {cosa}: {', '.join(map(str, esempi[:3]))}")
+    return righe_avviso
+
+
+def testi_ripetuti(soluzione, prova):
+    """Numeri degli esercizi il cui `testo` esplicito ripete quello della prova (superfluo: lo script lo copia da sé)."""
+    return [n for n, e in soluzione["esercizi"].items() if e.get("testo", "").strip() and norma(e["testo"]) == norma(prova.get(n, "\0"))]
+
+
+def testi_prova(cartella, versione):
+    """Testo di ogni esercizio dalla prova (`\\question` … `parts`), come frammento per il riquadro del correttore."""
+    t = cartelle.percorso(cartella, "prova", versione).read_text(encoding="utf-8")
+    m = re.search(r"\\begin\{questions\}(.*)\\end\{questions\}", t, re.S)
+    blocchi = re.split(r"\\question(?![a-zA-Z])(?:\[[^\]]*\])?", m[1])[1:] if m else []
+    out = {}
+    for n, b in enumerate(blocchi, 1):
+        b = re.sub(r"\\begin\{parts\}", r"\\begin{enumerate}[label=\\alph*),leftmargin=*,nosep]", b)
+        b = re.sub(r"\\end\{parts\}", r"\\end{enumerate}", b)
+        out[str(n)] = re.sub(r"\\part(?![a-zA-Z])(?:\[[^\]]*\])?", r"\\item", b).strip()
+    return out
+
+
+def completa_testi(soluzione, cartella, versione):
+    """Dove `testo` manca lo copia dalla prova (stesso ordine degli esercizi)."""
+    mancanti = [n for n, e in soluzione["esercizi"].items() if not e.get("testo", "").strip()]
+    try:
+        testi = testi_prova(cartella, versione)
+    except OSError:
+        if mancanti:
+            raise
+        return
+    uguali = testi_ripetuti(soluzione, testi)
+    if uguali:
+        print(f"Avviso: `testo` ripetuto dalla prova negli esercizi {', '.join(uguali)}: omettilo, lo script lo copia da sé (REGOLA-COR-07).", file=sys.stderr)
+    if not mancanti:
+        return
+    if len(testi) != len(soluzione["esercizi"]):
+        raise ValueError("Impossibile ricavare i testi dalla prova: indica `testo` in ogni esercizio della soluzione.")
+    for n in mancanti:
+        soluzione["esercizi"][n]["testo"] = testi[n] if n in testi else ""
 
 
 def corpo_docente(soluzione, righe, passaggi, indicatori, livelli):
@@ -156,7 +265,7 @@ def corpo_docente(soluzione, righe, passaggi, indicatori, livelli):
                         indicatore, tex(r["Sigla argomento"]), r["Max"])
             box = f"box{indicatore.lower()}"
             yield rf"\begin{{{box}}}[{{{titolo_evidenza(r, soluzione['evidenze'])}}}]"
-            sviluppo = [passaggi[p] for p in contenuto["passaggi"]] if esercizio else []
+            sviluppo = [p["testo"] for p in passaggi.values() if p["evidenza"] == id_]
             sviluppo += contenuto.get("passaggi_docente", [])
             if not sviluppo:
                 raise ValueError(f"{id_}: servono passaggi risolutivi o azioni osservabili.")
@@ -182,28 +291,64 @@ def corpo_docente(soluzione, righe, passaggi, indicatori, livelli):
 def corpo_studenti(esercizi):
     for numero, esercizio in esercizi.items():
         yield macro("esercizio", f"{tex(numero)} — {esercizio['titolo']}")
-        for punto, sviluppi in esercizio["punti"].items():
+        for punto, lista in esercizio["punti"].items():
             if punto != "intero":
                 yield macro("punto", f"{tex(punto)})")
-            yield elenco(sviluppi.values(), "enumerate")
+            yield elenco([p["testo"] for p in lista], "enumerate")
 
 
-def genera(cartella, versione, svolgimento, livelli, classe=None):
+def approvato(cartella, versione):
+    """(dati, voce) della versione con registro approvato e allineato."""
     dati = progetto.carica(cartella)
     progetto.controlla_traccia(cartella, dati, versione)
     if versione not in dati["versioni"] or progetto.stato_versione(cartella, dati, versione, "registro") != "approvato":
         raise ValueError(f"{versione}: serve un registro approvato e allineato alla versione corrente.")
-    voce = progetto.approvazione(cartella, versione, "registro")
+    return dati, progetto.approvazione(cartella, versione, "registro")
+
+
+def scheletro(cartella, versione, griglia=None):
+    """Scrive controlli/scheletro_soluzione_<V>.json: un passaggio vuoto per evidenza (tipo dall'indicatore); il modello riempie i testi."""
+    _, voce = approvato(cartella, versione)
+    righe = check(cartelle.percorso(cartella, "registro", versione), voce.get("classe"), griglia)
+    anno = prova_lint.anno_classe(cartella)
+    esercizi, evidenze = {}, {}
+    for r in righe:
+        n, id_ = str(r["Esercizio"]), r["ID evidenza"]
+        if n == GLOBALE:
+            evidenze[id_] = {"passaggi_docente": []}
+            continue
+        evidenze[id_] = {}
+        punto = r["Punto/gruppo"].split(",")[0].strip()
+        lista = esercizi.setdefault(n, {"titolo": "", "punti": {}})["punti"].setdefault(punto, [])
+        dati = re.search(r"\bdati\b|incognit", r["Descrizione evidenza"], re.I)
+        lista.append(("dati_incognite" if dati and r["Indicatore"] in ("ANA", "IND") else TIPO_DA_INDICATORE.get(r["Indicatore"], "sviluppo"), id_))
+    for n, e in esercizi.items():
+        anas = [r for r in righe if str(r["Esercizio"]) == n and r["Indicatore"] in ("ANA", "IND")]
+        tutti = [t for lista in e["punti"].values() for t, _ in lista]
+        if anno in regole.valori()["anni_dati_incognite"] and anas and "dati_incognite" not in tutti:
+            punto = anas[0]["Punto/gruppo"].split(",")[0].strip()
+            e["punti"][punto].insert(0, ("dati_incognite", anas[0]["ID evidenza"]))
+        for punto, lista in e["punti"].items():
+            e["punti"][punto] = [{"id": f"{n}{punto}.{k}", "tipo": t, "evidenza": i, "testo": ""} for k, (t, i) in enumerate(lista, 1)]
+    out = {"revisione_registro": voce["revisione"], "argomenti": "", "esercizi": esercizi, "evidenze": evidenze}
+    dst = cartelle.percorso(cartella, "controlli", crea=True) / f"scheletro_soluzione_{versione}.json"
+    dst.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return dst
+
+
+def genera(cartella, versione, svolgimento, livelli, classe=None):
+    dati, voce = approvato(cartella, versione)
     approvazione = voce["revisione"]
     soluzione = progetto.leggi_json(cartelle.percorso(cartella, "soluzione", versione))
     if soluzione["revisione_registro"] != approvazione:
         raise ValueError("La soluzione fa riferimento a un'altra revisione. Aggiorna i collegamenti alle evidenze.")
+    completa_testi(soluzione, cartella, versione)
     griglia = soluzione.get("griglia")
     livello = voce.get("classe")
     if classe and classe != livello:
         raise ValueError("Livello classe diverso da quello approvato")
     righe = check(cartelle.percorso(cartella, "registro", versione), livello, griglia)
-    passaggi, matrice = struttura(soluzione, righe)
+    passaggi, matrice = struttura(soluzione, righe, prova_lint.anno_classe(cartella))
     problemi = progetto.copertura(cartella, versione, matrice, righe)
     if problemi:
         raise ValueError("\n".join(problemi))
@@ -241,9 +386,14 @@ if __name__ == "__main__":
     parser.add_argument("cartella", type=Path)
     parser.add_argument("versione")
     parser.add_argument("--svolgimento", action="store_true", help="compone anche lo svolgimento studenti")
+    parser.add_argument("--scheletro", action="store_true", help="scrive lo scheletro della soluzione (passaggi vuoti per evidenza) e termina")
+    parser.add_argument("--griglia", help="griglia concordata (con --scheletro)")
     parser.add_argument("--livelli", action="store_true", help="include i descrittori dei livelli nel correttore")
     args = parser.parse_args()
     try:
-        genera(args.cartella, args.versione, args.svolgimento, args.livelli)
+        if args.scheletro:
+            print(scheletro(args.cartella, args.versione, args.griglia))
+        else:
+            genera(args.cartella, args.versione, args.svolgimento, args.livelli)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as errore:
         sys.exit(str(errore))

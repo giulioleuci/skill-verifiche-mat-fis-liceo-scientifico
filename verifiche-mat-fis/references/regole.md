@@ -27,6 +27,14 @@ Fonte unica di valori e regole, letta dagli script con `regole.valori()` e `rego
  "similarita_max": 0.85,
  "lunghezza_max": 100,
  "azioni_max": 2,
+ "passaggio_max": 300,
+ "tipi_passaggio": {
+  "dati_incognite": ["ANA", "IND", "DAT"], "strategia": ["ANA", "IND", "DAT"], "lettura": ["ANA", "IND", "DAT"],
+  "sviluppo": ["SVI", "DAT"], "sostituzione": ["SVI", "DAT"], "calcolo_numerico": ["SVI", "DAT"],
+  "grafico": ["COM", "DAT"], "schema": ["COM", "DAT"], "argomentazione": ["ARG", "DAT"], "controllo": ["ARG", "DAT"]
+ },
+ "metodi_vietati": {"arc": 4, "analisi": 5},
+ "anni_dati_incognite": [1, 2],
  "verbi_vietati": ["Comprende", "Conosce", "Capisce", "Sa", "Ricorda", "Coglie", "Padroneggia", "Apprezza"],
  "verbi_osservabili": ["Calcola", "Ricava", "Scrive", "Imposta", "Verifica", "Traduce", "Risolve", "Spiega", "Usa", "Determina", "Sceglie", "Giustifica", "Conferma", "Rappresenta", "Commenta", "Valuta", "Confronta", "Separa", "Organizza", "Motiva", "Esegue", "Riporta", "Collega", "Integra", "Indica", "Disegna", "Traccia", "Applica", "Deriva", "Dimostra", "Discute", "Interpreta", "Esprime", "Trasforma", "Semplifica", "Costruisce", "Elenca", "Nomina", "Legge", "Misura", "Stima", "Esamina", "Stabilisce", "Seleziona", "Distingue", "Cita", "Dichiara", "Riscrive", "Sostituisce", "Isola", "Quantifica", "Scompone", "Proietta", "Studia", "Analizza", "Argomenta", "Completa", "Annota", "Mette", "Applica", "Formula", "Associa", "Riconosce", "Individua"]
 }
@@ -83,6 +91,18 @@ I livelli osservabili sono esclusi di default e si includono solo su richiesta d
 ## REGOLA-COR-04 · Nessuna pagina di istruzioni
 
 Il correttore non contiene pagine di istruzioni per colleghi: solo legenda, registro, evidenze e criteri.
+
+## REGOLA-COR-05 · Passaggi sequenziali tipizzati
+
+In `soluzione_<V>.json` ogni punto è una lista ordinata di passaggi `{id, tipo, evidenza, testo}`. Ogni passaggio ha una sola evidenza (un'azione si valuta in una sola evidenza); un'evidenza può averne più d'uno. Il tipo è uno di quelli di `tipi_passaggio` e l'indicatore dell'evidenza deve essere tra quelli ammessi per il tipo; le voci del laboratorio (DOC, ANL, RAP) non sono tipizzate. Schema: `strategia` (ANA), poi `sviluppo` in lettere (SVI), poi `sostituzione` numerica (SVI) come passaggio a sé se il risultato è trovato in lettere, oppure un solo `calcolo_numerico`. `lettura` (ANA) si usa se un grafico o uno schema va letto, `grafico` e `schema` (COM) se va disegnato. Le evidenze complessive non hanno passaggi: restano `passaggi_docente`.
+
+## REGOLA-COR-06 · Dati e incognite in prima e seconda
+
+Negli anni di `anni_dati_incognite` ogni esercizio con evidenze ANA o IND ha almeno un passaggio `dati_incognite`. Se l'esercizio non è un problema (calcolo puro, dimostrazione) si dichiara `"problema": false`; nel dubbio si chiede al docente.
+
+## REGOLA-COR-07 · Niente superfluo nella soluzione
+
+Il modello scrive solo ciò che lo script non ricava. Si omettono: `testo` degli esercizi (copiato dalla prova), campi vuoti (`criteri`, `passaggi_docente`, `alternative`, `errori_tipici`, `dipende_da`), criteri già scritti per un'altra evidenza o già nella nota del docente (lo script la riporta da sé), passaggi di oltre `passaggio_max` caratteri (esclusi i `\ris{}`). Il superamento è un avviso: `correttore.py` stampa il conteggio e i primi casi.
 
 ## REGOLA-QUI-01 · «Nessuna delle precedenti» e «tutte le precedenti»
 

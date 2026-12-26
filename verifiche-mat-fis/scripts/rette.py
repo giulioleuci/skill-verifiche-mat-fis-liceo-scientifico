@@ -125,6 +125,9 @@ def scaletta(config):
     return "\n".join(righe), durata
 
 
+TIPO = {"ANA": "strategia", "SVI": "sviluppo", "ARG": "argomentazione", "COM": "schema"}
+
+
 def contenuti(config):
     testo, punti, risultati, _ = esercizio(config["dati"], config["contesto"], config["ridotta"])
     base, intermedio, avanzato = registro_evidenze.BERSAGLIO[config["classe"]]
@@ -140,7 +143,7 @@ def contenuti(config):
     registro, svolgimenti, evidenze = [], {}, {}
     progressivi = dict.fromkeys(quote, 0)
     for punto, (_, _, _, azioni) in zip("abcde", punti):
-        svolgimenti[punto] = {}
+        svolgimenti[punto] = []
         for indicatore, peso, descrizione, svolgimento, livello in azioni:
             eid = f"E{len(registro) + 1:02d}"
             prima = quote[livello] * progressivi[livello] // totali[livello]
@@ -148,9 +151,8 @@ def contenuti(config):
             massimo = quote[livello] * progressivi[livello] // totali[livello] - prima
             valori = (eid, 1, punto, indicatore, SIGLA, massimo, descrizione, "Retta", livello, "", "sì", "")  # la verifica sulle rette è tutta su voci minime della 3ª
             registro.append(dict(zip(registro_evidenze.COLS, valori)))
-            passaggio = f"{punto}.{indicatore}"
-            svolgimenti[punto][passaggio] = svolgimento
-            evidenze[eid] = {"passaggi": [passaggio]}
+            svolgimenti[punto].append({"id": f"{punto}.{len(svolgimenti[punto]) + 1}", "tipo": TIPO[indicatore], "evidenza": eid, "testo": svolgimento})
+            evidenze[eid] = {}
     soluzione = {"materia": "Matematica", "classe": "Classe terza", "argomenti": "Retta nel piano cartesiano",
                  "esercizi": {"1": {"titolo": "Rette nel piano cartesiano",
                                     "testo": traccia(testo, punti, prova=False), "punti": svolgimenti}},

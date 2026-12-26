@@ -6,96 +6,243 @@
  "esercizi": {
   "1": {
    "titolo": "Problema: circuito RL",
-   "testo": "Un circuito è formato da un generatore ideale di f.e.m. $\\varepsilon=\\um{12.0}{V}$, da un resistore di resistenza $R=\\um{40}{\\ohm}$ e da un induttore di induttanza nominale $L=\\um{0.80}{H}$ (tolleranza $10\\%$), collegati in serie come in figura. L'interruttore è chiuso all'istante $t=0$, con corrente nulla. Si trascura la resistenza dell'induttore.\n\\begin{enumerate}[label=\\alph*),leftmargin=*,nosep]\\item Scrivi l'equazione differenziale per $i(t)$ ricavata con la legge delle maglie e verifica che la funzione $i(t)=\\dfrac{\\varepsilon}{R}\\left(1-e^{-t/\\tau}\\right)$, con $\\tau=L/R$, la soddisfa con $i(0)=0$. Calcola $\\tau$.\\item Studia $i(t)$ per $t\\ge0$ (limite per $t\\to+\\infty$, monotonia, concavità) e disegna il grafico, indicando il valore di $i$ all'istante $t=\\tau$.\\item Calcola, fra $t=0$ e $t=2\\tau$, l'energia fornita dal generatore e quella dissipata nel resistore; confrontale con l'energia immagazzinata nell'induttore all'istante $t=2\\tau$ e commenta il bilancio.\\item In laboratorio la corrente è misurata a diversi istanti (tabella della prova), con $I_\\infty=\\um{300}{mA}$ a regime. Linearizza la legge $i(t)$ con un logaritmo, rappresenta i dati linearizzati e determina $\\tau$ con la retta di regressione; ricava $L$ e confrontala con il valore nominale e la sua tolleranza.\\end{enumerate}",
    "punti": {
-    "a": {
-     "1a1": "Legge delle maglie: $\\varepsilon-L\\,\\dfrac{di}{dt}=R\\,i$, cioè l'equazione differenziale $L\\,i'(t)+R\\,i(t)=\\varepsilon$.",
-     "1a2": "Derivata della funzione data: $i'(t)=\\dfrac{\\varepsilon}{R\\tau}\\,e^{-t/\\tau}=\\dfrac{\\varepsilon}{L}\\,e^{-t/\\tau}$. Sostituzione: $L\\,i'+R\\,i=\\varepsilon\\,e^{-t/\\tau}+\\varepsilon\\left(1-e^{-t/\\tau}\\right)=\\varepsilon$, quindi l'equazione è soddisfatta per ogni $t$.",
-     "1a3": "Condizione iniziale: $i(0)=\\dfrac{\\varepsilon}{R}\\,(1-1)=0$. Costante di tempo: $\\tau=\\dfrac{L}{R}=\\ris{tau}$."
-    },
-    "b": {
-     "1b1": "Si studiano il segno di $i'$ (monotonia) e quello di $i''$ (concavità) per $t\\ge0$.",
-     "1b2": "Limite: $\\lim_{t\\to+\\infty}i(t)=\\dfrac{\\varepsilon}{R}=\\ris{Iinf}$. Derivate: $i'(t)=\\dfrac{\\varepsilon}{L}\\,e^{-t/\\tau}>0$ e $i''(t)=-\\dfrac{\\varepsilon}{L\\tau}\\,e^{-t/\\tau}<0$ per ogni $t$; in particolare $i'(0)=\\dfrac{\\varepsilon}{L}=\\ris{di0}$.",
-     "1b3": "Grafico: curva crescente e concava verso il basso, che parte da $0$ con pendenza $\\varepsilon/L$ e ha come asintoto la retta $i=\\ris{Iinf}$. All'istante $\\tau$: $i(\\tau)=\\dfrac{\\varepsilon}{R}\\,(1-e^{-1})=\\ris{i_tau}$, il $\\ris{i_tau_perc}$ del valore di regime. \\begin{center}\\ris{grafico_i}\\end{center}",
-     "1b4": "A regime $i'=0$, quindi $L\\,i'=0$ e l'equazione dà $\\varepsilon=R\\,i$: la corrente di regime è $\\varepsilon/R$, come nel limite."
-    },
-    "c": {
-     "1c1": "Le potenze sono $\\varepsilon\\,i$ (generatore) e $R\\,i^2$ (resistore); le energie si ottengono integrando su $[0,2\\tau]$: $E_{\\text{gen}}=\\displaystyle\\int_0^{2\\tau}\\varepsilon\\,i\\,dt$ e $E_R=\\displaystyle\\int_0^{2\\tau}R\\,i^2\\,dt$.",
-     "1c2": "Con $I_\\infty=\\varepsilon/R$: $E_{\\text{gen}}=\\varepsilon I_\\infty\\bigl[t+\\tau e^{-t/\\tau}\\bigr]_0^{2\\tau}=\\varepsilon I_\\infty\\tau\\,(1+e^{-2})=\\ris{E_gen}$.",
-     "1c3": "$E_R=R I_\\infty^2\\displaystyle\\int_0^{2\\tau}\\left(1-e^{-t/\\tau}\\right)^2dt=\\varepsilon I_\\infty\\tau\\left(\\tfrac12+2e^{-2}-\\tfrac12e^{-4}\\right)=\\ris{E_res}$.",
-     "1c4": "Energia immagazzinata: $i(2\\tau)=\\dfrac{\\varepsilon}{R}\\,(1-e^{-2})=\\ris{i_2tau}$ e $E_L=\\tfrac12\\,L\\,i(2\\tau)^2=\\ris{E_ind}$. \\begin{center}\\begin{tabular}{lll}\\toprule $E_{\\text{gen}}$ & $E_R$ & $E_L$\\\\ \\midrule \\ris{E_gen} & \\ris{E_res} & \\ris{E_ind}\\\\ \\bottomrule\\end{tabular}\\end{center}",
-     "1c5": "Bilancio: $E_R+E_L=E_{\\text{gen}}$, perché l'energia fornita o è dissipata o è immagazzinata. L'induttore trattiene il $\\ris{quota_ind}$ dell'energia fornita; a regime non assorbe più energia e tutta la potenza del generatore è dissipata in $R$."
-    },
-    "d": {
-     "1d1": "Da $i=I_\\infty\\left(1-e^{-t/\\tau}\\right)$ si ha $1-\\dfrac{i}{I_\\infty}=e^{-t/\\tau}$ e, con il logaritmo naturale, $y=\\ln\\!\\left(1-\\dfrac{i}{I_\\infty}\\right)=-\\dfrac{t}{\\tau}$: una retta per l'origine con pendenza $-1/\\tau$.",
-     "1d2": "Valori linearizzati (con $I_\\infty=\\um{300}{mA}$) e grafico con la retta di regressione. \\begin{center}\\ris{tabella_lin}\\end{center}\\begin{center}\\ris{grafico_lin}\\end{center}",
-     "1d3": "Regressione lineare di $y$ in $t$: pendenza $a=\\ris{pendenza}$ e intercetta $\\ris{intercetta}$, compatibile con $0$ come previsto. Costante di tempo: $\\tau=-\\dfrac{1}{a}=\\ris{tau_m}$.",
-     "1d4": "Induttanza: $L=\\tau R=\\ris{L_m}$. L'intervallo di tolleranza del valore nominale è da $\\ris{L_min}$ a $\\ris{L_max}$: il valore misurato vi cade, con uno scostamento di $\\ris{L_scost}$ dal nominale, quindi dati e valore nominale sono compatibili."
-    }
+    "a": [
+     {
+      "id": "1a1",
+      "tipo": "strategia",
+      "evidenza": "E01",
+      "testo": "Legge delle maglie: $\\varepsilon-L\\,\\dfrac{di}{dt}=R\\,i$, cioè l'equazione differenziale $L\\,i'(t)+R\\,i(t)=\\varepsilon$."
+     },
+     {
+      "id": "1a2",
+      "tipo": "sviluppo",
+      "evidenza": "E02",
+      "testo": "Derivata della funzione data: $i'(t)=\\dfrac{\\varepsilon}{R\\tau}\\,e^{-t/\\tau}=\\dfrac{\\varepsilon}{L}\\,e^{-t/\\tau}$. Sostituzione: $L\\,i'+R\\,i=\\varepsilon\\,e^{-t/\\tau}+\\varepsilon\\left(1-e^{-t/\\tau}\\right)=\\varepsilon$, quindi l'equazione è soddisfatta per ogni $t$."
+     },
+     {
+      "id": "1a3",
+      "tipo": "sviluppo",
+      "evidenza": "E03",
+      "testo": "Condizione iniziale: $i(0)=\\dfrac{\\varepsilon}{R}\\,(1-1)=0$. Costante di tempo: $\\tau=\\dfrac{L}{R}=\\ris{tau}$."
+     }
+    ],
+    "b": [
+     {
+      "id": "1b1",
+      "tipo": "strategia",
+      "evidenza": "E04",
+      "testo": "Si studiano il segno di $i'$ (monotonia) e quello di $i''$ (concavità) per $t\\ge0$."
+     },
+     {
+      "id": "1b2",
+      "tipo": "sviluppo",
+      "evidenza": "E05",
+      "testo": "Limite: $\\lim_{t\\to+\\infty}i(t)=\\dfrac{\\varepsilon}{R}=\\ris{Iinf}$. Derivate: $i'(t)=\\dfrac{\\varepsilon}{L}\\,e^{-t/\\tau}>0$ e $i''(t)=-\\dfrac{\\varepsilon}{L\\tau}\\,e^{-t/\\tau}<0$ per ogni $t$; in particolare $i'(0)=\\dfrac{\\varepsilon}{L}=\\ris{di0}$."
+     },
+     {
+      "id": "1b3",
+      "tipo": "lettura",
+      "evidenza": "E06",
+      "testo": "Grafico: curva crescente e concava verso il basso, che parte da $0$ con pendenza $\\varepsilon/L$ e ha come asintoto la retta $i=\\ris{Iinf}$. All'istante $\\tau$: $i(\\tau)=\\dfrac{\\varepsilon}{R}\\,(1-e^{-1})=\\ris{i_tau}$, il $\\ris{i_tau_perc}$ del valore di regime. \\begin{center}\\ris{grafico_i}\\end{center}"
+     },
+     {
+      "id": "1b4",
+      "tipo": "argomentazione",
+      "evidenza": "E07",
+      "testo": "A regime $i'=0$, quindi $L\\,i'=0$ e l'equazione dà $\\varepsilon=R\\,i$: la corrente di regime è $\\varepsilon/R$, come nel limite."
+     }
+    ],
+    "c": [
+     {
+      "id": "1c1",
+      "tipo": "strategia",
+      "evidenza": "E08",
+      "testo": "Le potenze sono $\\varepsilon\\,i$ (generatore) e $R\\,i^2$ (resistore); le energie si ottengono integrando su $[0,2\\tau]$: $E_{\\text{gen}}=\\displaystyle\\int_0^{2\\tau}\\varepsilon\\,i\\,dt$ e $E_R=\\displaystyle\\int_0^{2\\tau}R\\,i^2\\,dt$."
+     },
+     {
+      "id": "1c2",
+      "tipo": "sviluppo",
+      "evidenza": "E09",
+      "testo": "Con $I_\\infty=\\varepsilon/R$: $E_{\\text{gen}}=\\varepsilon I_\\infty\\bigl[t+\\tau e^{-t/\\tau}\\bigr]_0^{2\\tau}=\\varepsilon I_\\infty\\tau\\,(1+e^{-2})=\\ris{E_gen}$."
+     },
+     {
+      "id": "1c3",
+      "tipo": "sviluppo",
+      "evidenza": "E10",
+      "testo": "$E_R=R I_\\infty^2\\displaystyle\\int_0^{2\\tau}\\left(1-e^{-t/\\tau}\\right)^2dt=\\varepsilon I_\\infty\\tau\\left(\\tfrac12+2e^{-2}-\\tfrac12e^{-4}\\right)=\\ris{E_res}$."
+     },
+     {
+      "id": "1c4",
+      "tipo": "lettura",
+      "evidenza": "E11",
+      "testo": "Energia immagazzinata: $i(2\\tau)=\\dfrac{\\varepsilon}{R}\\,(1-e^{-2})=\\ris{i_2tau}$ e $E_L=\\tfrac12\\,L\\,i(2\\tau)^2=\\ris{E_ind}$. \\begin{center}\\begin{tabular}{lll}\\toprule $E_{\\text{gen}}$ & $E_R$ & $E_L$\\\\ \\midrule \\ris{E_gen} & \\ris{E_res} & \\ris{E_ind}\\\\ \\bottomrule\\end{tabular}\\end{center}"
+     },
+     {
+      "id": "1c5",
+      "tipo": "argomentazione",
+      "evidenza": "E12",
+      "testo": "Bilancio: $E_R+E_L=E_{\\text{gen}}$, perché l'energia fornita o è dissipata o è immagazzinata. L'induttore trattiene il $\\ris{quota_ind}$ dell'energia fornita; a regime non assorbe più energia e tutta la potenza del generatore è dissipata in $R$."
+     }
+    ],
+    "d": [
+     {
+      "id": "1d1",
+      "tipo": "strategia",
+      "evidenza": "E13",
+      "testo": "Da $i=I_\\infty\\left(1-e^{-t/\\tau}\\right)$ si ha $1-\\dfrac{i}{I_\\infty}=e^{-t/\\tau}$ e, con il logaritmo naturale, $y=\\ln\\!\\left(1-\\dfrac{i}{I_\\infty}\\right)=-\\dfrac{t}{\\tau}$: una retta per l'origine con pendenza $-1/\\tau$."
+     },
+     {
+      "id": "1d2",
+      "tipo": "lettura",
+      "evidenza": "E14",
+      "testo": "Valori linearizzati (con $I_\\infty=\\um{300}{mA}$) e grafico con la retta di regressione. \\begin{center}\\ris{tabella_lin}\\end{center}\\begin{center}\\ris{grafico_lin}\\end{center}"
+     },
+     {
+      "id": "1d3",
+      "tipo": "sviluppo",
+      "evidenza": "E15",
+      "testo": "Regressione lineare di $y$ in $t$: pendenza $a=\\ris{pendenza}$ e intercetta $\\ris{intercetta}$, compatibile con $0$ come previsto. Costante di tempo: $\\tau=-\\dfrac{1}{a}=\\ris{tau_m}$."
+     },
+     {
+      "id": "1d4",
+      "tipo": "argomentazione",
+      "evidenza": "E16",
+      "testo": "Induttanza: $L=\\tau R=\\ris{L_m}$. L'intervallo di tolleranza del valore nominale è da $\\ris{L_min}$ a $\\ris{L_max}$: il valore misurato vi cade, con uno scostamento di $\\ris{L_scost}$ dal nominale, quindi dati e valore nominale sono compatibili."
+     }
+    ]
    }
   },
   "2": {
    "titolo": "Quesito: volume di rotazione",
-   "testo": "Sia $f(x)=\\dfrac{1}{\\sqrt{1+x^2}}$. La regione di piano compresa fra il grafico di $f$, l'asse $x$ e le rette $x=0$ e $x=2$ ruota attorno all'asse $x$. Disegna la regione, scrivi e calcola il volume del solido ottenuto e confrontalo con il volume del cilindro di raggio $1$ e altezza $2$ che lo contiene.",
    "punti": {
-    "intero": {
-     "2p1": "Regione: $f$ è positiva e decrescente, da $f(0)=1$ a $f(2)=\\ris{f2}$; la regione sta sotto il grafico, sopra l'asse $x$, fra $x=0$ e $x=2$. Il solido è un tronco a sezioni circolari di raggio $f(x)$. \\begin{center}\\ris{grafico_solido}\\end{center}",
-     "2p2": "Volume: $V=\\pi\\displaystyle\\int_0^2 f(x)^2\\,dx=\\pi\\displaystyle\\int_0^2\\dfrac{dx}{1+x^2}$.",
-     "2p3": "L'integrando è $\\dfrac{1}{1+x^2}$, la cui primitiva è $\\arctan x$.",
-     "2p4": "$V=\\pi\\bigl[\\arctan x\\bigr]_0^2=\\pi\\arctan 2=\\ris{V}$.",
-     "2p5": "Cilindro circoscritto: $V_{\\text{cil}}=\\pi\\cdot1^2\\cdot2=\\ris{V_cil}$. Rapporto: $V/V_{\\text{cil}}=\\ris{V_rapp}$; il solido occupa meno del cilindro perché $f$ scende da $1$ a $\\ris{f2}$."
-    }
+    "intero": [
+     {
+      "id": "2p1",
+      "tipo": "lettura",
+      "evidenza": "E17",
+      "testo": "Regione: $f$ è positiva e decrescente, da $f(0)=1$ a $f(2)=\\ris{f2}$; la regione sta sotto il grafico, sopra l'asse $x$, fra $x=0$ e $x=2$. Il solido è un tronco a sezioni circolari di raggio $f(x)$. \\begin{center}\\ris{grafico_solido}\\end{center}"
+     },
+     {
+      "id": "2p2",
+      "tipo": "strategia",
+      "evidenza": "E18",
+      "testo": "Volume: $V=\\pi\\displaystyle\\int_0^2 f(x)^2\\,dx=\\pi\\displaystyle\\int_0^2\\dfrac{dx}{1+x^2}$."
+     },
+     {
+      "id": "2p3",
+      "tipo": "sviluppo",
+      "evidenza": "E19",
+      "testo": "L'integrando è $\\dfrac{1}{1+x^2}$, la cui primitiva è $\\arctan x$."
+     },
+     {
+      "id": "2p4",
+      "tipo": "sviluppo",
+      "evidenza": "E20",
+      "testo": "$V=\\pi\\bigl[\\arctan x\\bigr]_0^2=\\pi\\arctan 2=\\ris{V}$."
+     },
+     {
+      "id": "2p5",
+      "tipo": "argomentazione",
+      "evidenza": "E21",
+      "testo": "Cilindro circoscritto: $V_{\\text{cil}}=\\pi\\cdot1^2\\cdot2=\\ris{V_cil}$. Rapporto: $V/V_{\\text{cil}}=\\ris{V_rapp}$; il solido occupa meno del cilindro perché $f$ scende da $1$ a $\\ris{f2}$."
+     }
+    ]
    }
   },
   "3": {
    "titolo": "Quesito: f.e.m. indotta",
-   "testo": "Una bobina di $N=200$ spire, ciascuna di area $S=\\um{50}{cm^2}$, ha l'asse parallelo a un campo magnetico uniforme la cui intensità varia nel tempo come $B(t)=B_0\\,\\dfrac{t}{T}\\,e^{-t/T}$, con $B_0=\\um{0.40}{T}$ e $T=\\um{0.50}{s}$. Scrivi la f.e.m. indotta $\\varepsilon(t)$, determina in quali istanti si annulla e in quale istante $t\\ge0$ è massima in modulo; spiega il verso della corrente indotta per $0<t<T$.",
    "punti": {
-    "intero": {
-     "3p1": "Legge di Faraday-Neumann-Lenz per $N$ spire: $\\varepsilon=-N\\,\\dfrac{d\\Phi_1}{dt}$, con $\\Phi_1(t)=B(t)\\,S$ flusso attraverso una spira (asse parallelo al campo).",
-     "3p2": "Derivata: $\\dfrac{d}{dt}\\left(\\dfrac{t}{T}e^{-t/T}\\right)=\\dfrac{1}{T}\\left(1-\\dfrac{t}{T}\\right)e^{-t/T}$, da cui $\\varepsilon(t)=\\dfrac{N S B_0}{T}\\left(\\dfrac{t}{T}-1\\right)e^{-t/T}$ con $\\dfrac{N S B_0}{T}=\\ris{k_fem}$.",
-     "3p3": "Zeri: $\\varepsilon(t)=0$ solo per $t=T=\\ris{fem_T}$. Punti stazionari: $\\varepsilon'(t)=\\dfrac{N S B_0}{T^2}\\left(2-\\dfrac{t}{T}\\right)e^{-t/T}$, nulla per $t=2T=\\ris{t_staz}$.",
-     "3p4": "$\\varepsilon$ è continua per $t\\ge0$ e tende a $0$ per $t\\to+\\infty$: i candidati al massimo di $\\lvert\\varepsilon\\rvert$ sono l'estremo $t=0$ e il punto stazionario $t=2T$.",
-     "3p5": "Valori: $\\lvert\\varepsilon(0)\\rvert=\\ris{fem0}$ e $\\varepsilon(2T)=\\dfrac{N S B_0}{T}\\,e^{-2}=\\ris{fem_staz}$, pari a $\\ris{fem_rapp}$ volte il primo. Il massimo in modulo si ha a $t=0$.",
-     "3p6": "Per $0<t<T$ il campo cresce e con esso il flusso: per la legge di Lenz la corrente indotta genera un campo opposto a $\\vec B$, cioè è oraria per un osservatore verso cui $\\vec B$ è diretto. Concorda con $\\varepsilon<0$ rispetto al verso positivo associato a $\\vec B$."
-    }
+    "intero": [
+     {
+      "id": "3p1",
+      "tipo": "strategia",
+      "evidenza": "E22",
+      "testo": "Legge di Faraday-Neumann-Lenz per $N$ spire: $\\varepsilon=-N\\,\\dfrac{d\\Phi_1}{dt}$, con $\\Phi_1(t)=B(t)\\,S$ flusso attraverso una spira (asse parallelo al campo)."
+     },
+     {
+      "id": "3p2",
+      "tipo": "sviluppo",
+      "evidenza": "E23",
+      "testo": "Derivata: $\\dfrac{d}{dt}\\left(\\dfrac{t}{T}e^{-t/T}\\right)=\\dfrac{1}{T}\\left(1-\\dfrac{t}{T}\\right)e^{-t/T}$, da cui $\\varepsilon(t)=\\dfrac{N S B_0}{T}\\left(\\dfrac{t}{T}-1\\right)e^{-t/T}$ con $\\dfrac{N S B_0}{T}=\\ris{k_fem}$."
+     },
+     {
+      "id": "3p3",
+      "tipo": "sviluppo",
+      "evidenza": "E24",
+      "testo": "Zeri: $\\varepsilon(t)=0$ solo per $t=T=\\ris{fem_T}$. Punti stazionari: $\\varepsilon'(t)=\\dfrac{N S B_0}{T^2}\\left(2-\\dfrac{t}{T}\\right)e^{-t/T}$, nulla per $t=2T=\\ris{t_staz}$."
+     },
+     {
+      "id": "3p4",
+      "tipo": "strategia",
+      "evidenza": "E25",
+      "testo": "$\\varepsilon$ è continua per $t\\ge0$ e tende a $0$ per $t\\to+\\infty$: i candidati al massimo di $\\lvert\\varepsilon\\rvert$ sono l'estremo $t=0$ e il punto stazionario $t=2T$."
+     },
+     {
+      "id": "3p5",
+      "tipo": "lettura",
+      "evidenza": "E26",
+      "testo": "Valori: $\\lvert\\varepsilon(0)\\rvert=\\ris{fem0}$ e $\\varepsilon(2T)=\\dfrac{N S B_0}{T}\\,e^{-2}=\\ris{fem_staz}$, pari a $\\ris{fem_rapp}$ volte il primo. Il massimo in modulo si ha a $t=0$."
+     },
+     {
+      "id": "3p6",
+      "tipo": "argomentazione",
+      "evidenza": "E27",
+      "testo": "Per $0<t<T$ il campo cresce e con esso il flusso: per la legge di Lenz la corrente indotta genera un campo opposto a $\\vec B$, cioè è oraria per un osservatore verso cui $\\vec B$ è diretto. Concorda con $\\varepsilon<0$ rispetto al verso positivo associato a $\\vec B$."
+     }
+    ]
    }
   },
   "4": {
    "titolo": "Quesito: distribuzione binomiale",
-   "testo": "Un rivelatore registra correttamente ciascun evento con probabilità $p=0{,}70$, indipendentemente dagli altri. Su $n=10$ eventi, la variabile $X$ conta quelli registrati correttamente. Calcola la probabilità che almeno $7$ eventi siano registrati correttamente, rappresenta con un istogramma la distribuzione di $X$ e commenta il significato di valore atteso e deviazione standard rispetto a questa probabilità.",
    "punti": {
-    "intero": {
-     "4p1": "Eventi indipendenti, due esiti, probabilità costante: $X$ è binomiale con $n=10$ e $p=0{,}70$, $P(X=k)=\\dbinom{n}{k}\\,p^k(1-p)^{n-k}$.",
-     "4p2": "$P(X\\ge7)=P(7)+P(8)+P(9)+P(10)=\\ris{p7}$, cioè $\\ris{p7_perc}$.",
-     "4p3": "Distribuzione per $k=0,\\dots,10$. \\begin{center}\\ris{tabella_binomiale}\\end{center}",
-     "4p4": "Istogramma con una barra di altezza $P(X=k)$ per ogni $k$; il massimo è in $k=7$, con $P(X=7)=\\ris{p_max}$. \\begin{center}\\ris{grafico_binomiale}\\end{center}",
-     "4p5": "Valore atteso $\\mu=np=\\ris{mu}$ e deviazione standard $\\sigma=\\sqrt{np(1-p)}=\\ris{sigma}$. La soglia $7$ coincide con il valore atteso, ma la probabilità di raggiungerla o superarla ($\\ris{p7_perc}$) supera il $50\\%$: la distribuzione è asimmetrica e la barra in $k=7$ è la più alta. I risultati si addensano entro uno scarto $\\sigma$ dal valore atteso."
-    }
+    "intero": [
+     {
+      "id": "4p1",
+      "tipo": "strategia",
+      "evidenza": "E28",
+      "testo": "Eventi indipendenti, due esiti, probabilità costante: $X$ è binomiale con $n=10$ e $p=0{,}70$, $P(X=k)=\\dbinom{n}{k}\\,p^k(1-p)^{n-k}$."
+     },
+     {
+      "id": "4p2",
+      "tipo": "sviluppo",
+      "evidenza": "E29",
+      "testo": "$P(X\\ge7)=P(7)+P(8)+P(9)+P(10)=\\ris{p7}$, cioè $\\ris{p7_perc}$."
+     },
+     {
+      "id": "4p3",
+      "tipo": "lettura",
+      "evidenza": "E30",
+      "testo": "Distribuzione per $k=0,\\dots,10$. \\begin{center}\\ris{tabella_binomiale}\\end{center}"
+     },
+     {
+      "id": "4p4",
+      "tipo": "lettura",
+      "evidenza": "E31",
+      "testo": "Istogramma con una barra di altezza $P(X=k)$ per ogni $k$; il massimo è in $k=7$, con $P(X=7)=\\ris{p_max}$. \\begin{center}\\ris{grafico_binomiale}\\end{center}"
+     },
+     {
+      "id": "4p5",
+      "tipo": "argomentazione",
+      "evidenza": "E32",
+      "testo": "Valore atteso $\\mu=np=\\ris{mu}$ e deviazione standard $\\sigma=\\sqrt{np(1-p)}=\\ris{sigma}$. La soglia $7$ coincide con il valore atteso, ma la probabilità di raggiungerla o superarla ($\\ris{p7_perc}$) supera il $50\\%$: la distribuzione è asimmetrica e la barra in $k=7$ è la più alta. I risultati si addensano entro uno scarto $\\sigma$ dal valore atteso."
+     }
+    ]
    }
   }
  },
  "evidenze": {
   "E01": {
-   "passaggi": [
-    "1a1"
-   ],
    "criteri": [
     "Sono accettate la forma $\\varepsilon=L\\,i'+R\\,i$ e la forma con il segno della f.e.m. autoindotta, purché coerenti."
    ]
   },
   "E02": {
-   "passaggi": [
-    "1a2"
-   ],
    "errori_tipici": [
     "Verifica solo per qualche valore di $t$ invece che per ogni $t$."
    ]
   },
   "E03": {
-   "passaggi": [
-    "1a3"
-   ],
    "dipende_da": [
     {
      "evidenza": "E02",
@@ -103,23 +250,13 @@
     }
    ]
   },
-  "E04": {
-   "passaggi": [
-    "1b1"
-   ]
-  },
+  "E04": {},
   "E05": {
-   "passaggi": [
-    "1b2"
-   ],
    "errori_tipici": [
     "Calcola la derivata prima ma non la seconda e non conclude sulla concavità."
    ]
   },
   "E06": {
-   "passaggi": [
-    "1b3"
-   ],
    "dipende_da": [
     {
      "evidenza": "E05",
@@ -127,20 +264,9 @@
     }
    ]
   },
-  "E07": {
-   "passaggi": [
-    "1b4"
-   ]
-  },
-  "E08": {
-   "passaggi": [
-    "1c1"
-   ]
-  },
+  "E07": {},
+  "E08": {},
   "E09": {
-   "passaggi": [
-    "1c2"
-   ],
    "dipende_da": [
     {
      "evidenza": "E08",
@@ -149,9 +275,6 @@
    ]
   },
   "E10": {
-   "passaggi": [
-    "1c3"
-   ],
    "dipende_da": [
     {
      "evidenza": "E08",
@@ -162,15 +285,8 @@
     "Sviluppa male il quadrato $\\left(1-e^{-t/\\tau}\\right)^2$."
    ]
   },
-  "E11": {
-   "passaggi": [
-    "1c4"
-   ]
-  },
+  "E11": {},
   "E12": {
-   "passaggi": [
-    "1c5"
-   ],
    "dipende_da": [
     {
      "evidenza": "E10",
@@ -178,15 +294,8 @@
     }
    ]
   },
-  "E13": {
-   "passaggi": [
-    "1d1"
-   ]
-  },
+  "E13": {},
   "E14": {
-   "passaggi": [
-    "1d2"
-   ],
    "dipende_da": [
     {
      "evidenza": "E13",
@@ -195,17 +304,11 @@
    ]
   },
   "E15": {
-   "passaggi": [
-    "1d3"
-   ],
    "criteri": [
     "Sono accettate la regressione con calcolatrice o la retta tracciata a vista, con pendenza calcolata da due punti lontani."
    ]
   },
   "E16": {
-   "passaggi": [
-    "1d4"
-   ],
    "dipende_da": [
     {
      "evidenza": "E15",
@@ -213,23 +316,13 @@
     }
    ]
   },
-  "E17": {
-   "passaggi": [
-    "2p1"
-   ]
-  },
+  "E17": {},
   "E18": {
-   "passaggi": [
-    "2p2"
-   ],
    "errori_tipici": [
     "Dimentica il quadrato di $f$ nell'integrando."
    ]
   },
   "E19": {
-   "passaggi": [
-    "2p3"
-   ],
    "dipende_da": [
     {
      "evidenza": "E18",
@@ -238,9 +331,6 @@
    ]
   },
   "E20": {
-   "passaggi": [
-    "2p4"
-   ],
    "dipende_da": [
     {
      "evidenza": "E19",
@@ -249,9 +339,6 @@
    ]
   },
   "E21": {
-   "passaggi": [
-    "2p5"
-   ],
    "dipende_da": [
     {
      "evidenza": "E20",
@@ -259,23 +346,13 @@
     }
    ]
   },
-  "E22": {
-   "passaggi": [
-    "3p1"
-   ]
-  },
+  "E22": {},
   "E23": {
-   "passaggi": [
-    "3p2"
-   ],
    "errori_tipici": [
     "Deriva solo $t/T$ o solo l'esponenziale, senza la regola del prodotto."
    ]
   },
   "E24": {
-   "passaggi": [
-    "3p3"
-   ],
    "dipende_da": [
     {
      "evidenza": "E23",
@@ -284,17 +361,11 @@
    ]
   },
   "E25": {
-   "passaggi": [
-    "3p4"
-   ],
    "criteri": [
     "Il candidato $t=0$ è spesso dimenticato: vale solo se lo studente discute l'estremo dell'intervallo."
    ]
   },
   "E26": {
-   "passaggi": [
-    "3p5"
-   ],
    "dipende_da": [
     {
      "evidenza": "E25",
@@ -303,22 +374,12 @@
    ]
   },
   "E27": {
-   "passaggi": [
-    "3p6"
-   ],
    "criteri": [
     "La spiegazione è corretta se lega l'aumento del flusso al campo indotto opposto; il verso orario o antiorario dipende dall'orientamento dichiarato."
    ]
   },
-  "E28": {
-   "passaggi": [
-    "4p1"
-   ]
-  },
+  "E28": {},
   "E29": {
-   "passaggi": [
-    "4p2"
-   ],
    "metodi": 2,
    "alternative": [
     "Evento complementare: $P(X\\ge7)=1-P(X\\le6)=\\ris{p7_compl}$."
@@ -332,9 +393,6 @@
    ]
   },
   "E30": {
-   "passaggi": [
-    "4p3"
-   ],
    "dipende_da": [
     {
      "evidenza": "E28",
@@ -343,9 +401,6 @@
    ]
   },
   "E31": {
-   "passaggi": [
-    "4p4"
-   ],
    "dipende_da": [
     {
      "evidenza": "E30",
@@ -354,9 +409,6 @@
    ]
   },
   "E32": {
-   "passaggi": [
-    "4p5"
-   ],
    "dipende_da": [
     {
      "evidenza": "E31",

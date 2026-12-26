@@ -5,7 +5,7 @@
 Usa `genera-correttore` anche per aggiornare una soluzione esistente. `rigenera-correttore` è un sinonimo.
 
 1. Leggi `stato` e il registro effettivo. Se manca o è cambiato, fermati ai [controlli del registro](registro_ods.md#1-registro-ods-prima-del-latex). Riallinea prima la versione di base e chiedi conferma per ogni revisione interessata.
-2. Per la prima stesura o cambi di metodo usa il [formato della soluzione](soluzione.md). Applica le note didattiche ai passaggi, aggiorna riferimenti, calcoli e copertura. Se cambiano solo i massimi, conserva i passaggi verificati. Aggiorna `revisione_registro` solo dopo questi controlli. Lo script riporta le note nel solo documento docente.
+2. Per la prima stesura o cambi di metodo genera lo scheletro con `python3 scripts/correttore.py NN_NOME V --scheletro` e riempi i `testo` dei passaggi nel [formato della soluzione](soluzione.md). Applica le note didattiche ai passaggi, aggiorna riferimenti, calcoli e copertura. Se cambiano solo i massimi, conserva i passaggi verificati. Aggiorna `revisione_registro` solo dopo questi controlli. Lo script riporta le note nel solo documento docente.
 3. Con LaTeX e Poppler esegui una volta `python3 scripts/compila.py correttore NN_NOME V --classe medio` col livello dichiarato. Aggiungi `--livelli` e `--svolgimento` solo su richiesta. Il comando valida, compone, controlla i numeri e pubblica insieme i PDF verificati.
 4. Senza LaTeX usa `python3 scripts/correttore.py NN_NOME V` con le stesse opzioni facoltative, poi `python3 scripts/calcoli.py lint NN_NOME V`. Consegna solo i sorgenti. Per TeX preesistente senza soluzione strutturata usa [risultati-correttore](calcoli.md). Per il laboratorio segui la [griglia autonoma](criteri_fisica.md#laboratorio-di-fisica-classi-15).
 

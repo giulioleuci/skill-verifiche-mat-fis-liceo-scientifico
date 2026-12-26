@@ -133,7 +133,7 @@ Sinonimo accettato `correttore`.
 
 **Scopo.** Compone il **correttore del docente** (PDF a colori) dal registro approvato e dalla soluzione strutturata. Su richiesta produce anche lo **svolgimento per gli studenti**.
 
-**Procedura.** Rileggi il registro approvato. Aggiorna note, passaggi e riferimenti nella [soluzione](../verifiche-mat-fis/references/soluzione.md). Usa `compila.py correttore` per i PDF. Il sinonimo `rigenera-correttore` segue gli stessi controlli.
+**Procedura.** Rileggi il registro approvato. Genera lo scheletro (`correttore.py NN_NOME V --scheletro`), riempi i testi dei passaggi tipizzati e aggiorna note e riferimenti nella [soluzione](../verifiche-mat-fis/references/soluzione.md). Usa `compila.py correttore` per i PDF. Il sinonimo `rigenera-correttore` segue gli stessi controlli.
 
 **Opzioni.** `--svolgimento` (solo su richiesta), `--livelli` (solo se richiesti), griglia di laboratorio a cinque voci (`--griglia laboratorio` nel registro e `"griglia": "laboratorio"` in `soluzione_<V>.json`: il correttore usa DOC/ANL/RAP/ARG/COM).
 

@@ -494,7 +494,7 @@ def copertura(path, name, data=None, righe=None):
         if not is_global and evidence not in linked:
             issues.append(f'evidenza {evidence}: priva di punto corrispondente')
         links = coverage.get(evidence, [])
-        if not isinstance(links, list) or not links:
+        if not isinstance(links, list) or (not links and not is_global):
             issues.append(f'evidenza {evidence}: priva di passaggi nello svolgimento')
         else:
             for step in links:

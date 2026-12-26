@@ -1,6 +1,6 @@
 {
   "revisione_registro": {
-    "sha256": "ae115bf8252a610a94a2f92291accd8c12d03b04be2dedfa47d5944a1720e610",
+    "sha256": "2fb9a387572797d31a06492f2fc477d8edc3b53c38bf627d10468d6545d15bcd",
     "contesto": "9060b6876b9b3f6f524d506e1b200cc756a889785c53b05a09ab225e447bf9ba"
   },
   "materia": "Fisica",
@@ -9,101 +9,266 @@
   "esercizi": {
     "1": {
       "titolo": "Lancio dal terrazzo",
-      "testo": "Una pallina è lanciata dal bordo di un terrazzo alto $\\um{8.0}{m}$ (si veda la figura della prova) con velocità di modulo $\\um{14}{m/s}$, inclinata di $\\ang{35}$ sopra l'orizzontale, su un terreno piano. Si trascura la resistenza dell'aria.\n\\begin{enumerate}[label=\\alph*),leftmargin=*,nosep]\\item Disegna la traiettoria, scegli il sistema di riferimento, rappresenta la velocità iniziale e l'accelerazione e scomponi la velocità iniziale.\\item Scrivi le leggi orarie e le leggi delle velocità lungo i due assi e ricava la quota massima raggiunta rispetto al terreno.\\item Determina dopo quanto tempo la pallina tocca il terreno e a quale distanza dalla base del terrazzo.\\item Calcola modulo e direzione della velocità all'impatto e spiega quale componente della velocità non è cambiata rispetto al lancio.\\end{enumerate}",
       "punti": {
-        "a": {
-          "1a1": "Riferimento: origine $O$ sul terreno, sotto il bordo del terrazzo; asse $x$ orizzontale nel verso del lancio, asse $y$ verticale verso l'alto. La pallina parte da $(0;\\,\\um{8.0}{m})$.",
-          "1a2": "Traiettoria: arco di parabola con la concavità verso il basso, vertice sopra il bordo, arrivo sul terreno a $x=\\ris{es1.gittata}$. \\begin{center}\\ris{es1.grafico}\\end{center}",
-          "1a3": "Vettori: $\\vec v_0$ di modulo $\\um{14}{m/s}$, inclinata di $\\ang{35}$ sopra l'asse $x$; accelerazione $\\vec g$ verticale verso il basso, di modulo $g$ (costante lungo tutto il moto).",
-          "1a4": "Componenti: $v_{0x}=v_0\\cos\\alpha=\\ris{es1.v0x}$ e $v_{0y}=v_0\\sen\\alpha=\\ris{es1.v0y}$; $a_x=0$ e $a_y=-g$."
-        },
-        "b": {
-          "1b1": "Leggi orarie: $x(t)=v_{0x}\\,t$ e $y(t)=h+v_{0y}\\,t-\\tfrac12\\,g\\,t^2$ con $h=\\um{8.0}{m}$.",
-          "1b2": "Leggi delle velocità: $v_x(t)=v_{0x}$ e $v_y(t)=v_{0y}-g\\,t$.",
-          "1b3": "Segni con $y$ verso l'alto: $a_x=0$ e $a_y=-g$, perciò compaiono $-\\tfrac12\\,g\\,t^2$ nella legge oraria verticale e $-g\\,t$ nella legge della velocità verticale; $v_{0x}$ e $v_{0y}$ sono positive.",
-          "1b4": "Vertice della traiettoria: $v_y(t_s)=0$ dà $t_s=\\dfrac{v_{0y}}{g}=\\ris{es1.t_sal}$.",
-          "1b5": "Quota massima rispetto al terreno: $y_{\\max}=y(t_s)=h+\\dfrac{v_{0y}^2}{2g}=\\ris{es1.hmax}$."
-        },
-        "c": {
-          "1c1": "Impatto sul terreno: $y(t_v)=0$, cioè $h+v_{0y}\\,t_v-\\tfrac12\\,g\\,t_v^2=0$.",
-          "1c2": "L'equazione di secondo grado in $t_v$ ha una radice negativa e una positiva; la soluzione fisica è quella positiva, $t_v=\\ris{es1.t_volo}$.",
-          "1c3": "Distanza dalla base del terrazzo: $x(t_v)=v_{0x}\\,t_v=\\ris{es1.gittata}$."
-        },
-        "d": {
-          "1d1": "Componenti all'impatto: $v_x=v_{0x}=\\ris{es1.v0x}$ e $v_y=v_{0y}-g\\,t_v=-\\ris{es1.vy_imp}$ (verso il basso).",
-          "1d2": "Modulo: $v=\\sqrt{v_x^2+v_y^2}=\\ris{es1.v_imp}$.",
-          "1d3": "Direzione: l'angolo $\\beta$ sotto l'orizzontale ha $\\tg\\beta=\\dfrac{\\lvert v_y\\rvert}{v_x}=\\ris{es1.tan_imp}$, da cui $\\beta=\\ris{es1.ang_imp}$ con la calcolatrice.",
-          "1d4": "Lungo $x$ non agisce alcuna accelerazione: $v_x$ resta uguale al valore iniziale. Il modulo supera $v_0$ perché la pallina è scesa di $h$ e la componente verticale è aumentata."
-        }
+        "a": [
+          {
+            "id": "1a1",
+            "tipo": "strategia",
+            "evidenza": "E02",
+            "testo": "Riferimento: origine $O$ sul terreno, sotto il bordo del terrazzo; asse $x$ orizzontale nel verso del lancio, asse $y$ verticale verso l'alto. La pallina parte da $(0;\\,\\um{8.0}{m})$."
+          },
+          {
+            "id": "1a2",
+            "tipo": "schema",
+            "evidenza": "E01",
+            "testo": "Traiettoria: arco di parabola con la concavità verso il basso, vertice sopra il bordo, arrivo sul terreno a $x=\\ris{es1.gittata}$. \\begin{center}\\ris{es1.grafico}\\end{center}"
+          },
+          {
+            "id": "1a3",
+            "tipo": "schema",
+            "evidenza": "E01",
+            "testo": "Vettori: $\\vec v_0$ di modulo $\\um{14}{m/s}$, inclinata di $\\ang{35}$ sopra l'asse $x$; accelerazione $\\vec g$ verticale verso il basso, di modulo $g$ (costante lungo tutto il moto)."
+          },
+          {
+            "id": "1a4",
+            "tipo": "schema",
+            "evidenza": "E01",
+            "testo": "Componenti: $v_{0x}=v_0\\cos\\alpha=\\ris{es1.v0x}$ e $v_{0y}=v_0\\sen\\alpha=\\ris{es1.v0y}$; $a_x=0$ e $a_y=-g$."
+          }
+        ],
+        "b": [
+          {
+            "id": "1b1",
+            "tipo": "strategia",
+            "evidenza": "E03",
+            "testo": "Leggi orarie: $x(t)=v_{0x}\\,t$ e $y(t)=h+v_{0y}\\,t-\\tfrac12\\,g\\,t^2$ con $h=\\um{8.0}{m}$."
+          },
+          {
+            "id": "1b2",
+            "tipo": "strategia",
+            "evidenza": "E03",
+            "testo": "Leggi delle velocità: $v_x(t)=v_{0x}$ e $v_y(t)=v_{0y}-g\\,t$."
+          },
+          {
+            "id": "1b3",
+            "tipo": "sviluppo",
+            "evidenza": "E04",
+            "testo": "Segni con $y$ verso l'alto: $a_x=0$ e $a_y=-g$, perciò compaiono $-\\tfrac12\\,g\\,t^2$ nella legge oraria verticale e $-g\\,t$ nella legge della velocità verticale; $v_{0x}$ e $v_{0y}$ sono positive."
+          },
+          {
+            "id": "1b4",
+            "tipo": "sviluppo",
+            "evidenza": "E05",
+            "testo": "Vertice della traiettoria: $v_y(t_s)=0$ dà $t_s=\\dfrac{v_{0y}}{g}=\\ris{es1.t_sal}$."
+          },
+          {
+            "id": "1b5",
+            "tipo": "sviluppo",
+            "evidenza": "E05",
+            "testo": "Quota massima rispetto al terreno: $y_{\\max}=y(t_s)=h+\\dfrac{v_{0y}^2}{2g}=\\ris{es1.hmax}$."
+          }
+        ],
+        "c": [
+          {
+            "id": "1c1",
+            "tipo": "strategia",
+            "evidenza": "E06",
+            "testo": "Impatto sul terreno: $y(t_v)=0$, cioè $h+v_{0y}\\,t_v-\\tfrac12\\,g\\,t_v^2=0$."
+          },
+          {
+            "id": "1c2",
+            "tipo": "sviluppo",
+            "evidenza": "E07",
+            "testo": "L'equazione di secondo grado in $t_v$ ha una radice negativa e una positiva; la soluzione fisica è quella positiva, $t_v=\\ris{es1.t_volo}$."
+          },
+          {
+            "id": "1c3",
+            "tipo": "sviluppo",
+            "evidenza": "E08",
+            "testo": "Distanza dalla base del terrazzo: $x(t_v)=v_{0x}\\,t_v=\\ris{es1.gittata}$."
+          }
+        ],
+        "d": [
+          {
+            "id": "1d1",
+            "tipo": "strategia",
+            "evidenza": "E09",
+            "testo": "Componenti all'impatto: $v_x=v_{0x}=\\ris{es1.v0x}$ e $v_y=v_{0y}-g\\,t_v=-\\ris{es1.vy_imp}$ (verso il basso)."
+          },
+          {
+            "id": "1d2",
+            "tipo": "sviluppo",
+            "evidenza": "E10",
+            "testo": "Modulo: $v=\\sqrt{v_x^2+v_y^2}=\\ris{es1.v_imp}$."
+          },
+          {
+            "id": "1d3",
+            "tipo": "sviluppo",
+            "evidenza": "E10",
+            "testo": "Direzione: l'angolo $\\beta$ sotto l'orizzontale ha $\\tg\\beta=\\dfrac{\\lvert v_y\\rvert}{v_x}=\\ris{es1.tan_imp}$, da cui $\\beta=\\ris{es1.ang_imp}$ con la calcolatrice."
+          },
+          {
+            "id": "1d4",
+            "tipo": "argomentazione",
+            "evidenza": "E11",
+            "testo": "Lungo $x$ non agisce alcuna accelerazione: $v_x$ resta uguale al valore iniziale. Il modulo supera $v_0$ perché la pallina è scesa di $h$ e la componente verticale è aumentata."
+          }
+        ]
       }
     },
     "2": {
       "titolo": "Giostra",
-      "testo": "Un seggiolino di una giostra descrive in un piano orizzontale una circonferenza di raggio $\\um{5.0}{m}$ e compie un giro ogni $\\um{6.0}{s}$ con moto uniforme. All'istante $t=0$ si trova nel punto $(R,0)$ rispetto al centro.\n\\begin{enumerate}[label=\\alph*),leftmargin=*,nosep]\\item Calcola frequenza, velocità angolare e modulo della velocità.\\item Calcola il modulo dell'accelerazione e rappresenta, nella posizione iniziale, i vettori velocità e accelerazione.\\item Scrivi le componenti cartesiane della velocità e dell'accelerazione all'istante $t=\\um{1.0}{s}$ e verificane i moduli.\\end{enumerate}",
       "punti": {
-        "a": {
-          "2a1": "Relazioni: $f=\\dfrac1T$, $\\omega=\\dfrac{2\\pi}{T}$ e $v=\\omega\\,R$.",
-          "2a2": "Frequenza e velocità angolare: $f=\\ris{es2.f}$ e $\\omega=\\ris{es2.omega}$.",
-          "2a3": "Velocità: $v=\\omega\\,R=\\ris{es2.v}$."
-        },
-        "b": {
-          "2b1": "Accelerazione centripeta: $a_{\\text{c}}=\\omega^2R=\\dfrac{v^2}{R}=\\ris{es2.ac}$.",
-          "2b2": "In $(R,0)$ la velocità è tangente alla circonferenza, parallela all'asse $y$ e nel verso del moto; l'accelerazione è diretta verso il centro, lungo $-x$. \\begin{center}\\ris{es2.schema}\\end{center}"
-        },
-        "c": {
-          "2c1": "Assi con origine nel centro e $x$ per la posizione iniziale; con $\\varphi$ angolo percorso, per ogni asse: $v_x=-v\\sen\\varphi$, $v_y=v\\cos\\varphi$, $a_x=-a_{\\text{c}}\\cos\\varphi$, $a_y=-a_{\\text{c}}\\sen\\varphi$.",
-          "2c2": "Angolo percorso dopo $\\um{1.0}{s}$: $\\varphi=\\omega\\,t=\\ris{es2.fase}$.",
-          "2c3": "Velocità tangente: $v_x=-v\\sen\\varphi=\\ris{es2.vx}$ e $v_y=v\\cos\\varphi=\\ris{es2.vy}$.",
-          "2c4": "Accelerazione verso il centro: $a_x=-a_{\\text{c}}\\cos\\varphi=\\ris{es2.ax}$ e $a_y=-a_{\\text{c}}\\sen\\varphi=\\ris{es2.ay}$.",
-          "2c5": "Moduli: $\\sqrt{v_x^2+v_y^2}=\\ris{es2.v_ver}$ e $\\sqrt{a_x^2+a_y^2}=\\ris{es2.a_ver}$, uguali a $v$ e $a_{\\text{c}}$. Con $v_x<0$ e $v_y>0$ la velocità punta in alto a sinistra; con $a_x<0$ e $a_y<0$ l'accelerazione punta in basso a sinistra, verso il centro."
-        }
+        "a": [
+          {
+            "id": "2a1",
+            "tipo": "strategia",
+            "evidenza": "E12",
+            "testo": "Relazioni: $f=\\dfrac1T$, $\\omega=\\dfrac{2\\pi}{T}$ e $v=\\omega\\,R$."
+          },
+          {
+            "id": "2a2",
+            "tipo": "sviluppo",
+            "evidenza": "E13",
+            "testo": "Frequenza e velocità angolare: $f=\\ris{es2.f}$ e $\\omega=\\ris{es2.omega}$."
+          },
+          {
+            "id": "2a3",
+            "tipo": "sviluppo",
+            "evidenza": "E14",
+            "testo": "Velocità: $v=\\omega\\,R=\\ris{es2.v}$."
+          }
+        ],
+        "b": [
+          {
+            "id": "2b1",
+            "tipo": "sviluppo",
+            "evidenza": "E15",
+            "testo": "Accelerazione centripeta: $a_{\\text{c}}=\\omega^2R=\\dfrac{v^2}{R}=\\ris{es2.ac}$."
+          },
+          {
+            "id": "2b2",
+            "tipo": "schema",
+            "evidenza": "E16",
+            "testo": "In $(R,0)$ la velocità è tangente alla circonferenza, parallela all'asse $y$ e nel verso del moto; l'accelerazione è diretta verso il centro, lungo $-x$. \\begin{center}\\ris{es2.schema}\\end{center}"
+          }
+        ],
+        "c": [
+          {
+            "id": "2c1",
+            "tipo": "strategia",
+            "evidenza": "E17",
+            "testo": "Assi con origine nel centro e $x$ per la posizione iniziale; con $\\varphi$ angolo percorso, per ogni asse: $v_x=-v\\sen\\varphi$, $v_y=v\\cos\\varphi$, $a_x=-a_{\\text{c}}\\cos\\varphi$, $a_y=-a_{\\text{c}}\\sen\\varphi$."
+          },
+          {
+            "id": "2c2",
+            "tipo": "sviluppo",
+            "evidenza": "E18",
+            "testo": "Angolo percorso dopo $\\um{1.0}{s}$: $\\varphi=\\omega\\,t=\\ris{es2.fase}$."
+          },
+          {
+            "id": "2c3",
+            "tipo": "sviluppo",
+            "evidenza": "E18",
+            "testo": "Velocità tangente: $v_x=-v\\sen\\varphi=\\ris{es2.vx}$ e $v_y=v\\cos\\varphi=\\ris{es2.vy}$."
+          },
+          {
+            "id": "2c4",
+            "tipo": "sviluppo",
+            "evidenza": "E18",
+            "testo": "Accelerazione verso il centro: $a_x=-a_{\\text{c}}\\cos\\varphi=\\ris{es2.ax}$ e $a_y=-a_{\\text{c}}\\sen\\varphi=\\ris{es2.ay}$."
+          },
+          {
+            "id": "2c5",
+            "tipo": "argomentazione",
+            "evidenza": "E19",
+            "testo": "Moduli: $\\sqrt{v_x^2+v_y^2}=\\ris{es2.v_ver}$ e $\\sqrt{a_x^2+a_y^2}=\\ris{es2.a_ver}$, uguali a $v$ e $a_{\\text{c}}$. Con $v_x<0$ e $v_y>0$ la velocità punta in alto a sinistra; con $a_x<0$ e $a_y<0$ l'accelerazione punta in basso a sinistra, verso il centro."
+          }
+        ]
       }
     },
     "3": {
       "titolo": "Nuotatore nel canale",
-      "testo": "Un nuotatore attraversa un canale largo $\\um{60}{m}$, dove l'acqua scorre parallela alle rive con velocità di modulo $\\um{0.80}{m/s}$. Rispetto all'acqua può nuotare con velocità di modulo $\\um{1.5}{m/s}$.\n\\begin{enumerate}[label=\\alph*),leftmargin=*,nosep]\\item Individua come orientare la direzione di nuoto rispetto alla riva per approdare di fronte al punto di partenza e calcola la durata della traversata.\\item Determina di quanto sarebbe trascinato dalla corrente nuotando perpendicolarmente alla riva e confronta le durate delle due traversate.\\end{enumerate}",
       "punti": {
-        "a": {
-          "3a1": "Riferimento: asse $x$ lungo la riva nel verso della corrente, asse $y$ perpendicolare alla riva verso l'altra sponda, origine nel punto di partenza.",
-          "3a2": "Vettori: corrente $\\vec u=(u,0)$ parallela alla riva; velocità di nuoto $\\vec v_{\\text{n}}$ di modulo $\\um{1.5}{m/s}$ inclinata dell'angolo $\\theta$ rispetto all'asse $y$, verso monte. Componenti: $v_{\\text{n},x}=-v_{\\text{n}}\\sen\\theta$ e $v_{\\text{n},y}=v_{\\text{n}}\\cos\\theta$ (in $\\si{m/s}$).",
-          "3a3": "Approdo di fronte: la velocità rispetto alla riva, $\\vec v=\\vec u+\\vec v_{\\text{n}}$, non ha componente lungo $x$.",
-          "3a4": "Equazioni per asse: $v_x=u-v_{\\text{n}}\\sen\\theta=0$ e $v_y=v_{\\text{n}}\\cos\\theta$.",
-          "3a5": "Dall'asse $x$: $\\sen\\theta=\\dfrac{u}{v_{\\text{n}}}=\\ris{es3.sin}$, quindi $\\theta=\\ris{es3.theta}$ con la funzione inversa del seno della calcolatrice. Componente trasversale: $v_y=\\sqrt{v_{\\text{n}}^2-u^2}=\\ris{es3.v_trasv}$.",
-          "3a6": "Durata: $t=\\dfrac{\\um{60}{m}}{v_y}=\\ris{es3.t_att}$.",
-          "3a7": "La condizione $\\sen\\theta\\le1$ richiede $u\\le v_{\\text{n}}$: qui la corrente è più lenta del nuotatore e l'approdo di fronte è possibile; se fosse $u>v_{\\text{n}}$ nessun orientamento annullerebbe la deriva."
-        },
-        "b": {
-          "3b1": "Nuoto perpendicolare ($\\theta=0$): $t_\\perp=\\dfrac{\\um{60}{m}}{v_{\\text{n}}}=\\ris{es3.t_perp}$.",
-          "3b2": "Deriva lungo la riva: $\\Delta x=u\\,t_\\perp=\\ris{es3.deriva}$.",
-          "3b3": "Confronto: la traversata perpendicolare dura $\\ris{es3.t_perp}$, circa $\\ris{es3.dt}$ in meno di $\\ris{es3.t_att}$, perché tutta la velocità di nuoto serve ad attraversare. Per approdare di fronte una parte serve a contrastare la corrente."
-        }
+        "a": [
+          {
+            "id": "3a1",
+            "tipo": "strategia",
+            "evidenza": "E22",
+            "testo": "Riferimento: asse $x$ lungo la riva nel verso della corrente, asse $y$ perpendicolare alla riva verso l'altra sponda, origine nel punto di partenza."
+          },
+          {
+            "id": "3a2",
+            "tipo": "schema",
+            "evidenza": "E20",
+            "testo": "Vettori: corrente $\\vec u=(u,0)$ parallela alla riva; velocità di nuoto $\\vec v_{\\text{n}}$ di modulo $\\um{1.5}{m/s}$ inclinata dell'angolo $\\theta$ rispetto all'asse $y$, verso monte. Componenti: $v_{\\text{n},x}=-v_{\\text{n}}\\sen\\theta$ e $v_{\\text{n},y}=v_{\\text{n}}\\cos\\theta$ (in $\\si{m/s}$)."
+          },
+          {
+            "id": "3a3",
+            "tipo": "strategia",
+            "evidenza": "E21",
+            "testo": "Approdo di fronte: la velocità rispetto alla riva, $\\vec v=\\vec u+\\vec v_{\\text{n}}$, non ha componente lungo $x$."
+          },
+          {
+            "id": "3a4",
+            "tipo": "strategia",
+            "evidenza": "E23",
+            "testo": "Equazioni per asse: $v_x=u-v_{\\text{n}}\\sen\\theta=0$ e $v_y=v_{\\text{n}}\\cos\\theta$."
+          },
+          {
+            "id": "3a5",
+            "tipo": "sviluppo",
+            "evidenza": "E24",
+            "testo": "Dall'asse $x$: $\\sen\\theta=\\dfrac{u}{v_{\\text{n}}}=\\ris{es3.sin}$, quindi $\\theta=\\ris{es3.theta}$ con la funzione inversa del seno della calcolatrice. Componente trasversale: $v_y=\\sqrt{v_{\\text{n}}^2-u^2}=\\ris{es3.v_trasv}$."
+          },
+          {
+            "id": "3a6",
+            "tipo": "sviluppo",
+            "evidenza": "E25",
+            "testo": "Durata: $t=\\dfrac{\\um{60}{m}}{v_y}=\\ris{es3.t_att}$."
+          },
+          {
+            "id": "3a7",
+            "tipo": "argomentazione",
+            "evidenza": "E26",
+            "testo": "La condizione $\\sen\\theta\\le1$ richiede $u\\le v_{\\text{n}}$: qui la corrente è più lenta del nuotatore e l'approdo di fronte è possibile; se fosse $u>v_{\\text{n}}$ nessun orientamento annullerebbe la deriva."
+          }
+        ],
+        "b": [
+          {
+            "id": "3b1",
+            "tipo": "sviluppo",
+            "evidenza": "E27",
+            "testo": "Nuoto perpendicolare ($\\theta=0$): $t_\\perp=\\dfrac{\\um{60}{m}}{v_{\\text{n}}}=\\ris{es3.t_perp}$."
+          },
+          {
+            "id": "3b2",
+            "tipo": "sviluppo",
+            "evidenza": "E27",
+            "testo": "Deriva lungo la riva: $\\Delta x=u\\,t_\\perp=\\ris{es3.deriva}$."
+          },
+          {
+            "id": "3b3",
+            "tipo": "argomentazione",
+            "evidenza": "E28",
+            "testo": "Confronto: la traversata perpendicolare dura $\\ris{es3.t_perp}$, circa $\\ris{es3.dt}$ in meno di $\\ris{es3.t_att}$, perché tutta la velocità di nuoto serve ad attraversare. Per approdare di fronte una parte serve a contrastare la corrente."
+          }
+        ]
       }
     }
   },
   "evidenze": {
     "E01": {
-      "passaggi": [
-        "1a2",
-        "1a3",
-        "1a4"
-      ],
       "criteri": [
         "Traiettoria parabolica con vettori nel punto di lancio e componenti con unità. Sono ammessi altri simboli, purché dichiarati."
       ]
     },
     "E02": {
-      "passaggi": [
-        "1a1"
-      ],
       "criteri": [
         "Qualunque riferimento con assi orientati è corretto; se $y$ è verso il basso cambiano i segni, non il risultato."
       ]
     },
     "E03": {
-      "passaggi": [
-        "1b1",
-        "1b2"
-      ],
       "dipende_da": [
         {
           "evidenza": "E02",
@@ -112,18 +277,11 @@
       ]
     },
     "E04": {
-      "passaggi": [
-        "1b3"
-      ],
       "errori_tipici": [
         "Usa $+g$ con l'asse $y$ verso l'alto."
       ]
     },
     "E05": {
-      "passaggi": [
-        "1b4",
-        "1b5"
-      ],
       "criteri": [
         "Quota massima rispetto al terreno, non rispetto al bordo del terrazzo."
       ],
@@ -134,15 +292,8 @@
         }
       ]
     },
-    "E06": {
-      "passaggi": [
-        "1c1"
-      ]
-    },
+    "E06": {},
     "E07": {
-      "passaggi": [
-        "1c2"
-      ],
       "metodi": 2,
       "alternative": [
         "Tempo di salita più tempo di caduta libera da $y_{\\max}$: $t_v=t_s+\\sqrt{2y_{\\max}/g}=\\ris{es1.t_alt}$."
@@ -159,9 +310,6 @@
       ]
     },
     "E08": {
-      "passaggi": [
-        "1c3"
-      ],
       "dipende_da": [
         {
           "evidenza": "E07",
@@ -169,16 +317,8 @@
         }
       ]
     },
-    "E09": {
-      "passaggi": [
-        "1d1"
-      ]
-    },
+    "E09": {},
     "E10": {
-      "passaggi": [
-        "1d2",
-        "1d3"
-      ],
       "criteri": [
         "L'angolo si indica come angolo sotto l'orizzontale; accetta anche l'angolo rispetto all'asse $x$ con il segno."
       ],
@@ -186,25 +326,10 @@
         "Scambia $v_x$ e $v_y$ nella tangente."
       ]
     },
-    "E11": {
-      "passaggi": [
-        "1d4"
-      ]
-    },
-    "E12": {
-      "passaggi": [
-        "2a1"
-      ]
-    },
-    "E13": {
-      "passaggi": [
-        "2a2"
-      ]
-    },
+    "E11": {},
+    "E12": {},
+    "E13": {},
     "E14": {
-      "passaggi": [
-        "2a3"
-      ],
       "dipende_da": [
         {
           "evidenza": "E13",
@@ -213,9 +338,6 @@
       ]
     },
     "E15": {
-      "passaggi": [
-        "2b1"
-      ],
       "dipende_da": [
         {
           "evidenza": "E14",
@@ -224,24 +346,12 @@
       ]
     },
     "E16": {
-      "passaggi": [
-        "2b2"
-      ],
       "criteri": [
         "Velocità tangente nel verso del moto, accelerazione verso il centro."
       ]
     },
-    "E17": {
-      "passaggi": [
-        "2c1"
-      ]
-    },
+    "E17": {},
     "E18": {
-      "passaggi": [
-        "2c2",
-        "2c3",
-        "2c4"
-      ],
       "dipende_da": [
         {
           "evidenza": "E13",
@@ -252,41 +362,20 @@
         "Usa l'angolo in gradi nella formula di $\\omega$."
       ]
     },
-    "E19": {
-      "passaggi": [
-        "2c5"
-      ]
-    },
+    "E19": {},
     "E20": {
-      "passaggi": [
-        "3a2"
-      ],
       "criteri": [
         "Il disegno mostra riva, corrente, velocità di nuoto e angolo con la normale alla riva."
       ]
     },
     "E21": {
-      "passaggi": [
-        "3a3"
-      ],
       "criteri": [
         "Si accetta anche la formulazione «le componenti lungo la riva si compensano»."
       ]
     },
-    "E22": {
-      "passaggi": [
-        "3a1"
-      ]
-    },
-    "E23": {
-      "passaggi": [
-        "3a4"
-      ]
-    },
+    "E22": {},
+    "E23": {},
     "E24": {
-      "passaggi": [
-        "3a5"
-      ],
       "dipende_da": [
         {
           "evidenza": "E23",
@@ -295,9 +384,6 @@
       ]
     },
     "E25": {
-      "passaggi": [
-        "3a6"
-      ],
       "dipende_da": [
         {
           "evidenza": "E24",
@@ -305,21 +391,9 @@
         }
       ]
     },
-    "E26": {
-      "passaggi": [
-        "3a7"
-      ]
-    },
-    "E27": {
-      "passaggi": [
-        "3b1",
-        "3b2"
-      ]
-    },
+    "E26": {},
+    "E27": {},
     "E28": {
-      "passaggi": [
-        "3b3"
-      ],
       "dipende_da": [
         {
           "evidenza": "E25",

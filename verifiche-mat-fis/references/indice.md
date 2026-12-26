@@ -10,10 +10,10 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | `versioni` | generatore.md#5-versioni-parallele, adattate.md#prove-adattate | 1495 |
 | `recupero` | generatore.md#6-recupero | 714 |
 | `prepara-registro` | registro_evidenze.md, registro_ods.md | 5084 |
-| `genera-correttore` | correttore.md, soluzione.md | 2003 |
+| `genera-correttore` | correttore.md, soluzione.md | 2438 |
 | `rivedi-prova` | generatore.md#4-revisioni | 152 |
 | `preferenze` | progetto.md#preferenze | 311 |
-| `stato`, `confronta`, `copertura` | progetto.md | 3364 |
+| `stato`, `confronta`, `copertura` | progetto.md | 3352 |
 | `verifica-calcoli`, `risultati-correttore` | calcoli.md | 1569 |
 | `cartelle` | cartelle.md#1-regola | 818 |
 | `quiz-domande` | quiz_domande.md#1-intervista | 472 |
@@ -37,7 +37,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | analisi_registro.md | 1725 |
 | calcoli.md | 1569 |
 | cartelle.md | 3938 |
-| correttore.md | 1225 |
+| correttore.md | 1255 |
 | criteri_disciplinari.md | 3155 |
 | criteri_fisica.md | 982 |
 | criteri_livelli.md | 2146 |
@@ -47,15 +47,15 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | glossario.md | 627 |
 | griglia_valutazione.md | 3513 |
 | latex.md | 1278 |
-| progetto.md | 3364 |
+| progetto.md | 3352 |
 | quiz.md | 2184 |
 | quiz_domande.md | 1850 |
 | quiz_esiti.md | 864 |
 | quiz_scansioni.md | 1099 |
 | registro_evidenze.md | 3678 |
 | registro_ods.md | 1406 |
-| regole.md | 6117 |
+| regole.md | 6690 |
 | rette_parametriche.md | 689 |
-| soluzione.md | 778 |
+| soluzione.md | 1183 |
 | statistiche.md | 1614 |
 | supporti_prova.md | 2206 |

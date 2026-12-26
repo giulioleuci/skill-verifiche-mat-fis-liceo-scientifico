@@ -332,8 +332,34 @@ Totale & 1000\\\bottomrule
 \inizioesercizi
 \esercizio{Esercizio 1 — Problema: circuito RL}{}{}{}{}{}
 \begin{enun}
-Un circuito è formato da un generatore ideale di f.e.m. $\varepsilon=\um{12.0}{V}$, da un resistore di resistenza $R=\um{40}{\ohm}$ e da un induttore di induttanza nominale $L=\um{0.80}{H}$ (tolleranza $10\%$), collegati in serie come in figura. L'interruttore è chiuso all'istante $t=0$, con corrente nulla. Si trascura la resistenza dell'induttore.
-\begin{enumerate}[label=\alph*),leftmargin=*,nosep]\item Scrivi l'equazione differenziale per $i(t)$ ricavata con la legge delle maglie e verifica che la funzione $i(t)=\dfrac{\varepsilon}{R}\left(1-e^{-t/\tau}\right)$, con $\tau=L/R$, la soddisfa con $i(0)=0$. Calcola $\tau$.\item Studia $i(t)$ per $t\ge0$ (limite per $t\to+\infty$, monotonia, concavità) e disegna il grafico, indicando il valore di $i$ all'istante $t=\tau$.\item Calcola, fra $t=0$ e $t=2\tau$, l'energia fornita dal generatore e quella dissipata nel resistore; confrontale con l'energia immagazzinata nell'induttore all'istante $t=2\tau$ e commenta il bilancio.\item In laboratorio la corrente è misurata a diversi istanti (tabella della prova), con $I_\infty=\um{300}{mA}$ a regime. Linearizza la legge $i(t)$ con un logaritmo, rappresenta i dati linearizzati e determina $\tau$ con la retta di regressione; ricava $L$ e confrontala con il valore nominale e la sua tolleranza.\end{enumerate}
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+\textbf{Problema.} Un circuito è formato da un generatore ideale di f.e.m. $\varepsilon=\um{12.0}{V}$, da un resistore di resistenza $R=\um{40}{\ohm}$ e da un induttore di induttanza nominale $L=\um{0.80}{H}$ (tolleranza $10\%$), collegati in serie come in figura. L'interruttore è chiuso all'istante $t=0$, con corrente nulla. Si trascura la resistenza dell'induttore.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+\begin{tikzpicture}[scale=0.62,line width=0.6pt]
+\draw (0,0)--(0,1.1); \draw (-0.35,1.1)--(0.35,1.1); \draw (-0.18,1.45)--(0.18,1.45); \draw (0,1.45)--(0,2.8);
+\node[left] at (-0.4,1.3) {$\varepsilon$};
+\draw (0,2.8)--(1.2,2.8); \draw (1.2,2.8)--(2.2,3.4); \draw (2.2,2.8)--(3.4,2.8);
+\fill (1.2,2.8) circle (1.5pt); \fill (2.2,2.8) circle (1.5pt);
+\node[above] at (1.7,3.3) {\footnotesize $t=0$};
+\draw (3.4,2.55) rectangle (4.8,3.05); \node[above] at (4.1,3.05) {$R$};
+\draw (4.8,2.8)--(6,2.8)--(6,2.1);
+\draw[decorate,decoration={coil,aspect=0.6,segment length=3mm,amplitude=2mm}] (6,2.1)--(6,0.7);
+\node[right] at (6.3,1.4) {$L$};
+\draw (6,0.7)--(6,0)--(0,0);
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[label=\alph*),leftmargin=*,nosep]
+\item Scrivi l'equazione differenziale per $i(t)$ ricavata con la legge delle maglie e verifica che la funzione $i(t)=\dfrac{\varepsilon}{R}\left(1-e^{-t/\tau}\right)$, con $\tau=L/R$, la soddisfa con $i(0)=0$. Calcola $\tau$.
+\item Studia $i(t)$ per $t\ge0$ (limite per $t\to+\infty$, monotonia, concavità) e disegna il grafico, indicando il valore di $i$ all'istante $t=\tau$.
+\item Calcola, fra $t=0$ e $t=2\tau$, l'energia fornita dal generatore e quella dissipata nel resistore; confrontale con l'energia immagazzinata nell'induttore all'istante $t=2\tau$ e commenta il bilancio.
+\item In laboratorio la corrente è misurata a diversi istanti, con $I_\infty=\um{300}{mA}$ a regime:\par\smallskip
+\noindent\begin{tabular}{@{}lccccccc@{}}\toprule
+$t\,(\si{ms})$ & 5 & 10 & 15 & 20 & 30 & 40 & 50\\
+$i\,(\si{mA})$ & 64 & 113 & 152 & 179 & 232 & 258 & 272\\\bottomrule
+\end{tabular}\par\smallskip
+Linearizza la legge $i(t)$ con un logaritmo, rappresenta i dati linearizzati e determina $\tau$ con la retta di regressione; ricava $L$ e confrontala con il valore nominale e la sua tolleranza.
+\end{enumerate}
 \end{enun}
 \punto{Punto a}
 \evidenza{E01}{1/a}{ANA}{eq\_diff}{30}

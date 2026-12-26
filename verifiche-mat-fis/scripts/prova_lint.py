@@ -77,9 +77,9 @@ def controlla(testo, ruolo="prova", anno=None):
         if SI_SI.search(r):
             out.append(_p("REGOLA-TEX-02", "avviso", n, "unità ripetuta su ogni fattore", "Scrivi l'unità una volta, al termine dell'espressione."))
         if anno:
-            if anno <= 3 and ARC.search(r):
+            if anno < regole.valori()["metodi_vietati"]["arc"] and ARC.search(r):
                 out.append(_p("REGOLA-TEX-01", "errore", n, "funzione con arc prima della quarta", "Usa \\tg^{-1}, \\sen^{-1}, \\cos^{-1}."))
-            if anno < 5 and ANALISI.search(r):
+            if anno < regole.valori()["metodi_vietati"]["analisi"] and ANALISI.search(r):
                 out.append(_p("REGOLA-TEX-01", "errore", n, "limite, integrale, derivata o infinito prima della quinta", "Esprimi con disuguaglianze e simboli logici."))
         if VERSORE.search(r):
             out.append(_p("REGOLA-TEX-01", "errore", n, "versore", "Mai versori: scomponi con componenti."))

@@ -98,27 +98,33 @@ Totale           250    300        250    200   1000                     var_cas
 
 
 Esercizio 1 — Problema: circuito RL
- Un circuito è formato da un generatore ideale di f.e.m. ε = 12,0 V, da un resistore di resistenza R = 40 Ω e da un induttore
- di induttanza nominale L = 0,80 H (tolleranza 10%), collegati in serie come in figura. L’interruttore è chiuso all’istante
- t = 0, con corrente nulla. Si trascura la resistenza dell’induttore.
-  a) Scrivi  l’equazione      differenziale per i (t) ricavata con la legge delle maglie e verifica che la funzione i (t) =
-       ε       − t/τ
-                      
-           1−e          , con τ = L/R, la soddisfa con i (0) = 0. Calcola τ.
-       R
+ Problema. Un circuito è formato da un generatore ideale di f.e.m.                           t=0
+                                                                                                           R
+ ε = 12,0 V, da un resistore di resistenza R = 40 Ω e da un induttore
+ di induttanza nominale L = 0,80 H (tolleranza 10%), collegati in
+ serie come in figura. L’interruttore è chiuso all’istante t = 0, con
+ corrente nulla. Si trascura la resistenza dell’induttore.                         ε                                   L
+
+
+  a) Scrivi  l’equazione   differenziale per i (t) ricavata con la legge delle maglie e verifica che la funzione i (t) =
+      ε            
+          1 − e−t/τ , con τ = L/R, la soddisfa con i (0) = 0. Calcola τ.
+      R
   b) Studia i (t) per t ≥ 0 (limite per t → +∞, monotonia, concavità) e disegna il grafico, indicando il valore di i all’istante
-      t = τ.
+     t = τ.
   c) Calcola, fra t = 0 e t = 2τ, l’energia fornita dal generatore e quella dissipata nel resistore; confrontale con l’energia
-      immagazzinata nell’induttore all’istante t = 2τ e commenta il bilancio.
-  d) In laboratorio la corrente è misurata a diversi istanti (tabella della prova), con I∞ = 300 mA a regime. Linearizza
-      la legge i (t) con un logaritmo, rappresenta i dati linearizzati e determina τ con la retta di regressione; ricava L e
-      confrontala con il valore nominale e la sua tolleranza.
+     immagazzinata nell’induttore all’istante t = 2τ e commenta il bilancio.
+  d) In laboratorio la corrente è misurata a diversi istanti, con I∞ = 300 mA a regime:
+      t (ms)      5     10       15       20    30     40      50
+      i (mA)     64     113      152     179    232    258    272
+      Linearizza la legge i (t) con un logaritmo, rappresenta i dati linearizzati e determina τ con la retta di regressione; ricava
+      L e confrontala con il valore nominale e la sua tolleranza.
 
 Punto a
  E01 ANA Scrive l’equazione differenziale dalla legge delle maglie con la f.e.m. autoindotta
-                                    di
-  1. Legge delle maglie: ε − L         = R i, cioè l’equazione differenziale L i′ (t) + R i(t) = ε.
-                                    dt
+                                       di
+  1. Legge delle maglie: ε − L            = R i, cioè l’equazione differenziale L i′ (t) + R i(t) = ε.
+                                       dt
  Alternative, errori e criteri
   • Sono accettate la forma ε = L i′ + R i e la forma con il segno della f.e.m. autoindotta, purché coerenti.
 
@@ -131,9 +137,9 @@ Punto a
   • Errore tipico. Verifica solo per qualche valore di t invece che per ogni t.
 
  E03 SVI Verifica i (0) = 0 e calcola τ = L/R
-                                       ε                                    L
-  1. Condizione iniziale: i (0) =        (1 − 1) = 0. Costante di tempo: τ = = 20,0 ms.
-                                       R                                    R
+                                         ε                                    L
+  1. Condizione iniziale: i (0) =          (1 − 1) = 0. Costante di tempo: τ = = 20,0 ms.
+                                         R                                    R
  Alternative, errori e criteri
   • Errore trascinato da E02. Il calcolo di τ non dipende dalla verifica e ottiene il massimo anche se questa è incompleta.
 
@@ -146,27 +152,25 @@ Punto b
                              ε                             ε                         ε −t/τ
   1. Limite: limt→+∞ i (t) =   = 300 mA. Derivate: i′ (t) = e−t/τ > 0 e i′′ (t) = −    e    < 0 per ogni t; in particolare
                              R                             L                        Lτ
-              ε
-     i′ (0) = = 15,0 A/s.
+      ′       ε
+     i (0) = = 15,0 A/s.
              L
  Alternative, errori e criteri
   • Errore tipico. Calcola la derivata prima ma non la seconda e non conclude sulla concavità.
 
- E06 DAT Rappresenta il grafico con asintoto e valore a t = τ
-  1. Grafico: curva crescente e concava verso il basso, che parte da 0 con pendenza ε/L e ha come asintoto la retta
-                                        ε
-     i = 300 mA. All’istante τ: i (τ ) = (1 − e−1 ) = 190 mA, il 63,2 % del valore di regime.
-                                        R
 
 
 
-
-                                                                  Pag. 3 di 8
+                                                                    Pag. 3 di 8
 C ORRETTORE
 
 
 
-
+  E06 DAT Rappresenta il grafico con asintoto e valore a t = τ
+  1. Grafico: curva crescente e concava verso il basso, che parte da 0 con pendenza ε/L e ha come asintoto la retta
+                                        ε
+     i = 300 mA. All’istante τ: i (τ ) = (1 − e−1 ) = 190 mA, il 63,2 % del valore di regime.
+                                        R
                                   0,3 i (A)
 
                                                   i (τ )
@@ -224,8 +228,6 @@ Punto c
  Alternative, errori e criteri
   • Errore trascinato da E10. Il commento è valutato sui valori ottenuti dallo studente.
 
-Punto d
-
 
 
 
@@ -234,6 +236,7 @@ Punto d
 
 
 
+Punto d
  E13 ANA Individua la linearizzazione ln(1 − i/I∞ ) = −t/τ
                                                                                           
                                   i                                                    i      t

@@ -65,14 +65,20 @@ Totale           355     370        145    130     1000                      Tot
 
 
 Esercizio 1 — Lancio dal terrazzo
- Una pallina è lanciata dal bordo di un terrazzo alto 8,0 m (si veda la figura della prova) con velocità di modulo 14 m/s,
- inclinata di 35◦ sopra l’orizzontale, su un terreno piano. Si trascura la resistenza dell’aria.
+ Una pallina è lanciata dal bordo di un terrazzo con velocità di modulo
+ 14 m/s, inclinata di 35◦ sopra l’orizzontale, su un terreno piano (figura).
+ Si trascura la resistenza dell’aria.                                                                                 35◦
+
+
+                                                                                          8,0 m
+
+
   a) Disegna la traiettoria, scegli il sistema di riferimento, rappresenta la velocità iniziale e l’accelerazione e scomponi la
      velocità iniziale.
   b) Scrivi le leggi orarie e le leggi delle velocità lungo i due assi e ricava la quota massima raggiunta rispetto al terreno.
   c) Determina dopo quanto tempo la pallina tocca il terreno e a quale distanza dalla base del terrazzo.
   d) Calcola modulo e direzione della velocità all’impatto e spiega quale componente della velocità non è cambiata rispetto
-      al lancio.
+     al lancio.
 
 Punto a
  E01 COM Disegna traiettoria e vettori velocità e accelerazione, scrive le componenti con unità
@@ -267,11 +273,17 @@ Punto c
 
 
 Esercizio 3 — Nuotatore nel canale
- Un nuotatore attraversa un canale largo 60 m, dove l’acqua scorre parallela alle rive con velocità di modulo 0,80 m/s.
- Rispetto all’acqua può nuotare con velocità di modulo 1,5 m/s.
+ Un nuotatore attraversa un canale largo 60 m, dove l’acqua scorre paralle-
+ la alle rive con velocità di modulo 0,80 m/s (figura). Rispetto all’acqua
+ può nuotare con velocità di modulo 1,5 m/s.
+                                                                                                       corrente     60 m
+
+
+
+                                                                                               partenza
   a) Individua come orientare la direzione di nuoto rispetto alla riva per approdare di fronte al punto di partenza e calcola
      la durata della traversata.
- b) Determina di quanto sarebbe trascinato dalla corrente nuotando perpendicolarmente alla riva e confronta le durate
+  b) Determina di quanto sarebbe trascinato dalla corrente nuotando perpendicolarmente alla riva e confronta le durate
      delle due traversate.
 
 Punto a
@@ -313,11 +325,6 @@ Punto a
      fosse u > vn nessun orientamento annullerebbe la deriva.
 
 Punto b
- E27 SVI Calcola durata e deriva nuotando perpendicolarmente alla riva
-                                         60 m
-  1. Nuoto perpendicolare (θ = 0): t⊥ =       = 40 s.
-                                          vn
-  2. Deriva lungo la riva: ∆x = u t⊥ = 32 m.
 
 
 
@@ -326,6 +333,12 @@ Punto b
 C ORRETTORE
 
 
+
+ E27 SVI Calcola durata e deriva nuotando perpendicolarmente alla riva
+                                         60 m
+  1. Nuoto perpendicolare (θ = 0): t⊥ =       = 40 s.
+                                          vn
+  2. Deriva lungo la riva: ∆x = u t⊥ = 32 m.
 
  E28 ARG Confronta le due durate e spiega quale traversata è più breve
   1. Confronto: la traversata perpendicolare dura 40 s, circa 7,29 s in meno di 47,3 s, perché tutta la velocità di nuoto serve

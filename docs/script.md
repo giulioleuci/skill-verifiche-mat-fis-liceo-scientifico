@@ -92,8 +92,10 @@ Trova i [campi ODS](../verifiche-mat-fis/references/registro_ods.md#1-registro-o
 
 ```sh
 python3 scripts/correttore.py NN_NOME V [--svolgimento] [--livelli]
+python3 scripts/correttore.py NN_NOME V --scheletro [--griglia G]
 ```
-Compone il correttore (e, su richiesta, lo svolgimento studenti) dal registro approvato e da `correttori/soluzione_<V>.json`. Con `--svolgimento` scrive anche `registri/copertura_<V>.json`. Usa `correttore_template.tex` e `svolgimento_studenti_template.tex`. Il campo facoltativo `evidenze.<ID>.titolo` (LaTeX, con matematica) sostituisce nel correttore la descrizione del registro.
+`--scheletro` scrive `controlli/scheletro_soluzione_<V>.json`: un passaggio vuoto `{id, tipo, evidenza, testo}` per evidenza (tipo proposto dall'indicatore; in 1ª e 2ª anche `dati_incognite`); il modello riempie solo i `testo`. Se `esercizi.<n>.testo` manca, lo script lo copia dalla prova ([REGOLA-COR-05](../verifiche-mat-fis/references/regole.md#regola-cor-05--passaggi-sequenziali-tipizzati), [COR-06](../verifiche-mat-fis/references/regole.md#regola-cor-06--dati-e-incognite-in-prima-e-seconda)).
+Compone il correttore (e, su richiesta, lo svolgimento studenti) dal registro approvato e da `correttori/soluzione_<V>.json`. Con `--svolgimento` scrive anche `registri/copertura_<V>.json`. Usa `correttore_template.tex` e `svolgimento_studenti_template.tex`. Il campo facoltativo `evidenze.<ID>.titolo` (LaTeX, con matematica) sostituisce nel correttore la descrizione del registro. Avvisa sul superfluo ([REGOLA-COR-07](../verifiche-mat-fis/references/regole.md#regola-cor-07--niente-superfluo-nella-soluzione)): passaggi oltre `passaggio_max` caratteri, testi identici, campi vuoti, criteri ripetuti o già nelle note, `testo` degli esercizi ripetuto dalla prova.
 
 ## Compilazione e verifica parametrica
 
