@@ -5,9 +5,9 @@ Modalità `intervista` di `prepara-registro`: il registro si costruisce in chat,
 ## 1. Quando si usa
 
 - Con `modalita_registro` = `intervista` nel brief. Il docente può cambiarla con `progetto.py brief imposta NN_NOME modalita_registro=autonomia|intervista`.
-- Tutto avviene in chat. **Nessun file** in `NN_NOME` (né `evidenze_<V>.json` né ODS) prima della chiusura (§5).
+- Tutto avviene in chat. Nessun `registri/evidenze_<V>.json` né ODS prima della chiusura (§5). Le verifiche dei calcoli del giro 0 si fanno come di consueto in `calcoli/`; nessun altro file del registro.
 - Lo stato vive nella conversazione: ogni giro finisce con la tabella aggiornata delle evidenze (ID provvisorio, descrizione, indicatore, sigla, livello, `Max` quando deciso).
-- Se il docente dice «vai tu» (o simile), l'agente completa in autonomia dallo stato concordato, senza ricominciare, e prosegue come in `autonomia`.
+- Se il docente dice «vai tu» (o simile), l'agente completa in autonomia dallo stato concordato, senza ricominciare, e prosegue come in `autonomia`. «Vai tu» non è un'approvazione del registro: vale solo come via libera a scrivere l'ODS (§5).
 
 ## 2. Regole fisse
 
@@ -34,4 +34,4 @@ Esempi: «D1 – Segno al punto 2b: lo valuto con il calcolo o come evidenza a s
 
 ## 5. Chiusura
 
-A frontiera vuota il docente conferma in modo esplicito l'intesa. L'agente scrive `registri/evidenze_<V>.json`, esegue `registro_evidenze.py write` e `check`, mostra i riepiloghi e prosegue come in [registro_ods](registro_ods.md#1-registro-ods-prima-del-latex): approvazione con `--conferma` o `--delega`. Gli errori di `check` si correggono in chat con il docente, non in silenzio.
+A frontiera vuota il docente conferma in modo esplicito l'intesa; questa conferma autorizza solo la scrittura dell'ODS e **non** è l'approvazione del registro. L'agente scrive `registri/evidenze_<V>.json`, esegue `registro_evidenze.py write` e `check`, mostra i riepiloghi e prosegue come in [registro_ods](registro_ods.md#1-registro-ods-prima-del-latex): il docente vede l'ODS e i riepiloghi, e l'approvazione si registra solo dopo una sua conferma esplicita su quel file (`--conferma`), o con `--delega` solo se ha delegato proprio quell'approvazione. Gli errori di `check` si correggono in chat con il docente, non in silenzio.

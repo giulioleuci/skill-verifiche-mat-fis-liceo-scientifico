@@ -20,7 +20,7 @@ D1 – <titolo breve>: <testo, con le alternative se si possono nominare>
 Consiglio: <la risposta che daresti tu, e perché in una riga>
 ```
 
-Formula ogni domanda in modo che «sì» accetti il consiglio. Il docente risponde «sì D1, D3», oppure corregge solo le domande in cui non è d'accordo.
+Numera le domande in modo progressivo per tutta l'intervista (D1, D2, … senza ripartire a ogni giro), così «sì D4» non è ambiguo. Formula ogni domanda in modo che «sì» accetti il consiglio. Il docente risponde «sì D1, D3», oppure corregge solo le domande in cui non è d'accordo.
 
 ## 4. Fatti e decisioni
 

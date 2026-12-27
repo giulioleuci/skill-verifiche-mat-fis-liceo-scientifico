@@ -62,7 +62,7 @@ I primi tre si lanciano con `progetto.py brief …`; `genera` con `brief.py gene
 | Sottocomando | Effetto |
 |---|---|
 | `nuova NN_NOME` | Crea `controlli/brief.ods`: una riga per parametro di `references/brief.json` (tipo, valori ammessi, default, stato) con `Valore` vuoto. |
-| `imposta NN_NOME id=valore …` | Scrive i valori scelti dal docente, validati per tipo e valori ammessi. |
+| `imposta NN_NOME id=valore …` | Scrive i valori scelti dal docente, validati per tipo e valori ammessi; se il parametro manca nel `brief.ods` (creato prima che esistesse) aggiunge la riga in coda. |
 | `verifica NN_NOME` | JSON con `pendenti` (parametri obbligatori o da chiedere senza valore, con le domande) e `valori` (scelti o di default). Exit 3 se ci sono decisioni pendenti. |
 | `genera` | Stampa la tabella decisione, default, quando chiedere, da `brief.json` (non versionata). |
 
