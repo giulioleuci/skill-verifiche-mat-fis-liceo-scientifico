@@ -27,11 +27,15 @@ def _percorso(c):
     return cartelle.percorso(c, "brief", crea=True)
 
 
+def _riga(x, valore=None):
+    return [x["id"], x["domanda"], x["tipo"], ", ".join(x.get("valori", [])), x["default"], x["stato"], valore]
+
+
 def nuova(c):
     p = _percorso(c)
     if p.exists():
         raise ValueError(f"{p.name}: esiste già")
-    righe = [[x["id"], x["domanda"], x["tipo"], ", ".join(x.get("valori", [])), x["default"], x["stato"], None] for x in definizione()["parametri"]]
+    righe = [_riga(x) for x in definizione()["parametri"]]
     f = tabelle.Foglio("Brief", [INTESTAZIONE, *righe], larghezze=[22, 54, 10, 28, 24, 14, 40], stile="intestazione", blocca=(1, 0))
     tabelle.Libro([f]).salva(p)
     return p
@@ -67,6 +71,9 @@ def imposta(c, coppie):
     for i, r in enumerate(ws.righe[1:], start=2):
         if r[0] in nuovi:
             ws.imposta(i, 7, nuovi[r[0]])
+    presenti = {r[0] for r in ws.righe[1:]}
+    for k in nuovi.keys() - presenti:  # brief creato prima che il parametro esistesse
+        ws.append(_riga(par[k], nuovi[k]))
     lib.salva(_percorso(c))
     return nuovi
 

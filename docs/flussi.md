@@ -27,7 +27,7 @@ Esempi: `esempi/radice/01_CINEMATICA_2D` (fisica), `02_ESAME_MISTA_MAT` (griglia
 4. **Skill** Scrive le consegne complete, un livello cognitivo 1/2/3 per esercizio e punto, tempi stimati per attività e margine rispetto alla disponibilità.
 5. **▶ Tu** Approvi la scaletta. **⚙ Skill** `progetto.py approva NN_NOME A scaletta --conferma "<parole del docente>"`.
 6. **⚙ Skill** Verifica i calcoli (`calcoli/verifica_calcoli.py`, `calcoli.py esegui`), scrive `prove/prova_A.tex`, registra `progetto.py traccia NN_NOME A`, compila (`compila.py prova NN_NOME A`), controlla il PDF e il testo estratto. Consegna il PDF.
-7. **▶ Tu** Chiedi `prepara-registro`. Scegli la granularità (alta di default), l'eventuale COM complessiva e se vuoi i livelli osservabili.
+7. **▶ Tu** Chiedi `prepara-registro`. Scegli la modalità del brief (`autonomia` o `intervista`), la granularità (alta di default), l'eventuale COM complessiva e se vuoi i livelli osservabili. Con `intervista` l'agente discute con te le evidenze in chat, esercizio per esercizio, e scrive l'ODS solo dopo la tua conferma ([guida](../verifiche-mat-fis/references/registro_intervista.md)); poi il flusso prosegue come al punto 8.
 8. **⚙ Skill** Scrive `registri/evidenze_A.json`, crea `registri/registro_A.ods` (`registro_evidenze.py write … --classe medio`), valida con `check` e mostra i riepiloghi per esercizio, indicatore, sigla e livello.
 9. **▶ Tu** Apri il registro, modifichi campi e `Note utente` se vuoi, approvi. **⚙ Skill** rilegge il file, rilancia `check`, `progetto.py approva NN_NOME A registro --classe medio --conferma "<parole del docente>"`.
 10. **▶ Tu** Chiedi `genera-correttore` (con `--svolgimento` solo se ti serve).

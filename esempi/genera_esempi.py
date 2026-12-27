@@ -114,7 +114,7 @@ def esempio(sorg, durata, classe, griglia="competenze", opzioni=(), **valori):
     """Un esempio completo; `supporti_A.tex` e `preambolo_A.tex` si usano se esistono fra i sorgenti."""
     c, src = nuova(sorg), SORGENTI / sorg
     leggi = lambda nome: (src / nome).read_text(encoding="utf-8") if (src / nome).is_file() else ""
-    brief(c, livello_classe=classe, durata_minuti=durata, griglia=griglia, prove_adattate="no", **valori)
+    brief(c, livello_classe=classe, durata_minuti=durata, griglia=griglia, prove_adattate="no", modalita_registro="autonomia", **valori)
     copia(src / "calcoli/verifica_calcoli_A.py", c / "calcoli/verifica_calcoli_A.py")
     script("calcoli.py", "esegui", c, "verifica_calcoli_A.py")
     scaletta_e_prova(c, sorg, durata, "Approvata dal docente (esempio)", leggi("corpo_prova_A.tex"),

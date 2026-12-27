@@ -56,7 +56,7 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 | `recupero` | Chiede di quali prove e prepara il foglio per le crocette, oppure legge la tua tabella ✓ ✗ ◐ (file o incollata, senza nomi); poi una prova per gruppo, con gli argomenti nel nome del file e nella griglia NR/PR/R | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `rivedi-prova` | Proposta circoscritta, tempi e dipendenze prima di modificare la traccia | [Revisioni](verifiche-mat-fis/references/generatore.md#4-revisioni) |
 | `preferenze` | Mostra, riprendi da una prova o ripristina le scelte selezionate | [Preferenze](verifiche-mat-fis/references/progetto.md#preferenze) |
-| `prepara-registro` (alias `correttore`) | Evidenze e registro ODS | [Registro](verifiche-mat-fis/references/registro_evidenze.md) |
+| `prepara-registro` (alias `correttore`) | Evidenze e registro ODS, scritti dall'agente o costruiti con te in un'intervista in chat | [Registro](verifiche-mat-fis/references/registro_evidenze.md) · [Intervista](verifiche-mat-fis/references/registro_intervista.md) |
 | `genera-correttore` (alias `rigenera-correttore`) | Prima stesura e aggiornamenti. Svolgimento facoltativo | [Composizione](verifiche-mat-fis/references/correttore.md) e [soluzione](verifiche-mat-fis/references/soluzione.md) |
 | `stato`, `confronta`, `copertura` | Approvazioni, confronto fra registri, matrice di copertura | [progetto.md](verifiche-mat-fis/references/progetto.md) |
 | `verifica-calcoli`, `risultati-correttore` | Script sympy a due vie; numeri e grafici con `\ris{chiave}` | [calcoli.md](verifiche-mat-fis/references/calcoli.md) |

@@ -113,7 +113,7 @@ Sinonimo accettato `correttore`.
 
 **Scopo.** Costruisce le **evidenze** e il **registro ODS** della prova: l'elenco delle azioni osservabili, ciascuna con indicatore, argomento, livello e massimo, per un totale di 1000 punti.
 
-**Che cosa chiede.** Testo completo della prova, argomenti confermati, versione di base, pesi imposti, soluzione e metodi del docente, adattamenti, granularità (alta di default, media o bassa, anche per esercizio), se vuoi una COM complessiva, se vuoi nel correttore la descrizione dei livelli osservabili.
+**Che cosa chiede.** La modalità (`modalita_registro` nel brief: `autonomia`, l'agente scrive le evidenze secondo le regole, oppure `intervista`, le costruiamo insieme in chat), testo completo della prova, argomenti confermati, versione di base, pesi imposti, soluzione e metodi del docente, adattamenti, granularità (alta di default, media o bassa, anche per esercizio), se vuoi una COM complessiva, se vuoi nel correttore la descrizione dei livelli osservabili.
 
 **Regole principali.**
 - 1–50 evidenze per versione, massimi interi positivi, somma 1000; ID consecutivi `E01…`.
@@ -122,6 +122,8 @@ Sinonimo accettato `correttore`.
 - In fisica le sostituzioni numeriche sono separate dai calcoli letterali.
 
 **Che cosa fa.** Risolve ogni punto, scrive `registri/evidenze_<V>.json`, lo converte in ODS con `registro_evidenze.py write`, valida con `check`, mostra i riepiloghi per esercizio, indicatore, sigla e livello. Attende la conferma del docente, che può modificare campi e `Note utente`; poi rilegge il file e registra l'approvazione.
+
+**Intervista.** Con `modalita_registro` = `intervista` l'agente parte da una proposta e la discute con te in giri di domande numerate, ciascuna con il suo consiglio (un «sì» lo accetta): un giro per esercizio, poi un giro globale su pesi, minimi, quote dei livelli e sigle prerequisito. Chiede solo dove le regole lasciano margine. Non scrive alcun file finché non confermi l'intesa; puoi dire «vai tu» in ogni momento. Dopo la conferma scrive l'ODS e prosegue come sopra: [intervista sul registro](../verifiche-mat-fis/references/registro_intervista.md).
 
 **Opzioni.** `--griglia matematica|fisica|mista|laboratorio` per le griglie d'esame (solo su richiesta) e per il laboratorio a cinque voci DOC/ANL/RAP/ARG/COM da 200/300/200/200/100 ([REGOLA-LAB-01](../verifiche-mat-fis/references/regole.md)); calibrazione Base facoltativa.
 

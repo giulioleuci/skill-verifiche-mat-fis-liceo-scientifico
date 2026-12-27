@@ -9,7 +9,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | `nuova-verifica` | generatore.md#1-contesto-e-parametri, criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti, supporti_prova.md, generatore.md#3-generazione, latex.md#compilazione | 5161 |
 | `versioni` | generatore.md#5-versioni-parallele, adattate.md#prove-adattate | 1495 |
 | `recupero` | generatore.md#6-recupero | 714 |
-| `prepara-registro` | registro_evidenze.md, registro_ods.md | 5084 |
+| `prepara-registro` | registro_evidenze.md, registro_ods.md, registro_intervista.md | 6017 |
 | `genera-correttore` | correttore.md, soluzione.md | 2438 |
 | `rivedi-prova` | generatore.md#4-revisioni | 152 |
 | `preferenze` | progetto.md#preferenze | 311 |
@@ -46,13 +46,16 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | generatore.md | 3984 |
 | glossario.md | 627 |
 | griglia_valutazione.md | 3513 |
+| intervista_dialogo.md | 859 |
+| intervista_giri.md | 555 |
 | latex.md | 1278 |
 | progetto.md | 3352 |
 | quiz.md | 2184 |
 | quiz_domande.md | 1850 |
 | quiz_esiti.md | 864 |
 | quiz_scansioni.md | 1099 |
-| registro_evidenze.md | 3678 |
+| registro_evidenze.md | 3758 |
+| registro_intervista.md | 853 |
 | registro_ods.md | 1406 |
 | regole.md | 6690 |
 | rette_parametriche.md | 689 |

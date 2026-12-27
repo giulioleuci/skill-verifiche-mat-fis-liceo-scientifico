@@ -37,7 +37,7 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
     - `griglia_valutazione.md`: indicatori ANA/SVI/ARG/COM con fasce di livello e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista (ANA/IND/SVI/ARG, ANA/SVI/DAT/ARG) su 1000.
     - `generatore.md`: flusso di generazione prove, scaletta, versioni e recuperi; `adattate.md`: prove adattate; `rette_parametriche.md`: verifica parametrica sulle rette.
     - `cartelle.md`: schema unico dei percorsi (non-quiz e quiz) di ogni cartella numerata `NN_NOME`, tabelle comando → cartella e privacy; `statistiche.md`: statistiche, importazione, storico, report; `quiz_domande.md`: intervista per `domande.ods` e banca.
-    - `registro_evidenze.md` per evidenze, pesi e livelli, `registro_ods.md` per il registro ODS e i controlli, `soluzione.md` per i passaggi strutturati, `correttore.md` per composizione e consegna.
+    - `registro_evidenze.md` per evidenze, pesi e livelli, `registro_intervista.md` per costruire il registro in chat con il docente (modalità `intervista`, con `intervista_giri.md` per il metodo dei giri e `intervista_dialogo.md` per lo stile, ispirati a `grilling` di Pocock e a `brainstorming` di superpowers), `registro_ods.md` per il registro ODS e i controlli, `soluzione.md` per i passaggi strutturati, `correttore.md` per composizione e consegna.
     - `analisi_registro.md`: analisi per alunno del CSV di un registro online (`_registro/<CM>/`, forza, debolezza, consigli, argomenti da recuperare, insufficienti) e recuperi personalizzati di 90 minuti.
     - `progetto.md`: ciclo di vita del progetto, tracciamento versioni e matrici di copertura.
     - `calcoli.md`: flusso `calcoli/` → `risultati.json` → `\ris{chiave}`, moduli e regole.
@@ -47,7 +47,7 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
     - `verbi_comando.json`: glossario aperto dei verbi di comando (verbo, output atteso, indicatore tipico), controllato da `prova_lint.py` come avviso.
     - `indice.md`: indice generato comando → sezioni da leggere → token (`scripts/riferimenti.py indice`); ogni file di riferimento resta sotto 4.000 token (`regole.md`, valori e regole, escluso).
     - `glossario.md`: termini canonici (esercizio, punto, domanda, livello cognitivo, versione + aggettivo) e sinonimi vietati; `scripts/glossario.py` li controlla.
-    - `brief.json`: parametri del brief (tipo, valori, default, stato obbligatorio/da_chiedere/non_chiedere) e approvazioni; `scripts/brief.py genera` ne stampa la tabella decisione/default/quando chiedere (non versionata).
+    - `brief.json`: parametri del brief, tra cui `modalita_registro` autonomia/intervista (tipo, valori, default, stato obbligatorio/da_chiedere/non_chiedere) e approvazioni; `scripts/brief.py genera` ne stampa la tabella decisione/default/quando chiedere (non versionata).
     - `regole.md`: fonte unica dei valori (blocco JSON) e delle regole (sezioni con ID `REGOLA-<AREA>-NN`), modificata a mano. Gli altri riferimenti richiamano le regole per ID.
     - `latex.md`: preambolo canonico, convenzioni tipografiche e regole di compilazione.
     - `supporti_prova.md`: formule, costanti e formulari ammessi.

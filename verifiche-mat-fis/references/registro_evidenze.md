@@ -11,6 +11,7 @@ Usa i [criteri disciplinari](criteri_disciplinari.md), la sola scheda pertinente
 3. Conferma sempre quali contenuti dell’anno in corso sono stati svolti; per gli anni precedenti usali senza nuova conferma, salvo dubbi specifici. L’elenco predefinito non attesta il programma svolto: non inventare argomenti né attribuire al docente contenuti non confermati.
 4. Acquisisci versione di base, eventuali pesi imposti, soluzione del docente, metodi richiesti o esclusi, adattamenti concordati pertinenti e preferenze mancanti. Riusa metodi e soluzioni del docente.
 5. Chiedi soltanto se necessari durata, livello della classe (basso, medio o alto, sempre da chiedere se non noto), strumenti ulteriori rispetto alla calcolatrice sempre disponibile e vincoli della singola prova.
+6. Leggi `modalita_registro` dal brief (`progetto.py brief verifica`). Con `intervista` segui [registro_intervista](registro_intervista.md) al posto del §2 e del §4 e torna qui solo per il §3 e il §5; con `autonomia` prosegui. Il docente può cambiarla con `brief imposta` quando vuole.
 
 Non fissare durata, livello, programma svolto o percentuali come valori automatici. Riassumi il contesto e prosegui soltanto sulle parti che non dipendono da informazioni ancora da chiarire.
 

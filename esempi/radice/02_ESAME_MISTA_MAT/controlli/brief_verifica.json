@@ -9,6 +9,7 @@
     "struttura": "Un problema in 4 punti e tre quesiti, senza scelte",
     "griglia": "esame_mista",
     "prove_adattate": "no",
+    "modalita_registro": "autonomia",
     "granularita": "alta",
     "risultati_intermedi": "no",
     "strumenti": "calcolatrice scientifica",

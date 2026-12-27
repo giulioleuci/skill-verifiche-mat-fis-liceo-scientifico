@@ -13,6 +13,7 @@
     {"id": "struttura", "domanda": "Struttura e tipo di punti?", "tipo": "testo", "default": null, "stato": "da_chiedere"},
     {"id": "griglia", "domanda": "Griglia in calce?", "tipo": "scelta", "valori": ["competenze", "esame_matematica", "esame_fisica", "esame_mista", "laboratorio", "recupero", "nessuna"], "default": null, "stato": "da_chiedere"},
     {"id": "prove_adattate", "domanda": "Serviranno prove adattate (tempo ridotto, BES, DSA)?", "tipo": "scelta", "valori": ["si", "no"], "default": null, "stato": "da_chiedere"},
+    {"id": "modalita_registro", "domanda": "Il registro delle evidenze lo scrivo io o lo costruiamo insieme con un'intervista?", "tipo": "scelta", "valori": ["autonomia", "intervista"], "default": null, "stato": "da_chiedere"},
     {"id": "granularita", "domanda": "Granularità delle evidenze?", "tipo": "scelta", "valori": ["alta", "media", "bassa"], "default": "alta", "stato": "non_chiedere"},
     {"id": "risultati_intermedi", "domanda": "Si forniscono risultati intermedi per proseguire?", "tipo": "scelta", "valori": ["si", "no"], "default": "no", "stato": "non_chiedere"},
     {"id": "strumenti", "domanda": "Strumenti ammessi?", "tipo": "testo", "default": "calcolatrice scientifica", "stato": "non_chiedere"},
