@@ -104,7 +104,7 @@ assert fis.uguali(fis.rotolamento_discesa("sfera", 1.0), math.sqrt(2 * 9.81 / 1.
 assert abs(fis.gravita(5.97e24, 6.78e6)["T"] - 5559) < 2 and fis.uguali(fis.energia_relativistica(9.11e-31, 1.8e8)["gamma"], 1.25)
 assert solleva(fis.composizione_velocita, 3e8, 1) and solleva(fis.plausibile, "velocita_pedone", 30)
 assert abs(fis.rydberg_lunghezza_onda(3, 2) - 656.3e-9) < 1e-9 and fis.uguali(fis.decadimento(1000, 5, 5)["N"], 500)
-assert fis.uguali(fis.lente_sottile(0.3, 0.1)["q"], 0.15) and fis.kirchhoff([[10, -5], [-5, 15]], [10, 0]).tolist() == [1.2, 0.4]
+assert fis.uguali(fis.lente_sottile(0.3, 0.1)["q"], 0.15) and fis.uguali(fis.kirchhoff([[10, -5], [-5, 15]], [10, 0]), [1.2, 0.4])
 assert fis.uguali(fis.trasformatore(230, 1000, 100, 0.5)["I2"], 5) and solleva(fis.entropia_scambio, 100, 300, 400)
 assert fis.fem_indotta(sp.Symbol("B") * sp.Symbol("t")**2, sp.Symbol("t")) == -2 * sp.Symbol("B") * sp.Symbol("t")
 
