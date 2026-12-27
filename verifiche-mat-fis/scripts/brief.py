@@ -72,7 +72,7 @@ def imposta(c, coppie):
         if r[0] in nuovi:
             ws.imposta(i, 7, nuovi[r[0]])
     presenti = {r[0] for r in ws.righe[1:]}
-    for k in nuovi.keys() - presenti:  # brief creato prima che il parametro esistesse
+    for k in (k for k in nuovi if k not in presenti):  # brief creato prima che il parametro esistesse
         ws.append(_riga(par[k], nuovi[k]))
     lib.salva(_percorso(c))
     return nuovi

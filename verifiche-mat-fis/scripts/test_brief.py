@@ -39,8 +39,14 @@ with tempfile.TemporaryDirectory() as t:
     brief.imposta(c, {"modalita_registro": "intervista"})
     assert brief.valori(c) == {"modalita_registro": "intervista"}
     brief.imposta(c, {"modalita_registro": "autonomia"})
+    # più parametri mancanti: le righe si aggiungono nell'ordine dato, non in ordine casuale
+    lib = tabelle.apri(brief._percorso(c))
+    lib.attivo.righe = [r for r in lib.attivo.righe if r[0] not in ("modalita_registro", "prove_adattate", "griglia")]
+    lib.salva(brief._percorso(c))
+    brief.imposta(c, {"prove_adattate": "no", "modalita_registro": "autonomia", "griglia": "nessuna"})
+    assert [r[0] for r in tabelle.apri(brief._percorso(c)).attivo.righe[-3:]] == ["prove_adattate", "modalita_registro", "griglia"]
     r = brief.verifica(c)
-    assert {p["id"] for p in r["pendenti"]} == {x["id"] for x in d["parametri"] if x["stato"] != "non_chiedere"} - {"modalita_registro"}
+    assert {p["id"] for p in r["pendenti"]} == {x["id"] for x in d["parametri"] if x["stato"] != "non_chiedere"} - {"modalita_registro", "prove_adattate", "griglia"}
     assert r["valori"]["granularita"] == "alta" and r["valori"]["strumenti"] == "calcolatrice scientifica"
     for k, v in (("livello_classe=ottimo", 0), ("durata_minuti=cento", 0), ("nome=x", 0)):
         try:
@@ -49,7 +55,7 @@ with tempfile.TemporaryDirectory() as t:
         except ValueError:
             pass
     brief.imposta(c, {"livello_classe": "medio", "anno_classe": "3", "durata_minuti": "100", "programma_svolto": "Rette", "granularita": "media"})
-    assert brief.valori(c) == {"modalita_registro": "autonomia", "livello_classe": "medio", "anno_classe": "3", "durata_minuti": 100, "programma_svolto": "Rette", "granularita": "media"}
+    assert brief.valori(c) == {"prove_adattate": "no", "modalita_registro": "autonomia", "griglia": "nessuna", "livello_classe": "medio", "anno_classe": "3", "durata_minuti": 100, "programma_svolto": "Rette", "granularita": "media"}
     r = brief.verifica(c)
     assert "livello_classe" not in {p["id"] for p in r["pendenti"]} and r["valori"]["granularita"] == "media"
     cli = lambda *a: subprocess.run([sys.executable, str(Path(__file__).parent / "progetto.py"), *a], capture_output=True, text=True)
