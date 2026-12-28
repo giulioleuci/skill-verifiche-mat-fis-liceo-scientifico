@@ -40,7 +40,7 @@ Le percentuali sono un riferimento per la taratura (si confrontano con le [stati
 
 La sola lettura dei dati e il primo passaggio guidato non sono accesso.
 
-**Obblighi** (verificati da `registro_evidenze.py check`): [REGOLA-LIV-03](regole.md#regola-liv-03--livelli-per-esercizio) per ogni esercizio e [REGOLA-LIV-02](regole.md#regola-liv-02--peso-dellaccesso) su tutta la verifica.
+**Obblighi** (segnalati come avvisi da `registro_evidenze.py check`): [REGOLA-LIV-03](regole.md#regola-liv-03--livelli-per-esercizio) per ogni esercizio e [REGOLA-LIV-02](regole.md#regola-liv-02--peso-dellaccesso) su tutta la verifica.
 
 **Ogni livello si progetta, non si ottiene cambiando evidenze già scritte.** Classifica le evidenze mentre le costruisci ([registro_evidenze](registro_evidenze.md#3-livelli-delle-evidenze)), con il motivo: ciò che rende un’azione di accesso, ciò che rende un’azione `3` avanzata (per esempio scelta non guidata, collegamento fra più concetti, giustificazione, caso non standard: non solo più calcoli). Non cambiare il livello di un’evidenza già scritta per raggiungere una soglia: se manca una quota, aggiungi o riscrivi l’evidenza del livello mancante e ripesa gli altri massimi.
 
@@ -52,7 +52,7 @@ La sola lettura dei dati e il primo passaggio guidato non sono accesso.
 | medio | 20% | 65% | 15% |
 | alto | 20% | 60% | 20% |
 
-Sono bersagli; intervalli e avvisi: [REGOLA-LIV-01](regole.md#regola-liv-01--quote-dei-livelli). `registro_evidenze.py` blocca anche le violazioni dell’accesso e dell’esercizio in bianco. Recupero e quiz sono esclusi.
+Sono bersagli; intervalli e avvisi: [REGOLA-LIV-01](regole.md#regola-liv-01--quote-dei-livelli). `registro_evidenze.py` segnala come avvisi anche le violazioni dell’accesso e dell’esercizio. Recupero e quiz sono esclusi.
 
 ## Pesi orientativi
 

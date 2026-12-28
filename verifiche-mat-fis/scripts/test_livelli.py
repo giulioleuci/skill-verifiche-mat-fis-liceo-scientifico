@@ -44,15 +44,15 @@ with tempfile.TemporaryDirectory() as d:
     for nome, sigla in (("p1", "inesistente"), ("p2", "retta_analitica")):
         r = prova(nome, [{**base[0], "Sigla prerequisito": sigla}, *base[1:]]); assert r.returncode == 1 and "Sigla prerequisito" in r.stderr, r
     # esercizio 2 con livello 3 ma senza 3A
-    assert "esercizio 2: livello 3 senza evidenza 3A" in prova("e", base[:4] + [ev(5, 2, 150, "3")]).stderr
+    r = prova("e", base[:4] + [ev(5, 2, 150, "3")]); assert r.returncode == 0 and "livello 3 senza evidenza 3A" in r.stdout, r
     # esercizio 1 con 2A ma senza evidenza 2 non di accesso
-    assert "livello 2 senza evidenza 2 non" in prova("n", [ev(1, 1, 120, "1A"), ev(2, 1, 650, "2A")] + base[3:]).stderr
+    r = prova("n", [ev(1, 1, 120, "1A"), ev(2, 1, 650, "2A")] + base[3:]); assert r.returncode == 0 and "livello 2 senza evidenza 2 non" in r.stdout, r
     # L1 oltre 25%
-    assert "L1 deve valere" in prova("l1", [ev(1, 1, 220, "1A"), ev(2, 1, 250, "2A"), ev(3, 1, 300, "2")] + base[3:]).stderr
+    r = prova("l1", [ev(1, 1, 220, "1A"), ev(2, 1, 250, "2A"), ev(3, 1, 300, "2")] + base[3:]); assert r.returncode == 0 and "L1 deve valere" in r.stdout, r
     # 2A < 30% di L2: 100 su 650
-    assert "2A devono valere" in prova("acc", [ev(1, 1, 120, "1A"), ev(2, 1, 100, "2A"), ev(3, 1, 550, "2")] + base[3:]).stderr
+    r = prova("acc", [ev(1, 1, 120, "1A"), ev(2, 1, 100, "2A"), ev(3, 1, 550, "2")] + base[3:]); assert r.returncode == 0 and "2A devono valere" in r.stdout, r
     # 3A < 30% di L3: 30 su 150
-    assert "3A devono valere" in prova("a3", base[:4] + [ev(5, 2, 30, "3A"), ev(6, 2, 120, "3")]).stderr
+    r = prova("a3", base[:4] + [ev(5, 2, 30, "3A"), ev(6, 2, 120, "3")]); assert r.returncode == 0 and "3A devono valere" in r.stdout, r
     # griglie d'esame: massimi per indicatore fissi (fisica 250/300/250/200)
     def es(i, ind, mx, liv):
         return {**ev(i, 1, mx, liv), "Indicatore": ind}

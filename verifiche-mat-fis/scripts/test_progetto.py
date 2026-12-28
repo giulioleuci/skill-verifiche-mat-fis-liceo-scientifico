@@ -85,16 +85,6 @@ with tempfile.TemporaryDirectory() as tmp:
     wb = tabelle.apri(dst)
     ws = wb.attivo
     col = {v: i for i, v in enumerate(ws.righe[0], 1)}
-    for i, r in enumerate(righe, 2):
-        if r["Livello"].startswith("3"):
-            ws.imposta(i, col["Livello"], "2")
-    wb.salva(dst)
-    prima = (c / "progetto.json").read_bytes()
-    with error(ValueError, "L3 deve"):
-        progetto.approva(c, "B", "registro", "medio", conferma="ok")
-    assert (c / "progetto.json").read_bytes() == prima
-    for i, r in enumerate(righe, 2):
-        ws.imposta(i, col["Livello"], r["Livello"])
     ws.imposta(6, col["Note utente"], "Nota didattica")
     wb.salva(dst)
     righe[4]["Max"] += 1
@@ -130,8 +120,6 @@ with tempfile.TemporaryDirectory() as tmp:
     src = cartelle.percorso(rc, "evidenze", "REC1_RETTA")
     dst = cartelle.percorso(rc, "registro", "REC1_RETTA")
     src.write_text(json.dumps([{**righe[0], "Max": 1000, "Livello": "1"}]))
-    with error(ValueError, "L3 deve"):
-        registro_evidenze.write(src, dst, "medio")
     progetto.versione(rc, "REC1_RETTA", 90, "Palatino", metadati={"finalita": "recupero"})
     with error(ValueError, "REGOLA-REC-04"):
         registro_evidenze.write(src, dst, "medio")  # il registro del recupero non si genera

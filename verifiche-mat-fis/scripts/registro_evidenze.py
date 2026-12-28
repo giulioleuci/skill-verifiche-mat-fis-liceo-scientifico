@@ -296,22 +296,22 @@ def livelli_problemi(rows, classe):
         for n, t in zip("123", BERSAGLIO[classe])),
         "accesso: " + ", ".join(f"{n}A={acc[n] / tot[n] * 100 if tot[n] else 0:.0f}% di L{n}" for n in "123")]
     p = regole.problema
-    errori = []
+    avvisi = []
     if not 200 <= tot["1"] <= 250:
-        errori.append(p("REGOLA-LIV-01", "errore", "registro", f"L1 deve valere 20-25% del totale (ora {tot['1'] / 10:g}%)", "Non cambiare il livello di evidenze già scritte: aggiungi o riscrivi l'evidenza di L1."))
+        avvisi.append(p("REGOLA-LIV-01", "avviso", "registro", f"L1 deve valere 20-25% del totale (ora {tot['1'] / 10:g}%)", "Non cambiare il livello di evidenze già scritte: aggiungi o riscrivi l'evidenza di L1."))
     if not 100 <= tot["3"] <= 200:
-        errori.append(p("REGOLA-LIV-01", "errore", "registro", f"L3 deve valere 10-20% del totale (ora {tot['3'] / 10:g}%)", "Non cambiare il livello di evidenze già scritte: aggiungi o riscrivi l'evidenza di L3."))
+        avvisi.append(p("REGOLA-LIV-01", "avviso", "registro", f"L3 deve valere 10-20% del totale (ora {tot['3'] / 10:g}%)", "Non cambiare il livello di evidenze già scritte: aggiungi o riscrivi l'evidenza di L3."))
     for n in "123":
         if tot[n] and acc[n] * 10 < tot[n] * 3:
-            errori.append(p("REGOLA-LIV-02", "errore", f"livello {n}", f"le evidenze di accesso {n}A devono valere almeno il 30% di L{n} (ora {acc[n] / tot[n] * 100:.0f}%)", "Non promuovere evidenze già scritte: aggiungi o riscrivi l'evidenza di accesso."))
+            avvisi.append(p("REGOLA-LIV-02", "avviso", f"livello {n}", f"le evidenze di accesso {n}A devono valere almeno il 30% di L{n} (ora {acc[n] / tot[n] * 100:.0f}%)", "Non promuovere evidenze già scritte: aggiungi o riscrivi l'evidenza di accesso."))
     for es in sorted({str(row["Esercizio"]) for row in rows} - {GLOBALE}):
         liv = {row["Livello"] for row in rows if str(row["Esercizio"]) == es}
         for n in "123":
             if liv & {n, n + "A"} and n + "A" not in liv:
-                errori.append(p("REGOLA-LIV-03", "errore", f"esercizio {es}", f"livello {n} senza evidenza {n}A di accesso", f"Aggiungi un'evidenza {n}A."))
+                avvisi.append(p("REGOLA-LIV-03", "avviso", f"esercizio {es}", f"livello {n} senza evidenza {n}A di accesso", f"Aggiungi un'evidenza {n}A."))
             if n in "23" and n + "A" in liv and n not in liv:
-                errori.append(p("REGOLA-LIV-03", "errore", f"esercizio {es}", f"livello {n} senza evidenza {n} non di accesso", f"Aggiungi un'evidenza {n}."))
-    return riepilogo, errori
+                avvisi.append(p("REGOLA-LIV-03", "avviso", f"esercizio {es}", f"livello {n} senza evidenza {n} non di accesso", f"Aggiungi un'evidenza {n}."))
+    return riepilogo, avvisi
 
 
 def doppioni(c, rows):

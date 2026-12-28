@@ -42,7 +42,7 @@ Fonte unica di valori e regole, letta dagli script con `regole.valori()` e `rego
 
 ## REGOLA-LIV-01 · Quote dei livelli
 
-Su tutta la verifica L1 vale tra il 20% e il 25% del totale e L3 tra il 10% e il 20%; L2 è il resto. I bersagli per livello della classe sono nella tabella dei criteri. Uno scostamento dal bersaglio oltre 2,5 punti è un avviso; la violazione degli intervalli blocca.
+Su tutta la verifica L1 vale tra il 20% e il 25% del totale e L3 tra il 10% e il 20%; L2 è il resto. I bersagli per livello della classe sono nella tabella dei criteri. Uno scostamento dal bersaglio oltre 2,5 punti è un avviso; anche la violazione degli intervalli è un avviso. REGOLA-LIV-01, LIV-02 e LIV-03 non bloccano: riportale al docente.
 
 ## REGOLA-LIV-02 · Peso dell'accesso
 
