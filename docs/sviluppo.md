@@ -15,7 +15,7 @@ Per gli esempi servono `pdflatex`, `latexmk`, `pdfinfo` e `pdftotext`. Per compi
 ```sh
 ls verifiche-mat-fis/scripts/test_*.py | xargs -n1 -P4 python3    # in parallelo; exit 123 se un test fallisce
 ```
-Cosa verifica ciascuno: [script.md §Test](script.md#test). I test usano alunni fittizi.
+Cosa verifica ciascuno: [script.md §Test](script.md#test). I test usano studenti fittizi.
 
 ## 3. Editor `rivedi`
 
@@ -32,7 +32,7 @@ A runtime l'editor non ha dipendenze.
 1. **Template, preambolo LaTeX, schemi** (registro, `progetto.json`, `soluzione_<V>.json`) **o regole di valutazione**: aggiorna i sorgenti interessati in `esempi/sorgenti/` (scaletta, corpo della prova, evidenze, soluzione, script dei calcoli).
 2. Esegui `python3 esempi/genera_esempi.py` (anche una cartella sola: `genera_esempi.py 02`; termina con `cartelle.py verifica`) e fai commit anche dei file rigenerati in `esempi/radice/`; controlla a vista almeno un PDF per esempio.
 3. Un cambio che rende un esempio non più generabile (comando o opzione rimossi o rinominati) si corregge nello stesso commit.
-4. Solo dati fittizi: nessun nome reale di alunni.
+4. Solo dati fittizi: nessun nome reale di studenti.
 
 La struttura di `esempi/` è in [architettura.md §8](architettura.md#8-esempi-esempi). I limiti noti sono in `esempi/LIMITI.md`.
 
@@ -72,10 +72,20 @@ Si considera «modifica della struttura»: file o cartelle aggiunti, rinominati 
 - **Lingua**: documentazione, messaggi di commit, guide e interazioni con i docenti in italiano, chiari, diretti, senza riempitivi.
 - **Commit**: forma imperativa breve in italiano (`Aggiungi supporto a …`, `Correggi validazione …`).
 - **Python**: PEP 8, 4 spazi, `snake_case`, commenti essenziali, dipendenze minime (standard library e `odfpy`).
-- **LaTeX**: segui i template in `assets/`; prove studenti anonime e monocromatiche; colori e barre dei punteggi solo nel correttore del docente; ✓ verde e ✗ rosso solo nella scheda dell'alunno.
+- **LaTeX**: segui i template in `assets/`; prove studenti anonime e monocromatiche; colori e barre dei punteggi solo nel correttore del docente; ✓ verde e ✗ rosso solo nella scheda dello studente.
 - **Calcoli**: ogni passaggio numerico o algebrico è convalidato con uno script Python prima di entrare in tracce o correttori.
 - **Valutazione**: nessun punteggio né voto dall'agente; i totali vengono da software deterministico.
-- **Privacy**: mai versionare dati sensibili né nomi reali di studenti; i test usano alunni fittizi.
+- **Privacy**: mai versionare dati sensibili né nomi reali di studenti; i test usano studenti fittizi.
+
+### Stile dei riferimenti e delle risposte
+
+Ispirato a `caveman` (JuliusBrussee) e `i-have-adhd` (ayghri), riscritto per questa skill.
+
+- **Risposte dell'agente.** Il blocco «Risposte» di `SKILL.md` fissa forma e limiti dei messaggi al docente. Cambia lì, non nei singoli riferimenti. Ciò che si salva (prove, correttori, schede per gli studenti, commit) resta in italiano pieno.
+- **Riferimenti.** Imperativo, un'istruzione per frase, il verbo resta («Chiedi», «Mai»). Mai «tu» né «l'agente»: il soggetto è implicito. Una regola sta in `regole.md` (ID `REGOLA-…`) e altrove si richiama per ID o link. Un solo esempio per formato. Tabella al posto di un paragrafo con più regole.
+- **Struttura.** I file procedurali hanno una riga iniziale che dice quando usarli e sezioni `## N. Titolo` numerate; i file di consultazione (criteri, griglie, schede, regole) hanno titoli non numerati. Rinominare un titolo cambia l'ancora: correggi i link e lancia `riferimenti.py verifica`.
+- **Lessico.** Un termine per concetto, come in `glossario.md`; apostrofo dritto `'`, virgolette «».
+- **Taglio sicuro.** Dopo ogni riscrittura: `riferimenti.py confronta FILE` (nulla di ciò che manca va perso per caso), `riferimenti.py verifica`, `glossario.py` e i test. Togliere gli articoli vale solo il 3–5% di token: i risparmi veri vengono dalle ripetizioni fra file.
 
 ## 8. Licenza e provenienza
 

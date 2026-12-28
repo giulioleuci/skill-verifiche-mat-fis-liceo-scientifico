@@ -3,9 +3,11 @@
 
 Uso: riferimenti.py verifica   link e ancore dei .md (skill, docs, README) e file di riferimento sopra il limite di token (exit 1)
      riferimenti.py indice     scrive references/indice.md: comando -> sezioni da leggere -> token (da SKILL.md)
+     riferimenti.py confronta [--rev REV] FILE...   cosa manca rispetto a REV (default: commit di partenza dello stile compatto): backtick, link, ID regola, numeri, titoli (exit 1)
 Token stimati a 3,6 caratteri ciascuno. regole.md (valori e regole) è escluso dal limite.
 """
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -13,6 +15,7 @@ RADICE = Path(__file__).resolve().parents[2]
 SKILL = RADICE / "verifiche-mat-fis"
 LIMITE = 4000  # token per file di riferimento
 ESCLUSI = {"regole.md"}
+BASE = "16427e1"  # commit prima della riscrittura compatta: le perdite si sommano fra le ondate
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s#]*)(?:#([^)\s]*))?\)")
 
 
@@ -92,7 +95,39 @@ def indice():
     return "\n".join(righe) + "\n"
 
 
+def elementi(testo):
+    return {"backtick": set(re.findall(r"`([^`\n]+)`", testo)),
+            "link": {m[1] + (f"#{m[2]}" if m[2] else "") for m in LINK.finditer(testo)},
+            "regola": set(re.findall(r"\b[A-Z]{2,4}-\d{2}\b", testo)),
+            "numero": set(re.findall(r"\d+(?:[.,]\d+)?", testo)),
+            "titolo": {t for _, t, _ in titoli(testo)}}
+
+
+def perdite(vecchio, nuovo):
+    """Elementi del vecchio testo che il nuovo non ha più, come «tipo: valore»."""
+    a, b = elementi(vecchio), elementi(nuovo)
+    return [f"{k}: {x}" for k in a for x in sorted(a[k] - b[k])]
+
+
+def confronta(file, rev=BASE):
+    f = Path(file).resolve()
+    r = subprocess.run(["git", "-C", str(RADICE), "show", f"{rev}:{f.relative_to(RADICE)}"], capture_output=True, text=True)
+    nuovo = f.read_text(encoding="utf-8")
+    if r.returncode:
+        return [], 0, token(nuovo)
+    return perdite(r.stdout, nuovo), token(r.stdout), token(nuovo)
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["confronta"]:
+        args = sys.argv[2:]
+        rev = args.pop(1) if args[:1] == ["--rev"] and not args.pop(0) else BASE
+        persi = 0
+        for f in args:
+            p, prima, dopo = confronta(f, rev)
+            persi += len(p)
+            print(f"{Path(f).name}: {prima} → {dopo} token ({(dopo - prima) * 100 // max(prima, 1):+d}%)" + "".join(f"\n  manca {x}" for x in p))
+        sys.exit(1 if persi else 0)
     if len(sys.argv) != 2 or sys.argv[1] not in ("verifica", "indice"):
         sys.exit(__doc__)
     if sys.argv[1] == "indice":

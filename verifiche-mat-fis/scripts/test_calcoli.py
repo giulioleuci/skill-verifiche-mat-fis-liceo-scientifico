@@ -37,8 +37,8 @@ assert cr.sig(6.67e-11, 3) == "6.67e-11" and cr.sig(1234567, 3) == "1.23e6" and 
 assert lab.arrotonda(9.7342, 0.0614)[2] == "9.73 +- 0.06" and lab.arrotonda(9.7342, 0.0962)[2] == "9.7 +- 0.1" and lab.arrotonda(9.73, 0.19)[2] == "9.73 +- 0.19"
 assert cr.normalizza("9{,}730") == "9.73" and cr.normalizza("1e-05") == "1e-5"
 
-# ---------- costanti: coincidono con supporti_prova.md ----------
-md = (AQUI.parent / "references" / "supporti_prova.md").read_text(encoding="utf-8")
+# ---------- costanti: coincidono con supporti_fisica.md ----------
+md = (AQUI.parent / "references" / "supporti_fisica.md").read_text(encoding="utf-8")
 for chiave in (r"9\{,\}81", r"8\{,\}99\\times10\^9", r"8\{,\}85\\times10\^\{-12\}", r"3\\times10\^8", r"4\\pi\\times10\^\{-7\}"):
     assert re.search(chiave, md), chiave
 assert fis.COSTANTI["g"]["valore"] == 9.81 and fis.COSTANTI["k_coulomb"]["valore"] == 8.99e9 and fis.COSTANTI["eps0"]["valore"] == 8.85e-12

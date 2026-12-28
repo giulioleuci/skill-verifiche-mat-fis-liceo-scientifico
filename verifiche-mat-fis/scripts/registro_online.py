@@ -242,7 +242,7 @@ def cmd_analizza(cm, csv_path, radice, extra_nomi):
     scrivi(d / "analisi.ods", alunni, rc)
     ins = [a for a in alunni if a["voto"] is not None and round(a["voto"], 2) <= SOGLIA]
     scrivi(d / "insufficienti.ods", ins, rc, extra=[COL_VER])
-    print(f"{len(alunni)} alunni, {len(ins)} con voto medio ≤ {SOGLIA}. File in {d}" + ("" if testi else "\nManca testi.json: forza, debolezza e consigli vanno scritti dal digest (analisi_registro.md §3)"))
+    print(f"{len(alunni)} studenti, {len(ins)} con voto medio ≤ {SOGLIA}. File in {d}" + ("" if testi else "\nManca testi.json: scrivilo dal digest (analisi_registro.md §3)"))
 
 
 def elenco(testo, noti):

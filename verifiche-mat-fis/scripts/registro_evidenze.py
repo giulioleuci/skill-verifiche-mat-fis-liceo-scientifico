@@ -339,7 +339,7 @@ def doppioni(c, rows):
             except (ValueError, OSError):
                 continue  # registro di uno schema superato: non confrontabile
             out += [regole.problema("REGOLA-ARG-02", "avviso", s, f"sigla argomento già verificata in {d.name}",
-                                    "Se è la stessa verifica agganciala con --base; altrimenti usa un'altra sigla o, nel ripasso, il prerequisito.")
+                                    "Stessa verifica: --base. Altrimenti altra sigla o, per ripasso, il prerequisito.")
                     for s in sorted(sigle & altre)]
     return [x for i, x in enumerate(out) if x not in out[:i]]
 

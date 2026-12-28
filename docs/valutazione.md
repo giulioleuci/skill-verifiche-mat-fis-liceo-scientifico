@@ -2,7 +2,7 @@
 
 Questo documento riassume le regole con cui la skill costruisce il **correttore** e il **registro delle evidenze** e come passa dal punteggio al voto. Le regole complete e vincolanti sono nelle guide: [registro_evidenze.md](../verifiche-mat-fis/references/registro_evidenze.md), [criteri_disciplinari.md](../verifiche-mat-fis/references/criteri_disciplinari.md), [griglia_valutazione.md](../verifiche-mat-fis/references/griglia_valutazione.md).
 
-**Premessa.** L'assistente costruisce gli strumenti con cui il **docente** valuta. Non assegna né stima punteggi, percentuali, livelli o voti agli elaborati degli alunni ([privacy.md](privacy.md)). I totali e i voti vengono dai punteggi decisi dal docente o da quiz a risposta univoca, calcolati da software.
+**Premessa.** L'assistente costruisce gli strumenti con cui il **docente** valuta. Non assegna né stima punteggi, percentuali, livelli o voti agli elaborati degli studenti ([privacy.md](privacy.md)). I totali e i voti vengono dai punteggi decisi dal docente o da quiz a risposta univoca, calcolati da software.
 
 ## 1. Scala 1000, evidenze e indicatori
 
@@ -11,7 +11,7 @@ Questo documento riassume le regole con cui la skill costruisce il **correttore*
 - ID consecutivi `E01`, `E02`… nell'ordine delle righe; dopo inserimenti, eliminazioni o riordini si rinumera e si conserva la mappa fra revisioni (`registri/derivazioni_<V>.json`).
 - Punti ottenuti = massimo × percentuale / 100. Percentuale aggregata = 100 × somma ottenuti / somma massimi, senza arrotondare prima di determinare il livello. I riepiloghi per esercizio, indicatore e argomento sono viste dello stesso totale e non si sommano.
 - **Obiettivi minimi.** Ogni evidenza ha `Minimo` = «sì» solo se sono minimi (colonna Minimo delle schede) l'argomento principale dell'esercizio, la sigla argomento e l'eventuale sigla prerequisito (`matematica` esclusa: non conta). Le evidenze «sì» valgono almeno **600 punti su 1000** (soglia di sufficienza): [REGOLA-MIN-01](../verifiche-mat-fis/references/regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000). Non vale per recupero, griglie d'esame e laboratorio.
-- **Sigla argomento e prerequisito.** Ogni sigla argomento sta in una sola verifica per classe e materia (`check` avvisa); i passaggi su argomenti pregressi hanno anche la «Sigla prerequisito», che l'analisi segnala per alunno e classe: [REGOLA-ARG-02](../verifiche-mat-fis/references/regole.md#regola-arg-02--una-sigla-argomento-in-una-sola-verifica), [REGOLA-PRE-01](../verifiche-mat-fis/references/regole.md#regola-pre-01--sigla-prerequisito).
+- **Sigla argomento e prerequisito.** Ogni sigla argomento sta in una sola verifica per classe e materia (`check` avvisa); i passaggi su argomenti pregressi hanno anche la «Sigla prerequisito», che l'analisi segnala per studente e classe: [REGOLA-ARG-02](../verifiche-mat-fis/references/regole.md#regola-arg-02--una-sigla-argomento-in-una-sola-verifica), [REGOLA-PRE-01](../verifiche-mat-fis/references/regole.md#regola-pre-01--sigla-prerequisito).
 - Evidenze complessive (`Intero elaborato`, sigla `TRASVERSALE`, nome «Competenze trasversali») in fondo al registro; COM complessiva solo dopo aver chiesto al docente.
 
 | Indicatore | Colore | Che cosa osserva |
@@ -90,7 +90,7 @@ Nelle griglie d'esame non c'è COM. IND (arancio) e DAT (teal) sono propri di qu
 
 ## 6. Dal totale al voto
 
-Nelle prove scritte importate una cella vuota è un'evidenza non assegnata a quell'alunno: esce dalle statistiche e il totale si riporta su 1000 sulle evidenze assegnate.
+Nelle prove scritte importate una cella vuota è un'evidenza non assegnata a quello studente: esce dalle statistiche e il totale si riporta su 1000 sulle evidenze assegnate.
 
 `conversione_voto.py` è la sola sede della conversione, usata da `quiz.py`, `importa.py` e `statistiche.py`:
 

@@ -94,7 +94,7 @@ def analizza(c, v):
             if ref not in ids[:i]:
                 errori.append(f"{i_d}: dipende da {ref}, che non precede il punto")
             elif "(dato)" not in d:
-                avvisi.append(f"{i_d}: dipende dal risultato di {ref} senza dato fornito: errore trascinato, scelta da confermare col docente")
+                avvisi.append(f"{i_d}: dipende dal risultato di {ref} senza dato: errore trascinato, da confermare col docente")
     totale = sum(p["minuti"] for p in punti)
     durata = dati["versioni"][v]["durata_minuti"]
     if stima is None:

@@ -187,7 +187,7 @@ def leggi_csv(path):
 def cartella(arg):
     c = Path(arg).resolve()
     if not cartelle.unita_statistiche(c):
-        sys.exit(f"{c}: nessuna statistiche_classe.csv in statistiche/ (esegui prima correggi, correggi-quiz o importa-punteggi)")
+        sys.exit(f"{c}: manca statistiche/statistiche_classe.csv: esegui prima correggi, correggi-quiz o importa-punteggi")
     return c
 
 
@@ -249,7 +249,7 @@ def chiudi(c):
     for nome, ris in cartelle.unita_statistiche(c):
         for item, nota in da_rivedere(ris):
             print(f"Da rivedere: {item}: {nota}")
-            proposte.append(f"- {nome} · {item}: {nota}. Valuta `rivedi-prova` (testo o peso) o `genera-correttore` (criteri); non cambiare i punteggi già assegnati.")
+            proposte.append(f"- {nome} · {item}: {nota}. Valuta `rivedi-prova` (testo, peso) o `genera-correttore` (criteri); punteggi assegnati invariati.")
     if proposte and cartelle.progetto(c)["tipo"] == "prova":
         (cartelle.percorso(c, "controlli", crea=True) / "proposta_revisione.md").write_text("# Proposta di revisione delle evidenze segnalate\n\n" + "\n".join(proposte) + "\n", encoding="utf-8")
 
@@ -280,7 +280,7 @@ def confronto_parallele(unita):
                     riga = f"{testa}; deviazione standard nulla: solo dati descrittivi."
                 else:
                     esito = ("**avviso: versioni non equivalenti**" if abs(d) >= v["effetto_avviso"] else "nota: differenza moderata" if abs(d) >= v["effetto_nota"] else "equivalenti")
-                    riga = f"{testa}; effetto standardizzato d = {d:.2f}: {esito} (test debole con poche decine di alunni, tolleranza indicativa)."
+                    riga = f"{testa}; effetto standardizzato d = {d:.2f}: {esito} (test debole con pochi studenti: indicativo)."
             out[a].append(riga)
             out[b].append(riga)
     return out
@@ -306,7 +306,7 @@ def report_unita(c, nome, ris):
     classe = {r["Misura"]: r["Valore"] for r in leggi_csv(ris / "statistiche_classe.csv")}
     n_min = regole.valori()["n_min_statistiche"]
     if int(classe["Studenti"]) < n_min:  # REGOLA-PRI-02: nessun aggregato sotto soglia
-        (ris / "report_classe.md").write_text(f"# Report di classe: {nome}\n\nAvviso (REGOLA-PRI-02): meno di {n_min} alunni, statistiche omesse per non rendere riconoscibili le persone. Accorpa la versione alla sua versione di origine.\n", encoding="utf-8")
+        (ris / "report_classe.md").write_text(f"# Report di classe: {nome}\n\nAvviso (REGOLA-PRI-02): meno di {n_min} studenti, statistiche omesse (privacy). Accorpa la versione a quella di base.\n", encoding="utf-8")
         print(f"Scritto {ris.relative_to(c.parent)}/report_classe.md (solo avviso: meno di {n_min} alunni)")
         return
     L = [f"# Report di classe: {nome}\n", "Dati aggregati e anonimi.\n",

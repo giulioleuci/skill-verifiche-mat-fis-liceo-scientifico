@@ -24,7 +24,7 @@ Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architet
 - **Livello della classe.** `basso`, `medio` o `alto`: è sempre chiesto, mai presunto.
 - **Argomenti.** Le schede in `references/schede/` forniscono una proposta modificabile. L'assistente chiede quali argomenti dell'anno in corso sono stati svolti; per gli anni precedenti usa i contenuti disponibili.
 - **Calcoli.** Ogni numero di una traccia, di un correttore o di un quiz è verificato con uno script Python ([calcoli.md](../verifiche-mat-fis/references/calcoli.md)).
-- **Nessun punteggio dall'assistente.** Nessun comando assegna o stima punteggi, livelli o voti agli elaborati degli alunni. Vedi [privacy.md](privacy.md).
+- **Nessun punteggio dall'assistente.** Nessun comando assegna o stima punteggi, livelli o voti agli elaborati degli studenti. Vedi [privacy.md](privacy.md).
 - **Consegna.** L'assistente rivede la prosa, controlla PDF e testo estratto e in chat indica file, esiti dei controlli, limiti e decisioni aperte.
 
 ---
@@ -59,7 +59,7 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 **Versione locale.** Per una verifica breve di 3ª sulla retta (45 minuti) esiste il flusso parametrico `rette.py` ([flussi.md §H](flussi.md#h-verifica-parametrica-sulle-rette)).
 
-**Guida.** [generatore.md §1–4](../verifiche-mat-fis/references/generatore.md), [criteri_disciplinari.md](../verifiche-mat-fis/references/criteri_disciplinari.md), [supporti_prova.md](../verifiche-mat-fis/references/supporti_prova.md), scheda di materia e anno.
+**Guida.** [generatore.md §1–4](../verifiche-mat-fis/references/generatore.md), [criteri_disciplinari.md](../verifiche-mat-fis/references/criteri_disciplinari.md), [supporti_prova.md](../verifiche-mat-fis/references/supporti_prova.md), [supporti_fisica.md](../verifiche-mat-fis/references/supporti_fisica.md), [supporti_inserimento.md](../verifiche-mat-fis/references/supporti_inserimento.md), scheda di materia e anno.
 
 ### `versioni`
 
@@ -71,7 +71,7 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 **Cartelle.** A/B e ridotte sottoinsieme restano nella cartella della prova. Assenti, adattate (tutte insieme), ridotte non sottoinsieme (`--non-sottoinsieme`) e recuperi vanno in una nuova cartella `NN_NOME`, agganciata alla prova con `--base NN_ORIGINE/ID` ([cartelle §1](../verifiche-mat-fis/references/cartelle.md#1-regola)).
 
-**Output.** File con suffisso `_<V>` in `scalette/` e `prove/`; ID versione neutri (nessun riferimento a diagnosi o alunno); corrispondenza dei punti con la versione di base conservata nel progetto.
+**Output.** File con suffisso `_<V>` in `scalette/` e `prove/`; ID versione neutri (nessun riferimento a diagnosi o studente); corrispondenza dei punti con la versione di base conservata nel progetto.
 
 **Guida.** [generatore.md §5 e §7](../verifiche-mat-fis/references/generatore.md).
 
@@ -81,7 +81,7 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 **Che cosa chiede.** Di quali prove fare il recupero: elenca prove e quiz della radice con i loro argomenti, puoi sceglierne più d'uno. In alternativa dai tu la tabella.
 
-**Tabella pronta.** File (ODS, XLSX, CSV, testo) o copia-incolla in chat: prima riga con gli argomenti, poi una riga per alunno, **senza nomi né codici**. Con questa non servono crocette: i gruppi si formano da soli.
+**Tabella pronta.** File (ODS, XLSX, CSV, testo) o copia-incolla in chat: prima riga con gli argomenti, poi una riga per studente, **senza nomi né codici**. Con questa non servono crocette: i gruppi si formano da soli.
 
 | Simbolo | Significato | Si recupera |
 |---|---|---|
@@ -95,7 +95,7 @@ Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta a
 
 Una cella vuota, un altro simbolo o un nome fermano lo script. Un argomento che non è nelle schede diventa locale alla cartella; se il nome vale per più anni, scrivi la sigla. Le righe diventano `S01`, `S02`… nell'ordine della tabella.
 
-**Che cosa fa.** Senza tabella prepara da sé `controlli/gruppi_recupero.ods`: una colonna per argomento delle prove scelte (sigla, nome, prova di origine) e 30 righe `S01…`. Tu metti «x» sugli argomenti da recuperare e salvi; aggiungi o togli righe se serve. Chi ha le stesse crocette svolge la stessa prova, con durata proposta da confermare. Gli argomenti di una prova non hanno limite: se 120 minuti non bastano, la durata cresce di 30 in 30. Il foglio è escluso da git e l'assistente non lo apre. Poi isola i passaggi che rendono osservabili le lacune. Usa la macro `\grigliarecupero` con una `\linearecupero` per argomento. I livelli cognitivi 1/2/3 non valgono per il recupero. Per i recuperi personalizzati per alunno vedi [`recupero-personalizzato`](#recupero-personalizzato).
+**Che cosa fa.** Senza tabella prepara da sé `controlli/gruppi_recupero.ods`: una colonna per argomento delle prove scelte (sigla, nome, prova di origine) e 30 righe `S01…`. Tu metti «x» sugli argomenti da recuperare e salvi; aggiungi o togli righe se serve. Chi ha le stesse crocette svolge la stessa prova, con durata proposta da confermare. Gli argomenti di una prova non hanno limite: se 120 minuti non bastano, la durata cresce di 30 in 30. Il foglio è escluso da git e l'assistente non lo apre. Poi isola i passaggi che rendono osservabili le lacune. Usa la macro `\grigliarecupero` con una `\linearecupero` per argomento. I livelli cognitivi 1/2/3 non valgono per il recupero. Per i recuperi personalizzati per studente vedi [`recupero-personalizzato`](#recupero-personalizzato).
 
 **Nome e titolo.** Ogni prova si riconosce dagli argomenti, comunque sia stata generata: file `prova_REC1_GON_FORMULE.pdf` (tutti gli argomenti; le sigle si accorciano solo se il nome supera 200 caratteri), titolo «Prova di recupero» e tutti gli argomenti col nome esteso nella griglia NR/PR/R. Se il titolo manca o la griglia non coincide con la scaletta la prova non si compila.
 
@@ -129,7 +129,7 @@ Sinonimo accettato `correttore`.
 
 **Output.** `registri/registro_<V>.ods`, `controlli/check_<V>.txt`.
 
-**Guida.** [Registro ed evidenze](../verifiche-mat-fis/references/registro_evidenze.md).
+**Guida.** [Registro ed evidenze](../verifiche-mat-fis/references/registro_evidenze.md), [descrittori ed errori](../verifiche-mat-fis/references/registro_descrittori.md).
 
 ### `genera-correttore`
 
@@ -209,13 +209,13 @@ python3 scripts/cartelle.py migra DIR --glossario [--applica]
 
 ### `banca-domande`
 
-**Scopo.** Raccoglie le domande dei quiz con la difficoltà misurata sugli alunni e compone quiz bilanciati.
+**Scopo.** Raccoglie le domande dei quiz con la difficoltà misurata sugli studenti e compone quiz bilanciati.
 
 ```sh
 python3 scripts/banca.py aggiungi NN_QUIZ     # dopo correggi-quiz: unisce domande e difficoltà misurata in _banca/banca.ods
 python3 scripts/banca.py componi NN_QUIZ [--argomento A] [--indicatore ANA] [--difficolta 0.3-0.7] [--n 10]
 ```
-Difficoltà = 1 − quota di risposte corrette; con più quiz è la media pesata sugli alunni. `aggiungi` vale una volta per quiz. `componi` estrae a caso fra le domande che rispettano i filtri e scrive un `domande.ods` pronto per `quiz.py genera`; l'elenco va confermato prima di generare. Sotto 20 alunni la difficoltà è indicativa.
+Difficoltà = 1 − quota di risposte corrette; con più quiz è la media pesata sugli studenti. `aggiungi` vale una volta per quiz. `componi` estrae a caso fra le domande che rispettano i filtri e scrive un `domande.ods` pronto per `quiz.py genera`; l'elenco va confermato prima di generare. Sotto 20 studenti la difficoltà è indicativa.
 
 **Guida.** [quiz_domande.md §5](../verifiche-mat-fis/references/quiz_domande.md#5-banca-delle-domande).
 
@@ -264,16 +264,16 @@ python3 scripts/quiz.py correggi NN_NOME [--risposte file.ods] [--revisione-conf
 
 ### `correggi`
 
-**Scopo.** Produce **feedback qualitativo** sugli elaborati scansionati: una scheda per alunno con che cosa è giusto, che cosa è sbagliato, punti di forza, punti deboli e strategie di miglioramento. **Nessun punteggio, percentuale, livello o voto**, nemmeno in chat o nelle note. Punteggi e voti li decide il docente.
+**Scopo.** Produce **feedback qualitativo** sugli elaborati scansionati: una scheda per studente con che cosa è giusto, che cosa è sbagliato, punti di forza, punti deboli e strategie di miglioramento. **Nessun punteggio, percentuale, livello o voto**, nemmeno in chat o nelle note. Punteggi e voti li decide il docente.
 
 **Prerequisiti.** Registro della versione approvato (serve per sapere che cosa era atteso). Nomi **oscurati** dal docente nelle scansioni e file rinominati con un codice (`S01.pdf`, `S01/` con foto, `S01_1.jpg`) in `consegne/<V>/`.
 
 **Flusso.**
 1. Controllo iniziale: codici, pagine, file illeggibili; assegnazione dei codici alle versioni.
 2. Lettura delle scansioni (`pdftoppm -r 150`, HEIC → JPG) e analisi per esercizio rispetto alle evidenze del registro.
-3. **Taratura** sul primo alunno: `fascicolo.py NN_NOME V --scheda S01`; il docente conferma tono e dettaglio.
+3. **Taratura** sul primo studente: `fascicolo.py NN_NOME V --scheda S01`; il docente conferma tono e dettaglio.
 4. Feedback degli altri in `correzioni/<V>/feedback.json`; `fascicolo.py NN_NOME V --genera-schede` produce le schede PDF di una pagina A4 e il fascicolo.
-5. Note in `correzioni/<V>/note_correzione.md`: parti illeggibili, casi da decidere (errore trascinato, metodo alternativo), risposte identiche tra alunni.
+5. Note in `correzioni/<V>/note_correzione.md`: parti illeggibili, casi da decidere (errore trascinato, metodo alternativo), risposte identiche tra studenti.
 
 **Output.** `correzioni/<V>/`: `correzioni.json`, `feedback.json`, `schede/<codice>.pdf`, `fascicolo/Schede_complete.pdf` e `Schede_complete_fronteretro.pdf`, `note_correzione.md`.
 
@@ -288,11 +288,11 @@ python3 scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods [--formato pe
 python3 scripts/importa.py quiz NN_NOME consegne/punteggi.ods [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
 ```
 
-**Prova scritta.** Il file è una copia del registro approvato (ID evidenza in colonna A, riga 1 intestazioni) con **una colonna per alunno** (percentuale 0–100 o punti). Il formato è riconosciuto dai massimi; se ambiguo serve `--formato`. Cella vuota = evidenza non assegnata a quell'alunno: esclusa dalle statistiche, totale riportato su 1000 sulle evidenze assegnate, con avviso.
+**Prova scritta.** Il file è una copia del registro approvato (ID evidenza in colonna A, riga 1 intestazioni) con **una colonna per studente** (percentuale 0–100 o punti). Il formato è riconosciuto dai massimi; se ambiguo serve `--formato`. Cella vuota = evidenza non assegnata a quello studente: esclusa dalle statistiche, totale riportato su 1000 sulle evidenze assegnate, con avviso.
 
-**Quiz.** Una riga per domanda, una colonna per alunno, più una riga «Variante». Con `--chiavi` le celle sono lettere (e si hanno i distrattori), senza chiavi 1/0/vuoto.
+**Quiz.** Una riga per domanda, una colonna per studente, più una riga «Variante». Con `--chiavi` le celle sono lettere (e si hanno i distrattori), senza chiavi 1/0/vuoto.
 
-Gli alunni diventano A01, A02… e i nomi non sono mai scritti nei risultati. Nelle prove scritte punti, voti e prerequisiti per alunno vanno in `correzioni/<V>/`, privata; `statistiche/<V>/` ha solo dati della classe. L'assistente non apre né compila il file dei punteggi.
+Gli studenti diventano A01, A02… e i nomi non sono mai scritti nei risultati. Nelle prove scritte punti, voti e prerequisiti per studente vanno in `correzioni/<V>/`, privata; `statistiche/<V>/` ha solo dati della classe. L'assistente non apre né compila il file dei punteggi.
 
 **Guida.** [statistiche.md §2](../verifiche-mat-fis/references/statistiche.md#2-importa-punteggi).
 
@@ -300,7 +300,7 @@ Gli alunni diventano A01, A02… e i nomi non sono mai scritti nei risultati. Ne
 
 **Scopo.** Lettura delle statistiche anonime di una prova o di un quiz.
 
-**Tabelle** (`statistiche/<tabella>.csv` e `statistiche.md`): `classe` (media, mediana, deviazione, quartili, % sufficienti, affidabilità alpha di Cronbach o KR-20, errore standard di misura), `evidenze` (prove: difficoltà, discriminazione), `domande` e `distrattori` (quiz), `indicatori`, `livelli`, `argomenti`, `distribuzione`. Segnalazioni «rivedere»: discriminazione negativa; domanda raggiunta da meno del 10% o da oltre il 95%. Sotto 20 alunni i dati sono poco attendibili: l'assistente lo dice.
+**Tabelle** (`statistiche/<tabella>.csv` e `statistiche.md`): `classe` (media, mediana, deviazione, quartili, % sufficienti, affidabilità alpha di Cronbach o KR-20, errore standard di misura), `evidenze` (prove: difficoltà, discriminazione), `domande` e `distrattori` (quiz), `indicatori`, `livelli`, `argomenti`, `distribuzione`. Segnalazioni «rivedere»: discriminazione negativa; domanda raggiunta da meno del 10% o da oltre il 95%. Sotto 20 studenti i dati sono poco attendibili: l'assistente lo dice.
 
 **Guida.** [statistiche.md §1](../verifiche-mat-fis/references/statistiche.md#1-cosa-producono).
 
@@ -310,7 +310,7 @@ Gli alunni diventano A01, A02… e i nomi non sono mai scritti nei risultati. Ne
 python3 scripts/statistiche.py chiudi NN_NOME    # _storico/storico.csv e storico.ods, fase = chiusa
 python3 scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle statistiche
 ```
-`chiudi` è idempotente: richiamarlo aggiorna le righe della stessa prova. `report` elenca livelli, indicatori e argomenti dallo scostamento dall'atteso minore (candidati al recupero, [REGOLA-STA-01](../verifiche-mat-fis/references/regole.md)), le segnalazioni, il confronto fra versioni parallele con la dimensione dell'effetto ([REGOLA-STA-02](../verifiche-mat-fis/references/regole.md)) e, con almeno due prove, l'andamento. Sotto 15 alunni scrive solo un avviso e `chiudi` non registra la versione nello storico. `chiudi` scrive anche `controlli/proposta_revisione.md` per le evidenze segnalate. Nessun nome. Dopo `chiudi` l'assistente propone revisioni di evidenze e domande segnalate.
+`chiudi` è idempotente: richiamarlo aggiorna le righe della stessa prova. `report` elenca livelli, indicatori e argomenti dallo scostamento dall'atteso minore (candidati al recupero, [REGOLA-STA-01](../verifiche-mat-fis/references/regole.md)), le segnalazioni, il confronto fra versioni parallele con la dimensione dell'effetto ([REGOLA-STA-02](../verifiche-mat-fis/references/regole.md)) e, con almeno due prove, l'andamento. Sotto 15 studenti scrive solo un avviso e `chiudi` non registra la versione nello storico. `chiudi` scrive anche `controlli/proposta_revisione.md` per le evidenze segnalate. Nessun nome. Dopo `chiudi` l'assistente propone revisioni di evidenze e domande segnalate.
 
 **Guida.** [statistiche.md §3](../verifiche-mat-fis/references/statistiche.md#3-chiudi-prova-e-report-classe).
 
@@ -320,10 +320,10 @@ python3 scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle
 
 ### `analisi-registro`
 
-**Scopo.** Analizza per alunno il CSV **anonimo** di un registro online e produce due ODS: `analisi.ods` (tutti gli alunni più foglio «Classe») e `insufficienti.ods` (solo voto medio ≤ 5,75).
+**Scopo.** Analizza per studente il CSV **anonimo** di un registro online e produce due ODS: `analisi.ods` (tutti gli studenti più foglio «Classe») e `insufficienti.ods` (solo voto medio ≤ 5,75).
 
 **Che cosa fa.**
-1. `registro_online.py analizza CM FILE.csv [--nome sigla="Nome completo"] [--radice DIR]` scrive `registro.csv`, `digest.json`, `analisi.ods`, `insufficienti.ods` in `_registro/<CM>/`. Gli alunni diventano `S01`, `S02`… nell'ordine delle colonne.
+1. `registro_online.py analizza CM FILE.csv [--nome sigla="Nome completo"] [--radice DIR]` scrive `registro.csv`, `digest.json`, `analisi.ods`, `insufficienti.ods` in `_registro/<CM>/`. Gli studenti diventano `S01`, `S02`… nell'ordine delle colonne.
 2. L'assistente legge **solo** `digest.json` e scrive `testi.json` con forza, debolezza e consigli per codice (senza voti, percentuali o giudizi sintetici).
 3. Rilancia `analizza CM` per inserire i testi.
 
@@ -333,15 +333,15 @@ python3 scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle
 
 ### `recupero-personalizzato`
 
-**Scopo.** Prove di recupero da **90 minuti** sugli obiettivi minimi: ogni alunno svolge solo gli esercizi dei suoi argomenti insufficienti, simili a quelli già assegnati.
+**Scopo.** Prove di recupero da **90 minuti** sugli obiettivi minimi: ogni studente svolge solo gli esercizi dei suoi argomenti insufficienti, simili a quelli già assegnati.
 
 **Che cosa fa.**
-1. `registro_online.py gruppi CM`: raggruppa gli alunni con gli stessi argomenti, assegna una versione `REC1_<ARGOMENTI>` e scrive `gruppi_recupero.json` (senza codici).
+1. `registro_online.py gruppi CM`: raggruppa gli studenti con gli stessi argomenti, assegna una versione `REC1_<ARGOMENTI>` e scrive `gruppi_recupero.json` (senza codici).
 2. `registro_online.py fonti CM`: elenca in `fonti_recupero.json` le evidenze delle prove già assegnate per ogni argomento; gli abbinamenti incerti si confermano col docente.
 3. L'assistente propone blocchi di esercizi di livello 1 e accessi `1A`/`2A`, riscritti con dati nuovi, con tempi stimati; il docente conferma.
 4. Si compone ogni versione con **90 minuti disponibili**, di più se gli argomenti non ci stanno, e stima indipendente in una nuova cartella `NN_RECUPERO_<CM>`; scaletta, approvazione, TeX come per `recupero`. Registro e correttore solo su richiesta.
 
-L'ID dice solo gli argomenti: l'assistente non dice quale alunno ha quale versione.
+L'ID dice solo gli argomenti: l'assistente non dice quale studente ha quale versione.
 
 **Guida.** [analisi_registro.md §4](../verifiche-mat-fis/references/analisi_registro.md#4-recupero-personalizzato).
 

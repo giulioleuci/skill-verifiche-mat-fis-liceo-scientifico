@@ -39,7 +39,7 @@ def alunni_colonne(ws, prima, righe):
     cols = [c for c in range(prima + 1, ws.max_column + 1) if any(ws.valore(r, c) not in (None, "") for r in righe)]
     nomi = sum(1 for c in cols if ws.valore(1, c) not in (None, "") and not SIGLA.match(str(ws.valore(1, c)).strip()))
     if nomi:
-        print(f"Attenzione: {nomi} intestazioni sembrano nomi: ignorate, gli alunni sono rinominati A01, A02...", file=sys.stderr)
+        print(f"Attenzione: {nomi} intestazioni sembrano nomi: ignorate, rinominate A01, A02...", file=sys.stderr)
     return cols
 
 
@@ -75,7 +75,7 @@ def prova(registro, punteggi, dest, privata, formato=None):
     pt_ok = all(v <= ids[i]["Max"] for i, v in dati)
     if formato is None:
         if pct_ok and pt_ok:
-            sys.exit("Formato ambiguo (valori validi sia come percentuali sia come punti): indica --formato percentuali|punti")
+            sys.exit("Formato ambiguo: indica --formato percentuali|punti")
         if not (pct_ok or pt_ok):
             sys.exit("Valori incompatibili sia con percentuali (≤ 100) sia con punti (≤ massimo dell'evidenza)")
         formato = "percentuali" if pct_ok else "punti"

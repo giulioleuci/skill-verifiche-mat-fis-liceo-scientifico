@@ -4,7 +4,7 @@
 
 Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fis`**, progettata per supportare docenti della scuola secondaria di secondo grado (in particolare del liceo scientifico) nella progettazione, stesura, compilazione e correzione di:
 - Verifiche scritte di matematica, fisica e laboratorio di fisica (classi 1ª–5ª);
-- Versioni parallele (A/B) e prove per assenti;
+- Versioni parallele (A/B) e versioni per assenti;
 - Prove di recupero mirate con griglia di recupero (NR/PR/R);
 - Prove adattate per studenti con BES/DSA e tempi ridotti (stessa difficoltà concettuale, supporti concordati);
 - Correttori per docenti con evidenze, punteggi su scala 1000 e indicatori ANA/SVI/ARG/COM;
@@ -12,7 +12,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 
 ## Generalità e Obiettivo
 
-`verifiche-mat-fis` è una skill per assistenti IA (Claude, Codex, OpenCode e compatibili). **Obiettivo**: ridurre il tempo di preparazione e correzione delle verifiche di matematica, fisica e laboratorio (classi 1ª–5ª) mantenendo il controllo didattico al docente. Prove coerenti con programma, livello della classe e difficoltà attese; correttori con evidenze osservabili e punteggi su 1000; calcoli verificati da script e non scritti dal modello; feedback agli alunni e statistiche oggettive per la classe; rispetto del DM MIM 215/2026.
+`verifiche-mat-fis` è una skill per assistenti IA (Claude, Codex, OpenCode e compatibili). **Obiettivo**: ridurre il tempo di preparazione e correzione delle verifiche di matematica, fisica e laboratorio (classi 1ª–5ª) mantenendo il controllo didattico al docente. Prove coerenti con programma, livello della classe e difficoltà attese; correttori con evidenze osservabili e punteggi su 1000; calcoli verificati da script e non scritti dal modello; feedback agli studenti e statistiche oggettive per la classe; rispetto del DM MIM 215/2026.
 
 **Come lavora.** L'agente riceve un comando (`nuova-verifica`, `versioni`, `recupero`, `rivedi-prova`, `preferenze`, `prepara-registro` (alias `correttore`), `genera-correttore` (alias `rigenera-correttore`), `stato`, `confronta`, `copertura`, `verifica-calcoli`, `risultati-correttore`, `cartelle`, `compila`, `quiz-domande`, `banca-domande`, `quiz`, `correggi-quiz`, `correggi`, `importa-punteggi`, `statistiche`, `chiudi-prova`, `report-classe`, `analisi-registro`, `recupero-personalizzato`, `aiuto`), apre solo le sezioni di `SKILL.md` e `references/` della fase corrente, raccoglie in un turno i dati mancanti, mostra scaletta o registro da approvare e solo dopo l'approvazione esplicita genera i file in una cartella numerata `NN_NOME` fuori dalla skill. Gli script Python in `scripts/` sono deterministici (registro, correttore, compilazione, quiz, statistiche, calcoli) e non valutano elaborati.
 
@@ -20,7 +20,7 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 
 **Documentazione di dettaglio.** [README.md](README.md) (panoramica e comandi) e `docs/`: [architettura](docs/architettura.md), [comandi](docs/comandi.md), [flussi](docs/flussi.md), [script](docs/script.md), [valutazione](docs/valutazione.md), [privacy](docs/privacy.md), [sviluppo](docs/sviluppo.md).
 
-Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` per giorno di somministrazione: A/B, ridotte sottoinsieme e varianti del quiz insieme; assenti, adattate, ridotte non sottoinsieme e recuperi in cartelle nuove, agganciate alla prova con `--base NN_ORIGINE/ID`. Stima ogni versione sul testo completo. Usa `durata_minuti` solo per il confronto finale. Registra la finalità del recupero con `--finalita recupero`; ID e griglia del recupero dicono sempre gli argomenti (REGOLA-REC-05). Mantieni la griglia NR/PR/R senza registro del recupero. Prima di aprire scansioni di scritti esegui `controlla-consegne` e richiedi l'oscuramento. Per i quiz attendi la revisione locale del docente.
+Distingui versioni parallele e nuove versioni per assenti. Una cartella `NN_NOME` per giorno di somministrazione: A/B, ridotte sottoinsieme e varianti del quiz insieme; assenti, adattate, ridotte non sottoinsieme e recuperi in cartelle nuove, agganciate alla prova con `--base NN_ORIGINE/ID`. Stima ogni versione sul testo completo. Usa `durata_minuti` solo per il confronto finale. Registra la finalità del recupero con `--finalita recupero`; ID e griglia del recupero dicono sempre gli argomenti (REGOLA-REC-05). Mantieni la griglia NR/PR/R senza registro del recupero. Prima di aprire scansioni di scritti esegui `controlla-consegne` e richiedi l'oscuramento. Per i quiz attendi la revisione locale del docente.
 
 ## Manutenzione di questi file (obbligatoria)
 
@@ -31,32 +31,32 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
 - `docs/`: documentazione di dettaglio (`architettura.md`, `comandi.md`, `flussi.md`, `script.md`, `valutazione.md`, `privacy.md`, `sviluppo.md`).
 - `esempio.csv`: tracciato di esempio del CSV di un registro online.
 - `verifiche-mat-fis/`: sorgente unica e modificabile della skill.
-  - `SKILL.md`: punto di ingresso della skill, vincoli operativi, flussi e tabella comandi per l'agente.
+  - `SKILL.md`: punto di ingresso della skill: blocco «Risposte» (forma dei messaggi al docente, ispirata a `caveman` e `i-have-adhd`), vincoli operativi, flussi e tabella comandi per l'agente.
   - `references/`: guide operative e criteri disciplinari:
     - `criteri_disciplinari.md`: criteri comuni, confini degli indicatori, progressione e notazioni; `criteri_livelli.md`: livelli cognitivi (1/2/3), pesi per anno e difficoltà del calcolo 0–4; `criteri_fisica.md`: riferimenti di fisica e laboratorio.
     - `griglia_valutazione.md`: indicatori ANA/SVI/ARG/COM con fasce di livello e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista (ANA/IND/SVI/ARG, ANA/SVI/DAT/ARG) su 1000.
     - `generatore.md`: flusso di generazione prove, scaletta, versioni e recuperi; `adattate.md`: prove adattate; `rette_parametriche.md`: verifica parametrica sulle rette.
     - `cartelle.md`: schema unico dei percorsi (non-quiz e quiz) di ogni cartella numerata `NN_NOME`, tabelle comando → cartella e privacy; `statistiche.md`: statistiche, importazione, storico, report; `quiz_domande.md`: intervista per `domande.ods` e banca.
-    - `registro_evidenze.md` per evidenze, pesi e livelli, `registro_intervista.md` per costruire il registro in chat con il docente (modalità `intervista`, con `intervista_giri.md` per il metodo dei giri e `intervista_dialogo.md` per lo stile, ispirati a `grilling` di Pocock e a `brainstorming` di superpowers), `registro_ods.md` per il registro ODS e i controlli, `soluzione.md` per i passaggi strutturati, `correttore.md` per composizione e consegna.
-    - `analisi_registro.md`: analisi per alunno del CSV di un registro online (`_registro/<CM>/`, forza, debolezza, consigli, argomenti da recuperare, insufficienti) e recuperi personalizzati di 90 minuti.
+    - `registro_evidenze.md` per evidenze, pesi e livelli, `registro_descrittori.md` per livelli osservabili, errori trascinati e calibrazione, `registro_intervista.md` per costruire il registro in chat con il docente (modalità `intervista`, con `intervista_giri.md` per il metodo dei giri e `intervista_dialogo.md` per lo stile, ispirati a `grilling` di Pocock e a `brainstorming` di superpowers), `registro_ods.md` per il registro ODS e i controlli, `soluzione.md` per i passaggi strutturati, `correttore.md` per composizione e consegna.
+    - `analisi_registro.md`: analisi per studente del CSV di un registro online (`_registro/<CM>/`, forza, debolezza, consigli, argomenti da recuperare, insufficienti) e recuperi personalizzati di 90 minuti.
     - `progetto.md`: ciclo di vita del progetto, tracciamento versioni e matrici di copertura.
     - `calcoli.md`: flusso `calcoli/` → `risultati.json` → `\ris{chiave}`, moduli e regole.
     - `figure.md`: grafici e figure per prove e correttori (TikZ, PGFPlots, Inkscape, Matplotlib, schemi di meccanica).
-    - `feedback_elaborati.md`: feedback sugli elaborati scansionati, schede qualitative per alunno e fascicolo; nessun punteggio né voto assegnato dall'agente.
+    - `feedback_elaborati.md`: feedback sugli elaborati scansionati, schede qualitative per studente e fascicolo; nessun punteggio né voto assegnato dall'agente.
     - `quiz.md` per preparazione e stampa, `quiz_scansioni.md` per letture e revisione locale, `quiz_esiti.md` per correzione e distrattori.
     - `verbi_comando.json`: glossario aperto dei verbi di comando (verbo, output atteso, indicatore tipico), controllato da `prova_lint.py` come avviso.
     - `indice.md`: indice generato comando → sezioni da leggere → token (`scripts/riferimenti.py indice`); ogni file di riferimento resta sotto 4.000 token (`regole.md`, valori e regole, escluso).
-    - `glossario.md`: termini canonici (esercizio, punto, domanda, livello cognitivo, versione + aggettivo) e sinonimi vietati; `scripts/glossario.py` li controlla.
+    - `glossario.md`: termini canonici (esercizio, punto, domanda, livello cognitivo, livello della classe, fascia, studente, registro e registro online, versione + aggettivo) e sinonimi vietati; `scripts/glossario.py` li controlla (anche `alunno` e `prova per assenti`, solo fuori dai backtick).
     - `brief.json`: parametri del brief, tra cui `modalita_registro` autonomia/intervista (tipo, valori, default, stato obbligatorio/da_chiedere/non_chiedere) e approvazioni; `scripts/brief.py genera` ne stampa la tabella decisione/default/quando chiedere (non versionata).
     - `regole.md`: fonte unica dei valori (blocco JSON) e delle regole (sezioni con ID `REGOLA-<AREA>-NN`), modificata a mano. Gli altri riferimenti richiamano le regole per ID.
     - `latex.md`: preambolo canonico, convenzioni tipografiche e regole di compilazione.
-    - `supporti_prova.md`: formule, costanti e formulari ammessi.
+    - `supporti_prova.md`: regole comuni per proporre formule e costanti (con matematica di 4ª); `supporti_fisica.md`: catalogo di fisica; `supporti_inserimento.md`: inserimento nel documento.
     - `schede/`: quindici schede tematiche per materia e classe. Un solo `.md` per scheda (`matematica_classe*.md`, `fisica_classe*.md`, `laboratorio_classe*.md`), unica fonte: argomenti con sigla come unico identificatore e colonna Minimo, aspettative e criteri (non nel laboratorio, che usa la griglia a cinque voci), tetti per argomento. La tabella degli argomenti ha quattro colonne: Sigla, Argomento, Minimo, Programma (contenuti). `scripts/schede.py formatta` li riporta alla forma canonica.
   - `assets/`: template LaTeX canonici:
     - `modello_verifica.tex`: layout della prova per lo studente (senza soluzioni né intestazioni di versione), con le griglie in calce `\grigliacompetenze`, `\grigliaesamematematica`, `\grigliaesamefisica`, `\grigliaesamemista`, `\griglialaboratorio` (tutte su `\grigliaindicatori`) e `\grigliarecupero`; `\titolorecupero` per il titolo dei recuperi.
     - `correttore_template.tex`: layout del correttore docente (a colori, con riquadri evidenze; indicatori ANA/SVI/ARG/COM, IND e DAT delle griglie d'esame, DOC/ANL/RAP del laboratorio).
     - `svolgimento_studenti_template.tex`: risoluzione per gli studenti (solo su richiesta esplicita).
-    - `scheda_alunno_template.tex`: scheda di feedback per l'alunno, una pagina, senza punteggi né voti (✓ verde e ✗ rosso accesi ammessi solo qui).
+    - `scheda_alunno_template.tex`: scheda di feedback per lo studente, una pagina, senza punteggi né voti (✓ verde e ✗ rosso accesi ammessi solo qui).
     - `quiz_template.tex`: foglio quiz anonimo con griglia risposte.
     - `figure/piano_carrucola.tex`: frammento TikZ riutilizzabile (piano inclinato scabro con molla, carrucola e massetta).
     - `rivedi/`: editor delle letture dei quiz nel browser (`tsconfig.json`, `rivedi.html`, `rivedi.ts` e `rivedi.js` compilato: dopo ogni modifica al `.ts` esegui `npx -p typescript tsc -p verifiche-mat-fis/assets/rivedi` e versiona anche il `.js`; nessuna dipendenza a runtime).
@@ -64,8 +64,8 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
     - `brief.py`: `nuova`, `imposta`, `verifica` (decisioni pendenti in JSON, exit 3) per il brief `controlli/brief.ods` (comandi `progetto.py brief …`); `brief.py genera` stampa la tabella delle decisioni.
     - `regole_didattiche.py`: regole didattiche di `registro_evidenze.py check` (errori e avvisi in JSON); i tetti per argomento stanno nella sezione «Tetti per argomento» delle schede.
     - `prova_lint.py`: lint del TeX di prova, correttore e svolgimento (notazioni per anno, virgola decimale, prova anonima, titolo e griglia dei recuperi), eseguito da `compila.py`.
-    - `storico_dati.py`: storico dei dati usati per anno scolastico (`_storico/dati_usati.json`), controllo delle prove per assenti, tabella obiettivo → punto originale → punto derivato.
-    - `riferimenti.py`: verifica link e ancore dei `.md`, limite di 4.000 token per file di riferimento e generazione di `references/indice.md`.
+    - `storico_dati.py`: storico dei dati usati per anno scolastico (`_storico/dati_usati.json`), controllo delle versioni per assenti, tabella obiettivo → punto originale → punto derivato.
+    - `riferimenti.py`: `verifica` link e ancore dei `.md` e limite di 4.000 token per file di riferimento, `indice` genera `references/indice.md`, `confronta` elenca ciò che un `.md` ha perso rispetto a un commit (backtick, link, ID di regola, numeri, titoli).
     - `tempi.py` e `references/tempi_standard.json`: stima dei minuti per profilo di classe, margine minimo, fattore di tempo delle versioni ridotte o adattate (comando `progetto.py tempi …`).
     - `scaletta.py`: scaletta a tabella fissa (`ID | Consegna | Obiettivo | Sigla | Livello | Minimo | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`): `verifica` (errori, avvisi) e `scheletro` delle evidenze (comandi `progetto.py scaletta …`).
     - `regole.py`: legge `regole.md` (`valori()`, `carica()`) e ne verifica ID e blocco dei valori.
@@ -82,8 +82,8 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
     - `grafici.py`: grafici anonimi in PNG (matplotlib) dei dati già scritti negli ODS (`istogramma`, `esiti_domande`, `andamento`), sempre file separati, mai dentro il foglio.
     - `statistiche.py`: statistiche comuni (descrittive, difficoltà, discriminazione, affidabilità, segnalazioni, prerequisiti non acquisiti), storico (`chiudi`) e report di classe (`report`).
     - `registro_online.py`: `analizza` (CSV anonimo → `analisi.ods` e `insufficienti.ods` con voto medio ≤ 5,75, testi da `testi.json` scritto dall'LLM), `gruppi` (una versione `REC<n>_<ARGOMENTI>` per gruppo di argomenti), `fonti` (esercizi già assegnati per argomento).
-    - `recupero.py`: `nuovo`, `tabella`, `gruppi`, `verifica`, `esiti` per il recupero per gruppi (`nuovo` elenca le prove della radice da chiedere al docente, exit 3, e con quelle scelte prepara il foglio ODS codici → argomenti per le crocette, escluso da git; `tabella` legge invece la tabella argomenti × alunni del docente, file o stdin, con ✗ e ◐ da recuperare, e forma da sola i gruppi; `REC<n>_<ARGOMENTI>` di 60/90/120 minuti o più, senza limite di argomenti, esercizi comuni identici, nessun registro, report anonimo NR/PR/R per argomento).
-    - `importa.py`: punteggi anonimi del docente (una colonna per alunno) per prove scritte e quiz; ciò che è per alunno (punti, voti, prerequisiti) va in `correzioni/`, in `statistiche/` solo la classe; nelle scritte una cella vuota è un'evidenza non assegnata, esclusa dall'analisi.
+    - `recupero.py`: `nuovo`, `tabella`, `gruppi`, `verifica`, `esiti` per il recupero per gruppi (`nuovo` elenca le prove della radice da chiedere al docente, exit 3, e con quelle scelte prepara il foglio ODS codici → argomenti per le crocette, escluso da git; `tabella` legge invece la tabella argomenti × studenti del docente, file o stdin, con ✗ e ◐ da recuperare, e forma da sola i gruppi; `REC<n>_<ARGOMENTI>` di 60/90/120 minuti o più, senza limite di argomenti, esercizi comuni identici, nessun registro, report anonimo NR/PR/R per argomento).
+    - `importa.py`: punteggi anonimi del docente (una colonna per studente) per prove scritte e quiz; ciò che è per studente (punti, voti, prerequisiti) va in `correzioni/`, in `statistiche/` solo la classe; nelle scritte una cella vuota è un'evidenza non assegnata, esclusa dall'analisi.
     - `cartelle.py`: schema unico dei percorsi (`SCHEMA`, `RUOLI`, `percorso()`) e cartelle numerate `NN_NOME` (`nuova`, `elenco`, `verifica`, `migra`; `migra DIR --ods [--applica]` rigenera in ODS i vecchi XLSX e li rinomina `_DEPRECATO`, dopo conferma del docente; `migra DIR --approvazioni [--applica]` sposta le approvazioni in `approvazioni.json`; `migra DIR --glossario [--applica]` rinomina `standard` → `base` e `richieste` → `punti` nei JSON); tutti gli script prendono `NN_NOME` (e l'ID versione) e non accettano percorsi liberi. `banca.py`: banca delle domande. `domande_foglio.py` controlla `domande.ods` e lega `anteprima` e `approva` alle impronte del foglio e del PDF prima della stampa.
     - `test_statistiche.py`: test di regressione di cartelle, statistiche, importazione, banca e domande.
     - `omr.py`: geometria del foglio risposte, TikZ e lettura OpenCV (quadrati di riferimento, QR, riempimento dei cerchi).
@@ -141,11 +141,11 @@ Distingui versioni parallele e nuove prove per assenti. Una cartella `NN_NOME` p
 1. **Template, preambolo LaTeX, schemi (registro, `progetto.json`, `soluzione_<V>.json`) o regole di valutazione**: aggiorna i sorgenti in `esempi/sorgenti/` interessati, perché seguano i nuovi template e le nuove regole.
 2. Esegui `python3 esempi/genera_esempi.py` (esegue anche `cartelle.py verifica` su ogni cartella) e fai commit anche dei file rigenerati; controlla a vista almeno un PDF per esempio.
 3. Un cambio che rende un esempio non più generabile (comando o opzione rimossi o rinominati) si corregge nello stesso commit.
-4. Solo dati fittizi: nessun nome reale di alunni negli esempi.
+4. Solo dati fittizi: nessun nome reale di studenti negli esempi.
 
 ## Gestione Git e Privacy
 
 - **Messaggi di commit**: in italiano, in forma imperativa breve (es. `Aggiungi supporto a ...`, `Correggi validazione ...`).
-- **Nessun punteggio né voto dall'agente** (DM MIM 215/2026): l'agente non assegna né stima punteggi, percentuali, livelli o voti agli elaborati degli alunni; `correggi` produce solo feedback descrittivo. I totali e i voti vengono da software deterministico (`quiz.py`, `importa.py`) a partire da risposte univoche o da punteggi decisi dal docente. Non reintrodurre in script, template o guide campi di punteggio compilati dall'agente.
-- **Privacy e Dati Personali**: mai versionare né registrare dati sensibili o nomi reali di studenti; la correzione di elaborati letti a vista usa solo codici (`S01`): il docente oscura i nomi dalle scansioni prima di lanciare la skill (DM MIM 215/2026, vedi `cartelle.md` §5 e README); i nomi sono ammessi solo nelle cartelle locali del docente e in flussi solo locali (`quiz.py`), senza che l'agente apra quei file. I test usano alunni fittizi.
+- **Nessun punteggio né voto dall'agente** (DM MIM 215/2026): l'agente non assegna né stima punteggi, percentuali, livelli o voti agli elaborati degli studenti; `correggi` produce solo feedback descrittivo. I totali e i voti vengono da software deterministico (`quiz.py`, `importa.py`) a partire da risposte univoche o da punteggi decisi dal docente. Non reintrodurre in script, template o guide campi di punteggio compilati dall'agente.
+- **Privacy e Dati Personali**: mai versionare né registrare dati sensibili o nomi reali di studenti; la correzione di elaborati letti a vista usa solo codici (`S01`): il docente oscura i nomi dalle scansioni prima di lanciare la skill (DM MIM 215/2026, vedi `cartelle.md` §5 e README); i nomi sono ammessi solo nelle cartelle locali del docente e in flussi solo locali (`quiz.py`), senza che l'agente apra quei file. I test usano studenti fittizi.
 - **Sorgente unica**: modificare sempre i file all'interno di `verifiche-mat-fis/`. Eventuali pacchetti plugin o zip distributivi devono essere generati solo tramite `installa-verifiche-mat-fis.sh --plugin`.

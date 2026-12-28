@@ -12,7 +12,7 @@ Legenda: **▶ Tu** = decisione o conferma del docente; **⚙ Skill** = lavoro d
 | [D. Quiz a scelta multipla](#d-quiz-a-scelta-multipla) | Domande, varianti, correzione, statistiche |
 | [E. Feedback sugli elaborati e punteggi](#e-feedback-sugli-elaborati-e-punteggi) | Dopo la prova |
 | [F. Chiusura, storico e banca](#f-chiusura-storico-e-banca) | Fine ciclo |
-| [G. Registro online e recuperi personalizzati](#g-registro-online-e-recuperi-personalizzati) | Alunni insufficienti |
+| [G. Registro online e recuperi personalizzati](#g-registro-online-e-recuperi-personalizzati) | Studenti insufficienti |
 | [H. Verifica parametrica sulle rette](#h-verifica-parametrica-sulle-rette) | Verifica breve di 3ª, generazione locale |
 
 ---
@@ -49,7 +49,7 @@ OpenDyslexic richiede `xelatex` o `lualatex` e il font installato (`compila.py p
 
 ## C. Recupero di classe
 
-Con una tabella argomenti × alunni già pronta (simboli ✓ ✗ ◐…, senza nomi, file o incollata in chat) i passi 1–3 si saltano: **⚙ Skill** `recupero.py tabella NN_NOME FILE` forma subito i gruppi.
+Con una tabella argomenti × studenti già pronta (simboli ✓ ✗ ◐…, senza nomi, file o incollata in chat) i passi 1–3 si saltano: **⚙ Skill** `recupero.py tabella NN_NOME FILE` forma subito i gruppi.
 
 1. **▶ Tu** Chiedi `recupero`. **⚙ Skill** Elenca le prove e i quiz della radice e ti chiede di quali fare il recupero.
 2. **▶ Tu** Scegli una o più prove. **⚙ Skill** Prepara `controlli/gruppi_recupero.ods` con i loro argomenti (`recupero.py nuovo NN_NOME NN_PROVA1,NN_PROVA2`).
@@ -57,7 +57,7 @@ Con una tabella argomenti × alunni già pronta (simboli ✓ ✗ ◐…, senza n
 4. **⚙ Skill** `recupero.py gruppi NN_NOME`: una versione `REC1_<ARGOMENTI>` per ogni insieme di argomenti, con durata proposta. **▶ Tu** confermi.
 5. **⚙ Skill** Isola i passaggi osservabili, scrive la scaletta (una `\linearecupero` per argomento, esiti NR/PR/R). **▶ Tu** approvi; **⚙ Skill** genera e compila `prove/prova_REC<n>_<ARGOMENTI>.*` con titolo e argomenti in `\grigliarecupero`.
 
-Per un recupero diverso per ogni alunno insufficiente vedi il [flusso G](#g-registro-online-e-recuperi-personalizzati).
+Per un recupero diverso per ogni studente insufficiente vedi il [flusso G](#g-registro-online-e-recuperi-personalizzati).
 
 ## D. Quiz a scelta multipla
 
@@ -77,12 +77,12 @@ Per un quiz già corretto con altri strumenti: cartella `--importata` e `importa
 
 ## E. Feedback sugli elaborati e punteggi
 
-1. **▶ Tu** Scansiona gli elaborati, **oscura i nomi**, rinomina i file con un codice in `consegne/<V>/` (`S01.pdf`, `S02/`…). Conserva la tabella codice → alunno fuori dalla cartella.
+1. **▶ Tu** Scansiona gli elaborati, **oscura i nomi**, rinomina i file con un codice in `consegne/<V>/` (`S01.pdf`, `S02/`…). Conserva la tabella codice → studente fuori dalla cartella.
 2. **▶ Tu** Chiedi `correggi`. **⚙ Skill** verifica che il registro sia approvato, elenca i codici e chiede conferma dell'assegnazione alle versioni.
-3. **⚙ Skill** Legge le scansioni, confronta con le evidenze e produce la scheda di **un solo** alunno (`fascicolo.py NN_NOME A --scheda S01`). **▶ Tu** confermi tono e dettaglio.
+3. **⚙ Skill** Legge le scansioni, confronta con le evidenze e produce la scheda di **un solo** studente (`fascicolo.py NN_NOME A --scheda S01`). **▶ Tu** confermi tono e dettaglio.
 4. **⚙ Skill** Scrive `feedback.json` per gli altri, lancia `fascicolo.py NN_NOME A --genera-schede`; schede in `schede/`, fascicolo in `fascicolo/`, casi da decidere in `note_correzione.md`.
-5. **▶ Tu** Decidi i punteggi con il correttore, leggendo schede e note come appoggio. Parti da una copia del registro approvato e aggiungi **una colonna per alunno** (percentuale 0–100 o punti). Salva in `consegne/<V>/punteggi.ods`. L'assistente non lo apre né lo compila.
-6. **▶ Tu** Chiedi `importa-punteggi`. **⚙ Skill** `importa.py prova NN_NOME A consegne/A/punteggi.ods` → `statistiche/A/`: statistiche della classe; `correzioni/A/`, privata: totali e voti in decimi (passo 0,25) per alunno.
+5. **▶ Tu** Decidi i punteggi con il correttore, leggendo schede e note come appoggio. Parti da una copia del registro approvato e aggiungi **una colonna per studente** (percentuale 0–100 o punti). Salva in `consegne/<V>/punteggi.ods`. L'assistente non lo apre né lo compila.
+6. **▶ Tu** Chiedi `importa-punteggi`. **⚙ Skill** `importa.py prova NN_NOME A consegne/A/punteggi.ods` → `statistiche/A/`: statistiche della classe; `correzioni/A/`, privata: totali e voti in decimi (passo 0,25) per studente.
 
 ## F. Chiusura, storico e banca
 
@@ -93,7 +93,7 @@ Per un quiz già corretto con altri strumenti: cartella `--importata` e `importa
 
 ## G. Registro online e recuperi personalizzati
 
-1. **▶ Tu** Esporta dal registro online un **CSV anonimo** (una colonna per alunno, nessun nome). Indichi la coppia classe-materia `CM` (`3A_MAT`).
+1. **▶ Tu** Esporta dal registro online un **CSV anonimo** (una colonna per studente, nessun nome). Indichi la coppia classe-materia `CM` (`3A_MAT`).
 2. **⚙ Skill** `registro_online.py analizza 3A_MAT registro.csv` → `_registro/3A_MAT/` con `digest.json`, `analisi.ods`, `insufficienti.ods`.
 3. **⚙ Skill** Legge **solo** `digest.json` e scrive `testi.json` (forza, debolezza, consigli per codice, senza voti né percentuali). Rilancia `analizza 3A_MAT` per inserirli.
 4. **▶ Tu** Rivedi `analisi.ods` e `insufficienti.ods` (voto medio ≤ 5,75), puoi modificarli.

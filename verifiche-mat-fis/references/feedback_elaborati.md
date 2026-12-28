@@ -4,9 +4,9 @@ Per `correggi` usa scansioni oscurate e registro approvato. Per i quiz passa a [
 
 ## 1. Divieto: nessun punteggio, nessun voto
 
-Per il DM MIM 215/2026 l'agente **non assegna mai** punteggi, percentuali, livelli, voti, giudizi sintetici («sufficiente», «ottimo»), graduatorie o confronti tra alunni, né li stima, li anticipa o li lascia intuire (nemmeno come «quasi tutto giusto» riferito a una quota, o «voto probabile» in chat, nelle note o nei file). Vale per ogni versione, anche adattata, e anche se il docente lo chiede: rispondi che punteggi e voti li decide il docente e indica il percorso del §8. L'agente **non compila né modifica** i file di punteggi.
+Per il DM MIM 215/2026 l'agente **non assegna mai** punteggi, percentuali, livelli, voti, giudizi sintetici («sufficiente», «ottimo»), graduatorie o confronti tra studenti, né li stima, li anticipa o li lascia intuire (nemmeno come «quasi tutto giusto» riferito a una quota, o «voto probabile» in chat, nelle note o nei file). Vale per ogni versione, anche adattata, e anche se il docente lo chiede: rispondi che punteggi e voti li decide il docente e indica il percorso del §8. L'agente **non compila né modifica** i file di punteggi.
 
-Può invece: dire che cosa l'alunno ha fatto bene e che cosa ha sbagliato, indicare punti di forza e punti deboli, segnalare dove lavorare e con quali strategie. Descrivi i fatti (formula giusta, segno sbagliato nel passaggio 2, caso non discusso), senza quantificare.
+Può invece: dire che cosa lo studente ha fatto bene e che cosa ha sbagliato, indicare punti di forza e punti deboli, segnalare dove lavorare e con quali strategie. Descrivi i fatti (formula giusta, segno sbagliato nel passaggio 2, caso non discusso), senza quantificare.
 
 ## 2. Cartelle e privacy
 
@@ -19,7 +19,7 @@ correzioni/<V>/              qui scrivi: correzioni.json (argomento, classe, dat
 ```
 
 - Scrivi solo in `correzioni/<V>/`. Non modificare, spostare o cancellare altri file; non cancellare nulla senza richiesta esplicita.
-- L'alunno è identificato dal codice nel nome del file o della sottocartella (`S01`), che diventa il nome della scheda.
+- Lo studente è identificato dal codice nel nome del file o della sottocartella (`S01`), che diventa il nome della scheda.
 Applica la [tabella privacy](cartelle.md#5-privacy) prima di aprire file.
 
 ## 3. Controllo iniziale
@@ -32,26 +32,26 @@ Applica la [tabella privacy](cartelle.md#5-privacy) prima di aprire file.
 
 - PDF: rasterizza con `pdftoppm -r 150` e guarda le pagine. HEIC: converti in JPG con `pillow-heif` applicando `ImageOps.exif_transpose`.
 - Ruota le immagini ruotate o capovolte; ritaglia e ingrandisci le righe piccole; non aumentare il contrasto se peggiora la lettura.
-- Le parti cancellate dall'alunno non si commentano; segui asterischi e rimandi nel resto del foglio.
+- Le parti cancellate dallo studente non si commentano; segui asterischi e rimandi nel resto del foglio.
 - Parti illeggibili: dillo, non inventare il contenuto.
 
 ## 5. Analisi qualitativa
-Applica i [criteri sugli errori](registro_evidenze.md#6-valutazione-ed-errori) solo per descrivere le azioni. Mai punteggi.
+Applica i [criteri sugli errori](registro_descrittori.md#2-valutazione-ed-errori) solo per descrivere le azioni. Mai punteggi.
 Per ogni esercizio confronta l'elaborato con le evidenze del registro (azioni attese, soluzioni, controlli richiesti) e con gli script conservati accanto alla prova. Annota, senza cifre:
 
 - **Corretto**: che cosa è giusto, con la formula o il valore;
 - **Errori e mancanze**: dove e perché sbaglia, con la formula o il valore giusto; parti non svolte («non svolto»); controlli richiesti omessi;
-- **Casi da decidere al docente** (solo nelle note, §7): errore trascinato nei passaggi successivi coerenti, metodo alternativo valido, risultato giusto con passaggi sbagliati, cancellature, risposte identiche o quasi tra alunni. Descrivili e basta: la loro incidenza sul punteggio è del docente.
+- **Casi da decidere al docente** (solo nelle note, §7): errore trascinato nei passaggi successivi coerenti, metodo alternativo valido, risultato giusto con passaggi sbagliati, cancellature, risposte identiche o quasi tra studenti. Descrivili e basta: la loro incidenza sul punteggio è del docente.
 
-Sintetizza poi, per alunno: **punti di forza** (abilità o argomenti in cui è solido), **punti deboli** (errori ricorrenti, argomenti o abilità fragili) e **come migliorare**: per ogni debolezza una strategia concreta e fattibile (esercizio tipo da rifare, controllo da inserire come verifica del dominio o delle unità, ripasso di un argomento preciso, metodo di controllo con un secondo procedimento). Stessa severità descrittiva su errori uguali, anche tra versioni. Con prove adattate usa il registro adattato e non rilevare come mancanza le misure dispensative.
+Sintetizza poi, per studente: **punti di forza** (abilità o argomenti in cui è solido), **punti deboli** (errori ricorrenti, argomenti o abilità fragili) e **come migliorare**: per ogni debolezza una strategia concreta e fattibile (esercizio tipo da rifare, controllo da inserire come verifica del dominio o delle unità, ripasso di un argomento preciso, metodo di controllo con un secondo procedimento). Stessa severità descrittiva su errori uguali, anche tra versioni. Con prove adattate usa il registro adattato e non rilevare come mancanza le misure dispensative.
 
-## 6. Taratura sul primo alunno
+## 6. Taratura sul primo studente
 
-1. Produci la scheda di **un solo alunno** (il primo per codice, salvo indicazione diversa; uno per versione se sono più di una).
+1. Produci la scheda di **un solo studente** (il primo per codice, salvo indicazione diversa; uno per versione se sono più di una).
 2. Mostra la scheda e fermati: il docente conferma tono, livello di dettaglio e formato.
-3. Solo dopo prepara le altre con gli stessi criteri. Non fermarti a ogni alunno: raccogli i dubbi nelle note.
+3. Solo dopo prepara le altre con gli stessi criteri. Non fermarti a ogni studente: raccogli i dubbi nelle note.
 
-## 7. Scheda PDF dell'alunno
+## 7. Scheda PDF dello studente
 
 Scrivi una sola volta i contenuti in `correzioni/<V>/feedback.json`, oggetto indicizzato da codice anonimo (`S01`, `S02`…). Ogni voce contiene:
 
@@ -71,11 +71,11 @@ Lo script usa il [template](../assets/scheda_alunno_template.tex) con ✓ verde 
 
 ## 8. Note e resoconto
 
-In `correzioni/<V>/note_correzione.md` annota: esercizi non trovati (foglio mancante), asterischi senza seguito, parti illeggibili, i casi da decidere del §5, **risposte identiche o quasi tra alunni diversi** (chi e quali esercizi). Niente cifre.
+In `correzioni/<V>/note_correzione.md` annota: esercizi non trovati (foglio mancante), asterischi senza seguito, parti illeggibili, i casi da decidere del §5, **risposte identiche o quasi tra studenti diversi** (chi e quali esercizi). Niente cifre.
 
 In chat basta: schede prodotte, casi da controllare, punti deboli ricorrenti della classe (a parole). Nessun voto, nessuna media, nessun elenco dei passaggi.
 
-**Punteggi e voti, solo del docente.** Il docente assegna le percentuali con il correttore (leggendo le schede e le note come appoggio) e le scrive in un file ODS: copia del registro approvato con una colonna per alunno ([statistiche §3](statistiche.md#2-importa-punteggi)). Il calcolo dei totali, del voto in decimi (`conversione_voto.voto`) e delle statistiche è di software deterministico: `python scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods`. L'agente lancia il comando soltanto su richiesta del docente, non apre il file dei punteggi e non lo compila.
+**Punteggi e voti, solo del docente.** Il docente assegna le percentuali con il correttore (leggendo le schede e le note come appoggio) e le scrive in un file ODS: copia del registro approvato con una colonna per studente ([statistiche §3](statistiche.md#2-importa-punteggi)). Il calcolo dei totali, del voto in decimi (`conversione_voto.voto`) e delle statistiche è di software deterministico: `python scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods`. L'agente lancia il comando soltanto su richiesta del docente, non apre il file dei punteggi e non lo compila.
 
 ## 9. Aggiornamenti
 

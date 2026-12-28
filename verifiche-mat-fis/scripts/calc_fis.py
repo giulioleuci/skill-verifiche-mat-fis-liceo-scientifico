@@ -9,7 +9,7 @@ import re
 import numpy as np
 
 pi = math.pi
-# Valori da supporti_prova.md (fonte "supporti") e CODATA arrotondati (fonte "CODATA": da proporre e far confermare prima di usarli in una prova)
+# Valori da supporti_fisica.md (fonte "supporti") e CODATA arrotondati (fonte "CODATA": da proporre e far confermare prima di usarli in una prova)
 COSTANTI = {
     "g": dict(nome="Accelerazione di gravità", valore=9.81, unita="m/s^2", fonte="supporti"),
     "k_coulomb": dict(nome="Costante di Coulomb", valore=8.99e9, unita="N m^2/C^2", fonte="supporti"),
@@ -206,14 +206,14 @@ def centro_massa(masse, posizioni):
     return (m[:, None] * np.asarray(posizioni, float)).sum(0) / m.sum()
 
 
-I_CORPI = {  # supporti_prova.md: (coefficiente di M*L^2, asse)
+I_CORPI = {  # supporti_fisica.md: (coefficiente di M*L^2, asse)
     "anello": (1, "centro, perpendicolare al piano"), "disco": (1 / 2, "centro, perpendicolare al piano"),
     "sfera": (2 / 5, "diametro"), "sbarretta_centro": (1 / 12, "centro, perpendicolare"), "sbarretta_estremo": (1 / 3, "estremo, perpendicolare"),
 }
 
 
 def momento_inerzia(corpo, M, L):
-    """I = coefficiente * M * L^2 (L = raggio o lunghezza); le formule sono quelle della tabella di supporti_prova.md."""
+    """I = coefficiente * M * L^2 (L = raggio o lunghezza); le formule sono quelle della tabella di supporti_fisica.md."""
     return I_CORPI[corpo][0] * M * L * L
 
 

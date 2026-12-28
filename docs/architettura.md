@@ -8,7 +8,7 @@ La skill è organizzata a livelli. L'agente carica solo quello che serve alla fa
 
 | Livello | Dove | Ruolo |
 |---|---|---|
-| Ingresso | `verifiche-mat-fis/SKILL.md` | Descrizione per l'agente, tabella comando → prima lettura, vincoli comuni (cartelle, approvazioni, evidenze, calcoli, figure, privacy, valutazione, consegna). |
+| Ingresso | `verifiche-mat-fis/SKILL.md` | Descrizione per l'agente, forma delle risposte al docente, tabella comando → prima lettura, vincoli comuni (cartelle, approvazioni, evidenze, calcoli, figure, privacy, valutazione, consegna). |
 | Guide operative | `verifiche-mat-fis/references/*.md` | Procedure per fase: generazione, correttore, quiz, correzione, statistiche, registro online, calcoli, LaTeX, figure, supporti, progetto, cartelle. Si aprono solo le sezioni del comando in corso. |
 | Criteri e schede | `references/criteri_disciplinari.md`, `references/griglia_valutazione.md`, `references/schede/` (un `.md` per materia e classe, unica fonte) | Contenuto disciplinare: indicatori, livelli, difficoltà del calcolo, griglie, argomenti per materia e anno. |
 | Script | `verifiche-mat-fis/scripts/` | Utility Python deterministiche: registro, correttore, compilazione, quiz, statistiche, calcoli, cartelle, progetto. Nessuna valutazione di elaborati. |
@@ -40,11 +40,11 @@ esempi/                                     flussi di esempio (sezione 7)
 | File | Contenuto |
 |---|---|
 | `generatore.md` | Contesto e parametri, scaletta, generazione, revisioni, versioni parallele e per assenti, recupero, prove adattate, flusso parametrico sulle rette, sintesi stampabile. |
-| `registro_evidenze.md`, `soluzione.md`, `correttore.md` | Evidenze e ODS, passaggi strutturati, composizione e consegna. |
+| `registro_evidenze.md`, `registro_descrittori.md`, `soluzione.md`, `correttore.md` | Evidenze e ODS, passaggi strutturati, composizione e consegna. |
 | `criteri_disciplinari.md` | Confini degli indicatori, criteri comuni per classi 1–5, livelli cognitivi 1/2/3 e accesso A, pesi orientativi, difficoltà del calcolo per anno, fisica, laboratorio. |
 | `griglia_valutazione.md` | Griglia ordinaria ANA/SVI/ARG/COM con cinque livelli e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista. |
 | `schede/` | Quindici schede (matematica, fisica, laboratorio di fisica; classi 1–5): argomenti predefiniti per materia e anno, con sigla stabile, Minimo e programma (contenuti), in un'unica tabella. L'elenco è una proposta, non attesta il programma svolto. |
-| `supporti_prova.md` | Costanti, formule, formulari e mappe ammessi nelle prove; proposta numerata e conferma esplicita. |
+| `supporti_prova.md`, `supporti_fisica.md`, `supporti_inserimento.md` | Costanti, formule, formulari e mappe ammessi nelle prove; proposta numerata e conferma esplicita. |
 | `progetto.md` | `progetto.json`, versioni, approvazioni a impronta, stato, confronto fra registri, matrice di copertura. |
 | `cartelle.md` | Schema unico dei percorsi `NN_NOME`, radice, tabelle comando → cartella, privacy e uso dell'IA a scuola. |
 | `calcoli.md` | Flusso `calcoli/` → `risultati.json` → `\ris{chiave}`, moduli di calcolo e regole. |
@@ -55,9 +55,9 @@ esempi/                                     flussi di esempio (sezione 7)
 | `latex.md` | Regole comuni e compilazione. |
 | `quiz.md`, `quiz_scansioni.md`, `quiz_esiti.md` | Preparazione e stampa, revisione locale, correzione e statistiche. |
 | `quiz_domande.md` | Intervista, scaletta, scrittura di `domande.ods`, banca delle domande. |
-| `feedback_elaborati.md` | Feedback qualitativo su elaborati scansionati, scheda dell'alunno, fascicolo. Nessun punteggio. |
+| `feedback_elaborati.md` | Feedback qualitativo su elaborati scansionati, scheda dello studente, fascicolo. Nessun punteggio. |
 | `statistiche.md` | Statistiche comuni, importazione dei punteggi del docente, storico, report di classe. |
-| `analisi_registro.md` | Analisi per alunno del CSV di un registro online e recuperi personalizzati di 90 minuti. |
+| `analisi_registro.md` | Analisi per studente del CSV di un registro online e recuperi personalizzati di 90 minuti. |
 
 ## 4. Script (`scripts/`)
 
@@ -132,7 +132,7 @@ Un solo quiz per cartella.
 
 Le cartelle importate (`cartelle.py nuova NOME --tipo prova|quiz --importata`) contengono solo i punteggi anonimi del docente: `registri/`, `controlli/`, `consegne/`, `correzioni/`, `statistiche/` (prove) oppure `domande/`, `controlli/`, `consegne/`, `correzioni/`, `statistiche/` (quiz).
 
-Il `.gitignore` di ogni cartella `NN_NOME` esclude `consegne/` e `correzioni/`; `controlli/.gitignore` esclude i fogli per alunno del recupero. La cartella `_registro/<CM>/` ha un `.gitignore` che esclude tutto.
+Il `.gitignore` di ogni cartella `NN_NOME` esclude `consegne/` e `correzioni/`; `controlli/.gitignore` esclude i fogli per studente del recupero. La cartella `_registro/<CM>/` ha un `.gitignore` che esclude tutto.
 
 ## 7. Progetto, versioni e approvazioni
 

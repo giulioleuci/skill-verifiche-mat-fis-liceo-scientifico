@@ -32,7 +32,7 @@ def _stile(righe, v):
             out.append(_p("REGOLA-EVI-02", "errore", eid, f"ID atteso E{i:02d}", "Rinumera con `update`: gli ID sono consecutivi."))
         verbo = d.split()[0] if d else ""
         if verbo in vietati:
-            out.append(_p("REGOLA-EVI-03", "errore", eid, f"«{verbo}» non è osservabile", "Usa un verbo di ciò che lo studente scrive, calcola o rappresenta (Indica, Scrive, Imposta…)."))
+            out.append(_p("REGOLA-EVI-03", "errore", eid, f"«{verbo}» non è osservabile", "Usa un verbo osservabile (Indica, Scrive, Imposta, Calcola…)."))
         elif verbo not in ammessi:
             out.append(_p("REGOLA-EVI-03", "avviso", eid, f"verbo «{verbo}» fuori catalogo", "Usa un verbo di `verbi_osservabili` o aggiungilo al catalogo."))
         if len(d) > v["lunghezza_max"]:
@@ -170,7 +170,7 @@ def _minimi(righe, v):
     totale = sum(r["Max"] for r in minimi)
     if totale < v["minimi_min"]:
         out.append(_p("REGOLA-MIN-01", "errore", "registro", f"le evidenze su obiettivi minimi valgono {totale} punti (almeno {v['minimi_min']})",
-                      "Segna Minimo = sì le evidenze che verificano voci minime, riassegna punti o aggiungi evidenze su obiettivi minimi."))
+                      "Segna Minimo = sì sulle voci minime, o sposta punti / aggiungi evidenze minime."))
     return out
 
 

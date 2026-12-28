@@ -337,7 +337,7 @@ def approva(path, name, kind, classe=None, conferma=None, delega=None):
     """Registra l'approvazione: serve la conferma esplicita del docente (testo) oppure una sua delega esplicita per quest'unica approvazione."""
     path = Path(path)
     if bool(conferma) == bool(delega):
-        raise ValueError('indica la conferma del docente (--conferma) oppure, solo se l\'ha delegata, --delega: una delle due')
+        raise ValueError('serve --conferma (parole del docente) oppure --delega (solo se delegata), non entrambe')
     data = carica(path)
     if name not in data['versioni'] or kind not in ('scaletta', 'registro'):
         raise ValueError('versione o tipo di approvazione non valido')
@@ -395,12 +395,12 @@ def versione(path, name, durata, font, riferimento=None, fase='nuova', metadati=
             return 'recupero' if v.get('finalita') == 'recupero' else v['tipo']
         return 'ridotta non sottoinsieme' if v.get('non_sottoinsieme') else 'ordinaria'
     if nuova.get('finalita') == 'recupero' and name not in data['versioni'] and not re.fullmatch(r'REC\d*(?:_[A-Z0-9]+)+', name):
-        raise ValueError(f"{name}: l'ID di un recupero contiene gli argomenti (REGOLA-REC-05), per esempio REC1_GON_FORMULE: usa quello proposto dai gruppi")
+        raise ValueError(f"{name}: ID del recupero con argomenti (REGOLA-REC-05), es. REC1_GON_FORMULE: usa quello dei gruppi")
     if nuova.get('non_sottoinsieme') and nuova.get('tipo') != 'ridotta':
         raise ValueError(f"{name}: non_sottoinsieme vale solo per le versioni ridotte")
     altri = {giorno(v) for n, v in data['versioni'].items() if n != name}
     if altri - {giorno(nuova)}:
-        raise ValueError(f"{name}: prova {giorno(nuova)} e prove di altro tipo non stanno nella stessa cartella: crea una nuova cartella NN_NOME")
+        raise ValueError(f"{name}: prova {giorno(nuova)} non sta nella stessa cartella con altri tipi: crea una nuova NN_NOME")
     data['versioni'][name] = nuova
     valida(data)
     scrivi(path / 'progetto.json', data)
@@ -569,18 +569,18 @@ def main():
                 print(scaletta.scheletro(args.cartella, args.versione))
                 return 0
             result = scaletta.verifica(args.cartella, args.versione)
-            print(json.dumps(result, ensure_ascii=False, indent=2))
+            print(json.dumps(result, ensure_ascii=False))
             return int(bool(result['errori']))
         if args.command == 'tempi':
             import tempi
             result = tempi.verifica(args.cartella, args.versione)
-            print(json.dumps(result, ensure_ascii=False, indent=2))
+            print(json.dumps(result, ensure_ascii=False))
             return int(any(x['severita'] == 'errore' for x in result['problemi']))
         if args.command == 'brief':
             import brief
             result = (brief.nuova(args.cartella) if args.azione == 'nuova' else
                       brief.imposta(args.cartella, dict(v.split('=', 1) for v in args.valori)) if args.azione == 'imposta' else brief.verifica(args.cartella))
-            print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+            print(json.dumps(result, ensure_ascii=False, default=str))
             return brief.PENDENTE if args.azione == 'verifica' and result['pendenti'] else 0
         if args.command == 'stato':
             result = stato(args.cartella)
@@ -600,9 +600,9 @@ def main():
             result = confronta(args.cartella, args.prima, args.dopo, leggi_json(derivazioni) if derivazioni.is_file() else None)
         else:
             result = copertura(args.cartella, args.versione)
-            print(json.dumps(result, ensure_ascii=False, indent=2))
+            print(json.dumps(result, ensure_ascii=False))
             return int(bool(result))
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        print(json.dumps(result, ensure_ascii=False))
         return 0
     except (ValueError, OSError, BadZipFile, KeyError, TypeError) as error:
         print(f'Errore: {error}', file=sys.stderr)

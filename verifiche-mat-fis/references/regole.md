@@ -62,7 +62,7 @@ Un livello, un indicatore o un argomento è sotto l'atteso se la media supera in
 
 ## REGOLA-STA-02 · Confronto fra versioni parallele
 
-Le versioni parallele si confrontano con la dimensione dell'effetto standardizzata (d di Cohen) sulla differenza delle medie: nota da `effetto_nota`, avviso di non equivalenza da `effetto_avviso`. Se una versione ha meno di `n_min_statistiche` alunni il confronto non riporta alcun dato (REGOLA-PRI-02). Con classi di circa 20 alunni il test è debole: la tolleranza è indicativa.
+Le versioni parallele si confrontano con la dimensione dell'effetto standardizzata (d di Cohen) sulla differenza delle medie: nota da `effetto_nota`, avviso di non equivalenza da `effetto_avviso`. Se una versione ha meno di `n_min_statistiche` studenti il confronto non riporta alcun dato (REGOLA-PRI-02). Con classi di circa 20 studenti il test è debole: la tolleranza è indicativa.
 
 ## REGOLA-LAB-01 · Griglia del laboratorio
 
@@ -130,7 +130,7 @@ Il totale su 1000 si converte in decimi con passo 0,25 (7,25 è 7+); la sufficie
 
 ## REGOLA-REC-02 · Prove di gruppo
 
-Chi recupera che cosa lo decide il docente, in uno di due modi: sceglie le prove della radice e mette le crocette (`recupero.py nuovo`), oppure fornisce la tabella argomenti × alunni, senza nomi (`recupero.py tabella`). Nella tabella si recuperano solo ✗ (da recuperare) e ◐ (parziale), equivalenti; ✓, ✓R, –, ✗NR e ✗NM no. Gli studenti con lo stesso insieme di argomenti formano un gruppo con una prova di 60, 90 o 120 minuti, proposta da `recupero.py gruppi` e confermata dal docente, con il margine minimo per classe (REGOLA-TEM-01). Il numero di argomenti non ha limite: se 120 minuti non bastano con un esercizio ciascuno, la durata cresce di 30 in 30. Non togliere né accorpare argomenti per rientrare nei tempi. Ogni argomento del gruppo ha almeno un esercizio, preferibilmente più di uno; la prova non contiene altri argomenti. Gli esercizi sono simili ma non identici a quelli già assegnati: dati e contesto diversi (REGOLA-STO-03).
+Chi recupera che cosa lo decide il docente, in uno di due modi: sceglie le prove della radice e mette le crocette (`recupero.py nuovo`), oppure fornisce la tabella argomenti × studenti, senza nomi (`recupero.py tabella`). Nella tabella si recuperano solo ✗ (da recuperare) e ◐ (parziale), equivalenti; ✓, ✓R, –, ✗NR e ✗NM no. Gli studenti con lo stesso insieme di argomenti formano un gruppo con una prova di 60, 90 o 120 minuti, proposta da `recupero.py gruppi` e confermata dal docente, con il margine minimo per classe (REGOLA-TEM-01). Il numero di argomenti non ha limite: se 120 minuti non bastano con un esercizio ciascuno, la durata cresce di 30 in 30. Non togliere né accorpare argomenti per rientrare nei tempi. Ogni argomento del gruppo ha almeno un esercizio, preferibilmente più di uno; la prova non contiene altri argomenti. Gli esercizi sono simili ma non identici a quelli già assegnati: dati e contesto diversi (REGOLA-STO-03).
 
 ## REGOLA-REC-03 · Esercizi comuni fra gruppi
 
@@ -150,15 +150,15 @@ Una versione adattata ha ID `<BASE>_ADATTATA`, eventualmente numerato (`A_ADATTA
 
 ## REGOLA-PRI-02 · Soglia minima nelle statistiche
 
-Con meno di `n_min_statistiche` alunni la versione non produce statistiche di dettaglio nel report di classe, con avviso esplicito. Le versioni adattate non compaiono nello storico.
+Con meno di `n_min_statistiche` studenti la versione non produce statistiche di dettaglio nel report di classe, con avviso esplicito. Le versioni adattate non compaiono nello storico.
 
-## REGOLA-STO-01 · Dati non riusati nelle prove per assenti
+## REGOLA-STO-01 · Dati non riusati nelle versioni per assenti
 
-La prova per assenti non ha numeri non banali (esclusi 0, ±1 e 2) in comune con alcuna versione somministrata nell'anno scolastico, compresa quella originale: blocca. Lo storico `_storico/dati_usati.json` non è pluriennale e non contiene le versioni ridotte o adattate.
+La versione per assenti non ha numeri non banali (esclusi 0, ±1 e 2) in comune con alcuna versione somministrata nell'anno scolastico, compresa quella originale: blocca. Lo storico `_storico/dati_usati.json` non è pluriennale e non contiene le versioni ridotte o adattate.
 
-## REGOLA-STO-02 · Testo diverso nelle prove per assenti
+## REGOLA-STO-02 · Testo diverso nelle versioni per assenti
 
-Il testo della prova per assenti ha similarità fra trigrammi di parole sotto `similarita_testo_assenti` rispetto a ogni versione dell'anno, così che non si riconoscano la stessa sequenza di punti o lo stesso contesto: blocca.
+Il testo della versione per assenti ha similarità fra trigrammi di parole sotto `similarita_testo_assenti` rispetto a ogni versione dell'anno, così che non si riconoscano la stessa sequenza di punti o lo stesso contesto: blocca.
 
 ## REGOLA-STO-03 · Riuso di dati in altre prove
 
@@ -198,7 +198,7 @@ L'indice Gulpease del testo senza formule (89 + (300·frasi − 10·lettere)/par
 
 ## REGOLA-TEX-06 · Contesti di realtà
 
-I contesti di realtà si usano su richiesta del docente; l'agente può proporli. Checklist: dati plausibili (`calc_fis`), unità, informazioni sufficienti, nessun indizio sulla soluzione, nessun riferimento a persone o luoghi reali.
+I contesti di realtà si usano su richiesta del docente; puoi proporli. Checklist: dati plausibili (`calc_fis`), unità, informazioni sufficienti, nessun indizio sulla soluzione, nessun riferimento a persone o luoghi reali.
 
 ## REGOLA-EVI-02 · ID consecutivi
 
@@ -234,13 +234,13 @@ Nel registro di una prova scritta le evidenze con colonna Minimo = «sì» valgo
 
 ## REGOLA-ARG-02 · Una sigla argomento in una sola verifica
 
-Ogni sigla argomento sta in una sola verifica per classe e materia; versioni A e B, prove per assenti, ridotte, adattate e recuperi sono la stessa verifica. `check` avvisa se trova la sigla nel registro di un'altra cartella della stessa classe non agganciata con `--base`. Eccezione: `TRASVERSALE` (evidenze sull'intero elaborato) si può ripetere; non è un argomento: non misura padronanza, non entra nel recupero, ha Minimo «no» e nessun prerequisito, si legge per indicatore. In 3ª il ripasso ripete sigle di anni precedenti: sono sigle argomento a tutti gli effetti.
+Ogni sigla argomento sta in una sola verifica per classe e materia; versioni A e B, per assenti, ridotte, adattate e recuperi sono la stessa verifica. `check` avvisa se trova la sigla nel registro di un'altra cartella della stessa classe non agganciata con `--base`. Eccezione: `TRASVERSALE` (evidenze sull'intero elaborato) si può ripetere; non è un argomento: non misura padronanza, non entra nel recupero, ha Minimo «no» e nessun prerequisito, si legge per indicatore. In 3ª il ripasso ripete sigle di anni precedenti: sono sigle argomento a tutti gli effetti.
 
 ## REGOLA-PRE-01 · Sigla prerequisito
 
 Colonna facoltativa del registro, subito a destra di `Max`. Si compila quando un passaggio si appoggia a un argomento pregresso, di una verifica o di un anno precedente (con la sigla dell'anno originale); il passaggio conserva la sigla argomento dell'esercizio. I calcoli correnti non si segnano: serve un metodo riconoscibile, come una scomposizione o un'operazione con radicali. Scrivere una condizione di esistenza non è un prerequisito; risolverla sì, se l'equazione o disequazione è pregressa. In fisica: calcoli solo matematici `matematica`; componenti o modulo di un vettore `vettori_scomposizione`; la fisica già studiata ha la sua sigla. Vuota nelle evidenze `TRASVERSALE`.
 
-Nell'analisi è una segnalazione, non una misura di padronanza: non si somma ai risultati dell'argomento. Prerequisito non acquisito: evidenza sotto il 60% del massimo, senza soglia sul numero di evidenze. Le evidenze al 10% (in bianco, 10% del massimo arrotondato) sono escluse dal solo calcolo dei prerequisiti e restano nel risultato dell'argomento e nel voto. Cella vuota: alunno non valutato in quell'evidenza.
+Nell'analisi è una segnalazione, non una misura di padronanza: non si somma ai risultati dell'argomento. Prerequisito non acquisito: evidenza sotto il 60% del massimo, senza soglia sul numero di evidenze. Le evidenze al 10% (in bianco, 10% del massimo arrotondato) sono escluse dal solo calcolo dei prerequisiti e restano nel risultato dell'argomento e nel voto. Cella vuota: studente non valutato in quell'evidenza.
 
 ## REGOLA-COM-03 · Un aspetto COM una sola volta
 

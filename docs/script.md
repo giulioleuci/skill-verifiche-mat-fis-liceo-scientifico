@@ -70,7 +70,7 @@ Gli script non fanno mai domande interattive: le domande le pone l'agente, tutte
 
 ### `storico_dati.py`
 
-`registra`, `controlla` e `tabella` per il non riuso dei dati ([REGOLA-STO-01..03](../verifiche-mat-fis/references/regole.md)): `_storico/dati_usati.json` per anno scolastico (settembre–agosto), prova per assenti (`progetto.py versione --tipo assenti`) diversa per numeri e testo da ogni versione dell'anno, tabella obiettivo, punto originale e derivato in `controlli/derivazione_<V>.md`. Le versioni ridotte e adattate non entrano nello storico. `statistiche.py chiudi` registra le versioni; `calc_varianti.cerca_dati` accetta `escludi_numeri=storico_dati.dati_esclusi(c)`.
+`registra`, `controlla` e `tabella` per il non riuso dei dati ([REGOLA-STO-01..03](../verifiche-mat-fis/references/regole.md)): `_storico/dati_usati.json` per anno scolastico (settembre–agosto), versione per assenti (`progetto.py versione --tipo assenti`) diversa per numeri e testo da ogni versione dell'anno, tabella obiettivo, punto originale e derivato in `controlli/derivazione_<V>.md`. Le versioni ridotte e adattate non entrano nello storico. `statistiche.py chiudi` registra le versioni; `calc_varianti.cerca_dati` accetta `escludi_numeri=storico_dati.dati_esclusi(c)`.
 
 ### `prova_lint.py`
 
@@ -168,7 +168,7 @@ Modulo (non da terminale): geometria del foglio risposte, TikZ del foglio e lett
 | `write NN_QUIZ domande/domande_<tema>.json` | Controlla e scrive `domande/domande.ods`, un foglio per domanda (D01, D02…). Exit 1 se trova errori; segnala avvisi. |
 | `check NN_QUIZ` | Controlla un `domande.ods` fornito dal docente. |
 | `anteprima NN_QUIZ` | Scrive `controlli/anteprima_domande.pdf` con testi, alternative e risposte corrette evidenziate. |
-| `approva NN_QUIZ` | Registra il consenso esplicito sull’anteprima. `quiz.py genera` verifica l’impronta dell’ODS prima dell’estrazione. |
+| `approva NN_QUIZ` | Registra il consenso esplicito sull'anteprima. `quiz.py genera` verifica l'impronta dell'ODS prima dell'estrazione. |
 
 ### `banca.py`
 
@@ -195,7 +195,7 @@ Usa `scheda_alunno_template.tex`, compila due volte e richiede una pagina A4 per
 
 ### `statistiche.py`
 
-`chiudi NN_NOME` (storico nella radice, fase chiusa) e `report NN_NOME` (`report_classe.md`). Nelle prove importate produce anche la tabella `prerequisiti` (solo classe); il dettaglio per alunno va in `correzioni/<V>/prerequisiti_alunni.csv`, privato. Il calcolo comune (descrittive, difficoltà, discriminazione al 27%, affidabilità, errore standard di misura, segnalazioni) è usato anche da `quiz.py` e `importa.py`.
+`chiudi NN_NOME` (storico nella radice, fase chiusa) e `report NN_NOME` (`report_classe.md`). Nelle prove importate produce anche la tabella `prerequisiti` (solo classe); il dettaglio per studente va in `correzioni/<V>/prerequisiti_alunni.csv`, privato. Il calcolo comune (descrittive, difficoltà, discriminazione al 27%, affidabilità, errore standard di misura, segnalazioni) è usato anche da `quiz.py` e `importa.py`.
 
 ### `grafici.py`
 
@@ -205,11 +205,11 @@ Modulo di sola libreria (nessun comando): `istogramma`, `esiti_domande` e `andam
 
 ### `riferimenti.py`
 
-`verifica` controlla link e ancore dei `.md` (skill, docs, README) e il limite di 4.000 token per file di riferimento (`regole.md`, valori e regole, escluso); `indice` scrive `references/indice.md` (comando → sezioni da leggere → token). Dopo ogni modifica ai riferimenti o alla tabella dei comandi di `SKILL.md` rigenera l'indice.
+`verifica` controlla link e ancore dei `.md` (skill, docs, README) e il limite di 4.000 token per file di riferimento (`regole.md`, valori e regole, escluso); `indice` scrive `references/indice.md` (comando → sezioni da leggere → token); `confronta [--rev REV] FILE…` elenca ciò che un `.md` ha perso rispetto a `REV` (default `16427e1`, il commit prima della riscrittura compatta): span fra backtick, destinazioni dei link, ID di regola, numeri, titoli (exit 1; un taglio voluto si dichiara nel commit). Dopo ogni modifica ai riferimenti o alla tabella dei comandi di `SKILL.md` rigenera l'indice.
 
 ### `recupero.py`
 
-`nuovo NN_NOME` elenca in JSON prove e quiz della radice con i loro argomenti, da registri, scalette o domande (exit 3: decisione del docente). `nuovo NN_NOME NN_PROVA[,NN_PROVA…]` crea `controlli/gruppi_recupero.ods` (escluso da git) con quegli argomenti in colonna e 30 righe `S01…` da segnare con «x»; una sigla nell'elenco aggiunge un argomento. Legge anche registri con sigle precedenti e le segnala. `tabella NN_NOME FILE|-` legge la tabella argomenti × alunni del docente (ODS, XLSX, CSV, testo o stdin; ✗ e ◐ da recuperare, gli altri simboli della legenda no; ogni altro contenuto è un errore che non lo ripete), riempie lo stesso foglio e forma i gruppi. `gruppi`, `verifica`, `esiti`: gruppi `REC<n>_<ARGOMENTI>` con durata proposta (60, 90 o 120 minuti, poi di 30 in 30: gli argomenti non hanno limite) ed esercizi per argomento, controlli ([REGOLA-REC-01..05](../verifiche-mat-fis/references/regole.md)) e report anonimo degli esiti NR/PR/R per argomento.
+`nuovo NN_NOME` elenca in JSON prove e quiz della radice con i loro argomenti, da registri, scalette o domande (exit 3: decisione del docente). `nuovo NN_NOME NN_PROVA[,NN_PROVA…]` crea `controlli/gruppi_recupero.ods` (escluso da git) con quegli argomenti in colonna e 30 righe `S01…` da segnare con «x»; una sigla nell'elenco aggiunge un argomento. Legge anche registri con sigle precedenti e le segnala. `tabella NN_NOME FILE|-` legge la tabella argomenti × studenti del docente (ODS, XLSX, CSV, testo o stdin; ✗ e ◐ da recuperare, gli altri simboli della legenda no; ogni altro contenuto è un errore che non lo ripete), riempie lo stesso foglio e forma i gruppi. `gruppi`, `verifica`, `esiti`: gruppi `REC<n>_<ARGOMENTI>` con durata proposta (60, 90 o 120 minuti, poi di 30 in 30: gli argomenti non hanno limite) ed esercizi per argomento, controlli ([REGOLA-REC-01..05](../verifiche-mat-fis/references/regole.md)) e report anonimo degli esiti NR/PR/R per argomento.
 
 ### `registro_online.py`
 
@@ -219,7 +219,7 @@ Modulo di sola libreria (nessun comando): `istogramma`, `esiti_domande` e `andam
 | `gruppi CM` | Legge `insufficienti.ods` (anche modificato), assegna `REC1_<ARGOMENTI>` e scrive `gruppi_recupero.json`. |
 | `fonti CM` | Esercizi già assegnati per argomento → `fonti_recupero.json`. |
 
-`CM` è classe_materia in maiuscolo (`3A_MAT`, `4B_FIS`). Il CSV ha colonne fisse fino a «Quota individuale», poi una colonna per alunno; righe `Scritto`, `Evidenza`, `Stato recupero`, `Voto finale`, `Orale` (in centesimi). Vedi [analisi_registro.md](../verifiche-mat-fis/references/analisi_registro.md). `esempio.csv` nella radice del repository mostra il tracciato.
+`CM` è classe_materia in maiuscolo (`3A_MAT`, `4B_FIS`). Il CSV ha colonne fisse fino a «Quota individuale», poi una colonna per studente; righe `Scritto`, `Evidenza`, `Stato recupero`, `Voto finale`, `Orale` (in centesimi). Vedi [analisi_registro.md](../verifiche-mat-fis/references/analisi_registro.md). `esempio.csv` nella radice del repository mostra il tracciato.
 
 ## Test
 
@@ -233,13 +233,13 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_correzione.py` | Conversione totale → voto. |
 | `test_statistiche.py` | Cartelle, statistiche, importazione, banca e domande, migrazione. |
 | `test_correttore.py` | Soluzione del correttore: alternative verificate, dipendenze, errori tipici. |
-| `test_riferimenti.py` | Link e ancore dei `.md`, limite di token, indice dei riferimenti aggiornato. |
+| `test_riferimenti.py` | Link e ancore dei `.md`, limite di token, indice dei riferimenti aggiornato, perdite di `confronta`. |
 | `test_recupero.py` | Recupero per gruppi: scelta delle prove, foglio, gruppi, durata, esercizi comuni, esiti. |
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |
 | `test_tabelle.py` | Lettura e scrittura ODS, lettura dei vecchi XLSX, migrazioni `migra --ods` e `migra --glossario`. |
 | `test_privacy.py` | Privacy: ID neutri, parole sensibili, soglia minima nelle statistiche. |
-| `test_storico_dati.py` | Storico dei dati: anno scolastico, prove per assenti, versioni ridotte o adattate escluse. |
+| `test_storico_dati.py` | Storico dei dati: anno scolastico, versioni per assenti, versioni ridotte o adattate escluse. |
 | `test_tempi.py` | Tempi: stima per punto, margine minimo, fattore delle versioni ridotte o adattate. |
 | `test_prova_lint.py` | Lint TeX: notazioni per anno, virgola decimale, unità, prova anonima, soluzioni nei commenti, verbi di comando, Gulpease (titolo e griglia dei recuperi sono in `test_recupero.py`). |
 | `test_regole_didattiche.py` | Regole didattiche del registro: ID, verbi, similarità, tetti, soglia, vincoli per argomento. |

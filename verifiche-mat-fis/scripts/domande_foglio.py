@@ -81,13 +81,13 @@ def controlla(path, origine=None):
             if len(alt) not in range(2, 6):
                 err.append(f"{dove}: {len(alt)} alternative: da 2 a 5 (REGOLA-QUI-03)")
             elif len(alt) != 4:
-                avv.append(f"{dove}: {len(alt)} alternative: 4 di default, 3 per domande complesse, 5 per semplici, 2 per vero/falso; conferma col docente (REGOLA-QUI-03)")
+                avv.append(f"{dove}: {len(alt)} alternative: default 4 (complesse 3, semplici 5, vero/falso 2): conferma col docente (REGOLA-QUI-03)")
             if len(alt) == 2 and {str(a).strip().lower() for a in alt} != {"vero", "falso"}:
                 avv.append(f"{dove}: due alternative che non sono vero/falso (REGOLA-QUI-03)")
             if any(NESSUNA.search(str(a)) for a in alt) and q["fisse"] is None:
-                avv.append(f"{dove}: «nessuna/tutte le precedenti» senza `Alternative fisse`: l'ordine mescolato la rende priva di senso (REGOLA-QUI-01)")
+                avv.append(f"{dove}: «nessuna/tutte le precedenti» senza `Alternative fisse` (REGOLA-QUI-01)")
             if any(ASSOLUTI.search(str(a)) for a in q["errate"]):
-                avv.append(f"{dove}: assoluto (sempre, mai, tutti, nessuno…) in un distrattore: lo rende riconoscibile (REGOLA-QUI-04)")
+                avv.append(f"{dove}: assoluto (sempre, mai, tutti, nessuno…) in un distrattore riconoscibile (REGOLA-QUI-04)")
             lung = [len(str(a)) for a in alt]
             if len(alt) > 1 and max(lung) > 2 * min(lung) + 10:
                 avv.append(f"{dove}: lunghezze molto diverse ({min(lung)}–{max(lung)} caratteri) (REGOLA-QUI-04)")

@@ -43,7 +43,7 @@ Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinom
 | Ambito | Indicatore | Cosa osserva e come valuta |
 |---|---|---|
 | Lettura di dati noti e ignoti | ANA | Individua dati noti, sia espliciti sia impliciti, e dati ignoti. Attribuisce a questa azione al massimo il 10% del punteggio totale della verifica. |
-| Esplicitazione dell’impostazione | ANA / COM | Individua e dichiara dati, incognite, ipotesi e tesi in ANA; ne cura ordine, etichette e notazione in COM. Scrive «CVD» o un equivalente al termine di una dimostrazione. Il tetto COM è [REGOLA-COM-01](../regole.md#regola-com-01--tetto-com-per-esercizio). |
+| Esplicitazione dell'impostazione | ANA / COM | Individua e dichiara dati, incognite, ipotesi e tesi in ANA; ne cura ordine, etichette e notazione in COM. Scrive «CVD» o un equivalente al termine di una dimostrazione. Il tetto COM è [REGOLA-COM-01](../regole.md#regola-com-01--tetto-com-per-esercizio). |
 | Convenzioni | COM | Usa correttamente uguaglianza e implicazione, lettere dei punti, unità intermedie, assi e scale e vettori. Scrive le soluzioni con disuguaglianze e simboli logici, senza parentesi di intervallo e infiniti. |
 
 Mantiene la raccolta esplicita e le convenzioni della prima. Distingue la scelta delle condizioni dalla loro risoluzione e applica i criteri specifici del contenuto senza presumere abbreviazioni consentite.
@@ -53,8 +53,8 @@ Mantiene la raccolta esplicita e le convenzioni della prima. Distingue la scelta
 | Ambito | Indicatore | Cosa osserva e come valuta |
 |---|---|---|
 | Radicali | ANA / SVI | Richiede in ANA la scrittura delle condizioni di esistenza e in SVI il loro calcolo. |
-| Raccordo geometria e algebra | ANA / SVI / ARG | Traduce dati e relazioni geometriche in formule o sistemi in ANA; esegue i calcoli in SVI; giustifica in ARG il legame fra l’esito algebrico e la figura. |
-| Sistemi lineari | ANA / SVI / COM | Riserva l’avanzato ANA al metodo più breve e l’intermedio al metodo corretto ma inefficiente; sviluppa i calcoli risolutivi in SVI. Per l’avanzato COM usa i simboli di “per ogni”, “non esiste”, congiunzione e disgiunzione. |
+| Raccordo geometria e algebra | ANA / SVI / ARG | Traduce dati e relazioni geometriche in formule o sistemi in ANA; esegue i calcoli in SVI; giustifica in ARG il legame fra l'esito algebrico e la figura. |
+| Sistemi lineari | ANA / SVI / COM | Riserva l'avanzato ANA al metodo più breve e l'intermedio al metodo corretto ma inefficiente; sviluppa i calcoli risolutivi in SVI. Per l'avanzato COM usa i simboli di “per ogni”, “non esiste”, congiunzione e disgiunzione. |
 | Rette | ANA / SVI | Dà più peso alle condizioni di parallelismo e perpendicolarità. |
 | Fasci di rette | ANA / SVI | Se la prova comprende anche altri argomenti, la somma dei massimi delle evidenze associate ai fasci di rette non supera 100 punti su 1000. Il limite riguarda queste evidenze, anche se distribuite in più esercizi, non l'intero punteggio degli esercizi che le contengono. |
 | Disequazioni quadratiche | SVI / COM | Passa obbligatoriamente per uno schema dei segni o per il disegno di una parabola, valutato in COM. Ne interpreta correttamente il contenuto in SVI. |

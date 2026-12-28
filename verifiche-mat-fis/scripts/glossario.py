@@ -21,6 +21,12 @@ VIETATI = [
     (r"\b(?:prova|prove|versione|versioni) deriva\w+", "versione parallela / per assenti / ridotta / adattata"),
     (r"\bvariant[ei]\b", "versione (nei quiz: variante col suo codice)"),
 ]
+# Vietati solo nella prosa: i backtick (file, colonne, opzioni) restano com'erano.
+VIETATI_PROSA = [
+    (r"\balunn[oaie]\b", "studente"),
+    (r"\bprov[ae] per assenti\b", "versione per assenti"),
+]
+BACKTICK = re.compile(r"`[^`\n]*`")
 QUIZ = re.compile(r"quiz|codice|QR|fascicolo|A3|foglio risposte|domand|`--varianti`|alternativ", re.I)
 
 
@@ -32,6 +38,10 @@ def controlla(path):
         for pat, canonico in VIETATI:
             if re.search(pat, riga, re.I) and not (canonico.startswith("versione (nei quiz") and (QUIZ.search(riga) or Path(path).name.startswith("quiz"))):
                 errori.append(f"{path}:{n}: «{re.search(pat, riga, re.I)[0]}» → {canonico}")
+        prosa = BACKTICK.sub("", riga)
+        for pat, canonico in VIETATI_PROSA:
+            if m := re.search(pat, prosa, re.I):
+                errori.append(f"{path}:{n}: «{m[0]}» → {canonico}")
     return errori
 
 

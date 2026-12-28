@@ -66,7 +66,7 @@ Ogni evidenza ha un solo indicatore, una sigla argomento e un massimo; le associ
 
 Percentuale aggregata = 100 × somma punti ottenuti / somma massimi. Un indicatore o argomento con massimo 0 è non valutato. I riepiloghi sono viste alternative dello stesso totale e non si sommano fra loro.
 
-Per percentuali decimali le fasce contigue sono [0,40), [40,59), [59,69), [69,87), [87,100]. Non arrotondare prima di determinare il livello. Le etichette del correttore «non raggiunto», «intermedio» e «avanzato» corrispondono a Non acquisita, Intermedia e Avanzata.
+Per percentuali decimali le fasce contigue sono [0,40), [40,59), [59,69), [69,87), [87,100]. Non arrotondare prima di determinare la fascia. Le etichette del correttore «non raggiunto», «intermedio» e «avanzato» corrispondono a Non acquisita, Intermedia e Avanzata.
 
 ---
 

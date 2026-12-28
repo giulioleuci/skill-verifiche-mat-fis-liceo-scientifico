@@ -97,7 +97,7 @@ def fisse_alternative(v, ordine, ok, dove):
         return None
     n = len(ordine) if v == "tutte" else num(v, f"{dove}: 'Alternative fisse'")
     if n != int(n) or not 1 <= n <= len(ordine) or ok not in ordine:
-        sys.exit(f"{dove}: 'Alternative fisse' vuota, 'tutte' o un numero da 1 a {len(ordine)}; la risposta corretta deve comparire fra le colonne 'Alternativa'")
+        sys.exit(f"{dove}: 'Alternative fisse' vuota, 'tutte' o un numero da 1 a {len(ordine)}; la corretta deve stare fra le colonne 'Alternativa'")
     return int(n)
 
 
@@ -192,7 +192,7 @@ def crea_varianti(fogli, n, base, rng, pesi=None):
             cand = [c for c in cand if c[0] == rif] if rif else cand
             if cand:
                 if libero:
-                    print("Attenzione: per mantenere i profili per indicatore uguali ho ignorato la rotazione delle versioni", file=sys.stderr)
+                    print("Attenzione: rotazione delle varianti ignorata per tenere uguali i profili per indicatore", file=sys.stderr)
                 break
             if not any(q["ind"] for qs in fogli.values() for q in qs):
                 break
@@ -285,7 +285,7 @@ def cmd_genera(a):
     anteprima = cartelle.progetto(c).get("anteprima", {})
     if (not anteprima.get("approvata") or anteprima.get("foglio") != impronta
             or progetto.digest(domande.read_bytes()) != impronta):
-        sys.exit("Esegui check e anteprima del foglio delle domande corrente, poi chiedi conferma e usa domande_foglio.py approva")
+        sys.exit("Foglio domande non approvato: check, anteprima, conferma, poi domande_foglio.py approva")
     varianti = crea_varianti(fogli, a.varianti, base, random.SystemRandom(), pesi)
     for v in varianti:
         v["foglio"] = omr.layout([len(q["alternative"]) for q in v["domande"]])
@@ -699,7 +699,7 @@ def cmd_rivedi(a):
             try:
                 scrivi_letture(dest, L)
             except PermissionError:  # letture.json e' gia' salvato; l'ODS si riscrive alla prossima modifica
-                return self.invia(409, "risposte_scansioni.ods è aperto in un altro programma (LibreOffice?): chiudilo e rifai l'ultima modifica".encode())
+                return self.invia(409, "risposte_scansioni.ods aperto altrove (LibreOffice?): chiudilo e rifai l'ultima modifica".encode())
             self.invia(204)
 
         def log_message(self, *_):
@@ -707,7 +707,7 @@ def cmd_rivedi(a):
 
     srv = HTTPServer(("127.0.0.1", 0), H)
     url = f"http://127.0.0.1:{srv.server_port}/"
-    print(f"Editor delle letture su {url} (Ctrl+C per chiudere). Le modifiche si salvano da sole in {dest}/risposte_scansioni.ods", flush=True)
+    print(f"Editor delle letture su {url} (Ctrl+C chiude). Salvataggio automatico in {dest}/risposte_scansioni.ods", flush=True)
     if not a.no_browser:
         webbrowser.open(url)
     try:

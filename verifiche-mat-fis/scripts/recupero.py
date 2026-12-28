@@ -128,7 +128,7 @@ def leggi_tabella(origine):
         celle += [""] * (len(nomi) - len(celle))
         for j, x in enumerate(celle, 1):
             if (x not in SIMBOLI) if j <= len(nomi) else x:
-                raise ValueError(f"tabella, riga {i}, cella {j}: vuota o fuori legenda ({' '.join(SIMBOLI)}). Solo argomenti e simboli, mai nomi o codici degli alunni")
+                raise ValueError(f"tabella, riga {i}, cella {j}: vuota o fuori legenda ({' '.join(SIMBOLI)}). Solo argomenti e simboli, mai nomi o codici")
         dati.append(celle[:len(nomi)])
     return nomi, dati
 
@@ -171,7 +171,7 @@ def nuovo(c, voci):
         for s, n in trovati.items():
             colonne.setdefault(s, (n, []))[1].append(origine)
     if vecchie := [s for s in colonne if s not in attuali]:
-        print(f"Attenzione: sigle non più nelle schede: {', '.join(vecchie)}. Concorda col docente quelle attuali e correggi la riga 1.", file=sys.stderr)
+        print(f"Attenzione: sigle non più nelle schede: {', '.join(vecchie)}. Concorda le attuali col docente, correggi la riga 1.", file=sys.stderr)
     return _foglio(c, colonne, [()] * RIGHE_ALUNNI)
 
 
@@ -258,7 +258,7 @@ def verifica(c):
                 for extra in [{x["Sigla"] for x in r["righe"] if x["Svolgimento"] != scaletta.VUOTO} - set(g["sigle"])] if extra]
     for s, vs in per_sigla.items():
         if len({tuple(x) for x in vs.values()}) > 1:
-            out.append(_p("REGOLA-REC-03", "errore", s, f"esercizi diversi su un argomento condiviso: {', '.join(sorted(vs))}", "Usa gli stessi esercizi, stessi dati e peso, in tutte le versioni che condividono l'argomento."))
+            out.append(_p("REGOLA-REC-03", "errore", s, f"esercizi diversi su un argomento condiviso: {', '.join(sorted(vs))}", "Stessi esercizi (dati e peso) nelle versioni che condividono l'argomento."))
     return out
 
 
@@ -287,17 +287,17 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     try:
         if len(a) == 2 and a[0] == "nuovo":
-            print(json.dumps({"domanda": "Di quali prove fai il recupero (una o più cartelle)? In alternativa dammi la tabella argomenti × alunni, senza nomi: file o incollata in chat.", "prove": prove(a[1])}, ensure_ascii=False, indent=1))
+            print(json.dumps({"domanda": "Di quali prove fai il recupero (una o più)? Oppure tabella argomenti × studenti senza nomi (file o incollata).", "prove": prove(a[1])}, ensure_ascii=False))
             sys.exit(brief.PENDENTE)
         elif len(a) == 3 and a[0] == "nuovo":
             print(nuovo(a[1], a[2].split(",")))
         elif len(a) == 3 and a[0] == "tabella":
-            print(json.dumps(tabella(a[1], a[2]), ensure_ascii=False, indent=1))
+            print(json.dumps(tabella(a[1], a[2]), ensure_ascii=False))
         elif len(a) == 2 and a[0] == "gruppi":
-            print(json.dumps(gruppi(a[1]), ensure_ascii=False, indent=1))
+            print(json.dumps(gruppi(a[1]), ensure_ascii=False))
         elif len(a) == 2 and a[0] == "verifica":
             r = verifica(a[1])
-            print(json.dumps(r, ensure_ascii=False, indent=1))
+            print(json.dumps(r, ensure_ascii=False))
             sys.exit(1 if any(x["severita"] == "errore" for x in r) else 0)
         elif len(a) == 2 and a[0] == "esiti":
             print(esiti(a[1]))

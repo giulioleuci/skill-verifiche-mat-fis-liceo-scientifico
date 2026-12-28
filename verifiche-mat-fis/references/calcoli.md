@@ -39,4 +39,4 @@ Chiavi: lettere, cifre, punto, trattino, underscore (`es1.V`, `lab.g`). Lo svolg
 - Lo script non contiene numeri del correttore copiati a mano: i dati del testo si leggono dalla prova o si dichiarano una volta.
 - Il quiz usa `calc_varianti.domanda` per le domande numeriche: i distrattori derivano da errori tipici della formula, non da numeri scelti a occhio; `controlli/distrattori.txt` dice quale errore produce ogni alternativa.
 - Usa `cerca_dati` e `confronta_onere` per versioni parallele. Per assenti applica il [controllo didattico](generatore.md#5-versioni-parallele).
-- L'agente non assegna punteggi né voti: i calcoli riguardano la soluzione di riferimento, non gli elaborati degli alunni.
+- L'agente non assegna punteggi né voti: i calcoli riguardano la soluzione di riferimento, non gli elaborati degli studenti.

@@ -194,7 +194,7 @@ def elenco_ricette(c=None, v=None):
 
 def costanti():
     for k, c in calc_fis.COSTANTI.items():
-        print(f"{k:10} {c['nome']:42} {c['valore']:<12.6g} {c['unita']:14} {'da confermare (CODATA)' if c['fonte'] == 'CODATA' else 'supporti_prova.md'}")
+        print(f"{k:10} {c['nome']:42} {c['valore']:<12.6g} {c['unita']:14} {'da confermare (CODATA)' if c['fonte'] == 'CODATA' else 'supporti_fisica.md'}")
 
 
 if __name__ == "__main__":

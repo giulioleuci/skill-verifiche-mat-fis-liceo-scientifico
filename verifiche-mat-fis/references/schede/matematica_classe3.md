@@ -51,9 +51,9 @@ Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scal
 |---|---|---|
 | Equazioni e disequazioni | SVI / COM | Non abbrevia i passaggi. Dà maggiore peso a punti pieni e vuoti, zeri e indicazioni di non esistenza nei grafici. |
 | Fasci e rette parametriche | ANA / SVI | Tetti per argomento in `vincoli_argomento` (REGOLA-ARG-01). |
-| Tangenti a parabola e circonferenza | ANA / SVI | Mette a sistema l’equazione della conica e quella del fascio di rette e impone delta uguale a zero. Non accetta la formula di sdoppiamento. Riconosce il legame fra numero di soluzioni dell’equazione risolvente e numero di tangenti; controlla separatamente l’eventuale tangente verticale esclusa dalla forma esplicita del fascio, anche quando la risolvente scende al primo grado. |
+| Tangenti a parabola e circonferenza | ANA / SVI | Mette a sistema l'equazione della conica e quella del fascio di rette e impone delta uguale a zero. Non accetta la formula di sdoppiamento. Riconosce il legame fra numero di soluzioni dell'equazione risolvente e numero di tangenti; controlla separatamente l'eventuale tangente verticale esclusa dalla forma esplicita del fascio, anche quando la risolvente scende al primo grado. |
 | Studio di funzione (dominio, segno, intersezioni) | ANA / SVI / COM | Valuta con priorità la coerenza interna tra risultati e grafici. Dominio: impostare TUTTE le condizioni (anche quelle ridondanti) è ANA, calcoli SVI, rappresentazione sul piano cartesiano COM (con disuguaglianze, senza parentesi di intervallo). Segno e intersezioni con gli assi: impostare equazioni, disequazioni e sistemi è ANA (con peso ridotto/vale poco), calcoli SVI, rappresentazione cartesiana COM. |
-| Esponenziali e logaritmi | ARG | Per la motivazione legata alla monotonia è sufficiente specificare com’è la base: maggiore di uno oppure compresa fra zero e uno. |
+| Esponenziali e logaritmi | ARG | Per la motivazione legata alla monotonia è sufficiente specificare com'è la base: maggiore di uno oppure compresa fra zero e uno. |
 
 ## Tetti per argomento
 

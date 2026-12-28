@@ -105,7 +105,7 @@ def progetto(c):
     c = Path(c)
     p = c / "progetto.json"
     if not NN.match(c.resolve().name) or not p.is_file():
-        sys.exit(f"{c}: non è una cartella NN_NOME della skill (manca progetto.json): crea la cartella con cartelle.py nuova")
+        sys.exit(f"{c}: manca progetto.json: crea la cartella con cartelle.py nuova")
     d = json.loads(p.read_text(encoding="utf-8"))
     if d.get("schema") != 2 or d.get("tipo") not in SCHEMA:
         sys.exit(f"{c}: progetto.json senza schema 2 o con tipo sconosciuto: usa cartelle.py migra")
@@ -430,7 +430,7 @@ if __name__ == "__main__":
     if x.cmd == "nuova":
         print(nuova(x.radice, x.nome, x.tipo, x.importata))
     elif x.cmd == "elenco":
-        print(json.dumps(elenco(x.radice), ensure_ascii=False, indent=2))
+        print(json.dumps(elenco(x.radice), ensure_ascii=False))
     elif x.cmd == "controlla-consegne":
         controlla_consegne(x.cartella, x.versione)
     elif x.cmd == "verifica":

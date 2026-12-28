@@ -7,10 +7,10 @@ La skill tiene conto del **DM MIM n. 215 del 6 novembre 2026** e del relativo Al
 ## 1. Che cosa non entra mai nel prompt
 
 - nomi, iniziali, foto, indirizzi, codici fiscali, email;
-- salute, disabilità, BES, DSA, PDP, PEI, famiglia, religione, rendimento di un singolo alunno riconoscibile;
-- episodi, date, luoghi o classi che rendano riconoscibile un alunno.
+- salute, disabilità, BES, DSA, PDP, PEI, famiglia, religione, rendimento di un singolo studente riconoscibile;
+- episodi, date, luoghi o classi che rendano riconoscibile uno studente.
 
-Cosa è ammesso e cosa no: [cartelle.md §5](../verifiche-mat-fis/references/cartelle.md). Un codice (`S01`) **non** rende anonimi i dati: la tabella codice → alunno resta solo al docente, fuori dalla cartella della prova e fuori dal contesto dell'assistente.
+Cosa è ammesso e cosa no: [cartelle.md §5](../verifiche-mat-fis/references/cartelle.md). Un codice (`S01`) **non** rende anonimi i dati: la tabella codice → studente resta solo al docente, fuori dalla cartella della prova e fuori dal contesto dell'assistente.
 
 Se compare un dato identificativo, l'assistente si ferma, non lo trascrive e chiede un input anonimizzato.
 
@@ -18,10 +18,10 @@ Se compare un dato identificativo, l'assistente si ferma, non lo trascrive e chi
 
 | Situazione | Azione del docente |
 |---|---|
-| `correggi` (elaborati letti a vista) | **Oscura a mano i nomi** dalle scansioni (intestazione e ogni altro punto) e rinomina i file con un codice: `consegne/<V>/S01.pdf`, `S01/` con foto, `S01_1.jpg`. Conserva la tabella codice → alunno fuori dalla cartella e riassocia i nomi in locale a correzione finita. |
-| Prove adattate | Non indica per quale alunno è la versione né la diagnosi; descrive i bisogni in modo generico. L'ID versione è neutro (`A_TEMPO`, `A_ADATTATA`, `A_ADATTATA2`) e `cartelle.py verifica` segnala sigle e parole che rivelano il bisogno nei nomi dei file e nei JSON ([REGOLA-PRI-01](../verifiche-mat-fis/references/regole.md)). La mappa «ID → tipo di adattamento» resta solo in locale, fuori da ogni cartella condivisa e non versionata. Con meno di 15 alunni il report di classe omette il dettaglio ([REGOLA-PRI-02](../verifiche-mat-fis/references/regole.md)); le versioni adattate non entrano nello storico. |
-| `analisi-registro` | Fornisce un CSV **anonimo** (una colonna per alunno, nessun nome). Gli alunni diventano `S01`… nell'ordine delle colonne. |
-| `recupero` con tabella argomenti × alunni | Fornisce solo argomenti e simboli, senza nomi né codici. Se incollata in chat la legge l'assistente; da file la legge solo lo script. Le righe diventano `S01`… nell'ordine della tabella: la corrispondenza con gli alunni resta al docente. |
+| `correggi` (elaborati letti a vista) | **Oscura a mano i nomi** dalle scansioni (intestazione e ogni altro punto) e rinomina i file con un codice: `consegne/<V>/S01.pdf`, `S01/` con foto, `S01_1.jpg`. Conserva la tabella codice → studente fuori dalla cartella e riassocia i nomi in locale a correzione finita. |
+| Prove adattate | Non indica per quale studente è la versione né la diagnosi; descrive i bisogni in modo generico. L'ID versione è neutro (`A_TEMPO`, `A_ADATTATA`, `A_ADATTATA2`) e `cartelle.py verifica` segnala sigle e parole che rivelano il bisogno nei nomi dei file e nei JSON ([REGOLA-PRI-01](../verifiche-mat-fis/references/regole.md)). La mappa «ID → tipo di adattamento» resta solo in locale, fuori da ogni cartella condivisa e non versionata. Con meno di 15 studenti il report di classe omette il dettaglio ([REGOLA-PRI-02](../verifiche-mat-fis/references/regole.md)); le versioni adattate non entrano nello storico. |
+| `analisi-registro` | Fornisce un CSV **anonimo** (una colonna per studente, nessun nome). Gli studenti diventano `S01`… nell'ordine delle colonne. |
+| `recupero` con tabella argomenti × studenti | Fornisce solo argomenti e simboli, senza nomi né codici. Se incollata in chat la legge l'assistente; da file la legge solo lo script. Le righe diventano `S01`… nell'ordine della tabella: la corrispondenza con gli studenti resta al docente. |
 | Strumento IA | Verifica con il dirigente scolastico e il DPO che lo strumento sia autorizzato dalla scuola: dichiarazione di conformità del fornitore, nessun addestramento su prompt e risposte, dati nello Spazio economico europeo, cancellazione a fine anno, informativa agli utenti. La skill non rende conforme l'assistente che la esegue. |
 
 ## 3. Elaborazione solo locale
@@ -32,9 +32,9 @@ Se compare un dato identificativo, l'assistente si ferma, non lo trascrive e chi
 
 L'Allegato classifica come **ad alto rischio** i sistemi che valutano compiti validi per il voto finale. Perciò l'assistente:
 
-- non assegna, non stima, non anticipa né lascia intuire punteggi, percentuali, livelli, voti, giudizi sintetici («sufficiente», «ottimo»), graduatorie o confronti fra alunni, nemmeno in chat o nelle note, e anche se il docente lo chiede;
+- non assegna, non stima, non anticipa né lascia intuire punteggi, percentuali, livelli, voti, giudizi sintetici («sufficiente», «ottimo»), graduatorie o confronti fra studenti, nemmeno in chat o nelle note, e anche se il docente lo chiede;
 - non compila né modifica i file dei punteggi;
-- descrive soltanto che cosa l'alunno ha fatto bene e male, punti di forza e deboli e come migliorare (`correggi`);
+- descrive soltanto che cosa lo studente ha fatto bene e male, punti di forza e deboli e come migliorare (`correggi`);
 - non si usa per ammissioni, orientamento, comportamento né per dedurre emozioni o personalità.
 
 I punteggi e i voti vengono da due sole fonti: **punteggi decisi dal docente** e importati con `importa.py`, oppure **quiz a risposta univoca** corretti da `quiz.py`. La conversione in voto è deterministica ([valutazione.md §6](valutazione.md#6-dal-totale-al-voto)).
@@ -44,9 +44,9 @@ I punteggi e i voti vengono da due sole fonti: **punteggi decisi dal docente** e
 | Cartella o file | Stato |
 |---|---|
 | `consegne/`, `correzioni/` | Privati; esclusi dal `.gitignore` di ogni cartella `NN_NOME`. |
-| `statistiche/`, `controlli/` | Dati della classe, mai nomi né punteggi per alunno (`punteggi_anonimi.csv` è in `correzioni/<V>/`); versionabili. Fanno eccezione i fogli per alunno `controlli/*_recupero.ods`, esclusi da `controlli/.gitignore`. |
-| `_registro/<CM>/` | Una riga per alunno è un dato personale anche senza nome: `.gitignore` esclude tutto. Nel contesto dell'assistente entrano solo `digest.json` e i gruppi di argomenti (senza codici). |
-| Repository della skill e `esempi/` | Solo alunni fittizi; nessun nome reale in file, log o test. |
+| `statistiche/`, `controlli/` | Dati della classe, mai nomi né punteggi per studente (`punteggi_anonimi.csv` è in `correzioni/<V>/`); versionabili. Fanno eccezione i fogli per studente `controlli/*_recupero.ods`, esclusi da `controlli/.gitignore`. |
+| `_registro/<CM>/` | Una riga per studente è un dato personale anche senza nome: `.gitignore` esclude tutto. Nel contesto dell'assistente entrano solo `digest.json` e i gruppi di argomenti (senza codici). |
+| Repository della skill e `esempi/` | Solo studenti fittizi; nessun nome reale in file, log o test. |
 
 ## 6. Per chi mantiene la skill
 

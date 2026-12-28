@@ -144,16 +144,16 @@ def struttura(soluzione, righe, anno=None):
     copertura = {id_: [p["id"] for p in passaggi.values() if p["evidenza"] == id_] for id_ in evidenze}
     for id_, c in evidenze.items():
         if "passaggi" in c:
-            raise ValueError(f"{id_}: `passaggi` non esiste più; ogni passaggio indica la sua evidenza nel punto (REGOLA-COR-05).")
+            raise ValueError(f"{id_}: `passaggi` non esiste più: l'evidenza sta in ogni passaggio del punto (REGOLA-COR-05).")
         if str(per_id[id_]["Esercizio"]) != GLOBALE and not copertura[id_]:
             raise ValueError(f"{id_}: nessun passaggio la valuta (REGOLA-COR-05).")
         if c.get("metodi", 1) > 1 and not c.get("alternative"):
             raise ValueError(f"{id_}: più metodi validi, `alternative` obbligatorie (REGOLA-COR-01).")
         if c.get("alternative") and not c.get("verifica_alternative"):
-            raise ValueError(f"{id_}: indica in `verifica_alternative` la chiave di risultati.json del controllo a due vie (REGOLA-COR-01).")
+            raise ValueError(f"{id_}: `verifica_alternative` = chiave di risultati.json del controllo a due vie (REGOLA-COR-01).")
         for d in c.get("dipende_da", []):
             if d.get("evidenza") not in ordine[:ordine.index(id_)] or not str(d.get("regola", "")).strip():
-                raise ValueError(f"{id_}: `dipende_da` indica un'evidenza precedente e la regola di errore trascinato (REGOLA-COR-02).")
+                raise ValueError(f"{id_}: `dipende_da` = evidenza precedente + regola di errore trascinato (REGOLA-COR-02).")
     for riga in superfluo(soluzione, passaggi, righe):
         print("Avviso: " + riga, file=sys.stderr)
     return passaggi, {"punti": elenco, "passaggi": list(passaggi), "copertura_evidenze": copertura}
@@ -217,11 +217,11 @@ def completa_testi(soluzione, cartella, versione):
         return
     uguali = testi_ripetuti(soluzione, testi)
     if uguali:
-        print(f"Avviso: `testo` ripetuto dalla prova negli esercizi {', '.join(uguali)}: omettilo, lo script lo copia da sé (REGOLA-COR-07).", file=sys.stderr)
+        print(f"Avviso: `testo` ripetuto dalla prova negli esercizi {', '.join(uguali)}: omettilo, lo copia lo script (REGOLA-COR-07).", file=sys.stderr)
     if not mancanti:
         return
     if len(testi) != len(soluzione["esercizi"]):
-        raise ValueError("Impossibile ricavare i testi dalla prova: indica `testo` in ogni esercizio della soluzione.")
+        raise ValueError("Testi non ricavabili dalla prova: indica `testo` in ogni esercizio della soluzione.")
     for n in mancanti:
         soluzione["esercizi"][n]["testo"] = testi[n] if n in testi else ""
 
@@ -360,7 +360,7 @@ def genera(cartella, versione, svolgimento, livelli, classe=None):
     risultati = calc_risultati.Risultati.leggi_versione(cartella, versione)
     for id_, c in soluzione["evidenze"].items():
         if c.get("verifica_alternative") and c["verifica_alternative"] not in risultati.d:
-            raise ValueError(f"{id_}: la chiave {c['verifica_alternative']!r} di `verifica_alternative` manca da risultati.json: esegui il controllo a due vie.")
+            raise ValueError(f"{id_}: la chiave {c['verifica_alternative']!r} di `verifica_alternative` manca in risultati.json: esegui il controllo a due vie.")
     destinazioni = {}
     for ruolo, sorgente in sorgenti.items():
         testo, mancanti, _ = calc_risultati.applica(sorgente, risultati)

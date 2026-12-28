@@ -141,5 +141,5 @@ if __name__ == "__main__":
         problemi, errori = lint(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) == 4 else "prova")
     except (ValueError, OSError, KeyError) as e:
         sys.exit(f"Errore: {e}")
-    print(json.dumps(problemi, ensure_ascii=False, indent=1))
+    print(json.dumps(problemi, ensure_ascii=False))
     sys.exit(1 if errori else 0)
