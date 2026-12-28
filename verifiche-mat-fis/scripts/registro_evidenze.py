@@ -328,11 +328,12 @@ def doppioni(c, rows):
 
     mie, mio_anno, out = radici(c), anno(c), []
     for d in sorted(c.resolve().parent.iterdir()):
-        if d.name == c.resolve().name or not cartelle.NN.match(d.name) or not (d / "progetto.json").is_file() or mie & radici(d):
+        registri = sorted(d.glob("registri/registro_*.ods"))
+        if d.name == c.resolve().name or not cartelle.NN.match(d.name) or not registri or not (d / "progetto.json").is_file() or mie & radici(d):
             continue
         if mio_anno and anno(d) and anno(d) != mio_anno:
             continue
-        for f in sorted(d.glob("registri/registro_*.ods")):
+        for f in registri:
             try:
                 altre = {r["Sigla argomento"] for r in _read(f)[0]}
             except (ValueError, OSError):

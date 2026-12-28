@@ -33,6 +33,11 @@ with tempfile.TemporaryDirectory() as d:
     shutil.copy(d / "registri/registro_OK.ods", altra / "registri/registro_A.ods")
     c = run("check", str(altra), "A", "--classe", "medio"); assert c.returncode == 0 and "REGOLA-ARG-02" in c.stdout and d.name in c.stdout, c
     shutil.rmtree(altra)
+    quiz = cartelle.nuova(d.parent, "ingresso", "quiz")  # accanto a un quiz (senza brief) il check non si ferma
+    import brief
+    brief.nuova(d); brief.imposta(d, {"anno_classe": "3"})
+    c = run("check", str(d), "OK", "--classe", "medio"); assert c.returncode == 0, c
+    shutil.rmtree(quiz); (d / "controlli/brief.ods").unlink()
     import tabelle
     intestazione = tabelle.apri(d / "registri/registro_OK.ods").attivo.intestazione()
     assert intestazione[:2] == ["ID evidenza", "Descrizione evidenza"], intestazione
