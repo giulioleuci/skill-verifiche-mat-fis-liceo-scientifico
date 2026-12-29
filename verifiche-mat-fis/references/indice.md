@@ -10,7 +10,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | `versioni` | generatore.md#5-versioni-parallele, adattate.md#prove-adattate | 1701 |
 | `recupero` | generatore.md#6-recupero | 695 |
 | `prepara-registro` | registro_evidenze.md, registro_descrittori.md, registro_ods.md, registro_intervista.md | 6409 |
-| `genera-correttore` | correttore.md, soluzione.md | 2442 |
+| `genera-correttore` | correttore.md, soluzione.md | 2563 |
 | `rivedi-prova` | generatore.md#4-revisioni | 158 |
 | `preferenze` | progetto.md#preferenze | 313 |
 | `stato` | progetto.md#file-di-progetto | 1467 |
@@ -39,7 +39,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | analisi_registro.md | 1732 |
 | calcoli.md | 1569 |
 | cartelle.md | 3945 |
-| correttore.md | 1258 |
+| correttore.md | 1301 |
 | criteri_disciplinari.md | 3155 |
 | criteri_fisica.md | 982 |
 | criteri_livelli.md | 2150 |
@@ -60,9 +60,9 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | registro_evidenze.md | 2821 |
 | registro_intervista.md | 1097 |
 | registro_ods.md | 1410 |
-| regole.md | 6714 |
+| regole.md | 6860 |
 | rette_parametriche.md | 689 |
-| soluzione.md | 1184 |
+| soluzione.md | 1262 |
 | statistiche.md | 1622 |
 | supporti_fisica.md | 861 |
 | supporti_inserimento.md | 618 |

@@ -630,4 +630,29 @@ Un rivelatore registra correttamente ciascun evento con probabilità $p=0{,}70$,
 
 \criteri{\item{Errore trascinato da E31. Il commento è valutato sui valori e sul grafico dello studente.}}
 \end{boxarg}
+\clearpage
+\sez{Risultati attesi}\small
+\punto{Esercizio 1 — Problema: circuito RL}
+\begin{itemize}
+\item { \textbf{a)} $\tau=\dfrac{L}{R}=\ris{tau}$ }
+\item { \textbf{b)} $\lim_{t\to+\infty}i(t)=\dfrac{\varepsilon}{R}=\ris{Iinf}$;\quad $i'(0)=\dfrac{\varepsilon}{L}=\ris{di0}$;\quad $i=\ris{Iinf}$;\quad $i(\tau)=\dfrac{\varepsilon}{R}\,(1-e^{-1})=\ris{i_tau}$;\quad $\ris{i_tau_perc}$ \par A regime $i'=0$, quindi $L\,i'=0$ e l'equazione dà $\varepsilon=R\,i$: la corrente di regime è $\varepsilon/R$, come nel limite. }
+\item { \textbf{c)} $E_{\text{gen}}=\varepsilon I_\infty\bigl[t+\tau e^{-t/\tau}\bigr]_0^{2\tau}=\varepsilon I_\infty\tau\,(1+e^{-2})=\ris{E_gen}$;\quad $E_R=R I_\infty^2\displaystyle\int_0^{2\tau}\left(1-e^{-t/\tau}\right)^2dt=\varepsilon I_\infty\tau\left(\tfrac12+2e^{-2}-\tfrac12e^{-4}\right)=\ris{E_res}$;\quad $i(2\tau)=\dfrac{\varepsilon}{R}\,(1-e^{-2})=\ris{i_2tau}$;\quad $E_L=\tfrac12\,L\,i(2\tau)^2=\ris{E_ind}$ \par Bilancio: $E_R+E_L=E_{\text{gen}}$, perché l'energia fornita o è dissipata o è immagazzinata. L'induttore trattiene il $\ris{quota_ind}$ dell'energia fornita; a regime non assorbe più energia e tutta la potenza del generatore è dissipata in $R$. }
+\item { \textbf{d)} $a=\ris{pendenza}$;\quad $\ris{intercetta}$;\quad $\tau=-\dfrac{1}{a}=\ris{tau_m}$ \par Induttanza: $L=\tau R=\ris{L_m}$. L'intervallo di tolleranza del valore nominale è da $\ris{L_min}$ a $\ris{L_max}$: il valore misurato vi cade, con uno scostamento di $\ris{L_scost}$ dal nominale, quindi dati e valore nominale sono compatibili. }
+\end{itemize}
+
+\punto{Esercizio 2 — Quesito: volume di rotazione}
+\begin{itemize}
+\item { $f(2)=\ris{f2}$;\quad $V=\pi\bigl[\arctan x\bigr]_0^2=\pi\arctan 2=\ris{V}$ \par Cilindro circoscritto: $V_{\text{cil}}=\pi\cdot1^2\cdot2=\ris{V_cil}$. Rapporto: $V/V_{\text{cil}}=\ris{V_rapp}$; il solido occupa meno del cilindro perché $f$ scende da $1$ a $\ris{f2}$. }
+\end{itemize}
+
+\punto{Esercizio 3 — Quesito: f.e.m. indotta}
+\begin{itemize}
+\item { $\dfrac{N S B_0}{T}=\ris{k_fem}$;\quad $t=T=\ris{fem_T}$;\quad $t=2T=\ris{t_staz}$;\quad $\lvert\varepsilon(0)\rvert=\ris{fem0}$;\quad $\varepsilon(2T)=\dfrac{N S B_0}{T}\,e^{-2}=\ris{fem_staz}$;\quad $\ris{fem_rapp}$ \par Per $0<t<T$ il campo cresce e con esso il flusso: per la legge di Lenz la corrente indotta genera un campo opposto a $\vec B$, cioè è oraria per un osservatore verso cui $\vec B$ è diretto. Concorda con $\varepsilon<0$ rispetto al verso positivo associato a $\vec B$. }
+\end{itemize}
+
+\punto{Esercizio 4 — Quesito: distribuzione binomiale}
+\begin{itemize}
+\item { $P(X\ge7)=P(7)+P(8)+P(9)+P(10)=\ris{p7}$;\quad $\ris{p7_perc}$;\quad $P(X=7)=\ris{p_max}$ \par Valore atteso $\mu=np=\ris{mu}$ e deviazione standard $\sigma=\sqrt{np(1-p)}=\ris{sigma}$. La soglia $7$ coincide con il valore atteso, ma la probabilità di raggiungerla o superarla ($\ris{p7_perc}$) supera il $50\%$: la distribuzione è asimmetrica e la barra in $k=7$ è la più alta. I risultati si addensano entro uno scarto $\sigma$ dal valore atteso. }
+\end{itemize}
+
 \end{document}

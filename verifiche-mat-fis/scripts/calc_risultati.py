@@ -16,6 +16,9 @@ NUM = re.compile(r"(?<![\w.])\d+(?:(?:\{,\}|[.,])\d+)?(?:e[+-]?\d+)?")
 NUM_FORMULA = re.compile(r"(?<![\w.])\d+(?:(?:\{,\}|\.)\d+)?(?:e[+-]?\d+)?")  # nelle formule la virgola semplice separa (intervalli, elenchi): decimale solo {,}
 
 
+FORMULA = re.compile(r"\$\$.*?\$\$|\$[^$\n]+\$|\\\(.*?\\\)|\\\[.*?\\\]|\\begin\{(?:equation|align|gather)\*?\}.*?\\end\{(?:equation|align|gather)\*?\}", re.S)
+
+
 def sig(x, cifre):
     """Stringa con `cifre` cifre significative (arrotondamento al mezzo per eccesso, zeri finali mantenuti); notazione scientifica se serve a non perdere le cifre."""
     d = Decimal(repr(float(x)))
@@ -138,8 +141,7 @@ def segmenti_numerici(tex):
     corpo = tex.split("\\begin{document}", 1)[-1]
     corpo = re.sub(r"(?<!\\)%.*", "", corpo)
     corpo = RIS.sub("R", corpo)  # segnaposto: un valore calcolato non e' un numero da controllare, e le formule restano ben formate
-    formule = re.finditer(r"\$\$.*?\$\$|\$[^$\n]+\$|\\\(.*?\\\)|\\\[.*?\\\]|\\begin\{(?:equation|align|gather)\*?\}.*?\\end\{(?:equation|align|gather)\*?\}", corpo, flags=re.S)
-    return [m.group(0) for m in formule] + re.findall(r"\\(?:SI|num)\{[^}]*\}", corpo)
+    return FORMULA.findall(corpo) + re.findall(r"\\(?:SI|num)\{[^}]*\}", corpo)
 
 
 def lint(tex, ammessi):

@@ -90,7 +90,7 @@ I livelli osservabili sono esclusi di default e si includono solo su richiesta d
 
 ## REGOLA-COR-04 · Nessuna pagina di istruzioni
 
-Il correttore non contiene pagine di istruzioni per colleghi: solo legenda, registro, evidenze e criteri.
+Il correttore non contiene pagine di istruzioni per colleghi: solo legenda, registro, evidenze, criteri e pagina dei risultati attesi.
 
 ## REGOLA-COR-05 · Passaggi sequenziali tipizzati
 
@@ -103,6 +103,10 @@ Negli anni di `anni_dati_incognite` ogni esercizio con evidenze ANA o IND ha alm
 ## REGOLA-COR-07 · Niente superfluo nella soluzione
 
 Il modello scrive solo ciò che lo script non ricava. Si omettono: `testo` degli esercizi (copiato dalla prova), campi vuoti (`criteri`, `passaggi_docente`, `alternative`, `errori_tipici`, `dipende_da`), criteri già scritti per un'altra evidenza o già nella nota del docente (lo script la riporta da sé), passaggi di oltre `passaggio_max` caratteri (esclusi i `\ris{}`). Il superamento è un avviso: `correttore.py` stampa il conteggio e i primi casi.
+
+## REGOLA-COR-08 · Pagina finale dei risultati attesi
+
+Il correttore si chiude con una pagina che riassume per ogni esercizio e punto i risultati attesi. `correttore.py` la ricava dai passaggi: formule con `\ris{}`, forma letterale che precede una `sostituzione` (senza `\ris{}`, l'ultima formula dello sviluppo) e testo delle argomentazioni. Scrivi quindi ogni risultato come `$incognita=forma\ letterale=\ris{chiave}$`. La risposta facoltativa `risposte.<punto>` sostituisce le argomentazioni.
 
 ## REGOLA-QUI-01 · «Nessuna delle precedenti» e «tutte le precedenti»
 

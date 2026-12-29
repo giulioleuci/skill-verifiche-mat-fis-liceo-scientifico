@@ -78,7 +78,7 @@ Gli script prendono sempre la cartella `NN_NOME` (e l'ID versione) e ricavano i 
 | File | Uso |
 |---|---|
 | `modello_verifica.tex` | Prova per lo studente: monocromatica, senza soluzioni, versione o titolo. Macro `\titolorecupero` (solo recuperi, obbligatoria), `\supportiprova`, `\grigliacompetenze` (ANA/SVI/ARG/COM), `\grigliaesamematematica` (ANA/IND/SVI/ARG), `\grigliaesamefisica` (ANA/SVI/DAT/ARG), `\grigliaesamemista` (ANA/SVI/DAT/ARG con rappresentazione dei dati), `\griglialaboratorio` (DOC/ANL/RAP/ARG/COM), tutte su `\grigliaindicatori`, `\grigliarecupero` e `\linearecupero`, `\um`. |
-| `correttore_template.tex` | Correttore del docente: a colori per indicatore, riquadri delle evidenze, riepiloghi per esercizio, indicatore e argomento, macro `\evidenza`, `\livelli`, `\tabpunti`, `\tabpuntiesame`. |
+| `correttore_template.tex` | Correttore del docente: a colori per indicatore, riquadri delle evidenze, riepiloghi per esercizio, indicatore e argomento, pagina finale dei risultati attesi, macro `\evidenza`, `\livelli`, `\tabpunti`, `\tabpuntiesame`. |
 | `svolgimento_studenti_template.tex` | Risoluzione per gli studenti, solo su richiesta esplicita, senza note docente né metadati valutativi. |
 | `scheda_alunno_template.tex` | Scheda di feedback di una pagina A4, senza punteggi né voti (✓ verde e ✗ rosso ammessi solo qui). |
 | `quiz_template.tex` | Foglio del quiz anonimo con intestazione dei punteggi e foglio risposte a cerchi con QR e quadrati di riferimento. |

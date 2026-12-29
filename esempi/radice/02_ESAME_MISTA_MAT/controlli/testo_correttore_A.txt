@@ -59,7 +59,7 @@ E27   Spiega con la legge di Lenz il verso della corrente indotta               
 
 
 
-                                                           Pag. 1 di 8
+                                                           Pag. 1 di 9
 C ORRETTORE
 
 
@@ -92,7 +92,7 @@ Totale           250    300        250    200   1000                     var_cas
 
 
 
-                                                       Pag. 2 di 8
+                                                       Pag. 2 di 9
 C ORRETTORE
 
 
@@ -161,7 +161,7 @@ Punto b
 
 
 
-                                                                    Pag. 3 di 8
+                                                                    Pag. 3 di 9
 C ORRETTORE
 
 
@@ -231,7 +231,7 @@ Punto c
 
 
 
-                                                                  Pag. 4 di 8
+                                                                  Pag. 4 di 9
 C ORRETTORE
 
 
@@ -286,7 +286,7 @@ Punto d
 
 
 
-                                                                      Pag. 5 di 8
+                                                                      Pag. 5 di 9
 C ORRETTORE
 
 
@@ -344,7 +344,7 @@ Esercizio 2 — Quesito: volume di rotazione
 
 
 
-                                                                          Pag. 6 di 8
+                                                                          Pag. 6 di 9
 C ORRETTORE
 
 
@@ -402,7 +402,7 @@ Esercizio 3 — Quesito: f.e.m. indotta
 
 
 
-                                                                 Pag. 7 di 8
+                                                                 Pag. 7 di 9
 C ORRETTORE
 
 
@@ -466,5 +466,58 @@ Esercizio 4 — Quesito: distribuzione binomiale
 
 
 
-                                                                          Pag. 8 di 8
+                                                                          Pag. 8 di 9
+C ORRETTORE
+
+
+
+Risultati attesi
+
+Esercizio 1 — Problema: circuito RL
+          L
+• a) τ =     = 20,0 ms
+          R
+                      ε                        ε                                       ε
+• b) limt→+∞ i (t) =    = 300 mA; i′ (0) = = 15,0 A/s; i = 300 mA; i (τ ) = (1 − e−1 ) = 190 mA; 63,2 %
+                      R                        L                                       R
+  A regime i′ = 0, quindi L i′ = 0 e l’equazione dà ε = R i: la corrente di regime è ε/R, come nel limite.
+                            2τ                                              Z 2τ           2                               
+• c) Egen = εI∞ t + τe−t/τ 0 = εI∞ τ (1 + e−2 ) = 81,7 mJ; ER = RI∞        2        1 − e−t/τ dt = εI∞ τ 12 + 2e−2 − 21 e−4 =
+                 
+                                                                              0
+                     ε
+  54,8 mJ; i (2τ ) = (1 − e−2 ) = 259 mA; EL = 21 L i (2τ )2 = 26,9 mJ
+                     R
+  Bilancio: ER + EL = Egen , perché l’energia fornita o è dissipata o è immagazzinata. L’induttore trattiene il 32,9 % dell’energia
+  fornita; a regime non assorbe più energia e tutta la potenza del generatore è dissipata in R.
+                                    1
+• d) a = −48,4/s; 0,012; τ = − = (20,6 ± 0,4) ms
+                                    a
+  Induttanza: L = τR = (0,826 ± 0,016) H. L’intervallo di tolleranza del valore nominale è da 0,72 H a 0,88 H: il valore
+  misurato vi cade, con uno scostamento di 3,2 % dal nominale, quindi dati e valore nominale sono compatibili.
+
+Esercizio 2 — Quesito: volume di rotazione
+                                   2
+• f (2) = 0,447; V = π arctan x 0 = π arctan 2 = 3,48
+  Cilindro circoscritto: Vcil = π · 12 · 2 = 6,28. Rapporto: V/Vcil = 55,4 %; il solido occupa meno del cilindro perché f scende
+  da 1 a 0,447.
+
+Esercizio 3 — Quesito: f.e.m. indotta
+    NSB0                                                                                  NSB0 −2
+•          = 0,800 V; t = T = 0,50 s; t = 2T = 1,0 s; |ε(0)| = 0,800 V; ε(2T ) =                e = 0,108 V; 0,135
+       T                                                                                    T
+    Per 0 < t < T il campo cresce e con esso il flusso: per la legge di Lenz la corrente indotta genera un campo opposto a ⃗B, cioè
+    è oraria per un osservatore verso cui ⃗B è diretto. Concorda con ε < 0 rispetto al verso positivo associato a ⃗B.
+
+Esercizio 4 — Quesito: distribuzione binomiale
+
+• P( X ≥ 7) = P(7) + P(8) + P(9) + P(10) = 0,650; 65,0p     %; P( X = 7) = 0,267
+  Valore atteso µ = np = 7,0 e deviazione standard σ = np(1 − p) = 1,45. La soglia 7 coincide con il valore atteso, ma la
+  probabilità di raggiungerla o superarla (65,0 %) supera il 50%: la distribuzione è asimmetrica e la barra in k = 7 è la più alta.
+  I risultati si addensano entro uno scarto σ dal valore atteso.
+
+
+
+
+                                                            Pag. 9 di 9
 

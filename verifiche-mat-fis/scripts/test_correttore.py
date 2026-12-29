@@ -74,4 +74,14 @@ nota = [dict(righe[0], **{"Note utente": "Usa i vettori."}), righe[1]]
 assert any("già nelle note" in a for a in correttore.superfluo(sol(e1={"criteri": ["Usa i vettori."]}), ps, nota))
 assert correttore.superfluo(sol(), correttore.struttura(sol(), righe)[0], righe) == []
 assert correttore.testi_ripetuti(sol(), {"1": " x "}) == ["1"] and correttore.testi_ripetuti(sol(), {"1": "y"}) == []
+# pagina dei risultati attesi (REGOLA-COR-08): lettere prima della sostituzione, `\ris`, argomentazione o `risposte`
+lista = [passo("a", "strategia", "E01", "$F=ma$"), passo("b", "sviluppo", "E02", "$a=F/m$"),
+         passo("c", "sostituzione", "E02", r"$a=\ris{a}$"), passo("d", "argomentazione", "E02", "Cresce.")]
+assert correttore.attesi(lista) == ["$a=F/m$", r"$a=\ris{a}$"]
+assert correttore.attesi(lista[:2]) == ["$a=F/m$"]
+es = {"1": {"titolo": "T", "punti": {"a": lista}}}
+assert "Cresce." in "\n".join(correttore.pagina_risultati(es))
+es["1"]["risposte"] = {"a": "Sì."}
+pagina = "\n".join(correttore.pagina_risultati(es))
+assert "Sì." in pagina and "Cresce." not in pagina
 print("ok")

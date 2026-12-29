@@ -62,7 +62,7 @@ Totale           200      300       200     200      100      1000            la
 
 
 
-                                                            Pag. 1 di 5
+                                                            Pag. 1 di 6
 C ORRETTORE
 
 
@@ -127,7 +127,7 @@ Punto b
 
 
 
-                                                               Pag. 2 di 5
+                                                               Pag. 2 di 6
 C ORRETTORE
 
 
@@ -146,7 +146,7 @@ Punto c
 
 
 
-                                                                Pag. 3 di 5
+                                                                Pag. 3 di 6
 C ORRETTORE
 
 
@@ -212,7 +212,7 @@ Punto b
 
 
 
-                                                                          Pag. 4 di 5
+                                                                          Pag. 4 di 6
 C ORRETTORE
 
 
@@ -263,5 +263,43 @@ Punto c
 
 
 
-                                                                 Pag. 5 di 5
+                                                                 Pag. 5 di 6
+C ORRETTORE
+
+
+
+Risultati attesi
+
+Esercizio 1 — Misure ripetute del periodo
+
+• a) 0,20 s
+              ∑i T10,i   144,59 s              Tmax − Tmin   18,32 s − 17,94 s
+• b) T10 =             =          = 18,07 s;               =                   = 0,19 s;      T10 = (18,07 ± 0,19) s;   T = (1,807 ±
+                 n          8                       2                2
+  0,019) s
+• c) Con una sola oscillazione l’incertezza di 0,20 s peserebbe circa 11 % sul periodo; su dieci oscillazioni pesa circa 1,1 %.
+  L’errore di reazione è lo stesso per un’oscillazione o per dieci, quindi si ripartisce su dieci periodi.
+  La semidispersione 0,19 s è circa uguale all’incertezza dichiarata 0,20 s (rapporto 0,95): la dispersione delle misure è coerente
+  con il tempo di reazione, non c’è una causa di dispersione ulteriore.
+
+Esercizio 2 — Retta T 2 –L e misura di g
+
+• a) 0,20 s; σT = σT10 /10 = 0,020 s; T = 1,798 s; σT2 = 0,072 s2
+• b) a = (4,04 ± 0,09) s2 /m; b = (0,04 ± 0,05) s2 ; 0,21
+• c) g = (9,8 ± 0,2) m/s2
+                                   | g − gnoto |
+  Confronto con g = 9,81 m/s2 :                  = 0,23, minore di 2; la differenza è 0,049 m/s2 . Il valore sperimentale è compatibile
+                                        σg
+  con quello noto.
+  Intercetta: b = (0,04 ± 0,05) s2 è compatibile con zero (lo scarto da zero è 0,79 volte l’incertezza), quindi i dati non mostrano
+  un errore sistematico sulla lunghezza. Un’intercetta significativa corrisponderebbe a una lunghezza misurata in difetto di
+  δ = b g/(4π 2 ), qui 0,90 cm non significativo. Possibili cause di errore sistematico: lunghezza misurata dal nodo e non dal
+  centro della sfera; ampiezza non piccola, che allunga il periodo; ritardo costante nell’avviare o fermare il cronometro.
+  Miglioramenti: usare una fotocellula al posto del cronometro manuale, oppure cronometrare più oscillazioni; ripetere ogni
+  lunghezza più volte per stimare la semidispersione; misurare l’angolo iniziale per tenerlo piccolo.
+
+
+
+
+                                                             Pag. 6 di 6
 

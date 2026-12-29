@@ -489,4 +489,20 @@ $T_{10}\,(\si{s})$ & 9{,}15 & 12{,}96 & 15{,}72 & 17{,}98 & 20{,}24\\\bottomrule
 \end{enumerate}
 
 \end{boxarg}
+\clearpage
+\sez{Risultati attesi}\small
+\punto{Esercizio 1 — Misure ripetute del periodo}
+\begin{itemize}
+\item { \textbf{a)} $\ris{sT10}$ }
+\item { \textbf{b)} $\overline{T_{10}}=\dfrac{\sum_i T_{10,i}}{n}=\dfrac{\ris{somma_rip}}{\ris{n_rip}}=\ris{media_T10}$;\quad $\dfrac{T_{\max}-T_{\min}}{2}=\dfrac{\ris{max_rip}-\ris{min_rip}}{2}=\ris{semi_T10}$;\quad $T_{10}=\ris{T10_ris}$;\quad $T=\ris{T_ris}$ }
+\item { \textbf{c)} Con una sola oscillazione l'incertezza di $\ris{sT10}$ peserebbe circa $\ris{eps1}$ sul periodo; su dieci oscillazioni pesa circa $\ris{eps10}$. L'errore di reazione è lo stesso per un'oscillazione o per dieci, quindi si ripartisce su dieci periodi. \par La semidispersione $\ris{semi_T10}$ è circa uguale all'incertezza dichiarata $\ris{sT10}$ (rapporto $\ris{rapp_semi}$): la dispersione delle misure è coerente con il tempo di reazione, non c'è una causa di dispersione ulteriore. }
+\end{itemize}
+
+\punto{Esercizio 2 — Retta $T^2$–$L$ e misura di $g$}
+\begin{itemize}
+\item { \textbf{a)} $\ris{sT10}$;\quad $\sigma_T=\sigma_{T_{10}}/10=\ris{sT}$;\quad $T=\ris{T_08}$;\quad $\sigma_{T^2}=\ris{sT2_08}$ }
+\item { \textbf{b)} $a=\ris{a}$;\quad $b=\ris{b}$;\quad $\ris{chi2_rid}$ }
+\item { \textbf{c)} $g=\ris{g}$ \par Confronto con $g=\ris{g_noto}$: $\dfrac{\lvert g-g_{\text{noto}}\rvert}{\sigma_g}=\ris{z}$, minore di $2$; la differenza è $\ris{diff_g}$. Il valore sperimentale è compatibile con quello noto. \par Intercetta: $b=\ris{b}$ è compatibile con zero (lo scarto da zero è $\ris{z_b}$ volte l'incertezza), quindi i dati non mostrano un errore sistematico sulla lunghezza. Un'intercetta significativa corrisponderebbe a una lunghezza misurata in difetto di $\delta=b\,g/(4\pi^2)$, qui $\ris{delta_L}$ non significativo. Possibili cause di errore sistematico: lunghezza misurata dal nodo e non dal centro della sfera; ampiezza non piccola, che allunga il periodo; ritardo costante nell'avviare o fermare il cronometro. \par Miglioramenti: usare una fotocellula al posto del cronometro manuale, oppure cronometrare più oscillazioni; ripetere ogni lunghezza più volte per stimare la semidispersione; misurare l'angolo iniziale per tenerlo piccolo. }
+\end{itemize}
+
 \end{document}

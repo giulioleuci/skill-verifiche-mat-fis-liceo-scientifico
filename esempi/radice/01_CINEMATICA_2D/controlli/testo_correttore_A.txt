@@ -59,7 +59,7 @@ Totale           355     370        145    130     1000                      Tot
 
 
 
-                                                          Pag. 1 di 7
+                                                          Pag. 1 di 8
 C ORRETTORE
 
 
@@ -126,7 +126,7 @@ Punto b
 
 
 
-                                                                 Pag. 2 di 7
+                                                                 Pag. 2 di 8
 C ORRETTORE
 
 
@@ -183,7 +183,7 @@ Punto d
 
 
 
-                                                                 Pag. 3 di 7
+                                                                 Pag. 3 di 8
 C ORRETTORE
 
 
@@ -246,7 +246,7 @@ Punto c
 
 
 
-                                                                Pag. 4 di 7
+                                                                Pag. 4 di 8
 C ORRETTORE
 
 
@@ -267,7 +267,7 @@ Punto c
 
 
 
-                                                               Pag. 5 di 7
+                                                               Pag. 5 di 8
 C ORRETTORE
 
 
@@ -329,7 +329,7 @@ Punto b
 
 
 
-                                                                Pag. 6 di 7
+                                                                Pag. 6 di 8
 C ORRETTORE
 
 
@@ -349,5 +349,51 @@ Punto b
 
 
 
-                                                                 Pag. 7 di 7
+                                                                 Pag. 7 di 8
+C ORRETTORE
+
+
+
+Risultati attesi
+
+Esercizio 1 — Lancio dal terrazzo
+
+• a) x = 26,8 m;     v0x = v0 cos α = 11,5 m/s;   v0y = v0 sen α = 8,03 m/s
+          v0y                                 v20y
+• b) ts =      = 0,819 s; ymax = y(ts ) = h +      = 11,3 m
+            g                                 2g
+• c) tv = 2,34 s; x (tv ) = v0x tv = 26,8 m
+                                                                   q                               |vy |
+• d) v x = v0x = 11,5 m/s;    vy = v0y − g tv = −14,9 m/s;    v=       v2x + v2y = 18,8 m/s;   tg β =    = 1,30; β = 52,4◦
+                                                                                                    vx
+  Lungo x non agisce alcuna accelerazione: v x resta uguale al valore iniziale. Il modulo supera v0 perché la pallina è scesa di h
+  e la componente verticale è aumentata.
+
+Esercizio 2 — Giostra
+
+• a) f = 0,167 Hz;     ω = 1,05 rad/s;   v = ω R = 5,24 m/s
+                  v2
+• b) ac = ω 2 R =    = 5,48 m/s2
+                  R
+• c) φ = ω t = 60◦ ; v x = −v sen φ = −4,53 m/s;           vy = v cos φ = 2,62 m/s;       a x = − ac cos φ = −2,74 m/s2 ;   ay =
+  − ac sen φq= −4,75 m/s2        q
+  Moduli: v2x + v2y = 5,24 m/s e a2x + a2y = 5,48 m/s2 , uguali a v e ac . Con v x < 0 e vy > 0 la velocità punta in alto a
+  sinistra; con a x < 0 e ay < 0 l’accelerazione punta in basso a sinistra, verso il centro.
+
+Esercizio 3 — Nuotatore nel canale
+              u                             p                             60 m
+• a) sen θ =     = 0,53; θ = 32,2◦ ; vy = v2n − u2 = 1,27 m/s; t =              = 47,3 s
+             vn                                                             vy
+  La condizione sen θ ≤ 1 richiede u ≤ vn : qui la corrente è più lenta del nuotatore e l’approdo di fronte è possibile; se fosse
+  u > vn nessun orientamento annullerebbe la deriva.
+           60 m
+• b) t⊥ =        = 40 s; ∆x = u t⊥ = 32 m
+            vn
+  Confronto: la traversata perpendicolare dura 40 s, circa 7,29 s in meno di 47,3 s, perché tutta la velocità di nuoto serve ad
+  attraversare. Per approdare di fronte una parte serve a contrastare la corrente.
+
+
+
+
+                                                           Pag. 8 di 8
 

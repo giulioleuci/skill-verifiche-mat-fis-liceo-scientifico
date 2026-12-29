@@ -587,4 +587,27 @@ Un nuotatore attraversa un canale largo $\um{60}{m}$, dove l'acqua scorre parall
 
 \criteri{\item{Errore trascinato da E25. Il confronto è valutato sui valori che lo studente ha ottenuto.}}
 \end{boxarg}
+\clearpage
+\sez{Risultati attesi}\small
+\punto{Esercizio 1 — Lancio dal terrazzo}
+\begin{itemize}
+\item { \textbf{a)} $x=\ris{es1.gittata}$;\quad $v_{0x}=v_0\cos\alpha=\ris{es1.v0x}$;\quad $v_{0y}=v_0\sen\alpha=\ris{es1.v0y}$ }
+\item { \textbf{b)} $t_s=\dfrac{v_{0y}}{g}=\ris{es1.t_sal}$;\quad $y_{\max}=y(t_s)=h+\dfrac{v_{0y}^2}{2g}=\ris{es1.hmax}$ }
+\item { \textbf{c)} $t_v=\ris{es1.t_volo}$;\quad $x(t_v)=v_{0x}\,t_v=\ris{es1.gittata}$ }
+\item { \textbf{d)} $v_x=v_{0x}=\ris{es1.v0x}$;\quad $v_y=v_{0y}-g\,t_v=-\ris{es1.vy_imp}$;\quad $v=\sqrt{v_x^2+v_y^2}=\ris{es1.v_imp}$;\quad $\tg\beta=\dfrac{\lvert v_y\rvert}{v_x}=\ris{es1.tan_imp}$;\quad $\beta=\ris{es1.ang_imp}$ \par Lungo $x$ non agisce alcuna accelerazione: $v_x$ resta uguale al valore iniziale. Il modulo supera $v_0$ perché la pallina è scesa di $h$ e la componente verticale è aumentata. }
+\end{itemize}
+
+\punto{Esercizio 2 — Giostra}
+\begin{itemize}
+\item { \textbf{a)} $f=\ris{es2.f}$;\quad $\omega=\ris{es2.omega}$;\quad $v=\omega\,R=\ris{es2.v}$ }
+\item { \textbf{b)} $a_{\text{c}}=\omega^2R=\dfrac{v^2}{R}=\ris{es2.ac}$ }
+\item { \textbf{c)} $\varphi=\omega\,t=\ris{es2.fase}$;\quad $v_x=-v\sen\varphi=\ris{es2.vx}$;\quad $v_y=v\cos\varphi=\ris{es2.vy}$;\quad $a_x=-a_{\text{c}}\cos\varphi=\ris{es2.ax}$;\quad $a_y=-a_{\text{c}}\sen\varphi=\ris{es2.ay}$ \par Moduli: $\sqrt{v_x^2+v_y^2}=\ris{es2.v_ver}$ e $\sqrt{a_x^2+a_y^2}=\ris{es2.a_ver}$, uguali a $v$ e $a_{\text{c}}$. Con $v_x<0$ e $v_y>0$ la velocità punta in alto a sinistra; con $a_x<0$ e $a_y<0$ l'accelerazione punta in basso a sinistra, verso il centro. }
+\end{itemize}
+
+\punto{Esercizio 3 — Nuotatore nel canale}
+\begin{itemize}
+\item { \textbf{a)} $\sen\theta=\dfrac{u}{v_{\text{n}}}=\ris{es3.sin}$;\quad $\theta=\ris{es3.theta}$;\quad $v_y=\sqrt{v_{\text{n}}^2-u^2}=\ris{es3.v_trasv}$;\quad $t=\dfrac{\um{60}{m}}{v_y}=\ris{es3.t_att}$ \par La condizione $\sen\theta\le1$ richiede $u\le v_{\text{n}}$: qui la corrente è più lenta del nuotatore e l'approdo di fronte è possibile; se fosse $u>v_{\text{n}}$ nessun orientamento annullerebbe la deriva. }
+\item { \textbf{b)} $t_\perp=\dfrac{\um{60}{m}}{v_{\text{n}}}=\ris{es3.t_perp}$;\quad $\Delta x=u\,t_\perp=\ris{es3.deriva}$ \par Confronto: la traversata perpendicolare dura $\ris{es3.t_perp}$, circa $\ris{es3.dt}$ in meno di $\ris{es3.t_att}$, perché tutta la velocità di nuoto serve ad attraversare. Per approdare di fronte una parte serve a contrastare la corrente. }
+\end{itemize}
+
 \end{document}

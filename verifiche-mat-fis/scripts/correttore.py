@@ -121,6 +121,8 @@ def struttura(soluzione, righe, anno=None):
     for numero, esercizio in esercizi.items():
         if not esercizio["testo"].strip() or not esercizio["punti"]:
             raise ValueError(f"Esercizio {numero}: testo e punti obbligatori.")
+        if set(esercizio.get("risposte", {})) - set(esercizio["punti"]):
+            raise ValueError(f"Esercizio {numero}: `risposte` ha punti assenti da `punti`.")
         propri = []
         for punto, lista in esercizio["punti"].items():
             propri += passaggi_punto(numero, punto, lista, righe, per_id, visti)
@@ -226,6 +228,37 @@ def completa_testi(soluzione, cartella, versione):
         soluzione["esercizi"][n]["testo"] = testi[n] if n in testi else ""
 
 
+def attesi(lista):
+    """Formule finali di un punto, ricavate dai passaggi: quelle con `\\ris`, più la forma letterale che precede una sostituzione."""
+    out, riserva = [], []
+    for p, dopo in zip(lista, [*lista[1:], {}]):
+        if p["tipo"] in ("argomentazione", "controllo"):
+            continue
+        formule = calc_risultati.FORMULA.findall(p["testo"])
+        letterale = formule[-1:] if dopo.get("tipo") == "sostituzione" else []
+        out += [f for f in formule if "\\ris{" in f or f in letterale]
+        if p["tipo"] in ("sviluppo", "calcolo_numerico", "lettura"):
+            riserva = formule[-1:] or riserva
+    return list(dict.fromkeys(out)) or riserva
+
+
+def pagina_risultati(esercizi):
+    """Ultima pagina del correttore: per ogni punto i risultati attesi e la risposta (REGOLA-COR-08)."""
+    yield "\\clearpage\n\\sez{Risultati attesi}\\small"
+    for numero, esercizio in esercizi.items():
+        voci = []
+        for punto, lista in esercizio["punti"].items():
+            risposta = esercizio.get("risposte", {}).get(punto)
+            parti = [";\\quad ".join(attesi(lista)),
+                     *([risposta] if risposta else [p["testo"] for p in lista if p["tipo"] == "argomentazione"])]
+            testo = " \\par ".join(x for x in parti if x)
+            if testo:
+                voci.append(testo if punto == "intero" else f"\\textbf{{{tex(punto)})}} {testo}")
+        if voci:
+            yield macro("punto", f"Esercizio {tex(numero)} — {esercizio['titolo']}")
+            yield elenco(voci, "itemize")
+
+
 def corpo_docente(soluzione, righe, passaggi, indicatori, livelli):
     griglia = soluzione.get("griglia")
     if set(indicatori) & {"DOC", "ANL", "RAP"}:  # laboratorio (REGOLA-LAB-01): cinque voci, legenda dedicata
@@ -286,6 +319,7 @@ def corpo_docente(soluzione, righe, passaggi, indicatori, livelli):
             if criteri:
                 yield macro("criteri", "\n".join(macro("item", c) for c in criteri))
             yield rf"\end{{{box}}}"
+    yield from pagina_risultati(soluzione["esercizi"])
 
 
 def corpo_studenti(esercizi):
