@@ -47,6 +47,13 @@ with tempfile.TemporaryDirectory() as t:
     (c / "registri/evidenze_A.json").write_text(json.dumps(rows))
     registro_evidenze.write(c / "registri/evidenze_A.json", c / "registri/registro_A.ods", "medio")
     ods = c / "registri/registro_A.ods"
+    # bordo chiaro solo sull'ultima riga di ogni esercizio, celle unite comprese
+    due = registro_evidenze._foglio(["ID evidenza", "Esercizio", "Max", "% esercizio", "% verifica", "Descrizione evidenza", None, None, None],
+                                    [["E01", 1, 1, 1, 1, "d"], ["E02", 1, 1, 1, 1, "d"], ["E03", 2, 1, 1, 1, "d"], ["E04", "Intero elaborato", 1, 1, 1, "d"]])
+    assert due.separatori == {3, 4, 5}, due.separatori
+    tabelle.Libro([due]).salva(t / "s.ods")
+    from zipfile import ZipFile
+    assert b"#5A5A5A" in ZipFile(t / "s.ods").read("content.xml")
     layout = tabelle.apri(ods).attivo
     registro_evidenze._save(registro_evidenze.validate(rows, nomi=cartelle.nomi_file(ods)), c / "registri/registro_B.ods")
     # vecchio registro senza celle unite: non si scrive più, si legge ancora

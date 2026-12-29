@@ -25,7 +25,7 @@ MIME_ODS = "application/vnd.oasis.opendocument.spreadsheet"
 
 class Foglio:
     def __init__(self, titolo, righe=None, *, larghezze=None, altezze=None, unite=None, blocca=None,
-                 stile=None, centrate=(), mono=(), percentuali=(), formule=()):
+                 stile=None, centrate=(), mono=(), percentuali=(), formule=(), separatori=()):
         self.titolo = titolo
         self.righe = [list(r) for r in (righe or [])]
         self.larghezze = larghezze or {}  # colonna 1-based -> larghezza in caratteri
@@ -33,6 +33,7 @@ class Foglio:
         self.unite = set(unite or ())  # intervalli "D1:G1"
         self.blocca = blocca  # (righe, colonne) bloccate
         self.stile = stile
+        self.separatori = set(separatori)  # righe 1-based con bordo inferiore chiaro (stile scuro)
         self.centrate, self.mono, self.percentuali = set(centrate), set(mono), set(percentuali)  # colonne 1-based
         self.formule = set(formule)  # (riga, colonna) con formula: solo in lettura
 
@@ -100,13 +101,13 @@ class _Stili:
     def __init__(self, doc):
         self.doc, self.cache, self.n = doc, {}, 0
 
-    def cella(self, f, intestazione, colonna):
+    def cella(self, f, intestazione, colonna, separatore=False):
         scuro = f.stile == "scuro"
         chiave = (f.stile, intestazione and f.stile is not None, colonna in f.centrate, colonna in f.mono,
-                  colonna in f.percentuali)
+                  colonna in f.percentuali, separatore and scuro)
         if chiave in self.cache:
             return self.cache[chiave]
-        _, testata, centro, mono, pct = chiave
+        _, testata, centro, mono, pct, sep = chiave
         self.n += 1
         nome = f"ce{self.n}"
         fmt = None
@@ -122,7 +123,7 @@ class _Stili:
             cp["backgroundcolor"] = "#1C1C1C"
             if scuro:
                 cp["border"] = "none"
-                cp["borderbottom"] = "0.2pt solid #222222"
+                cp["borderbottom"] = "0.75pt solid #5A5A5A" if sep else "0.2pt solid #222222"
         s.addElement(TableCellProperties(**cp))
         tp = {"fontsize": "8pt" if scuro else "10pt"}
         if scuro:
@@ -215,14 +216,14 @@ def _scrivi(libro, path):
             tr = TableRow(**kw)
             j = 1
             while j <= len(riga):
-                st = stili.cella(f, i == 1, j)
+                st = stili.cella(f, i == 1, j, i in f.separatori)
                 u = next(((r1, c1, r2, c2) for r1, c1, r2, c2 in unite if (r1, c1) == (i, j)), None)
                 if u:
                     c = _cella(riga[j - 1], st)
                     c.setAttribute("numbercolumnsspanned", str(u[3] - u[1] + 1))
                     tr.addElement(c)
-                    for _ in range(u[3] - u[1]):
-                        tr.addElement(CoveredTableCell())
+                    for k_c in range(j + 1, u[3] + 1):  # stile anche sulle coperte: il bordo resta continuo
+                        tr.addElement(CoveredTableCell(stylename=stili.cella(f, i == 1, k_c, i in f.separatori)))
                     j = u[3] + 1
                     continue
                 tr.addElement(_cella(riga[j - 1], st))

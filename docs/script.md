@@ -78,7 +78,7 @@ Gli script non fanno mai domande interattive: le domande le pone l'agente, tutte
 
 ### `registro_evidenze.py`
 
-Generazione, formattazione scura (`#1C1C1C`), validazione e aggiornamento del registro delle evidenze.
+Generazione, formattazione scura (`#1C1C1C`, bordo chiaro sotto l'ultima riga di ogni esercizio), validazione e aggiornamento del registro delle evidenze.
 
 | Sottocomando | Effetto |
 |---|---|

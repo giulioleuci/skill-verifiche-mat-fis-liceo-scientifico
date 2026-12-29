@@ -108,12 +108,15 @@ def _foglio(header, righe):
     """Foglio ODS del registro: tema scuro, descrizione unita su 4 celle, percentuali dopo Max."""
     larghezze = [12, 15, 15, 15, 15, 12, 12, 16, 8, 18, 8, 8, 20, 20, 8, 8, 18]
     max_col, desc_col = header.index("Max") + 1, header.index("Descrizione evidenza") + 1
+    es = header.index("Esercizio")
+    separatori = {n for n, (riga, dopo) in enumerate(zip(righe, [*righe[1:], None]), 2)
+                  if dopo is None or str(dopo[es]) != str(riga[es])}  # ultima riga di ogni esercizio
     centrate = {"ID evidenza", "Esercizio", "Indicatore", "Max", "Livello", "Minimo", *PCT_COLS}
     f = tabelle.Foglio("Registro", [header, *righe], stile="scuro", blocca=(1, 0),
                        larghezze=dict(enumerate(larghezze, 1)),
                        centrate={i for i, h in enumerate(header, 1) if h in centrate},
                        mono={max_col}, percentuali={header.index(c) + 1 for c in PCT_COLS},
-                       altezze={1: 28})
+                       altezze={1: 28}, separatori=separatori)
     f.unite = {f"{tabelle.colonna(desc_col)}{n}:{tabelle.colonna(desc_col + 3)}{n}" for n in range(1, len(righe) + 2)}
     larghezza = sum(larghezze[desc_col - 1: desc_col + 2])
     for n, riga in enumerate(righe, 2):
