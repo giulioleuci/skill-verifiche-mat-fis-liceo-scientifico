@@ -7,16 +7,16 @@ Questo repository sviluppa e distribuisce la skill educativa **`verifiche-mat-fi
 - Versioni parallele (A/B) e versioni per assenti;
 - Prove di recupero mirate con griglia di recupero (NR/PR/R);
 - Prove adattate per studenti con BES/DSA e tempi ridotti (stessa difficoltà concettuale, supporti concordati);
-- Correttori per docenti con evidenze, punteggi su scala 1000 e indicatori ANA/SVI/ARG/COM;
+- Correttori per docenti con evidenze, punteggi per impegno e indicatori ANA/SVI/ARG/COM;
 - Quiz a scelta multipla randomizzati con fogli di risposta e correttore statistico (fogli ODS).
 
 ## Generalità e Obiettivo
 
-`verifiche-mat-fis` è una skill per assistenti IA (Claude, Codex, OpenCode e compatibili). **Obiettivo**: ridurre il tempo di preparazione e correzione delle verifiche di matematica, fisica e laboratorio (classi 1ª–5ª) mantenendo il controllo didattico al docente. Prove coerenti con programma, livello della classe e difficoltà attese; correttori con evidenze osservabili e punteggi su 1000; calcoli verificati da script e non scritti dal modello; feedback agli studenti e statistiche oggettive per la classe; rispetto del DM MIM 215/2026.
+`verifiche-mat-fis` è una skill per assistenti IA (Claude, Codex, OpenCode e compatibili). **Obiettivo**: ridurre il tempo di preparazione e correzione delle verifiche di matematica, fisica e laboratorio (classi 1ª–5ª) mantenendo il controllo didattico al docente. Prove coerenti con programma, livello della classe e difficoltà attese; correttori con evidenze osservabili e punteggi per impegno; calcoli verificati da script e non scritti dal modello; feedback agli studenti e statistiche oggettive per la classe; rispetto del DM MIM 215/2026.
 
 **Come lavora.** L'agente riceve un comando (`nuova-verifica`, `versioni`, `recupero`, `rivedi-prova`, `preferenze`, `prepara-registro` (alias `correttore`), `genera-correttore` (alias `rigenera-correttore`), `stato`, `confronta`, `copertura`, `verifica-calcoli`, `risultati-correttore`, `cartelle`, `compila`, `quiz-domande`, `banca-domande`, `quiz`, `correggi-quiz`, `correggi`, `importa-punteggi`, `statistiche`, `chiudi-prova`, `report-classe`, `analisi-registro`, `recupero-personalizzato`, `aiuto`), apre solo le sezioni di `SKILL.md` e `references/` della fase corrente, raccoglie in un turno i dati mancanti, mostra scaletta o registro da approvare e solo dopo l'approvazione esplicita genera i file in una cartella numerata `NN_NOME` fuori dalla skill. Gli script Python in `scripts/` sono deterministici (registro, correttore, compilazione, quiz, statistiche, calcoli) e non valutano elaborati.
 
-**Vincoli che non si aggirano.** Approvazione prima del TeX (scaletta → prova, registro → correttore); da 1 a 50 evidenze con somma 1000; livello della classe sempre chiesto; calcoli convalidati con Python; prove studenti anonime e monocromatiche; nessun punteggio né voto dall'agente; nessun dato personale degli studenti nel contesto.
+**Vincoli che non si aggirano.** Approvazione prima del TeX (scaletta → prova, registro → correttore); da 1 a 50 evidenze con punteggi multipli di 10 (raramente di 5) e totale libero; livello della classe sempre chiesto; calcoli convalidati con Python; prove studenti anonime e monocromatiche; nessun punteggio né voto dall'agente; nessun dato personale degli studenti nel contesto.
 
 **Documentazione di dettaglio.** [README.md](README.md) (panoramica e comandi) e `docs/`: [architettura](docs/architettura.md), [comandi](docs/comandi.md), [flussi](docs/flussi.md), [script](docs/script.md), [valutazione](docs/valutazione.md), [privacy](docs/privacy.md), [sviluppo](docs/sviluppo.md).
 
@@ -35,7 +35,8 @@ Distingui versioni parallele e nuove versioni per assenti. Una cartella `NN_NOME
   - `SKILL.md`: punto di ingresso della skill: blocco «Risposte» (forma dei messaggi al docente, ispirata a `caveman` e `i-have-adhd`), vincoli operativi, flussi, tabella comandi e link diretto a ogni riferimento (un solo livello).
   - `references/`: guide operative e criteri disciplinari:
     - `criteri_disciplinari.md`: criteri comuni, confini degli indicatori, progressione e notazioni; `criteri_livelli.md`: livelli cognitivi (1/2/3), pesi per anno e difficoltà del calcolo 0–4; `criteri_fisica.md`: riferimenti di fisica e laboratorio.
-    - `griglia_valutazione.md`: indicatori ANA/SVI/ARG/COM con fasce di livello e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista (ANA/IND/SVI/ARG, ANA/SVI/DAT/ARG) su 1000.
+    - `griglia_valutazione.md`: indicatori ANA/SVI/ARG/COM con fasce di livello e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista (ANA/IND/SVI/ARG, ANA/SVI/DAT/ARG) come quote del totale.
+    - `punteggi_esempi.md`: esempi di punteggio per evidenza, per materia e anno (ancore, non un listino).
     - `generatore.md`: flusso di generazione prove, scaletta, versioni e recuperi; `adattate.md`: prove adattate; `rette_parametriche.md`: verifica parametrica sulle rette.
     - `cartelle.md`: schema unico dei percorsi (non-quiz e quiz) di ogni cartella numerata `NN_NOME`, tabelle comando → cartella e privacy; `statistiche.md`: statistiche, importazione, storico, report; `quiz_domande.md`: intervista per `domande.ods` e banca.
     - `registro_evidenze.md` per evidenze, pesi e livelli, `registro_descrittori.md` per livelli osservabili, errori trascinati e calibrazione, `registro_intervista.md` per costruire il registro in chat con il docente (modalità `intervista`, con `intervista_giri.md` per il metodo dei giri e `intervista_dialogo.md` per lo stile, ispirati a `grilling` di Pocock e a `brainstorming` di superpowers), `registro_ods.md` per il registro ODS e i controlli, `soluzione.md` per i passaggi strutturati, `correttore.md` per composizione e consegna.
@@ -131,7 +132,7 @@ Distingui versioni parallele e nuove versioni per assenti. Una cartella `NN_NOME
 - **Python**: conformità a PEP 8, rientri a 4 spazi, nomi in `snake_case`, commenti essenziali. Dipendenze minime: privilegiare la libreria standard e `odfpy` (ODS).
 - **LaTeX**: seguire il layout definito nei template in `assets/`. Prove studenti rigorosamente anonime (nessuna indicazione di versione o soluzioni), monocromatiche; evidenze colorate e barre punteggio riservate esclusivamente al correttore docente.
 - **Evidenze e punteggi**:
-  - Tra 1 e 50 evidenze positive con somma totale esattamente uguale a 1000.
+  - Tra 1 e 50 evidenze positive; punteggi secondo l'impegno (multipli di 10, raramente di 5), totale libero; quote, tetti e voto proporzionali al totale effettivo.
   - Livelli: scaletta con `1/2/3` (esercizi e punti); evidenze `1, 1A, 2, 2A, 3, 3A`. L1 20–25%, L3 10–20%; ogni A almeno 30% del proprio livello; per esercizio una A per livello presente e una non A per i livelli 2 e 3.
 - **Calcoli quantitativi**: ogni passaggio numerico o algebrico deve essere convalidato tramite script Python autonomo prima di essere integrato in tracce o correttori.
 

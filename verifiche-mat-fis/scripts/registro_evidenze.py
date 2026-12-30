@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Registro da 1 a 50 evidenze, totale Max 1000; JSON: lista di oggetti COLS.
+"""Registro da 1 a 50 evidenze, totale libero (REGOLA-EVI-01); JSON: lista di oggetti COLS.
 
 Sigla argomento: sigle locali confermate o delle schede (references/schede), con il nome della scheda in
 Nome completo argomento. ID evidenza: stringa non vuota senza spazi esterni. ID evidenza
@@ -16,9 +16,9 @@ L1 20-25%, L3 10-20%, ogni A >= 30% del proprio livello; per esercizio (esclusa
 "Intero elaborato"): per ogni livello presente una A, e una non A per i livelli 2 e 3.
 
 Griglie d'esame (solo su richiesta del docente), --griglia matematica|fisica|mista|laboratorio:
-indicatori e massimi per indicatore fissi, uguali in proporzione al quadro
-ministeriale (5/6/5/4 su 20, qui x50). Senza --griglia: IND => matematica,
-DAT => fisica/mista, DOC/ANL/RAP => laboratorio (200/300/200/200/100), altrimenti ordinaria (ANA/SVI/ARG/COM, massimi liberi).
+quota di ogni indicatore sul totale come nel quadro
+ministeriale (5/6/5/4 su 20), tolleranza 2,5 punti percentuali. Senza --griglia: IND => matematica,
+DAT => fisica/mista, DOC/ANL/RAP => laboratorio (20/30/20/20/10%), altrimenti ordinaria (ANA/SVI/ARG/COM, quote libere).
 
 write crea senza sovrascrivere; update conserva note per ID e blocca eliminazioni
 di ID annotati o note in conflitto: archiviare e gestire esplicitamente le note
@@ -64,15 +64,16 @@ LIVELLI = ("1", "1A", "2", "2A", "3", "3A")
 # Percentuali bersaglio L1-L2-L3 per livello classe. Intervalli duri: L1 20-25%, L3 10-20%.
 BERSAGLIO = {k: tuple(v) for k, v in regole.valori()["bersaglio"].items()}  # references/regole.md
 
-# Indicatori ammessi e massimo totale per indicatore (None = libero). Mista = fisica.
+# Indicatori ammessi e quota % sul totale (None = libero). Mista = fisica.
 GRIGLIE = {
     "ordinaria": dict.fromkeys(("ANA", "SVI", "ARG", "COM")),
-    "matematica": {"ANA": 250, "IND": 300, "SVI": 250, "ARG": 200},
-    "fisica": {"ANA": 250, "SVI": 300, "DAT": 250, "ARG": 200},
+    "matematica": {"ANA": 25, "IND": 30, "SVI": 25, "ARG": 20},
+    "fisica": {"ANA": 25, "SVI": 30, "DAT": 25, "ARG": 20},
 }
 GRIGLIE["mista"] = GRIGLIE["fisica"]
-# Laboratorio di fisica (REGOLA-LAB-01): cinque voci, massimi di default modificabili dal docente nel brief
-GRIGLIE["laboratorio"] = {"DOC": 200, "ANL": 300, "RAP": 200, "ARG": 200, "COM": 100}
+# Laboratorio di fisica (REGOLA-LAB-01): cinque voci, quote di default
+GRIGLIE["laboratorio"] = {"DOC": 20, "ANL": 30, "RAP": 20, "ARG": 20, "COM": 10}
+TOLLERANZA = 2.5  # punti percentuali: con numeri tondi e totale libero la quota esatta è spesso irraggiungibile
 
 
 def _griglia(rows, griglia):
@@ -201,12 +202,11 @@ def validate(rows, row_numbers=None, livelli=True, griglia=None, nomi=None):
         topics[tid], names[name] = name, tid
         result.append({**row, "Note utente": row.get("Note utente", ""), "Livello": row.get("Livello"), "Minimo": row.get("Minimo", "no"),
                        PREREQUISITO: pre})
-    if sum(row["Max"] for row in result) != 1000:
-        _error(1, "Max", "la somma deve essere 1000")
-    for ind, massimo in ammessi.items():
+    totale = sum(row["Max"] for row in result)
+    for ind, quota in ammessi.items():
         punti = sum(row["Max"] for row in result if row["Indicatore"] == ind)
-        if massimo is not None and punti != massimo:
-            _error(1, "Max", f"griglia d'esame: {ind} deve sommare {massimo} (ora {punti})")
+        if quota is not None and abs(punti * 100 - quota * totale) > TOLLERANZA * totale:
+            _error(1, "Max", f"griglia d'esame: {ind} vale {punti} su {totale} ({100 * punti / totale:.1f}%, atteso {quota}% ± 2,5)")
     return result
 
 
@@ -266,10 +266,11 @@ def _save(rows, dst, previous=None, griglia=None):
         exercise_totals[ex] = exercise_totals.get(ex, 0) + row["Max"]
 
     header = _intestazione(FOGLIO, True, 4)
+    totale = sum(exercise_totals.values())
     righe = []
     for row in rows:
         calcolate = {"% esercizio": round(row["Max"] / exercise_totals[str(row["Esercizio"])] * 100),
-                     "% verifica": round(row["Max"] / 1000 * 100)}
+                     "% verifica": round(row["Max"] / totale * 100)}
         righe.append([calcolate[h] if h in calcolate else row[h] if h else None for h in header])
     libro = tabelle.Libro([_foglio(header, righe)])
     fd, temporary = tempfile.mkstemp(prefix=f".{dst.name}.", suffix=".ods", dir=dst.parent)
@@ -294,16 +295,18 @@ def livelli_problemi(rows, classe):
     punti = lambda *ls: sum(row["Max"] for row in rows if row["Livello"] in ls)
     tot = {n: punti(n, n + "A") for n in "123"}
     acc = {n: punti(n + "A") for n in "123"}
+    totale = sum(row["Max"] for row in rows)
+    pct = {n: 100 * tot[n] / totale for n in "123"}
     riepilogo = [f"classe {classe}: " + ", ".join(
-        f"L{n}={tot[n] / 10:g}% (bersaglio {t}%)" + (" AVVISO scostamento > 2,5 punti" if abs(tot[n] / 10 - t) > 2.5 else "")
+        f"L{n}={round(pct[n], 1):g}% (bersaglio {t}%)" + (" AVVISO scostamento > 2,5 punti" if abs(pct[n] - t) > 2.5 else "")
         for n, t in zip("123", BERSAGLIO[classe])),
         "accesso: " + ", ".join(f"{n}A={acc[n] / tot[n] * 100 if tot[n] else 0:.0f}% di L{n}" for n in "123")]
     p = regole.problema
     avvisi = []
-    if not 200 <= tot["1"] <= 250:
-        avvisi.append(p("REGOLA-LIV-01", "avviso", "registro", f"L1 deve valere 20-25% del totale (ora {tot['1'] / 10:g}%)", "Non cambiare il livello di evidenze già scritte: aggiungi o riscrivi l'evidenza di L1."))
-    if not 100 <= tot["3"] <= 200:
-        avvisi.append(p("REGOLA-LIV-01", "avviso", "registro", f"L3 deve valere 10-20% del totale (ora {tot['3'] / 10:g}%)", "Non cambiare il livello di evidenze già scritte: aggiungi o riscrivi l'evidenza di L3."))
+    if not 20 * totale <= tot["1"] * 100 <= 25 * totale:
+        avvisi.append(p("REGOLA-LIV-01", "avviso", "registro", f"L1 deve valere 20-25% del totale (ora {round(pct['1'], 1):g}%)", "Non cambiare il livello di evidenze già scritte: aggiungi o riscrivi l'evidenza di L1."))
+    if not 10 * totale <= tot["3"] * 100 <= 20 * totale:
+        avvisi.append(p("REGOLA-LIV-01", "avviso", "registro", f"L3 deve valere 10-20% del totale (ora {round(pct['3'], 1):g}%)", "Non cambiare il livello di evidenze già scritte: aggiungi o riscrivi l'evidenza di L3."))
     for n in "123":
         if tot[n] and acc[n] * 10 < tot[n] * 3:
             avvisi.append(p("REGOLA-LIV-02", "avviso", f"livello {n}", f"le evidenze di accesso {n}A devono valere almeno il 30% di L{n} (ora {acc[n] / tot[n] * 100:.0f}%)", "Non promuovere evidenze già scritte: aggiungi o riscrivi l'evidenza di accesso."))
@@ -424,13 +427,15 @@ def update(src, dst, classe, griglia=None, note=None):
 
 def check(path, classe, griglia=None):
     rows = read(path, griglia)
-    print(f"evidenze={len(rows)} (1-50) somma Max=1000 (1000)")
+    totale = sum(r["Max"] for r in rows)
+    print(f"evidenze={len(rows)} (1-50) totale Max={totale}")
     for field in ("Esercizio", "Indicatore", "Sigla argomento"):
         totals = Counter()
         for row in rows:
             totals[str(row[field])] += row["Max"]
         print(f"{field}: " + ", ".join(f"{key}={value}" for key, value in totals.items()))
-    print(f"Minimo: sì={sum(r['Max'] for r in rows if r['Minimo'] == 'sì')} (REGOLA-MIN-01: almeno {regole.valori()['minimi_min']})")
+    minimi = sum(r["Max"] for r in rows if r["Minimo"] == "sì")
+    print(f"Minimo: sì={minimi} ({round(100 * minimi / totale, 1):g}%; REGOLA-MIN-01: almeno {regole.valori()['minimi_min_pct']}%)")
     verifica_regole(path, rows, classe)
     return rows
 

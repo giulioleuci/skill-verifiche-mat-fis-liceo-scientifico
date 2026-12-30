@@ -13,37 +13,37 @@ Registro delle evidenze
 Esercizio 1 eq_diff
 ID    Evidenza                                                                              Punto    Ind.   Max
 E01   Scrive l’equazione differenziale dalla legge delle maglie con la f.e.m. autoindotta   a        ANA     30
-E02   Deriva i (t) e verifica che soddisfa l’equazione differenziale                        a        SVI     25
+E02   Deriva i (t) e verifica che soddisfa l’equazione differenziale                        a        SVI     30
 E03   Verifica i (0) = 0 e calcola τ = L/R                                                  a        SVI     10
 
 Esercizio 1 studio_funzione
 ID    Evidenza                                                                              Punto    Ind.   Max
 E04   Scrive le condizioni sul segno di i′ e i′′ per monotonia e concavità                  b        ANA     10
 E05   Calcola il limite per t → +∞ e le derivate prima e seconda                            b        SVI     30
-E06   Rappresenta il grafico con asintoto e valore a t = τ                                  b        DAT     40
+E06   Rappresenta il grafico con asintoto e valore a t = τ                                  b        DAT     30
 E07   Interpreta il limite come corrente a regime ε/R                                       b        ARG     20
 
 Esercizio 1 autoinduzione_energia
 ID    Evidenza                                                                              Punto    Ind.   Max
-E08   Scrive le energie fornita e dissipata come integrali di potenza su [0, 2τ ]           c        ANA     25
-E09   Calcola l’energia fornita dal generatore                                              c        SVI     20
-E10   Calcola l’energia dissipata nel resistore                                             c        SVI     25
-E11   Confronta in tabella energia fornita, dissipata e immagazzinata                       c        DAT     20
-E12   Commenta il bilancio energetico con l’energia del campo magnetico                     c        ARG     25
+E08   Scrive le energie fornita e dissipata come integrali di potenza su [0, 2τ ]           c        ANA     30
+E09   Calcola l’energia fornita dal generatore                                              c        SVI     30
+E10   Calcola l’energia dissipata nel resistore                                             c        SVI     30
+E11   Confronta in tabella energia fornita, dissipata e immagazzinata                       c        DAT     10
+E12   Commenta il bilancio energetico con l’energia del campo magnetico                     c        ARG     30
 
 Esercizio 1 lab5_analisi_dati
 ID    Evidenza                                                                              Punto    Ind.   Max
-E13   Individua la linearizzazione ln(1 − i/I∞ ) = −t/τ                                     d        ANA     35
+E13   Individua la linearizzazione ln(1 − i/I∞ ) = −t/τ                                     d        ANA     30
 E14   Calcola i valori linearizzati e li riporta in tabella e in grafico                    d        DAT     30
-E15   Esegue la regressione lineare e ricava τ dalla pendenza                               d        SVI     25
+E15   Esegue la regressione lineare e ricava τ dalla pendenza                               d        SVI     30
 E16   Confronta L = τR con il valore nominale e giudica la compatibilità                    d        ARG     30
 
 Esercizio 2 volumi_solidi
 ID    Evidenza                                                                              Punto    Ind.   Max
-E17   Disegna la regione e il solido di rotazione con assi e scala                          intero   DAT     50
+E17   Disegna la regione e il solido di rotazione con assi e scala                          intero   DAT     60
                                 R2
-E18   Scrive il volume come π 0 f ( x )2 dx                                                 intero   ANA     45
-E19   Semplifica l’integrando e individua la primitiva arctan x                             intero   SVI     35
+E18   Scrive il volume come π 0 f ( x )2 dx                                                 intero   ANA     50
+E19   Semplifica l’integrando e individua la primitiva arctan x                             intero   SVI     30
 E20   Calcola l’integrale definito e il volume                                              intero   SVI     30
 E21   Confronta il volume con quello del cilindro circoscritto e commenta                   intero   ARG     40
 
@@ -51,10 +51,10 @@ Esercizio 3 induzione_elettromagnetica
 ID    Evidenza                                                                              Punto    Ind.   Max
 E22   Scrive la legge di Faraday-Neumann-Lenz per N spire                                   intero   ANA     40
 E23   Deriva il flusso e scrive la f.e.m. in funzione del tempo                             intero   SVI     40
-E24   Determina l’istante di annullamento e i punti stazionari della f.e.m.                 intero   SVI     30
+E24   Determina l’istante di annullamento e i punti stazionari della f.e.m.                 intero   SVI     40
 E25   Individua i candidati al massimo in modulo: estremo iniziale e punto stazionario      intero   ANA     30
-E26   Confronta i valori della f.e.m. nei candidati e indica il massimo in modulo           intero   DAT     40
-E27   Spiega con la legge di Lenz il verso della corrente indotta                           intero   ARG     20
+E26   Confronta i valori della f.e.m. nei candidati e indica il massimo in modulo           intero   DAT     30
+E27   Spiega con la legge di Lenz il verso della corrente indotta                           intero   ARG     30
 
 
 
@@ -66,28 +66,28 @@ E27   Spiega con la legge di Lenz il verso della corrente indotta               
 
 Esercizio 4 var_casuali_discrete
 ID    Evidenza                                                                                 Punto     Ind.   Max
-E28   Individua la distribuzione binomiale e i parametri n e p                                 intero    ANA     35
+E28   Individua la distribuzione binomiale e i parametri n e p                                 intero    ANA     30
 E29   Calcola la probabilità di almeno 7 registrazioni corrette                                intero    SVI     30
-E30   Calcola in tabella le probabilità per k = 0, . . . , 10                                  intero    DAT     25
-E31   Rappresenta la distribuzione con un istogramma                                           intero    DAT     45
-E32   Commenta valore atteso e deviazione standard rispetto all’evento                         intero    ARG     65
+E30   Calcola in tabella le probabilità per k = 0, . . . , 10                                  intero    DAT     40
+E31   Rappresenta la distribuzione con un istogramma                                           intero    DAT     50
+E32   Commenta valore atteso e deviazione standard rispetto all’evento                         intero    ARG     50
 
 
 Riepiloghi
 
                                                                          Argomento                      Max
-              ANA      SVI     DAT       ARG     Tot                     eq_diff                         65
-                                                                         studio_funzione                100
-Esercizio 1      100    135         90     75    400
-                                                                         autoinduzione_energia          115
-Esercizio 2       45     65         50     40    200
+              ANA      SVI     DAT       ARG     Tot                     eq_diff                         70
+                                                                         studio_funzione                 90
+Esercizio 1      100    160         70     80    410
+                                                                         autoinduzione_energia          130
+Esercizio 2       50     60         60     40    210
                                                                          lab5_analisi_dati              120
-Esercizio 3       70     70         40     20    200
-                                                                         volumi_solidi                  200
-Esercizio 4       35     30         70     65    200
-                                                                         induzione_elettromagnetica     200
-Totale           250    300        250    200   1000                     var_casuali_discrete           200
-                                                                         Totale                         1000
+Esercizio 3       70     80         30     30    210
+                                                                         volumi_solidi                  210
+Esercizio 4       30     30         90     50    200
+                                                                         induzione_elettromagnetica     210
+Totale           250    330        250    200   1030                     var_casuali_discrete           200
+                                                                         Totale                         1030
 
 
 

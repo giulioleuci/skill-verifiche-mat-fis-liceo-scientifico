@@ -254,10 +254,10 @@ E02 & Spiega strumentazione e procedura con dieci oscillazioni per misura & a & 
 E03 & Indica numero di misure, risoluzione e incertezza del cronometro & a & \sigla{DOC} & 40\\
 }
 \registrogruppo{1}{lab1\_misure\_ripetute}{
-E04 & Calcola il valore medio delle otto misure di $T_{10}$ & b & \sigla{ANL} & 40\\
-E05 & Calcola la semidispersione di $T_{10}$ & b & \sigla{ANL} & 36\\
+E04 & Calcola il valore medio delle otto misure di $T_{10}$ & b & \sigla{ANL} & 30\\
+E05 & Calcola la semidispersione di $T_{10}$ & b & \sigla{ANL} & 30\\
 E06 & Ricava $T=T_{10}/10$ con la sua incertezza & b & \sigla{ANL} & 10\\
-E07 & Scrive la misura con unità e cifre significative corrette & b & \sigla{COM} & 34\\
+E07 & Scrive la misura con unità e cifre significative corrette & b & \sigla{COM} & 30\\
 E08 & Spiega perché si cronometrano dieci oscillazioni invece di una & c & \sigla{ARG} & 40\\
 E09 & Confronta la semidispersione con l'incertezza di 0,2 s e commenta & c & \sigla{ARG} & 40\\
 }
@@ -269,31 +269,31 @@ E13 & Riporta in tabella $L$, $T$, $T^2$ con unità e incertezze & a & \sigla{RA
 }
 \registrogruppo{2}{lab1\_tabelle\_grafici}{
 E14 & Rappresenta $T^2$ in funzione di $L$ con assi, scala, unità e barre di errore & b & \sigla{RAP} & 80\\
-E15 & Traccia la retta di regressione sul grafico & b & \sigla{RAP} & 70\\
-E16 & Determina pendenza e intercetta con un software di regressione & b & \sigla{ANL} & 64\\
+E15 & Traccia la retta di regressione sul grafico & b & \sigla{RAP} & 60\\
+E16 & Determina pendenza e intercetta con un software di regressione & b & \sigla{ANL} & 60\\
 }
 \registrogruppo{2}{lab1\_compatibilita}{
 E17 & Ricava $g=4\pi^2/a$ con la sua incertezza & c & \sigla{ANL} & 50\\
-E18 & Scrive $g$ e le incertezze con unità e cifre significative corrette & c & \sigla{COM} & 66\\
+E18 & Scrive $g$ e le incertezze con unità e cifre significative corrette & c & \sigla{COM} & 60\\
 E19 & Confronta $g$ con il valore noto in unità di incertezza e giudica la compatibilità & c & \sigla{ARG} & 60\\
 E20 & Interpreta l'intercetta e indica due cause di errore sistematico & c & \sigla{ARG} & 30\\
 E21 & Giustifica un miglioramento dell'esperimento & c & \sigla{ARG} & 30\\
 }
 \riepiloghi{\begin{tabular}{@{}lrrrrrr@{}}\toprule
  & \hDOC & \hANL & \hRAP & \hARG & \hCOM & Tot\\\midrule
-Esercizio 1 & 140 & 86 & 0 & 80 & 34 & 340\\
-Esercizio 2 & 60 & 214 & 200 & 120 & 66 & 660\\
+Esercizio 1 & 140 & 70 & 0 & 80 & 30 & 320\\
+Esercizio 2 & 60 & 210 & 190 & 120 & 60 & 640\\
 \midrule
-Totale & 200 & 300 & 200 & 200 & 100 & 1000\\\bottomrule
+Totale & 200 & 280 & 190 & 200 & 90 & 960\\\bottomrule
 \end{tabular}}{\begin{tabular}{@{}lr@{}}\toprule
 Argomento & Max\\\midrule
 lab1\_pendolo\_g & 140\\
-lab1\_misure\_ripetute & 200\\
+lab1\_misure\_ripetute & 180\\
 lab1\_misure\_indirette & 210\\
-lab1\_tabelle\_grafici & 214\\
-lab1\_compatibilita & 236\\
+lab1\_tabelle\_grafici & 200\\
+lab1\_compatibilita & 230\\
 \midrule
-Totale & 1000\\\bottomrule
+Totale & 960\\\bottomrule
 \end{tabular}}
 \inizioesercizi
 \esercizio{Esercizio 1 — Misure ripetute del periodo}{}{}{}{}{}
@@ -332,14 +332,14 @@ $T_{10}\,(\si{s})$ & 17{,}94 & 18{,}32 & 17{,}94 & 18{,}02 & 18{,}08 & 18{,}09 &
 
 \end{boxdoc}
 \punto{Punto b}
-\evidenza{E04}{1/b}{ANL}{lab1\_misure\_ripetute}{40}
+\evidenza{E04}{1/b}{ANL}{lab1\_misure\_ripetute}{30}
 \begin{boxanl}[{Calcola il valore medio delle otto misure di $T_{10}$}]
 \begin{enumerate}
 \item { Valore medio: $\overline{T_{10}}=\dfrac{\sum_i T_{10,i}}{n}=\dfrac{\ris{somma_rip}}{\ris{n_rip}}=\ris{media_T10}$. }
 \end{enumerate}
 
 \end{boxanl}
-\evidenza{E05}{1/b}{ANL}{lab1\_misure\_ripetute}{36}
+\evidenza{E05}{1/b}{ANL}{lab1\_misure\_ripetute}{30}
 \begin{boxanl}[{Calcola la semidispersione di $T_{10}$}]
 \begin{enumerate}
 \item { Semidispersione: $\dfrac{T_{\max}-T_{\min}}{2}=\dfrac{\ris{max_rip}-\ris{min_rip}}{2}=\ris{semi_T10}$. }
@@ -356,7 +356,7 @@ $T_{10}\,(\si{s})$ & 17{,}94 & 18{,}32 & 17{,}94 & 18{,}02 & 18{,}08 & 18{,}09 &
 \criteri{\item{Metodo alternativo valido. Deviazione standard della media $\sigma=s/\sqrt{n}=\ris{sigma_media}$ (con $s=\ris{s_rip}$): è accettata come incertezza se dichiarata.}
 \item{Errore trascinato da E05. Si valuta la divisione per $10$ anche con un'incertezza diversa ma dichiarata.}}
 \end{boxanl}
-\evidenza{E07}{1/b}{COM}{lab1\_misure\_ripetute}{34}
+\evidenza{E07}{1/b}{COM}{lab1\_misure\_ripetute}{30}
 \begin{boxcom}[{Scrive la misura con unità e cifre significative corrette}]
 \begin{enumerate}
 \item { L'incertezza ha due cifre significative perché la prima è $1$; il valore ha lo stesso numero di decimali e l'unità è indicata: $T=\ris{T_ris}$. }
@@ -434,14 +434,14 @@ $T_{10}\,(\si{s})$ & 9{,}15 & 12{,}96 & 15{,}72 & 17{,}98 & 20{,}24\\\bottomrule
 
 \criteri{\item{Barre di errore verticali, assi con grandezza e unità, scala adeguata; punti leggibili.}}
 \end{boxrap}
-\evidenza{E15}{2/b}{RAP}{lab1\_tabelle\_grafici}{70}
+\evidenza{E15}{2/b}{RAP}{lab1\_tabelle\_grafici}{60}
 \begin{boxrap}[{Traccia la retta di regressione sul grafico}]
 \begin{enumerate}
 \item { La retta di regressione passa entro le barre di errore dei punti e va tracciata sul grafico. }
 \end{enumerate}
 
 \end{boxrap}
-\evidenza{E16}{2/b}{ANL}{lab1\_tabelle\_grafici}{64}
+\evidenza{E16}{2/b}{ANL}{lab1\_tabelle\_grafici}{60}
 \begin{boxanl}[{Determina pendenza e intercetta con un software di regressione}]
 \begin{enumerate}
 \item { Regressione lineare pesata con le incertezze $\sigma_{T^2}$ ($T^2=aL+b$): pendenza $a=\ris{a}$ e intercetta $b=\ris{b}$; $\chi^2$ ridotto $\ris{chi2_rid}$. }
@@ -459,7 +459,7 @@ $T_{10}\,(\si{s})$ & 9{,}15 & 12{,}96 & 15{,}72 & 17{,}98 & 20{,}24\\\bottomrule
 \criteri{\item{Metodo alternativo valido. Regressione senza pesi con un foglio di calcolo: $g=\ris{g_np}$, compatibile con il risultato pesato.}
 \item{Errore trascinato da E16. Con una pendenza errata ma coerente si accetta il valore di $g$ che ne segue.}}
 \end{boxanl}
-\evidenza{E18}{2/c}{COM}{lab1\_compatibilita}{66}
+\evidenza{E18}{2/c}{COM}{lab1\_compatibilita}{60}
 \begin{boxcom}[{Scrive $g$ e le incertezze con unità e cifre significative corrette}]
 \begin{enumerate}
 \item { Scrittura: $g=\ris{g}$, con unità, incertezza a una cifra significativa e valore con lo stesso numero di decimali. }

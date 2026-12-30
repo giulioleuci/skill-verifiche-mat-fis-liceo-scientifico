@@ -9,7 +9,7 @@ La skill non sostituisce il docente: propone, calcola e compone, ma ogni documen
 Ridurre il tempo di preparazione e correzione senza perdere controllo didattico:
 
 - prove coerenti con il programma svolto, il livello della classe e le difficoltà attese;
-- correttori con evidenze osservabili e punteggi su scala 1000, già pronti per la correzione;
+- correttori con evidenze osservabili e punteggi secondo l'impegno, già pronti per la correzione;
 - calcoli verificati da script, non scritti a mano dal modello;
 - feedback utile agli studenti e statistiche oggettive per la classe;
 - rispetto della normativa sull'uso dell'IA a scuola (DM MIM n. 215/2026).
@@ -22,7 +22,7 @@ Ridurre il tempo di preparazione e correzione senza perdere controllo didattico:
 | Versioni parallele (A/B), versioni per assenti | PDF e LaTeX |
 | Prove adattate (BES/DSA, tempi ridotti) con formulario o mappa | PDF e LaTeX, anche OpenDyslexic |
 | Prove di recupero con griglia NR/PR/R e recuperi personalizzati da 90 minuti | PDF e LaTeX |
-| Registro delle evidenze (1–50 evidenze, totale 1000, indicatori ANA/SVI/ARG/COM, livelli 1/2/3 e accessi) | ODS (`.ods`) |
+| Registro delle evidenze (1–50 evidenze, totale libero, indicatori ANA/SVI/ARG/COM, livelli 1/2/3 e accessi) | ODS (`.ods`) |
 | Correttore del docente e svolgimento per gli studenti (su richiesta) | PDF e LaTeX |
 | Quiz a scelta multipla randomizzati con foglio risposte a cerchi, chiavi e correzione da scansione | PDF, ODS |
 | Feedback descrittivo per studente sugli elaborati scansionati, senza punteggi né voti | Schede PDF e fascicolo |
@@ -81,7 +81,7 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 - Per i quiz approva l'anteprima del file ODS definitivo. Una modifica richiede nuova anteprima. I risultati di calcolo comuni richiedono `risultati_condivisi` esplicito.
 
 - **Approvazione prima del TeX.** La scaletta approvata precede la prova; il registro approvato precede il correttore. Le prove adattate hanno un'approvazione distinta, dopo la versione di base e le versioni parallele. Le approvazioni sono legate all'impronta del file: se il file cambia, serve una nuova conferma.
-- **Evidenze e punteggi.** Da 1 a 50 evidenze per versione, massimi interi positivi, somma esattamente 1000. Ogni evidenza ha un indicatore (ANA, SVI, ARG, COM), una sigla di argomento delle schede e un livello (`1`, `1A`, `2`, `2A`, `3`, `3A`); le evidenze su obiettivi minimi (colonna `Minimo`) valgono almeno 600 punti; quelle che usano argomenti pregressi hanno anche una sigla prerequisito. Regole in [docs/valutazione.md](docs/valutazione.md).
+- **Evidenze e punteggi.** Da 1 a 50 evidenze per versione, massimi interi positivi, totale libero; i punteggi seguono l'impegno (multipli di 10, raramente di 5). Ogni evidenza ha un indicatore (ANA, SVI, ARG, COM), una sigla di argomento delle schede e un livello (`1`, `1A`, `2`, `2A`, `3`, `3A`); le evidenze su obiettivi minimi (colonna `Minimo`) valgono almeno il 60% del totale; quelle che usano argomenti pregressi hanno anche una sigla prerequisito. Regole in [docs/valutazione.md](docs/valutazione.md).
 - **Livello della classe.** Basso, medio o alto: sempre chiesto, mai presunto. Fissa le quote dei livelli cognitivi.
 - **Calcoli verificati.** Ogni numero di una traccia, di un correttore o di un quiz viene da uno script Python con controllo a due vie.
 - **Prove anonime.** Le prove degli studenti sono monocromatiche, senza soluzioni, versione o titolo; solo i recuperi hanno il titolo «Prova di recupero». Colori e barre dei punteggi stanno solo nel correttore del docente.

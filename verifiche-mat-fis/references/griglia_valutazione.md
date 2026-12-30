@@ -64,7 +64,7 @@ La griglia ordinaria valuta quattro competenze (indicatori). Per ciascuna si ott
 
 ## Applicazione per evidenze
 
-Ogni evidenza ha un solo indicatore, una sigla argomento e un massimo; le associazioni e la costruzione sono in [correttore](registro_evidenze.md#2-costruzione-delle-evidenze). Ogni versione ha da 1 a 50 evidenze e somma dei massimi 1000. Punti ottenuti = massimo × percentuale assegnata / 100.
+Ogni evidenza ha un solo indicatore, una sigla argomento e un massimo; le associazioni e la costruzione sono in [correttore](registro_evidenze.md#2-costruzione-delle-evidenze). Ogni versione ha da 1 a 50 evidenze, con totale libero. Punti ottenuti = massimo × percentuale assegnata / 100.
 
 Percentuale aggregata = 100 × somma punti ottenuti / somma massimi. Un indicatore o argomento con massimo 0 è non valutato. I riepiloghi sono viste alternative dello stesso totale e non si sommano fra loro.
 
@@ -76,42 +76,42 @@ Per percentuali decimali le fasce contigue sono [0,40), [40,59), [59,69), [69,87
 
 Tabella in calce alla prova dello studente: `\grigliaesamematematica` (Comprendere, Individuare, Sviluppare, Argomentare) o `\grigliaesamefisica` (Analizzare, Sviluppare, Interpretare i dati, Argomentare), `\grigliaesamemista` (come la fisica, con «Interpretare e rappresentare i dati»); per il laboratorio `\griglialaboratorio` (Documentare, Analizzare i dati, Rappresentare, Argomentare, Comunicare). Stessa scala N/Q/S/D/B/O della griglia ordinaria `\grigliacompetenze`.
 
-Usale unicamente se il docente le chiede (prova modellata sulla seconda prova); altrimenti vale la griglia ordinaria. Fonte: quadri di riferimento ministeriali (liceo scientifico, LI02/LI15). Gli indicatori ministeriali valgono 5/6/5/4 su 20: qui sono riportati su 1000 (×50) e **i massimi per indicatore sono fissi**, quindi la proporzione ministeriale è identica. `registro_evidenze.py` con `--griglia matematica|fisica|mista` impone la somma esatta per indicatore. COM non esiste in queste griglie e non è ammessa; ogni evidenza ha un solo indicatore. Pesi, livelli cognitivi e numero di evidenze (1–50, somma 1000) restano quelli del correttore; si distribuiscono i punti solo dentro ciascun indicatore. Per i livelli di prestazione si usano le cinque fasce della griglia ordinaria; il quadro ministeriale non ne ha.
+Usale unicamente se il docente le chiede (prova modellata sulla seconda prova); altrimenti vale la griglia ordinaria. Fonte: quadri di riferimento ministeriali (liceo scientifico, LI02/LI15). Gli indicatori ministeriali valgono 5/6/5/4 su 20: qui sono quote del totale (25/30/25/20%), quindi la proporzione ministeriale è la stessa. `registro_evidenze.py` con `--griglia matematica|fisica|mista` blocca una quota che si scosta di oltre 2,5 punti percentuali. COM non esiste in queste griglie e non è ammessa; ogni evidenza ha un solo indicatore. Punteggi, livelli cognitivi e numero di evidenze (1–50) restano quelli del correttore. Per i livelli di prestazione si usano le cinque fasce della griglia ordinaria; il quadro ministeriale non ne ha.
 
 ### Matematica
 
-| Sigla | Indicatore ministeriale | Max /20 | Max /1000 |
+| Sigla | Indicatore ministeriale | Su 20 | Quota |
 |---|---|---|---|
-| ANA | **Comprendere**: analizzare la situazione problematica, identificare i dati e interpretarli, effettuare i collegamenti e adoperare i codici grafico-simbolici necessari. | 5 | 250 |
-| IND | **Individuare**: conoscere i concetti matematici utili alla soluzione, analizzare possibili strategie risolutive e individuare la più adatta. | 6 | 300 |
-| SVI | **Sviluppare il processo risolutivo**: risolvere la situazione problematica in maniera coerente, completa e corretta, applicando le regole ed eseguendo i calcoli necessari. | 5 | 250 |
-| ARG | **Argomentare**: commentare e giustificare la scelta della strategia, i passaggi fondamentali del processo esecutivo e la coerenza dei risultati al contesto del problema. | 4 | 200 |
+| ANA | **Comprendere**: analizzare la situazione problematica, identificare i dati e interpretarli, effettuare i collegamenti e adoperare i codici grafico-simbolici necessari. | 5 | 25% |
+| IND | **Individuare**: conoscere i concetti matematici utili alla soluzione, analizzare possibili strategie risolutive e individuare la più adatta. | 6 | 30% |
+| SVI | **Sviluppare il processo risolutivo**: risolvere la situazione problematica in maniera coerente, completa e corretta, applicando le regole ed eseguendo i calcoli necessari. | 5 | 25% |
+| ARG | **Argomentare**: commentare e giustificare la scelta della strategia, i passaggi fondamentali del processo esecutivo e la coerenza dei risultati al contesto del problema. | 4 | 20% |
 
 ### Fisica
 
-| Sigla | Indicatore ministeriale | Max /20 | Max /1000 |
+| Sigla | Indicatore ministeriale | Su 20 | Quota |
 |---|---|---|---|
-| ANA | **Analizzare**: esaminare la situazione fisica proposta formulando le ipotesi esplicative attraverso modelli o analogie o leggi. | 5 | 250 |
-| SVI | **Sviluppare il processo risolutivo**: formalizzare situazioni problematiche e applicare gli strumenti matematici e disciplinari rilevanti per la loro risoluzione. | 6 | 300 |
-| DAT | **Interpretare criticamente i dati**: interpretare e/o elaborare i dati proposti e/o ricavati, anche di natura sperimentale, verificandone la pertinenza al modello scelto. | 5 | 250 |
-| ARG | **Argomentare**: descrivere il processo risolutivo adottato e comunicare i risultati ottenuti valutandone la coerenza con la situazione problematica proposta. | 4 | 200 |
+| ANA | **Analizzare**: esaminare la situazione fisica proposta formulando le ipotesi esplicative attraverso modelli o analogie o leggi. | 5 | 25% |
+| SVI | **Sviluppare il processo risolutivo**: formalizzare situazioni problematiche e applicare gli strumenti matematici e disciplinari rilevanti per la loro risoluzione. | 6 | 30% |
+| DAT | **Interpretare criticamente i dati**: interpretare e/o elaborare i dati proposti e/o ricavati, anche di natura sperimentale, verificandone la pertinenza al modello scelto. | 5 | 25% |
+| ARG | **Argomentare**: descrivere il processo risolutivo adottato e comunicare i risultati ottenuti valutandone la coerenza con la situazione problematica proposta. | 4 | 20% |
 
 ### Prova mista (matematica e fisica, griglia integrata)
 
-Stessi massimi della fisica: ANA 250, SVI 300, DAT 250, ARG 200.
+Stesse quote della fisica: ANA 25%, SVI 30%, DAT 25%, ARG 20%.
 
-| Sigla | Indicatore ministeriale | Max /20 | Max /1000 |
+| Sigla | Indicatore ministeriale | Su 20 | Quota |
 |---|---|---|---|
-| ANA | **Analizzare**: esaminare la situazione fisica proposta formulando le ipotesi esplicative attraverso modelli o analogie o leggi. | 5 | 250 |
-| SVI | **Sviluppare il processo risolutivo**: formalizzare situazioni problematiche e applicare i concetti e i metodi matematici e gli strumenti disciplinari rilevanti per la loro risoluzione, eseguendo i calcoli necessari. | 6 | 300 |
-| DAT | **Interpretare, rappresentare, elaborare i dati**: interpretare e/o elaborare i dati proposti e/o ricavati, anche di natura sperimentale, verificandone la pertinenza al modello scelto; rappresentare e collegare i dati adoperando i necessari codici grafico-simbolici. | 5 | 250 |
-| ARG | **Argomentare**: descrivere il processo risolutivo adottato, la strategia risolutiva e i passaggi fondamentali; comunicare i risultati ottenuti valutandone la coerenza con la situazione problematica proposta. | 4 | 200 |
+| ANA | **Analizzare**: esaminare la situazione fisica proposta formulando le ipotesi esplicative attraverso modelli o analogie o leggi. | 5 | 25% |
+| SVI | **Sviluppare il processo risolutivo**: formalizzare situazioni problematiche e applicare i concetti e i metodi matematici e gli strumenti disciplinari rilevanti per la loro risoluzione, eseguendo i calcoli necessari. | 6 | 30% |
+| DAT | **Interpretare, rappresentare, elaborare i dati**: interpretare e/o elaborare i dati proposti e/o ricavati, anche di natura sperimentale, verificandone la pertinenza al modello scelto; rappresentare e collegare i dati adoperando i necessari codici grafico-simbolici. | 5 | 25% |
+| ARG | **Argomentare**: descrivere il processo risolutivo adottato, la strategia risolutiva e i passaggi fondamentali; comunicare i risultati ottenuti valutandone la coerenza con la situazione problematica proposta. | 4 | 20% |
 
 Nella mista la rappresentazione grafico-simbolica dei dati rientra in DAT (non in COM). Nelle tre griglie ANA, SVI e ARG hanno gli stessi colori della griglia ordinaria; IND (arancio) e DAT (teal) sono propri delle griglie d'esame.
 
 ### Laboratorio
 
-Cinque voci, massimi di default su 1000 ([REGOLA-LAB-01](regole.md#regola-lab-01--griglia-del-laboratorio)): `DOC` 200, `ANL` 300, `RAP` 200, `ARG` 200, `COM` 100. Descrittori NR/PR/R per voce:
+Cinque voci, quote di default ([REGOLA-LAB-01](regole.md#regola-lab-01--griglia-del-laboratorio)): `DOC` 20%, `ANL` 30%, `RAP` 20%, `ARG` 20%, `COM` 10%. Descrittori NR/PR/R per voce:
 
 | Voce | NR | PR | R |
 |---|---|---|---|

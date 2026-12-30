@@ -58,14 +58,19 @@ with tempfile.TemporaryDirectory() as d:
     r = prova("acc", [ev(1, 1, 120, "1A"), ev(2, 1, 100, "2A"), ev(3, 1, 550, "2")] + base[3:]); assert r.returncode == 0 and "2A devono valere" in r.stdout, r
     # 3A < 30% di L3: 30 su 150
     r = prova("a3", base[:4] + [ev(5, 2, 30, "3A"), ev(6, 2, 120, "3")]); assert r.returncode == 0 and "3A devono valere" in r.stdout, r
-    # griglie d'esame: massimi per indicatore fissi (fisica 250/300/250/200)
+    # griglie d'esame: quote per indicatore (fisica 25/30/25/20%, tolleranza 2,5 punti)
     def es(i, ind, mx, liv):
         return {**ev(i, 1, mx, liv), "Indicatore": ind}
     fis = [es(1, "ANA", 250, "1A"), es(2, "SVI", 300, "2A"), es(3, "DAT", 250, "2"), es(4, "ARG", 80, "3A"), es(5, "ARG", 120, "3")]
     r = prova("f", fis, "medio", "--griglia", "fisica"); assert r.returncode == 0, r.stderr
     assert run("check", str(d), "F", "--classe", "medio").returncode == 0  # rilevata da DAT
     bad = [es(1, "ANA", 300, "1A"), es(2, "SVI", 250, "2A"), es(3, "DAT", 250, "2"), es(4, "ARG", 80, "3A"), es(5, "ARG", 120, "3")]
-    assert "ANA deve sommare 250" in prova("b", bad, "medio", "--griglia", "mista").stderr
+    assert "ANA vale 300 su 1000" in prova("b", bad, "medio", "--griglia", "mista").stderr
+    # totale libero: 420 punti, quote entro la tolleranza (ANA 110/420 = 26,2%) e fuori (120/420 = 28,6%)
+    libera = lambda ana, svi: [es(1, "ANA", ana, "1A"), es(2, "SVI", svi, "2A"), es(3, "DAT", 100, "2"), es(4, "ARG", 30, "3A"), es(5, "ARG", 50, "3")]
+    r = prova("t420", libera(110, 130), "medio", "--griglia", "fisica"); assert r.returncode == 0, r.stderr
+    c = run("check", str(d), "T420", "--classe", "medio"); assert "totale Max=420" in c.stdout, c
+    assert "ANA vale 120 su 420" in prova("f420", libera(120, 120), "medio", "--griglia", "fisica").stderr
     assert "ammessi" in prova("g", fis, "medio", "--griglia", "matematica").stderr
     # evidenza complessiva: TRASVERSALE solo con Esercizio "Intero elaborato" e nome riservato
     tr = {**ev(7, "Intero elaborato", 50, "2A"), "Punto/gruppo": "Intero elaborato", "Indicatore": "COM",
@@ -83,10 +88,10 @@ _nomi = cartelle.argomenti({})
 _lab = [{"ID evidenza": f"E0{i}", "Esercizio": 1, "Punto/gruppo": "intero", "Indicatore": ind, "Sigla argomento": "lab1_relazione", "Max": mx,
          "Descrizione evidenza": f"Scrive la parte {i} della relazione", "Nome completo argomento": _nomi["lab1_relazione"], "Livello": "1"}
         for i, (ind, mx) in enumerate([("DOC", 200), ("ANL", 300), ("RAP", 200), ("ARG", 200), ("COM", 100)], 1)]
-assert len(_re.validate(_lab)) == 5 and _re.GRIGLIE["laboratorio"] == {"DOC": 200, "ANL": 300, "RAP": 200, "ARG": 200, "COM": 100}
+assert len(_re.validate(_lab)) == 5 and _re.GRIGLIE["laboratorio"] == {"DOC": 20, "ANL": 30, "RAP": 20, "ARG": 20, "COM": 10}
 try:
     _re.validate([{**_lab[0], "Max": 150}, {**_lab[1], "Max": 350}, *_lab[2:]])
-    raise AssertionError("massimi diversi da 200/300")
+    raise AssertionError("quote diverse da 20/30%")
 except ValueError as e:
-    assert "DOC deve sommare 200" in str(e), e
+    assert "DOC vale 150 su 1000" in str(e), e
 print("laboratorio ok")

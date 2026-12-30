@@ -1,1 +1,1 @@
-{"errori": [], "avvisi": ["punti su obiettivi minimi: 42% dei minuti; nel registro valgono almeno 600 punti su 1000 (REGOLA-MIN-01)"], "minuti": 105, "durata": 120, "quote": {"1": 23.8, "2": 59.0, "3": 17.1}}
+{"errori": [], "avvisi": ["punti su obiettivi minimi: 42% dei minuti; nel registro valgono almeno il 60% del totale (REGOLA-MIN-01)"], "minuti": 105, "durata": 120, "quote": {"1": 23.8, "2": 59.0, "3": 17.1}}

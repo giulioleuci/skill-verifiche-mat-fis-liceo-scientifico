@@ -3,7 +3,7 @@ import json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import cartelle, domande_foglio, statistiche
+import cartelle, conversione_voto, domande_foglio, statistiche
 import tabelle
 
 S = Path(__file__).parent
@@ -71,6 +71,20 @@ with tempfile.TemporaryDirectory() as d:
     assert not (ris / "punteggi_anonimi.csv").exists(), "punti e voti per alunno solo in correzioni/"
     assert len(statistiche.leggi_csv(t6 / "correzioni/A/punteggi_anonimi.csv")) == 3
     assert {x["Indicatore"] for x in statistiche.leggi_csv(ris / "statistiche_indicatori.csv")} == {"ANA", "SVI", "ARG"}
+    # totale libero (480): stesso voto della stessa percentuale su 1000
+    t480 = cartelle.nuova(d, "libera", "prova", importata=True)
+    (t480 / "registri/evidenze_A.json").write_text(json.dumps([ev(1, 100, "1A", "ANA"), ev(2, 380, "2A", "SVI")]))
+    py(S / "registro_evidenze.py", "write", t480, "A", "--classe", "medio")
+    w = tabelle.apri(t480 / "registri/registro_A.ods")
+    ws, k = w.attivo, w.attivo.max_column + 1
+    for r in range(2, ws.max_row + 1):
+        ws.imposta(r, k, 57.5)
+    cb = t480 / "consegne/A/p.ods"; cb.parent.mkdir(parents=True); w.salva(cb)
+    py(S / "importa.py", "prova", t480, "A", cb, "--formato", "percentuali")
+    [x] = statistiche.leggi_csv(t480 / "correzioni/A/punteggi_anonimi.csv")
+    assert (x["punti"], x["massimo"], x["voto"]) == ("276.0", "480", conversione_voto.voto(575)[0]), x
+    import shutil as _sh; _sh.rmtree(t480)
+
     # cella vuota = evidenza non assegnata: fuori dall'analisi, totale riportato sulle assegnate
     righe = json.loads((d / "r.json").read_text())
     tab, tot = statistiche.prova(righe, {"A01": {"E01": 200, "E02": 0}, "A02": {r["ID evidenza"]: r["Max"] for r in righe[:4]}})

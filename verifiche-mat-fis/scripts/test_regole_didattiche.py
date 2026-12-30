@@ -32,9 +32,9 @@ assert not [x for x in rd.controlla(buono) if x["severita"] == "errore"], rd.con
 assert ("REGOLA-EVI-02", "errore") in regole([*buono[:2], {**buono[2], "ID evidenza": "E04"}, *buono[3:]]), "ID con salto"
 assert ("REGOLA-EVI-03", "errore") in regole([{**buono[0], "Descrizione evidenza": "Comprende la legge adatta"}, *buono[1:]]), "verbo vietato"
 assert ("REGOLA-EVI-03", "avviso") in regole([{**buono[0], "Descrizione evidenza": "Ammira la legge adatta"}, *buono[1:]]), "verbo fuori catalogo"
-# REGOLA-MIN-01: almeno 600 punti su obiettivi minimi; «sì» solo su argomenti con voci minime; esenti le griglie d'esame
+# REGOLA-MIN-01: almeno il 60% su obiettivi minimi; «sì» solo su argomenti con voci minime; esenti le griglie d'esame
 poco = [{**r, "Minimo": "no"} if i < 5 else dict(r) for i, r in enumerate(buono)]  # restano 410 punti con «sì»
-assert ("REGOLA-MIN-01", "errore") in regole(poco), "minimi sotto 600"
+assert ("REGOLA-MIN-01", "errore") in regole(poco), "minimi sotto il 60%"
 assert ("REGOLA-MIN-01", "errore") in regole([{**buono[0], "Sigla argomento": "lab1_relazione"}, *buono[1:]]), "sì su argomento senza minimi"
 assert ("REGOLA-MIN-01", "errore") in regole([{**buono[0], "Sigla prerequisito": "logica_inesistente"}, *buono[1:]]), "sì con prerequisito non minimo"
 assert ("REGOLA-MIN-01", "errore") not in regole([{**buono[0], "Sigla prerequisito": "matematica"}, *buono[1:]]), "«matematica» non pesa sul Minimo"
@@ -87,6 +87,14 @@ assert ("REGOLA-SEQ-02", "avviso") not in regole(tutti), "tutti i passi coperti 
 facile = [ev(1, 1, 500, "1A"), ev(2, 1, 200, "2A"), ev(3, 1, 300, "2")]
 assert ("REGOLA-LIV-05", "avviso") in regole(facile, {"calibrazione_soglia": "si"}) and ("REGOLA-LIV-05", "avviso") not in regole(facile)
 assert rd.calibrazione(facile) == {"solo_L1": 500, "L1_meta_L2": 750, "L1_L2": 1000}
+
+# totale libero: quote sul totale effettivo, confronti senza arrotondare
+# MIN-01 al limite (240 su 400 = 60%) e sotto; PES-01 al limite (160 su 400 = 40%) e sopra
+m = lambda x: [ev(1, 1, x, "1A"), {**ev(2, 2, 400 - x, "2A"), "Minimo": "no"}]
+assert ("REGOLA-MIN-01", "errore") not in regole(m(240)) and ("REGOLA-MIN-01", "errore") in regole(m(235))
+p = lambda x: [ev(1, 1, x, "1A"), ev(2, 2, 120, "2A"), ev(3, 3, 280 - x, "2")]
+assert ("REGOLA-PES-01", "errore") not in regole(p(160)) and ("REGOLA-PES-01", "errore") in regole(p(170))
+assert ("REGOLA-EVI-01", "avviso") in regole([ev(1, 1, 37, "1A")]) and ("REGOLA-EVI-01", "avviso") not in regole([ev(1, 1, 35, "1A")])
 
 # check da riga di comando: JSON dei problemi, exit 1 con errori; recupero ignora quote e tetti
 with tempfile.TemporaryDirectory() as t:

@@ -41,7 +41,7 @@ Per indicatori, eccezioni ed esempi consulta i [criteri per azione](criteri_disc
 
 Progettando le evidenze leggi i criteri dei punti scelti. Una sigla argomento sta in una sola verifica per classe e materia, tranne `TRASVERSALE` ([REGOLA-ARG-02](regole.md#regola-arg-02--una-sigla-argomento-in-una-sola-verifica)).
 
-**Numero, campi e ordine.** Usa 1–50 evidenze per registro, massimi interi positivi, totale 1000. Metti prima gli esercizi. Per le evidenze globali scrivi `Intero elaborato` in `Esercizio` e `Punto/gruppo`, `TRASVERSALE` e `Competenze trasversali` nei campi argomento. Chiedi conferma per COM globale. Proponi ARG globale solo con motivo specifico.
+**Numero, campi e ordine.** Usa 1–50 evidenze per registro, massimi interi positivi, totale libero. Metti prima gli esercizi. Per le evidenze globali scrivi `Intero elaborato` in `Esercizio` e `Punto/gruppo`, `TRASVERSALE` e `Competenze trasversali` nei campi argomento. Chiedi conferma per COM globale. Proponi ARG globale solo con motivo specifico.
 
 Usa ID consecutivi da E01. Dopo riordini rinumera e conserva le [derivazioni](progetto.md#confronto-fra-registri). Riporta sigla e nome canonici o la coppia locale confermata.
 
@@ -56,7 +56,7 @@ Costruisci le evidenze già con il livello giusto, non promuoverle dopo. Mostra 
 
 ## 4. Pesi
 
-Segna `Minimo` = «sì» secondo [REGOLA-MIN-01](regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000) (parti dal valore della scaletta): insieme valgono almeno 600 su 1000. Pesa importanza, difficoltà e tempo delle azioni. Rispetta le soglie applicabili del [§3](#3-livelli-delle-evidenze) e i limiti per argomento della scheda. Se manca una quota, rivedi le azioni e i pesi. Mantieni il livello coerente con la richiesta. Evita evidenze artificiali.
+Segna `Minimo` = «sì» secondo [REGOLA-MIN-01](regole.md#regola-min-01--obiettivi-minimi-almeno-il-60-del-totale) (parti dal valore della scaletta): insieme valgono almeno il 60% del totale. Dai a ogni evidenza un punteggio secondo l'impegno ([REGOLA-EVI-01](regole.md#regola-evi-01--numero-delle-evidenze-e-punteggi); ancore per materia e anno in [punteggi_esempi](punteggi_esempi.md)): multipli di 10, raramente di 5, uguali per azioni di pari impegno. Rispetta le soglie applicabili del [§3](#3-livelli-delle-evidenze) e i limiti per argomento della scheda. Se manca una quota, rivedi le azioni e i pesi. Mantieni il livello coerente con la richiesta. Evita evidenze artificiali.
 
 **Sigla prerequisito** ([REGOLA-PRE-01](regole.md#regola-pre-01--sigla-prerequisito)): proponila nel registro per i passaggi che usano argomenti pregressi; il docente la corregge prima di approvare. Tipici: irrazionali e valore assoluto → equazioni e disequazioni di primo e secondo grado; fratte → scomposizioni e disequazioni dei fattori; grado superiore → scomposizioni ed equazioni di primo e secondo grado; geometria analitica → sistemi ed equazioni di secondo grado; integrali → integrali immediati e derivate; derivate → derivate fondamentali e calcolo algebrico; limiti → scomposizioni; studio di funzione → disequazioni, limiti, derivate; massimi e minimi → derivate e studio del segno; probabilità → calcolo combinatorio; geometria sintetica → similitudine, Pitagora ed Euclide, equazioni. Se l'abilità interna fa parte della stessa verifica va invece nella sigla argomento (per esempio `exp_eq_non_elementari` e `exp_eq_elementari`).
 

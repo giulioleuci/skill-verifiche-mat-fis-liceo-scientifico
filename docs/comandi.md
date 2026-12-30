@@ -111,12 +111,12 @@ Una cella vuota, un altro simbolo o un nome fermano lo script. Un argomento che 
 
 Sinonimo accettato `correttore`.
 
-**Scopo.** Costruisce le **evidenze** e il **registro ODS** della prova: l'elenco delle azioni osservabili, ciascuna con indicatore, argomento, livello e massimo, per un totale di 1000 punti.
+**Scopo.** Costruisce le **evidenze** e il **registro ODS** della prova: l'elenco delle azioni osservabili, ciascuna con indicatore, argomento, livello e massimo; il totale è la somma dei massimi.
 
 **Che cosa chiede.** La modalità (`modalita_registro` nel brief: `autonomia`, l'agente scrive le evidenze secondo le regole, oppure `intervista`, le costruiamo insieme in chat), testo completo della prova, argomenti confermati, versione di base, pesi imposti, soluzione e metodi del docente, adattamenti, granularità (alta di default, media o bassa, anche per esercizio), se vuoi una COM complessiva, se vuoi nel correttore la descrizione dei livelli osservabili.
 
 **Regole principali.**
-- 1–50 evidenze per versione, massimi interi positivi, somma 1000; ID consecutivi `E01…`.
+- 1–50 evidenze per versione, massimi interi positivi (multipli di 10, raramente di 5), totale libero; ID consecutivi `E01…`.
 - Una sola sigla di indicatore (ANA, SVI, ARG, COM) e una sigla di argomento (canonica o locale confermata) per evidenza.
 - Livello `1`, `1A`, `2`, `2A`, `3`, `3A` con quote e obblighi per esercizio ([valutazione.md §3](valutazione.md#3-livelli-cognitivi)).
 - In fisica le sostituzioni numeriche sono separate dai calcoli letterali.
@@ -288,7 +288,7 @@ python3 scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods [--formato pe
 python3 scripts/importa.py quiz NN_NOME consegne/punteggi.ods [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]
 ```
 
-**Prova scritta.** Il file è una copia del registro approvato (ID evidenza in colonna A, riga 1 intestazioni) con **una colonna per studente** (percentuale 0–100 o punti). Il formato è riconosciuto dai massimi; se ambiguo serve `--formato`. Cella vuota = evidenza non assegnata a quello studente: esclusa dalle statistiche, totale riportato su 1000 sulle evidenze assegnate, con avviso.
+**Prova scritta.** Il file è una copia del registro approvato (ID evidenza in colonna A, riga 1 intestazioni) con **una colonna per studente** (percentuale 0–100 o punti). Il formato è riconosciuto dai massimi; se ambiguo serve `--formato`. Cella vuota = evidenza non assegnata a quello studente: esclusa dalle statistiche, totale riportato al massimo della prova sulle evidenze assegnate, con avviso.
 
 **Quiz.** Una riga per domanda, una colonna per studente, più una riga «Variante». Con `--chiavi` le celle sono lettere (e si hanno i distrattori), senza chiavi 1/0/vuoto.
 

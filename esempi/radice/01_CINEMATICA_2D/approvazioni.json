@@ -5,16 +5,16 @@
         "sha256": "37e3def7876ab460ba50a877aec2e4157856d4d8421c4ca928a549e1c9421c83",
         "contesto": "39cd47f109fa453e21f181903a19311d2f19dfb8ffdcb86a08e763a1fa57dcd4"
       },
-      "data": "2026-12-29",
+      "data": "2026-12-30",
       "esito": "approvato",
       "conferma": "Approvata dal docente (esempio)"
     },
     "registro": {
       "revisione": {
-        "sha256": "c40ae8d124706bad81a324c9682670e37450d1c8cc548d90c1abf7c3b0d81576",
+        "sha256": "c895e3db6ef573d301836f0aeeba3998394c21a65c932235fd090d12448044ad",
         "contesto": "9060b6876b9b3f6f524d506e1b200cc756a889785c53b05a09ab225e447bf9ba"
       },
-      "data": "2026-12-29",
+      "data": "2026-12-30",
       "esito": "approvato",
       "conferma": "Approvato dal docente (esempio)",
       "classe": "medio"

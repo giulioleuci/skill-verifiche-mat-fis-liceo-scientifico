@@ -4,7 +4,7 @@ Età indicativa: 18–19 anni. Ambito: prove scritte e laboratorio. Si legge con
 
 ## Argomenti predefiniti
 
-Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita. Una riga per sigla, nell'ordine di svolgimento: «Minimo» vale per tutta la riga ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)), «Programma» ne elenca i contenuti.
+Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita. Una riga per sigla, nell'ordine di svolgimento: «Minimo» vale per tutta la riga ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-il-60-del-totale)), «Programma» ne elenca i contenuti.
 
 | Sigla | Argomento | Minimo | Programma |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinom
 
 | Ambito | Indicatore | Cosa osserva e come valuta |
 |---|---|---|
-| Pesi orientativi | ANA / SVI / ARG / COM | Usa come riferimento su 1000: ANA 350, SVI 400, ARG 100, COM 150. Tara i pesi sul numero di calcoli; in una verifica di solo calcolo ARG può essere quasi nullo o nullo. |
+| Pesi orientativi | ANA / SVI / ARG / COM | Usa come riferimento sul totale: ANA 35%, SVI 40%, ARG 10%, COM 15%. Tara i pesi sul numero di calcoli; in una verifica di solo calcolo ARG può essere quasi nullo o nullo. |
 | Rigore | ARG | Non aggiunge un requisito generale di rigore oltre ai punti pertinenti al problema e ai criteri specifici del contenuto. |
 | Notazione degli insiemi soluzione | COM | Vale [REGOLA-NOT-01](../regole.md#regola-not-01--notazione-degli-insiemi-soluzione). |
 

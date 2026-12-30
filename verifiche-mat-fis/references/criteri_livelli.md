@@ -56,7 +56,7 @@ Sono bersagli; intervalli e avvisi: [REGOLA-LIV-01](regole.md#regola-liv-01--quo
 
 ## Pesi orientativi
 
-Riferimento su 1000 per tutte le classi, salvo indicazioni diverse della scheda: **ANA 350, SVI 400, ARG 100, COM 150**. È un suggerimento generico, mai vincolante: i massimi derivano dalle evidenze effettive, sommano a 1000 e rispettano le priorità del singolo contenuto indicate nelle schede. Usa da 1 a 50 evidenze nell'intera verifica; il docente assegna a ciascuna una percentuale indipendente 0–100. Conserva le fasce della [griglia](griglia_valutazione.md); le indicazioni di livello distinguono le prestazioni ma non fissano percentuali uniche.
+Riferimento sul totale per tutte le classi, salvo indicazioni diverse della scheda: **ANA 35%, SVI 40%, ARG 10%, COM 15%**. È un suggerimento generico, mai vincolante: i massimi derivano dalle evidenze effettive, hanno totale libero ([REGOLA-EVI-01](regole.md#regola-evi-01--numero-delle-evidenze-e-punteggi)) e rispettano le priorità del singolo contenuto indicate nelle schede. Usa da 1 a 50 evidenze nell'intera verifica; il docente assegna a ciascuna una percentuale indipendente 0–100. Conserva le fasce della [griglia](griglia_valutazione.md); le indicazioni di livello distinguono le prestazioni ma non fissano percentuali uniche.
 
 Ritara sempre sulla verifica: se grafici (e, in fisica, tabelle) sono pochi o assenti riduci molto COM; quando sono presenti attribuisci ai grafici in COM un peso nettamente maggiore di notazione, unità e altri aspetti. Se le argomentazioni da fornire sono poche o assenti riduci ARG, anche fino a zero. Le regole di dettaglio sono nella [guida ai pesi](registro_evidenze.md#4-pesi).
 

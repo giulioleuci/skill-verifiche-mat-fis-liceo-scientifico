@@ -83,7 +83,7 @@ Generazione, formattazione scura (`#1C1C1C`, bordo chiaro sotto l'ultima riga di
 | Sottocomando | Effetto |
 |---|---|
 | `write NN_NOME V --classe basso\|medio\|alto [--griglia matematica\|fisica\|mista]` | Crea `registri/registro_<V>.ods` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti.  |
-| `check NN_NOME V --classe …` | Valida schema, campi, totale 1000, 1–50 evidenze, livelli, quote e regole didattiche (errori e avvisi in JSON, exit 1 con errori); stampa i riepiloghi per esercizio, indicatore, sigla e livello. |
+| `check NN_NOME V --classe …` | Valida schema, campi, 1–50 evidenze, livelli, quote e regole didattiche (errori e avvisi in JSON, exit 1 con errori); stampa i riepiloghi per esercizio, indicatore, sigla e livello. |
 | `update NN_NOME V --classe … [--nota E05=E07]` | Se cambia una riga annotata, mostra le azioni e chiede la destinazione. Mantiene il file finché il docente decide. |
 
 Trova i [campi ODS](../verifiche-mat-fis/references/registro_ods.md#1-registro-ods-prima-del-latex) per intestazione, anche nei vecchi registri senza celle unite. Usa sigle canoniche o locali confermate.
@@ -116,7 +116,7 @@ python3 scripts/rette.py proponi NN_NOME V --classe medio --griglia competenze|n
 python3 scripts/rette.py genera NN_NOME V
 python3 scripts/rette.py correttore NN_NOME V [--svolgimento]
 ```
-`proponi` scrive la scaletta e i dati; `genera` produce la prova dopo l'approvazione; `correttore` compone il correttore dal registro approvato. Per le sole versioni parallele: `--base A --seme 12` (dati e contesto diversi, stesso carico, 45 minuti). Per la prova ridotta: `A_TEMPO` con `--base A --ridotta` (35 minuti, omette l'ultima verifica di appartenenza, quote ricalibrate a 1000 con aritmetica intera). I risultati esatti sono in `calcoli/risultati_<V>.json`.
+`proponi` scrive la scaletta e i dati; `genera` produce la prova dopo l'approvazione; `correttore` compone il correttore dal registro approvato. Per le sole versioni parallele: `--base A --seme 12` (dati e contesto diversi, stesso carico, 45 minuti). Per la prova ridotta: `A_TEMPO` con `--base A --ridotta` (35 minuti, omette l'ultima verifica di appartenenza, 400 punti ripartiti in multipli di 5). I risultati esatti sono in `calcoli/risultati_<V>.json`.
 
 ## Calcoli
 

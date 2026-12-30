@@ -11,53 +11,53 @@ RAP: Rappresentare i dati e le analisi        ARG: Argomentare            COM: C
 Registro delle evidenze
 
 Esercizio 1 lab1_pendolo_g
-ID    Evidenza                                                                                        Punto      Ind.   Max
-E01   Individua scopo dell’esperienza e relazione fra periodo e lunghezza                             a          DOC     50
-E02   Spiega strumentazione e procedura con dieci oscillazioni per misura                             a          DOC     50
-E03   Indica numero di misure, risoluzione e incertezza del cronometro                                a          DOC     40
+ID    Evidenza                                                                                        Punto     Ind.   Max
+E01   Individua scopo dell’esperienza e relazione fra periodo e lunghezza                             a         DOC     50
+E02   Spiega strumentazione e procedura con dieci oscillazioni per misura                             a         DOC     50
+E03   Indica numero di misure, risoluzione e incertezza del cronometro                                a         DOC     40
 
 Esercizio 1 lab1_misure_ripetute
-ID    Evidenza                                                                                        Punto      Ind.   Max
-E04   Calcola il valore medio delle otto misure di T10                                                b          ANL     40
-E05   Calcola la semidispersione di T10                                                               b          ANL     36
-E06   Ricava T = T10 /10 con la sua incertezza                                                        b          ANL     10
-E07   Scrive la misura con unità e cifre significative corrette                                       b          COM     34
-E08   Spiega perché si cronometrano dieci oscillazioni invece di una                                  c          ARG     40
-E09   Confronta la semidispersione con l’incertezza di 0,2 s e commenta                               c          ARG     40
+ID    Evidenza                                                                                        Punto     Ind.   Max
+E04   Calcola il valore medio delle otto misure di T10                                                b         ANL     30
+E05   Calcola la semidispersione di T10                                                               b         ANL     30
+E06   Ricava T = T10 /10 con la sua incertezza                                                        b         ANL     10
+E07   Scrive la misura con unità e cifre significative corrette                                       b         COM     30
+E08   Spiega perché si cronometrano dieci oscillazioni invece di una                                  c         ARG     40
+E09   Confronta la semidispersione con l’incertezza di 0,2 s e commenta                               c         ARG     40
 
 Esercizio 2 lab1_misure_indirette
-ID    Evidenza                                                                                        Punto      Ind.   Max
-E10   Riporta per ogni lunghezza T10 con unità e incertezza dichiarata                                a          DOC     60
-E11   Calcola T = T10 /10 e la sua incertezza per ogni lunghezza                                      a          ANL     50
-E12   Calcola T 2 e ne propaga l’incertezza con software o formula                                    a          ANL     50
-E13   Riporta in tabella L, T, T 2 con unità e incertezze                                             a          RAP     50
+ID    Evidenza                                                                                        Punto     Ind.   Max
+E10   Riporta per ogni lunghezza T10 con unità e incertezza dichiarata                                a         DOC     60
+E11   Calcola T = T10 /10 e la sua incertezza per ogni lunghezza                                      a         ANL     50
+E12   Calcola T 2 e ne propaga l’incertezza con software o formula                                    a         ANL     50
+E13   Riporta in tabella L, T, T 2 con unità e incertezze                                             a         RAP     50
 
 Esercizio 2 lab1_tabelle_grafici
-ID    Evidenza                                                                                        Punto      Ind.   Max
-E14   Rappresenta T 2 in funzione di L con assi, scala, unità e barre di errore                       b          RAP     80
-E15   Traccia la retta di regressione sul grafico                                                     b          RAP     70
-E16   Determina pendenza e intercetta con un software di regressione                                  b          ANL     64
+ID    Evidenza                                                                                        Punto     Ind.   Max
+E14   Rappresenta T 2 in funzione di L con assi, scala, unità e barre di errore                       b         RAP     80
+E15   Traccia la retta di regressione sul grafico                                                     b         RAP     60
+E16   Determina pendenza e intercetta con un software di regressione                                  b         ANL     60
 
 Esercizio 2 lab1_compatibilita
-ID    Evidenza                                                                                        Punto      Ind.   Max
-E17   Ricava g = 4π 2 /a con la sua incertezza                                                        c          ANL     50
-E18   Scrive g e le incertezze con unità e cifre significative corrette                               c          COM     66
-E19   Confronta g con il valore noto in unità di incertezza e giudica la compatibilità                c          ARG     60
-E20   Interpreta l’intercetta e indica due cause di errore sistematico                                c          ARG     30
-E21   Giustifica un miglioramento dell’esperimento                                                    c          ARG     30
+ID    Evidenza                                                                                        Punto     Ind.   Max
+E17   Ricava g = 4π 2 /a con la sua incertezza                                                        c         ANL     50
+E18   Scrive g e le incertezze con unità e cifre significative corrette                               c         COM     60
+E19   Confronta g con il valore noto in unità di incertezza e giudica la compatibilità                c         ARG     60
+E20   Interpreta l’intercetta e indica due cause di errore sistematico                                c         ARG     30
+E21   Giustifica un miglioramento dell’esperimento                                                    c         ARG     30
 
 
 Riepiloghi
 
                                                                               Argomento                   Max
-               DOC      ANL        RAP    ARG      COM         Tot            lab1_pendolo_g              140
-                                                                              lab1_misure_ripetute        200
-Esercizio 1      140       86         0      80        34      340
+               DOC      ANL        RAP    ARG      COM        Tot             lab1_pendolo_g              140
+                                                                              lab1_misure_ripetute        180
+Esercizio 1      140       70         0      80        30     320
                                                                               lab1_misure_indirette       210
-Esercizio 2       60      214       200     120        66      660
-                                                                              lab1_tabelle_grafici        214
-Totale           200      300       200     200      100      1000            lab1_compatibilita          236
-                                                                              Totale                      1000
+Esercizio 2       60      210       190     120        60     640
+                                                                              lab1_tabelle_grafici        200
+Totale           200      280       190     200        90     960             lab1_compatibilita          230
+                                                                              Totale                      960
 
 
 

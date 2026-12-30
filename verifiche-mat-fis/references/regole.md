@@ -6,7 +6,7 @@ Fonte unica di valori e regole, letta dagli script con `regole.valori()` e `rego
 - LIV-01 Quote dei livelli
 - LIV-02 Peso dell'accesso
 - LIV-03 Livelli per esercizio
-- EVI-01 Numero e somma delle evidenze
+- EVI-01 Numero delle evidenze e punteggi
 - STA-01 Scostamento dall'atteso per livello
 - STA-02 Confronto fra versioni parallele
 - LAB-01 Griglia del laboratorio
@@ -51,7 +51,7 @@ Fonte unica di valori e regole, letta dagli script con `regole.valori()` e `rego
 - PES-01 Tetto di un esercizio
 - PES-02 Soglia di sufficienza
 - ARG-01 Tetti per argomento
-- MIN-01 Obiettivi minimi: almeno 600 su 1000
+- MIN-01 Obiettivi minimi: almeno il 60% del totale
 - ARG-02 Una sigla argomento in una sola verifica
 - PRE-01 Sigla prerequisito
 - COM-03 Un aspetto COM una sola volta
@@ -83,9 +83,9 @@ Fonte unica di valori e regole, letta dagli script con `regole.valori()` e `rego
  "tolleranza_attesa_pp": 10,
  "effetto_nota": 0.5,
  "effetto_avviso": 0.8,
- "soglia_sufficienza": 600,
- "minimi_min": 600,
- "tetto_esercizio": 400,
+ "soglia_sufficienza_pct": 60,
+ "minimi_min_pct": 60,
+ "tetto_esercizio_pct": 40,
  "tetto_com_pct": 10,
  "similarita_max": 0.85,
  "lunghezza_max": 100,
@@ -115,9 +115,9 @@ Su tutta la verifica L1 vale tra il 20% e il 25% del totale e L3 tra il 10% e il
 
 Per ogni esercizio, per ogni livello N presente c'è almeno un'evidenza `NA`; per N = 2 e 3 c'è anche almeno un'evidenza di livello N non A. Per il livello 1 le evidenze non A sono facoltative. Le evidenze `Intero elaborato` ne sono escluse.
 
-## REGOLA-EVI-01 · Numero e somma delle evidenze
+## REGOLA-EVI-01 · Numero delle evidenze e punteggi
 
-Ogni registro ha da 1 a 50 evidenze positive con massimi interi positivi e somma esattamente 1000.
+Ogni registro ha da 1 a 50 evidenze con massimi interi positivi; il totale è libero ed è la somma dei massimi. Ogni massimo misura l'impegno richiesto (complessità, lunghezza, quantità e difficoltà dei calcoli, approfondimento), rapportato all'anno di corso: l'indicatore non lo fissa. Usa multipli di 10, raramente di 5 (un valore non multiplo di 5 è un avviso di `check`). Nella stessa prova, azioni di pari impegno hanno pari punti. Gli esempi per materia e anno in [punteggi_esempi](punteggi_esempi.md) sono ancore, non un listino. Le quote delle altre regole si calcolano sul totale effettivo, senza arrotondare.
 
 ## REGOLA-STA-01 · Scostamento dall'atteso per livello
 
@@ -129,7 +129,7 @@ Le versioni parallele si confrontano con la dimensione dell'effetto standardizza
 
 ## REGOLA-LAB-01 · Griglia del laboratorio
 
-`registro_evidenze.py … --griglia laboratorio` usa cinque voci con massimi di default fissi su 1000: `DOC` Documentare le fasi preliminari 200, `ANL` Analizzare i dati 300, `RAP` Rappresentare i dati e le analisi 200, `ARG` Argomentare 200, `COM` Comunicare 100. Le evidenze (da 1 a 50, somma 1000) stanno dentro le cinque voci; `check`, `update`, importazione e statistiche funzionano come per lo scritto. Descrittori NR/PR/R delle voci in [griglia_valutazione](griglia_valutazione.md#laboratorio).
+`registro_evidenze.py … --griglia laboratorio` usa cinque voci con quote sul totale: `DOC` Documentare le fasi preliminari 20%, `ANL` Analizzare i dati 30%, `RAP` Rappresentare i dati e le analisi 20%, `ARG` Argomentare 20%, `COM` Comunicare 10% (tolleranza 2,5 punti percentuali). Le evidenze (da 1 a 50) stanno dentro le cinque voci; `check`, `update`, importazione e statistiche funzionano come per lo scritto. Descrittori NR/PR/R delle voci in [griglia_valutazione](griglia_valutazione.md#laboratorio).
 
 ## REGOLA-LAB-02 · Tipologie di prova di laboratorio
 
@@ -285,19 +285,19 @@ Una descrizione non supera `lunghezza_max` caratteri e contiene al massimo `azio
 
 ## REGOLA-PES-01 · Tetto di un esercizio
 
-Con almeno tre esercizi, un esercizio vale al massimo il 40% dei punti (`tetto_esercizio` su 1000), escluse le evidenze `Intero elaborato`.
+Con almeno tre esercizi, un esercizio vale al massimo il 40% del totale (`tetto_esercizio_pct`), escluse le evidenze `Intero elaborato`.
 
 ## REGOLA-PES-02 · Soglia di sufficienza
 
-Le evidenze di livello 1 e 2 (comprese `1A` e `2A`) sommano almeno `soglia_sufficienza` punti su 1000. Il controllo protegge da quote modificate.
+Le evidenze di livello 1 e 2 (comprese `1A` e `2A`) sommano almeno il 60% del totale (`soglia_sufficienza_pct`). Il controllo protegge da quote modificate.
 
 ## REGOLA-ARG-01 · Tetti per argomento
 
 I tetti per argomento stanno nella sezione «Tetti per argomento» della scheda (`vincoli_argomento`: sigle, massimo, `per` ciascuna o insieme, `solo_con_altri`, `se_presenti`). Si applicano alle evidenze secondo la sigla, anche se distribuite in più esercizi, e solo se la prova comprende anche altri argomenti.
 
-## REGOLA-MIN-01 · Obiettivi minimi: almeno 600 su 1000
+## REGOLA-MIN-01 · Obiettivi minimi: almeno il 60% del totale
 
-Nel registro di una prova scritta le evidenze con colonna Minimo = «sì» valgono almeno `minimi_min` punti su 1000, la soglia di sufficienza: chi svolge solo i minimi raggiunge il 6. Un'evidenza è «sì» solo se sono minimi (colonna Minimo delle schede) l'argomento principale dell'esercizio (la sigla con più punti; a parità ne basta uno), la sigla argomento dell'evidenza e l'eventuale sigla prerequisito; le altre hanno «no». Il prerequisito `matematica` non conta: non rende l'evidenza «no». Errore bloccante di `registro_evidenze.py check`. Non vale per recupero, griglie d'esame e laboratorio, che non ha argomenti minimi. Se la somma non basta, riassegna punti o aggiungi evidenze su argomenti minimi; se non è possibile, cambia argomento o rivedi la scheda con il docente. Nella scaletta la colonna Minimo prepara il controllo.
+Nel registro di una prova scritta le evidenze con colonna Minimo = «sì» valgono almeno il 60% del totale (`minimi_min_pct`), la soglia di sufficienza: chi svolge solo i minimi raggiunge il 6. Un'evidenza è «sì» solo se sono minimi (colonna Minimo delle schede) l'argomento principale dell'esercizio (la sigla con più punti; a parità ne basta uno), la sigla argomento dell'evidenza e l'eventuale sigla prerequisito; le altre hanno «no». Il prerequisito `matematica` non conta: non rende l'evidenza «no». Errore bloccante di `registro_evidenze.py check`. Non vale per recupero, griglie d'esame e laboratorio, che non ha argomenti minimi. Se la somma non basta, riassegna punti o aggiungi evidenze su argomenti minimi; se non è possibile, cambia argomento o rivedi la scheda con il docente. Nella scaletta la colonna Minimo prepara il controllo.
 
 ## REGOLA-ARG-02 · Una sigla argomento in una sola verifica
 

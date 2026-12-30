@@ -21,11 +21,11 @@ INTRO_LAB = ("Età indicativa: {eta}. Ambito: laboratorio di fisica. Si legge co
              "a cinque voci ([REGOLA-LAB-01](../regole.md#regola-lab-01--griglia-del-laboratorio)).")
 PROPOSTA = ("Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; "
             "le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita. Una riga per sigla, nell'ordine di "
-            "svolgimento: «Minimo» vale per tutta la riga ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)), "
+            "svolgimento: «Minimo» vale per tutta la riga ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-il-60-del-totale)), "
             "«Programma» ne elenca i contenuti.")
 TETTI = ("Controllati da `registro_evidenze.py check` ([REGOLA-ARG-01](../regole.md#regola-arg-01--tetti-per-argomento)); "
          "valgono se la prova comprende anche altri argomenti.")
-VINCOLO = re.compile(r"^- (`[^`]+`(?:, `[^`]+`)*): al massimo (\d+) punti su 1000( ciascuna| in totale)?(, solo con altri argomenti)?"
+VINCOLO = re.compile(r"^- (`[^`]+`(?:, `[^`]+`)*): al massimo il (\d+)% del totale( ciascuna| insieme)?(, solo con altri argomenti)?"
                      r"(?:, solo se è presente almeno una fra (`[^`]+`(?:, `[^`]+`)*))?$")
 
 
@@ -82,7 +82,7 @@ def carica(path):
             if not v:
                 errori.append(f"{nome}: tetto non valido: {riga}")
                 continue
-            vincoli.append({"sigle": _elenco(v[1]), "max": int(v[2]), "per": "insieme" if v[3] == " in totale" else "ciascuna",
+            vincoli.append({"sigle": _elenco(v[1]), "max": int(v[2]), "per": "insieme" if v[3] == " insieme" else "ciascuna",
                             **({"solo_con_altri": True} if v[4] else {}), **({"se_presenti": _elenco(v[5])} if v[5] else {})})
     if vincoli:
         d["vincoli_argomento"] = vincoli
@@ -131,7 +131,7 @@ def markdown(d):
     if d.get("vincoli_argomento"):
         o += ["## Tetti per argomento", "", TETTI, ""]
         for v in d["vincoli_argomento"]:
-            o += [f"- {', '.join(f'`{x}`' for x in v['sigle'])}: al massimo {v['max']} punti su 1000" + (" in totale" if v["per"] == "insieme" else " ciascuna" if len(v["sigle"]) > 1 else "")
+            o += [f"- {', '.join(f'`{x}`' for x in v['sigle'])}: al massimo il {v['max']}% del totale" + (" insieme" if v["per"] == "insieme" else " ciascuna" if len(v["sigle"]) > 1 else "")
                   + (", solo con altri argomenti" if v.get("solo_con_altri") else "")
                   + (f", solo se è presente almeno una fra {', '.join(f'`{x}`' for x in v['se_presenti'])}" if v.get("se_presenti") else "")]
         o += [""]

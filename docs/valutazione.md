@@ -4,13 +4,13 @@ Questo documento riassume le regole con cui la skill costruisce il **correttore*
 
 **Premessa.** L'assistente costruisce gli strumenti con cui il **docente** valuta. Non assegna né stima punteggi, percentuali, livelli o voti agli elaborati degli studenti ([privacy.md](privacy.md)). I totali e i voti vengono dai punteggi decisi dal docente o da quiz a risposta univoca, calcolati da software.
 
-## 1. Scala 1000, evidenze e indicatori
+## 1. Punteggi, evidenze e indicatori
 
-- Ogni prova ha da **1 a 50 evidenze** (mai un altro tetto). Ogni evidenza è un'azione osservabile, con un **massimo intero positivo**; la somma dei massimi è **esattamente 1000**. Non esiste vincolo di multipli.
+- Ogni prova ha da **1 a 50 evidenze** (mai un altro tetto). Ogni evidenza è un'azione osservabile, con un **massimo intero positivo**; il **totale è libero**. Il massimo segue l'impegno richiesto (multipli di 10, raramente di 5; esempi in [punteggi_esempi](../verifiche-mat-fis/references/punteggi_esempi.md)); un valore non multiplo di 5 è un avviso.
 - Ogni evidenza ha **un solo indicatore** e **una sola sigla di argomento** (canonica o locale confermata). Un aspetto va a un solo indicatore, senza doppio conteggio.
 - ID consecutivi `E01`, `E02`… nell'ordine delle righe; dopo inserimenti, eliminazioni o riordini si rinumera e si conserva la mappa fra revisioni (`registri/derivazioni_<V>.json`).
 - Punti ottenuti = massimo × percentuale / 100. Percentuale aggregata = 100 × somma ottenuti / somma massimi, senza arrotondare prima di determinare il livello. I riepiloghi per esercizio, indicatore e argomento sono viste dello stesso totale e non si sommano.
-- **Obiettivi minimi.** Ogni evidenza ha `Minimo` = «sì» solo se sono minimi (colonna Minimo delle schede) l'argomento principale dell'esercizio, la sigla argomento e l'eventuale sigla prerequisito (`matematica` esclusa: non conta). Le evidenze «sì» valgono almeno **600 punti su 1000** (soglia di sufficienza): [REGOLA-MIN-01](../verifiche-mat-fis/references/regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000). Non vale per recupero, griglie d'esame e laboratorio.
+- **Obiettivi minimi.** Ogni evidenza ha `Minimo` = «sì» solo se sono minimi (colonna Minimo delle schede) l'argomento principale dell'esercizio, la sigla argomento e l'eventuale sigla prerequisito (`matematica` esclusa: non conta). Le evidenze «sì» valgono almeno il **60% del totale** (soglia di sufficienza): [REGOLA-MIN-01](../verifiche-mat-fis/references/regole.md#regola-min-01--obiettivi-minimi-almeno-il-60-del-totale). Non vale per recupero, griglie d'esame e laboratorio.
 - **Sigla argomento e prerequisito.** Ogni sigla argomento sta in una sola verifica per classe e materia (`check` avvisa); i passaggi su argomenti pregressi hanno anche la «Sigla prerequisito», che l'analisi segnala per studente e classe: [REGOLA-ARG-02](../verifiche-mat-fis/references/regole.md#regola-arg-02--una-sigla-argomento-in-una-sola-verifica), [REGOLA-PRE-01](../verifiche-mat-fis/references/regole.md#regola-pre-01--sigla-prerequisito).
 - Evidenze complessive (`Intero elaborato`, sigla `TRASVERSALE`, nome «Competenze trasversali») in fondo al registro; COM complessiva solo dopo aver chiesto al docente.
 
@@ -21,7 +21,7 @@ Questo documento riassume le regole con cui la skill costruisce il **correttore*
 | **ARG** Argomentare | giallo | Giustificazione di scelte e passaggi non banali, coerenza dei risultati, interpretazione. |
 | **COM** Comunicare | verde | Forma, simbologia, operatori con argomenti, unità, grafici, figure, assi e scale. |
 
-**Pesi orientativi** (mai vincolanti): ANA 350, SVI 400, ARG 100, COM 150. COM non supera il 10% del totale di un esercizio senza grafici o tabelle; con grafici il grafico pesa nettamente più di notazione e unità. Il peso di SVI cresce con la [difficoltà del calcolo](#8-difficoltà-del-calcolo).
+**Pesi orientativi** (mai vincolanti): ANA 35%, SVI 40%, ARG 10%, COM 15%. COM non supera il 10% del totale di un esercizio senza grafici o tabelle; con grafici il grafico pesa nettamente più di notazione e unità. Il peso di SVI cresce con la [difficoltà del calcolo](#8-difficoltà-del-calcolo).
 
 **Fisica.** Le sostituzioni numeriche sono in un'unica evidenza SVI per esercizio, distinta dalle derivazioni letterali; l'errore numerico non toglie credito alla derivazione corretta, e viceversa.
 
@@ -68,21 +68,21 @@ Le percentuali tarano le statistiche e non assegnano il livello. Tabella del liv
 - Per ogni esercizio e per ogni livello N presente: almeno una evidenza `NA`; per N = 2 e 3 anche almeno una non A. Le evidenze `Intero elaborato` ne sono escluse.
 - Il livello di un'evidenza già scritta non si cambia per raggiungere una soglia: si aggiunge o riscrive l'evidenza e si ripesa.
 
-I quiz non usano il registro. Con `--finalita recupero` resta la griglia NR/PR/R. Il registro facoltativo mantiene 1–50 evidenze positive per 1000 senza quote di difficoltà. Il prefisso REC non basta.
+I quiz non usano il registro. Con `--finalita recupero` resta la griglia NR/PR/R. Il registro facoltativo mantiene 1–50 evidenze positive senza quote di difficoltà. Il prefisso REC non basta.
 
 ## 4. Granularità e costruzione delle evidenze
 
-Il docente sceglie la granularità: **alta** (default; evidenze strette, al massimo due azioni simili), **media** o **bassa**, anche per singolo esercizio. Si accorpano solo azioni compatibili dello stesso esercizio, indicatore e argomento. La granularità governa l'ampiezza dell'evidenza, non le fasce della griglia. La calibrazione Base facoltativa simula una prestazione Base plausibile e confronta la somma ponderata con circa 600/1000.
+Il docente sceglie la granularità: **alta** (default; evidenze strette, al massimo due azioni simili), **media** o **bassa**, anche per singolo esercizio. Si accorpano solo azioni compatibili dello stesso esercizio, indicatore e argomento. La granularità governa l'ampiezza dell'evidenza, non le fasce della griglia. La calibrazione Base facoltativa simula una prestazione Base plausibile e confronta la somma ponderata con circa il 60% del totale.
 
 ## 5. Griglie d'esame e laboratorio
 
-**Solo su richiesta esplicita** (`--griglia`): i massimi per indicatore sono fissi (riportati su 1000 dai quadri ministeriali, ×50).
+**Solo su richiesta esplicita** (`--griglia`): le quote per indicatore seguono i quadri ministeriali; `check` blocca uno scostamento oltre 2,5 punti percentuali.
 
-| Griglia | Indicatori e massimi su 1000 |
+| Griglia | Indicatori e quote del totale |
 |---|---|
-| Matematica | ANA 250 · IND 300 · SVI 250 · ARG 200 |
-| Fisica | ANA 250 · SVI 300 · DAT 250 · ARG 200 |
-| Prova mista (matematica e fisica) | ANA 250 · SVI 300 · DAT 250 · ARG 200 (la rappresentazione grafico-simbolica rientra in DAT, non in COM) |
+| Matematica | ANA 25% · IND 30% · SVI 25% · ARG 20% |
+| Fisica | ANA 25% · SVI 30% · DAT 25% · ARG 20% |
+| Prova mista (matematica e fisica) | ANA 25% · SVI 30% · DAT 25% · ARG 20% (la rappresentazione grafico-simbolica rientra in DAT, non in COM) |
 
 Nelle griglie d'esame non c'è COM. IND (arancio) e DAT (teal) sono propri di queste griglie.
 
@@ -90,11 +90,11 @@ Nelle griglie d'esame non c'è COM. IND (arancio) e DAT (teal) sono propri di qu
 
 ## 6. Dal totale al voto
 
-Nelle prove scritte importate una cella vuota è un'evidenza non assegnata a quello studente: esce dalle statistiche e il totale si riporta su 1000 sulle evidenze assegnate.
+Nelle prove scritte importate una cella vuota è un'evidenza non assegnata a quello studente: esce dalle statistiche e il totale si riporta al massimo della prova sulle evidenze assegnate.
 
 `conversione_voto.py` è la sola sede della conversione, usata da `quiz.py`, `importa.py` e `statistiche.py`:
 
-- il totale su 1000 è arrotondato al multiplo di **25** più vicino, con **minimo 200** (voto 2);
+- il totale, riportato su 1000 (`punti * 1000 / massimo`), è arrotondato al multiplo di **25** più vicino, con **minimo 200** (voto 2);
 - il voto in decimi è totale/100 con passo 0,25;
 - etichette: 500 = 5, 525 = 5+, 550 = 5½, 575 = 6-, 600 = 6, e così via.
 

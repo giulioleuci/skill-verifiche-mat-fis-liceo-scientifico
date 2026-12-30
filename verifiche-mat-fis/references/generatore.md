@@ -22,7 +22,7 @@ Usa gli argomenti confermati o personalizzati, ciascuno con un ID stabile; non d
 Salva `scalette/scaletta_<V>.md`: tabella a struttura fissa, una riga per esercizio e per punto: `ID | Consegna | Obiettivo | Sigla | Livello | Minimo | Dipendenze | Figura | Supporti | Comprensione | Svolgimento | Controllo`.
 - Riga di un esercizio con punti: senza tempi.
 - `Livello`: un solo valore, 1, 2 o 3.
-- `Minimo`: «sì» se sono minimi (colonna Minimo della scheda) sia l'argomento del punto sia quello principale dell'esercizio, altrimenti «no». Pianifica perché nel registro le evidenze «sì» valgano almeno 600 su 1000 ([REGOLA-MIN-01](regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)); `verifica` avvisa sotto il 60% dei minuti su minimi.
+- `Minimo`: «sì» se sono minimi (colonna Minimo della scheda) sia l'argomento del punto sia quello principale dell'esercizio, altrimenti «no». Pianifica perché nel registro le evidenze «sì» valgano almeno il 60% del totale ([REGOLA-MIN-01](regole.md#regola-min-01--obiettivi-minimi-almeno-il-60-del-totale)); `verifica` avvisa sotto il 60% dei minuti su minimi.
 - `Dipendenze`: ID da cui il punto dipende; «(dato)» se il risultato è fornito. Senza dato, `verifica` avvisa che l'errore si trascina.
 - Tempi in minuti: comprensione e svolgimento obbligatori, controllo facoltativo.
 - Chiusura: «Stima N min. Disponibili D min. Margine M min.».

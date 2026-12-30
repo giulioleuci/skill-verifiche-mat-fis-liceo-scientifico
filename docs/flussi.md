@@ -43,7 +43,7 @@ Se modifichi il registro dopo la consegna: `genera-correttore`. Per il laborator
 3. **Skill** Per gli assenti riprogetta dagli obiettivi. Confronta soluzioni, decisioni e durata per versione. Riserva la variazione numerica alle versioni parallele. Registra `--base A`; assenti, adattate e ridotte non sottoinsieme vanno in una nuova cartella `NN_NOME`, agganciata alla prova con `--base NN_ORIGINE/A`.
 4. **▶ Tu** Approvi la scaletta della versione (approvazioni distinte per versione).
 5. **⚙ Skill** Registro e correttore della versione come nel flusso A; `progetto.py confronta NN_NOME A B` verifica punti e pesi (con `registri/derivazioni_B.json` per accorpamenti). L'equivalenza didattica la motivi tu: il confronto non la certifica.
-6. **Adattate** (solo dopo la versione di base): **▶ Tu** indichi in modo generico i bisogni (meno tempo, lettura, scrittura, calcolo), se servono formulario o mappa, se usare OpenDyslexic. **⚙ Skill** deriva dalla versione di base, conserva argomenti, livelli e profondità, ricalibra a 1000 e segnala conflitti con gli intervalli dei livelli. L'ID versione è neutro.
+6. **Adattate** (solo dopo la versione di base): **▶ Tu** indichi in modo generico i bisogni (meno tempo, lettura, scrittura, calcolo), se servono formulario o mappa, se usare OpenDyslexic. **⚙ Skill** deriva dalla versione di base, conserva argomenti, livelli e profondità, mantiene gli intervalli percentuali per livello e segnala conflitti con gli intervalli dei livelli. L'ID versione è neutro.
 
 OpenDyslexic richiede `xelatex` o `lualatex` e il font installato (`compila.py prova NN_NOME V --motore xelatex`).
 
@@ -119,5 +119,5 @@ python3 scripts/rette.py correttore 01_RETTE A            # --svolgimento solo s
 ```
 
 - **Versione parallela**. Usa `--base A --seme 12`. Per assenti usa il flusso B, anche in caso di tempo ridotto.
-- **Ridotta**: `rette.py proponi 01_RETTE A_TEMPO --base A --ridotta …` (35 minuti, omette l'ultima verifica di appartenenza, quote ricalibrate a 1000).
+- **Ridotta**: `rette.py proponi 01_RETTE A_TEMPO --base A --ridotta …` (35 minuti, omette l'ultima verifica di appartenenza, 400 punti ripartiti in multipli di 5).
 - Dopo modifiche ai massimi o alle note del registro, ripeti l'approvazione del registro e rilancia `rette.py correttore`. Se la nota cambia il metodo risolutivo, aggiorna la soluzione con il [flusso ordinario](../verifiche-mat-fis/references/correttore.md#1-generazione-e-consegna).

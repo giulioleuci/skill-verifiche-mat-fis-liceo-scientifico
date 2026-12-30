@@ -1,7 +1,7 @@
-evidenze=28 (1-50) somma Max=1000 (1000)
-Esercizio: 1=400, 2=250, 3=350
-Indicatore: COM=130, ANA=355, SVI=370, ARG=145
-Sigla argomento: moto_parabolico=400, moto_circolare_uniforme=250, relativita_galileiana=350
-Minimo: sì=650 (REGOLA-MIN-01: almeno 600)
-classe medio: L1=20.5% (bersaglio 20%), L2=62.5% (bersaglio 65%), L3=17% (bersaglio 15%)
-accesso: 1A=34% di L1, 2A=31% di L2, 3A=32% di L3
+evidenze=28 (1-50) totale Max=960
+Esercizio: 1=380, 2=250, 3=330
+Indicatore: COM=130, ANA=320, SVI=380, ARG=130
+Sigla argomento: moto_parabolico=380, moto_circolare_uniforme=250, relativita_galileiana=330
+Minimo: sì=630 (65.6%; REGOLA-MIN-01: almeno 60%)
+classe medio: L1=20.8% (bersaglio 20%), L2=62.5% (bersaglio 65%), L3=16.7% (bersaglio 15%)
+accesso: 1A=30% di L1, 2A=30% di L2, 3A=31% di L3

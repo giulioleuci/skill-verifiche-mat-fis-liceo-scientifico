@@ -4,7 +4,7 @@ Età indicativa: 16–17 anni. Ambito: prove scritte e laboratorio. Si legge con
 
 ## Argomenti predefiniti
 
-Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita. Una riga per sigla, nell'ordine di svolgimento: «Minimo» vale per tutta la riga ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)), «Programma» ne elenca i contenuti.
+Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita. Una riga per sigla, nell'ordine di svolgimento: «Minimo» vale per tutta la riga ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-il-60-del-totale)), «Programma» ne elenca i contenuti.
 
 | Sigla | Argomento | Minimo | Programma |
 |---|---|---|---|
@@ -59,6 +59,6 @@ Usa uguaglianza e implicazione, lettere dei punti, unità intermedie, assi, scal
 
 Controllati da `registro_evidenze.py check` ([REGOLA-ARG-01](../regole.md#regola-arg-01--tetti-per-argomento)); valgono se la prova comprende anche altri argomenti.
 
-- `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`: al massimo 100 punti su 1000 ciascuna, solo con altri argomenti
-- `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`, `retta_param`: al massimo 200 punti su 1000 in totale, solo con altri argomenti
-- `retta_param`: al massimo 100 punti su 1000, solo con altri argomenti, solo se è presente almeno una fra `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`
+- `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`: al massimo il 10% del totale ciascuna, solo con altri argomenti
+- `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`, `retta_param`: al massimo il 20% del totale insieme, solo con altri argomenti
+- `retta_param`: al massimo il 10% del totale, solo con altri argomenti, solo se è presente almeno una fra `fasci_rette`, `fasci_parabole`, `fasci_circonferenze`

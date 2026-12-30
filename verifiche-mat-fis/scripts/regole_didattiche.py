@@ -2,7 +2,7 @@
 """Regole didattiche sul registro delle evidenze: ogni problema è {regola, severita, posizione, messaggio, correzione}.
 
 Errori (bloccano): ID consecutivi, verbi vietati, evidenze quasi uguali, tetto COM, tetto di un esercizio, soglia di sufficienza,
-tetti per argomento, obiettivi minimi almeno 600. Avvisi: verbo fuori catalogo, lunghezza, più di due azioni. Valori in references/regole.md (`valori()`).
+tetti per argomento, obiettivi minimi (quote sul totale effettivo). Avvisi: verbo fuori catalogo, lunghezza, più di due azioni, massimo non multiplo di 5. Valori in references/regole.md (`valori()`).
 `controlla(righe)` non conosce le quote dei livelli: stanno in registro_evidenze.livelli_problemi.
 """
 import difflib
@@ -23,6 +23,10 @@ PASSI = [("rappresenta la situazione", r"situazione|schema|disegn|figur"), ("rap
          ("risolve le equazioni", r"risolv|ricav"), ("interpreta il risultato", r"interpret|commenta|spiega|significat")]
 
 
+def _quota(punti, totale):
+    return f"{punti} su {totale} ({round(100 * punti / totale, 1):g}%"
+
+
 def _stile(righe, v):
     out = []
     ammessi, vietati = set(v["verbi_osservabili"]), set(v["verbi_vietati"])
@@ -30,6 +34,8 @@ def _stile(righe, v):
         eid, d = r["ID evidenza"], r["Descrizione evidenza"].strip()
         if eid != f"E{i:02d}":
             out.append(_p("REGOLA-EVI-02", "errore", eid, f"ID atteso E{i:02d}", "Rinumera con `update`: gli ID sono consecutivi."))
+        if r["Max"] % 5:
+            out.append(_p("REGOLA-EVI-01", "avviso", eid, f"massimo {r['Max']} non multiplo di 5", "Usa multipli di 10, raramente di 5."))
         verbo = d.split()[0] if d else ""
         if verbo in vietati:
             out.append(_p("REGOLA-EVI-03", "errore", eid, f"«{verbo}» non è osservabile", "Usa un verbo osservabile (Indica, Scrive, Imposta, Calcola…)."))
@@ -54,17 +60,18 @@ def _pesi(righe, v):
     out = []
     esercizi = sorted({str(r["Esercizio"]) for r in righe} - {GLOBALE})
     tot = lambda rs: sum(r["Max"] for r in rs)
+    totale = tot(righe)
     for e in esercizi:
         gruppo = [r for r in righe if str(r["Esercizio"]) == e]
-        if len(esercizi) >= 3 and tot(gruppo) > v["tetto_esercizio"]:
-            out.append(_p("REGOLA-PES-01", "errore", f"esercizio {e}", f"vale {tot(gruppo)} punti (massimo {v['tetto_esercizio']})", "Ridistribuisci i punti fra gli esercizi."))
+        if len(esercizi) >= 3 and tot(gruppo) * 100 > v["tetto_esercizio_pct"] * totale:
+            out.append(_p("REGOLA-PES-01", "errore", f"esercizio {e}", f"vale {_quota(tot(gruppo), totale)}, massimo {v['tetto_esercizio_pct']}%)", "Ridistribuisci i punti fra gli esercizi."))
         com = [r for r in gruppo if r["Indicatore"] == "COM"]
         if com and tot(com) * 100 > v["tetto_com_pct"] * tot(gruppo) and not any(GRAFICO.search(r["Descrizione evidenza"]) for r in com):
             out.append(_p("REGOLA-COM-01", "errore", f"esercizio {e}", f"COM vale {tot(com)} su {tot(gruppo)} ({tot(com) / tot(gruppo):.0%}, massimo {v['tetto_com_pct']}%)",
                           "Riduci COM o descrivi un grafico o una tabella costruiti dallo studente."))
     base = sum(r["Max"] for r in righe if r["Livello"] in LIVELLI_BASE)
-    if base < v["soglia_sufficienza"]:
-        out.append(_p("REGOLA-PES-02", "errore", "registro", f"livelli 1 e 2 sommano {base} (minimo {v['soglia_sufficienza']})", "Aumenta le evidenze di livello 1 e 2."))
+    if base * 100 < v["soglia_sufficienza_pct"] * totale:
+        out.append(_p("REGOLA-PES-02", "errore", "registro", f"livelli 1 e 2 sommano {_quota(base, totale)}, minimo {v['soglia_sufficienza_pct']}%)", "Aumenta le evidenze di livello 1 e 2."))
     return out
 
 
@@ -114,17 +121,19 @@ def calibrazione(righe):
 
 
 def _soglia(righe):
-    c, soglia = calibrazione(righe), regole.valori()["soglia_sufficienza"]
+    c, soglia = calibrazione(righe), regole.valori()["soglia_sufficienza_pct"]
+    totale = sum(r["Max"] for r in righe)
     out = []
-    if c["L1_meta_L2"] >= soglia:
-        out.append(_p("REGOLA-LIV-05", "avviso", "registro", f"livello 1 più metà del 2 vale {c['L1_meta_L2']:g} ≥ {soglia}", "La prova è facile: già sufficiente chi completa metà del livello 2."))
-    if c["L1_L2"] < soglia:
-        out.append(_p("REGOLA-LIV-05", "avviso", "registro", f"livelli 1 e 2 valgono {c['L1_L2']:g} < {soglia}", "Chi completa i livelli 1 e 2 non raggiunge la sufficienza."))
+    if c["L1_meta_L2"] * 100 >= soglia * totale:
+        out.append(_p("REGOLA-LIV-05", "avviso", "registro", f"livello 1 più metà del 2 vale {c['L1_meta_L2']:g} su {totale} (≥ {soglia}%)", "La prova è facile: già sufficiente chi completa metà del livello 2."))
+    if c["L1_L2"] * 100 < soglia * totale:
+        out.append(_p("REGOLA-LIV-05", "avviso", "registro", f"livelli 1 e 2 valgono {c['L1_L2']:g} su {totale} (< {soglia}%)", "Chi completa i livelli 1 e 2 non raggiunge la sufficienza."))
     return out
 
 
 def _argomenti(righe):
     out = []
+    totale = sum(r["Max"] for r in righe)
     punti = {}
     for r in righe:
         if r["Sigla argomento"] != "TRASVERSALE":
@@ -137,14 +146,14 @@ def _argomenti(righe):
         if vin.get("solo_con_altri") and not set(punti) - sigle:
             continue
         conti = {s: punti[s] for s in presenti} if vin["per"] == "ciascuna" else {", ".join(sorted(presenti)): sum(punti[s] for s in presenti)}
-        out += [_p("REGOLA-ARG-01", "errore", chiave, f"vale {x} punti (massimo {vin['max']})", "Riduci le evidenze di questi argomenti o aggiungi altri argomenti.")
-                for chiave, x in conti.items() if x > vin["max"]]
+        out += [_p("REGOLA-ARG-01", "errore", chiave, f"vale {_quota(x, totale)}, massimo {vin['max']}%)", "Riduci le evidenze di questi argomenti o aggiungi altri argomenti.")
+                for chiave, x in conti.items() if x * 100 > vin["max"] * totale]
     return out
 
 
 def _minimi(righe, v):
     """REGOLA-MIN-01: un'evidenza è «Minimo = sì» solo se sono minimi l'argomento principale dell'esercizio (quello con più punti),
-    la sigla argomento e l'eventuale prerequisito; la somma è almeno `minimi_min`; esclusi laboratorio e griglie d'esame."""
+    la sigla argomento e l'eventuale prerequisito; la somma è almeno `minimi_min_pct`% del totale; esclusi laboratorio e griglie d'esame."""
     if {r["Indicatore"] for r in righe} & {"IND", "DAT", "DOC", "ANL", "RAP"}:
         return []
     ammessi = schede.con_minimi()
@@ -167,9 +176,9 @@ def _minimi(righe, v):
             motivi.append(f"l'argomento principale dell'esercizio ({', '.join(main)}) non è minimo")
         if motivi:
             out.append(_p("REGOLA-MIN-01", "errore", r["ID evidenza"], "Minimo = sì, ma " + "; ".join(motivi), "Metti no."))
-    totale = sum(r["Max"] for r in minimi)
-    if totale < v["minimi_min"]:
-        out.append(_p("REGOLA-MIN-01", "errore", "registro", f"le evidenze su obiettivi minimi valgono {totale} punti (almeno {v['minimi_min']})",
+    somma, totale = sum(r["Max"] for r in minimi), sum(r["Max"] for r in righe)
+    if somma * 100 < v["minimi_min_pct"] * totale:
+        out.append(_p("REGOLA-MIN-01", "errore", "registro", f"le evidenze su obiettivi minimi valgono {_quota(somma, totale)}, almeno {v['minimi_min_pct']}%)",
                       "Segna Minimo = sì sulle voci minime, o sposta punti / aggiungi evidenze minime."))
     return out
 

@@ -94,9 +94,10 @@ def prova(registro, punteggi, dest, privata, formato=None):
         csv.writer(f).writerows([head[:-1]] + [r[:-1] for r in righe if r[0] != "Classe"])
     with open(Path(privata) / "punteggi_anonimi.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["alunno", "punti", "voto"])
-        for a, t in zip(sorted(punti), tot):  # il registro somma sempre 1000
-            w.writerow([a, round(t, 2), conversione_voto.voto(t)[0]])
+        mx = sum(r["Max"] for r in rows)
+        w.writerow(["alunno", "punti", "massimo", "voto"])
+        for a, t in zip(sorted(punti), tot):
+            w.writerow([a, round(t, 2), mx, conversione_voto.voto(t * 1000 / mx)[0]])
     print(f"{len(punti)} alunni importati (formato {formato}). Statistiche in {dest}, punteggi e voti in {privata}")
 
 

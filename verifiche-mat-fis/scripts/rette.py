@@ -20,6 +20,7 @@ import scaletta as scaletta_mod
 
 MODELLO = Path(__file__).resolve().parents[1] / "assets" / "modello_verifica.tex"
 SIGLA = "retta_analitica"
+UNITA = 80  # totale 400 in passi da 5: le quote di livello cadono su interi per ogni classe
 x, y = sp.symbols("x y")
 
 
@@ -131,7 +132,7 @@ TIPO = {"ANA": "strategia", "SVI": "sviluppo", "ARG": "argomentazione", "COM": "
 def contenuti(config):
     testo, punti, risultati, _ = esercizio(config["dati"], config["contesto"], config["ridotta"])
     base, intermedio, avanzato = registro_evidenze.BERSAGLIO[config["classe"]]
-    livelli = {"1": base * 10, "2": intermedio * 10, "3": avanzato * 10}
+    livelli = {"1": base * UNITA // 100, "2": intermedio * UNITA // 100, "3": avanzato * UNITA // 100}  # in passi da 5
     presenti = {liv for _, _, _, azioni in punti for *_, liv in azioni}
     quote = {}  # le evidenze di accesso valgono il 40% del livello, se il livello ha anche evidenze non di accesso
     for n, totale in livelli.items():
@@ -148,7 +149,7 @@ def contenuti(config):
             eid = f"E{len(registro) + 1:02d}"
             prima = quote[livello] * progressivi[livello] // totali[livello]
             progressivi[livello] += peso
-            massimo = quote[livello] * progressivi[livello] // totali[livello] - prima
+            massimo = 5 * (quote[livello] * progressivi[livello] // totali[livello] - prima)
             valori = (eid, 1, punto, indicatore, SIGLA, massimo, descrizione, "Retta", livello, "", "sì", "")  # la verifica sulle rette è tutta su voci minime della 3ª
             registro.append(dict(zip(registro_evidenze.COLS, valori)))
             svolgimenti[punto].append({"id": f"{punto}.{len(svolgimenti[punto]) + 1}", "tipo": TIPO[indicatore], "evidenza": eid, "testo": svolgimento})

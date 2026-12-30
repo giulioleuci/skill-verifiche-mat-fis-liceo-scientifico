@@ -4,7 +4,7 @@ Età indicativa: 15–16 anni. Ambito: prove scritte e laboratorio. Si legge con
 
 ## Argomenti predefiniti
 
-Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita. Una riga per sigla, nell'ordine di svolgimento: «Minimo» vale per tutta la riga ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-600-su-1000)), «Programma» ne elenca i contenuti.
+Proposta precompilata: il docente conferma, seleziona, rimuove, aggiunge o rinomina; le personalizzazioni prevalgono e non modificano questo file salvo richiesta esplicita. Una riga per sigla, nell'ordine di svolgimento: «Minimo» vale per tutta la riga ([REGOLA-MIN-01](../regole.md#regola-min-01--obiettivi-minimi-almeno-il-60-del-totale)), «Programma» ne elenca i contenuti.
 
 | Sigla | Argomento | Minimo | Programma |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Mantiene la raccolta esplicita e le convenzioni della prima. Distingue la scelta
 | Raccordo geometria e algebra | ANA / SVI / ARG | Traduce dati e relazioni geometriche in formule o sistemi in ANA; esegue i calcoli in SVI; giustifica in ARG il legame fra l'esito algebrico e la figura. |
 | Sistemi lineari | ANA / SVI / COM | Riserva l'avanzato ANA al metodo più breve e l'intermedio al metodo corretto ma inefficiente; sviluppa i calcoli risolutivi in SVI. Per l'avanzato COM usa i simboli di “per ogni”, “non esiste”, congiunzione e disgiunzione. |
 | Rette | ANA / SVI | Dà più peso alle condizioni di parallelismo e perpendicolarità. |
-| Fasci di rette | ANA / SVI | Se la prova comprende anche altri argomenti, la somma dei massimi delle evidenze associate ai fasci di rette non supera 100 punti su 1000. Il limite riguarda queste evidenze, anche se distribuite in più esercizi, non l'intero punteggio degli esercizi che le contengono. |
+| Fasci di rette | ANA / SVI | Se la prova comprende anche altri argomenti, la somma dei massimi delle evidenze associate ai fasci di rette non supera il 10% del totale. Il limite riguarda queste evidenze, anche se distribuite in più esercizi, non l'intero punteggio degli esercizi che le contengono. |
 | Disequazioni quadratiche | SVI / COM | Passa obbligatoriamente per uno schema dei segni o per il disegno di una parabola, valutato in COM. Ne interpreta correttamente il contenuto in SVI. |
 | Valori assoluti | ANA / SVI | Sceglie e sviluppa la risoluzione per casi. |
 | Circonferenza e cerchio | ARG | Richiama le proprietà fondamentali su corde, raggi, tangenti, angoli al centro e angoli alla circonferenza quando giustifica le deduzioni. |

@@ -42,7 +42,7 @@ esempi/                                     flussi di esempio (sezione 7)
 | File | Contenuto |
 |---|---|
 | `generatore.md` | Contesto e parametri, scaletta, generazione, revisioni, versioni parallele e per assenti, recupero, prove adattate, flusso parametrico sulle rette, sintesi stampabile. |
-| `registro_evidenze.md`, `registro_descrittori.md`, `soluzione.md`, `correttore.md` | Evidenze e ODS, passaggi strutturati, composizione e consegna. |
+| `registro_evidenze.md`, `punteggi_esempi.md`, `registro_descrittori.md`, `soluzione.md`, `correttore.md` | Evidenze e ODS, passaggi strutturati, composizione e consegna. |
 | `criteri_disciplinari.md` | Confini degli indicatori, criteri comuni per classi 1–5, livelli cognitivi 1/2/3 e accesso A, pesi orientativi, difficoltà del calcolo per anno, fisica, laboratorio. |
 | `griglia_valutazione.md` | Griglia ordinaria ANA/SVI/ARG/COM con cinque livelli e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista. |
 | `schede/` | Quindici schede (matematica, fisica, laboratorio di fisica; classi 1–5): argomenti predefiniti per materia e anno, con sigla stabile, Minimo e programma (contenuti), in un'unica tabella. L'elenco è una proposta, non attesta il programma svolto. |

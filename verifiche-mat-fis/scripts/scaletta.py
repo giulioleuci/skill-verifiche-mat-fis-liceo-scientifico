@@ -110,7 +110,7 @@ def analizza(c, v):
     if totale:
         minimi = round(100 * sum(p["minuti"] for p in punti if p["Minimo"] == "sì") / totale)
         if minimi < 60:
-            avvisi.append(f"punti su obiettivi minimi: {minimi}% dei minuti; nel registro valgono almeno 600 punti su 1000 (REGOLA-MIN-01)")
+            avvisi.append(f"punti su obiettivi minimi: {minimi}% dei minuti; nel registro valgono almeno il 60% del totale (REGOLA-MIN-01)")
     if cartelle.percorso(c, "brief").is_file():
         confermati = {s for s in re.findall(r"[a-z0-9_]+", str(brief.valori(c).get("argomenti", ""))) if s in nomi}
         errori += [f"argomento confermato {s} assente dalla scaletta" for s in sorted(confermati - {r["Sigla"] for r in righe})]

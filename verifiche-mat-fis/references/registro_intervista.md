@@ -18,13 +18,13 @@ Modalità `intervista` di `prepara-registro`: il registro nasce in chat da una p
 
 ## 3. Regole fisse
 
-Annunciale in una riga all'inizio, non chiederle: ID consecutivi ([REGOLA-EVI-02](regole.md#regola-evi-02--id-consecutivi)), totale 1000 e da 1 a 50 evidenze, verbi osservabili ([EVI-03](regole.md#regola-evi-03--verbi-non-osservabili)), tetti ([PES-01](regole.md#regola-pes-01--tetto-di-un-esercizio), [ARG-01](regole.md#regola-arg-01--tetti-per-argomento)), quote dei livelli cognitivi ([LIV-01](regole.md#regola-liv-01--quote-dei-livelli)).
+Annunciale in una riga all'inizio, non chiederle: ID consecutivi ([REGOLA-EVI-02](regole.md#regola-evi-02--id-consecutivi)), punteggi multipli di 10 (raramente di 5) con totale libero, da 1 a 50 evidenze, verbi osservabili ([EVI-03](regole.md#regola-evi-03--verbi-non-osservabili)), tetti ([PES-01](regole.md#regola-pes-01--tetto-di-un-esercizio), [ARG-01](regole.md#regola-arg-01--tetti-per-argomento)), quote dei livelli cognitivi ([LIV-01](regole.md#regola-liv-01--quote-dei-livelli)).
 
 ## 4. Giri
 
 1. **Giro 0.** Prepara una proposta interna completa secondo `registro_evidenze.md` §2–4 e `registro_descrittori.md`: ogni punto risolto con i metodi del docente, calcoli verificati. Non mostrarla per intero.
 2. **Un giro per esercizio.** Mostra la tabella provvisoria delle evidenze dell'esercizio e le sole domande a margine (§5), con consiglio; poi restituzione e «manca o sbaglia qualcosa?».
-3. **Giro globale.** Pesi (`Max`), obiettivi minimi (almeno 600 su 1000), quote dei livelli cognitivi, sigle prerequisito, ARG e COM globali. Se una regola non quadra, dillo e proponi la correzione.
+3. **Giro globale.** Pesi (`Max`), obiettivi minimi (almeno il 60% del totale), quote dei livelli cognitivi, sigle prerequisito, ARG e COM globali. Se una regola non quadra, dillo e proponi la correzione.
 
 ## 5. Dove chiedere
 

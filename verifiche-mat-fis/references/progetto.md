@@ -60,7 +60,7 @@ Legge anche i vecchi registri senza celle unite ([campi del registro](registro_o
 
 Per accorpamenti o separazioni, scrivere `registri/derivazioni_<ID_DOPO>.json` (il confronto lo legge da solo): oggetto con ID del registro successivo come chiavi e liste di ID del registro precedente come valori. Ogni riferimento viene controllato. Conservare questa mappa e la motivazione nelle revisioni di progetto. Rinumera gli ID in ordine di riga dopo inserimenti, eliminazioni o riordini. Registra una mappa completa tra gli ID delle revisioni e le derivazioni, conserva le note sulle azioni corrispondenti e riallinea i riferimenti; un ID può riferirsi ad azioni diverse in revisioni diverse.
 
-Integrare il confronto con un giudizio motivato su punti, livelli, tempi, profondità e obiettivi concordati. Un argomento presente e un totale di 1000 non dimostrano da soli l'equivalenza didattica. Il programma non la certifica.
+Integrare il confronto con un giudizio motivato su punti, livelli, tempi, profondità e obiettivi concordati. Un argomento presente e un totale uguale non dimostrano da soli l'equivalenza didattica. Il programma non la certifica.
 
 ## Matrice di copertura
 
