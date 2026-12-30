@@ -31,7 +31,7 @@ Per ODS del docente, banca e `quiz-domande` usa sempre `domande/domande.ods` def
 
 
 ```
-python scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 --errata 0 --annullata 0 --minimo 0]
+python3 scripts/quiz.py genera NN_NOME --varianti 4 [--corretta 4 --non-data 1 --errata 0 --annullata 0 --minimo 0]
 ```
 
 Legge `domande/domande.ods` e scrive ([cartelle](cartelle.md#3-percorso-quiz-tipo-quiz)): in `varianti/` `quiz_<codice>.tex` e `.pdf` per variante (con foglio risposte), `quiz_<codice>_A3.pdf` (solo con 3 o più pagine: fascicolo A3 orizzontale, due pagine A4 per facciata, pagine bianche fino a multiplo di 4; stampa fronte-retro con ribaltamento sul lato corto, piega e pinzatura al centro), `quiz_chiavi.json` (usato dalla correzione) e `quiz_chiavi.ods` (chiavi, solo docente); in `stampa/` `quiz_stampa.pdf` (un solo file con tutte le varianti in ordine, A3 dove previsto, pronto per la stampa); in `correzioni/` `risposte_studenti.ods` (modello vuoto). Se `quiz_chiavi.json` esiste già, `genera` si ferma: codici nuovi renderebbero incorreggibili i quiz stampati; se le varianti non sono ancora state stampate, il docente può cancellare `varianti/` e `stampa/`. Lo script pubblica le varianti dopo aver compilato i PDF e preparato la stampa unica. In caso di errore LaTeX conserva il `.log` in `controlli/`. Correggi il testo e rilancia nella stessa cartella. Se il docente ha già compilato `risposte_studenti.ods`, il file viene conservato. Ordine delle domande e delle alternative cambia a ogni variante; il modello è [quiz_template.tex](../assets/quiz_template.tex), derivato dal modello canonico.

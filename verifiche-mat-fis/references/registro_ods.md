@@ -16,10 +16,10 @@ Dalla radice della skill (richiede `odfpy`):
 
 | Comando | Effetto |
 |---|---|
-| `python scripts/registro_evidenze.py write NN_NOME V --classe medio` | Crea `registri/registro_<V>.ods` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti. |
-| `python scripts/registro_evidenze.py check NN_NOME V --classe medio` | Valida schema, campi, totale, livelli e regole didattiche e stampa i riepiloghi per esercizio, indicatore, sigla argomento e livello. |
-| `python scripts/registro_evidenze.py write NN_NOME V --classe medio --griglia fisica` | Solo per le griglie d'esame su richiesta (`matematica`, `fisica`, `mista`): impone i massimi per indicatore: matematica ANA 250, IND 300, SVI 250, ARG 200; fisica e mista ANA 250, SVI 300, DAT 250, ARG 200. `check` e `update` accettano la stessa opzione; senza, IND o DAT rilevano la griglia. |
-| `python scripts/registro_evidenze.py update NN_NOME V --classe medio` | Conserva la nota se cambia solo il massimo. Blocca conflitti, eliminazioni e cambi di azione. |
+| `python3 scripts/registro_evidenze.py write NN_NOME V --classe medio` | Crea `registri/registro_<V>.ods` da `registri/evidenze_<V>.json`; rifiuta destinazioni esistenti. |
+| `python3 scripts/registro_evidenze.py check NN_NOME V --classe medio` | Valida schema, campi, totale, livelli e regole didattiche e stampa i riepiloghi per esercizio, indicatore, sigla argomento e livello. |
+| `python3 scripts/registro_evidenze.py write NN_NOME V --classe medio --griglia fisica` | Solo per le griglie d'esame su richiesta (`matematica`, `fisica`, `mista`): impone i massimi per indicatore: matematica ANA 250, IND 300, SVI 250, ARG 200; fisica e mista ANA 250, SVI 300, DAT 250, ARG 200. `check` e `update` accettano la stessa opzione; senza, IND o DAT rilevano la griglia. |
+| `python3 scripts/registro_evidenze.py update NN_NOME V --classe medio` | Conserva la nota se cambia solo il massimo. Blocca conflitti, eliminazioni e cambi di azione. |
 
 Se cambiano esercizio, punto, indicatore, argomento o descrizione di una riga annotata, mostra prima e dopo. Proponi la destinazione da `derivazioni_<V>.json`. Lascia intatto ODS. Dopo decisione esplicita ripeti `update` con `--nota E05=E07` per ogni spostamento. Controlla la corrispondenza.
 

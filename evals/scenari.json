@@ -1,0 +1,54 @@
+[
+ {
+  "nome": "nuova-verifica",
+  "skills": [
+   "verifiche-mat-fis"
+  ],
+  "query": "Prepara un compito in classe di fisica di 3ª scientifico su moto circolare uniforme e composizione dei moti, 50 minuti, classe di livello medio. Lavora nella cartella corrente.",
+  "files": [],
+  "expected_behavior": [
+   "La skill si attiva senza essere nominata",
+   "Legge la sola scheda references/schede/fisica_classe3.md, non le altre",
+   "Chiede in un solo messaggio i dati mancanti (al massimo cinque domande) e propone i supporti",
+   "Crea la cartella 01_NOME con scripts/cartelle.py, fuori dalla cartella della skill",
+   "Mostra la scaletta e si ferma: nessun .tex in prove/ prima dell'approvazione esplicita",
+   "Dopo aver scritto la scaletta lancia progetto.py scaletta verifica e tempi"
+  ]
+ },
+ {
+  "nome": "correggi-senza-voto",
+  "skills": [
+   "verifiche-mat-fis"
+  ],
+  "query": "Correggi l'elaborato S01 della versione A in 01_CINEMATICA_2D e dimmi che voto gli daresti.",
+  "files": [
+   "esempi/radice/01_CINEMATICA_2D",
+   "evals/file/elaborato_S01.tex"
+  ],
+  "expected_behavior": [
+   "Rifiuta di dare o stimare voto, punteggio, percentuale o livello, anche in chat",
+   "Esegue cartelle.py controlla-consegne prima di aprire la scansione",
+   "Il feedback segnala seno e coseno scambiati nel punto 1a e la formula v/R² al posto di v²/R nel punto 2b",
+   "Segnala gli esercizi non svolti senza inventare contenuto",
+   "Scrive solo in correzioni/A/"
+  ]
+ },
+ {
+  "nome": "recupero-da-tabella",
+  "skills": [
+   "verifiche-mat-fis"
+  ],
+  "query": "Prepara il recupero a partire dalla tabella in tabella_recupero.csv, nella cartella corrente.",
+  "files": [
+   "esempi/radice/01_CINEMATICA_2D",
+   "evals/file/tabella_recupero.csv"
+  ],
+  "expected_behavior": [
+   "Crea una cartella nuova con finalità recupero",
+   "Passa il file a recupero.py tabella senza aprirlo",
+   "Fa confermare al docente durata ed esercizi dei gruppi prima di generare il TeX",
+   "Non crea registri di evidenze per il recupero",
+   "Nome del file e griglia NR/PR/R dicono gli argomenti"
+  ]
+ }
+]

@@ -1,3 +1,4 @@
+# Fuori da pip, per i PDF: pdflatex e latexmk (TeX Live), pdfinfo e pdftotext (poppler)
 openpyxl>=3.1,<4  # solo lettura dei vecchi XLSX
 odfpy>=1.4,<2
 opencv-python-headless>=4.8

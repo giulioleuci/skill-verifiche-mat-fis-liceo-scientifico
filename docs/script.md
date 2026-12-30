@@ -233,7 +233,7 @@ Tutti con dati fittizi e senza dipendenze di test esterne.
 | `test_correzione.py` | Conversione totale → voto. |
 | `test_statistiche.py` | Cartelle, statistiche, importazione, banca e domande, migrazione. |
 | `test_correttore.py` | Soluzione del correttore: alternative verificate, dipendenze, errori tipici. |
-| `test_riferimenti.py` | Link e ancore dei `.md`, limite di token, indice dei riferimenti aggiornato, perdite di `confronta`. |
+| `test_riferimenti.py` | Link e ancore dei `.md`, limite di token, indice dei riferimenti aggiornato, perdite di `confronta`, link diretto da `SKILL.md` a ogni riferimento, indice nei file oltre 100 righe. |
 | `test_recupero.py` | Recupero per gruppi: scelta delle prove, foglio, gruppi, durata, esercizi comuni, esiti. |
 | `test_registro_online.py` | Analisi del registro online e gruppi di recupero. |
 | `test_calcoli.py` | Moduli di calcolo, `risultati.json`, lint. |

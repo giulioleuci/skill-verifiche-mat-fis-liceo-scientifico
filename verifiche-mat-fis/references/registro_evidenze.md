@@ -39,6 +39,8 @@ Esempi: ad alta granularità si possono accoppiare la risoluzione di due equazio
 
 Per indicatori, eccezioni ed esempi consulta i [criteri per azione](criteri_disciplinari.md#criteri-comuni-classi-15).
 
+Progettando le evidenze leggi i criteri dei punti scelti. Una sigla argomento sta in una sola verifica per classe e materia, tranne `TRASVERSALE` ([REGOLA-ARG-02](regole.md#regola-arg-02--una-sigla-argomento-in-una-sola-verifica)).
+
 **Numero, campi e ordine.** Usa 1–50 evidenze per registro, massimi interi positivi, totale 1000. Metti prima gli esercizi. Per le evidenze globali scrivi `Intero elaborato` in `Esercizio` e `Punto/gruppo`, `TRASVERSALE` e `Competenze trasversali` nei campi argomento. Chiedi conferma per COM globale. Proponi ARG globale solo con motivo specifico.
 
 Usa ID consecutivi da E01. Dopo riordini rinumera e conserva le [derivazioni](progetto.md#confronto-fra-registri). Riporta sigla e nome canonici o la coppia locale confermata.

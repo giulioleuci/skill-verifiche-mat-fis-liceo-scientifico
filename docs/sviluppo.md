@@ -17,6 +17,8 @@ ls verifiche-mat-fis/scripts/test_*.py | xargs -n1 -P4 python3    # in parallelo
 ```
 Cosa verifica ciascuno: [script.md §Test](script.md#test). I test usano studenti fittizi.
 
+Il comportamento dell'agente si prova a mano con gli scenari di [`evals/`](../evals/README.md), su Haiku, Sonnet e Opus.
+
 ## 3. Editor `rivedi`
 
 Dopo ogni modifica a `assets/rivedi/rivedi.ts` ricompila e versiona anche il `.js`:
@@ -83,7 +85,7 @@ Ispirato a `caveman` (JuliusBrussee) e `i-have-adhd` (ayghri), riscritto per que
 
 - **Risposte dell'agente.** Il blocco «Risposte» di `SKILL.md` fissa forma e limiti dei messaggi al docente. Cambia lì, non nei singoli riferimenti. Ciò che si salva (prove, correttori, schede per gli studenti, commit) resta in italiano pieno.
 - **Riferimenti.** Imperativo, un'istruzione per frase, il verbo resta («Chiedi», «Mai»). Mai «tu» né «l'agente»: il soggetto è implicito. Una regola sta in `regole.md` (ID `REGOLA-…`) e altrove si richiama per ID o link. Un solo esempio per formato. Tabella al posto di un paragrafo con più regole.
-- **Struttura.** I file procedurali hanno una riga iniziale che dice quando usarli e sezioni `## N. Titolo` numerate; i file di consultazione (criteri, griglie, schede, regole) hanno titoli non numerati. Rinominare un titolo cambia l'ancora: correggi i link e lancia `riferimenti.py verifica`.
+- **Struttura.** I file procedurali hanno una riga iniziale che dice quando usarli e sezioni `## N. Titolo` numerate; i file di consultazione (criteri, griglie, schede, regole) hanno titoli non numerati. Rinominare un titolo cambia l'ancora: correggi i link e lancia `riferimenti.py verifica`. Ogni riferimento `.md` ha un link diretto in `SKILL.md`; sopra le 100 righe ha un paragrafo «Indice.» con le sue sezioni (lo controlla `test_riferimenti.py`).
 - **Lessico.** Un termine per concetto, come in `glossario.md`; apostrofo dritto `'`, virgolette «».
 - **Taglio sicuro.** Dopo ogni riscrittura: `riferimenti.py confronta FILE` (nulla di ciò che manca va perso per caso), `riferimenti.py verifica`, `glossario.py` e i test. Togliere gli articoli vale solo il 3–5% di token: i risparmi veri vengono dalle ripetizioni fra file.
 

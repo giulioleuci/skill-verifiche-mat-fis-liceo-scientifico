@@ -121,7 +121,7 @@ def confronta(file, rev=BASE):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["confronta"]:
         args = sys.argv[2:]
-        rev = args.pop(1) if args[:1] == ["--rev"] and not args.pop(0) else BASE
+        rev, args = (args[1], args[2:]) if args[:1] == ["--rev"] else (BASE, args)
         persi = 0
         for f in args:
             p, prima, dopo = confronta(f, rev)

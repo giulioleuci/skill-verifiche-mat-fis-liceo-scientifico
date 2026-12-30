@@ -4,7 +4,7 @@ Comandi `versione`, `stato`, `approva`, `confronta` e `copertura` di `scripts/pr
 
 ## File di progetto
 
-`progetto.json` sta nella radice di `NN_NOME` (lo crea `cartelle.py nuova`). Registra ogni versione con `python scripts/progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--base ID]`; ID: maiuscole, cifre e underscore (`A`, `B`, `ASS`, `REC1_GON_FORMULE`, `A_ADATTATA`). Aggiornarlo con le preferenze effettivamente concordate, senza inventare parametri. Schema JSON:
+`progetto.json` sta nella radice di `NN_NOME` (lo crea `cartelle.py nuova`). Registra ogni versione con `python3 scripts/progetto.py versione NN_NOME ID --durata MINUTI --font FONT [--base ID]`; ID: maiuscole, cifre e underscore (`A`, `B`, `ASS`, `REC1_GON_FORMULE`, `A_ADATTATA`). Aggiornarlo con le preferenze effettivamente concordate, senza inventare parametri. Schema JSON:
 
 | Campo | Tipo e significato |
 |---|---|
@@ -21,14 +21,14 @@ Comandi `versione`, `stato`, `approva`, `confronta` e `copertura` di `scripts/pr
 
 Lascia allo script i percorsi relativi delle impronte. Per i documenti usa lo schema fisso. Scaletta e registro di `<ID>` sono `scalette/scaletta_<ID>.md` e `registri/registro_<ID>.ods`. Registrare nelle preferenze anche versione di base, criteri particolari e scelta del font quando coinvolgono più versioni. Le proprietà aggiuntive della singola versione vengono conservate: usare `revisioni` per annotare motivo, accorpamenti e separazioni di evidenze, con ID precedenti e successivi. Se cambiano le preferenze o i metadati della versione, l'approvazione precedente non copre il nuovo contesto. Conservare in `versioni.<ID>.supporti` i contenuti e le conferme specifici di formulario, mappa, costanti o formule della singola prova adattata, senza dati personali. Le scelte condivise stanno nelle preferenze comuni. La sola fase di lavoro può avanzare senza invalidarla; aggiungere il percorso del registro non invalida la scaletta già approvata. L'approvazione del registro dipende anche dal contenuto della scaletta, quando presente.
 
-`python scripts/progetto.py stato NN_NOME` mostra per ogni versione versione di base, durata, font, fase e stato distinto di scaletta e registro:
+`python3 scripts/progetto.py stato NN_NOME` mostra per ogni versione versione di base, durata, font, fase e stato distinto di scaletta e registro:
 
 - `mancante`: documento non indicato o non trovato;
 - `da revisionare`: nessuna approvazione oppure file o contesto cambiati;
 - `approvato`: revisione corrente uguale a quella confermata;
 - `da riallineare`: derivata approvata rispetto a uno versione di base successivamente cambiato o non più approvato.
 
-Dopo la conferma esplicita del docente registrala con `python scripts/progetto.py approva NN_NOME ID scaletta --conferma "<parole del docente>"` oppure `... ID registro --classe medio --conferma "..."` (usa il livello della classe dichiarato). Il comando rifiuta l'approvazione senza `--conferma` e non può ricavarla dal contenuto del file: eseguilo soltanto dopo averla ricevuta per la revisione precisa mostrata. Si può saltare la conferma solo se il docente delega esplicitamente quella singola approvazione: `--delega "<parole del docente>"` (una delle due opzioni, mai entrambe); ogni approvazione saltata richiede una nuova delega. Per il registro esegue anche la validazione completa. Per una derivata richiede prima l'approvazione del documento corrispondente della versione di base. Salvare in modo atomico il piccolo file di progetto; non sovrascrivere manualmente le impronte delle approvazioni.
+Dopo la conferma esplicita del docente registrala con `python3 scripts/progetto.py approva NN_NOME ID scaletta --conferma "<parole del docente>"` oppure `... ID registro --classe medio --conferma "..."` (usa il livello della classe dichiarato). Il comando rifiuta l'approvazione senza `--conferma` e non può ricavarla dal contenuto del file: eseguilo soltanto dopo averla ricevuta per la revisione precisa mostrata. Si può saltare la conferma solo se il docente delega esplicitamente quella singola approvazione: `--delega "<parole del docente>"` (una delle due opzioni, mai entrambe); ogni approvazione saltata richiede una nuova delega. Per il registro esegue anche la validazione completa. Per una derivata richiede prima l'approvazione del documento corrispondente della versione di base. Salvare in modo atomico il piccolo file di progetto; non sovrascrivere manualmente le impronte delle approvazioni.
 
 Prima di generare o rigenerare, usare `stato`, rileggere il documento confermato e controllare che sia ancora approvato. Dopo un aggiornamento sostanziale ripetere revisione e consenso; non approvare automaticamente le derivate. Riepilogare l'impatto su calcoli, registro, livelli, correttore, svolgimento e versioni parallele. Conservare gli script quantitativi accanto alla prova e rieseguire quelli interessati.
 
@@ -54,7 +54,7 @@ Per rinominare usa `progetto.py argomento NN_NOME retta_analitica "Retta nel pia
 
 ## Confronto fra registri
 
-`python scripts/progetto.py confronta NN_NOME ID_PRIMA ID_DOPO` (registri `registro_<ID>.ods`; salva l'esito in `controlli/confronta_<ID_PRIMA>_<ID_DOPO>.txt`) valida entrambi i registri e confronta le evidenze tramite `ID evidenza`, indipendentemente dall'ordine. Se gli ID sono stati rinumerati, il confronto per ID non identifica da solo le azioni corrispondenti: usa la mappa delle revisioni e verifica manualmente i risultati. Restituisce evidenze mantenute, modificate (campi prima/dopo), eliminate e aggiunte; copertura degli argomenti con sigla e nome; pesi per indicatore e argomento nelle due versioni. Le differenze di `Punto/gruppo` sono visibili nelle evidenze modificate.
+`python3 scripts/progetto.py confronta NN_NOME ID_PRIMA ID_DOPO` (registri `registro_<ID>.ods`; salva l'esito in `controlli/confronta_<ID_PRIMA>_<ID_DOPO>.txt`) valida entrambi i registri e confronta le evidenze tramite `ID evidenza`, indipendentemente dall'ordine. Se gli ID sono stati rinumerati, il confronto per ID non identifica da solo le azioni corrispondenti: usa la mappa delle revisioni e verifica manualmente i risultati. Restituisce evidenze mantenute, modificate (campi prima/dopo), eliminate e aggiunte; copertura degli argomenti con sigla e nome; pesi per indicatore e argomento nelle due versioni. Le differenze di `Punto/gruppo` sono visibili nelle evidenze modificate.
 
 Legge anche i vecchi registri senza celle unite ([campi del registro](registro_ods.md#1-registro-ods-prima-del-latex)).
 
@@ -78,6 +78,6 @@ Preparare `registri/copertura_<ID>.json` per ogni versione di cui si genera lo s
 
 Per evidenze comuni a più punti, usare nella colonna `Punto/gruppo` i riferimenti separati da virgole. La corrispondenza deve essere esplicita e limitata allo stesso esercizio. Le evidenze complessive usano `Intero elaborato` nelle colonne `Esercizio` e `Punto/gruppo`, la sigla argomento riservata `TRASVERSALE` e il nome `Competenze trasversali`; si collocano in fondo al registro e non si associano alle singoli punti. Nella matrice non inserirle in `punti[].evidenze`; in `copertura_evidenze` hanno lista vuota (le azioni stanno in `passaggi_docente`). Ogni passaggio ha una sola evidenza ([REGOLA-COR-05](regole.md#regola-cor-05--passaggi-sequenziali-tipizzati)); `copertura_evidenze` è ricavata dai passaggi della soluzione.
 
-`python scripts/progetto.py copertura NN_NOME ID` (usa `registri/registro_<ID>.ods`) segnala punti privi di valutazione, evidenze senza punto, passaggi mancanti e riferimenti inesistenti. Esce con codice 1 se rileva problemi, 0 se la matrice è coerente. La matrice è uno strumento interno: non inserire ID valutativi nello svolgimento studenti. Controllare a mano che l'elenco dei punti sia completo e che i passaggi indicati spieghino davvero gli aspetti valutati: i collegamenti corretti non verificano il contenuto matematico.
+`python3 scripts/progetto.py copertura NN_NOME ID` (usa `registri/registro_<ID>.ods`) segnala punti privi di valutazione, evidenze senza punto, passaggi mancanti e riferimenti inesistenti. Esce con codice 1 se rileva problemi, 0 se la matrice è coerente. La matrice è uno strumento interno: non inserire ID valutativi nello svolgimento studenti. Controllare a mano che l'elenco dei punti sia completo e che i passaggi indicati spieghino davvero gli aspetti valutati: i collegamenti corretti non verificano il contenuto matematico.
 
 La calibrazione Base facoltativa è descritta nel [correttore](registro_descrittori.md#3-calibrazione-base-facoltativa).

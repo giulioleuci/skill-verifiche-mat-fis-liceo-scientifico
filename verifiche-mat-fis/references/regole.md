@@ -2,6 +2,69 @@
 
 Fonte unica di valori e regole, letta dagli script con `regole.valori()` e `regole.carica()`. I valori stanno nel blocco JSON; ogni regola è una sezione con ID `REGOLA-<AREA>-NN`. Gli altri riferimenti richiamano le regole per ID.
 
+**Indice.** Valori, poi le regole `REGOLA-<ID>`:
+- LIV-01 Quote dei livelli
+- LIV-02 Peso dell'accesso
+- LIV-03 Livelli per esercizio
+- EVI-01 Numero e somma delle evidenze
+- STA-01 Scostamento dall'atteso per livello
+- STA-02 Confronto fra versioni parallele
+- LAB-01 Griglia del laboratorio
+- LAB-02 Tipologie di prova di laboratorio
+- LAB-03 Sigle del laboratorio e voci della griglia
+- COR-01 Metodi alternativi verificati
+- COR-02 Dipendenze ed errore trascinato
+- COR-03 Livelli osservabili e errori tipici facoltativi
+- COR-04 Nessuna pagina di istruzioni
+- COR-05 Passaggi sequenziali tipizzati
+- COR-06 Dati e incognite in prima e seconda
+- COR-07 Niente superfluo nella soluzione
+- COR-08 Pagina finale dei risultati attesi
+- QUI-01 «Nessuna delle precedenti» e «tutte le precedenti»
+- QUI-02 Indicatore su ogni domanda
+- QUI-03 Numero di alternative
+- QUI-04 Qualità delle alternative
+- QUI-05 Voto del quiz
+- REC-01 Esiti NR/PR/R e superamento per argomento
+- REC-02 Prove di gruppo
+- REC-03 Esercizi comuni fra gruppi
+- REC-04 Nessun registro del recupero
+- REC-05 Nome e titolo della prova di recupero
+- PRI-01 ID neutri per le versioni adattate
+- PRI-02 Soglia minima nelle statistiche
+- STO-01 Dati non riusati nelle versioni per assenti
+- STO-02 Testo diverso nelle versioni per assenti
+- STO-03 Riuso di dati in altre prove
+- TEM-01 Margine minimo
+- TEM-02 Fattore di tempo delle prove adattate
+- TEM-03 Coerenza fra peso e tempo
+- TEX-01 Notazioni per anno di corso
+- TEX-02 Numeri e unità
+- TEX-03 Prova anonima e senza soluzioni
+- TEX-04 Verbi di comando
+- TEX-05 Leggibilità delle consegne
+- TEX-06 Contesti di realtà
+- EVI-02 ID consecutivi
+- EVI-03 Verbi non osservabili
+- EVI-04 Evidenze quasi uguali
+- EVI-05 Lunghezza e azioni
+- PES-01 Tetto di un esercizio
+- PES-02 Soglia di sufficienza
+- ARG-01 Tetti per argomento
+- MIN-01 Obiettivi minimi: almeno 600 su 1000
+- ARG-02 Una sigla argomento in una sola verifica
+- PRE-01 Sigla prerequisito
+- COM-03 Un aspetto COM una sola volta
+- COM-04 COM non generica
+- COM-05 COM globale
+- SEQ-02 Passi della sequenza vettoriale
+- LIV-04 Livello della scaletta e delle evidenze
+- LIV-05 Studente soglia
+- COM-01 Tetto COM per esercizio
+- COM-02 COM con grafici
+- SEQ-01 Sequenza vettoriale
+- NOT-01 Notazione degli insiemi soluzione
+
 ## Valori
 
 ```json

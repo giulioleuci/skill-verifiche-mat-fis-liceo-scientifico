@@ -1,5 +1,7 @@
 # Griglie di valutazione
 
+**Indice.** Fasce (tabella qui sotto) · Analizzare · Sviluppare e calcolare · Argomentare · Comunicare · Applicazione per evidenze · Griglie dell'esame di Stato.
+
 La griglia ordinaria valuta quattro competenze (indicatori). Per ciascuna si ottiene una percentuale rispetto al punteggio massimo di quell'indicatore, che corrisponde a un livello.
 
 | Livello | Non acquisita | Iniziale | Base | Intermedia | Avanzata |

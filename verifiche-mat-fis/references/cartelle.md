@@ -2,10 +2,12 @@
 
 Valgono per ogni comando che scrive file. Questo è l'**unico** documento dei percorsi: gli altri rimandano qui. Lo schema è in `scripts/cartelle.py` (`SCHEMA`, `RUOLI`, `percorso()`): tutti gli script derivano da lì i percorsi e rifiutano una cartella senza `progetto.json`.
 
+**Indice.** 1 Regola · 2 Percorso non-quiz · 3 Percorso quiz · 4 Radice · 5 Privacy.
+
 ## 1. Regola
 
 - Una cartella per prova o quiz, chiamata `NN_NOME` (`01_VERIFICA_RETTE`, `02_QUIZ_CINEMATICA`). La numerazione è unica e progressiva per tutti i tipi. Il numero successivo è il massimo esistente più uno: non riusa i buchi e non rinumera.
-- **Prima di scrivere acquisisci la radice dal docente** (default: la cartella corrente). Riusa quella già indicata. Per una nuova prova o quiz crea la cartella con `python scripts/cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice DIR]`. Non scrivere mai nella cartella della skill né fuori dallo schema.
+- **Prima di scrivere acquisisci la radice dal docente** (default: la cartella corrente). Riusa quella già indicata. Per una nuova prova o quiz crea la cartella con `python3 scripts/cartelle.py nuova NOME --tipo prova|quiz [--importata] [--radice DIR]`. Non scrivere mai nella cartella della skill né fuori dallo schema.
 - **Una cartella per giorno di somministrazione e per tipo di prova.** Nella stessa cartella stanno solo versioni date insieme e che derivano dalla stessa prova: A/B su file, versioni ridotte che sono un sottoinsieme dell'ordinaria (stessi punti, meno punti), le varianti di un quiz. Hanno una cartella nuova, col numero successivo: la versione per assenti (`NN_ASSENTI_<NOME>`), le prove adattate (tutte insieme, `NN_ADATTATE_<NOME>`), le versioni ridotte il cui testo non è un sottoinsieme dell'ordinaria (`--non-sottoinsieme`), il recupero, ogni prova di un altro giorno. `progetto.py versione` rifiuta una versione di tipo diverso da quelle già presenti nella cartella.
 - **Aggancio fra cartelle.** Una versione (adattata, ridotta non sottoinsieme, per assenti) che deriva da una prova di un'altra cartella si registra con `--base NN_ORIGINE/ID` (es. `--base 01_VERIFICA_RETTE/A`; la cartella è accanto, nella stessa radice). `stato`, `approva` (richiede prima la base approvata), il riallineamento, `confronta NN_NOME NN_ORIGINE/ID ID` e `storico_dati.py tabella` leggono la base nell'altra cartella. `stato` indica anche il documento da approvare nell'altra cartella. Il nome della cartella di origine compare in `progetto.json`: non scriverci dati personali.
 - Due tipi, due percorsi:

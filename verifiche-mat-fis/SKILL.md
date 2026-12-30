@@ -1,11 +1,13 @@
 ---
 name: verifiche-mat-fis
-description: Verifiche, versioni, recuperi, correttori, quiz e feedback di matematica e fisica per le superiori (1ª–5ª). Prove LaTeX, registri ODS, statistiche, analisi del registro online.
+description: Prepara e corregge verifiche di matematica, fisica e laboratorio per le superiori (1ª–5ª). Da usare quando il docente chiede compiti in classe, versioni A/B, recuperi, prove BES/DSA, correttori, griglie, quiz, statistiche o analisi del registro.
 ---
 
 # verifiche-mat-fis
 
-Rispondi in italiano. Ricava comando e fase dal contesto e dal progetto. Chiedi in un solo turno i soli dati mancanti decidibili subito. Riusa scelte e approvazioni della stessa revisione. Percorsi relativi alla skill; [dipendenze](requirements.txt) degli script.
+Rispondi in italiano. Ricava comando e fase dal contesto e dal progetto. Chiedi in un solo turno i soli dati mancanti decidibili subito. Riusa scelte e approvazioni della stessa revisione. Percorsi relativi alla skill.
+
+**Script.** `scripts/X.py` si lancia con `python3` e il percorso assoluto (cartella di questo file), restando nella cartella del docente. Servono le [dipendenze Python](requirements.txt); per i PDF `pdflatex`, `latexmk` ([pacchetti](references/latex.md#compilazione)), `pdfinfo` e `pdftotext`.
 
 ## Risposte
 
@@ -20,7 +22,7 @@ Ogni messaggio al docente:
 
 ## Comandi
 
-Apri solo le sezioni della fase corrente. Argomenti: leggi la sola scheda di materia e anno in **references/schede/** (per sigla: Minimo e Programma). Prove miste: solo le materie coinvolte. Laboratorio di fisica: `laboratorio_classe<N>.md`. Nel registro le evidenze su obiettivi minimi valgono almeno 600 su 1000. Una sigla argomento sta in una sola verifica per classe e materia (tranne `TRASVERSALE`). Passaggi su argomenti pregressi: proponi nel registro la «Sigla prerequisito» ([REGOLA-PRE-01](references/regole.md#regola-pre-01--sigla-prerequisito)). Progettando le evidenze leggi i criteri dei punti scelti. Proponi gli argomenti come modificabili, verifica quelli svolti nell'anno in corso, tieni le personalizzazioni nella singola prova. Anni precedenti: usa i contenuti disponibili salvo dubbi specifici.
+Apri solo le sezioni della fase corrente. Argomenti: leggi la sola scheda di materia e anno in **references/schede/** (`matematica_classe<N>.md`, `fisica_classe<N>.md`, `laboratorio_classe<N>.md`; per sigla: Minimo e Programma). Prove miste: solo le materie coinvolte. Proponi gli argomenti come modificabili, verifica quelli svolti nell'anno in corso, tieni le personalizzazioni nella singola prova. Anni precedenti: usa i contenuti disponibili salvo dubbi specifici.
 
 | Comando | Prima lettura e passaggi successivi |
 |---|---|
@@ -49,13 +51,24 @@ Apri solo le sezioni della fase corrente. Argomenti: leggi la sola scheda di mat
 | `compila` | [Comando locale, motori e controllo del PDF](references/latex.md#compilazione). |
 | `aiuto` | Comandi pertinenti. Su richiesta, [sintesi stampabile](references/generatore.md#sintesi-stampabile). |
 
+## Altri riferimenti
+
+Aprili da qui quando serve:
+
+- [criteri disciplinari](references/criteri_disciplinari.md): indicatori, confini e notazioni, per scrivere o controllare evidenze.
+- [criteri di fisica](references/criteri_fisica.md): prove e correttori di fisica o laboratorio.
+- [griglie](references/griglia_valutazione.md): fasce ANA/SVI/ARG/COM, griglie d'esame e di laboratorio.
+- [giri](references/intervista_giri.md) e [dialogo](references/intervista_dialogo.md): con `modalita_registro` = intervista.
+- [rette parametriche](references/rette_parametriche.md): verifica di 3ª sulle rette con `scripts/rette.py`.
+- [verbi di comando](references/verbi_comando.json): scelta del verbo di una consegna.
+
 ## Vincoli comuni
 
 - **Brief e approvazioni.** All'inizio di una prova: `progetto.py brief nuova NN_NOME`, poi `progetto.py brief verifica NN_NOME`, che elenca le decisioni pendenti (exit 3, JSON con le domande). Ponile al docente in un solo turno; per il resto usa i default. Non inventare parametri: stanno in [brief.json](references/brief.json); decisioni e default: `brief.py genera` (tabella stampata, non versionata). Le approvazioni (scaletta, registro) sono sempre necessarie: registrale con `approva --conferma` dopo consenso esplicito, o con `--delega` solo se il docente ha delegato proprio quella. `progetto.py stato`: fase, documento da approvare, decisioni pendenti, comando successivo.
 - **Controlli.** Prima di mostrare un documento lancia i controlli, correggi gli errori, riporta gli avvisi: `progetto.py scaletta verifica` e `tempi` (scaletta), `registro_evidenze.py check` (registro), `storico_dati.py controlla` (versione per assenti). `compila.py` lancia il lint del TeX. Output JSON: regola, posizione, correzione suggerita.
 - **Regole.** Valori e regole: [regole.md](references/regole.md) (ID `REGOLA-…`). Richiamale, non ripeterle.
 - **Glossario.** Solo i termini del [glossario](references/glossario.md): esercizio, punto, domanda (quiz), livello cognitivo 1/2/3, versione + aggettivo (parallela, per assenti, ridotta, adattata).
-- **Cartelle.** Una cartella `NN_NOME` per prova o quiz, sempre: non proporre altre strutture. Una cartella per giorno di somministrazione: A/B, ridotte sottoinsieme e varianti del quiz insieme. Versione per assenti, adattate, ridotte non sottoinsieme, recupero e prove di altri giorni: nuova cartella numerata. Prima di scrivere chiedi al docente la radice (default: cartella corrente) e apri [references/cartelle.md](references/cartelle.md) §2–3 (schema `prova` e `quiz`; `_<V>` = ID versione, es. `A`, `B`, `ASS`, `REC1_GON_FORMULE`). Crea con `python <percorso skill>/scripts/cartelle.py nuova NOME --tipo prova|quiz` (percorso assoluto dello script installato). Scrivi solo nei percorsi dello schema, fuori dalla skill. A fine lavoro: `cartelle.py verifica NN_NOME`.
+- **Cartelle.** Una cartella `NN_NOME` per prova o quiz, sempre: non proporre altre strutture. Una cartella per giorno di somministrazione: A/B, ridotte sottoinsieme e varianti del quiz insieme. Versione per assenti, adattate, ridotte non sottoinsieme, recupero e prove di altri giorni: nuova cartella numerata. Prima di scrivere chiedi al docente la radice (default: cartella corrente) e apri [references/cartelle.md](references/cartelle.md) §2–3 (schema `prova` e `quiz`; `_<V>` = ID versione, es. `A`, `B`, `ASS`, `REC1_GON_FORMULE`). Crea con `scripts/cartelle.py nuova NOME --tipo prova|quiz`. Scrivi solo nei percorsi dello schema, fuori dalla skill. A fine lavoro: `cartelle.py verifica NN_NOME`.
 - **Ordine delle approvazioni.** Mostra il file completo da approvare; in chat solo revisione, scelte aperte, modifiche. TeX della prova dopo l'approvazione esplicita della scaletta; TeX del correttore dopo quella del registro. Registra la revisione con [progetto.py approva](references/progetto.md#file-di-progetto). Versione di base e parallele precedono le adattate, che hanno approvazione distinta. Griglie d'esame solo su richiesta esplicita.
 - **Evidenze.** Ogni registro ha **1–50 evidenze**, massimi interi positivi, totale 1000; oltre 50 accorpa. Recupero: NR/PR/R senza registro ([REGOLA-REC-04](references/regole.md#regola-rec-04--nessun-registro-del-recupero)).
 - **Calcoli e argomenti.** Verifica i passaggi quantitativi con Python. Correttore e svolgimento: [risultati e lint](references/calcoli.md). Usa coppie canoniche o locali confermate. Presenta i supporti [numerati](references/supporti_prova.md) e inserisci quelli confermati.

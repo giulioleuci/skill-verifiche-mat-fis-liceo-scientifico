@@ -61,10 +61,10 @@ Scrivi una sola volta i contenuti in `correzioni/<V>/feedback.json`, oggetto ind
 
 Usa frammenti LaTeX nei testi, con formule e unità quando chiariscono l'errore. Usa testo semplice per area, argomento, classe e data. Escludi punteggi, percentuali, voti, livelli, indicatori e ID evidenza. Rivedi la prosa prima della composizione.
 
-In `correzioni/<V>/correzioni.json` registra `argomento`, `classe` e `data`. Per la taratura, compila il campione con `python scripts/fascicolo.py NN_NOME V --scheda S01`, mostra il PDF e attendi la conferma (§6). Poi completa il feedback e lancia:
+In `correzioni/<V>/correzioni.json` registra `argomento`, `classe` e `data`. Per la taratura, compila il campione con `python3 scripts/fascicolo.py NN_NOME V --scheda S01`, mostra il PDF e attendi la conferma (§6). Poi completa il feedback e lancia:
 
 ```sh
-python scripts/fascicolo.py NN_NOME V --genera-schede
+python3 scripts/fascicolo.py NN_NOME V --genera-schede
 ```
 
 Lo script usa il [template](../assets/scheda_alunno_template.tex) con ✓ verde e ✗ rosso, compila due volte e richiede una pagina A4 per scheda. Se segnala una scheda troppo lunga, accorcia le frasi conservando le osservazioni e riprova. Controlla l'anteprima e il testo estratto. I PDF sono in `schede/<codice>.pdf` e, in ordine di codice con piè di pagina, in `fascicolo/Schede_complete.pdf` e `fascicolo/Schede_complete_fronteretro.pdf` (ogni scheda inizia sul fronte). Richiede `pdflatex`, `pdfpages` e `pdfinfo`. Il comando senza opzioni unisce PDF già disponibili.
@@ -75,7 +75,7 @@ In `correzioni/<V>/note_correzione.md` annota: esercizi non trovati (foglio manc
 
 In chat basta: schede prodotte, casi da controllare, punti deboli ricorrenti della classe (a parole). Nessun voto, nessuna media, nessun elenco dei passaggi.
 
-**Punteggi e voti, solo del docente.** Il docente assegna le percentuali con il correttore (leggendo le schede e le note come appoggio) e le scrive in un file ODS: copia del registro approvato con una colonna per studente ([statistiche §3](statistiche.md#2-importa-punteggi)). Il calcolo dei totali, del voto in decimi (`conversione_voto.voto`) e delle statistiche è di software deterministico: `python scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods`. L'agente lancia il comando soltanto su richiesta del docente, non apre il file dei punteggi e non lo compila.
+**Punteggi e voti, solo del docente.** Il docente assegna le percentuali con il correttore (leggendo le schede e le note come appoggio) e le scrive in un file ODS: copia del registro approvato con una colonna per studente ([statistiche §3](statistiche.md#2-importa-punteggi)). Il calcolo dei totali, del voto in decimi (`conversione_voto.voto`) e delle statistiche è di software deterministico: `python3 scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods`. L'agente lancia il comando soltanto su richiesta del docente, non apre il file dei punteggi e non lo compila.
 
 ## 9. Aggiornamenti
 

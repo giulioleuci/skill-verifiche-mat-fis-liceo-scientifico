@@ -29,9 +29,10 @@ Distingui versioni parallele e nuove versioni per assenti. Una cartella `NN_NOME
 ## Struttura della Directory
 
 - `docs/`: documentazione di dettaglio (`architettura.md`, `comandi.md`, `flussi.md`, `script.md`, `valutazione.md`, `privacy.md`, `sviluppo.md`).
+- `evals/`: tre valutazioni del comportamento dell'agente con dati fittizi (non fa parte della skill né del pacchetto): `README.md` (come eseguirle), `scenari.json` (query, file, comportamento atteso), `file/` (`elaborato_S01.tex`, `tabella_recupero.csv`). Eseguile a mano dopo modifiche a `SKILL.md` o ai riferimenti.
 - `esempio.csv`: tracciato di esempio del CSV di un registro online.
 - `verifiche-mat-fis/`: sorgente unica e modificabile della skill.
-  - `SKILL.md`: punto di ingresso della skill: blocco «Risposte» (forma dei messaggi al docente, ispirata a `caveman` e `i-have-adhd`), vincoli operativi, flussi e tabella comandi per l'agente.
+  - `SKILL.md`: punto di ingresso della skill: blocco «Risposte» (forma dei messaggi al docente, ispirata a `caveman` e `i-have-adhd`), vincoli operativi, flussi, tabella comandi e link diretto a ogni riferimento (un solo livello).
   - `references/`: guide operative e criteri disciplinari:
     - `criteri_disciplinari.md`: criteri comuni, confini degli indicatori, progressione e notazioni; `criteri_livelli.md`: livelli cognitivi (1/2/3), pesi per anno e difficoltà del calcolo 0–4; `criteri_fisica.md`: riferimenti di fisica e laboratorio.
     - `griglia_valutazione.md`: indicatori ANA/SVI/ARG/COM con fasce di livello e, solo su richiesta, griglie d'esame di matematica, fisica e prova mista (ANA/IND/SVI/ARG, ANA/SVI/DAT/ARG) su 1000.

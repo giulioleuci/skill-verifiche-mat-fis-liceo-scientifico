@@ -47,7 +47,7 @@ LEGGIMI = {
     "claude": "# Claude (claude.ai)\n\n1. Piani Free, Pro, Max, Team, Enterprise; serve l'esecuzione di codice attiva (Impostazioni > Capacità).\n"
               "2. Barra laterale: Plugins > Add > Upload plugin (se vedi ancora Customize: Customize > Skills > + > Upload a skill).\n"
               "3. Carica `verifiche-mat-fis.zip` e attiva la skill; in chat scrivi ad es. «nuova-verifica».\n"
-              "4. Se rifiuta la descrizione (limite indicato 200 o 1024 caratteri) la skill è già sotto i 200.\n"
+              "4. Se rifiuta la descrizione controlla il limite: la documentazione indica 1024 caratteri e la descrizione sta sotto.\n"
               "Condivisione: solo Team/Enterprise (menu ... > Share, sola lettura).\n",
     "chatgpt": "# ChatGPT\n\n## A. Skill (Business, Enterprise, Healthcare, Edu; secondo le impostazioni del workspace)\n"
                "Plugins > Plugin Directory > Skills > Add > Upload from your computer: `verifiche-mat-fis.zip`.\n"

@@ -26,8 +26,8 @@ Commenta i risultati con numeri (quali indicatori e argomenti sono deboli, quali
 Per le prove scritte corrette dal docente (con il feedback di `correggi` come appoggio, se vuole) o con altri strumenti: è il solo modo di ottenere totali, voti e statistiche di una prova scritta. Il docente fornisce un file **anonimo**; l'intestazione degli studenti può essere vuota, una sigla o un nome (non viene mai scritta nei risultati: gli studenti diventano A01, A02...). Punti e voti per studente sono in `correzioni/<V>/punteggi_anonimi.csv`, privato: l'agente non lo apre.
 
 ```
-python scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods [--formato percentuali|punti]   # registro in registri/registro_<V>.ods; scrive statistiche/<V>/ e, per studente, correzioni/<V>/
-python scripts/importa.py quiz NN_NOME consegne/punteggi.ods [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]   # scrive correzioni/ e statistiche/
+python3 scripts/importa.py prova NN_NOME V consegne/V/punteggi.ods [--formato percentuali|punti]   # registro in registri/registro_<V>.ods; scrive statistiche/<V>/ e, per studente, correzioni/<V>/
+python3 scripts/importa.py quiz NN_NOME consegne/punteggi.ods [--chiavi quiz_chiavi.json] [--corretta 4 --non-data 1 --errata 0]   # scrive correzioni/ e statistiche/
 ```
 
 **Prova scritta**: stesso schema del correttore ODS: le colonne del registro (prima intestazione `ID evidenza`), eventuali colonne vuote, poi **una colonna per studente**. Il docente parte da una copia del registro approvato e aggiunge le colonne. Celle: percentuale 0-100 per evidenza oppure punti. Il formato si riconosce dai massimi del registro; se i valori sono validi in entrambi i modi lo script si ferma e chiede `--formato`: chiedi al docente. Cella vuota = evidenza non assegnata a quello studente: esce dalle statistiche e il totale si riporta su 1000 sulle sole evidenze assegnate, con avviso. Il bianco di un'evidenza assegnata va scritto con il suo punteggio. Si ferma se mancano evidenze, se un valore non è un numero o se supera il massimo.
@@ -39,8 +39,8 @@ In entrambi i formati usa un codice nell'intestazione o nella riga «Variante» 
 ## 3. `chiudi-prova` e `report-classe`
 
 ```
-python scripts/statistiche.py chiudi NN_NOME    # _storico/storico.csv/xlsx nella radice, fase = chiusa (anche per ogni versione), elenco «da rivedere»
-python scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle statistiche (statistiche/ nei quiz, statistiche/<V>/ nelle prove)
+python3 scripts/statistiche.py chiudi NN_NOME    # _storico/storico.csv/xlsx nella radice, fase = chiusa (anche per ogni versione), elenco «da rivedere»
+python3 scripts/statistiche.py report NN_NOME    # report_classe.md accanto alle statistiche (statistiche/ nei quiz, statistiche/<V>/ nelle prove)
 ```
 
 `_storico/storico.csv` ha una riga per prova (nelle prove `NN_NOME/<V>`, una per versione) e voce (`TOTALE` più gli indicatori ANA/SVI/ARG/COM): prova, voce, studenti, media %. `storico.ods` ha lo stesso andamento in tabella (nessun grafico). `chiudi` è idempotente: richiamarlo aggiorna le righe della stessa prova. Dopo `chiudi` proponi al docente le revisioni delle evidenze e delle domande segnalate (nuova revisione del registro con `update`, o domande da sostituire nella banca). `report-classe` elenca indicatori e argomenti dal più debole (candidati al recupero), i prerequisiti non acquisiti della classe, le segnalazioni e, con almeno due prove, l'andamento. Nessun nome.

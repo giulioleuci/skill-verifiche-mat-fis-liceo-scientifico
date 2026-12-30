@@ -125,6 +125,7 @@ verifiche-mat-fis/                sorgente unico della skill
   references/                     guide operative, criteri, griglie, schede per materia e anno
   assets/                         template LaTeX, figure, editor del browser per i quiz
   scripts/                        utility Python e test
+evals/                            tre valutazioni del comportamento dell'agente
 esempi/                           tre prove complete di esempio con dati fittizi
 ```
 

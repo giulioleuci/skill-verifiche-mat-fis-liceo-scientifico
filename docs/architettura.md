@@ -13,6 +13,7 @@ La skill è organizzata a livelli. L'agente carica solo quello che serve alla fa
 | Criteri e schede | `references/criteri_disciplinari.md`, `references/griglia_valutazione.md`, `references/schede/` (un `.md` per materia e classe, unica fonte) | Contenuto disciplinare: indicatori, livelli, difficoltà del calcolo, griglie, argomenti per materia e anno. |
 | Script | `verifiche-mat-fis/scripts/` | Utility Python deterministiche: registro, correttore, compilazione, quiz, statistiche, calcoli, cartelle, progetto. Nessuna valutazione di elaborati. |
 | Template | `verifiche-mat-fis/assets/` | Modelli LaTeX canonici, frammenti di figure, editor del browser per i quiz. |
+| Valutazioni | `evals/` | Tre scenari sul comportamento dell'agente, da eseguire a mano. Non fanno parte della skill installata. |
 | Esempi | `esempi/` | Tre prove complete con dati fittizi, rigenerate dagli script reali. Non fanno parte della skill installata. |
 
 Le guide, gli script e i template si rimandano a vicenda con link relativi. Ogni informazione ha una sola sede: lo schema dei percorsi è solo in [cartelle.md](../verifiche-mat-fis/references/cartelle.md), le regole del registro solo in [registro_evidenze.md](../verifiche-mat-fis/references/registro_evidenze.md), la privacy solo in cartelle.md §5.
@@ -32,6 +33,7 @@ verifiche-mat-fis/                          sorgente unico della skill
     schede/                                 argomenti per materia e anno: matematica_classe1-5.md, fisica_classe1-5.md, laboratorio_classe1-5.md
   assets/                                   template e frammenti (sezione 5)
   scripts/                                  utility Python e test (sezione 4)
+evals/                                       valutazioni del comportamento dell'agente
 esempi/                                     flussi di esempio (sezione 7)
 ```
 

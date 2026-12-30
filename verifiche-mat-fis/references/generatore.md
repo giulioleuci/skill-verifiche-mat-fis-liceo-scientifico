@@ -12,7 +12,7 @@ Chiedi se servono prove adattate (meno tempo, BES inclusi DSA, esigenze combinat
 
 ## 2. Scaletta
 
-Usa gli argomenti confermati o personalizzati, ciascuno con un ID stabile; non dedurre dall'elenco che il programma sia stato svolto. Adatta argomenti e difficoltà alla classe.
+Usa gli argomenti confermati o personalizzati, ciascuno con un ID stabile; non dedurre dall'elenco che il programma sia stato svolto. Una sigla sta in una sola verifica per classe e materia ([REGOLA-ARG-02](regole.md#regola-arg-02--una-sigla-argomento-in-una-sola-verifica)). Adatta argomenti e difficoltà alla classe.
 
 - **Formato di matematica in 3ª, 4ª e 5ª** (almeno 100 minuti): un esercizio in 3 o 4 punti e 3 o 4 esercizi a domanda singola, senza sottopunti, salvo esigenze diverse del docente.
 - **Punti dipendenti**: chiedi se fornire risultati intermedi per permettere di proseguire e attendi la scelta, salvo preferenza già data. Registra quali risultati fornire e in quali punti; non inserirli in automatico.
