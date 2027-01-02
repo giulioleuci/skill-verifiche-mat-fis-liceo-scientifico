@@ -46,7 +46,7 @@ NN_NOME/
 
 | Comando | Scrive in |
 |---|---|
-| `nuova-verifica`, `versioni`, `recupero` | `scalette/`, `prove/`, `progetto.json`; `recupero` anche `controlli/gruppi_recupero.ods`. Assenti, adattate, ridotte non sottoinsieme e recupero in una nuova cartella `NN_NOME` |
+| `nuova-verifica`, `importa-esercizi`, `versioni`, `recupero` | `scalette/`, `prove/`, `progetto.json`; `recupero` anche `controlli/gruppi_recupero.ods`. Assenti, adattate, ridotte non sottoinsieme e recupero in una nuova cartella `NN_NOME` |
 | `prepara-registro` (alias `correttore`) | `registri/`, `controlli/check_<V>.txt` |
 | `genera-correttore` (alias `rigenera-correttore`) | `correttori/`, `registri/copertura_<V>.json` se richiesto lo svolgimento |
 | `stato`, `confronta`, `copertura` | Sola lettura. Eventuali resoconti in `controlli/`. |

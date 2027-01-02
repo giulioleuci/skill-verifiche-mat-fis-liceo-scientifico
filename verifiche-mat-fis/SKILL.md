@@ -1,6 +1,6 @@
 ---
 name: verifiche-mat-fis
-description: Prepara e corregge verifiche di matematica, fisica e laboratorio per le superiori (1ª–5ª). Da usare quando il docente chiede compiti in classe, versioni A/B, recuperi, prove BES/DSA, correttori, griglie, quiz, statistiche o analisi del registro.
+description: Prepara e corregge verifiche di matematica, fisica e laboratorio per le superiori (1ª–5ª). Da usare quando il docente chiede compiti in classe, versioni A/B, recuperi, prove BES/DSA, prove da immagini di esercizi, correttori, griglie, quiz, statistiche o analisi del registro.
 ---
 
 # verifiche-mat-fis
@@ -27,6 +27,7 @@ Apri solo le sezioni della fase corrente. Argomenti: leggi la sola scheda di mat
 | Comando | Prima lettura e passaggi successivi |
 |---|---|
 | `nuova-verifica` | [Scaletta e contesto](references/generatore.md#1-contesto-e-parametri), [livelli cognitivi 1/2/3 di esercizi e punti](references/criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti), scheda e [supporti](references/supporti_prova.md) (fisica: anche [catalogo](references/supporti_fisica.md)). Dopo la conferma: [generazione](references/generatore.md#3-generazione), [inserimento dei supporti](references/supporti_inserimento.md) e [compilazione](references/latex.md#compilazione). |
+| `importa-esercizi` | [Da immagini di esercizi a prova](references/importa_esercizi.md): privacy, trascrizione, figure, scaletta. Poi generazione. |
 | `versioni` | [Versioni parallele e per assenti](references/generatore.md#5-versioni-parallele) o [adattate](references/adattate.md#prove-adattate). Parti dalla versione di base. |
 | `recupero` | [Prove da recuperare, gruppi, griglia NR/PR/R](references/generatore.md#6-recupero). Chiedi sempre quali prove della radice (`recupero.py nuovo NN_NOME` le elenca); prepara il foglio con argomenti e caselle per le crocette. Con una tabella argomenti × studenti (✓ ✗ ◐, file o incollata) `recupero.py tabella` forma i gruppi da sé. Poi scaletta e generazione pertinenti; nome del file e griglia dicono gli argomenti. |
 | `prepara-registro` | [Evidenze e pesi](references/registro_evidenze.md), [livelli osservabili ed errori](references/registro_descrittori.md), poi [registro ODS e validazione](references/registro_ods.md); con `modalita_registro` = intervista anche [intervista in chat](references/registro_intervista.md). Sinonimo `correttore`. |

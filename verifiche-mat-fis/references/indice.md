@@ -7,6 +7,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | Comando | Sezioni | Token |
 |---|---|---|
 | `nuova-verifica` | generatore.md#1-contesto-e-parametri, criteri_livelli.md#livelli-cognitivi-di-esercizi-e-punti, supporti_prova.md, supporti_fisica.md, generatore.md#3-generazione, supporti_inserimento.md, latex.md#compilazione | 4931 |
+| `importa-esercizi` | importa_esercizi.md | 632 |
 | `versioni` | generatore.md#5-versioni-parallele, adattate.md#prove-adattate | 1703 |
 | `recupero` | generatore.md#6-recupero | 695 |
 | `prepara-registro` | registro_evidenze.md, registro_descrittori.md, registro_ods.md, registro_intervista.md | 6576 |
@@ -38,7 +39,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | adattate.md | 1080 |
 | analisi_registro.md | 1733 |
 | calcoli.md | 1569 |
-| cartelle.md | 3969 |
+| cartelle.md | 3975 |
 | correttore.md | 1302 |
 | criteri_disciplinari.md | 3155 |
 | criteri_fisica.md | 982 |
@@ -48,6 +49,7 @@ Generato da `scripts/riferimenti.py indice`: non modificarlo a mano. Token stima
 | generatore.md | 3882 |
 | glossario.md | 865 |
 | griglia_valutazione.md | 3527 |
+| importa_esercizi.md | 632 |
 | intervista_dialogo.md | 751 |
 | intervista_giri.md | 447 |
 | latex.md | 1278 |

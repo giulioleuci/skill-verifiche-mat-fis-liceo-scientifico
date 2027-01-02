@@ -52,6 +52,7 @@ Si danno all'assistente (non sono comandi da terminale). Dettagli, input, output
 | Comando | Scopo | Guida |
 |---|---|---|
 | `nuova-verifica` | Scaletta da approvare e prova | [generatore.md](verifiche-mat-fis/references/generatore.md) |
+| `importa-esercizi` | Da immagini di esercizi a scaletta da approvare e prova | [importa_esercizi.md](verifiche-mat-fis/references/importa_esercizi.md) |
 | `versioni` | Versioni parallele (stessa cartella); per assenti, ridotte e adattate (cartelle nuove) | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `recupero` | Chiede di quali prove e prepara il foglio per le crocette, oppure legge la tua tabella ✓ ✗ ◐ (file o incollata, senza nomi); poi una prova per gruppo, con gli argomenti nel nome del file e nella griglia NR/PR/R | [generatore.md](verifiche-mat-fis/references/generatore.md) |
 | `rivedi-prova` | Proposta circoscritta, tempi e dipendenze prima di modificare la traccia | [Revisioni](verifiche-mat-fis/references/generatore.md#4-revisioni) |

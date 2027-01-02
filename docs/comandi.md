@@ -8,7 +8,7 @@ Convenzioni: `NN_NOME` è la cartella numerata della prova o del quiz ([architet
 
 | Famiglia | Comandi |
 |---|---|
-| Progettare la prova | [`nuova-verifica`](#nuova-verifica) · [`versioni`](#versioni) · [`recupero`](#recupero) · [`rivedi-prova`](#rivedi-prova) · [`preferenze`](#preferenze) |
+| Progettare la prova | [`nuova-verifica`](#nuova-verifica) · [`importa-esercizi`](#importa-esercizi) · [`versioni`](#versioni) · [`recupero`](#recupero) · [`rivedi-prova`](#rivedi-prova) · [`preferenze`](#preferenze) |
 | Correttore e registro | [`prepara-registro`](#prepara-registro) · [`genera-correttore`](#genera-correttore) |
 | Controllo del progetto | [`stato`, `confronta`, `copertura`](#stato-confronta-copertura) · [`verifica-calcoli`, `risultati-correttore`](#verifica-calcoli-risultati-correttore) · [`compila`](#compila) · [`cartelle`](#cartelle) |
 | Quiz | [`quiz-domande`](#quiz-domande) · [`banca-domande`](#banca-domande) · [`quiz`](#quiz) · [`correggi-quiz`](#correggi-quiz) |
@@ -39,6 +39,10 @@ Leggi `stato` e confronta il prima e il dopo per la sola modifica richiesta. Ris
 
 Mostra, riprendi da una prova o ripristina le scelte selezionate. La richiesta attuale prevale. Escludi livello, programma, supporti confermati, approvazioni e dati individuali. Vedi [preferenze](../verifiche-mat-fis/references/progetto.md#preferenze).
 
+
+### `importa-esercizi`
+
+Da foto, scansioni o schermate di esercizi a prova `.tex` e PDF. Confermi che le immagini non contengono dati di studenti; l'assistente trascrive, segnala parti illeggibili e dati sospetti, ridisegna o ritaglia le figure e scrive la scaletta. La confronti con gli originali e la approvi, poi la prova si genera come con `nuova-verifica`. Vedi [guida](../verifiche-mat-fis/references/importa_esercizi.md).
 
 ### `nuova-verifica`
 
